@@ -1,0 +1,7 @@
+Model: "Snake"
+Author: Quaternius (https://quaternius.com)
+Source: https://poly.pizza/m/x9x0viZs8V
+Direct asset: https://static.poly.pizza/0f3a551e-743e-48f5-936f-804c6c3b88bd.glb
+License: Public Domain (CC0) - https://creativecommons.org/publicdomain/zero/1.0/
+Retrieved: 2026-11-30 via cloud browser (static.poly.pizza blocks plain curl with a Cloudflare challenge)
+Notes: rigged (15 bones), animations: SnakeArmature|Snake_Idle, Snake_Attack, Snake_Jump, Snake_Walk; 1618 tris

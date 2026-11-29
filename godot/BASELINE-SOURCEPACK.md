@@ -1,6 +1,6 @@
 # Exact baseline assets
 
-These 38 base64 chunks encode a gzip-compressed JSON map of the 28 original baseline asset paths to base64 content. index.json records the format, ordered chunk hashes and byte lengths, aggregate encoded hash and length, assets-manifest.json hash and decompressed JSON length. Restore with `python3 godot/fetch-assets.py` from the repository root. No network is needed for baseline recovery.
+These 48 base64 chunks encode a gzip-compressed JSON map of the 28 original baseline asset paths to base64 content. On November 29 the archived music.wav was replaced with a longer original 46.08 s loop composed for the game (see MUSIC-LOOP-VALIDATION.md); the legacy 3.84 s file remains in git history. index.json records the format, ordered chunk hashes and byte lengths, aggregate encoded hash and length, assets-manifest.json hash and decompressed JSON length. Restore with `python3 godot/fetch-assets.py` from the repository root. No network is needed for baseline recovery.
 
 The helper validates the complete pack and destination paths before writing assets. It never writes scripts. Each file is replaced through a temporary file; the overall restore is not a multi-file transaction. Stop the build on any error and rerun after fixing the cause. Do not edit the chunks by hand. Restore code and sourcepack metadata are excluded from the release resources.
 

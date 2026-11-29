@@ -158,3 +158,7 @@ test_session_proxies.gd records observable session proxies (never human-fun scor
 ## November 30: Week 4 fix pass - action-colored hazard cues
 
 L4 chase readability inspection (seeded captures at hazard z=-38/-22/-10, speed 16): cue words legible from mid distance, but white cue text carried no action color while hazard bodies did. Cues now take the hazard palette - amber JUMP, cyan SLIDE, magenta DODGE - so the action is recognizable by color before the word is read. Player-visible readability improvement, verified in before/after captures; no claim of measured human recognition speed. test_hazard_cues.gd asserts cue color per kind; 84/84 suites green. See HAZARD-CUE-READABILITY.md.
+
+## November 30: Week 5 unit 1 - Silver Dunes authored hazards
+
+Sand serpent (tall) and crater pit (low) replace the Silver Dunes stand-in prism and cylinder: engine-authored geometry in scripts/visuals/dunes_serpent.gd and dunes_crater.gd (no external art), action-color-matched (magenta DODGE serpent, amber JUMP crater lip), inside the existing collision envelopes with sway kept on talls. test_dunes_hazards.gd asserts geometry bounds, cue text+color and unchanged contact rules; 85/85 suites green. Verified in before/after seeded captures plus a close fixture frame. See DUNES-HAZARDS-VALIDATION.md.

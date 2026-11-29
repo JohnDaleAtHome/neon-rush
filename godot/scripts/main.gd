@@ -116,6 +116,8 @@ var guardian_aim=preload("res://scripts/guardian_aim.gd").new()
 var shadow_bolt=preload("res://scripts/visuals/shadow_bolt.gd")
 var eclipse_rings=preload("res://scripts/eclipse_rings.gd").new()
 var eclipse_ring_visual=preload("res://scripts/visuals/eclipse_ring.gd")
+var dunes_serpent=preload("res://scripts/visuals/dunes_serpent.gd")
+var dunes_crater=preload("res://scripts/visuals/dunes_crater.gd")
 var star_storm=preload("res://scripts/star_storm.gd").new()
 var falling_star=preload("res://scripts/visuals/falling_star.gd")
 var guardian_aim_event="none"
@@ -1643,6 +1645,14 @@ func layout_encounter(size: Vector2):
   story_props[1].position=camera.project_position(Vector2(size.x/2,size.y*.37),8.0)
 
 func decorate_hazard(hazard: MeshInstance3D, kind: String):
+ if kind == "tall" and mode == "story" and level == 1:
+  # Silver Dunes: an authored sand serpent rears within the dodge envelope.
+  dunes_serpent.build(hazard)
+  return
+ if kind == "low" and mode == "story" and level == 1:
+  # Silver Dunes: an authored crater pit replaces the plain cylinder.
+  dunes_crater.build(hazard)
+  return
  if kind == "tall" and mode == "story" and level == 0:
   # A narrow three-bee swarm fills the existing tall dodge envelope.
   # Keep normal proportions instead of stretching one bee into a wall.

@@ -118,6 +118,8 @@ var eclipse_rings=preload("res://scripts/eclipse_rings.gd").new()
 var eclipse_ring_visual=preload("res://scripts/visuals/eclipse_ring.gd")
 var dunes_serpent=preload("res://scripts/visuals/dunes_serpent.gd")
 var dunes_crater=preload("res://scripts/visuals/dunes_crater.gd")
+var grove_branch=preload("res://scripts/visuals/grove_branch.gd")
+var grove_ice=preload("res://scripts/visuals/grove_ice.gd")
 var star_storm=preload("res://scripts/star_storm.gd").new()
 var falling_star=preload("res://scripts/visuals/falling_star.gd")
 var guardian_aim_event="none"
@@ -1655,6 +1657,14 @@ func decorate_hazard(hazard: MeshInstance3D, kind: String):
  if kind == "low" and mode == "story" and level == 1:
   # Silver Dunes: an authored crater pit replaces the plain cylinder.
   dunes_crater.build(hazard)
+  return
+ if kind == "beam" and mode == "story" and level == 2:
+  # Cinnamon Grove: an authored swinging crystal branch spans the lane.
+  grove_branch.build(hazard)
+  return
+ if kind == "low" and mode == "story" and level == 2:
+  # Cinnamon Grove: an authored icy slide replaces the plain cylinder.
+  grove_ice.build(hazard)
   return
  if kind == "tall" and mode == "story" and level == 0:
   # A narrow three-bee swarm fills the existing tall dodge envelope.

@@ -22,8 +22,17 @@ airtime, 0.69s, in z):
   1.48s (story L5). All windows comfortably above one jump airtime.
 - Conflicts: 0 detected on all three seeds, every level/phase.
 
-Clarity: every spawned hazard carries its action cue (nocue=0
-everywhere). Cue lead time equals the full reaction window above.
+Clarity: every spawned hazard carries an action cue (nocue=0
+everywhere). That is cue PRESENCE only, not proof the cue is readable at
+the distance and size it first appears; cue legibility is unmeasured.
+Cue lead time therefore cannot be claimed to equal the reaction window.
+
+Scope limits, stated plainly: the reaction window is an UPPER BOUND on
+decide time. Spawn-to-contact is not the time a player can see or
+recognize a hazard - actual visibility depends on camera, render
+distance and cue legibility at spawn distance, none of which is
+measured here. These numbers do not establish fairness; they bound it
+from above and catch regressions.
 
 Tension (frames with a threat in the player's lane within z in [-15,0)):
 0.00-0.16. As designed this measures the skilled bot's lane exposure,
@@ -32,8 +41,9 @@ human and is recorded as data only.
 
 ## Floors asserted (regression guards)
 
-Story campaign completes (NEW JOURNEY) on both seeds; min reaction
-window >= 1.2s everywhere; zero same-lane sub-airtime conflicts; zero
+Story campaign completes (NEW JOURNEY) on both seeds and mission
+completes (RETRY RUN) before the step cap; min reaction window >= 1.2s
+everywhere; zero same-lane sub-airtime conflicts; zero
 hazards without cues. Entropy and threat ratio are printed as data, not
 floored (seed-dependent, and threat ratio tracks bot skill).
 

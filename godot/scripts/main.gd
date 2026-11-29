@@ -116,8 +116,12 @@ var guardian_aim=preload("res://scripts/guardian_aim.gd").new()
 var shadow_bolt=preload("res://scripts/visuals/shadow_bolt.gd")
 var eclipse_rings=preload("res://scripts/eclipse_rings.gd").new()
 var eclipse_ring_visual=preload("res://scripts/visuals/eclipse_ring.gd")
+var star_storm=preload("res://scripts/star_storm.gd").new()
+var falling_star=preload("res://scripts/visuals/falling_star.gd")
 var guardian_aim_event="none"
 var eclipse_ring_event="none"
+var finale=false
+var finale_stars=0
 var boss_lane = 1
 var boss: MeshInstance3D
 var boss_hits = 0
@@ -605,6 +609,9 @@ func start_level():
  guardian_aim_event="none"
  eclipse_rings.reset()
  eclipse_ring_event="none"
+ star_storm.reset()
+ finale=false
+ finale_stars=0
  boss_hits = 0
  guardian_feedback = ""
  guardian_feedback_time = 0
@@ -764,24 +771,27 @@ func _process(dt):
    show_beat(LEVEL_NAMES[level], words, choice)
    show_story_encounter(level)
  else:
-  boss_clock += dt
-  var opened = fmod(boss_clock, 4.8) >= 2.4
-  if opened and not last_open: boss_hits = 0
-  last_open = opened
-  if not opened:
-   boss_lane = int(boss_clock / 2.4) % 3
-  boss.position.x = lerpf(boss.position.x, LANES[boss_lane], minf(1, dt * 4))
-  update_guardian_art(opened)
-  spawn_time -= dt
-  # Mission ring windows replace the ordinary wave, matching the Story rule.
-  if spawn_time <= 0 and not opened and not (mode=="mission" and mission_phase==2 and eclipse_rings.is_ring_window(int(boss_clock/4.8))): spawn_wave(); spawn_time = 2.3
-  if mode=="story" and level==5:
-   # Ring windows replace the aimed bolt instead of stacking both attacks.
-   if eclipse_rings.is_ring_window(int(boss_clock/4.8)):
-    guardian_aim_event="none"
-    guardian_aim.reset()
-   else:update_guardian_aim(dt)
-  if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):update_eclipse_rings(dt)
+  if finale:
+   update_star_storm(dt)
+  else:
+   boss_clock += dt
+   var opened = fmod(boss_clock, 4.8) >= 2.4
+   if opened and not last_open: boss_hits = 0
+   last_open = opened
+   if not opened:
+    boss_lane = int(boss_clock / 2.4) % 3
+   boss.position.x = lerpf(boss.position.x, LANES[boss_lane], minf(1, dt * 4))
+   update_guardian_art(opened)
+   spawn_time -= dt
+   # Mission ring windows replace the ordinary wave, matching the Story rule.
+   if spawn_time <= 0 and not opened and not (mode=="mission" and mission_phase==2 and eclipse_rings.is_ring_window(int(boss_clock/4.8))): spawn_wave(); spawn_time = 2.3
+   if mode=="story" and level==5:
+    # Ring windows replace the aimed bolt instead of stacking both attacks.
+    if eclipse_rings.is_ring_window(int(boss_clock/4.8)):
+     guardian_aim_event="none"
+     guardian_aim.reset()
+    else:update_guardian_aim(dt)
+   if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):update_eclipse_rings(dt)
  for item in entities.duplicate():
   if not running: break
   var kind: String = item.get_meta("kind")
@@ -789,23 +799,21 @@ func _process(dt):
   var item_start: Vector3 = item.position
   if item.has_meta("sway"):
    item.position.x = LANES[int(item.get_meta("lane"))] + sin(elapsed * 2 + float(item.get_instance_id() % 9)) * 0.8
-  item.position.z += (-65 if kind == "shot" else speed) * dt
+  item.position.z += (12.5 if kind == "star" else -65 if kind == "shot" else speed) * dt
+  if kind == "star": item.position.y -= 4.0 * dt
   if kind == "shot":
    if item.position.z <= -18:
-    if ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and last_open and boss_hits < 2 and absf(item.position.x - boss.position.x) < 1.2:
+    if (not finale) and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and last_open and boss_hits < 2 and absf(item.position.x - boss.position.x) < 1.2:
      boss_hp -= 1
      boss_hits += 1
      guardian_feedback = "HIT! Guardian %d / %d" % [boss_hp,guardian_max_hp()]
      guardian_feedback_time = 0.9
      sound("coin")
      if boss_hp <= 0:
-      if mode == "mission":
-       finish_run("Mission complete! Mochi gathered, frost crossed, guardian calmed.")
-       entities.erase(item); item.queue_free()
-       return
-      finish_story()
+      entities.erase(item); item.queue_free()
+      begin_finale()
       return
-    else:
+    elif not finale:
      guardian_feedback = "Shield closed - wait for green" if not last_open else "Two hits landed - wait for green" if boss_hits >= 2 else "Missed - align with guardian"
      guardian_feedback_time = 0.9
     entities.erase(item); item.queue_free()
@@ -844,7 +852,14 @@ func _process(dt):
    score += 20
    pickup_feedback = "+20 RING CLEAR"
    pickup_feedback_time = 0.9
-  if item.position.z > 10: entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue
+  if kind == "star" and absf(item.position.z) < 1.4 and absf(item.position.x - player.position.x) < 1.3 and item.position.y < 2.0:
+   score += 10
+   finale_stars += 1
+   pickup_feedback = "+10 STARLIGHT"
+   pickup_feedback_time = 0.9
+   sound("coin")
+   entities.erase(item); item.queue_free(); continue
+  if item.position.z > 10 or (kind == "star" and item.position.y < 0.15): entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue
   if swept.get("contact",false) or (absf(item.position.z) < (2.2 if magnet_time > 0 and kind == "orb" else 1.1) and absf(item.position.x - player.position.x) < (3.4 if magnet_time > 0 and kind == "orb" else 1.0)):
    if kind == "orb" and (swept.get("contact",false) or height < 1.8):
     dew += 1
@@ -865,7 +880,7 @@ func _process(dt):
    elif kind == "shield" and (swept.get("contact",false) or height < 1.8):
     shield = true
     entities.erase(item); item.queue_free()
-   elif kind not in ["orb","ring"]:
+   elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: hurt(); entities.erase(item); item.queue_free()
  refresh_hazard_cues()
@@ -903,6 +918,35 @@ func update_eclipse_rings(dt:float):
   entities.append(hazard)
  if last_open and eclipse_ring_event=="telegraph":eclipse_ring_event="none"
 
+func begin_finale():
+ finale=true
+ finale_stars=0
+ star_storm.reset()
+ guardian_aim_event="none"
+ eclipse_ring_event="none"
+ guardian_feedback="THE SKY CLEARS - CATCH THE STARLIGHT"
+ guardian_feedback_time=2.0
+ for entry in entities.duplicate():
+  entities.erase(entry)
+  entry.queue_free()
+ jump_scored.clear()
+
+func update_star_storm(dt:float):
+ var event=star_storm.step(dt)
+ if event.event=="spawn":
+  var l=rng.randi_range(0,2)
+  var star=box(Vector3(0.5,0.5,0.5),Vector3(LANES[l]+rng.randf_range(-0.8,0.8),9.0,-25.0),Color("ffb347"))
+  falling_star.build(star)
+  star.set_meta("kind","star")
+  star.set_meta("lane",l)
+  entities.append(star)
+ if event.get("done",false):end_finale()
+
+func end_finale():
+ finale=false
+ if mode=="story":finish_story()
+ else:finish_run("Mission complete! Mochi gathered, frost crossed, guardian calmed.")
+
 func guardian_bolt_approaching() -> bool:
  for item in entities:
   if item.get_meta("guardian_aim",false) and item.position.z <= 1.1:return true
@@ -932,13 +976,16 @@ func update_hud():
  if mode == "story" and running and not unlock:
   progress_label.text = "DEW %d / 6 TO LIGHT THE LAUNCH PAD" % mini(dew,6) if level == 0 else "PATH TO %s: %d%%" % [PIECES[level].to_upper(),mini(100,int(elapsed/[24,25,26,27,28][level]*100))] if level < 5 else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
  elif mode == "mission" and running and mission_phase == 2:
-  progress_label.text = "RING COMING - READY TO JUMP" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
+  progress_label.text = "CATCH THE STARLIGHT: %d" % finale_stars if finale else "RING COMING - READY TO JUMP" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
  elif running and mode in ["easy","normal","hard","chase"]:
   progress_label.text = "GOAL COMPLETE" if run_goal else "EARN GOLD: %d / 250m + %d / 10 TREATS" % [mini(250,int(distance)),mini(10,collected)]
  elif unlock: progress_label.text = ("TIDE PEARL FOUND - CROSSING %d%%" if playable_sea_exit() else "BRIDGE CROSSING %d%%") % mini(100,int(unlock_time/5*100))
  else: progress_label.text = ""
- if mode=="story" and level==5 and running and not paused:
-  if guardian_aim_event=="warning":
+ if ((mode=="story" and level==5) or finale) and running and not paused:
+  if finale:
+   message.text="THE SKY CLEARS"
+   progress_label.text="CATCH THE STARLIGHT: %d" % finale_stars
+  elif guardian_aim_event=="warning":
    message.text="SHIELD CLOSED - DODGE THE AIM"
    progress_label.text="BOLT AIM: %s - MOVE OR JUMP" % ["LEFT","CENTER","RIGHT"][guardian_aim.target_lane]
   elif eclipse_ring_event=="telegraph":

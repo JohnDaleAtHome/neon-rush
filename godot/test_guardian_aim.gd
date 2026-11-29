@@ -29,6 +29,9 @@ func run():
  for n in range(2):
   g.fire_time=0;g.input_action(3)
   for t in range(18):g._process(1.0/60)
+ # The win opens the star-storm finale instead of ending instantly.
+ assert(g.finale)
+ for t in range(330):g._process(1.0/60)
  assert(g.action.text=="NEW JOURNEY" and g.boss==null)
  g.stop_audio();g.queue_free();await process_frame
  print("GUARDIAN_AIM_TEST_PASS pause/lock/dodge/open/reset/twohit/reunion SYNTHETIC")

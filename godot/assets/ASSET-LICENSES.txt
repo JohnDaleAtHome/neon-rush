@@ -1,0 +1,12 @@
+Bunny character by Quaternius (Ultimate Monsters), CC0.
+Source: https://poly.pizza/m/irZjWFARyl
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Bundled GLB includes authored rig and Run/Jump/Duck/Idle animation clips.
+
+Moon 01 texture and height map by Poly Haven, CC0.
+Source: https://polyhaven.com/a/moon_01
+License: https://polyhaven.com/license
+moon-normal.png is derived from its height map.
+
+Ground/side/sky/sprite PNGs: deterministic original game art.
+Sound WAVs: synthesized original game audio.

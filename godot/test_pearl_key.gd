@@ -68,5 +68,7 @@ func run():
  g.lane=g.boss_lane;g.player.position.x=g.LANES[g.lane];g.boss.position.x=g.player.position.x
  for n in range(2):
   g.fire_time=0;g.input_action(3);step(.3)
+ check(g.finale and g.running,"mission win opens the star-storm finale")
+ step(6)
  check(not g.running and "Mission complete" in g.message.text,"mission four hits completes second window")
  print("PEARL_KEY failures=",failures);quit(failures)

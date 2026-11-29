@@ -1,0 +1,111 @@
+extends SceneTree
+# Star-storm finale: after the Guardian is calmed the sky clears and stars
+# rain for a short celebration. They are catchable for bonus score, harmless
+# on a miss, and the reunion (or mission complete) arrives when the storm
+# ends. Pure engine geometry; the assertions here run against the live scene.
+func _init():call_deferred("run")
+
+func open_story_fight(g) -> void:
+ g.set_process(false);g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.start_level();g.options.sound=false;g.stop_audio()
+ for t in range(30):g._process(1.0/60)
+
+func land_hits(g, count:int) -> void:
+ for n in range(count):
+  g.fire_time=0;g.input_action(3)
+  for t in range(18):g._process(1.0/60)
+
+func next_open_window(g) -> void:
+ g.boss_clock=4.79;g._process(0.02);g.boss_clock=7.19;g._process(0.02)
+ g.lane=g.boss_lane;g.player.position.x=g.LANES[g.lane];g.boss.position.x=g.player.position.x
+
+func first_star(g):
+ for item in g.entities:
+  if item.get_meta("kind")=="star": return item
+ return null
+
+func run():
+ # Spawner unit behavior: paced spawns, clean completion, invalid input guard.
+ var storm=load("res://scripts/star_storm.gd").new()
+ assert(storm.step(-1.0).event=="invalid")
+ var spawns=0
+ var done_at=-1.0
+ for t in range(600):
+  var event=storm.step(1.0/60)
+  if event.event=="spawn": spawns+=1
+  if event.get("done",false):
+   done_at=t/60.0
+   break
+ assert(spawns>=13 and spawns<=16)
+ assert(done_at>4.9 and done_at<5.1)
+ storm.reset()
+ assert(storm.age==0.0 and storm.step(1.0/60).event=="none")
+
+ var g=load("res://scenes/main.tscn").instantiate()
+ root.add_child(g);await process_frame
+ open_story_fight(g)
+ # Window 1: two hits (cap). Window 2: the calming blow.
+ g.boss_clock=2.5;g._process(0.01);g.lane=g.boss_lane;g.player.position.x=g.LANES[g.lane];g.boss.position.x=g.player.position.x
+ land_hits(g,3)
+ assert(g.boss_hp==1 and g.boss_hits==2)
+ next_open_window(g)
+ land_hits(g,1)
+ # Finale entry: fight won but run still live; field swept; cues cleared.
+ assert(g.finale and g.running and g.boss != null)
+ assert(g.guardian_aim_event=="none" and g.eclipse_ring_event=="none")
+ assert(g.message.text=="THE SKY CLEARS" and "CATCH THE STARLIGHT" in g.progress_label.text)
+ assert(g.entities.is_empty())
+ # Stars spawn during the storm and carry the authored star visual.
+ for t in range(40):g._process(1.0/60)
+ var star=first_star(g)
+ assert(star != null)
+ assert(star.get_node("StarCore") != null and star.get_node("StarPoint") != null and star.get_node("StarTail") != null)
+ # Catch: pull a star into the runner's reach; +10 and counted.
+ var score_before=int(g.score)
+ star.position=Vector3(g.player.position.x,1.0,-0.5)
+ g._process(1.0/60)
+ assert(g.finale_stars==1 and g.score>=score_before+10 and g.score<=score_before+12)
+ assert(g.pickup_feedback=="+10 STARLIGHT")
+ # Miss: a star in another lane lands and vanishes without contact.
+ var hearts_before=g.hearts
+ var missed=null
+ for t in range(150):
+  g._process(1.0/60)
+  missed=first_star(g)
+  if missed != null and absf(missed.position.x-g.player.position.x)>1.3: break
+ if missed != null:
+  missed.position.y=0.3
+  for t in range(20):g._process(1.0/60)
+ assert(g.hearts==hearts_before)
+ # One heart left: the storm still cannot hurt; it is a celebration.
+ g.hearts=1
+ # Pause freezes the storm clock.
+ g.toggle_pause()
+ var age=g.star_storm.age
+ for t in range(120):g._process(1.0/60)
+ assert(g.star_storm.age==age and g.finale)
+ g.toggle_pause()
+ # Storm completes into the reunion card.
+ for t in range(400):g._process(1.0/60)
+ assert(not g.finale and g.action.text=="NEW JOURNEY" and g.boss==null)
+ assert(g.hearts==1)
+ g.stop_audio();g.queue_free();await process_frame
+
+ # Mission variant: the same storm closes a Mission phase 2 win.
+ g=load("res://scenes/main.tscn").instantiate()
+ root.add_child(g);await process_frame
+ g.set_process(false);g.mode="mission";g.start_level();g.options.sound=false;g.stop_audio()
+ g.mission_phase=1;g.mission_time=17.9
+ for t in range(30):g._process(1.0/60)
+ assert(g.mission_phase==2 and g.boss != null and g.boss_hp==4)
+ g.boss_clock=2.5;g._process(0.01);g.lane=g.boss_lane;g.player.position.x=g.LANES[g.lane];g.boss.position.x=g.player.position.x
+ land_hits(g,2)
+ assert(g.boss_hp==2 and g.boss_hits==2)
+ next_open_window(g)
+ land_hits(g,2)
+ assert(g.finale and g.running)
+ for t in range(400):g._process(1.0/60)
+ assert(not g.finale and not g.running)
+ assert(g.action.text=="RETRY RUN")
+ g.stop_audio();g.queue_free();await process_frame
+ print("STAR_STORM_TEST_PASS spawner/entry/visual/catch/miss/harmless/pause/reunion/mission SYNTHETIC")
+ quit()

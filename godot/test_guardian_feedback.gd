@@ -49,6 +49,9 @@ func run():
   g.fire_time = 0
   g.input_action(3)
   for tick in range(18): g._process(1.0/60)
+ # The win opens the star-storm finale instead of ending instantly.
+ assert(g.finale)
+ for tick in range(330): g._process(1.0/60)
  assert(g.action.text == "NEW JOURNEY")
  assert(g.boss == null and g.entities.is_empty() and g.gate == null)
  assert(g.jump_scored.is_empty() and g.footprints.is_empty())

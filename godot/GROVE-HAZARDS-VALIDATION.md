@@ -1,5 +1,10 @@
 # Cinnamon Grove authored hazards validation - 2026-11-30
 
+Status: INTERMEDIATE visual replacement, not final visual quality (review,
+2026-11-30: "the branch reads mostly as a small crossbar at approach
+distance"). The weekly label marks a shipped iteration, not full
+acceptance; final art quality remains open for a later polish pass.
+
 W6: the Cinnamon Grove (story level 2) hazard stand-ins are replaced with
 authored engine geometry. Level 2 spawns only beam and low kinds, so the
 plan's "swinging crystal branches and icy slides" map to those two:

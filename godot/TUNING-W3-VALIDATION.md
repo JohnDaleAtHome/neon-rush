@@ -97,3 +97,49 @@ Findings, kept separate from bot skill:
 No constants changed. Asserted floors: skilled completes zero-death
 everywhere; delayed and erratic complete everywhere. Hit counts for the
 imperfect profiles are data, not floors.
+
+## Unit 4: avoidability replay of the flagged hits
+
+Every candidate unavoidable hit from the unit-3 matrix was replayed with
+50-frame pre-hit buffers (player lane/height/slide, unlock state, and every
+threat within z in [-14, 2]). Verdicts, kept separate from bot skill:
+
+1. Mission phase-2 "low" hits (all profiles, seeds 424242/777/13): BOT
+   ARTIFACT, fixed. The bots reacted at a fixed z > -9 window, which
+   mistimes jumps at speed 14 (liftoff at z=-9 lands h=0.59 at contact,
+   under the 0.65 clear bar). Bots now react speed-scaled (z >
+   -0.45*speed). Result: skilled mission 0 hits on all 3 seeds.
+2. Story L3 hits (seed 104729 beam at step 6404, seed 555777 low at step
+   ~6318): BOT ARTIFACT, fixed. The replay shows unlock=true on every
+   buffered frame: L3's tide-pearl crossing is a PLAYABLE sea exit
+   (input_action only blocks input when `unlock and not
+   playable_sea_exit()`), but both bots idled on any unlock. The beam
+   advanced from z=-2.8 through the contact plane over 15 frames while
+   the bot watched. Bots now keep playing through playable_sea_exit().
+   Result: skilled story 0 hits on all 3 seeds; the L3 hit is gone from
+   the probe.
+3. Delayed-profile residual hits (story L1 tall once; L4 chase cluster,
+   the only deaths at 0/0/1 by seed; mission phase-1 and phase-2 lows,
+   exactly 2/seed): IMPAIRMENT SIMULATION, not impossible combinations.
+   Replays show the same mechanism each time: queued (150ms-late)
+   orb-seek or boss-follow lane moves carry the bot INTO the hazard lane
+   in the last ~1.5 z-units, and the queued jump fires one frame before
+   contact (h=0.14, under the 0.65 bar). The identical sequences are
+   cleared by the skilled and erratic profiles (0 hits everywhere), so
+   timely input avoids them. This is the intended, measured cost of
+   150ms-late control at speeds 14-16; hearts absorb it (delayed mission
+   ends with 1 heart left, 0 deaths).
+
+Post-fix matrix (60fps, 18 runs, all complete): skilled story 0 hits,
+skilled mission 0 hits, erratic 0 hits everywhere; delayed story deaths
+0/0/1 with hits only at L1 (1 tall) and L4 (chase cluster); delayed
+mission 0 deaths, 2 low hits/seed.
+
+Conclusion: no impossible combinations found. Every skilled-profile hit
+was a bot-policy defect, now fixed; every delayed-profile hit is the
+simulated impairment's expected cost, not a fairness gap. No gameplay
+constants changed; the fixes landed in the test bots only
+(test_difficulty_matrix.gd, test_difficulty_data.gd). The L4 chase
+remains the single stress point for slow reactions - worth a
+readability look in W4's clarity proxies, not a constants change on
+current evidence.

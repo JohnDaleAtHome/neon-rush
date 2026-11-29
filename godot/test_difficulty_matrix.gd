@@ -27,8 +27,8 @@ func fight_step(g, queue:Array, err_rng, profile, fire_windows):
   if (k=="ring" or item.get_meta("guardian_aim",false)) and g.height==0 and item.position.z > -8:
    acts.append(0)
   elif il==g.lane:
-   if k=="low" and g.height==0: acts.append(0)
-   elif k=="beam": acts.append(2)
+   if k=="low" and g.height==0 and item.position.z > -0.45*g.speed: acts.append(0)
+   elif k=="beam" and item.position.z > -0.45*g.speed: acts.append(2)
    elif k=="tall": dodge=(il+1)%3
  var desired=g.boss_lane
  var w=int(g.boss_clock/4.8)
@@ -60,8 +60,8 @@ func field_step(g, queue:Array, err_rng, profile):
    var il=int(item.get_meta("lane"))
    if il==target: target=(il+1)%3
    if il==g.lane:
-    if item.get_meta("kind")=="low": acts.append(0)
-    elif item.get_meta("kind")=="beam": acts.append(2)
+    if item.get_meta("kind")=="low" and item.position.z > -0.45*g.speed: acts.append(0)
+    elif item.get_meta("kind")=="beam" and item.position.z > -0.45*g.speed: acts.append(2)
  if target>=0 and target!=g.lane: acts.append(signi(target-g.lane))
  if profile=="erratic":
   var kept=[]
@@ -108,7 +108,7 @@ func play_story(g, profile, err_seed) -> Dictionary:
     if r.deaths>8: break
     g.on_action()
     last_hearts=g.hearts
-  elif not g.unlock:
+  elif not g.unlock or g.playable_sea_exit():
    if g.level==5: fight_step(g,queue,err_rng,profile,[0,3,5])
    else: field_step(g,queue,err_rng,profile)
    g._process(1.0/60)

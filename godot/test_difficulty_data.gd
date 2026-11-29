@@ -30,7 +30,7 @@ func play_story(g, data:Dictionary) -> int:
     if deaths>5: break
     g.on_action()
     last_hearts=g.hearts
-  elif not g.unlock:
+  elif not g.unlock or g.playable_sea_exit():
    if g.level==5:
     var desired=g.boss_lane
     for item in g.entities:
@@ -115,8 +115,8 @@ func run():
     if (k=="ring" or item.get_meta("guardian_aim",false)) and g.height==0 and item.position.z > -8:
      jump=true
     elif il==g.lane:
-     if k=="low" and g.height==0: jump=true
-     elif k=="beam": slide=true
+     if k=="low" and g.height==0 and item.position.z > -0.45*g.speed: jump=true
+     elif k=="beam" and item.position.z > -0.45*g.speed: slide=true
      elif k=="tall": dodge=(il+1)%3
    if jump: g.input_action(0)
    elif slide: g.input_action(2)
@@ -136,8 +136,8 @@ func run():
      var il=int(item.get_meta("lane"))
      if il==target: target=(il+1)%3
      if il==g.lane:
-      if item.get_meta("kind")=="low": g.input_action(0)
-      elif item.get_meta("kind")=="beam": g.input_action(2)
+      if item.get_meta("kind")=="low" and item.position.z > -0.45*g.speed: g.input_action(0)
+      elif item.get_meta("kind")=="beam" and item.position.z > -0.45*g.speed: g.input_action(2)
    if target>=0 and target!=g.lane: g.input_action(signi(target-g.lane))
   g._process(1.0/60)
   if g.hearts<mlast:

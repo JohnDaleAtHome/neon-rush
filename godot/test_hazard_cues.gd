@@ -19,6 +19,8 @@ func run():
    assert(absf(cue.global_rotation.z) < 0.001)
    assert(absf(cue.global_position.z - (-5.34)) < 0.001)
    assert(absf(cue.global_position.x) < 0.001)
-   assert(cue.global_position.y > hazard.global_position.y if kind == "low" else is_equal_approx(cue.global_position.y,hazard.global_position.y))
+   # Tall cues sit above the hazard body so the action word stays clear
+   # of tall authored art (review 2026-11-30: serpent occluded the word).
+   assert(cue.global_position.y > hazard.global_position.y if kind in ["low","tall"] else is_equal_approx(cue.global_position.y,hazard.global_position.y))
  print("PASS actionable upright JUMP/SLIDE/DODGE cues, including rotated low hazards and sea waves")
  quit()

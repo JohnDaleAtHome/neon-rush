@@ -1033,7 +1033,10 @@ func add_cue(hazard: Node3D, kind: String):
  label.font_size = 44
  label.pixel_size = 0.008
  label.rotation.z = -hazard.rotation.z
- label.position = hazard.basis.inverse() * Vector3(0, 0.5 if kind == "low" else 0.0, 0.66)
+ # Tall cues ride just above the envelope top so the full action word
+ # clears the hazard body in every animated pose (the dunes serpent's
+ # head reaches y 1.05; the envelope top is 1.25).
+ label.position = hazard.basis.inverse() * Vector3(0, 0.5 if kind == "low" else (1.30 if kind == "tall" else 0.0), 0.66)
  label.no_depth_test = false
  hazard.add_child(label)
  hazard.set_meta("action_cue",label)

@@ -23,3 +23,15 @@ stacked-cue near frame, matching their hazard bodies. Static frames
 cannot measure recognition speed for a human; this is a readability
 improvement, not a measured-reaction claim. test_hazard_cues.gd asserts
 the cue color per kind; full 84-suite regression green.
+
+## Cue placement fix - 2026-11-30
+
+Review found the DODGE word intersected/occluded by the dunes serpent
+body at gameplay distance. Tall-kind cues now anchor at local y 1.30,
+just above the 2.5-tall envelope top (the serpent head reaches 1.05),
+so the full action word clears tall authored art in every animated
+pose. Low cues stay at 0.5 above their pits; beam cues stay centered.
+Depth testing unchanged (a recorded contract in test_cue_scale.gd);
+test_hazard_cues.gd now asserts tall cues sit above the hazard body.
+Verified in seeded 390x844 captures at z=-9 and z=-4: DODGE fully
+clear of the serpent at both distances; no other cue hidden.

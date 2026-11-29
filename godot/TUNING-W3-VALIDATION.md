@@ -38,3 +38,21 @@ No tuning changes were needed: every measured margin clears its floor
 with room. Ring cadence/travel constants stand. Margins are bot- and
 physics-measured on the headless scene; there is still no human-fun,
 device, or deployed-web clearance.
+
+## Unit 2: playthrough-data baseline (test_difficulty_data.gd)
+
+The natural-flow bot plays the full six-level Story campaign (seed 104729,
+patient Guardian fight windows 0/3/5) and the full Mission (seed 424242,
+fight windows 0/3/4/6) while per-level clear steps, hits, deaths and
+jump-clear points are recorded. Measured baseline:
+
+- Story: zero deaths, NEW JOURNEY. Per level (60fps steps): L0 885 (dew
+  collection), L1 1803, L2 1863, L3 1923 (1 hit), L4 1983, L5 1902
+  (patient fight through ring windows 2 and 5 plus the star-storm finale;
+  40 jump points = 2 ring clears).
+- Mission: completes to RETRY RUN with 2 hearts left; 1 hit, 3826 steps.
+
+Asserts hold the regression floor: Story completion with zero deaths,
+per-level step ceilings with headroom, Mission completion with hearts
+remaining. Any future retune is validated against this dataset. Limits:
+competent-bot data only; no human-fun or device clearance.

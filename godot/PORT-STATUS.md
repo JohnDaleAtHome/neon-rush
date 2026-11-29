@@ -138,3 +138,7 @@ Calming the Guardian (Story level 5, Mission phase 2) now opens a ~5-second non-
 ## November 29: Week 3 tuning pass - margins measured, constants hold
 
 The first-pass ring cadence/travel numbers (and star-storm catch geometry) are now guarded by measurement instead of assumption: test_tuning_margins.gd plays both Guardian fights on the patient natural-flow bot and records every ring-crossing height (Story min 0.90, Mission min 1.21 vs the 0.65 line), the jump height band (0.50s), ring launch-to-arrival time (1.41s/1.21s), and the star catch window (0.22s) with read-ahead (1.88s). All clear their floors, so no constants changed; the suite holds the margins against regressions. Deterministic across repeat runs; ring_exposure, campaign and star_storm suites pass unchanged. No deployment, physical-device or human-fun clearance. See TUNING-W3-VALIDATION.md.
+
+## November 29: Week 3 unit 2 - playthrough-data baseline
+
+test_difficulty_data.gd records the seeded full-campaign dataset the difficulty pass tunes against: Story (seed 104729, patient fight) completes zero-death with per-level clear steps 885/1803/1863/1923/1983/1902 and one hit in L3; Mission (seed 424242) completes with 2 hearts left, one hit. Regression floors asserted (completion, zero-death Story, step ceilings). No tuning changes; future retunes must re-verify against this baseline. See TUNING-W3-VALIDATION.md.

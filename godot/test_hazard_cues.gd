@@ -15,6 +15,7 @@ func run():
    var cue = hazard.get_child(hazard.get_child_count()-1)
    assert(cue is Label3D)
    assert(cue.text == {"low":"JUMP","tall":"DODGE","beam":"SLIDE"}[kind])
+   assert(cue.modulate == {"low":Color("e4a35b"),"tall":Color("b84569"),"beam":Color("9eccec")}[kind])
    assert(absf(cue.global_rotation.z) < 0.001)
    assert(absf(cue.global_position.z - (-5.34)) < 0.001)
    assert(absf(cue.global_position.x) < 0.001)

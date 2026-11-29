@@ -1024,6 +1024,10 @@ func load_checkpoint():
 func add_cue(hazard: Node3D, kind: String):
  var label = Label3D.new()
  label.text = "SLIDE" if kind == "beam" else "JUMP" if kind == "low" else "DODGE"
+ # Carry the hazard body color on the action word so the required action
+ # is recognizable by color before the text is read (amber JUMP, cyan
+ # SLIDE, magenta DODGE - the same palette as the hazard bodies).
+ label.modulate = {"low": Color("e4a35b"), "beam": Color("9eccec"), "tall": Color("b84569")}.get(kind, Color.WHITE)
  label.font_size = 44
  label.pixel_size = 0.008
  label.rotation.z = -hazard.rotation.z

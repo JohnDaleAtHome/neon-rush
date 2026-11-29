@@ -154,3 +154,7 @@ All candidate unavoidable hits from the unit-3 matrix replayed with 50-frame pre
 ## November 29: Week 4 unit 1 - session proxy instrumentation
 
 test_session_proxies.gd records observable session proxies (never human-fun scores) from seeded playthroughs: hazard-kind variety entropy rises monotonically L0 0.00-0.81 to L4 1.55 bits; offered reaction windows measure 2.57s minimum for wave hazards and 1.27s for guardian aimed bolts, all above one jump airtime; zero same-lane sub-airtime conflicts and zero cue-less hazards on all seeds. Floors asserted: story and mission completion, window >= 1.2s, no conflicts, no missing cues. Scoped honestly: reaction windows are upper bounds on decide time (visibility/recognition time unmeasured), and cue presence is not proof of cue readability. See SESSION-PROXIES-VALIDATION.md.
+
+## November 30: Week 4 fix pass - action-colored hazard cues
+
+L4 chase readability inspection (seeded captures at hazard z=-38/-22/-10, speed 16): cue words legible from mid distance, but white cue text carried no action color while hazard bodies did. Cues now take the hazard palette - amber JUMP, cyan SLIDE, magenta DODGE - so the action is recognizable by color before the word is read. Player-visible readability improvement, verified in before/after captures; no claim of measured human recognition speed. test_hazard_cues.gd asserts cue color per kind; 84/84 suites green. See HAZARD-CUE-READABILITY.md.

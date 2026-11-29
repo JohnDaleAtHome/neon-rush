@@ -30,6 +30,10 @@ existing envelopes, not new mechanics; no difficulty or spawn change.
 
 ## Art improvement pass - 2026-11-30 (second pass, post-review)
 
+Status: serpent accepted as a real improvement; crater recorded as a
+reasonable intermediate, not final environment polish (review,
+2026-11-30). Weekly labels mark shipped iterations, not full acceptance.
+
 Review judged the first-pass procedural serpent intermediate quality
 ("floating magenta beads"; crater "a small pale ring") and directed
 licensed-model art instead of scaled primitives, verified at actual

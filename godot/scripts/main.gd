@@ -113,6 +113,7 @@ var shadow_gap = 20.0
 var boss_hp = 4
 var boss_clock = 0.0
 var guardian_aim=preload("res://scripts/guardian_aim.gd").new()
+var shadow_bolt=preload("res://scripts/visuals/shadow_bolt.gd")
 var guardian_aim_event="none"
 var boss_lane = 1
 var boss: MeshInstance3D
@@ -855,7 +856,7 @@ func update_guardian_aim(dt:float):
  if event.event=="launch":
   guardian_aim_event="released"
   var hazard=box(Vector3(1.4,0.8,1.2),Vector3(LANES[event.lane],0.4,-18),Color("e4a35b"))
-  decorate_hazard(hazard,"low")
+  shadow_bolt.build(hazard)
   hazard.set_meta("kind","low")
   hazard.set_meta("lane",event.lane)
   hazard.set_meta("guardian_aim",true)

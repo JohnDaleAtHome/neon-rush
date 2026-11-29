@@ -24,20 +24,29 @@ static func build(hazard: MeshInstance3D):
  bar_mesh.size=Vector3(6.8,0.55,0.55)
  bar.mesh=bar_mesh
  bar.position=Vector3(0,0.05,0)
- bar.material_override=_shade(Color("171029"),Color("3d2a6e"),1.1)
+ bar.material_override=_shade(Color("171029"),Color("3d2a6e"),0.9)
  bar.name="RingBar"
  hazard.add_child(bar)
+ # Jade inlay along the bar's top edge: a crafted fitting, not a flat slab.
+ var inlay=MeshInstance3D.new()
+ var inlay_mesh=BoxMesh.new()
+ inlay_mesh.size=Vector3(6.8,0.09,0.6)
+ inlay.mesh=inlay_mesh
+ inlay.position=Vector3(0,0.36,0)
+ inlay.material_override=_shade(Color("1d6e57"),Color("6cffb9"),1.1)
+ inlay.name="RingInlay"
+ hazard.add_child(inlay)
  # Great upright eclipse ring rising from the bar, purple like the closed shield.
  var torus=MeshInstance3D.new()
  var torus_mesh=TorusMesh.new()
  torus_mesh.inner_radius=2.3
  torus_mesh.outer_radius=2.75
- torus_mesh.ring_segments=24
- torus_mesh.rings=10
+ torus_mesh.ring_segments=40
+ torus_mesh.rings=14
  torus.mesh=torus_mesh
  torus.position=Vector3(0,2.9,0)
  torus.rotation_degrees.x=90
- torus.material_override=_shade(Color("2a1745"),Color("8a3fd6"),1.5)
+ torus.material_override=_shade(Color("2a1745"),Color("8a3fd6"),1.1)
  torus.name="RingTorus"
  hazard.add_child(torus)
  # Eclipsed moon inside the ring's upper arc: warm disc behind dark shadow.

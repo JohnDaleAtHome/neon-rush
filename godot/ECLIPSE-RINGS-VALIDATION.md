@@ -22,7 +22,10 @@ reset during ring windows and re-arms on the next ordinary window.
 emissive materials only: a low ink-dark shadow bar across all lanes (the part
 the runner jumps), a great upright purple eclipse ring matching the closed
 shield rim, an eclipsed amber moon in the upper arc, and jade end-caps marking
-the bar edges. No external art, no network resource, no paid asset.
+the bar edges. No external art, no network resource, no paid asset. Art quality note: the ring and bar read
+clearly but are still engine-primitive flatness, not final Chinese-fantasy
+art; a visual polish pass stays open for the Month 3 worlds work. A jade
+inlay strip runs along the bar's top edge.
 
 Judgment is one hit window when the ring reaches the runner: airborne (the
 ordinary low-jump height) clears for +20 RING CLEAR, otherwise exactly one
@@ -43,10 +46,22 @@ RNG, saves, other worlds and other modes are unchanged.
   cue. PASS.
 - `test_campaign.gd`'s scripted player now jumps approaching rings during the
   fight, modeling real play; the full six-level campaign still completes with
-  zero deaths. Existing guardian, HUD, cue, pickup and feedback suites all
-  PASS on the changed tree; their fights stay inside the first two windows,
-  which have no rings by design.
-- Full tree: 78/78 suites pass, including the new suite.
+  zero deaths. Coverage note: the campaign bot plays to win and finishes the
+  Story fight inside window 1, so its zero-death run never meets a ring -
+  completion is not exposure. Natural-flow exposure lives in
+  `test_ring_exposure.gd`: patient play (one shot per chosen open window,
+  unforced clocks, the real entity pipeline) crosses ring windows 2 and 5 in
+  both the Story fight (zero damage, NEW JOURNEY) and a full Mission run from
+  phase 0 through the guardian (seed 424242, both rings jumped for RING
+  CLEAR, run completed with hearts remaining). Existing guardian, HUD, cue,
+  pickup and feedback suites all PASS on the changed tree; their fights stay
+  inside the first two windows, which have no rings by design.
+- Mission design rule, same as Story: ring windows replace the ordinary
+  hazard wave in Mission phase 2 instead of stacking an all-lane jump on top
+  of random lanes. Before this rule, seeded natural playthroughs of the
+  Mission fight regularly died in ring windows; after it, a documented seed
+  completes the full Mission with both rings jumped.
+- Full tree: 79/79 suites pass, including the new suites.
 - Actual rendered frames inspected at 390x844 and 1280x720 under software
   rendering: telegraph banners read clearly, the ring/bar/moon are
   unambiguous mid-flight at both sizes with the JUMP chip riding the bar, and
@@ -55,8 +70,10 @@ RNG, saves, other worlds and other modes are unchanged.
   prior practice.
 - Software-rendered captures are not physical-device, other-browser or
   performance acceptance. Ring cadence and travel time are first-pass tuning;
-  the Week 3 difficulty pass owns data-driven retuning. Human fun/fairness
-  and the deploy decision remain open as recorded in PORT-STATUS.md.
+  the Week 3 difficulty pass owns data-driven retuning, including whether
+  ordinary Mission waves in non-ring windows crowd the fight. Human
+  fun/fairness and the deploy decision remain open as recorded in
+  PORT-STATUS.md.
 
 ## Reproduce
 
@@ -65,7 +82,8 @@ import, then:
 
 ```
 python3 godot/tools/run_tests.py --godot /path/to/godot --logs /tmp/neon-tests-rings \
-  test_eclipse_rings.gd test_guardian_aim.gd test_shadow_bolt.gd \
+  test_eclipse_rings.gd test_ring_exposure.gd test_guardian_aim.gd \
+  test_shadow_bolt.gd \
   test_guardian_pickups.gd test_guardian_feedback.gd \
   test_guardian_inflight_hud.gd test_campaign.gd test_systems.gd
 ```

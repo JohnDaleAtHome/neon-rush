@@ -773,7 +773,8 @@ func _process(dt):
   boss.position.x = lerpf(boss.position.x, LANES[boss_lane], minf(1, dt * 4))
   update_guardian_art(opened)
   spawn_time -= dt
-  if spawn_time <= 0 and not opened: spawn_wave(); spawn_time = 2.3
+  # Mission ring windows replace the ordinary wave, matching the Story rule.
+  if spawn_time <= 0 and not opened and not (mode=="mission" and mission_phase==2 and eclipse_rings.is_ring_window(int(boss_clock/4.8))): spawn_wave(); spawn_time = 2.3
   if mode=="story" and level==5:
    # Ring windows replace the aimed bolt instead of stacking both attacks.
    if eclipse_rings.is_ring_window(int(boss_clock/4.8)):

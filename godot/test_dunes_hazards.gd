@@ -27,6 +27,10 @@ func run():
    talls+=1
    assert(h.has_meta('sway'))
    assert(h.get_node_or_null('Head')!=null and h.get_node_or_null('Coil0')!=null)
+   var ap=null
+   for c in h.get_node('Head').find_children('*','AnimationPlayer',true,false):ap=c
+   assert(ap!=null,'serpent rig')
+   assert(ap.current_animation=='SnakeArmature|Snake_Idle','serpent idle anim')
    assert(h.get_meta('action_cue').text=='DODGE')
    assert(h.get_meta('action_cue').modulate==Color('b84569'))
    var b=bounds(h)
@@ -37,6 +41,7 @@ func run():
    assert(kind=='low')
    lows+=1
    assert(h.get_node_or_null('Pit')!=null and h.get_node_or_null('Lip')!=null)
+   assert(h.get_node_or_null('PitDeep1')!=null and h.get_node_or_null('RimRock0')!=null)
    assert(h.get_meta('action_cue').text=='JUMP')
    assert(h.get_meta('action_cue').modulate==Color('e4a35b'))
    var b=bounds(h)

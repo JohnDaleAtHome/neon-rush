@@ -37,9 +37,7 @@ window >= 1.2s everywhere; zero same-lane sub-airtime conflicts; zero
 hazards without cues. Entropy and threat ratio are printed as data, not
 floored (seed-dependent, and threat ratio tracks bot skill).
 
-## Open
+## Completion
 
-This suite's bot reaches mission phase 2 but does not land guardian hits
-before the 9000-step cap; the W3 matrix bot completes the same seed in
-3826 steps, so mission completion is reachable and this is a suite-bot
-gap under diagnosis, not evidence of a game defect.
+Story completes (NEW JOURNEY, 10360 steps) on both seeds; mission
+completes (RETRY RUN, 3827 steps, matching the matrix bot's 3826).

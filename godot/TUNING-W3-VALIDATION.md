@@ -56,3 +56,44 @@ Asserts hold the regression floor: Story completion with zero deaths,
 per-level step ceilings with headroom, Mission completion with hearts
 remaining. Any future retune is validated against this dataset. Limits:
 competent-bot data only; no human-fun or device clearance.
+
+## Unit 3: robustness matrix (test_difficulty_matrix.gd)
+
+Three bounded input profiles across three Story seeds (104729, 2024,
+555777) and three Mission seeds (424242, 777, 13), full playthroughs, every
+hit attributed to the hazard kind and level that dealt it.
+
+What the profiles simulate: "skilled" is a frame-perfect reaction ceiling
+(its hits flag candidate unfair or near-impossible combinations, not player
+failure). "delayed" queues every input for 9 frames (~150ms, a slow-human
+reaction bound). "erratic" drops 15% of dodge inputs from a dedicated rng
+stream that never touches gameplay randomness. What they do NOT simulate:
+human fun, frustration, learning, or strategy; they bound input
+imperfection only, and even "skilled" is a fixed-policy bot, so its hits
+are candidates for investigation, not proven game faults.
+
+Measured matrix (60fps steps; all 18 runs complete):
+
+- skilled story: NEW JOURNEY, 0 deaths, all 3 seeds. Hits: 1 in L3 on 2 of
+  3 seeds (beam once, low once).
+- skilled mission: RETRY RUN, 0 deaths. Hits: 0-3, all "low" waves in the
+  phase-2 fight.
+- delayed story: NEW JOURNEY all seeds; deaths 2/0/1, hits cluster at L4
+  (chase level, speed 16): tall/low/beam.
+- delayed mission: RETRY RUN all seeds; exactly 2 "low" fight hits each.
+- erratic story/mission: identical completions and hit profiles to
+  skilled on these seeds (its dropped inputs never coincided with a
+  needed dodge at the critical frame).
+
+Findings, kept separate from bot skill:
+1. Failure clustering under input delay sits at L4 (the speed-16 chase) -
+  the only place any profile dies.
+2. Candidate unavoidable hits (present even for the skilled ceiling):
+  story L3 (2/3 seeds) and mission phase-2 "low" waves (all profiles).
+  Both need an avoidability replay before any tuning change.
+3. Recovery works: 3 hearts absorb isolated hits everywhere; deaths only
+  appear when hits cluster (L4 under delay).
+
+No constants changed. Asserted floors: skilled completes zero-death
+everywhere; delayed and erratic complete everywhere. Hit counts for the
+imperfect profiles are data, not floors.

@@ -142,3 +142,7 @@ The first-pass ring cadence/travel numbers (and star-storm catch geometry) are n
 ## November 29: Week 3 unit 2 - playthrough-data baseline
 
 test_difficulty_data.gd records the seeded full-campaign dataset the difficulty pass tunes against: Story (seed 104729, patient fight) completes zero-death with per-level clear steps 885/1803/1863/1923/1983/1902 and one hit in L3; Mission (seed 424242) completes with 2 hearts left, one hit. Regression floors asserted (completion, zero-death Story, step ceilings). No tuning changes; future retunes must re-verify against this baseline. See TUNING-W3-VALIDATION.md.
+
+## November 29: Week 3 unit 3 - difficulty robustness matrix
+
+test_difficulty_matrix.gd runs three bounded input profiles (frame-perfect ceiling, 150ms input delay, 15% dropped dodges) across three Story and three Mission seeds with per-hit attribution. All 18 playthroughs complete. Findings: failure clustering under delay sits only at the L4 chase; candidate unavoidable hits (present even for the perfect ceiling) are story L3 on 2/3 seeds and mission phase-2 low waves; recovery absorbs isolated hits everywhere. Profiles bound input imperfection only - no human-fun claim, and no constants changed pending avoidability replay of the flagged hits. See TUNING-W3-VALIDATION.md.

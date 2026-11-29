@@ -1,0 +1,91 @@
+extends SceneTree
+# Eclipse rings: telegraph/launch cadence, pause freeze, all-lane hit window,
+# jump clear scoring, open-shield cancel, re-arm on retry, Mission wiring.
+func sweep(g):
+ for item in g.entities.duplicate():
+  if item.get_meta("kind") not in ["ring","orb"]:
+   g.entities.erase(item);item.queue_free()
+func fresh(g):
+ g.start_level();g.options.sound=false;g.stop_audio()
+ g.boss_clock=9.62;g._process(0.02)
+func _init():call_deferred("run")
+func run():
+ var g=load("res://scenes/main.tscn").instantiate()
+ root.add_child(g);await process_frame
+ g.set_process(false);g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.start_level();g.options.sound=false;g.stop_audio()
+ # The first two shield windows teach aim and dodge: no ring activity.
+ for t in range(120):
+  g._process(1.0/60);sweep(g)
+ assert(g.eclipse_ring_event=="none")
+ # Third closed window: telegraph, then launch after 1.2s.
+ fresh(g)
+ for t in range(6):
+  g._process(1.0/60);sweep(g)
+ assert(g.eclipse_ring_event=="telegraph" and g.eclipse_rings.telegraphing)
+ assert(g.message.text=="SHIELD CLOSED - ECLIPSE RING INBOUND")
+ assert(g.progress_label.text=="RING COMING - READY TO JUMP")
+ # Pause freezes the telegraph.
+ var age=g.eclipse_rings.telegraph_age
+ g.toggle_pause()
+ for t in range(120):g._process(1.0/60)
+ g.toggle_pause()
+ assert(g.eclipse_rings.telegraph_age==age and g.eclipse_rings.telegraphing)
+ for t in range(80):
+  g._process(1.0/60);sweep(g)
+ assert(g.eclipse_ring_event=="incoming")
+ var ring=null
+ for item in g.entities:
+  if item.get_meta("eclipse_ring",false):ring=item
+ assert(ring!=null and ring.get_meta("kind")=="ring" and ring.mesh==null)
+ assert(ring.has_node("RingBar") and ring.has_node("RingTorus") and ring.has_node("RingMoon") and ring.has_node("RingMoonGlow") and ring.has_node("RingCap"))
+ assert(ring.get_node("RingTorus").material_override.emission==Color("8a3fd6"))
+ assert(ring.has_meta("action_cue") and ring.get_meta("action_cue").text=="JUMP")
+ assert(g.message.text=="ECLIPSE RING - JUMP THE SHADOW BAR")
+ # Jump through it: clear, scored, no damage. It spans every lane by judgment.
+ var guard=0
+ while ring.position.z < -4.5 and guard < 300:
+  g._process(1.0/60);sweep(g);guard+=1
+ assert(guard < 300)
+ g.input_action(0)
+ for t in range(60):
+  g._process(1.0/60);sweep(g)
+ assert(g.hearts==3 and g.jump_bonus==20 and g.eclipse_ring_event=="none")
+ # Standing still: the ring hits exactly once, whatever the lane.
+ fresh(g)
+ g.lane=2;g.player.position.x=g.LANES[2]
+ for t in range(86):
+  g._process(1.0/60);sweep(g)
+ assert(g.eclipse_ring_event=="incoming")
+ for t in range(160):
+  g._process(1.0/60);sweep(g)
+ assert(g.hearts==2 and g.eclipse_ring_event=="none")
+ var still=false
+ for item in g.entities:
+  if item.get_meta("eclipse_ring",false):still=true
+ assert(not still)
+ # An opened shield cancels a pending telegraph: no surprise ring.
+ fresh(g)
+ for t in range(6):
+  g._process(1.0/60);sweep(g)
+ assert(g.eclipse_ring_event=="telegraph")
+ g.boss_clock=12.1;g._process(0.02)
+ assert(g.eclipse_ring_event=="none" and not g.eclipse_rings.telegraphing)
+ var canceled=true
+ for item in g.entities:
+  if item.get_meta("eclipse_ring",false):canceled=false
+ assert(canceled)
+ # Re-arm proof: the fresh fights above telegraphed again after earlier launches.
+ # Mission phase 2 runs the same ring phase.
+ g.mode="mission";g.start_level();g.options.sound=false;g.stop_audio()
+ g.mission_cores=6;g._process(0.016)
+ assert(g.mission_phase==1)
+ g._process(18.1)
+ assert(g.mission_phase==2 and g.boss!=null)
+ g.boss_clock=9.62;g._process(0.02)
+ for t in range(6):g._process(1.0/60)
+ assert(g.eclipse_ring_event=="telegraph")
+ g.update_hud()
+ assert(g.progress_label.text=="RING COMING - READY TO JUMP")
+ g.stop_audio();g.queue_free();await process_frame
+ print("ECLIPSE_RINGS_TEST_PASS cadence/telegraph/pause/launch/art/jumpclear/all-lane-hit/open-cancel/rearm/Mission SYNTHETIC")
+ quit()

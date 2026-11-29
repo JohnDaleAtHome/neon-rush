@@ -1,0 +1,75 @@
+extends RefCounted
+# Original engine-authored eclipse ring for the Guardian's all-lane attack.
+# Pure geometry and emissive materials; no external art, no network resource.
+# A low shadow bar spans all three lanes under a great upright eclipse ring:
+# the bar is what the runner jumps, the ring and eclipsed moon above it make
+# the attack read as the same lunar darkness as the Guardian and its bolt.
+# Visual only: the caller owns the hit window, judgment and JUMP cue.
+
+static func _shade(albedo: Color, glow: Color, energy: float) -> StandardMaterial3D:
+ var m=StandardMaterial3D.new()
+ m.albedo_color=albedo
+ m.emission_enabled=true
+ m.emission=glow
+ m.emission_energy_multiplier=energy
+ m.roughness=0.9
+ return m
+
+static func build(hazard: MeshInstance3D):
+ hazard.mesh=null
+ hazard.rotation=Vector3.ZERO
+ # Low shadow bar across every lane; the part the runner must jump.
+ var bar=MeshInstance3D.new()
+ var bar_mesh=BoxMesh.new()
+ bar_mesh.size=Vector3(6.8,0.55,0.55)
+ bar.mesh=bar_mesh
+ bar.position=Vector3(0,0.05,0)
+ bar.material_override=_shade(Color("171029"),Color("3d2a6e"),1.1)
+ bar.name="RingBar"
+ hazard.add_child(bar)
+ # Great upright eclipse ring rising from the bar, purple like the closed shield.
+ var torus=MeshInstance3D.new()
+ var torus_mesh=TorusMesh.new()
+ torus_mesh.inner_radius=2.3
+ torus_mesh.outer_radius=2.75
+ torus_mesh.ring_segments=24
+ torus_mesh.rings=10
+ torus.mesh=torus_mesh
+ torus.position=Vector3(0,2.9,0)
+ torus.rotation_degrees.x=90
+ torus.material_override=_shade(Color("2a1745"),Color("8a3fd6"),1.5)
+ torus.name="RingTorus"
+ hazard.add_child(torus)
+ # Eclipsed moon inside the ring's upper arc: warm disc behind dark shadow.
+ var glow=MeshInstance3D.new()
+ var glow_mesh=SphereMesh.new()
+ glow_mesh.radial_segments=12
+ glow_mesh.rings=6
+ glow.mesh=glow_mesh
+ glow.scale=Vector3.ONE*0.62
+ glow.position=Vector3(0.62,4.55,-0.02)
+ glow.material_override=_shade(Color("ffb347"),Color("ffb347"),2.0)
+ glow.name="RingMoonGlow"
+ hazard.add_child(glow)
+ var moon=MeshInstance3D.new()
+ var moon_mesh=SphereMesh.new()
+ moon_mesh.radial_segments=12
+ moon_mesh.rings=6
+ moon.mesh=moon_mesh
+ moon.scale=Vector3.ONE*0.58
+ moon.position=Vector3(0.72,4.62,-0.06)
+ moon.material_override=_shade(Color("120c22"),Color("241444"),0.5)
+ moon.name="RingMoon"
+ hazard.add_child(moon)
+ # Jade end-caps marking the bar's edges across the track.
+ for side in [-1,1]:
+  var cap=MeshInstance3D.new()
+  var cap_mesh=SphereMesh.new()
+  cap_mesh.radial_segments=8
+  cap_mesh.rings=4
+  cap.mesh=cap_mesh
+  cap.scale=Vector3.ONE*0.22
+  cap.position=Vector3(side*3.3,0.12,0)
+  cap.material_override=_shade(Color("1d6e57"),Color("6cffb9"),1.2)
+  cap.name="RingCap"
+  hazard.add_child(cap)

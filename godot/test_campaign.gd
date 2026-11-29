@@ -26,6 +26,9 @@ func run():
   elif not g.unlock:
    if g.level == 5:
     var desired = g.boss_lane
+    for item in g.entities:
+     if item.get_meta("kind") == "ring" and item.position.z > -8 and item.position.z < 1 and g.height == 0:
+      g.input_action(0)
     g.input_action(signi(desired - g.lane)) if desired != g.lane else g.input_action(3)
    else:
     var nearest = null

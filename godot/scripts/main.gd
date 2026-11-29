@@ -114,7 +114,10 @@ var boss_hp = 4
 var boss_clock = 0.0
 var guardian_aim=preload("res://scripts/guardian_aim.gd").new()
 var shadow_bolt=preload("res://scripts/visuals/shadow_bolt.gd")
+var eclipse_rings=preload("res://scripts/eclipse_rings.gd").new()
+var eclipse_ring_visual=preload("res://scripts/visuals/eclipse_ring.gd")
 var guardian_aim_event="none"
+var eclipse_ring_event="none"
 var boss_lane = 1
 var boss: MeshInstance3D
 var boss_hits = 0
@@ -600,6 +603,8 @@ func start_level():
  boss_clock = 0
  guardian_aim.reset()
  guardian_aim_event="none"
+ eclipse_rings.reset()
+ eclipse_ring_event="none"
  boss_hits = 0
  guardian_feedback = ""
  guardian_feedback_time = 0
@@ -769,7 +774,13 @@ func _process(dt):
   update_guardian_art(opened)
   spawn_time -= dt
   if spawn_time <= 0 and not opened: spawn_wave(); spawn_time = 2.3
-  if mode=="story" and level==5:update_guardian_aim(dt)
+  if mode=="story" and level==5:
+   # Ring windows replace the aimed bolt instead of stacking both attacks.
+   if eclipse_rings.is_ring_window(int(boss_clock/4.8)):
+    guardian_aim_event="none"
+    guardian_aim.reset()
+   else:update_guardian_aim(dt)
+  if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):update_eclipse_rings(dt)
  for item in entities.duplicate():
   if not running: break
   var kind: String = item.get_meta("kind")
@@ -822,6 +833,16 @@ func _process(dt):
    score += 20
    pickup_feedback = "+20 JUMP CLEAR"
    pickup_feedback_time = 0.9
+  if kind == "ring" and not item.get_meta("ring_judged",false) and item.position.z >= -1.1:
+   item.set_meta("ring_judged",true)
+   if eclipse_ring_event=="incoming":eclipse_ring_event="none"
+   if height < 0.65:
+    hurt()
+    entities.erase(item);item.queue_free();continue
+   jump_bonus += 20
+   score += 20
+   pickup_feedback = "+20 RING CLEAR"
+   pickup_feedback_time = 0.9
   if item.position.z > 10: entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue
   if swept.get("contact",false) or (absf(item.position.z) < (2.2 if magnet_time > 0 and kind == "orb" else 1.1) and absf(item.position.x - player.position.x) < (3.4 if magnet_time > 0 and kind == "orb" else 1.0)):
    if kind == "orb" and (swept.get("contact",false) or height < 1.8):
@@ -843,7 +864,7 @@ func _process(dt):
    elif kind == "shield" and (swept.get("contact",false) or height < 1.8):
     shield = true
     entities.erase(item); item.queue_free()
-   elif kind != "orb":
+   elif kind not in ["orb","ring"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: hurt(); entities.erase(item); item.queue_free()
  refresh_hazard_cues()
@@ -863,6 +884,23 @@ func update_guardian_aim(dt:float):
   add_cue(hazard,"low")
   entities.append(hazard)
  if last_open:guardian_aim_event="none"
+
+func update_eclipse_rings(dt:float):
+ var event=eclipse_rings.step(dt,not last_open,int(boss_clock/4.8))
+ if event.event=="telegraph":
+  eclipse_ring_event="telegraph"
+  guardian_feedback="ECLIPSE RING INBOUND - READY TO JUMP"
+  guardian_feedback_time=1.2
+ if event.event=="launch":
+  eclipse_ring_event="incoming"
+  var hazard=box(Vector3(6.8,0.8,0.9),Vector3(0,0.4,-18),Color("171029"))
+  eclipse_ring_visual.build(hazard)
+  hazard.set_meta("kind","ring")
+  hazard.set_meta("lane",1)
+  hazard.set_meta("eclipse_ring",true)
+  add_cue(hazard,"low")
+  entities.append(hazard)
+ if last_open and eclipse_ring_event=="telegraph":eclipse_ring_event="none"
 
 func guardian_bolt_approaching() -> bool:
  for item in entities:
@@ -893,7 +931,7 @@ func update_hud():
  if mode == "story" and running and not unlock:
   progress_label.text = "DEW %d / 6 TO LIGHT THE LAUNCH PAD" % mini(dew,6) if level == 0 else "PATH TO %s: %d%%" % [PIECES[level].to_upper(),mini(100,int(elapsed/[24,25,26,27,28][level]*100))] if level < 5 else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
  elif mode == "mission" and running and mission_phase == 2:
-  progress_label.text = "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
+  progress_label.text = "RING COMING - READY TO JUMP" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
  elif running and mode in ["easy","normal","hard","chase"]:
   progress_label.text = "GOAL COMPLETE" if run_goal else "EARN GOLD: %d / 250m + %d / 10 TREATS" % [mini(250,int(distance)),mini(10,collected)]
  elif unlock: progress_label.text = ("TIDE PEARL FOUND - CROSSING %d%%" if playable_sea_exit() else "BRIDGE CROSSING %d%%") % mini(100,int(unlock_time/5*100))
@@ -902,6 +940,12 @@ func update_hud():
   if guardian_aim_event=="warning":
    message.text="SHIELD CLOSED - DODGE THE AIM"
    progress_label.text="BOLT AIM: %s - MOVE OR JUMP" % ["LEFT","CENTER","RIGHT"][guardian_aim.target_lane]
+  elif eclipse_ring_event=="telegraph":
+   message.text="SHIELD CLOSED - ECLIPSE RING INBOUND"
+   progress_label.text="RING COMING - READY TO JUMP"
+  elif eclipse_ring_event=="incoming":
+   message.text="ECLIPSE RING - JUMP THE SHADOW BAR"
+   progress_label.text="JUMP WHEN THE RING REACHES YOU"
   elif guardian_aim_event=="released":
    message.text="SHIELD CLOSED - AVOID THE BOLT"
    progress_label.text="BOLT RELEASED: %s" % ["LEFT","CENTER","RIGHT"][guardian_aim.target_lane]

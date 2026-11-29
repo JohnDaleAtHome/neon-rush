@@ -135,11 +135,15 @@ skilled mission 0 hits, erratic 0 hits everywhere; delayed story deaths
 0/0/1 with hits only at L1 (1 tall) and L4 (chase cluster); delayed
 mission 0 deaths, 2 low hits/seed.
 
-Conclusion: no impossible combinations found. Every skilled-profile hit
-was a bot-policy defect, now fixed; every delayed-profile hit is the
-simulated impairment's expected cost, not a fairness gap. No gameplay
-constants changed; the fixes landed in the test bots only
+Conclusion, scoped to what was actually measured: within these 18 seeded
+runs, every skilled-profile hit was a bot-policy defect, now fixed, and
+every delayed-profile hit is the simulated impairment's expected cost.
+18 finite runs over 6 seeds do not establish that no impossible
+combination exists generally, and skilled/erratic taking identical paths
+does not prove human reaction margins are adequate - those claims need
+the W4 observable proxies, not more bot runs. No gameplay constants
+changed; the fixes landed in the test bots only
 (test_difficulty_matrix.gd, test_difficulty_data.gd). The L4 chase
-remains the single stress point for slow reactions - worth a
-readability look in W4's clarity proxies, not a constants change on
+remains the single stress point for slow reactions and stays OPEN as a
+W4 readability/clarity-proxy candidate, not a constants change on
 current evidence.

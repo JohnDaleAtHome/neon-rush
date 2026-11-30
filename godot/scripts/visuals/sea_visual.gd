@@ -76,8 +76,9 @@ func _han_street():
   for i in range(6):
    var t=_house_transform(side,i)
    for corner in [Vector2(-2.2,-2.2),Vector2(2.2,-2.2),Vector2(-2.2,2.2),Vector2(2.2,2.2)]:
-    var stilt=MeshInstance3D.new();stilt.set_meta("house_stilt",true);var sm=BoxMesh.new();sm.size=Vector3(0.3,1.5,0.3);stilt.mesh=sm
-    stilt.position=Vector3(t.origin.x+corner.x,-0.35,t.origin.z+corner.y)
+    var stilt=MeshInstance3D.new();stilt.set_meta("house_stilt",true);var sm=BoxMesh.new();sm.size=Vector3(0.32,1.5,0.32);stilt.mesh=sm
+    # Stilts run from below the waterline up past the house base so nothing reads as hovering.
+    stilt.position=Vector3(t.origin.x+corner.x,0.1,t.origin.z+corner.y)
     var stilt_mat=StandardMaterial3D.new();stilt_mat.albedo_color=Color("4a3b2c");stilt_mat.roughness=1.0;stilt.material_override=stilt_mat
     stilt.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;landscape.add_child(stilt)
  house.free()
@@ -87,16 +88,27 @@ func _house_mesh(node:Node)->MeshInstance3D:
   var found=_house_mesh(child)
   if found:return found
  return null
-func _house_transform(side:float,index:int)->Transform3D:
- var x=side*10.5;var z=-10.0-index*27.0
- # Push each house outward until it clears every recorded rock extent at its depth.
+func _conflicts(side:float,x:float,z:float)->bool:
  for ob in obstacles:
-  if signf(ob[0])==side and absf(ob[1]-z)<2.88+ob[3]+0.3:
-   var needed=absf(ob[0])+ob[2]+3.06+0.4
-   if absf(x)<needed:x=side*needed
+  if signf(ob[0])!=side:continue
+  if absf(ob[1]-z)<2.88+ob[3]+0.3 and absf(x-ob[0])<ob[2]+3.06+0.4:return true
+ return false
+func _house_transform(side:float,index:int)->Transform3D:
+ # Staggered setbacks and wide spacing keep neighbors from merging into one mass.
+ var x=side*(10.4+float(index%2)*2.4);var z=-10.0-index*32.0
+ # Prefer sliding along the street to a clear depth; only then push outward.
+ if _conflicts(side,x,z):
+  var moved=false
+  for off in [-8.0,8.0,-16.0,16.0,-24.0,24.0]:
+   if not _conflicts(side,x,z+off):z+=off;moved=true;break
+  if not moved:
+   for ob in obstacles:
+    if signf(ob[0])==side and absf(ob[1]-z)<2.88+ob[3]+0.3 and absf(x-ob[0])<ob[2]+3.06+0.4:
+     var needed=absf(ob[0])+ob[2]+3.06+0.4
+     if absf(x)<needed:x=side*needed
  var basis=Basis(Vector3.UP,side*(0.10 if index%2 else -0.06)).scaled(Vector3.ONE*0.34)
- # Water sits at y=-0.42; stilt houses rest just above the swell.
- return Transform3D(basis,Vector3(x,0.6+1.293663,z))
+ # Water sits at y=-0.42; stilt houses rest above it on visible stilts.
+ return Transform3D(basis,Vector3(x,0.75+1.293663,z))
 func _rock_material(node:Node)->void:
  if node is MeshInstance3D:
   var mat=ShaderMaterial.new();mat.shader=load("res://scripts/visuals/sea_rock.gdshader");node.material_override=mat

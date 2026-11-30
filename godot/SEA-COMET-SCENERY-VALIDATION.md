@@ -46,3 +46,20 @@ belongs to the Chinese-fantasy world." Approval trail: Vic Nov 29 15:33:15 Whats
 - Comet coherence is improved, not declared final; the celestial world's identity still
   differs from the surface worlds by design (story: the Guardian's shadow).
 - Human playability/fun unvalidated; no deployment or device clearance (standing gate).
+
+## W11 repair pass (Nov 30, review findings)
+- Sea: houses staggered in x (10.4/12.8) with 32 m z-spacing; placement is now
+  obstacle-aware AND neighbor-aware. Conflict check is true AABB overlap
+  (center distance vs summed half-extents) in both x and z; houses slide along
+  the street (+-8/16/24 m) before any outward push, fixing runaway placements
+  (x=-51, x=95) caused by ignoring x-overlap. Stilts grounded: 0.32x1.5x0.32
+  posts at y=0.1 reach the water; house base 0.75.
+- Comet: nearest plates scaled (1.0, 0.55, 0.62) and sunk to y=-1.2 (x never
+  scaled toward the lane); twelve lantern embers enlarged (r 0.24/0.30,
+  energy 3.2) and repositioned into view at y 1.0-3.0.
+- test_han_street_worlds.gd: rock/tree clearance predicate corrected to AABB
+  separation (old ray formula wrongly flagged far-from-lane rocks).
+- Frames: w11r2-l4/l5 at 390x844 and 1280x800 inspected: houses separated,
+  stilts grounded, foreground slabs reduced with route edge readable, embers
+  visible at gameplay camera. 844x390 and 360x640 recaptures pending.
+- Suites: 4 affected suites pass; full 92-suite regression runs next pass.

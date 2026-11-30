@@ -38,7 +38,10 @@ func run():
    var t=g.grove_visual._house_transform(side,k)
    for ob in g.grove_visual.obstacles:
     if signf(ob[0])!=side:continue
-    var clear_x=absf(t.origin.x)-3.06>=absf(ob[0])+ob[2]+0.2
+    # True AABB separation: the old ray formula |x|-3.06>=|ob.x|+ohx+0.2 wrongly
+    # flagged far-from-lane rocks (e.g. sea rock at x=39) even when x-ranges
+    # never overlap; compare center distances against summed half-extents.
+    var clear_x=absf(t.origin.x-ob[0])>=ob[2]+3.06+0.2
     var clear_z=absf(t.origin.z-ob[1])>=2.88+ob[3]+0.1
     check(clear_x or clear_z,'grove house %d side %s clears tree/rock' % [k,side])
  var pads=0
@@ -64,9 +67,17 @@ func run():
    var t=g.sea_visual._house_transform(side,k)
    for ob in g.sea_visual.obstacles:
     if signf(ob[0])!=side:continue
-    var clear_x=absf(t.origin.x)-3.06>=absf(ob[0])+ob[2]+0.2
+    # True AABB separation: the old ray formula |x|-3.06>=|ob.x|+ohx+0.2 wrongly
+    # flagged far-from-lane rocks (e.g. sea rock at x=39) even when x-ranges
+    # never overlap; compare center distances against summed half-extents.
+    var clear_x=absf(t.origin.x-ob[0])>=ob[2]+3.06+0.2
     var clear_z=absf(t.origin.z-ob[1])>=2.88+ob[3]+0.1
     check(clear_x or clear_z,'sea house %d side %s clears rock' % [k,side])
+   for j in range(k):
+    var prev=g.sea_visual._house_transform(side,j)
+    var gap_x=absf(t.origin.x-prev.origin.x)-6.12
+    var gap_z=absf(t.origin.z-prev.origin.z)-5.76
+    check(gap_x>=1.0 or gap_z>=1.0,'sea houses %d and %d side %s keep visual separation' % [j,k,side])
  # Comet coherence: ruined star-bridge pylons and lantern embers tie the chase home.
  g.level=4;g.apply_world(4);await process_frame
  check(g.comet_visual.active,'comet active')
@@ -78,7 +89,7 @@ func run():
    check(absf(child.position.x)>=11.0,'ruin outside the lane')
   elif child.get_meta('lantern_ember',false):
    embers+=1
-   check(absf(child.position.x)-0.21>=3.65,'ember outside the lane')
+   check(absf(child.position.x)-0.31>=3.65,'ember outside the lane')
  check(ruins==8,'eight moon ruins watch the chase')
  check(embers==12,'twelve lantern embers mark the route')
  check(not g.sea_visual.landscape.visible,'sea street hidden outside its world')

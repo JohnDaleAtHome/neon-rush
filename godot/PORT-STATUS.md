@@ -198,3 +198,7 @@ Week 8 (plan File week 8): collapsing star bridges join the Shadow Comet chase (
 - test_han_street_worlds extended; sea/comet child-count expectations updated (10->60, 27->47).
 - Full regression 92/92 via official runner; 4-size pixels inspected for both worlds.
 - Status: intermediate visual pass; human playability/fun unvalidated; Mochi art due week 12.
+
+- W11 repair (Nov 30): sea stagger/grounded-stilt placement fix (AABB overlap,
+  slide-before-push) and comet foreground slab/ember retune; intermediate art
+  label retained; acceptance pending parent review of repair frames.

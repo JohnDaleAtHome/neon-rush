@@ -12,6 +12,7 @@ func bind(main_node)->void:
   for i in range(7):
    var z=28.0-i*39.0+(7.0*sin(i*2.1) if side<0 else -14.0);var width=17.0+float((i*3)%5)*6.0
    var mesh=MeshInstance3D.new();mesh.mesh=_plate(side,z,width,i);mesh.material_override=mat;landscape.add_child(mesh)
+   if i==0:mesh.scale=Vector3(1.0,0.55,0.62);mesh.position.y=-1.2 # shrink and sink the foreground slabs so the route edge stays visible; never scale x toward the lane
  # Tilted irregular shards form a broken skyline, never above the playable lane.
  for spec in [[-26.0,-53.0,4.5,3.0], [35.0,-83.0,6.0,5.0],[-64.0,-139.0,9.0,7.0],[102.0,-193.0,13.0,9.0]]:
   var shard=load("res://assets/visuals/nature_cc0/Rock_Medium_"+str(1+landscape.get_child_count()%3)+".gltf").instantiate();landscape.add_child(shard);shard.scale=Vector3(spec[2],spec[3],spec[2]*0.6);shard.position=Vector3(spec[0],-spec[3]*0.6,spec[1]);shard.rotation=Vector3(0.13,spec[0]*0.17,signf(spec[0])*0.25);_rock_material(shard)
@@ -56,7 +57,7 @@ func _moon_ruins():
  # embers drift along the route, tying the shadow comet to the Chinese-fantasy world.
  # Lifted violet stone with a faint glow so the ruins read against the dark world.
  var stone=_shade(Color("4a4266"),Color("6b5a9e"),0.45)
- var ember=_shade(Color("ffe4b8"),Color("ffd27a"),2.2)
+ var ember=_shade(Color("ffe4b8"),Color("ffd27a"),3.2)
  for side in [-1.0,1.0]:
   for i in range(4):
    var z=-30.0-i*52.0-(10.0 if side<0 else 0.0)
@@ -68,8 +69,8 @@ func _moon_ruins():
    var lintel=MeshInstance3D.new();var lm=BoxMesh.new();lm.size=Vector3(4.4,0.7,0.9);lintel.mesh=lm;lintel.position=Vector3(0.6 if i%2 else -0.4,h+0.3,0);lintel.rotation.z=(0.10 if i%2 else -0.07);lintel.material_override=stone;lintel.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;ruin.add_child(lintel)
    var cap=MeshInstance3D.new();var km=BoxMesh.new();km.size=Vector3(5.0,0.35,1.2);cap.mesh=km;cap.position=Vector3(0.9 if i%2 else -0.7,h+0.75,0.1);cap.rotation.z=(0.16 if i%2 else -0.12);cap.material_override=stone;cap.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;ruin.add_child(cap)
   for i in range(6):
-   var ember_mesh=MeshInstance3D.new();ember_mesh.name="LanternEmber";ember_mesh.set_meta("lantern_ember",true);var es=SphereMesh.new();es.radial_segments=8;es.rings=6;es.radius=0.16+0.05*float(i%2);es.height=es.radius*2.0;ember_mesh.mesh=es
-   ember_mesh.position=Vector3(side*(8.5+float((i*5)%6)*2.2),1.2+float(i%3)*1.1,-24.0-i*34.0);ember_mesh.material_override=ember;ember_mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;landscape.add_child(ember_mesh)
+   var ember_mesh=MeshInstance3D.new();ember_mesh.name="LanternEmber";ember_mesh.set_meta("lantern_ember",true);var es=SphereMesh.new();es.radial_segments=8;es.rings=6;es.radius=0.24+0.06*float(i%2);es.height=es.radius*2.0;ember_mesh.mesh=es
+   ember_mesh.position=Vector3(side*(6.8+float((i*5)%6)*1.6),1.0+float(i%3)*1.0,-16.0-i*26.0);ember_mesh.material_override=ember;ember_mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;landscape.add_child(ember_mesh)
 func _rock_material(node:Node)->void:
  if node is MeshInstance3D:
   var mat=ShaderMaterial.new();mat.shader=load("res://scripts/visuals/comet_stone.gdshader");node.material_override=mat

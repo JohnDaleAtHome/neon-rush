@@ -35,7 +35,8 @@ func run():
   if kind=='bridge':
    assert(h.get_meta('lane')==1)
    assert(h.get_meta('collapsed')==false and h.get_meta('warned')==false)
-   assert(h.get_node_or_null('Deck/Plank')!=null and h.get_node_or_null('Deck/Stars/Star0')!=null and h.get_node_or_null('Deck/Stars/Star4')!=null and h.get_node_or_null('Deck/Rail0')!=null)
+   assert(h.get_node_or_null('Deck/Span/Plank')!=null and h.get_node_or_null('Deck/Span/Stars/Star0')!=null and h.get_node_or_null('Deck/Span/Stars/Star4')!=null and h.get_node_or_null('Deck/Span/Rail0')!=null)
+   assert(h.get_node_or_null('Gap')==null and h.get_node_or_null('Deck/Gap')!=null and not h.get_node_or_null('Deck/Gap').visible)
    assert(h.get_meta('action_cue').text=='JUMP')
    assert(h.get_meta('action_cue').modulate==Color('e4a35b'))
    var b=bounds(h)
@@ -48,12 +49,23 @@ func run():
  var h=g.box(Vector3(5.6,0.14,1.6),Vector3(0,0.07,-13.5),Color.WHITE)
  g.decorate_hazard(h,'bridge');h.set_meta('kind','bridge');h.set_meta('lane',1);h.set_meta('collapsed',false);h.set_meta('warned',false);g.entities.append(h)
  g._process(1./60)
- assert(h.get_meta('warned')==true and h.get_meta('collapsed')==false and h.get_node_or_null('Deck/Stars/Flicker')!=null,'warn before collapse')
+ assert(h.get_meta('warned')==true and h.get_meta('collapsed')==false and h.get_node_or_null('Deck/Span/Stars/Flicker')!=null,'warn before collapse')
  assert(g.hearts==3,'whole bridge is harmless')
- # The bridge drops just ahead of the runner; a grounded runner is caught.
- clear(g);g.start_level();g.spawn_time=999;g.guard=0;g.hearts=3;g.lane=0;g.player.position.x=-2.2;g.height=0;g.velocity=0;g.slide_time=0
+ # The collapse state shows the broken gap, not a bare road (checked with
+ # an airborne runner so the hazard survives the frames).
+ clear(g);g.start_level();g.spawn_time=999;g.guard=0;g.hearts=3;g.lane=0;g.player.position.x=-2.2;g.height=1.0;g.velocity=0;g.slide_time=0
  var h2=g.box(Vector3(5.6,0.14,1.6),Vector3(0,0.07,-5.9),Color.WHITE)
  g.decorate_hazard(h2,'bridge');h2.set_meta('kind','bridge');h2.set_meta('lane',1);h2.set_meta('collapsed',false);h2.set_meta('warned',false);g.entities.append(h2)
+ for i in 12: g._process(1./60)
+ assert(h2.get_meta('collapsed')==true,'bridge collapsed on approach')
+ assert(h2.get_node_or_null('Deck/Gap')!=null and h2.get_node('Deck/Gap').visible,'collapsed bridge shows the broken gap')
+ assert(h2.get_node_or_null('Deck/Gap/Void')!=null and h2.get_node_or_null('Deck/Gap/Rim0')!=null,'gap has a dark void and glowing broken rims')
+ h2.get_node('Deck/Span/Collapse')._process(0.4)
+ assert(h2.get_node('Deck/Span').position.y<-0.2,'fallen span tips below the road')
+ # A grounded runner in any lane is caught by the collapsed bridge.
+ clear(g);g.start_level();g.spawn_time=999;g.guard=0;g.hearts=3;g.lane=0;g.player.position.x=-2.2;g.height=0;g.velocity=0;g.slide_time=0
+ var h2b=g.box(Vector3(5.6,0.14,1.6),Vector3(0,0.07,-5.9),Color.WHITE)
+ g.decorate_hazard(h2b,'bridge');h2b.set_meta('kind','bridge');h2b.set_meta('lane',1);h2b.set_meta('collapsed',false);h2b.set_meta('warned',false);g.entities.append(h2b)
  for i in 30: g._process(1./60)
  assert(g.hearts==2,'collapsed bridge catches a grounded runner in any lane')
  # A timed jump clears the gap even after the collapse.

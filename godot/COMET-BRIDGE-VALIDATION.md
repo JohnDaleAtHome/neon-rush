@@ -72,3 +72,21 @@ Cue: amber JUMP at deck height, consistent with the jump action palette.
   parks the dark-theme visuals those suites assert on). With a clean user dir
   all four pass at HEAD with the W8 changes; earlier green runs predated the
   polluted options file. No coverage lost.
+
+## Follow-up (review feedback)
+
+- Collapse is now visibly legible as a broken bridge: the fallen span tips
+  below the road and a dark void plate with glowing amber broken rims shows
+  across the full width (Deck/Gap, hidden until collapse). Phone frames:
+  warn (bridge + JUMP cue mid-distance), gap (void + rims at contact
+  distance), jump (runner airborne over the broken bridge).
+- Spacing is a deterministic invariant, not just seeded evidence: one hazard
+  per 1.7s wave at z=-44, all hazards share the global speed (min 12 m/s),
+  so consecutive hazards stay >= 20.4m apart - over 4x the 2.2m contact
+  band. test_comet_fairness.gd asserts the measured min z-gap across 3
+  seeded 60s chase sims (measured 24.0m) plus the no-overlap check.
+- Full clean regression through the repo's official runner
+  (tools/run_tests.py, disposable user-data dirs): 90/90 suites passed
+  (45/45 + 23/23 + 22/22 batches, 70s cap, fresh logs). This resolves the
+  earlier light=true options pollution and the storage-warning suite's
+  isolation guard; no lost coverage.

@@ -39,22 +39,33 @@ func run():
   g._process(1./60)
   if g.hearts<3: escaped=false
  assert(escaped,'a feasible jump clears the collapsed bridge')
- # 3. No unavoidable combinations: across seeded chase runs, a collapsed
- # bridge in the contact band never coincides with a slide-only beam or a
- # dodge-only tall in the same band (a jump also clears lows, so those are
- # not unavoidable).
+ # 3. No unavoidable combinations. Deterministic spacing invariant first:
+ # hazards spawn one per wave at z=-44, waves are 1.7s apart in chase, and
+ # every hazard shares the global speed (min 12 m/s), so consecutive
+ # hazards stay >= 20.4m apart - more than 4x the 2.2m contact band, so no
+ # two hazards can ever share the band. Measured across the sim as well.
+ var min_gap=999.0
  for seed_i in 3:
   clear(g);g.mode='chase';g.start_level();g.rng.seed=104729+seed_i*7919
   for t in 3600:
    if t%40==0: g.input_action(0)
    g._process(1./60)
    if g.hearts<3: g.hearts=3;g.shadow_gap=20
+   var zs=[]
    var bridge_z=999.0
    for item in g.entities:
-    if item.get_meta('kind')=='bridge' and item.get_meta('collapsed',false) and absf(item.position.z)<2.2: bridge_z=item.position.z
+    var k=item.get_meta('kind')
+    if k in ['orb','shield','shot','star']: continue
+    zs.append(item.position.z)
+    if k=='bridge' and item.get_meta('collapsed',false) and absf(item.position.z)<2.2: bridge_z=item.position.z
+   zs.sort()
+   for zi in range(1,zs.size()):
+    min_gap=minf(min_gap,zs[zi]-zs[zi-1])
    if bridge_z<900.0:
     for item in g.entities:
      var k=item.get_meta('kind')
      assert(not (k in ['beam','tall'] and absf(item.position.z)<2.2),'no slide/dodge hazard overlaps a collapsed bridge in the contact band')
+ assert(min_gap>4.4,'deterministic hazard spacing stays above the contact band')
+ print('FAIRNESS min hazard z-gap measured %.1fm' % min_gap)
  print('FAIRNESS ok')
  quit()

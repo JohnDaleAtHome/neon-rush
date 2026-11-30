@@ -560,6 +560,15 @@ func on_action():
   return
  start_level()
 
+# W14: each story moon plays its own variation of the 46 s loop (plan week 14).
+const WORLD_MUSIC=["res://assets/music.wav","res://assets/music_dunes.wav","res://assets/music_grove.wav","res://assets/music_sea.wav","res://assets/music_comet.wav","res://assets/music_palace.wav"]
+func apply_music():
+ var path=WORLD_MUSIC[level] if mode=="story" else "res://assets/music.wav"
+ if music_player.stream==null or music_player.stream.resource_path!=path:
+  var was_playing=music_player.playing
+  music_player.stream=load(path)
+  if was_playing and options.sound: music_player.play()
+
 func start_level():
  if is_instance_valid(opening_card): opening_card.hide()
  if gate: gate.queue_free(); gate = null
@@ -650,6 +659,7 @@ func start_level():
  story_line = STORY_INTRO_LINES[level] if mode == "story" else ""
  story_line_time = 6.0 if mode == "story" else 0.0
  apply_options()
+ apply_music()
  if options.sound: music_player.play()
  update_hud()
 

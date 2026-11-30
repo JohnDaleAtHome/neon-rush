@@ -814,7 +814,9 @@ func _process(dt):
   else:
    boss_clock += dt
    var opened = fmod(boss_clock, 4.8) >= 2.4
-   if opened and not last_open: boss_hits = 0
+   if opened and not last_open:
+    boss_hits = 0
+    sound("shield_open")
    last_open = opened
    if not opened:
     boss_lane = int(boss_clock / 2.4) % 3
@@ -857,7 +859,7 @@ func _process(dt):
      boss_hits += 1
      guardian_feedback = "HIT! Guardian %d / %d" % [boss_hp,guardian_max_hp()]
      guardian_feedback_time = 0.9
-     sound("coin")
+     sound("guardian_hit")
      if boss_hp <= 0:
       entities.erase(item); item.queue_free()
       begin_finale()
@@ -906,7 +908,7 @@ func _process(dt):
    finale_stars += 1
    pickup_feedback = "+10 STARLIGHT"
    pickup_feedback_time = 0.9
-   sound("coin")
+   sound("star")
    entities.erase(item); item.queue_free(); continue
   if item.position.z > 10 or (kind == "star" and item.position.y < 0.15): entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue
   if kind == "bridge":
@@ -942,7 +944,9 @@ func _process(dt):
 
 func update_guardian_aim(dt:float):
  var event=guardian_aim.step(dt,not last_open,int(boss_clock/4.8),lane)
- if event.event=="warn":guardian_aim_event="warning"
+ if event.event=="warn":
+  guardian_aim_event="warning"
+  sound("bolt_warning")
  if event.event=="launch":
   guardian_aim_event="released"
   var hazard=box(Vector3(1.4,0.8,1.2),Vector3(LANES[event.lane],0.4,-18),Color("e4a35b"))
@@ -960,6 +964,7 @@ func update_eclipse_rings(dt:float):
   eclipse_ring_event="telegraph"
   guardian_feedback="ECLIPSE RING INBOUND - READY TO JUMP"
   guardian_feedback_time=1.2
+  sound("ring_telegraph")
  if event.event=="launch":
   eclipse_ring_event="incoming"
   var hazard=box(Vector3(6.8,0.8,0.9),Vector3(0,0.4,-18),Color("171029"))
@@ -982,6 +987,7 @@ func begin_finale():
  # and a third status line read as duplicated text in review frames.
  guardian_feedback=""
  guardian_feedback_time=0.0
+ sound("finale_start")
  for entry in entities.duplicate():
   entities.erase(entry)
   entry.queue_free()
@@ -1346,6 +1352,7 @@ func update_unlock(dt: float):
   footprints.clear()
   record_story_attempt("level complete")
   pieces.append(PIECES[level])
+  sound("piece")
   level += 1
   save_checkpoint()
   start_level()

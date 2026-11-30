@@ -40,7 +40,7 @@ var stats: Dictionary = {}
 var totals: Dictionary = {"runs":0,"distance":0,"treats":0,"seconds":0}
 var totals_loaded = false
 var totals_scope = "Tracked from this engine update"
-var options: Dictionary = {"sound": false, "light": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
+var options: Dictionary = {"sound": false, "light": false, "cbsafe": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
 var audio_players: Array[AudioStreamPlayer] = []
 var music_player: AudioStreamPlayer
 var status_label: Label
@@ -694,7 +694,7 @@ func spawn_wave():
  if kind == "beam": size.y = 0.4
  if kind == "bridge": size = Vector3(5.6, 0.14, 1.6); l = 1
  if not (mode=="story" and level==5):
-  var hazard = box(size, Vector3(LANES[l], 1.65 if kind == "beam" else size.y / 2, -44), Color("9eccec") if kind == "beam" else Color("e4a35b") if kind == "low" else Color("b84569"))
+  var hazard = box(size, Vector3(LANES[l], 1.65 if kind == "beam" else size.y / 2, -44), hazard_color(kind))
   decorate_hazard(hazard, kind)
   hazard.set_meta("kind", kind)
   hazard.set_meta("lane", l)
@@ -740,6 +740,16 @@ func hurt():
    show_beat("The silver bell rings", "Your bridge pieces are safe. Jump low hazards, dodge tall ones, slide under arches.", "RETRY CHECKPOINT")
    sound("bell")
   else: finish_run("Three hits ended this journey. Try a new route.")
+
+# W19 comfort: one palette source for hazard bodies and their action-word
+# cues. Default keeps the launch palette; the colorblind-safe set is derived
+# from Okabe-Ito (yellow / sky blue / vermillion) so the three hazard kinds
+# stay separable under the common color-vision deficiencies. The action word
+# on every hazard remains the primary cue; color is a pre-read redundancy.
+func hazard_color(kind: String) -> Color:
+ if options.get("cbsafe", false):
+  return {"low": Color("f0e442"), "beam": Color("56b4e9"), "tall": Color("d55e00"), "bridge": Color("f0e442")}.get(kind, Color.WHITE)
+ return {"low": Color("e4a35b"), "beam": Color("9eccec"), "tall": Color("b84569"), "bridge": Color("e4a35b")}.get(kind, Color.WHITE)
 
 func feel_allowed() -> bool:
  return not options.light and not reduced_motion()
@@ -1043,7 +1053,7 @@ func update_guardian_aim(dt:float):
   sound("bolt_warning")
  if event.event=="launch":
   guardian_aim_event="released"
-  var hazard=box(Vector3(1.4,0.8,1.2),Vector3(LANES[event.lane],0.4,-18),Color("e4a35b"))
+  var hazard=box(Vector3(1.4,0.8,1.2),Vector3(LANES[event.lane],0.4,-18),hazard_color("low"))
   shadow_bolt.build(hazard)
   hazard.set_meta("kind","low")
   hazard.set_meta("lane",event.lane)
@@ -1228,9 +1238,10 @@ func add_cue(hazard: Node3D, kind: String):
  var label = Label3D.new()
  label.text = "SLIDE" if kind == "beam" else "JUMP" if kind in ["low","bridge"] else "DODGE"
  # Carry the hazard body color on the action word so the required action
- # is recognizable by color before the text is read (amber JUMP, cyan
- # SLIDE, magenta DODGE - the same palette as the hazard bodies).
- label.modulate = {"low": Color("e4a35b"), "beam": Color("9eccec"), "tall": Color("b84569"), "bridge": Color("e4a35b")}.get(kind, Color.WHITE)
+ # is recognizable by color before the text is read (default amber JUMP,
+ # cyan SLIDE, magenta DODGE; Okabe-Ito set when the colorblind-safe
+ # palette option is on - the same palette as the hazard bodies).
+ label.modulate = hazard_color(kind)
  label.font_size = 44
  label.pixel_size = 0.008
  label.rotation.z = -hazard.rotation.z
@@ -1400,7 +1411,7 @@ func begin_unlock():
   for spec in [["low",0,-18.0],["beam",2,-28.0]]:
    var kind: String = spec[0]
    var size = Vector3(1.4,0.8,1.2) if kind == "low" else Vector3(1.4,0.4,1.2)
-   var hazard = box(size,Vector3(LANES[spec[1]],0.4 if kind == "low" else 1.65,spec[2]),Color("e4a35b") if kind == "low" else Color("9eccec"))
+   var hazard = box(size,Vector3(LANES[spec[1]],0.4 if kind == "low" else 1.65,spec[2]),hazard_color(kind))
    decorate_hazard(hazard,kind)
    hazard.set_meta("kind",kind)
    hazard.set_meta("lane",spec[1])
@@ -2134,7 +2145,7 @@ func open_settings():
  help.pressed.connect(func(): load("res://scripts/visuals/how_to_play.gd").open(self))
  list.add_child(help)
  storage_warning_label(list)
- for entry in [["light","Light quality"],["buttons","Movement buttons"],["large","Large controls"],["contrast","High contrast HUD"],["tap","Tap to jump"],["stars","Show moons"],["guides","Lane guides"],["compact","Compact HUD"],["banners","Story guidance"]]:
+ for entry in [["light","Light quality"],["buttons","Movement buttons"],["large","Large controls"],["contrast","High contrast HUD"],["tap","Tap to jump"],["stars","Show moons"],["guides","Lane guides"],["compact","Compact HUD"],["banners","Story guidance"],["cbsafe","Colorblind-safe hazards"]]:
   var key: String = entry[0]
   var button = CheckButton.new()
   button.text = entry[1]

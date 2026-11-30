@@ -30,7 +30,41 @@ func run():
  inspect(m)
  for name in ["Bunny_Main","Bunny_Secondary","Eye_White","Eye_Black","Nose_Pink","Mouth_Dark","Belly_Fur","Bunny_Jacket","Neon_Trim","Pendant_Glow","Neon_Magenta","Jacket_Stitch","Scarf_Navy"]:
   assert(found.has(name))
+ # W12: the concept ear-flow modifier is attached and sweeps every ear bone
+ # toward the flowing concept silhouette when the skeleton is modified.
+ var skel
+ var stack=[m]
+ while stack:
+  var n=stack.pop_back()
+  if n is Skeleton3D:skel=n
+  stack.append_array(n.get_children())
+ assert(skel!=null)
+ var flow=skel.get_node_or_null("MochiEarFlow")
+ assert(flow!=null and flow.active)
+ var ap
+ stack=[m]
+ while stack:
+  var n=stack.pop_back()
+  if n is AnimationPlayer:ap=n
+  stack.append_array(n.get_children())
+ ap.play("CharacterArmature|Idle")
+ for i in range(20):await process_frame
+ var bones=["Ear1.L","Ear2.L","Ear3.L","Ear1.R","Ear2.R","Ear3.R"]
+ var before={}
+ for bone in bones:
+  var idx=skel.find_bone(bone)
+  assert(idx>=0)
+  before[bone]=skel.get_bone_global_pose(idx).basis.y.z
+ flow._process_modification()
+ # Ear1/Ear2 move a little; Ear3 accumulates the staged sweep into a clear
+ # backward swing (basis_y.z flips well below its rest value).
+ for bone in bones:
+  var after=skel.get_bone_global_pose(skel.find_bone(bone)).basis.y.z
+  assert(after<before[bone])
+ for bone in ["Ear3.L","Ear3.R"]:
+  var after=skel.get_bone_global_pose(skel.find_bone(bone)).basis.y.z
+  assert(after<before[bone]-0.5)
  m.queue_free()
  await process_frame
- print("PASS Mochi concept-cleanup materials, finite vertices and skinning arrays")
+ print("PASS Mochi concept-cleanup materials, finite vertices, skinning arrays and ear flow")
  quit()

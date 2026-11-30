@@ -202,3 +202,9 @@ Week 8 (plan File week 8): collapsing star bridges join the Shadow Comet chase (
 - W11 repair (Nov 30): sea stagger/grounded-stilt placement fix (AABB overlap,
   slide-before-push) and comet foreground slab/ember retune; intermediate art
   label retained; accepted by parent at 390x844 and 1280x800; all four sizes captured; 92/92 regression green. Intermediate art label retained.
+
+- W12 Mochi character art (Nov 30, intermediate): runtime ear-flow modifier
+  (scripts/visuals/mochi_ear_flow.gd) sweeps the ears toward the concept's
+  flowing silhouette; face/jacket/pendant confirmed against the tracked
+  concept in rendered review. Evidence: docs/W12-MOCHI-CHARACTER-ART.md.
+  Long flowing ear volume and fur sparkle remain baked-geometry gaps.

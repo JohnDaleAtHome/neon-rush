@@ -25,7 +25,24 @@ static func create() -> Node3D:
 		return null
 	var node := packed.instantiate() as Node3D
 	_enhance(node)
+	_add_ear_flow(node)
 	return node
+
+static func _add_ear_flow(node: Node) -> void:
+	var skel := _find_skeleton(node)
+	if skel == null:
+		push_error("MochiVisual: no Skeleton3D for ear flow")
+		return
+	var flow: SkeletonModifier3D = load("res://scripts/visuals/mochi_ear_flow.gd").new()
+	flow.name = "MochiEarFlow"
+	skel.add_child(flow)
+
+static func _find_skeleton(node: Node) -> Skeleton3D:
+	if node is Skeleton3D: return node
+	for child in node.get_children():
+		var found := _find_skeleton(child)
+		if found: return found
+	return null
 
 static func _enhance(node: Node) -> void:
 	var mi := node as MeshInstance3D

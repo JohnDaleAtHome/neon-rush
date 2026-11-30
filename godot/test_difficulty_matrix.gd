@@ -26,6 +26,9 @@ func fight_step(g, queue:Array, err_rng, profile, fire_windows):
   var il=int(item.get_meta("lane"))
   if (k=="ring" or item.get_meta("guardian_aim",false)) and g.height==0 and item.position.z > -8:
    acts.append(0)
+  elif k=="bridge" and item.get_meta("collapsed") and g.height==0 and item.position.z > -0.45*g.speed:
+   # Full-width collapsed bridge: the only answer is a timed jump.
+   acts.append(0)
   elif il==g.lane:
    if k=="low" and g.height==0 and item.position.z > -0.45*g.speed: acts.append(0)
    elif k=="beam" and item.position.z > -0.45*g.speed: acts.append(2)
@@ -59,6 +62,7 @@ func field_step(g, queue:Array, err_rng, profile):
   if item.get_meta("kind") not in ["orb","shield","shot"] and item.position.z > -9 and item.position.z < 1:
    var il=int(item.get_meta("lane"))
    if il==target: target=(il+1)%3
+   if item.get_meta("kind")=="bridge" and item.get_meta("collapsed") and item.position.z > -0.45*g.speed: acts.append(0)
    if il==g.lane:
     if item.get_meta("kind")=="low" and item.position.z > -0.45*g.speed: acts.append(0)
     elif item.get_meta("kind")=="beam" and item.position.z > -0.45*g.speed: acts.append(2)

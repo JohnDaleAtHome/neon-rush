@@ -9,6 +9,10 @@ var meadow_bale_material: StandardMaterial3D
 const LANES = [-2.2, 0.0, 2.2]
 const LEVEL_NAMES = ["Neon Meadow", "Silver Dunes", "Cinnamon Grove", "Storm Sea", "Shadow Comet", "Guanghan Palace"]
 const PIECES = ["Moon Dew Vial", "Silver Lantern", "Cinnamon Blossom", "Tide Pearl", "Eclipse Key"]
+# Story voice lines shown in the HUD, quoted from STORYLINE.md: the level
+# taglines open each story level, the spoken lines close it.
+const STORY_INTRO_LINES = ["Where the journey begins.", "A desert of moonlight.", "A forest that grows upside down.", "Where the sky meets the water.", "No time to stop and look around.", "Home, at last."]
+const STORY_OUTRO_LINES = ["\"Bell's ringing louder. That way \u2014 toward the Moon.\"", "\"Her footprints. I'm on the right path.\"", "\"Kindness opens more doors than axes. Take the blossom.\"", "\"A kind word wakes a friend. A kind word calms a sea.\"", "\"You don't have to be dark alone. Have a mochi.\"", "\"You came all this way. Sit. Share this mooncake with me.\""]
 const COLORS = [Color("194b36"), Color("a49db7"), Color("745032"), Color("184b68"), Color("38253f"), Color("b18c67")]
 var mode = "story"
 var discard_pending = ""
@@ -110,6 +114,8 @@ var controls: HBoxContainer
 var current_action = ""
 var guard = 0.0
 var shadow_gap = 20.0
+var story_line = ""
+var story_line_time = 0.0
 var boss_hp = 4
 var boss_clock = 0.0
 var guardian_aim=preload("res://scripts/guardian_aim.gd").new()
@@ -122,6 +128,7 @@ var grove_branch=preload("res://scripts/visuals/grove_branch.gd")
 var grove_ice=preload("res://scripts/visuals/grove_ice.gd")
 var sea_whirlpool=preload("res://scripts/visuals/sea_whirlpool.gd")
 var sea_gate=preload("res://scripts/visuals/sea_gate.gd")
+var comet_bridge=preload("res://scripts/visuals/comet_bridge.gd")
 var star_storm=preload("res://scripts/star_storm.gd").new()
 var falling_star=preload("res://scripts/visuals/falling_star.gd")
 var guardian_aim_event="none"
@@ -630,6 +637,8 @@ func start_level():
   boss = create_guardian()
   message.text = "ECLIPSE KEY weakens the Guardian: one light breaks."
  if mode != "story": message.text = NeonHudTheme.mode_hint(mode)
+ story_line = STORY_INTRO_LINES[level] if mode == "story" else ""
+ story_line_time = 6.0 if mode == "story" else 0.0
  apply_options()
  if options.sound: music_player.play()
  update_hud()
@@ -642,14 +651,16 @@ func spawn_wave():
  if mode in ["easy", "normal", "hard"]: kind = "tall" if rng.randf() > 0.45 else "low"
  if mode == "story" and level == 1: kind = "tall" if rng.randf() > 0.5 else "low"
  if (mode == "story" and level in [2,3]) or (mode == "mission" and mission_phase == 1): kind = "beam" if rng.randf() > 0.5 else "low"
- if mode == "chase" or (mode == "story" and level == 4): kind = ["low", "tall", "beam"][rng.randi_range(0, 2)]
+ if mode == "chase" or (mode == "story" and level == 4): kind = ["low", "tall", "beam", "bridge"][rng.randi_range(0, 3)]
  var size = Vector3(1.4, 0.8, 1.2) if kind == "low" else Vector3(1.4, 2.5, 1.2)
  if kind == "beam": size.y = 0.4
+ if kind == "bridge": size = Vector3(5.6, 0.14, 1.6); l = 1
  if not (mode=="story" and level==5):
   var hazard = box(size, Vector3(LANES[l], 1.65 if kind == "beam" else size.y / 2, -44), Color("9eccec") if kind == "beam" else Color("e4a35b") if kind == "low" else Color("b84569"))
   decorate_hazard(hazard, kind)
   hazard.set_meta("kind", kind)
   hazard.set_meta("lane", l)
+  if kind == "bridge": hazard.set_meta("collapsed", false); hazard.set_meta("warned", false)
   if mode == "story" and level in [0,1,3,4] and kind == "tall": hazard.set_meta("sway", true)
   add_cue(hazard, kind)
   entities.append(hazard)
@@ -696,6 +707,7 @@ func _process(dt):
   JavaScriptBridge.eval("window.neonQA="+JSON.stringify({"mode":mode,"level":level,"lane":lane,"height":height,"running":running,"paused":paused,"unlock":unlock,"pending":pending_advance,"action":action.text,"entities":debug_entities,"boss_lane":boss_lane,"boss_open":last_open,"boss_hp":boss_hp,"message":message.text,"pieces":pieces,"hearts":hearts,"dew":dew,"stats":stats,"options":options})+";",true)
  if not running or paused: return
  elapsed += dt
+ if story_line_time > 0: story_line_time -= dt
  ground_scroll = fmod(ground_scroll + speed * dt / 25.0, 1.0)
  ground.material_override.set_shader_parameter("scroll",-ground_scroll)
  if not reduced_motion():
@@ -807,6 +819,15 @@ func _process(dt):
    item.position.x = LANES[int(item.get_meta("lane"))] + sin(elapsed * 2 + float(item.get_instance_id() % 9)) * 0.8
   item.position.z += (12.5 if kind == "star" else -65 if kind == "shot" else speed) * dt
   if kind == "star": item.position.y -= 4.0 * dt
+  if kind == "bridge" and not item.get_meta("collapsed", false):
+   # The star bridge cracks as it nears, then drops away just ahead of
+   # the runner, leaving a full-width gap that only a timed jump clears.
+   if item.position.z >= -6.0:
+    item.set_meta("collapsed", true)
+    comet_bridge.collapse(item)
+   elif item.position.z >= -14.0 and not item.get_meta("warned", false):
+    item.set_meta("warned", true)
+    comet_bridge.warn(item)
   if kind == "shot":
    if item.position.z <= -18:
     if (not finale) and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and last_open and boss_hits < 2 and absf(item.position.x - boss.position.x) < 1.2:
@@ -866,7 +887,11 @@ func _process(dt):
    sound("coin")
    entities.erase(item); item.queue_free(); continue
   if item.position.z > 10 or (kind == "star" and item.position.y < 0.15): entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue
-  if swept.get("contact",false) or (absf(item.position.z) < (2.2 if magnet_time > 0 and kind == "orb" else 1.1) and absf(item.position.x - player.position.x) < (3.4 if magnet_time > 0 and kind == "orb" else 1.0)):
+  if kind == "bridge":
+   # Full-width collapsed bridge: any lane, grounded runner is caught.
+   if item.get_meta("collapsed", false) and absf(item.position.z) < 1.1 and height < 0.65:
+    hurt(); entities.erase(item); item.queue_free()
+  elif swept.get("contact",false) or (absf(item.position.z) < (2.2 if magnet_time > 0 and kind == "orb" else 1.1) and absf(item.position.x - player.position.x) < (3.4 if magnet_time > 0 and kind == "orb" else 1.0)):
    if kind == "orb" and (swept.get("contact",false) or height < 1.8):
     dew += 1
     collected += 1
@@ -1005,7 +1030,7 @@ func update_hud():
    progress_label.text="BOLT RELEASED: %s" % ["LEFT","CENTER","RIGHT"][guardian_aim.target_lane]
   elif last_open:
    message.text="SHIELD OPEN - BOLT STILL IN FLIGHT" if guardian_bolt_approaching() else ""
- status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % magnet_time if magnet_time > 0 else "CHAIN %d / 3" % chain if chain > 0 else ""
+ status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % magnet_time if magnet_time > 0 else "CHAIN %d / 3" % chain if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
 
 func save_checkpoint():
  browser_backup("journey",{"level":level,"pieces":pieces})
@@ -1029,18 +1054,18 @@ func load_checkpoint():
 
 func add_cue(hazard: Node3D, kind: String):
  var label = Label3D.new()
- label.text = "SLIDE" if kind == "beam" else "JUMP" if kind == "low" else "DODGE"
+ label.text = "SLIDE" if kind == "beam" else "JUMP" if kind in ["low","bridge"] else "DODGE"
  # Carry the hazard body color on the action word so the required action
  # is recognizable by color before the text is read (amber JUMP, cyan
  # SLIDE, magenta DODGE - the same palette as the hazard bodies).
- label.modulate = {"low": Color("e4a35b"), "beam": Color("9eccec"), "tall": Color("b84569")}.get(kind, Color.WHITE)
+ label.modulate = {"low": Color("e4a35b"), "beam": Color("9eccec"), "tall": Color("b84569"), "bridge": Color("e4a35b")}.get(kind, Color.WHITE)
  label.font_size = 44
  label.pixel_size = 0.008
  label.rotation.z = -hazard.rotation.z
  # Tall cues ride just above the envelope top so the full action word
  # clears the hazard body in every animated pose (the dunes serpent's
  # head reaches y 1.05; the envelope top is 1.25).
- label.position = hazard.basis.inverse() * Vector3(0, 0.5 if kind == "low" else (1.30 if kind == "tall" else 0.0), 0.66)
+ label.position = hazard.basis.inverse() * Vector3(0, 0.5 if kind in ["low","bridge"] else (1.30 if kind == "tall" else 0.0), 0.66)
  label.no_depth_test = false
  hazard.add_child(label)
  hazard.set_meta("action_cue",label)
@@ -1183,6 +1208,7 @@ func begin_unlock():
  running = true
  unlock = true
  unlock_time = 0
+ if mode == "story": story_line = STORY_OUTRO_LINES[level]; story_line_time = 5.0
  panel.hide()
  apply_options()
  hud.show()
@@ -1671,6 +1697,11 @@ func decorate_hazard(hazard: MeshInstance3D, kind: String):
  if kind == "beam" and mode == "story" and level == 3:
   # Storm Sea: an authored lightning gate spans the lane.
   sea_gate.build(hazard)
+  return
+ if kind == "bridge" and (mode == "chase" or (mode == "story" and level == 4)):
+  # Shadow Comet: an authored star bridge spans the whole track and
+  # collapses as the runner reaches it.
+  comet_bridge.build(hazard)
   return
  if kind == "low" and mode == "story" and level == 3:
   # Storm Sea: an authored whirlpool replaces the wave box.

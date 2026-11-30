@@ -1,0 +1,73 @@
+extends SceneTree
+# W8: Shadow Comet collapsing star bridge hazard (story level 4 and chase
+# mode). Checks the authored full-width star-plank geometry fills its
+# envelope, keeps the JUMP cue and color, cracks (warn) then collapses on
+# approach, and enforces the new contact rule: harmless while whole, and
+# once collapsed a grounded runner in ANY lane is caught - only a timed
+# jump clears the gap.
+func _init():call_deferred('run')
+func clear(g):
+ for e in g.entities:e.queue_free()
+ g.entities.clear()
+func bounds(h):
+ # Recursive, rotation-aware: every descendant mesh's AABB corners in
+ # hazard-local space.
+ var mn=Vector3(1e9,1e9,1e9);var mx=Vector3(-1e9,-1e9,-1e9)
+ var inv=h.global_transform.affine_inverse()
+ for c in h.find_children('*','MeshInstance3D',true,false):
+  if c.mesh and not (c is Label3D):
+   var a=c.mesh.get_aabb()
+   var t=inv*c.global_transform
+   for i in range(8):
+    var corner=Vector3(a.position.x if i&1==0 else a.end.x,a.position.y if i&2==0 else a.end.y,a.position.z if i&4==0 else a.end.z)
+    var w=t*corner
+    mn=mn.min(w)
+    mx=mx.max(w)
+ return [mn,mx]
+func run():
+ var g=load('res://scenes/main.tscn').instantiate();root.add_child(g);await process_frame;g.set_process(false)
+ g.mode='story';g.level=4;g.pieces=[];g.start_level();g.rng.seed=104729
+ var kinds={}
+ for i in 60:
+  clear(g);g.spawn_wave()
+  var h=g.entities[0];var kind=h.get_meta('kind')
+  kinds[kind]=kinds.get(kind,0)+1
+  if kind=='bridge':
+   assert(h.get_meta('lane')==1)
+   assert(h.get_meta('collapsed')==false and h.get_meta('warned')==false)
+   assert(h.get_node_or_null('Deck/Plank')!=null and h.get_node_or_null('Deck/Stars/Star0')!=null and h.get_node_or_null('Deck/Stars/Star4')!=null and h.get_node_or_null('Deck/Rail0')!=null)
+   assert(h.get_meta('action_cue').text=='JUMP')
+   assert(h.get_meta('action_cue').modulate==Color('e4a35b'))
+   var b=bounds(h)
+   assert(b[0].x>=-2.85 and b[1].x<=2.85,'bridge width')
+   assert(b[0].y>=-0.15 and b[1].y<=0.15,'bridge height')
+   assert(b[0].z>=-0.81 and b[1].z<=0.81,'bridge depth')
+ assert(kinds.get('bridge',0)>0 and kinds.get('low',0)>0 and kinds.get('tall',0)>0 and kinds.get('beam',0)>0,'all chase kinds spawned')
+ # Warn flicker starts as the bridge nears, before it collapses.
+ clear(g);g.start_level();g.spawn_time=999;g.guard=0;g.hearts=3;g.lane=0;g.player.position.x=-2.2;g.height=0;g.velocity=0;g.slide_time=0
+ var h=g.box(Vector3(5.6,0.14,1.6),Vector3(0,0.07,-13.5),Color.WHITE)
+ g.decorate_hazard(h,'bridge');h.set_meta('kind','bridge');h.set_meta('lane',1);h.set_meta('collapsed',false);h.set_meta('warned',false);g.entities.append(h)
+ g._process(1./60)
+ assert(h.get_meta('warned')==true and h.get_meta('collapsed')==false and h.get_node_or_null('Deck/Stars/Flicker')!=null,'warn before collapse')
+ assert(g.hearts==3,'whole bridge is harmless')
+ # The bridge drops just ahead of the runner; a grounded runner is caught.
+ clear(g);g.start_level();g.spawn_time=999;g.guard=0;g.hearts=3;g.lane=0;g.player.position.x=-2.2;g.height=0;g.velocity=0;g.slide_time=0
+ var h2=g.box(Vector3(5.6,0.14,1.6),Vector3(0,0.07,-5.9),Color.WHITE)
+ g.decorate_hazard(h2,'bridge');h2.set_meta('kind','bridge');h2.set_meta('lane',1);h2.set_meta('collapsed',false);h2.set_meta('warned',false);g.entities.append(h2)
+ for i in 30: g._process(1./60)
+ assert(g.hearts==2,'collapsed bridge catches a grounded runner in any lane')
+ # A timed jump clears the gap even after the collapse.
+ clear(g);g.start_level();g.spawn_time=999;g.guard=0;g.hearts=3;g.lane=0;g.player.position.x=-2.2;g.height=1.0;g.velocity=0;g.slide_time=0
+ var h3=g.box(Vector3(5.6,0.14,1.6),Vector3(0,0.07,-0.05),Color.WHITE)
+ g.decorate_hazard(h3,'bridge');h3.set_meta('kind','bridge');h3.set_meta('lane',1);h3.set_meta('collapsed',true);h3.set_meta('warned',true);g.entities.append(h3)
+ g._process(1./60)
+ assert(g.hearts==3,'a timed jump clears the collapsed gap')
+ # Chase mode spawns the same bridge.
+ clear(g);g.mode='chase';g.start_level();g.rng.seed=104729
+ var chase_bridge=false
+ for i in 60:
+  clear(g);g.spawn_wave()
+  if g.entities[0].get_meta('kind')=='bridge': chase_bridge=true
+ assert(chase_bridge,'chase mode spawns bridges')
+ print('OK')
+ quit()

@@ -50,6 +50,7 @@ var audio_players: Array[AudioStreamPlayer] = []
 var music_player: AudioStreamPlayer
 var status_label: Label
 var story_back: ColorRect
+var status_back: ColorRect
 var pause_button: Button
 var menu_button: Button
 var sound_button: Button
@@ -292,6 +293,11 @@ func _ready():
  story_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
  story_back.visible = false
  root.add_child(story_back)
+ status_back = ColorRect.new()
+ status_back.color = Color(0, 0, 0, 0.45)
+ status_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ status_back.visible = false
+ root.add_child(status_back)
  message = Label.new()
  message.position = Vector2(18, 145)
  message.size = Vector2(354, 170)
@@ -1201,13 +1207,16 @@ func update_hud():
   message.position.y = base_message_y
   progress_label.position.y = base_progress_y
  # Story text gets a quiet backing so it stays readable over busy scenery.
+ # W20 fix: the status strip gets its own fitted backing and story_back
+ # covers only the message/progress lines, so one status line no longer
+ # grows a tall mostly-empty panel down to the progress strip.
+ status_back.visible = strip_h > 0.0
+ if strip_h > 0.0:
+  status_back.position = Vector2(status_label.position.x - 4.0, status_label.position.y - 4.0)
+  status_back.size = Vector2(status_label.size.x + 8.0, maxf(strip_h, strip_font.get_height(strip_fs)) + 8.0)
  var back_top = 0.0
  var back_bottom = 0.0
  var back_any = false
- if strip_h > 0.0:
-  back_top = status_label.position.y - 4.0
-  back_bottom = status_label.position.y + maxf(strip_h, strip_font.get_height(strip_fs)) + 4.0
-  back_any = true
  if message.text != "" and running:
   var msg_h2 = message.get_theme_default_font().get_multiline_string_size(message.text, HORIZONTAL_ALIGNMENT_LEFT, message.size.x, message.get_theme_font_size("font_size")).y
   back_top = minf(back_top, message.position.y - 4.0) if back_any else message.position.y - 4.0

@@ -21,6 +21,14 @@ func run():
  g.score = 150
  g.check_new_best()
  assert(g.new_best_announced and g.pickup_feedback == "NEW BEST!", "flash fires crossing the best")
+ # the status panel fits its content: the strip gets its own backing and
+ # story_back starts at the message/progress lines, not at the strip
+ g.update_hud()
+ assert(g.status_back.visible, "strip has its own fitted backing")
+ assert(g.status_back.size.y < 40.0, "strip backing hugs one line: %s" % g.status_back.size.y)
+ if g.story_back.visible:
+  var strip_bottom = g.status_back.position.y + g.status_back.size.y
+  assert(g.story_back.position.y >= strip_bottom - 1.0, "story_back starts below the strip backing: story %s strip bottom %s" % [g.story_back.position.y, strip_bottom])
  g.pickup_feedback = ""
  g.score = 200
  g.check_new_best()

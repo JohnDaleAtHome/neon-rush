@@ -16,6 +16,9 @@ The HUD already showed the best SCORE during endless runs; distance/treats/time 
 - Pixels (/downloads): mochi-w20-hud-390x844.png (enriched HUD fits at 390 width), mochi-w20-newbest-390x844.png (in-run NEW BEST flash).
 - Full regression: 100/100 (5 batches 20/19/20/21/20, logs /tmp/w20_r1..r5).
 
+## Review fixes (Dec 1, post-acceptance)
+- The status panel (story_back) spanned the status strip, message and progress lines as one rect, so a one-line flash like "NEW BEST!" grew a tall mostly-empty box down to the progress line. The strip now has its own fitted backing (status_back) and story_back covers only the message/progress lines. Covered by new assertions in test_stats_in_play.gd (strip backing hugs one line; story_back starts below the strip backing).
+
 ## Limits
 - Machine-QA only: nobody has played the feel of the flash timing (1.6s) on a device.
 - The flash shares the status channel with pickup feedback and guardian messages, so a simultaneous guardian telegraph wins the line; the completion marker still records the record.

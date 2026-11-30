@@ -1,0 +1,22 @@
+extends Node3D
+# Flicker for the lightning gate's arc: emission pulses and an occasional
+# brief dim, like a crackling charge. Visual only; the beam envelope and
+# its contact rule are untouched. Children and material are cached once
+# in _ready so the per-frame cost stays negligible.
+var _t: float = 0.0
+var _mats: Array = []
+func _ready():
+ var seen={}
+ for c in get_children():
+  if c is MeshInstance3D and c.material_override and not seen.has(c.material_override):
+   seen[c.material_override]=true
+   _mats.append(c.material_override)
+func _process(delta):
+ # Skip the work entirely while the gate is far from the player.
+ if global_position.z < -28.0:
+  return
+ _t += delta
+ var pulse = 0.75+0.25*sin(_t*23.0)+0.15*sin(_t*7.3)
+ for m in _mats:
+  m.emission_energy_multiplier = 2.2*pulse
+ visible = fmod(_t,1.7) > 0.06

@@ -201,4 +201,4 @@ Week 8 (plan File week 8): collapsing star bridges join the Shadow Comet chase (
 
 - W11 repair (Nov 30): sea stagger/grounded-stilt placement fix (AABB overlap,
   slide-before-push) and comet foreground slab/ember retune; intermediate art
-  label retained; acceptance pending parent review of repair frames.
+  label retained; accepted by parent at 390x844 and 1280x800; all four sizes captured; 92/92 regression green. Intermediate art label retained.

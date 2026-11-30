@@ -59,7 +59,11 @@ belongs to the Chinese-fantasy world." Approval trail: Vic Nov 29 15:33:15 Whats
   energy 3.2) and repositioned into view at y 1.0-3.0.
 - test_han_street_worlds.gd: rock/tree clearance predicate corrected to AABB
   separation (old ray formula wrongly flagged far-from-lane rocks).
-- Frames: w11r2-l4/l5 at 390x844 and 1280x800 inspected: houses separated,
-  stilts grounded, foreground slabs reduced with route edge readable, embers
-  visible at gameplay camera. 844x390 and 360x640 recaptures pending.
-- Suites: 4 affected suites pass; full 92-suite regression runs next pass.
+- Frames: w11r2-l4/l5 inspected at all four sizes (390x844, 1280x800, 844x390,
+  360x640): houses separated, stilts grounded, foreground slabs reduced with
+  route edge readable, embers visible at gameplay camera. One transient
+  observation: in a first 360x640 comet capture a DODGE cue label clipped the
+  left viewport edge (hazard near the edge lane); a second capture at a
+  different moment shows all cue labels fully on-screen. Cue-label clamping at
+  ultra-narrow widths is a candidate polish item, not a scenery defect.
+- Suites: full 92/92 pass via tools/run_tests.py (30+31+31, fresh logs).

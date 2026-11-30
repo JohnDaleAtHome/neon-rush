@@ -139,6 +139,7 @@ var sea_whirlpool=preload("res://scripts/visuals/sea_whirlpool.gd")
 var sea_gate=preload("res://scripts/visuals/sea_gate.gd")
 var comet_bridge=preload("res://scripts/visuals/comet_bridge.gd")
 var lantern_footprints=preload("res://scripts/visuals/lantern_footprints.gd")
+var festival_decor=preload("res://scripts/visuals/festival_decor.gd").new()
 var blossom_gate=preload("res://scripts/visuals/blossom_gate.gd")
 var star_storm=preload("res://scripts/star_storm.gd").new()
 var falling_star=preload("res://scripts/visuals/falling_star.gd")
@@ -247,6 +248,7 @@ func _ready():
  build_stars()
  meadow_visual = load("res://scripts/visuals/meadow_visual.gd").new()
  add_child(meadow_visual)
+ add_child(festival_decor)
  meadow_visual.bind(self)
  dunes_visual=load("res://scripts/visuals/dunes_visual.gd").new()
  add_child(dunes_visual)
@@ -528,7 +530,7 @@ func return_menu():
  for foot in footprints: foot.queue_free()
  footprints.clear()
  stop_audio()
- show_beat("Mochi and the Moon Bridge", "Choose a journey. STORY saves each level checkpoint; endless modes save separate local bests. DAILY is a short seeded run, the same layout all day.", "START " + display_mode(mode), true)
+ show_beat("Mochi and the Moon Bridge", "Choose a journey. STORY saves each level checkpoint; endless modes save separate local bests. DAILY is a short seeded run, the same layout all day. Lanterns burn in the Meadow for the Moon Festival.", "START " + display_mode(mode), true)
  mode_select.show()
  menu_button.hide()
  pause_button.hide()
@@ -2393,8 +2395,11 @@ func import_totals_once():
 func build_level_props(index: int):
  for p in scene_props: p.queue_free()
  scene_props.clear()
+ if festival_decor: festival_decor.clear_static()
  if index < 0 or options.light: return
- if meadow_visual and meadow_visual.build_props(self, index): return
+ if meadow_visual and meadow_visual.build_props(self, index):
+  if festival_decor: festival_decor.build(self, index)
+  return
  for i in range(30):
   var side = -1 if i % 2 == 0 else 1
   var at = Vector3(side * (5.2 + (i%3)*1.6),0.1,-i*4.5-8)

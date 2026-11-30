@@ -9,7 +9,7 @@ func run():
    assert(g.meadow_visual.active==not light)
    assert(g.meadow_visual.horizon_root.visible==not light)
    assert(g.meadow_visual.shadow.visible==not light)
-   assert(g.scene_props.is_empty() if light else g.scene_props.size()==98)
+   assert(g.scene_props.is_empty() if light else g.scene_props.size()==149) # W18: was 98 before festival dressing; +51 (30 lantern-pole pieces, 6 mooncake table, 15 osmanthus); banner stays in festival_decor.static_props
    assert(g.env_world.environment.sky.sky_material.shader.resource_path.ends_with("meadow_sky.gdshader"))
    assert(g.ground.material_override.shader.resource_path.ends_with("meadow_light_ground.gdshader" if light else "meadow_terrain.gdshader"))
    for e in g.track_edges:assert(not e.visible)

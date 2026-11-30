@@ -33,7 +33,7 @@ func run():
  assert(chip is StyleBoxFlat and chip.border_width_left==2)
  assert(chip.bg_color.a<0.8)
  for moon in g.moons:assert(moon.material_override.shader.resource_path.ends_with("meadow_moon.gdshader"))
- assert(g.scene_props.size()==98)
+ assert(g.scene_props.size()==149) # W18: was 98 before festival dressing; +51 (30 lantern-pole pieces, 6 mooncake table, 15 osmanthus); banner stays in festival_decor.static_props
  assert(g.moons[0].scale.is_equal_approx(Vector3.ONE*0.88))
  assert(g.moons[1].scale.is_equal_approx(Vector3.ONE*0.42))
  assert(g.moons[2].scale.is_equal_approx(Vector3.ONE*0.28))
@@ -99,7 +99,7 @@ func run():
  g.options.light=false
  g.apply_options()
  assert(g.meadow_visual.active)
- assert(g.scene_props.size()==98)
+ assert(g.scene_props.size()==149) # W18: was 98 before festival dressing; +51 (30 lantern-pole pieces, 6 mooncake table, 15 osmanthus); banner stays in festival_decor.static_props
  assert(g.meadow_visual.horizon_root.visible)
  g.apply_world(1)
  assert(not g.meadow_visual.active)
@@ -111,7 +111,7 @@ func run():
  assert(g.scene_props.is_empty())
  g.apply_world(0)
  assert(g.meadow_visual.active)
- assert(g.scene_props.size()==98)
+ assert(g.scene_props.size()==149) # W18: was 98 before festival dressing; +51 (30 lantern-pole pieces, 6 mooncake table, 15 osmanthus); banner stays in festival_decor.static_props
  var popup=g.popup_frame("TEST")
  NeonHudTheme.style_popup(popup)
  var frame=popup.get_parent().get_parent()

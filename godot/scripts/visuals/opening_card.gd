@@ -10,6 +10,25 @@ func _init():
   push_error("Opening illustration could not decode")
   return
  texture=ImageTexture.create_from_image(image)
+ var frame=ReferenceRect.new()
+ frame.editor_only=false
+ frame.border_color=Color("c9a24e")
+ frame.border_width=3.0
+ frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+ add_child(frame)
+ var ribbon=Label.new()
+ ribbon.name="FestivalRibbon"
+ ribbon.text="MOON FESTIVAL - lanterns lit for Chang'e"
+ ribbon.add_theme_color_override("font_color",Color("ffd98a"))
+ ribbon.add_theme_color_override("font_outline_color",Color("7a1f1a"))
+ ribbon.add_theme_constant_override("outline_size",8)
+ ribbon.add_theme_font_size_override("font_size",18)
+ ribbon.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+ ribbon.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ ribbon.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+ ribbon.offset_top=-34;ribbon.offset_bottom=-8
+ add_child(ribbon)
  hide()
 func arrange(game):
  if not visible:return

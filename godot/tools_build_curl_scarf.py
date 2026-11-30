@@ -60,8 +60,14 @@ for pi in [13,14]:
     ctr=wp.mean(axis=0)
     _,_,vt=np.linalg.svd(wp-ctr,full_matrices=False)
     laxis=vt[0]
-    if laxis[1]>0: laxis=-laxis  # length runs downward-ish toward the tip
+    neck=W[[i for i,j in enumerate(joints) if g['nodes'][j].get('name')=='Neck'][0]][:3,3]
+    # orient the length axis so s grows AWAY from the neck (neck end anchors at 0)
+    if abs((ctr+laxis)[0]-neck[0])+abs((ctr+laxis)[1]-neck[1])+abs((ctr+laxis)[2]-neck[2]) < abs((ctr-laxis)[0]-neck[0])+abs((ctr-laxis)[1]-neck[1])+abs((ctr-laxis)[2]-neck[2]):
+        pass
     s_all=(wp-ctr)@laxis
+    endA=ctr+laxis*(s_all.max()); endB=ctr+laxis*(s_all.min())
+    if np.linalg.norm(endA-neck)>np.linalg.norm(endB-neck):
+        laxis=-laxis; s_all=(wp-ctr)@laxis
     length=(s_all-s_all.min())/max(s_all.max()-s_all.min(),1e-6)
     aaxis=vt[1]
     a_all=(wp-ctr)@aaxis

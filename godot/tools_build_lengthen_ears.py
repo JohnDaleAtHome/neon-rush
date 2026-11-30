@@ -6,8 +6,8 @@
 import struct, json
 import numpy as np
 P='assets/visuals/mochi/mochi.glb'
-CHAIN_DIST=0.18
-FADE_START=0.10  # smoothstep falloff: full move inside, zero at CHAIN_DIST (v59: no spiky cutoff at ear roots)
+CHAIN_DIST=0.22
+FADE_START=0.06  # smoothstep falloff: full move inside, zero at CHAIN_DIST (v59: no spiky cutoff at ear roots)
 d=bytearray(open(P,'rb').read())
 jlen=struct.unpack('<I',bytes(d[12:16]))[0]
 g=json.loads(bytes(d[20:20+jlen]))

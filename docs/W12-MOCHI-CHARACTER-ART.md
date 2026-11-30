@@ -85,3 +85,10 @@ review." Concept reference: docs/concept-art/mochi-main-character.webp.
 - Scarf cloth volume in progress: tools_build_curl_scarf.py bakes a cross-section curl (edges lift 0.09 world) plus a length droop (0.16 world at tip) into Scarf_Navy/Scarf_Seam, computing offsets in world space via per-vert blended skinning matrices and PCA-derived length/across axes (UV axes do not match geometry). Verified numerically in the GLB (tip moves 0.16 world), but the side render still reads plank-like: the PCA length sign likely anchored the droop at the neck instead of the tip. Next: anchor s at the end nearest the neck/head joint and re-render.
 - Regression re-run and gameplay rear recaptures still pending.
 - Still intermediate art; human playability/fun unvalidated; no device performance clearance.
+
+## v60 repair pass (2026-11-30, intermediate)
+- Ear-root falloff widened (full inside 0.06, zero at 0.22) to clear the remaining root shards.
+- Scarf: droop anchored at the neck end (PCA length axis oriented away from the Neck joint); solidify pass (tools_build_solidify_scarf.py) appends underside primitives (offset 0.025 world, flipped normals, shared skinning accessors) to Scarf_Navy/Scarf_Seam; side view now shows a layered cape with a visible hem instead of a zero-thickness sheet.
+- Gameplay capture script recreated at scripts/capture_gameplay.gd (never previously committed); rear-view captures at 390x844 and 1280x800 on story level 6 (Guanghan Palace), hearts pinned, ~160 frames.
+- Full regression pending this commit; will re-run before the next report.
+- Still intermediate art; human playability/fun unvalidated; no device performance clearance.

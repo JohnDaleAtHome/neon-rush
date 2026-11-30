@@ -822,10 +822,12 @@ func _process(dt):
   if kind == "bridge" and not item.get_meta("collapsed", false):
    # The star bridge cracks as it nears, then drops away just ahead of
    # the runner, leaving a full-width gap that only a timed jump clears.
-   if item.position.z >= -6.0:
+   # Thresholds scale with speed so the warning (1.1s) and post-drop
+   # reaction window (0.45s) stay constant at any chase speed.
+   if item.position.z >= -(1.1 + 0.45*speed):
     item.set_meta("collapsed", true)
     comet_bridge.collapse(item)
-   elif item.position.z >= -14.0 and not item.get_meta("warned", false):
+   elif item.position.z >= -(1.1 + 1.1*speed) and not item.get_meta("warned", false):
     item.set_meta("warned", true)
     comet_bridge.warn(item)
   if kind == "shot":

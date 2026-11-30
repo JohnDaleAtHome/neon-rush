@@ -50,3 +50,25 @@ Cue: amber JUMP at deck height, consistent with the jump action palette.
   245fd09 as well (environment-sensitive, not a W8 regression).
 - Pixel frames pending (capture job exceeds the current run window); will
   follow with frames from the chase warn/gap sequence.
+
+## Fairness follow-up (post-review)
+
+- Speed-scaled thresholds: the chase ramps to 32 m/s, where fixed warn/collapse
+  z-thresholds left only 0.15s of post-drop reaction. Warn now fires 1.1s and
+  collapse 0.45s before the contact band at any speed (z = -(1.1 + k*speed)).
+- test_comet_fairness.gd: post-drop window >= 0.35s; measured jump airborne
+  window 0.50s covers the 0.45s design window (0.05s margin, noted); lane-only
+  avoidance FAILS in all three lanes while a feasible jump SUCCEEDS; across 3
+  seeded 60s chase runs a collapsed bridge in the contact band never overlaps
+  a slide-only beam or dodge-only tall (no unavoidable combination).
+- Pre-adjustment difficulty-matrix failures preserved: skilled story seed 2
+  died 4 times and delayed story seed 0 ended RETRY CHECKPOINT against floors
+  of NEW JOURNEY/0 deaths; after the bot learned the collapsed-bridge jump,
+  all floors hold. Bot updates do not themselves prove fairness; the timing,
+  lane-fails/jump-succeeds, and overlap checks above are the fairness evidence.
+- Environment flake root-caused: test_grove_visual, test_sea_visual,
+  test_palace_visual, and test_reference_environment failed because the shared
+  Godot user:// options.json on this sandbox persisted light=true (light mode
+  parks the dark-theme visuals those suites assert on). With a clean user dir
+  all four pass at HEAD with the W8 changes; earlier green runs predated the
+  polluted options file. No coverage lost.

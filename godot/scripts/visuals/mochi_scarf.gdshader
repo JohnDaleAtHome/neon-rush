@@ -5,6 +5,8 @@ void vertex(){
  float trail=UV.x*UV.x;
  VERTEX.z+=sin(TIME*3.6+UV.x*5.0)*0.0007*trail;
  VERTEX.x+=cos(TIME*2.4+UV.x*4.0)*0.00025*trail;
+ VERTEX.z+=UV.y*UV.y*0.0038;
+ VERTEX.y-=UV.y*UV.y*0.0016;
 }
 void fragment(){
  float stitch=step(0.75,fract(UV.x*24.0))*step(0.88,UV.y);

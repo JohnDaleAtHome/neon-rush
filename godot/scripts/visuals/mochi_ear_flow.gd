@@ -5,8 +5,8 @@ extends SkeletonModifier3D
 ## swept offset. Angles are radians about the rig X axis (model faces +Z, so a
 ## positive rotation tips the ear toward -Z in this rig, behind the head).
 const EAR_SWEEP := {
-	"Ear1.L": 0.55, "Ear2.L": 0.68, "Ear3.L": 0.82,
-	"Ear1.R": 0.55, "Ear2.R": 0.68, "Ear3.R": 0.82,
+	"Ear1.L": 0.75, "Ear2.L": 0.92, "Ear3.L": 1.10,
+	"Ear1.R": 0.75, "Ear2.R": 0.92, "Ear3.R": 1.10,
 }
 func _process_modification() -> void:
 	var skel := get_skeleton()

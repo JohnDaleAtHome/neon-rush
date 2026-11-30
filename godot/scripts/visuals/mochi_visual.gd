@@ -89,10 +89,13 @@ static func _enhance(node: Node) -> void:
 					cloth.set_shader_parameter("badge_texture",load("res://assets/visuals/mochi/mochi_jacket_badge.png"))
 					mi.set_surface_override_material(i, cloth)
 				"Scarf_Navy", "Scarf_Seam":
-					var scarf := ShaderMaterial.new()
-					scarf.shader = load("res://scripts/visuals/mochi_scarf.gdshader")
-					scarf.set_shader_parameter("seam",String(m.resource_name)=="Scarf_Seam")
-					mi.set_surface_override_material(i,scarf)
+					# v56: scarf read as a flat dark ribbon with a cyan edge in renders; removed
+					# (parent W12 repair option) pending a proper cloth volume.
+					var gone := StandardMaterial3D.new()
+					gone.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+					gone.albedo_color = Color(0,0,0,0)
+					gone.no_depth_test = true
+					mi.set_surface_override_material(i,gone)
 				"Eye_White":
 					# cyan glow; gold unlock still recolors albedo via apply_bunny_tint
 					m.vertex_color_use_as_albedo = true
@@ -105,7 +108,7 @@ static func _enhance(node: Node) -> void:
 				"Neon_Trim":
 					m.emission_enabled = true
 					m.emission = Color(0.13, 0.9, 1.0)
-					m.emission_energy_multiplier = 1.3
+					m.emission_energy_multiplier = 0.7  # v56: tame stripe glow artifact at lapel
 				"Pendant_Glow":
 					m.emission_enabled = true
 					m.albedo_color = Color(0.23, 0.78, 0.54)

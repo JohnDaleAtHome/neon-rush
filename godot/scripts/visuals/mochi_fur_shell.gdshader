@@ -14,7 +14,7 @@ void fragment(){
  vec3 p=vec3(local_point.x+local_point.z*0.12,local_point.y-local_point.z*0.35,local_point.z)*vec3(24000.0,24000.0,2400.0);
  float fibers=hash(floor(p));
  ALPHA=fibers;
- ALPHA_SCISSOR_THRESHOLD=0.50+layer*0.11;
+ ALPHA_SCISSOR_THRESHOLD=0.62+layer*0.08;
  ALBEDO=vec3(0.83,0.89,0.96);
  ROUGHNESS=0.95;
  RIM=0.14;

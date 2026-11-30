@@ -19,7 +19,7 @@ func run():
  g.mode="story";g.level=1;g.start_level();g.apply_world(1);await process_frame
  var d=g.dunes_visual
  assert(d.active and d.landscape.visible)
- assert(d.landscape.get_child_count()==12)
+ assert(d.landscape.get_child_count()==14) # W10: two batched Han-street blocks join the baseline scenery
  var ejecta=d.landscape.get_node("DuneEjecta")
  assert(ejecta.mesh.get_surface_count()==1)
  assert(ejecta.material_override.get_shader_parameter("is_rock"))

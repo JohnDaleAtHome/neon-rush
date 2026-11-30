@@ -181,3 +181,11 @@ Week 8 (plan File week 8): collapsing star bridges join the Shadow Comet chase (
 - Story quotes clipped at the right screen edge; status strip now wraps and restacks the
   message/progress labels below it. Suite asserts fit and non-overlap; frames l3-wrap/l4-wrap
   inspected. Regression 91/91.
+
+## W10 Han-street worlds (week of Feb 2, plan week 10) - committed
+- Batched CC BY-SA Han houses reach the Silver Dunes (8/side) and Cinnamon Grove (6/side, ground
+  pads), outside the lane and omitted in Light mode. Footprint contrast polish (W9 carry-over).
+  Compact-layout HUD restack fix after 844x390 pixels showed an intro/hint collision.
+- test_han_street_worlds.gd added; child-count expectations updated (12->14, 66->80).
+- Full regression 92/92 via official runner; 4-size pixels inspected for both worlds.
+- Status: intermediate visual pass; human playability/fun unvalidated; final art due weeks 11-12.

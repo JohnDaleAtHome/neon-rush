@@ -69,6 +69,7 @@ func bind(main_node)->void:
  var gravel=ShaderMaterial.new();gravel.shader=load("res://scripts/visuals/dunes_sand.gdshader");gravel.set_shader_parameter("sand_texture",load("res://assets/textures/dunes_ripple_sand.jpg"));gravel.set_shader_parameter("is_rock",true)
  ejecta.material_override=gravel;landscape.add_child(ejecta)
  _desert_architecture()
+ _han_street()
  landscape.visible=false
  light_landscape.name="DunesLight";add_child(light_landscape)
  light_tower=landscape.get_node("DesertPagoda").duplicate();light_landscape.add_child(light_tower)
@@ -146,6 +147,29 @@ func _pebble(st:SurfaceTool,at:Transform3D,index:int)->void:
    var normal=(c-a).cross(b-a).normalized()
    for v in [a,b,c]:st.set_normal(normal);st.add_vertex(v)
 
+func _han_street():
+ # W10: the approved Han-street look reaches the dunes - batched authored houses
+ # recede along both sides, grounded on the dune surface, outside the lane.
+ var house=load("res://assets/visuals/han_house_ccbysa/house.glb").instantiate()
+ var house_mesh=_house_mesh(house)
+ for side in [-1.0,1.0]:
+  var block=MultiMeshInstance3D.new();block.name="HanStreet"
+  var mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=house_mesh.mesh;mm.instance_count=8
+  for i in range(8):mm.set_instance_transform(i,_house_transform(side,i))
+  block.set_meta("street_side",side);block.multimesh=mm;block.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  var mat=house_mesh.mesh.surface_get_material(0).duplicate();mat.cull_mode=BaseMaterial3D.CULL_BACK
+  block.material_override=mat;landscape.add_child(block)
+ house.free()
+func _house_mesh(node:Node)->MeshInstance3D:
+ if node is MeshInstance3D:return node
+ for child in node.get_children():
+  var found=_house_mesh(child)
+  if found:return found
+ return null
+func _house_transform(side:float,index:int)->Transform3D:
+ var x=side*9.0;var z=6.0-index*15.1
+ var basis=Basis(Vector3.UP,side*(0.10 if index%2 else -0.06)).scaled(Vector3.ONE*0.34)
+ return Transform3D(basis,Vector3(x,height(x,z)+1.293663,z))
 func _desert_architecture():
  var tower=load("res://assets/visuals/chinese_pagoda_cc0/pagoda.glb").instantiate();tower.name="DesertPagoda";landscape.add_child(tower);tower.position=Vector3(-25.0,height(-25,-75),-75);tower.scale=Vector3.ONE*0.72;tower.rotation.y=0.35
  var footing=MeshInstance3D.new();var box=BoxMesh.new();box.size=Vector3(16,0.8,16);footing.mesh=box;footing.position=Vector3(0,-0.3,0);var mat=StandardMaterial3D.new();mat.albedo_color=Color("8b7957");mat.roughness=1.0;footing.material_override=mat;tower.add_child(footing)

@@ -16,13 +16,14 @@ static func _shade(albedo: Color, glow: Color, energy: float) -> StandardMateria
 static func build(foot: MeshInstance3D):
  foot.mesh=null
  foot.rotation=Vector3.ZERO
- var glow_mat=_shade(Color("ffe9c4"),Color("ffcf7a"),1.8)
+ # W10 polish: brighter and slightly larger so the prints read against bright sand.
+ var glow_mat=_shade(Color("ffe9c4"),Color("ffcf7a"),2.6)
  var pad=MeshInstance3D.new()
  var pm=SphereMesh.new()
  pm.radial_segments=8
  pm.rings=4
- pm.radius=0.09
- pm.height=0.18
+ pm.radius=0.11
+ pm.height=0.22
  pad.mesh=pm
  pad.scale=Vector3(1.0,0.25,1.3)
  pad.position=Vector3(0,0.01,0.05)
@@ -34,11 +35,11 @@ static func build(foot: MeshInstance3D):
   var tm=SphereMesh.new()
   tm.radial_segments=6
   tm.rings=3
-  tm.radius=0.035
-  tm.height=0.07
+  tm.radius=0.045
+  tm.height=0.09
   toe.mesh=tm
   toe.scale=Vector3(1.0,0.35,1.0)
-  toe.position=Vector3((i-1)*0.06,0.01,-0.09)
+  toe.position=Vector3((i-1)*0.075,0.01,-0.115)
   toe.material_override=glow_mat
   toe.name="Toe%d" % i
   foot.add_child(toe)

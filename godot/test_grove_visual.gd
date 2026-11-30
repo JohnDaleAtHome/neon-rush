@@ -7,7 +7,7 @@ func run():
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
  g.mode="story";g.level=2;g.running=true;g.apply_world(2);g.apply_options()
  check(g.grove_visual.active,"grove active")
- check(g.grove_visual.landscape.get_child_count()==66,"baseline scenery plus pavilion/batched walls/base")
+ check(g.grove_visual.landscape.get_child_count()==80,"baseline scenery plus pavilion/batched walls/base; W10: two Han-street blocks and twelve ground pads")
  check(not g.scenery.visible,"options do not restore lollipop scenery")
  check(g.ground.material_override.shader.resource_path.ends_with("grove_ground.gdshader"),"path material")
  for p in g.scene_props:check(not p.visible,"old props hidden")

@@ -47,6 +47,7 @@ func bind(main_node)->void:
  var understory=MeshInstance3D.new();understory.name="AmberUnderstory";understory.mesh=_understory()
  var under_mat=ShaderMaterial.new();under_mat.shader=load("res://scripts/visuals/grove_understory.gdshader");understory.material_override=under_mat;landscape.add_child(understory)
  _garden_architecture()
+ _han_street()
  landscape.visible=false
  _build_light()
 func _build_light():
@@ -79,6 +80,34 @@ func apply(index:int)->void:
  game.env_world.environment.fog_light_color=Color("6b7370")
  game.world_sun.light_energy=0.95
  game.layout_moons(game.get_viewport().get_visible_rect().size)
+func _han_street():
+ # W10: the approved Han-street look reaches the grove - batched authored houses
+ # nestled behind the near trees, on ground pads, outside the lane.
+ var house=load("res://assets/visuals/han_house_ccbysa/house.glb").instantiate()
+ var house_mesh=_house_mesh(house)
+ for side in [-1.0,1.0]:
+  var block=MultiMeshInstance3D.new();block.name="HanStreet"
+  var mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=house_mesh.mesh;mm.instance_count=6
+  for i in range(6):mm.set_instance_transform(i,_house_transform(side,i))
+  block.set_meta("street_side",side);block.multimesh=mm;block.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  var mat=house_mesh.mesh.surface_get_material(0).duplicate();mat.cull_mode=BaseMaterial3D.CULL_BACK
+  block.material_override=mat;landscape.add_child(block)
+  for i in range(6):
+   var pad=MeshInstance3D.new();pad.name="HousePad";pad.set_meta("house_pad",true);var pm=BoxMesh.new();pm.size=Vector3(7.4,0.4,7.0);pad.mesh=pm
+   var t=_house_transform(side,i);pad.position=Vector3(t.origin.x,t.origin.y-1.32,t.origin.z)
+   var pad_mat=StandardMaterial3D.new();pad_mat.albedo_color=Color("3a3428");pad_mat.roughness=1.0;pad.material_override=pad_mat
+   pad.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;landscape.add_child(pad)
+ house.free()
+func _house_mesh(node:Node)->MeshInstance3D:
+ if node is MeshInstance3D:return node
+ for child in node.get_children():
+  var found=_house_mesh(child)
+  if found:return found
+ return null
+func _house_transform(side:float,index:int)->Transform3D:
+ var x=side*13.0;var z=-8.0-index*28.0
+ var basis=Basis(Vector3.UP,side*(0.10 if index%2 else -0.06)).scaled(Vector3.ONE*0.34)
+ return Transform3D(basis,Vector3(x,_height(x,z)+1.293663,z))
 func _tint(node:Node)->void:
  if node is MeshInstance3D:
   node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

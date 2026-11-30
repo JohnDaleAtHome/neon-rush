@@ -684,7 +684,7 @@ func spawn_wave():
  var safe = (l + 1 + rng.randi_range(0, 1)) % 3
  var kind = "low"
  if mode == "story" and level == 0 and elapsed >= 4.0: kind = "tall" if rng.randf() > 0.75 else "low"
- if mode in ["easy", "normal", "hard"]: kind = "tall" if rng.randf() > 0.45 else "low"
+ if mode in ["easy", "normal", "hard", "daily"]: kind = "tall" if rng.randf() > 0.45 else "low"
  if mode == "story" and level == 1: kind = "tall" if rng.randf() > 0.5 else "low"
  if (mode == "story" and level in [2,3]) or (mode == "mission" and mission_phase == 1): kind = "beam" if rng.randf() > 0.5 else "low"
  if mode == "chase" or (mode == "story" and level == 4): kind = ["low", "tall", "beam", "bridge"][rng.randi_range(0, 3)]

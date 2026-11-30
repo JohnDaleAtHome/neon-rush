@@ -2,7 +2,10 @@ extends SceneTree
 
 func snapshot_kinds(g) -> Array:
  var out = []
- for e in g.entities: out.append(str(e.get_meta("kind")) + "@" + str(snapped(e.position.x, 0.01)) + "," + str(snapped(e.position.z, 0.01)))
+ var arr = []
+ for e in g.entities: arr.append([str(e.get_meta("kind")), snapped(e.position.x, 0.001), e.position.z])
+ arr.sort_custom(func(a, b): return a[2] < b[2])
+ for e in arr: out.append(e[0] + "@" + str(e[1]))
  return out
 
 func sample(g, frames: int) -> Array:
@@ -26,6 +29,16 @@ func run():
  g.start_level()
  var second = await sample(g, 240)
  assert(first == second, "same date seeds the same layout: %d vs %d entities" % [first.size(), second.size()])
+
+ # daily waves mix jump and dodge hazards like the endless modes
+ g.rng.seed = g.daily_seed()
+ var kinds = {}
+ for i in range(40):
+  var before = g.entities.size()
+  g.spawn_wave()
+  for j in range(before, g.entities.size()):
+   kinds[str(g.entities[j].get_meta("kind"))] = true
+ assert(kinds.has("low") and kinds.has("tall"), "daily mixes low and tall hazards: %s" % [kinds.keys()])
 
  # a different mode does not reuse the daily seed stream
  g.mode = "normal"; g.start_level()

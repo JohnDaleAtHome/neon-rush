@@ -1,0 +1,62 @@
+extends SceneTree
+# W20 stats in play: personal bests surfaced during runs.
+# Covers the in-run NEW BEST flash (once, only with a prior best), the
+# enriched HUD best line (score + distance), and the completion marker.
+func _init(): call_deferred("run")
+
+func run():
+ var g = load("res://scenes/main.tscn").instantiate(); root.add_child(g)
+ for i in range(6): await process_frame
+
+ # 1. in-run flash: fires once, only when a prior best exists
+ g.stats["daily"] = {"best": 100, "distance": 380, "treats": 0, "seconds": 0, "runs": 3}
+ g.mode = "daily"
+ g.start_level()
+ g.running = true
+ assert(g.run_best_at_start == 100, "best captured at run start: %d" % g.run_best_at_start)
+ assert(not g.new_best_announced, "not announced at run start")
+ g.score = 50
+ g.check_new_best()
+ assert(not g.new_best_announced and g.pickup_feedback != "NEW BEST!", "no flash below the best")
+ g.score = 150
+ g.check_new_best()
+ assert(g.new_best_announced and g.pickup_feedback == "NEW BEST!", "flash fires crossing the best")
+ g.pickup_feedback = ""
+ g.score = 200
+ g.check_new_best()
+ assert(g.pickup_feedback != "NEW BEST!", "flash fires only once per run")
+
+ # first-ever run: no stored best, no flash
+ g.mode = "chase"
+ g.stats.erase("chase")
+ g.start_level()
+ g.running = true
+ assert(g.run_best_at_start == 0, "no prior best reads as 0")
+ g.score = 500
+ g.check_new_best()
+ assert(not g.new_best_announced, "first-ever run does not flash")
+
+ # 2. HUD best line carries score and distance bests
+ g.stats["daily"] = {"best": 1240, "distance": 380, "treats": 0, "seconds": 0, "runs": 3}
+ g.mode = "daily"
+ g.update_hud()
+ assert(g.hud.text.contains("Best 1240 - 380m"), "HUD shows score and distance best: %s" % g.hud.text.replace("\n", " | "))
+
+ # 3. completion beat marks a new record only when the run set it
+ g.stats["easy"] = {"best": 100, "distance": 0, "treats": 0, "seconds": 0, "runs": 1}
+ g.mode = "easy"
+ g.start_level()
+ g.running = true
+ g.score = 150
+ g.distance = 120
+ g.finish_run("test")
+ assert(g.message.text.contains("(NEW BEST)"), "completion marks a new record: %s" % g.message.text.replace("\n", " | "))
+ g.start_level()
+ g.running = true
+ g.score = 90
+ g.distance = 60
+ g.finish_run("test")
+ assert(not g.message.text.contains("(NEW BEST)"), "no marker when the record stands")
+
+ print("PASS test_stats_in_play")
+ quit()

@@ -33,6 +33,11 @@ var jump_buffer = 0.0
 var risk_bonus = 0
 var pickup_feedback = ""
 var pickup_feedback_time = 0.0
+# W20 stats in play: the mode best captured when the run starts, so a run can
+# celebrate crossing it once (in-run flash + completion marker) without
+# re-reading stats after record_endless_attempt has already raised it.
+var run_best_at_start = -1
+var new_best_announced = false
 var shield = false
 var shield_time = 12.0
 var magnet_time = 0.0
@@ -632,6 +637,8 @@ func start_level():
  risk_bonus = 0
  pickup_feedback_time = 0
  pickup_feedback = ""
+ run_best_at_start = int(stats.get(mode, {}).get("best", 0))
+ new_best_announced = false
  shield = false
  shield_time = 12
  magnet_time = 0
@@ -836,6 +843,7 @@ func _process(dt):
     if p.position.z > 10: p.position.z -= 85
  distance += speed * dt
  score += speed * dt * 2
+ check_new_best()
  if mode == "daily" and running and distance >= DAILY_GOAL:
   stats["daily_last_date"] = daily_date()
   finish_run("Daily ritual cleared - a new seeded run arrives tomorrow")
@@ -1144,7 +1152,7 @@ func update_hud():
  elif mode == "mission":
   hud.text = "MISSION  %d / 3\nHearts %d  Mochi %d / 6\nTime %ds" % [mission_phase + 1, hearts, mission_cores, int(elapsed)]
  else:
-  hud.text = "%s  %d pts\n%d m  %d treats  %ds\nBest %d" % [display_mode(mode), int(score), int(distance), collected, int(elapsed), int(stats.get(mode, {}).get("best", 0))]
+  hud.text = "%s  %d pts\n%d m  %d treats  %ds\nBest %d - %dm" % [display_mode(mode), int(score), int(distance), collected, int(elapsed), int(stats.get(mode, {}).get("best", 0)), int(stats.get(mode, {}).get("distance", 0))]
  if mode == "chase" or (mode == "story" and level == 4): hud.text += "\nShadow %.1fm" % shadow_gap
  if (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2): hud.text += "\nGuardian %d / %d" % [boss_hp,guardian_max_hp()]
  if mode == "story" and running and not unlock:
@@ -1484,8 +1492,19 @@ func record_endless_attempt():
 func finish_run(reason: String):
  record_endless_attempt()
  var record: Dictionary = stats.get(mode,{"best":0})
- show_beat("MISSION COMPLETE" if mode == "mission" and boss_hp <= 0 else "RUN COMPLETE", "%s\n%d points / %dm / %d treats / %ds\nBest %d\n%s" % [reason, int(score), int(distance), collected, int(elapsed), int(record.best),score_breakdown()], "RETRY RUN")
+ var is_new_best = run_best_at_start > 0 and int(score) > run_best_at_start
+ show_beat("MISSION COMPLETE" if mode == "mission" and boss_hp <= 0 else "RUN COMPLETE", "%s\n%d points / %dm / %d treats / %ds\nBest %d%s\n%s" % [reason, int(score), int(distance), collected, int(elapsed), int(record.best), " (NEW BEST)" if is_new_best else "",score_breakdown()], "RETRY RUN")
  mode_select.show()
+
+# W20: one in-run flash the first time this run passes the stored mode best.
+# Skipped when there is no prior best (run_best_at_start == 0) so a first-ever
+# run does not flash from its first point.
+func check_new_best():
+ if new_best_announced or run_best_at_start <= 0 or not running: return
+ if score > run_best_at_start:
+  new_best_announced = true
+  pickup_feedback = "NEW BEST!"
+  pickup_feedback_time = 1.6
 
 func add_run_totals():
  totals.runs += 1

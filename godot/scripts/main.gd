@@ -706,7 +706,7 @@ func spawn_wave():
 
 func hurt():
  if not running or paused or guard > 0: return
- spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ff5a6e"), 12, 3.0, 3.4)
+ spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ff0028"), 12, 3.0, 3.4)
  if feel_allowed(): shake = 0.5
  hit_stop(0.08)
  if shield:
@@ -755,8 +755,8 @@ func spawn_burst(at: Vector3, tint: Color, count := 10, speed := 2.4, up := 3.0)
  for i in range(count):
   var chip = MeshInstance3D.new()
   var mesh = SphereMesh.new()
-  mesh.radius = 0.075
-  mesh.height = 0.11
+  mesh.radius = 0.1
+  mesh.height = 0.15
   mesh.radial_segments = 6
   mesh.rings = 3
   chip.mesh = mesh
@@ -935,7 +935,7 @@ func _process(dt):
      guardian_feedback = "HIT! Guardian %d / %d" % [boss_hp,guardian_max_hp()]
      guardian_feedback_time = 0.9
      sound("guardian_hit")
-     spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ffd77a"), 10, 2.6, 3.0)
+     spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ffaa00"), 10, 2.6, 3.0)
      if feel_allowed(): shake = 0.35
      hit_stop(0.06)
      if boss_hp <= 0:
@@ -1433,7 +1433,7 @@ func update_unlock(dt: float):
   record_story_attempt("level complete")
   pieces.append(PIECES[level])
   sound("piece")
-  spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd77a"), 14, 3.2, 3.6)
+  spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffaa00"), 14, 3.2, 3.6)
   if feel_allowed(): shake = 0.2
   level += 1
   save_checkpoint()

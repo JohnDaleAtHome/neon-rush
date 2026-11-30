@@ -31,6 +31,26 @@ func run():
   g._process(1./60)
   assert(g.story_line==g.STORY_INTRO_LINES[lvl],'intro line level %d' % lvl)
   assert(g.status_label.text==g.STORY_INTRO_LINES[lvl],'status strip intro level %d' % lvl)
+ # Story quotes wrap inside the status strip instead of clipping at the screen edge.
+ assert(g.status_label.autowrap_mode==TextServer.AUTOWRAP_WORD_SMART,'status strip wraps story lines')
+ var font=g.status_label.get_theme_default_font()
+ var fs=g.status_label.get_theme_default_font_size()
+ var line_h=font.get_height(fs)
+ for line in g.STORY_INTRO_LINES+g.STORY_OUTRO_LINES:
+  var wrapped=font.get_multiline_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,g.status_label.size.x,fs)
+  assert(wrapped.x<=g.status_label.size.x+0.5,'story line fits strip width')
+  assert(wrapped.y<=g.status_label.size.y+0.5,'wrapped story line fits strip height')
+ assert(g.status_label.get_global_rect().end.x<=root.get_visible_rect().size.x,'status strip on screen')
+ # With the longest outro line on screen, the strip, message and progress labels do not overlap.
+ g.level=2;g.pieces=['a','a'];g.start_level();g.begin_unlock();g._process(1./60)
+ var font2=g.status_label.get_theme_default_font()
+ var fs2=g.status_label.get_theme_default_font_size()
+ var strip_h2=font2.get_multiline_string_size(g.status_label.text,HORIZONTAL_ALIGNMENT_LEFT,g.status_label.size.x,fs2).y
+ assert(strip_h2>font2.get_height(fs2)+2.0,'longest outro wraps to two lines')
+ var strip_bottom=g.status_label.position.y+strip_h2
+ assert(g.message.position.y>=strip_bottom,'message label below the wrapped strip')
+ var msg_h=g.message.get_theme_default_font().get_multiline_string_size(g.message.text,HORIZONTAL_ALIGNMENT_LEFT,g.message.size.x,g.message.get_theme_font_size('font_size')).y
+ assert(g.progress_label.position.y>=g.message.position.y+msg_h,'progress label below the message text')
  # Non-story modes carry no story line.
  g.mode='easy';g.start_level();g._process(1./60)
  assert(g.story_line=='' and g.story_line_time==0,'non-story modes carry no story line')

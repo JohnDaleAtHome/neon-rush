@@ -30,3 +30,13 @@ lines from "Lines the game can actually use" close it.
   story line in non-story modes. OK.
 - test_hud_telemetry passes serially with the status-strip design.
 - Full-suite run: see COMET-BRIDGE-VALIDATION.md (same regression batch).
+
+## HUD wrap fix (post-W9 review)
+
+Parent visual QA found story quotations clipping off the right edge at phone width (390 px).
+Fix: the status strip now word-wraps (AUTOWRAP_WORD_SMART, two-line height, clip_text), and
+update_hud pushes the unlock message and progress labels below a wrapped two-line strip so the
+quote, the unlock text and the crossing progress never overlap. test_story_voice.gd asserts
+every intro/outro line fits the strip width and height, the longest outro wraps to two lines,
+and the strip/message/progress stack does not overlap. Frames l3-wrap.png and l4-wrap.png
+(longest displayed lines, Grove and Sea outros) show full text with clean separation.

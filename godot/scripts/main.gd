@@ -351,8 +351,10 @@ func _ready():
  pause_button.hide()
  status_label = Label.new()
  status_label.position = Vector2(16, 112)
- status_label.size = Vector2(350, 28)
+ status_label.size = Vector2(350, 56) # room for two wrapped lines, stays above the progress label
  status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART # story quotes must never clip at the screen edge
+ status_label.clip_text = true
  root.add_child(status_label)
  progress_label = Label.new()
  progress_label.position = Vector2(20,200)
@@ -1035,6 +1037,14 @@ func update_hud():
   elif last_open:
    message.text="SHIELD OPEN - BOLT STILL IN FLIGHT" if guardian_bolt_approaching() else ""
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % magnet_time if magnet_time > 0 else "CHAIN %d / 3" % chain if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
+ # A wrapped two-line story strip pushes the message and progress labels down so nothing overlaps.
+ var strip_font = status_label.get_theme_default_font()
+ var strip_fs = status_label.get_theme_default_font_size()
+ var strip_h = 0.0 if status_label.text == "" else strip_font.get_multiline_string_size(status_label.text, HORIZONTAL_ALIGNMENT_LEFT, status_label.size.x, strip_fs).y
+ if strip_h > strip_font.get_height(strip_fs) + 2.0:
+  message.position.y = status_label.position.y + strip_h + 6.0
+  var msg_h = message.get_theme_default_font().get_multiline_string_size(message.text, HORIZONTAL_ALIGNMENT_LEFT, message.size.x, message.get_theme_font_size("font_size")).y
+  progress_label.position.y = message.position.y + msg_h + 10.0
 
 func save_checkpoint():
  browser_backup("journey",{"level":level,"pieces":pieces})

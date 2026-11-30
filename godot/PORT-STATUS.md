@@ -176,3 +176,8 @@ Week 8 (plan File week 8): collapsing star bridges join the Shadow Comet chase (
 - Full regression 91/91 via official runner; test_crossing_visual world-2 child-count expectation
   updated for the blossom-gate container (pre-adjustment failure preserved in history).
 - Status: intermediate visual payoffs; human playability/fun unvalidated; final art due weeks 10-12.
+
+## Storyline HUD wrap fix (post-W9 review) - committed
+- Story quotes clipped at the right screen edge; status strip now wraps and restacks the
+  message/progress labels below it. Suite asserts fit and non-overlap; frames l3-wrap/l4-wrap
+  inspected. Regression 91/91.

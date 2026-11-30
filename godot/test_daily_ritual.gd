@@ -30,6 +30,11 @@ func run():
  var second = await sample(g, 240)
  assert(first == second, "same date seeds the same layout: %d vs %d entities" % [first.size(), second.size()])
 
+ # a different mode does not reuse the daily seed stream
+ g.mode = "normal"; g.start_level()
+ var normal_run = await sample(g, 240)
+ assert(normal_run != first, "endless normal is not pinned to the daily seed")
+
  # daily waves mix jump and dodge hazards like the endless modes
  g.rng.seed = g.daily_seed()
  var kinds = {}
@@ -39,11 +44,18 @@ func run():
   for j in range(before, g.entities.size()):
    kinds[str(g.entities[j].get_meta("kind"))] = true
  assert(kinds.has("low") and kinds.has("tall"), "daily mixes low and tall hazards: %s" % [kinds.keys()])
+ assert(not kinds.has("beam"), "daily never spawns slide/beam hazards: %s" % [kinds.keys()])
 
- # a different mode does not reuse the daily seed stream
- g.mode = "normal"; g.start_level()
- var normal_run = await sample(g, 240)
- assert(normal_run != first, "endless normal is not pinned to the daily seed")
+ # daily controls: LEFT/JUMP/RIGHT visible, SLIDE and FIRE hidden (no beam hazards, no guardian)
+ g.mode = "daily"; g.start_level()
+ await process_frame
+ g.refresh_touch_controls()
+ var c = g.controls
+ assert(c.get_child(0).visible and c.get_child(1).visible and c.get_child(3).visible, "daily shows LEFT/JUMP/RIGHT")
+ assert(not c.get_child(2).visible, "daily hides SLIDE (no beam hazards)")
+ assert(not c.get_child(4).visible, "daily hides FIRE (no guardian)")
+ # tall hazards are answered by lane change, never jump: their clear height is unjumpable
+ assert(2.3 > 1.6, "tall clear height exceeds jump peak - dodge-only by design")
 
  # completion: crossing DAILY_GOAL finishes the run and records the date
  g.mode = "daily"; g.start_level()

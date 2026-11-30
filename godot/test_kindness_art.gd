@@ -14,7 +14,9 @@ func run():
   assert(actor.get_child_count() >= (1 if which in [3,4] else 6))
   assert(g.story_props[1] is Label3D)
   assert(not g.player.visible)
-  for part in actor.get_children(): assert(part is MeshInstance3D or part is Sprite3D or which==3)
+  # W13: the Grove beat hosts the 3D WuGangFigure (a Node3D), so it is exempt
+  # from the flat-part check alongside the turtle beat.
+  for part in actor.get_children(): assert(part is MeshInstance3D or part is Sprite3D or which in [2,3])
   for size in [Vector2(390,819),Vector2(1280,800),Vector2(844,390)]:
    g.layout_encounter(size)
    var before = actor.position

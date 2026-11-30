@@ -7,6 +7,7 @@ const MEADOW_BALE_TEXTURE = preload("res://assets/models/meadow_bale/textures/ha
 var meadow_bale_material: StandardMaterial3D
 
 const LANES = [-2.2, 0.0, 2.2]
+const DAILY_GOAL = 300
 const LEVEL_NAMES = ["Neon Meadow", "Silver Dunes", "Cinnamon Grove", "Storm Sea", "Shadow Comet", "Guanghan Palace"]
 const PIECES = ["Moon Dew Vial", "Silver Lantern", "Cinnamon Blossom", "Tide Pearl", "Eclipse Key"]
 # Story voice lines shown in the HUD, quoted from STORYLINE.md: the level
@@ -20,7 +21,7 @@ var fresh_button: Button
 var guardian_feedback = ""
 var guardian_feedback_time = 0.0
 var mode_select: OptionButton
-var mode_names = ["story", "easy", "normal", "hard", "chase", "mission"]
+var mode_names = ["story", "easy", "normal", "hard", "chase", "mission", "daily"]
 var score = 0.0
 var distance = 0.0
 var collected = 0
@@ -301,7 +302,7 @@ func _ready():
  action.pressed.connect(on_action)
  panel.add_child(action)
  mode_select = OptionButton.new()
- for label in ["STORY - Moon Bridge", "CHILL", "CLASSIC", "RUSH", "CHASE", "MISSION"]: mode_select.add_item(label)
+ for label in ["STORY - Moon Bridge", "CHILL", "CLASSIC", "RUSH", "CHASE", "MISSION", "DAILY"]: mode_select.add_item(label)
  mode_select.item_selected.connect(func(i):
   if running: return
   pending_advance = false
@@ -527,7 +528,7 @@ func return_menu():
  for foot in footprints: foot.queue_free()
  footprints.clear()
  stop_audio()
- show_beat("Mochi and the Moon Bridge", "Choose a journey. STORY saves each level checkpoint; endless modes save separate local bests.", "START " + display_mode(mode), true)
+ show_beat("Mochi and the Moon Bridge", "Choose a journey. STORY saves each level checkpoint; endless modes save separate local bests. DAILY is a short seeded run, the same layout all day.", "START " + display_mode(mode), true)
  mode_select.show()
  menu_button.hide()
  pause_button.hide()
@@ -576,6 +577,13 @@ func apply_music():
   music_player.stream=load(path)
   if was_playing and options.sound: music_player.play()
 
+func daily_date() -> String:
+ var d = Time.get_date_dict_from_system()
+ return "%04d-%02d-%02d" % [d.year, d.month, d.day]
+
+func daily_seed() -> int:
+ return hash(daily_date()) & 0x7fffffff
+
 func start_level():
  if is_instance_valid(opening_card): opening_card.hide()
  if gate: gate.queue_free(); gate = null
@@ -591,6 +599,7 @@ func start_level():
  mode_select.select(mode_names.find(mode))
  reset_discard_prompt()
  campaign_run_recorded = false
+ if mode == "daily": rng.seed = daily_seed()
  clear_encounter()
  for item in entities: item.queue_free()
  entities.clear()
@@ -655,7 +664,7 @@ func start_level():
  guardian_feedback = ""
  guardian_feedback_time = 0
  last_open = false
- apply_world(level if mode == "story" else 0 if mode == "mission" else -1)
+ apply_world(level if mode == "story" else 0 if mode in ["mission","daily"] else -1)
  message.text = NeonHudTheme.LEVEL_HINTS[level]
  if boss: boss.queue_free(); boss = null
  if mode == "story" and level == 5:
@@ -714,7 +723,7 @@ func hurt():
   guard = 0.8
   status_label.text = "SHIELD SAVED YOU"
   return
- if mode in ["easy", "normal", "hard"]:
+ if mode in ["easy", "normal", "hard", "daily"]:
   sound("hurt")
   finish_run("Jump low blocks. Dodge tall blocks.")
   return
@@ -815,7 +824,10 @@ func _process(dt):
     if p.position.z > 10: p.position.z -= 85
  distance += speed * dt
  score += speed * dt * 2
- if not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission"]:
+ if mode == "daily" and running and distance >= DAILY_GOAL:
+  stats["daily_last_date"] = daily_date()
+  finish_run("Daily ritual cleared - a new seeded run arrives tomorrow")
+ if not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]:
   run_goal = true
   gold_unlocked = true
   options.gold = true
@@ -1127,6 +1139,8 @@ func update_hud():
   progress_label.text = "DEW %d / 6 TO LIGHT THE LAUNCH PAD" % mini(dew,6) if level == 0 else "PATH TO %s: %d%%" % [PIECES[level].to_upper(),mini(100,int(elapsed/[24,25,26,27,28][level]*100))] if level < 5 else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
  elif mode == "mission" and running and mission_phase == 2:
   progress_label.text = "CATCH THE STARLIGHT: %d" % finale_stars if finale else "RING COMING - READY TO JUMP" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
+ elif running and mode == "daily":
+  progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
  elif running and mode in ["easy","normal","hard","chase"]:
   progress_label.text = "GOAL COMPLETE" if run_goal else "EARN GOLD: %d / 250m + %d / 10 TREATS" % [mini(250,int(distance)),mini(10,collected)]
  elif unlock: progress_label.text = ("TIDE PEARL FOUND - CROSSING %d%%" if playable_sea_exit() else "BRIDGE CROSSING %d%%") % mini(100,int(unlock_time/5*100))

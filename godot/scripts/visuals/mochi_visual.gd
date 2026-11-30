@@ -108,7 +108,7 @@ static func _enhance(node: Node) -> void:
 				"Neon_Trim":
 					m.emission_enabled = true
 					m.emission = Color(0.13, 0.9, 1.0)
-					m.emission_energy_multiplier = 0.7  # v56: tame stripe glow artifact at lapel
+					m.emission_energy_multiplier = 0.45  # v57: soften further; lines read as stitched trim, not glitch bars
 				"Pendant_Glow":
 					m.emission_enabled = true
 					m.albedo_color = Color(0.23, 0.78, 0.54)

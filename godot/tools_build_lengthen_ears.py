@@ -64,10 +64,14 @@ for side in ['L','R']:
 def bw(slot):
     m=(jts==slot)
     return (wts*m).sum(axis=1)
+# v57 fix: per-side direction vectors. v56 reused the LEFT chain directions for
+# both sides, which pushed the right ear along +X (sideways flare) instead of
+# mirroring it; compute the chain direction from each side's own joints.
 for side in ['L','R']:
+    f1=jpos('Ear1.'+side); f2=jpos('Ear2.'+side); f3=jpos('Ear3.'+side); f3e=jpos('Ear3.'+side+'_end')
+    sd12=f2-f1; sd23=f3-f2; sd3t=f3e-f3
     w1,w2,w3=bw(ear_bones['Ear1.'+side]),bw(ear_bones['Ear2.'+side]),bw(ear_bones['Ear3.'+side])
-    tot=w1+w2+w3
-    shift=(w1*0.30)[:,None]*d12+(w2*0.55)[:,None]*d23+(w3*0.85)[:,None]*d3t
+    shift=(w1*0.30)[:,None]*sd12+(w2*0.55)[:,None]*sd23+(w3*0.85)[:,None]*sd3t
     curl=(w2*0.20+w3*0.42)[:,None]*back*seg
     new+= (shift+curl)
 print('ear verts',int(( (bw(ear_bones['Ear1.L'])+bw(ear_bones['Ear2.L'])+bw(ear_bones['Ear3.L'])+bw(ear_bones['Ear1.R'])+bw(ear_bones['Ear2.R'])+bw(ear_bones['Ear3.R']))>0.2).sum()))

@@ -60,3 +60,14 @@ review." Concept reference: docs/concept-art/mochi-main-character.webp.
 - Regression: 92/92 suites pass (batches 30/31/31, fresh logs).
 - Review renders: mochi-w12g-a0/a35/a90 (800x800). Gameplay rear-view recaptures pending next run.
 - Still intermediate art; human playability/fun unvalidated; no device performance clearance.
+
+## v57 repair pass (2026-11-30, intermediate)
+- Ear asymmetry root-caused: (1) v56 bake reused the LEFT ear chain direction for both sides; (2) v56 bake read JOINTS_0 as uint8 though it is uint16 and edited only primitive 0 of 18; (3) the Idle animation pose holds the ears asymmetrically and the v56 runtime sweep composed on top of it.
+- Re-bake from clean backup: per-side mirrored chain directions, correct uint16 joints, world->mesh-space delta transform, fur surfaces only (Bunny_Main/Bunny_Secondary/Belly_Fur prims; eyes, mouth, nose, jacket excluded), dominant-ear-joint selection. 3205 verts, max move 0.226 world units.
+- Ear flow modifier v57: ear poses rebuilt from the rig REST chain (animated head pose x ear rests) with a shared sweep 0.62/0.78/0.95 plus a small symmetric sway; both ears now match in length and sweep in front/3-quarter/side renders.
+- Lapel: Neon_Trim emission 1.3 -> 0.45 total; thin cyan trim lines remain (authored concept-matched circuit trim; concept art shows glowing cyan/magenta trim across the jacket).
+- Scarf: concept art confirms a flowing dark scarf with cyan circuit lines is part of the design. Restoration as a proper cloth volume is planned; surfaces remain hidden (transparent override) until then.
+- Note: Godot headless script runs use the import cache; GLB edits require --import before captures (a stale cache made earlier post-bake renders show pre-bake geometry).
+- Regression: 92/92 suites (batches 30/31/31, fresh logs). mochi suites re-verified after the trim change.
+- Renders: mochi-w13m-a0/a35/a90 (800x800), mochi-w13n-a35 (post-trim-softening). Gameplay rear-view recaptures at 390x844/1280x800 pending next run.
+- Still intermediate art; human playability/fun unvalidated; no device performance clearance.

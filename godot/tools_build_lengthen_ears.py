@@ -6,7 +6,8 @@
 import struct, json
 import numpy as np
 P='assets/visuals/mochi/mochi.glb'
-CHAIN_DIST=0.15
+CHAIN_DIST=0.18
+FADE_START=0.10  # smoothstep falloff: full move inside, zero at CHAIN_DIST (v59: no spiky cutoff at ear roots)
 d=bytearray(open(P,'rb').read())
 jlen=struct.unpack('<I',bytes(d[12:16]))[0]
 g=json.loads(bytes(d[20:20+jlen]))
@@ -71,6 +72,8 @@ for pi,prim in enumerate(g['meshes'][0]['primitives']):
     sel=is_ear&(ds<CHAIN_DIST)
     if not sel.any():
         per.append((pi,0,0.0)); continue
+    t=np.clip((CHAIN_DIST-ds)/(CHAIN_DIST-FADE_START),0.0,1.0)
+    fade=(t*t*(3.0-2.0*t)).astype(np.float32)  # smoothstep 1 -> 0
     new=pos.copy()
     for side in ['L','R']:
         f1=jpos('Ear1.'+side); f2=jpos('Ear2.'+side); f3=jpos('Ear3.'+side); f3e=jpos('Ear3.'+side+'_end')
@@ -81,7 +84,7 @@ for pi,prim in enumerate(g['meshes'][0]['primitives']):
         shift=(w1*0.30)[:,None]*sd12+(w2*0.55)[:,None]*sd23+(w3*0.85)[:,None]*sd3t
         curl=(w2*0.20+w3*0.42)[:,None]*back*seg
         delta=(shift+curl)@Minv.T
-        new[sel]+=delta[sel]
+        new[sel]+=(delta[sel]*fade[sel,None])
     dm=float(np.abs(new-pos).max())
     d[poff:poff+n*12]=new.astype('<f4').tobytes()
     cnt=int(sel.sum()); total+=cnt; maxmove=max(maxmove,dm)

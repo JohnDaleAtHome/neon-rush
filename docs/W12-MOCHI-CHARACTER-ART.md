@@ -79,3 +79,9 @@ review." Concept reference: docs/concept-art/mochi-main-character.webp.
 - Regression: 92/92 (30/31/31, fresh logs; batch 2 re-run after the material-options test update).
 - Renders: mochi-w13p-a0/a35/a90 + mochi-w13p-eye (eye fix), mochi-w13q-eye (final close-up), mochi-w13q-a90 (scarf restored). Gameplay rear-view recaptures pending next run (capture script needs recreation).
 - Still intermediate art; human playability/fun unvalidated; no device performance clearance.
+
+## v59 repair pass (2026-11-30, intermediate)
+- Ear-root shards fixed: bake delta now uses a smoothstep falloff (full inside 0.10 of the ear chain, zero at 0.18) instead of a hard cutoff; front view ear roots blend cleanly.
+- Scarf cloth volume in progress: tools_build_curl_scarf.py bakes a cross-section curl (edges lift 0.09 world) plus a length droop (0.16 world at tip) into Scarf_Navy/Scarf_Seam, computing offsets in world space via per-vert blended skinning matrices and PCA-derived length/across axes (UV axes do not match geometry). Verified numerically in the GLB (tip moves 0.16 world), but the side render still reads plank-like: the PCA length sign likely anchored the droop at the neck instead of the tip. Next: anchor s at the end nearest the neck/head joint and re-render.
+- Regression re-run and gameplay rear recaptures still pending.
+- Still intermediate art; human playability/fun unvalidated; no device performance clearance.

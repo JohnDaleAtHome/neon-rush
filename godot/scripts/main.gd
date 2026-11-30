@@ -973,6 +973,14 @@ func begin_finale():
   entities.erase(entry)
   entry.queue_free()
  jump_scored.clear()
+ # W13: the reunion diorama waits ahead of the runner through the star-storm -
+ # Chang'e, Wu Gang and the moon-turtle as 3D scene characters (plan week 13).
+ # story_props membership lets finish_story's clear_encounter retire it.
+ var reunion=load("res://scripts/visuals/reunion_scene.gd").build(self)
+ reunion.position=Vector3(3.0,1.1,-28)
+ reunion.rotation_degrees.y=-20
+ reunion.scale=Vector3.ONE*1.6
+ story_props.append(reunion)
 
 func update_star_storm(dt:float):
  var event=star_storm.step(dt)

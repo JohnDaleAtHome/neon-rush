@@ -64,7 +64,6 @@ static func build(parent: Node3D) -> Node3D:
 	sash_mesh.ring_segments = 16
 	sash.mesh = sash_mesh
 	sash.position = Vector3(0, 0.92, 0)
-	sash.rotation_degrees.x = 90
 	sash.material_override = _mat(Color("d9a441"), 0.35)
 	figure.add_child(sash)
 	# Rolled sleeves: forearms bare, upper arms robed.

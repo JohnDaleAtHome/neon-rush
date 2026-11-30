@@ -63,7 +63,6 @@ static func build(parent: Node3D) -> Node3D:
 	seam_mesh.ring_segments = 16
 	seam.mesh = seam_mesh
 	seam.position = Vector3(0, 0.96, 0)
-	seam.rotation_degrees.x = 90
 	seam.material_override = _mat(Color("7fe3ff"), 0.9)
 	figure.add_child(seam)
 	# Wide sleeves: the classic flowing moon-goddess silhouette.
@@ -73,8 +72,8 @@ static func build(parent: Node3D) -> Node3D:
 	var sleeve_r = _cyl(0.05, 0.13, 0.42, Vector3(0.28, 1.16, 0.02), Color("efecf6"))
 	sleeve_r.rotation_degrees = Vector3(-10, 0, 55)
 	figure.add_child(sleeve_r)
-	figure.add_child(_sphere(0.045, Vector3(-0.47, 1.30, 0.07), Color("f2d7c2")))
-	figure.add_child(_sphere(0.045, Vector3(0.47, 1.30, 0.07), Color("f2d7c2")))
+	figure.add_child(_sphere(0.05, Vector3(-0.46, 1.04, 0.09), Color("f2d7c2")))
+	figure.add_child(_sphere(0.05, Vector3(0.46, 1.04, 0.09), Color("f2d7c2")))
 	# Head, long black hair down the back, tall bun with a gold hairpin.
 	figure.add_child(_sphere(0.145, Vector3(0, 1.47, 0.01), Color("f2d7c2")))
 	var hair = _sphere(0.152, Vector3(0, 1.50, -0.03), Color("211d26"))
@@ -92,10 +91,12 @@ static func build(parent: Node3D) -> Node3D:
 	# Face: calm eyes and soft brows.
 	figure.add_child(_sphere(0.016, Vector3(-0.05, 1.485, 0.135), Color("241d20")))
 	figure.add_child(_sphere(0.016, Vector3(0.05, 1.485, 0.135), Color("241d20")))
-	# Moon scarf: two glowing ribbon tails streaming behind her shoulders.
-	figure.add_child(_ribbon(Vector3(-0.14, 1.34, -0.06), Vector3(-0.42, 1.05, -0.34), 0.07, Color("9fd8ff"), 0.5))
-	figure.add_child(_ribbon(Vector3(-0.42, 1.05, -0.34), Vector3(-0.50, 0.70, -0.52), 0.06, Color("9fd8ff"), 0.5))
-	figure.add_child(_ribbon(Vector3(0.14, 1.34, -0.06), Vector3(0.42, 1.05, -0.34), 0.07, Color("9fd8ff"), 0.5))
-	figure.add_child(_ribbon(Vector3(0.42, 1.05, -0.34), Vector3(0.50, 0.70, -0.52), 0.06, Color("9fd8ff"), 0.5))
+	# Moon scarf: glowing ribbons over the shoulders, tails front and back.
+	figure.add_child(_ribbon(Vector3(-0.14, 1.36, -0.04), Vector3(-0.42, 1.05, -0.34), 0.08, Color("9fd8ff"), 0.8))
+	figure.add_child(_ribbon(Vector3(-0.42, 1.05, -0.34), Vector3(-0.50, 0.70, -0.52), 0.07, Color("9fd8ff"), 0.8))
+	figure.add_child(_ribbon(Vector3(0.14, 1.36, -0.04), Vector3(0.42, 1.05, -0.34), 0.08, Color("9fd8ff"), 0.8))
+	figure.add_child(_ribbon(Vector3(0.42, 1.05, -0.34), Vector3(0.50, 0.70, -0.52), 0.07, Color("9fd8ff"), 0.8))
+	figure.add_child(_ribbon(Vector3(-0.13, 1.36, 0.05), Vector3(-0.24, 0.95, 0.16), 0.07, Color("9fd8ff"), 0.8))
+	figure.add_child(_ribbon(Vector3(0.13, 1.36, 0.05), Vector3(0.24, 0.95, 0.16), 0.07, Color("9fd8ff"), 0.8))
 	parent.add_child(figure)
 	return figure

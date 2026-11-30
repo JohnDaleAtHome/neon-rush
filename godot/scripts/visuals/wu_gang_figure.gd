@@ -68,10 +68,10 @@ static func build(parent: Node3D) -> Node3D:
 	sash.material_override = _mat(Color("d9a441"), 0.35)
 	figure.add_child(sash)
 	# Rolled sleeves: forearms bare, upper arms robed.
-	var arm_l = _cyl(0.045, 0.055, 0.46, Vector3(-0.26, 1.13, 0.06), Color("515c7a"))
-	arm_l.rotation_degrees = Vector3(-14, 0, -38)
+	var arm_l = _cyl(0.045, 0.055, 0.46, Vector3(-0.235, 1.10, 0.05), Color("515c7a"))
+	arm_l.rotation_degrees = Vector3(-10, 0, -24)
 	figure.add_child(arm_l)
-	var hand_l = _sphere(0.05, Vector3(-0.36, 0.95, 0.12), Color("e8b98f"))
+	var hand_l = _sphere(0.05, Vector3(-0.315, 0.90, 0.10), Color("e8b98f"))
 	figure.add_child(hand_l)
 	# Right arm raised with the axe resting on the shoulder.
 	var arm_r = _cyl(0.045, 0.055, 0.44, Vector3(0.27, 1.22, 0.02), Color("515c7a"))
@@ -87,6 +87,10 @@ static func build(parent: Node3D) -> Node3D:
 	blade.material_override.metallic = 0.6
 	blade.material_override.roughness = 0.35
 	haft.add_child(blade)
+	# Neck and collar so the head does not sit straight on the robe.
+	figure.add_child(_cyl(0.05, 0.065, 0.14, Vector3(0, 1.38, 0.01), Color("e8b98f")))
+	var collar = _cyl(0.10, 0.13, 0.08, Vector3(0, 1.33, 0), Color("3d465e"))
+	figure.add_child(collar)
 	# Head: skin sphere, dark hair cap behind, topknot with gold band.
 	figure.add_child(_sphere(0.155, Vector3(0, 1.50, 0.01), Color("e8b98f")))
 	var hair = _sphere(0.162, Vector3(0, 1.535, -0.035), Color("2a2320"))
@@ -95,8 +99,8 @@ static func build(parent: Node3D) -> Node3D:
 	figure.add_child(_cyl(0.045, 0.055, 0.10, Vector3(0, 1.70, -0.02), Color("2a2320")))
 	figure.add_child(_cyl(0.058, 0.058, 0.03, Vector3(0, 1.665, -0.02), Color("d9a441"), 0.3))
 	# Beard: small dark wedge under the chin, fitting the woodcutter tale.
-	var beard = _cyl(0.02, 0.075, 0.16, Vector3(0, 1.36, 0.10), Color("3d322a"))
-	beard.rotation_degrees.x = 12
+	var beard = _cyl(0.012, 0.05, 0.11, Vector3(0, 1.405, 0.125), Color("4a3c32"))
+	beard.rotation_degrees.x = 14
 	figure.add_child(beard)
 	# Eyes and calm brows, facing the camera.
 	figure.add_child(_sphere(0.018, Vector3(-0.055, 1.515, 0.145), Color("1d1712")))

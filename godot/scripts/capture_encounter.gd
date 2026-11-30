@@ -10,6 +10,8 @@ func run():
  scene.level=int(args[1])
  scene.start_level()
  scene.hearts=99
+ # Mirror the real staging: the beat stops the run before the encounter, so no new hazards/cues spawn during the shot.
+ scene.running=false
  scene.show_story_encounter(int(args[1]))
  var frames=40
  if args.size()>2:frames=int(args[2])

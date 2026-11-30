@@ -18,16 +18,10 @@ func check(condition,label):
 func verify(color,gold):
  for key in shader_materials:
   var x=shader_materials[key];var current=x[0].get_surface_override_material(x[1])
-  # v56: Scarf_* surfaces are intentionally hidden (transparent override) per W12
-  # repair; only Bunny_Jacket still expects the ShaderMaterial override.
-  if x[3]=="Bunny_Jacket":
-   check(current is ShaderMaterial,"shader type "+x[3])
-   check(current==x[2],"shader identity "+x[3])
-  else:
-   check(current is StandardMaterial3D,"scarf hidden material "+x[3])
-   if current is StandardMaterial3D:
-    check(current.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA,"scarf transparency "+x[3])
-    check(current.albedo_color.a==0.0,"scarf fully transparent "+x[3])
+  # v58: scarf restored (concept art includes it); all three surfaces expect
+  # the ShaderMaterial override again (supersedes the v56 hidden-scarf edit).
+  check(current is ShaderMaterial,"shader type "+x[3])
+  check(current==x[2],"shader identity "+x[3])
   if x[3]=="Bunny_Jacket" and current is ShaderMaterial:
    var badge=current.get_shader_parameter("badge_texture")
    check(badge is Texture2D,"badge texture bound")

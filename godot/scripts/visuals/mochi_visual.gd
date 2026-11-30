@@ -89,13 +89,13 @@ static func _enhance(node: Node) -> void:
 					cloth.set_shader_parameter("badge_texture",load("res://assets/visuals/mochi/mochi_jacket_badge.png"))
 					mi.set_surface_override_material(i, cloth)
 				"Scarf_Navy", "Scarf_Seam":
-					# v56: scarf read as a flat dark ribbon with a cyan edge in renders; removed
-					# (parent W12 repair option) pending a proper cloth volume.
-					var gone := StandardMaterial3D.new()
-					gone.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-					gone.albedo_color = Color(0,0,0,0)
-					gone.no_depth_test = true
-					mi.set_surface_override_material(i,gone)
+					# v58: scarf restored (parent: concept art includes it); GLB-baked volume curl pending,
+					# mochi_scarf.gdshader curls the ribbon cross-section into a half-pipe
+					# and waves the length so it reads as flowing cloth, not a flat sheet.
+					var scarf := ShaderMaterial.new()
+					scarf.shader = load("res://scripts/visuals/mochi_scarf.gdshader")
+					scarf.set_shader_parameter("seam",String(m.resource_name)=="Scarf_Seam")
+					mi.set_surface_override_material(i,scarf)
 				"Eye_White":
 					# cyan glow; gold unlock still recolors albedo via apply_bunny_tint
 					m.vertex_color_use_as_albedo = true

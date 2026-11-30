@@ -13,8 +13,11 @@ func run():
  w.add_child(bunny)
  var carrot=bunny.find_child("Carrot",true,false)
  if carrot:carrot.hide()
- var cam=Camera3D.new();cam.position=Vector3(0,0.95,3.1);cam.fov=30;w.add_child(cam)
- cam.look_at(Vector3(0,0.72,0))
+ var cam=Camera3D.new();w.add_child(cam)
+ if args.size()>2 and args[2]=="eye":
+  cam.position=Vector3(0.10,1.16,0.92);cam.fov=14;cam.look_at(Vector3(0.03,1.12,0.20))
+ else:
+  cam.position=Vector3(0,0.95,3.1);cam.fov=30;cam.look_at(Vector3(0,0.72,0))
  var sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-38,28,0);sun.light_energy=1.4;w.add_child(sun)
  var env=WorldEnvironment.new();var e=Environment.new()
  e.background_mode=Environment.BG_COLOR;e.background_color=Color("10131f")

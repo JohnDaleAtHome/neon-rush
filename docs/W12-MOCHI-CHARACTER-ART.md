@@ -71,3 +71,11 @@ review." Concept reference: docs/concept-art/mochi-main-character.webp.
 - Regression: 92/92 suites (batches 30/31/31, fresh logs). mochi suites re-verified after the trim change.
 - Renders: mochi-w13m-a0/a35/a90 (800x800), mochi-w13n-a35 (post-trim-softening). Gameplay rear-view recaptures at 390x844/1280x800 pending next run.
 - Still intermediate art; human playability/fun unvalidated; no device performance clearance.
+
+## v58 repair pass (2026-11-30, intermediate)
+- Eye speckle fix: v57's bake selection (ear-dominant verts) also moved face-region fur-shell verts, which are skinned to ear bones in this rig, dragging shell fragments across the eyes. v58 adds a chain-distance guard (skinned rest position within 0.15 of the ear chain polyline, computed with proper joint-world @ inverse-bind-matrix transforms). 510 verts move; eye surfaces and face shell untouched. Eye close-up render is clean.
+- Bake script synced: tools_build_lengthen_ears.py now contains the final selection logic (per-side mirrored directions, uint16 joints, mesh-space delta transform, fur-only prims, chain-distance guard).
+- Scarf: concept art confirms the scarf is part of the design; the v56 transparent-removal override is reverted and the scarf shader override is restored (test_mochi_material_options.gd reverted to expect the ShaderMaterial on Scarf_*). A GLB-baked cross-section curl for real cloth volume is pending; a vertex-shader curl attempt had no visible effect because the ribbon has too few vertices across its width.
+- Regression: 92/92 (30/31/31, fresh logs; batch 2 re-run after the material-options test update).
+- Renders: mochi-w13p-a0/a35/a90 + mochi-w13p-eye (eye fix), mochi-w13q-eye (final close-up), mochi-w13q-a90 (scarf restored). Gameplay rear-view recaptures pending next run (capture script needs recreation).
+- Still intermediate art; human playability/fun unvalidated; no device performance clearance.

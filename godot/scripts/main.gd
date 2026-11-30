@@ -967,8 +967,11 @@ func begin_finale():
  star_storm.reset()
  guardian_aim_event="none"
  eclipse_ring_event="none"
- guardian_feedback="THE SKY CLEARS - CATCH THE STARLIGHT"
- guardian_feedback_time=2.0
+ # W14: no guardian_feedback flash here - the finale banner already shows
+ # message "THE SKY CLEARS" plus the "CATCH THE STARLIGHT" progress line,
+ # and a third status line read as duplicated text in review frames.
+ guardian_feedback=""
+ guardian_feedback_time=0.0
  for entry in entities.duplicate():
   entities.erase(entry)
   entry.queue_free()

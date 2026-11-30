@@ -189,3 +189,12 @@ Week 8 (plan File week 8): collapsing star bridges join the Shadow Comet chase (
 - test_han_street_worlds.gd added; child-count expectations updated (12->14, 66->80).
 - Full regression 92/92 via official runner; 4-size pixels inspected for both worlds.
 - Status: intermediate visual pass; human playability/fun unvalidated; final art due weeks 11-12.
+
+## W11 Sea and Comet scenery (week of Feb 9, plan week 11) - committed
+- Storm Sea: batched Han-street stilt houses (6/side, obstacle-aware vs rocks) beside the
+  causeway. Shadow Comet coherence fix: eight ruined star-bridge pylons and twelve lantern
+  embers tie the chase to the Chinese-fantasy world. HUD story text gets a backing panel
+  (parent contrast nit). See SEA-COMET-SCENERY-VALIDATION.md.
+- test_han_street_worlds extended; sea/comet child-count expectations updated (10->60, 27->47).
+- Full regression 92/92 via official runner; 4-size pixels inspected for both worlds.
+- Status: intermediate visual pass; human playability/fun unvalidated; Mochi art due week 12.

@@ -28,6 +28,7 @@ func bind(main_node)->void:
   _fracture(st,pos+Vector3(signf(spec[0])*spec[2]*0.8,0,spec[2]*0.9),spec[2]*0.7,spec[3]*0.62)
   _fracture(st,pos+Vector3(-signf(spec[0])*spec[2]*0.55,0,-spec[2]*1.1),spec[2]*0.55,spec[3]*0.8)
  var cliffs=MeshInstance3D.new();cliffs.name="CometFractures";cliffs.mesh=st.commit();var cliff_mat=ShaderMaterial.new();cliff_mat.shader=mat.shader;cliff_mat.set_shader_parameter("cliff_surface",true);cliffs.material_override=cliff_mat;landscape.add_child(cliffs)
+ _moon_ruins()
  landscape.visible=false
  light_landscape.name="CometLight";add_child(light_landscape)
  for i in range(14):light_landscape.add_child(landscape.get_child(i).duplicate())
@@ -43,6 +44,32 @@ func apply(index:int)->void:
  var mat=ShaderMaterial.new();mat.shader=load("res://scripts/visuals/comet_stone.gdshader");mat.set_shader_parameter("path_surface",true);game.ground.material_override=mat
  for prop in game.scene_props:prop.visible=false
  game.layout_moons(game.get_viewport().get_visible_rect().size)
+func _shade(albedo:Color,glow:Color,energy:float)->StandardMaterial3D:
+ var m=StandardMaterial3D.new();m.albedo_color=albedo;m.roughness=0.9
+ if energy>0.0:m.emission_enabled=true;m.emission=glow;m.emission_energy_multiplier=energy
+ return m
+func _box(size:Vector3,at:Vector3,mat:Material)->MeshInstance3D:
+ var b=MeshInstance3D.new();var m=BoxMesh.new();m.size=size;b.mesh=m;b.position=at;b.material_override=mat;b.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;landscape.add_child(b);return b
+func _moon_ruins():
+ # W11 coherence: the chase crosses the shattered star-bridge home. Broken bridge
+ # pylons and snapped lintels in comet stone stand on the plates, and warm lantern
+ # embers drift along the route, tying the shadow comet to the Chinese-fantasy world.
+ # Lifted violet stone with a faint glow so the ruins read against the dark world.
+ var stone=_shade(Color("4a4266"),Color("6b5a9e"),0.45)
+ var ember=_shade(Color("ffe4b8"),Color("ffd27a"),2.2)
+ for side in [-1.0,1.0]:
+  for i in range(4):
+   var z=-30.0-i*52.0-(10.0 if side<0 else 0.0)
+   var x=side*(12.0+float((i*2+1)%3)*3.5)
+   var ruin=Node3D.new();ruin.name="MoonRuin";ruin.set_meta("moon_ruin",true);ruin.position=Vector3(x,-1.0,z);ruin.rotation.y=side*(0.2+0.13*i);landscape.add_child(ruin)
+   var h=3.5+float((i+1)%3)*1.2
+   for px in [-1.6,1.6]:
+    var col=MeshInstance3D.new();var cm=BoxMesh.new();cm.size=Vector3(0.8,h,0.8);col.mesh=cm;col.position=Vector3(px,h/2.0,0);col.material_override=stone;col.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;ruin.add_child(col)
+   var lintel=MeshInstance3D.new();var lm=BoxMesh.new();lm.size=Vector3(4.4,0.7,0.9);lintel.mesh=lm;lintel.position=Vector3(0.6 if i%2 else -0.4,h+0.3,0);lintel.rotation.z=(0.10 if i%2 else -0.07);lintel.material_override=stone;lintel.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;ruin.add_child(lintel)
+   var cap=MeshInstance3D.new();var km=BoxMesh.new();km.size=Vector3(5.0,0.35,1.2);cap.mesh=km;cap.position=Vector3(0.9 if i%2 else -0.7,h+0.75,0.1);cap.rotation.z=(0.16 if i%2 else -0.12);cap.material_override=stone;cap.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;ruin.add_child(cap)
+  for i in range(6):
+   var ember_mesh=MeshInstance3D.new();ember_mesh.name="LanternEmber";ember_mesh.set_meta("lantern_ember",true);var es=SphereMesh.new();es.radial_segments=8;es.rings=6;es.radius=0.16+0.05*float(i%2);es.height=es.radius*2.0;ember_mesh.mesh=es
+   ember_mesh.position=Vector3(side*(8.5+float((i*5)%6)*2.2),1.2+float(i%3)*1.1,-24.0-i*34.0);ember_mesh.material_override=ember;ember_mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;landscape.add_child(ember_mesh)
 func _rock_material(node:Node)->void:
  if node is MeshInstance3D:
   var mat=ShaderMaterial.new();mat.shader=load("res://scripts/visuals/comet_stone.gdshader");node.material_override=mat

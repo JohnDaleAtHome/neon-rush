@@ -12,15 +12,15 @@ func run():
  g.sea_visual.apply(3)
  check(g.env_world.environment.sky==current_sky,"Sea reuses main sky resource instead of replacing it")
  check(g.sea_visual.active,"Sea active")
- check(g.sea_visual.landscape.get_child_count()==10,"2water6rock1surf1causeway")
+ check(g.sea_visual.landscape.get_child_count()==60,"2water6rock1surf1causeway; W11: two Han-street blocks and forty-eight stilts")
  check(g.ground.material_override.shader.resource_path.ends_with("sea_causeway.gdshader"),"stone deck material")
  for p in g.scene_props:check(not p.visible,"decorative rings hidden")
  for side in g.side_planes:check(not side.visible,"base side hidden")
  check(g.lane_guides.size()==2,"guides unchanged")
  for child in g.sea_visual.landscape.get_children():
   check(not child is CollisionObject3D,"scenery no collision")
-  if child.name not in ["StackSurf","StoneCauseway"]:check(absf(child.position.x)>8.0,"scenery away from playable lanes")
-  if child is MeshInstance3D and child.name not in ["StackSurf","StoneCauseway"]:
+  if child.name not in ["StackSurf","StoneCauseway"] and not child is MultiMeshInstance3D:check(absf(child.position.x)>8.0,"scenery away from playable lanes")
+  if child is MeshInstance3D and child.name not in ["StackSurf","StoneCauseway"] and not child.get_meta("house_stilt",false):
    check(child.mesh is PlaneMesh,"water mesh")
    check(child.mesh.subdivide_width<=80,"bounded subdivision")
  var causeway=g.sea_visual.landscape.get_node("StoneCauseway")

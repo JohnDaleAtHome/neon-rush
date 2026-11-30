@@ -48,8 +48,44 @@ func run():
    var box=pad.global_transform*pad.get_aabb()
    check(box.end.x<-4.0 or box.position.x>4.0,'house pad outside the lane')
  check(pads==12,'grove houses grounded on twelve pads')
+ # Sea: stilt houses beside the causeway, clear of every recorded rock.
+ g.level=3;g.apply_world(3);await process_frame
+ check(g.sea_visual.active,'sea active')
+ check_street(g.sea_visual,3,6)
+ check(not g.grove_visual.landscape.visible,'grove street hidden outside its world')
+ var stilts=0
+ for stilt in g.sea_visual.landscape.get_children():
+  if stilt.get_meta('house_stilt',false):
+   stilts+=1
+   check(absf(stilt.position.x)>=4.2,'stilt outside the lane')
+ check(stilts==48,'sea houses stand on forty-eight stilts')
+ for side in [-1.0,1.0]:
+  for k in range(6):
+   var t=g.sea_visual._house_transform(side,k)
+   for ob in g.sea_visual.obstacles:
+    if signf(ob[0])!=side:continue
+    var clear_x=absf(t.origin.x)-3.06>=absf(ob[0])+ob[2]+0.2
+    var clear_z=absf(t.origin.z-ob[1])>=2.88+ob[3]+0.1
+    check(clear_x or clear_z,'sea house %d side %s clears rock' % [k,side])
+ # Comet coherence: ruined star-bridge pylons and lantern embers tie the chase home.
+ g.level=4;g.apply_world(4);await process_frame
+ check(g.comet_visual.active,'comet active')
+ var ruins=0
+ var embers=0
+ for child in g.comet_visual.landscape.get_children():
+  if child.get_meta('moon_ruin',false):
+   ruins+=1
+   check(absf(child.position.x)>=11.0,'ruin outside the lane')
+  elif child.get_meta('lantern_ember',false):
+   embers+=1
+   check(absf(child.position.x)-0.21>=3.65,'ember outside the lane')
+ check(ruins==8,'eight moon ruins watch the chase')
+ check(embers==12,'twelve lantern embers mark the route')
+ check(not g.sea_visual.landscape.visible,'sea street hidden outside its world')
  g.options.light=true;g.apply_options()
  check(not g.dunes_visual.landscape.visible and not g.grove_visual.landscape.visible,'Light mode omits the Han streets')
+ check(not g.sea_visual.landscape.visible and not g.comet_visual.landscape.visible,'Light mode omits sea and comet scenery')
+ check(g.comet_visual.light_landscape.visible and g.comet_visual.light_landscape.get_child_count()==14,'comet Light keeps only the plates')
  g.options.light=false;g.apply_options()
  print('HAN_STREET_WORLDS failures=',failures)
  quit(failures)

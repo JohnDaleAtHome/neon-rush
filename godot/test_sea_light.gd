@@ -16,7 +16,7 @@ func run():
     if light:assert(side.material_override.shader.resource_path.ends_with("sea_light_water.gdshader"))
    for edge in g.track_edges:assert(edge.visible==not light)
    assert(is_equal_approx(g.moons[0].scale.x,.34))
-   assert(g.sea_visual.landscape.get_child_count()==10)
+   assert(g.sea_visual.landscape.get_child_count()==60) # W11: two Han-street blocks and forty-eight stilts join the baseline sea scenery
   g.options.stars=false;g.apply_options()
   for moon in g.moons:assert(not moon.visible)
   g.options.stars=true

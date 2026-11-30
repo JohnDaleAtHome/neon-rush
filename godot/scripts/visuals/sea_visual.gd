@@ -5,6 +5,7 @@ var landscape:=Node3D.new()
 var active:=false
 var edge_materials:Array=[]
 var water_material:ShaderMaterial
+var obstacles:=[] # rock world extents [x,z,half_x,half_z], recorded in bind for house placement
 func bind(main_node)->void:
  game=main_node;add_child(landscape)
  for edge in game.track_edges:edge_materials.append(edge.material_override)
@@ -16,10 +17,13 @@ func bind(main_node)->void:
   var rock=load("res://assets/visuals/nature_cc0/Rock_Medium_"+str(1+landscape.get_child_count()%3)+".gltf").instantiate();landscape.add_child(rock)
   # Source rocks are roughly 2m across; bury the lower half below sea level.
   rock.scale=Vector3(spec[2],spec[3],spec[2]*0.8);rock.position=Vector3(spec[0],-spec[3]*0.35,spec[1]);rock.rotation.y=spec[0]*0.13;_rock_material(rock)
+  var rb=rock.transform*_bounds(rock,Transform3D.IDENTITY)
+  obstacles.append([rb.get_center().x,rb.get_center().z,rb.size.x/2.0,rb.size.z/2.0])
  var surf=MeshInstance3D.new();surf.name="StackSurf";surf.mesh=_surf()
  var surf_mat=ShaderMaterial.new();surf_mat.shader=load("res://scripts/visuals/sea_surf.gdshader");surf.material_override=surf_mat;landscape.add_child(surf)
  var causeway=MeshInstance3D.new();causeway.name="StoneCauseway";causeway.mesh=_causeway()
  var stone=ShaderMaterial.new();stone.shader=load("res://scripts/visuals/sea_causeway.gdshader");stone.set_shader_parameter("stone",load("res://assets/visuals/nature_cc0/Rocks_Diffuse.png"));causeway.material_override=stone;landscape.add_child(causeway)
+ _han_street()
  landscape.visible=false
 func apply(index:int)->void:
  if index==3:game.sky_stars.visible=false
@@ -48,6 +52,51 @@ func apply(index:int)->void:
  for prop in game.scene_props:
   prop.material_override=rings
   prop.visible=false
+func _bounds(node:Node,base:Transform3D)->AABB:
+ var result=AABB();var found=false
+ for child in node.get_children():
+  var transform:Transform3D=base*child.transform if child is Node3D else base
+  if child is MeshInstance3D:
+   var box=transform*child.get_aabb();result=result.merge(box) if found else box;found=true
+  var nested=_bounds(child,transform)
+  if nested.size.length()>0:result=result.merge(nested) if found else nested;found=true
+ return result
+func _han_street():
+ # W11: the approved Han-street look reaches the sea - authored houses on stilts
+ # form a quiet fishing village beside the causeway, clear of every rock.
+ var house=load("res://assets/visuals/han_house_ccbysa/house.glb").instantiate()
+ var house_mesh=_house_mesh(house)
+ for side in [-1.0,1.0]:
+  var block=MultiMeshInstance3D.new();block.name="HanStreet"
+  var mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.mesh=house_mesh.mesh;mm.instance_count=6
+  for i in range(6):mm.set_instance_transform(i,_house_transform(side,i))
+  block.set_meta("street_side",side);block.multimesh=mm;block.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  var mat=house_mesh.mesh.surface_get_material(0).duplicate();mat.cull_mode=BaseMaterial3D.CULL_BACK
+  block.material_override=mat;landscape.add_child(block)
+  for i in range(6):
+   var t=_house_transform(side,i)
+   for corner in [Vector2(-2.2,-2.2),Vector2(2.2,-2.2),Vector2(-2.2,2.2),Vector2(2.2,2.2)]:
+    var stilt=MeshInstance3D.new();stilt.set_meta("house_stilt",true);var sm=BoxMesh.new();sm.size=Vector3(0.3,1.5,0.3);stilt.mesh=sm
+    stilt.position=Vector3(t.origin.x+corner.x,-0.35,t.origin.z+corner.y)
+    var stilt_mat=StandardMaterial3D.new();stilt_mat.albedo_color=Color("4a3b2c");stilt_mat.roughness=1.0;stilt.material_override=stilt_mat
+    stilt.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;landscape.add_child(stilt)
+ house.free()
+func _house_mesh(node:Node)->MeshInstance3D:
+ if node is MeshInstance3D:return node
+ for child in node.get_children():
+  var found=_house_mesh(child)
+  if found:return found
+ return null
+func _house_transform(side:float,index:int)->Transform3D:
+ var x=side*10.5;var z=-10.0-index*27.0
+ # Push each house outward until it clears every recorded rock extent at its depth.
+ for ob in obstacles:
+  if signf(ob[0])==side and absf(ob[1]-z)<2.88+ob[3]+0.3:
+   var needed=absf(ob[0])+ob[2]+3.06+0.4
+   if absf(x)<needed:x=side*needed
+ var basis=Basis(Vector3.UP,side*(0.10 if index%2 else -0.06)).scaled(Vector3.ONE*0.34)
+ # Water sits at y=-0.42; stilt houses rest just above the swell.
+ return Transform3D(basis,Vector3(x,0.6+1.293663,z))
 func _rock_material(node:Node)->void:
  if node is MeshInstance3D:
   var mat=ShaderMaterial.new();mat.shader=load("res://scripts/visuals/sea_rock.gdshader");node.material_override=mat

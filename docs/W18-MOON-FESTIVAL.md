@@ -19,3 +19,12 @@
 - Intermediate art: procedural primitives, no new licensed assets. Rabbit-on-moon motif reads as a silhouette, not illustration.
 - Osmanthus petal drift (animated) was cut from this pass; clusters are static.
 - Human eyeball pass on the 4 sizes still open beyond the captured frames.
+
+## Known defects
+- DODGE cue label overlaps the festival banner's lower edge when a tall hazard passes the gate. Cosmetic, logged from the W18 acceptance review (Dec 1). Not yet fixed.
+
+## Gap fixes (Dec 1, post-acceptance)
+- 390x844 menu ribbon ran edge to edge and touched the gold frame: ribbon now narrows to "MOON FESTIVAL" (font 13) below 500px card width, full text (font 18) above. Re-captured mochi-w18-menu-390x844.png.
+- Mooncake table was buried inside the right-bank rock ledge at (6.4,-20) and invisible from the track: moved to (5.2,-15) on the flat verge, clear of the 4.25 corridor and the ledge.
+- Osmanthus at (-6.8,-52) now has larger blossoms (radius 0.17 vs 0.14) with a wider spread so blooms sit on the bush surface instead of inside the leaf spheres.
+- Close-up evidence captures (separate Camera3D, scroll frozen): mochi-w18-mooncake-closeup.png, mochi-w18-osmanthus-closeup.png.

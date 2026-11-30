@@ -38,6 +38,7 @@ func _build_lantern_poles(m) -> void:
 	for i in range(10):
 		var side := -1 if i % 2 == 0 else 1
 		var at := Vector3(side * 5.8, 0.0, -10.0 - i * 13.5)
+		at.y = m.meadow_visual._bank_height(at.x, at.z)
 		var shaft := CylinderMesh.new()
 		shaft.top_radius = 0.09
 		shaft.bottom_radius = 0.13
@@ -123,7 +124,8 @@ func _build_festival_banner(m) -> void:
 	static_props.append(rabbit)
 
 func _build_mooncake_table(m) -> void:
-	var at := Vector3(6.4, 0.0, -20.0)
+	var at := Vector3(5.2, 0.0, -15.0)
+	at.y = m.meadow_visual._bank_height(at.x, at.z)
 	var top_mesh := CylinderMesh.new()
 	top_mesh.top_radius = 0.55
 	top_mesh.bottom_radius = 0.55
@@ -159,6 +161,7 @@ func _build_mooncake_table(m) -> void:
 
 func _build_osmanthus(m) -> void:
 	var at := Vector3(-6.8, 0.0, -52.0)
+	at.y = m.meadow_visual._bank_height(at.x, at.z)
 	for i in range(3):
 		var leaf_mesh := SphereMesh.new()
 		leaf_mesh.radius = 0.75 + 0.2 * i
@@ -173,11 +176,11 @@ func _build_osmanthus(m) -> void:
 	prng.seed = 20261201
 	for i in range(12):
 		var blossom_mesh := SphereMesh.new()
-		blossom_mesh.radius = 0.09
-		blossom_mesh.height = 0.16
+		blossom_mesh.radius = 0.17
+		blossom_mesh.height = 0.30
 		var blossom := MeshInstance3D.new()
 		blossom.mesh = blossom_mesh
-		blossom.position = at + Vector3(prng.randf_range(-1.2, 1.4), prng.randf_range(1.1, 2.6), prng.randf_range(-0.6, 0.9))
+		blossom.position = at + Vector3(prng.randf_range(-1.5, 1.7), prng.randf_range(1.1, 2.7), prng.randf_range(-0.9, 1.2))
 		blossom.material_override = m.material(Color("ffca4a"), true)
 		m.add_child(blossom)
 		m.scene_props.append(blossom)

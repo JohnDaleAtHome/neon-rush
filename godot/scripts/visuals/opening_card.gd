@@ -32,6 +32,11 @@ func _init():
  hide()
 func arrange(game):
  if not visible:return
+ var ribbon=get_node_or_null("FestivalRibbon")
+ if ribbon:
+  var narrow=size.x<500
+  ribbon.text="MOON FESTIVAL" if narrow else "MOON FESTIVAL - lanterns lit for Chang'e"
+  ribbon.add_theme_font_size_override("font_size",13 if narrow else 18)
  var d=get_viewport().get_visible_rect().size
  if d.x>d.y:
   position=Vector2(24,d.y*.16);size=Vector2(minf(d.x*.53,d.x-414),d.y*.72)

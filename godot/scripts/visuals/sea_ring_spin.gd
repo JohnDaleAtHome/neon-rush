@@ -3,4 +3,6 @@ extends Node3D
 # inside the low-hazard envelope; the collision rule is untouched.
 var speed: float = 1.0
 func _process(delta):
- rotation.y += speed*delta
+ # The tide pearl calms the storm: whirlpools spin slower.
+ var rate = 0.4 if get_parent().get_meta("calm",false) else 1.0
+ rotation.y += speed*rate*delta

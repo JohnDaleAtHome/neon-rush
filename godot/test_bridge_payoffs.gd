@@ -1,0 +1,51 @@
+extends SceneTree
+# W9: bridge-piece payoffs visible in play. Lantern footprints (L1 unlock
+# trail), blossom gate (L2 unlock gate that opens during the walk), pearl
+# calm (L3 unlock slows the storm hazards and keeps the calm crossing).
+func _init():call_deferred('run')
+func run():
+ var g=load('res://scenes/main.tscn').instantiate();root.add_child(g);await process_frame;g.set_process(false)
+ # L1: lantern footprints are authored paw prints along the walk path.
+ g.mode='story';g.level=1;g.pieces=['a'];g.start_level();g.begin_unlock()
+ assert(g.footprints.size()==14,'fourteen footprints')
+ var f0=g.footprints[0]
+ assert(f0.get_node_or_null('Pad')!=null and f0.get_node_or_null('Toe0')!=null and f0.get_node_or_null('Toe1')!=null and f0.get_node_or_null('Toe2')!=null,'paw print pad and toes')
+ assert(f0.get_node('Pad').material_override.emission_enabled,'prints glow')
+ assert(signf(g.footprints[0].position.x)!=signf(g.footprints[1].position.x),'prints alternate sides')
+ assert(g.footprints[1].position.z<g.footprints[0].position.z,'prints trail onward')
+ # L2: the blossom gate crowns the crossing and opens during the walk.
+ g.level=2;g.pieces=['a','a'];g.start_level();g.begin_unlock()
+ var gate=g.gate
+ assert(gate.get_node_or_null('BlossomGate/Post0')!=null and gate.get_node_or_null('BlossomGate/Post1')!=null and gate.get_node_or_null('BlossomGate/Lintel')!=null and gate.get_node_or_null('BlossomGate/Bloom4')!=null,'blossom gate structure')
+ var y0=gate.get_node('BlossomGate/Lintel').position.y
+ for i in 180: g.update_unlock(1./60)
+ var y1=gate.get_node('BlossomGate/Lintel').position.y
+ assert(y1>y0+0.3,'lintel lifts as the gate opens')
+ assert(gate.get_node('BlossomGate/Bloom0').material_override.emission_energy_multiplier>1.5,'blossoms brighten')
+ # Other levels carry no blossom gate.
+ g.level=0;g.pieces=[];g.start_level();g.begin_unlock()
+ assert(g.gate.get_node_or_null('BlossomGate')==null,'no blossom gate outside the grove')
+ # L3: the tide pearl calms the storm - crossing slows and storm hazards calm.
+ g.level=3;g.pieces=['a','a','a'];g.start_level();g.begin_unlock()
+ assert(g.speed==7,'calm crossing speed')
+ assert(g.playable_sea_exit(),'playable sea exit kept')
+ var calmed=0
+ for hazard in g.entities:
+  if hazard.get_meta('kind') in ['low','beam']:
+   assert(hazard.get_meta('calm',false)==true,'exit hazards calmed')
+   calmed+=1
+ assert(calmed==2,'both authored exit hazards calmed')
+ # Calm slows the gate arc flicker and the whirlpool spin.
+ var beam
+ for hazard in g.entities:
+  if hazard.get_meta('kind')=='beam': beam=hazard
+ var arc=beam.find_children('*','Node3D',true,false).filter(func(n): return n.get_script()!=null and n.get_script().resource_path.ends_with('sea_arc_flicker.gd'))[0]
+ arc._t=0.0
+ arc._process(1.0)
+ var calm_t=arc._t
+ arc.get_parent().set_meta('calm',false)
+ arc._t=0.0
+ arc._process(1.0)
+ assert(arc._t>calm_t*1.5,'storm flicker runs faster without the pearl calm')
+ print('BRIDGE_PAYOFFS ok')
+ quit()

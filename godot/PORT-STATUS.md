@@ -168,3 +168,11 @@ Cinnamon Grove beam and low stand-ins are replaced with authored geometry: a swi
 Storm Sea beam and low stand-ins are replaced with authored geometry: a lightning gate (storm posts with glowing tips, flickering zigzag arc) and a spinning whirlpool (foam streaks around a dark funnel), scripts/visuals/sea_gate.gd and sea_whirlpool.gd. test_sea_hazards.gd asserts recursive rotation-aware envelope bounds, cue text+color and unchanged contact rules; 87 unique suites, all executed and green in a clean re-split regression (22/21/22/22). Verified in gameplay-distance (z=-9/-7) and near (z=-4) seeded captures. Intermediate visual replacement, not final visual quality. See SEA-HAZARDS-VALIDATION.md.
 
 Week 8 (plan File week 8): collapsing star bridges join the Shadow Comet chase (story level 4 and chase mode) as a new full-width hazard kind - the star-plank cracks on approach, collapses just ahead of the runner, and only a timed jump clears the gap (lane dodge does not help). Story voice lines from STORYLINE.md now show in the HUD status strip: level taglines at story level start, spoken lines during the bridge-crossing unlock. This is a mechanics change (bridge kind, warn/collapse timing, full-width contact rule) plus a HUD copy change, not visual variety; test_comet_bridge.gd and test_story_voice.gd added, difficulty-matrix bots taught the bridge jump. See COMET-BRIDGE-VALIDATION.md and STORY-VOICE-VALIDATION.md.
+
+## W9 bridge-piece payoffs (week of Jan 26, plan week 9) - committed
+- Lantern footprints on the Silver Dunes unlock walk (14 glowing paw prints), blossom gate on the
+  Cinnamon Grove crossing (lifts and brightens over the walk), tide pearl calm on the Storm Sea
+  crossing (storm hazards' flicker/spin slowed to 0.4x via calm meta). See BRIDGE-PAYOFFS-VALIDATION.md.
+- Full regression 91/91 via official runner; test_crossing_visual world-2 child-count expectation
+  updated for the blossom-gate container (pre-adjustment failure preserved in history).
+- Status: intermediate visual payoffs; human playability/fun unvalidated; final art due weeks 10-12.

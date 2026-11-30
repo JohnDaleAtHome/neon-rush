@@ -129,6 +129,8 @@ var grove_ice=preload("res://scripts/visuals/grove_ice.gd")
 var sea_whirlpool=preload("res://scripts/visuals/sea_whirlpool.gd")
 var sea_gate=preload("res://scripts/visuals/sea_gate.gd")
 var comet_bridge=preload("res://scripts/visuals/comet_bridge.gd")
+var lantern_footprints=preload("res://scripts/visuals/lantern_footprints.gd")
+var blossom_gate=preload("res://scripts/visuals/blossom_gate.gd")
 var star_storm=preload("res://scripts/star_storm.gd").new()
 var falling_star=preload("res://scripts/visuals/falling_star.gd")
 var guardian_aim_event="none"
@@ -1222,6 +1224,7 @@ func begin_unlock():
  if level == 0:
   MoonDewLight.attach(gate)
   MoonDewLight.update(gate,0.0,reduced_motion())
+ if level == 2: blossom_gate.build(gate)
  message.text = ["MOON DEW lights the launch pad. Hop toward the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "TIDE PEARL found. The storm slows. Cross the calm water.", "ECLIPSE KEY opens the palace and weakens the Guardian."][level]
  speed = 7 if level == 3 else 12
  if level == 3:
@@ -1235,10 +1238,12 @@ func begin_unlock():
    hazard.set_meta("lane",spec[1])
    add_cue(hazard,kind)
    entities.append(hazard)
+  for hazard in entities: hazard.set_meta("calm", true)
   refresh_hazard_cues()
  if level == 1:
   for i in range(14):
    var foot = box(Vector3(0.16, 0.02, 0.3), Vector3(0.2 if i%2 else -0.2, 0.04, -i * 2 - 2), Color("ffeebb"))
+   lantern_footprints.build(foot)
    footprints.append(foot)
 
 func build_crossing_bridge() -> Node3D:
@@ -1259,6 +1264,7 @@ func update_unlock(dt: float):
  if not unlock or not running or paused: return
  unlock_time += dt
  if level == 0: MoonDewLight.update(gate,unlock_time,reduced_motion())
+ if level == 2: blossom_gate.update(gate,unlock_time,reduced_motion())
  if level == 0 and unlock_time > 1.4 and unlock_time - dt <= 1.4: velocity = 13
  if not playable_sea_exit():
   velocity -= 19 * dt

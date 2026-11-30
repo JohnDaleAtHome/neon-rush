@@ -15,7 +15,9 @@ func _process(delta):
  # Skip the work entirely while the gate is far from the player.
  if global_position.z < -28.0:
   return
- _t += delta
+ # The tide pearl calms the storm: gates flicker at a slower rate.
+ var rate = 0.4 if get_parent().get_meta("calm",false) else 1.0
+ _t += delta*rate
  var pulse = 0.75+0.25*sin(_t*23.0)+0.15*sin(_t*7.3)
  for m in _mats:
   m.emission_energy_multiplier = 2.2*pulse

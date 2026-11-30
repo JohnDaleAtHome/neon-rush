@@ -39,3 +39,12 @@ stays with the plan's later checkpoints, and human playability/fun remains unval
   study's measured tradeoff covers the same shared-mesh approach; no new performance claim).
 - Footprint legibility improved, not declared final. Pearl-calm motion remains unproven from stills.
 - Human playability and fun unvalidated; no deployment or device clearance (standing gate).
+
+## Grove placement fix (post-review)
+
+Parent review of the 1280x800 frame found the nearest right-hand tree passing through a house
+roof. Grove house placement is now obstacle-aware: bind() records tree/rock world extents and
+each house shifts outward until it clears every recorded extent at its depth; the suite asserts
+every house clears every obstacle in x or z. Re-inspected at 1280x800 and 390x844: houses sit
+behind the near trees on both sides, no intersections. Full regression 92/92 re-run
+(30+31+31, logs /tmp/rw10_a,b,c). Still an intermediate visual pass.

@@ -2,6 +2,7 @@ extends Node3D
 ## Chinese garden study. Decoration only; CC0 pavilion and nature models.
 var game
 var landscape:=Node3D.new()
+var obstacles:=[] # tree/rock world extents [x,z,half_x,half_z], recorded in bind for house placement
 var active:=false
 var light_landscape:=Node3D.new()
 func bind(main_node)->void:
@@ -28,6 +29,7 @@ func bind(main_node)->void:
    material.set_shader_parameter("tree_texture",load("res://assets/visuals/nature_cc0/"+["CommonTree_3","CommonTree_3","CommonTree_5"][i%3]+"_impostor.png"));plane.material_override=material
    landscape.remove_child(tree);tree.queue_free();landscape.add_child(plane)
   else:_tint(tree)
+  obstacles.append([box.get_center().x,box.get_center().z,box.size.x/2.0,box.size.z/2.0])
  for i in range(12):
   var side=-1.0 if i%2==0 else 1.0
   var rock=load("res://assets/visuals/nature_cc0/Rock_Medium_"+str(i%3+1)+".gltf").instantiate();landscape.add_child(rock);rock.position=Vector3(side*(6.2+(i%4)*2.5),-0.25,-12.0-i*13.0);rock.position.y=_height(rock.position.x,rock.position.z)-0.25;rock.scale=Vector3(1.8+(i%3)*0.7,1.2+(i%2)*0.8,2.1);rock.rotation.y=i*1.2
@@ -35,6 +37,8 @@ func bind(main_node)->void:
   var nearest=rb.position.x if rock.position.x>0 else rb.end.x
   if absf(nearest)<4.2:rock.position.x+=signf(rock.position.x)*(4.2-absf(nearest))
   _tint(rock)
+  rb=rock.transform*_bounds(rock,Transform3D.IDENTITY)
+  obstacles.append([rb.get_center().x,rb.get_center().z,rb.size.x/2.0,rb.size.z/2.0])
  for i in range(22):
   var bush=load("res://assets/visuals/nature_cc0/Bush_Common.gltf").instantiate();landscape.add_child(bush)
   var side=-1.0 if i%2==0 else 1.0
@@ -106,6 +110,11 @@ func _house_mesh(node:Node)->MeshInstance3D:
  return null
 func _house_transform(side:float,index:int)->Transform3D:
  var x=side*13.0;var z=-8.0-index*28.0
+ # Push each house outward until it clears every recorded tree/rock extent at its depth.
+ for ob in obstacles:
+  if signf(ob[0])==side and absf(ob[1]-z)<2.88+ob[3]+0.3:
+   var needed=absf(ob[0])+ob[2]+3.06+0.4
+   if absf(x)<needed:x=side*needed
  var basis=Basis(Vector3.UP,side*(0.10 if index%2 else -0.06)).scaled(Vector3.ONE*0.34)
  return Transform3D(basis,Vector3(x,_height(x,z)+1.293663,z))
 func _tint(node:Node)->void:

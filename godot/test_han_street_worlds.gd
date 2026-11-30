@@ -33,6 +33,14 @@ func run():
  check(g.grove_visual.active,'grove active')
  check_street(g.grove_visual,2,6)
  check(not g.dunes_visual.landscape.visible,'dunes street hidden outside its world')
+ for side in [-1.0,1.0]:
+  for k in range(6):
+   var t=g.grove_visual._house_transform(side,k)
+   for ob in g.grove_visual.obstacles:
+    if signf(ob[0])!=side:continue
+    var clear_x=absf(t.origin.x)-3.06>=absf(ob[0])+ob[2]+0.2
+    var clear_z=absf(t.origin.z-ob[1])>=2.88+ob[3]+0.1
+    check(clear_x or clear_z,'grove house %d side %s clears tree/rock' % [k,side])
  var pads=0
  for pad in g.grove_visual.landscape.get_children():
   if pad.get_meta('house_pad',false):

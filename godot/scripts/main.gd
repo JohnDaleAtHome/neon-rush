@@ -105,6 +105,13 @@ var bunny: Node3D
 var animator: AnimationPlayer
 var animation_names: Array[StringName] = []
 var camera: Camera3D
+# W16 game feel: hit-stop, pickup/hurt bursts and camera shake, all gated
+# behind the quality setting (options.light) and reduced motion so the phone
+# budget holds (plan week 16; acceptance: machine-measured perf budget).
+var shake = 0.0
+var feel_bursts = []
+var hit_stop_active = false
+const FEEL_CAMERA_BASE = Vector3(0, 4.0, 8.5)
 var track_edges: Array[MeshInstance3D] = []
 var ground: MeshInstance3D
 var hud: Label
@@ -699,6 +706,9 @@ func spawn_wave():
 
 func hurt():
  if not running or paused or guard > 0: return
+ spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ff5a6e"), 12, 3.0, 3.4)
+ if feel_allowed(): shake = 0.5
+ hit_stop(0.08)
  if shield:
   shield = false
   guard = 0.8
@@ -720,11 +730,76 @@ func hurt():
    sound("bell")
   else: finish_run("Three hits ended this journey. Try a new route.")
 
+func feel_allowed() -> bool:
+ return not options.light and not reduced_motion()
+
+func hit_stop(seconds := 0.07):
+ if hit_stop_active or not feel_allowed() or not running or paused: return
+ hit_stop_active = true
+ Engine.time_scale = 0.05
+ await get_tree().create_timer(seconds, true, false, true).timeout
+ Engine.time_scale = 1.0
+ hit_stop_active = false
+
+func spawn_burst(at: Vector3, tint: Color, count := 10, speed := 2.4, up := 3.0):
+ if not feel_allowed(): return
+ if feel_bursts.size() >= 6: return
+ var burst = Node3D.new()
+ burst.name = "FeelBurst"
+ burst.position = at
+ var mat = StandardMaterial3D.new()
+ mat.albedo_color = tint
+ mat.emission_enabled = true
+ mat.emission = tint
+ mat.emission_energy_multiplier = 1.5
+ for i in range(count):
+  var chip = MeshInstance3D.new()
+  var mesh = SphereMesh.new()
+  mesh.radius = 0.075
+  mesh.height = 0.11
+  mesh.radial_segments = 6
+  mesh.rings = 3
+  chip.mesh = mesh
+  chip.material_override = mat
+  var angle = randf() * TAU
+  var vel = Vector3(cos(angle) * speed * randf_range(0.4, 1.0), up * randf_range(0.5, 1.0), sin(angle) * speed * 0.5 * randf_range(0.4, 1.0))
+  chip.set_meta("vel", vel)
+  chip.position = vel.normalized() * 0.35
+  burst.add_child(chip)
+ add_child(burst)
+ feel_bursts.append({"node": burst, "age": 0.0, "life": 0.65})
+
+func update_feel(dt: float):
+ if not feel_allowed():
+  shake = 0.0
+  if camera.position != FEEL_CAMERA_BASE: camera.position = FEEL_CAMERA_BASE
+  return
+ if shake > 0.0:
+  shake = maxf(0.0, shake - dt * 1.8)
+  camera.position = FEEL_CAMERA_BASE + Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * shake * 0.35
+ elif camera.position != FEEL_CAMERA_BASE:
+  camera.position = FEEL_CAMERA_BASE
+ for burst in feel_bursts.duplicate():
+  burst.age += dt
+  var node = burst.node
+  if burst.age >= burst.life or not is_instance_valid(node):
+   if is_instance_valid(node): node.queue_free()
+   feel_bursts.erase(burst)
+   continue
+  var fade = 1.0 - burst.age / burst.life
+  for chip in node.get_children():
+   var vel = chip.get_meta("vel")
+   vel.y -= 9.8 * dt * 0.6
+   chip.set_meta("vel", vel)
+   chip.position += vel * dt
+   chip.scale = Vector3.ONE * maxf(0.05, fade)
+
 func _process(dt):
  if OS.has_feature("web") and OS.has_feature("debug"):
   var debug_entities = []
   for item in entities: debug_entities.append({"kind":item.get_meta("kind"),"x":item.position.x,"z":item.position.z,"lane":item.get_meta("lane",-1)})
   JavaScriptBridge.eval("window.neonQA="+JSON.stringify({"mode":mode,"level":level,"lane":lane,"height":height,"running":running,"paused":paused,"unlock":unlock,"pending":pending_advance,"action":action.text,"entities":debug_entities,"boss_lane":boss_lane,"boss_open":last_open,"boss_hp":boss_hp,"message":message.text,"pieces":pieces,"hearts":hearts,"dew":dew,"stats":stats,"options":options})+";",true)
+ if not paused: update_feel(dt)
  if not running or paused: return
  elapsed += dt
  if story_line_time > 0: story_line_time -= dt
@@ -860,6 +935,9 @@ func _process(dt):
      guardian_feedback = "HIT! Guardian %d / %d" % [boss_hp,guardian_max_hp()]
      guardian_feedback_time = 0.9
      sound("guardian_hit")
+     spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ffd77a"), 10, 2.6, 3.0)
+     if feel_allowed(): shake = 0.35
+     hit_stop(0.06)
      if boss_hp <= 0:
       entities.erase(item); item.queue_free()
       begin_finale()
@@ -909,6 +987,7 @@ func _process(dt):
    pickup_feedback = "+10 STARLIGHT"
    pickup_feedback_time = 0.9
    sound("star")
+   spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffb347"), 9, 2.2, 2.6)
    entities.erase(item); item.queue_free(); continue
   if item.position.z > 10 or (kind == "star" and item.position.y < 0.15): entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue
   if kind == "bridge":
@@ -921,6 +1000,7 @@ func _process(dt):
     collected += 1
     score += 50
     sound("coin")
+    spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fd8ff"), 7, 1.8, 2.2)
     if mode == "mission" and mission_phase == 0: mission_cores += 1
     if mode in ["easy", "normal", "hard", "chase"]:
      chain += 1
@@ -1353,6 +1433,8 @@ func update_unlock(dt: float):
   record_story_attempt("level complete")
   pieces.append(PIECES[level])
   sound("piece")
+  spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd77a"), 14, 3.2, 3.6)
+  if feel_allowed(): shake = 0.2
   level += 1
   save_checkpoint()
   start_level()

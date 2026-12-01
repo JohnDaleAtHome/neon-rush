@@ -70,3 +70,10 @@ visible at gameplay distance than in the 800px close-ups).
 - test_reunion_scene.gd asserted the old placement; updated to the new values (purpose of the assertion is the staging contract, not the numbers).
 - Tooling: tools/w25_finale_capture.gd (story level 5, pieces filled, begin_finale direct, 390x844 frame after 240 steps).
 - Regression: 103/103 suites green (5 batches, 21+20+20+22+20, logs /tmp/w25f_r0..r4; r3 re-run after the test update).
+
+## Step 6: action-cue vs banner clearance guard (this commit)
+- Nit: "DODGE label overlapping banner edge" from the W23 timelapse review.
+- Pixel audit of all 87 timelapse frames: no frame shows cue-colored pixels inside the banner rect (banner bottom y=229 in level-1 frames). Closest real approaches: JUMP cue top ~18px below the beat banner in the level 2/3 transition frames; DODGE cue top at y=347 vs banner bottom 229 in level 1. The magenta clusters at y258 in dunes frames are pagoda roof colors, not the label.
+- Fix (defensive, since literal overlap does not occur at 390x844 in story levels 0-2): scale_hazard_cue now computes the visible top banner stack bottom (hud/message/status/progress labels) and hides an action cue whose scaled top edge would enter banner_bottom + 14px, restoring it when it drops clear. Also hides cues behind the camera.
+- Verification: post-fix probes over 60s each of level 1 and level 2 at 390x844 show zero false hides (all cue samples visible); minimum real clearance cue-top to zone = 26.8px. Capture tools/w25_cue_capture.gd (level 1 tall spawn) shows the DODGE cue visible with proper clearance, unchanged from before.
+- Regression: 102/103 suites green (chunks: 11+10+10+10+10+10+11+11+10+10, logs /tmp/w25g_r*). test_daily_ritual fails its "endless normal is not pinned to the daily seed" assertion post-midnight (twice, then hangs on teardown); passed Dec 1 22:45 on identical code paths. The change here touches only label scale/visibility, not rng or spawning. RE-VERIFY next run.

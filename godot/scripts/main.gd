@@ -1293,7 +1293,17 @@ func scale_hazard_cue(label: Label3D):
  var base=camera.unproject_position(label.global_position)
  var top=camera.unproject_position(label.global_position+Vector3.UP*label.font_size*label.pixel_size)
  var pixels=base.distance_to(top)
- label.scale=Vector3.ONE*clampf(16.0/maxf(pixels,0.01),1.0,4.0)
+ var s=clampf(16.0/maxf(pixels,0.01),1.0,4.0)
+ label.scale=Vector3.ONE*s
+ # W25: keep action cues clear of the top banner stack. A far cue rides high
+ # on screen (its label is vertically centered on the anchor), so when its
+ # scaled top edge would enter the banner zone it hides until it drops clear.
+ var banner_bottom=0.0
+ for ctl in [hud,message,status_label,progress_label]:
+  if is_instance_valid(ctl) and ctl.visible and ctl.text != "":
+   banner_bottom=maxf(banner_bottom,ctl.get_global_rect().end.y)
+ var screen_top=base.y-pixels*s*0.5
+ label.visible = not camera.is_position_behind(label.global_position) and screen_top>=banner_bottom+14.0
 
 func refresh_hazard_cues():
  for hazard in entities:

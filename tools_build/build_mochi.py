@@ -699,6 +699,10 @@ for primitive in list(prims):
  ew=np.zeros(len(v))
  for k in range(4):ew+=ww[:,k]*np.array([jnames[int(q)].startswith('Ear') for q in ji[:,k]])
  m=(ew>.35)&(v[:,2]>.0225)&(np.abs(v[:,0])>.0024)
+ # W25b: the temple/ear-base fur itself is Head-skinned (ew~0) but its thin
+ # shell normals face inward, which renders as dark speckle arcs. Re-point
+ # the whole temple band radially, not just the ear-skinned verts.
+ m|=(v[:,2]>.0220)&(np.abs(v[:,0])>.0030)&(v[:,1]<-.0005)
  if m.any():
   radial=v.copy();radial[:,0]-=np.sign(v[:,0])*.006;radial[:,1]+=.0015;radial[:,2]-=.0245
   radial/=np.maximum(np.linalg.norm(radial,axis=1,keepdims=True),1e-12)

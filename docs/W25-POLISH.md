@@ -27,3 +27,20 @@ label overlap and the pale slab remain queued after that.
 
 ## Regression
 103/103 suites pass (21+20+20+22+20).
+
+## Step 2: temple-speckle probe round 2 (nit NOT resolved, logged)
+Index-correct surface probes (tools/w25_prim_probe.gd, current 18-surface
+GLB): the dark speckled arcs at the ear bases are NOT surf16 inner ears
+(hiding surf16 leaves the arcs), NOT surf7 outer ears/locks/tufts, NOT
+surf1 secondary remainder, NOT surf17 Eye_Liner. surf0 override colors the
+head but the arcs keep their speckle, so the arcs are a second layer at the
+same depth as the surf0 temple shell: either surf0's own back layer
+z-fighting the front, or shadowed fur under the noise fiber texture.
+Deleting position-masked shell faces (both layers) exposes dark interior
+and looks worse. Widened the radial-normal re-point to the Head-skinned
+temple band (449 verts total) with no visual change, which rules out a
+pure lighting-normal cause.
+Next step if revisited: delete ONLY the inner-radius layer of surf0 temple
+faces (radial distance below the shell median) instead of both layers, or
+accept the arcs as fur texture at 390px gameplay size (they are far less
+visible at gameplay distance than in the 800px close-ups).

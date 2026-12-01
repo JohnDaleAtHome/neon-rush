@@ -15,13 +15,19 @@ func run():
  var carrot=bunny.find_child("Carrot",true,false)
  if carrot:carrot.hide()
  var mi=_find_mi(bunny)
- var colors=[Color("ff0000"),Color("00ff00"),Color("0055ff"),Color("ffff00")]
- var surfaces=[17,16,5]
+ var colors=[Color(0,0,0,0),Color("00ff00"),Color("0055ff"),Color("ffff00")]
+ var surfaces=[16,17,1,7]
  for i in range(surfaces.size()):
   var m=StandardMaterial3D.new();m.albedo_color=colors[i];m.emission_enabled=true;m.emission=colors[i]
+  if colors[i].a<0.5:
+   m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;m.albedo_color=Color(0,0,0,0);m.emission_enabled=false
   mi.set_surface_override_material(surfaces[i],m)
  var cam=Camera3D.new();w.add_child(cam)
- cam.position=Vector3(0,1.55,1.6);cam.fov=30;cam.look_at(Vector3(0,1.35,0))
+ if args.size()>1 and args[1]=="side":
+  cam.position=Vector3(1.3,1.35,1.1);cam.fov=32;cam.look_at(Vector3(0,1.25,0))
+  bunny.rotation.y=deg_to_rad(40)
+ else:
+  cam.position=Vector3(0,1.55,1.6);cam.fov=30;cam.look_at(Vector3(0,1.35,0))
  var sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-40,-25,0);sun.light_energy=1.4;w.add_child(sun)
  var env=WorldEnvironment.new();var e=Environment.new()
  e.background_mode=Environment.BG_COLOR;e.background_color=Color("10131f")

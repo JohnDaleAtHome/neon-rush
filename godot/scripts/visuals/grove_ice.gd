@@ -30,7 +30,7 @@ static func build(hazard: MeshInstance3D):
  sheet.mesh=disc
  sheet.scale=Vector3(1,1,0.85)
  sheet.position=Vector3(0,-0.36,0)
- sheet.material_override=_shade(Color("9eccec"),Color("5b8fc0"),0.35,0.9)
+ sheet.material_override=_shade(Color("7fb8dc"),Color("4a90c2"),0.5,0.92)
  sheet.name="Sheet"
  hazard.add_child(sheet)
  # Glazed lip around the far edge: a low icy torus, the JUMP amber swapped
@@ -42,9 +42,9 @@ static func build(hazard: MeshInstance3D):
  ring.rings=7
  ring.ring_segments=14
  lip.mesh=ring
- lip.scale=Vector3(1,0.38,0.85)
+ lip.scale=Vector3(1,0.55,0.85)
  lip.position=Vector3(0,-0.31,0)
- lip.material_override=_shade(Color("e8f4ff"),Color("9eccec"),0.6,0.95)
+ lip.material_override=_shade(Color("bfe0f8"),Color("7fb8e8"),0.8,0.97)
  lip.name="Lip"
  hazard.add_child(lip)
  # Pressure ridges: three jagged ice shards frozen mid-snap.
@@ -52,10 +52,10 @@ static func build(hazard: MeshInstance3D):
   var shard=MeshInstance3D.new()
   var prism=PrismMesh.new()
   var w=0.12+0.04*i
-  prism.size=Vector3(w,0.20-0.04*i,w*0.7)
+  prism.size=Vector3(w,0.34-0.05*i,w*0.7)
   shard.mesh=prism
-  shard.position=Vector3(-0.30+0.28*i,-0.32+0.06-0.02*i,-0.18+0.16*i)
+  shard.position=Vector3(-0.30+0.28*i,-0.32+0.10-0.02*i,-0.18+0.16*i)
   shard.rotation=Vector3(0.2*sin(i*2.1),0.6*i,0.3*sin(i*1.4))
-  shard.material_override=_shade(Color("cfe8ff"),Color("7fb8e8"),0.5,0.9)
+  shard.material_override=_shade(Color("a8d4f5"),Color("6aa8e0"),0.6,0.95)
   shard.name="Shard%d" % i
   hazard.add_child(shard)

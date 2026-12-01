@@ -80,10 +80,10 @@ static func build(parent: Node3D) -> Node3D:
 	var upper_r = _cyl(0.05, 0.058, 0.22, Vector3(0.26, 1.26, 0.03), Color("515c7a"))
 	upper_r.rotation_degrees = Vector3(0, 0, 45)
 	figure.add_child(upper_r)
-	var fore_r = _cyl(0.038, 0.047, 0.194, Vector3(0.360, 1.244, 0.045), Color("e8b98f"))
-	fore_r.rotation_degrees = Vector3(0, 0, 13)
+	var fore_r = _cyl(0.038, 0.047, 0.21, Vector3(0.3995, 1.266, 0.045), Color("e8b98f"))
+	fore_r.rotation_degrees = Vector3(0, 0, -36)
 	figure.add_child(fore_r)
-	var hand_r = _sphere(0.055, Vector3(0.383, 1.15, 0.05), Color("e8b98f"))
+	var hand_r = _sphere(0.055, Vector3(0.461, 1.35, 0.05), Color("e8b98f"))
 	figure.add_child(hand_r)
 	# Axe: dark wood haft, pale steel head seated on the haft's top end.
 	var haft = _cyl(0.022, 0.026, 0.78, Vector3(0.50, 1.30, 0.05), Color("5a4326"))

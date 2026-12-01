@@ -51,3 +51,9 @@ visible at gameplay distance than in the 800px close-ups).
 - Grip verified by camera projection, not pixel eyeballing: hand center projects onto the haft line (both at screen (653,301) in the roty=12 capture); pixel-level min distance hand-to-haft = 2px front view, 8.5px side view.
 - Tooling: tools/w25_wugang_capture.gd (figure alone, cam (0,1.15,2.6) fov 30, optional roty arg). Note: cylinder rotation_degrees.z=theta maps the +y axis to (sin theta, cos theta) in the figure plane; the debug projection script (gitignored /tmp/wugang_proj2.gd) prints per-node screen coords.
 - Regression: 103/103 suites green (5 batches, 21+20+20+22+20, logs /tmp/w25c_r0..r4).
+
+## Step 3b: Wu Gang grip fix (this commit)
+- Parent review of step 3 found the right hand floating ~100px left of the axe haft. Cause: I placed the hand with the wrong rotation-axis sign (assumed rot z maps +y to (sin t, cos t); the actual Godot mapping is (-sin t, cos t)), which also invalidated my earlier "verified by projection" claim (that check projected the hand only, and my pixel distance filter had caught brown beard pixels as haft).
+- Fix: hand moved onto the true haft line at (0.461,1.35,0.05); forearm re-angled rot z=-36, center (0.3995,1.266), len 0.21, forming an exact elbow chain with the sleeve end at (0.338,1.182).
+- Verification by a color-coded debug capture (haft forced red, hand forced green, unshaded): minimum hand-to-haft distance 1px; hand center projects onto the haft line. Normal-color capture /tmp/w25_wugang_after8.png shows the haft visibly passing through the fist.
+- Regression: 103/103 suites green (5 batches, 21+20+20+22+20, logs /tmp/w25d_r0..r4).

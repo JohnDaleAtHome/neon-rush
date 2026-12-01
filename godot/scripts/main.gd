@@ -119,6 +119,13 @@ var shake = 0.0
 var feel_bursts = []
 var hit_stop_active = false
 const FEEL_CAMERA_BASE = Vector3(0, 4.0, 8.5)
+# W24 portrait framing: at phone-portrait aspects the default 75-degree
+# vertical FOV shows under ~3.0m of half-width at player depth, clipping the
+# outer lanes (|x| = 2.2 plus the character mesh) at the screen edges. Widen
+# the FOV so the visible half-width at player depth always covers the outer
+# lane plus margin. Landscape and desktop keep the base 75 degrees.
+const PORTRAIT_MIN_HALF_WIDTH = 3.3
+const CAMERA_PLAYER_DEPTH = 8.5
 var track_edges: Array[MeshInstance3D] = []
 var ground: MeshInstance3D
 var hud: Label
@@ -214,6 +221,8 @@ func _ready():
  add_child(camera)
  camera.look_at(Vector3(0, 1.0, -10))
  camera.current = true
+ _update_camera_framing()
+ get_viewport().size_changed.connect(_update_camera_framing)
  ground = MeshInstance3D.new()
  var plane_mesh = PlaneMesh.new()
  plane_mesh.size = Vector2(7.2,150)
@@ -803,6 +812,14 @@ func spawn_burst(at: Vector3, tint: Color, count := 10, speed := 2.4, up := 3.0)
  add_child(burst)
  feel_bursts.append({"node": burst, "age": 0.0, "life": 0.65})
 
+static func portrait_fov(aspect: float) -> float:
+ if aspect <= 0.0: return 75.0
+ var base_half = deg_to_rad(75.0) / 2.0
+ if CAMERA_PLAYER_DEPTH * tan(base_half) * aspect >= PORTRAIT_MIN_HALF_WIDTH: return 75.0
+ return clampf(rad_to_deg(atan(PORTRAIT_MIN_HALF_WIDTH / (CAMERA_PLAYER_DEPTH * aspect))) * 2.0, 75.0, 95.0)
+func _update_camera_framing() -> void:
+ var vp = get_viewport().get_visible_rect().size
+ camera.fov = portrait_fov(vp.x / maxf(vp.y, 1.0))
 func update_feel(dt: float):
  if not feel_allowed():
   shake = 0.0

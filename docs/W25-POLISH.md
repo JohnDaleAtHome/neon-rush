@@ -83,3 +83,11 @@ visible at gameplay distance than in the 800px close-ups).
 - Root cause: test fragility, not a production bug. start_level reseeds rng only for daily mode (correct); the test's wholesale stream-inequality assertion assumed any continuation differs within 240 frames, which is seed/date-dependent.
 - Fix: the test now asserts the real contract deterministically - normal mode follows the ambient rng seed (same known seed reproduces the stream, a different known seed changes it). Verified passing headless via run_tests.py (10.2s).
 - Regression accounting: with this fix, the full suite is 103/103 (chunks 11+10+10+10+10+10+11+11+10+10 this run; daily_ritual re-run alone after the fix).
+
+## Step 7: palace balustrade pale-slab nit (this commit)
+- Nit: "flat pale slab by house wall" from the W23 timelapse review (frames f072/f086 crops).
+- Root cause: bind() built the balustrade along the house walls as 17 bare pale posts (0.45x0.8x0.45, color 8b8e80) per side at x=±5.1 plus a thin flat pale rail (a2a58f). At 390x844 gameplay distance the plain pale boxes read as flat pale slabs against the dark house walls.
+- First attempt (thin darker base+cap on pale posts) did not change the read at distance; verified by before/after zoom crops (the caps were sub-pixel). Isolation capture (balustrade boxes hidden, 104 hidden) confirmed the pale blocks were the posts, not the house GLB plinths.
+- Fix: inverted the tone scheme - post body dark sage 6f7264, darker foot 565a4e (0.56x0.12x0.56 at y-0.36), pale cap a2a58f (0.58x0.14x0.58 at y+0.61). At distance the row now reads as capped balustrade members against the wall instead of bare pale slabs; the pale rail still reads as a rail. Verified in the after-zoom crop at the same camera/zoom as the before crop (tools/w25_palace_capture.gd, story level 5, 120 steps, 390x844).
+- Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w25h_*).
+- This closes the W25-W26 buffer nit list from the Dec 1 14:55 parent review. Next: survey plan lines after W26 and report scope before implementing.

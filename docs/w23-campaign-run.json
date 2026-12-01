@@ -1,0 +1,106 @@
+{
+  "deaths": 0,
+  "end": "NEW JOURNEY",
+  "events": [
+    {
+      "detail": "story level 0, seed 104729, skilled bot",
+      "kind": "start",
+      "t": 0.0
+    },
+    {
+      "detail": "level 0 complete",
+      "kind": "advance",
+      "t": 9.71666666666673
+    },
+    {
+      "detail": "entered level 1",
+      "kind": "level",
+      "t": 14.7333333333336
+    },
+    {
+      "detail": "bridge piece 1 / 5",
+      "kind": "piece",
+      "t": 14.7333333333336
+    },
+    {
+      "detail": "level 1 complete",
+      "kind": "advance",
+      "t": 39.749999999999
+    },
+    {
+      "detail": "entered level 2",
+      "kind": "level",
+      "t": 44.7666666666654
+    },
+    {
+      "detail": "bridge piece 2 / 5",
+      "kind": "piece",
+      "t": 44.7666666666654
+    },
+    {
+      "detail": "level 2 complete",
+      "kind": "advance",
+      "t": 70.7833333333306
+    },
+    {
+      "detail": "entered level 3",
+      "kind": "level",
+      "t": 75.799999999997
+    },
+    {
+      "detail": "bridge piece 3 / 5",
+      "kind": "piece",
+      "t": 75.799999999997
+    },
+    {
+      "detail": "level 3 complete",
+      "kind": "advance",
+      "t": 102.816666666662
+    },
+    {
+      "detail": "entered level 4",
+      "kind": "level",
+      "t": 107.833333333328
+    },
+    {
+      "detail": "bridge piece 4 / 5",
+      "kind": "piece",
+      "t": 107.833333333328
+    },
+    {
+      "detail": "level 4 complete",
+      "kind": "advance",
+      "t": 135.85
+    },
+    {
+      "detail": "entered level 5",
+      "kind": "level",
+      "t": 140.866666666671
+    },
+    {
+      "detail": "bridge piece 5 / 5",
+      "kind": "piece",
+      "t": 140.866666666671
+    },
+    {
+      "detail": "entered level 0",
+      "kind": "level",
+      "t": 172.566666666696
+    },
+    {
+      "detail": "bridge piece 0 / 5",
+      "kind": "piece",
+      "t": 172.566666666696
+    },
+    {
+      "detail": "final beat: NEW JOURNEY, deaths 0, sim seconds 172.6",
+      "kind": "end",
+      "t": 172.566666666696
+    }
+  ],
+  "frames": 87,
+  "mode": "story",
+  "profile": "skilled",
+  "seed": 104729,
+  "sim_seconds": 172.566666666696
+}

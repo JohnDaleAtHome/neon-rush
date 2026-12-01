@@ -38,17 +38,29 @@ static func _cyl(top: float, bottom: float, height: float, at: Vector3, color: C
 	p.material_override = _mat(color, glow)
 	return p
 
-static func _ribbon(from: Vector3, to: Vector3, width: float, color: Color, glow := 0.0) -> MeshInstance3D:
-	# A thin curved sash segment between two points, lying mostly flat.
-	var p = MeshInstance3D.new()
-	var mesh = BoxMesh.new()
-	var span = from.distance_to(to)
-	mesh.size = Vector3(width, 0.012, span)
-	p.mesh = mesh
-	p.position = (from + to) * 0.5
-	p.look_at_from_position(p.position, to, Vector3.UP)
-	p.material_override = _mat(color, glow)
-	return p
+static func _ribbon(from: Vector3, to: Vector3, width: float, color: Color, glow := 0.0, sag := 0.0, curl := 0.0, segs := 1) -> Node3D:
+	# A thin sash between two points. With segs > 1 it drapes along a
+	# quadratic bezier: sags with gravity and curls sideways, with a slight
+	# progressive roll per facet so the strip no longer reads as one flat slab.
+	var root = Node3D.new()
+	var dir = (to - from).normalized()
+	var ctrl = (from + to) * 0.5 + Vector3(0, -sag, 0) + dir.cross(Vector3.UP).normalized() * curl
+	for i in range(segs):
+		var t0 = float(i) / segs
+		var t1 = float(i + 1) / segs
+		var a = from.lerp(ctrl, t0).lerp(ctrl.lerp(to, t0), t0)
+		var b = from.lerp(ctrl, t1).lerp(ctrl.lerp(to, t1), t1)
+		var p = MeshInstance3D.new()
+		var mesh = BoxMesh.new()
+		mesh.size = Vector3(width, 0.012, a.distance_to(b) * 1.08)
+		p.mesh = mesh
+		p.position = (a + b) * 0.5
+		p.look_at_from_position(p.position, b, Vector3.UP)
+		if segs > 1:
+			p.rotate_object_local(Vector3(0, 0, 1), deg_to_rad(lerp(-14.0, 14.0, float(i) / (segs - 1))))
+		p.material_override = _mat(color, glow)
+		root.add_child(p)
+	return root
 
 static func build(parent: Node3D) -> Node3D:
 	var figure = Node3D.new()
@@ -92,11 +104,11 @@ static func build(parent: Node3D) -> Node3D:
 	figure.add_child(_sphere(0.016, Vector3(-0.05, 1.485, 0.135), Color("241d20")))
 	figure.add_child(_sphere(0.016, Vector3(0.05, 1.485, 0.135), Color("241d20")))
 	# Moon scarf: glowing ribbons over the shoulders, tails front and back.
-	figure.add_child(_ribbon(Vector3(-0.14, 1.36, -0.04), Vector3(-0.42, 1.05, -0.34), 0.08, Color("9fd8ff"), 0.8))
-	figure.add_child(_ribbon(Vector3(-0.42, 1.05, -0.34), Vector3(-0.50, 0.70, -0.52), 0.07, Color("9fd8ff"), 0.8))
-	figure.add_child(_ribbon(Vector3(0.14, 1.36, -0.04), Vector3(0.42, 1.05, -0.34), 0.08, Color("9fd8ff"), 0.8))
-	figure.add_child(_ribbon(Vector3(0.42, 1.05, -0.34), Vector3(0.50, 0.70, -0.52), 0.07, Color("9fd8ff"), 0.8))
-	figure.add_child(_ribbon(Vector3(-0.13, 1.36, 0.05), Vector3(-0.24, 0.95, 0.16), 0.07, Color("9fd8ff"), 0.8))
-	figure.add_child(_ribbon(Vector3(0.13, 1.36, 0.05), Vector3(0.24, 0.95, 0.16), 0.07, Color("9fd8ff"), 0.8))
+	figure.add_child(_ribbon(Vector3(-0.14, 1.36, -0.04), Vector3(-0.42, 1.05, -0.34), 0.08, Color("9fd8ff"), 0.55, 0.07, 0.06, 3))
+	figure.add_child(_ribbon(Vector3(-0.42, 1.05, -0.34), Vector3(-0.50, 0.70, -0.52), 0.07, Color("9fd8ff"), 0.55, 0.05, -0.06, 4))
+	figure.add_child(_ribbon(Vector3(0.14, 1.36, -0.04), Vector3(0.42, 1.05, -0.34), 0.08, Color("9fd8ff"), 0.55, 0.07, -0.06, 3))
+	figure.add_child(_ribbon(Vector3(0.42, 1.05, -0.34), Vector3(0.50, 0.70, -0.52), 0.07, Color("9fd8ff"), 0.55, 0.05, 0.06, 4))
+	figure.add_child(_ribbon(Vector3(-0.13, 1.36, 0.05), Vector3(-0.24, 0.95, 0.16), 0.07, Color("9fd8ff"), 0.55, 0.02, -0.09, 4))
+	figure.add_child(_ribbon(Vector3(0.13, 1.36, 0.05), Vector3(0.24, 0.95, 0.16), 0.07, Color("9fd8ff"), 0.55, 0.02, 0.09, 4))
 	parent.add_child(figure)
 	return figure

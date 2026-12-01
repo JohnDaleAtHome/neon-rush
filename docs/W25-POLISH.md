@@ -57,3 +57,9 @@ visible at gameplay distance than in the 800px close-ups).
 - Fix: hand moved onto the true haft line at (0.461,1.35,0.05); forearm re-angled rot z=-36, center (0.3995,1.266), len 0.21, forming an exact elbow chain with the sleeve end at (0.338,1.182).
 - Verification by a color-coded debug capture (haft forced red, hand forced green, unshaded): minimum hand-to-haft distance 1px; hand center projects onto the haft line. Normal-color capture /tmp/w25_wugang_after8.png shows the haft visibly passing through the fist.
 - Regression: 103/103 suites green (5 batches, 21+20+20+22+20, logs /tmp/w25d_r0..r4).
+
+## Step 4: Chang'e moon-scarf ribbons (this commit)
+- Nit: the moon-scarf ribbons read as flat paper strips (single dead-straight BoxMesh slabs, emission 0.8 flattening all shading).
+- Fix: _ribbon() now builds a faceted drape, a quadratic bezier chain of box segments (sag with gravity + sideways curl + progressive roll per facet, params default to the old single-slab behavior). Six scarf calls updated: shoulder drapes 3 segs, tails 4 segs; emission dropped 0.8 to 0.55 so the directional light shapes the facets.
+- Evidence: tools/w25_change_capture.gd (figure alone, cam (0,1.15,2.6) fov 30, optional roty). Before /tmp/w25_change_before.png, after front /tmp/w25_change_after2.png, after 3/4 /tmp/w25_change_34.png. Front tails now bow outward with curl at the tips; shoulder drapes flow with visible facet shading.
+- Regression: 103/103 suites green (5 batches, 21+20+20+22+20, logs /tmp/w25e_r0..r4).

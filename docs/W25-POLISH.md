@@ -44,3 +44,10 @@ Next step if revisited: delete ONLY the inner-radius layer of surf0 temple
 faces (radial distance below the shell median) instead of both layers, or
 accept the arcs as fur texture at 390px gameplay size (they are far less
 visible at gameplay distance than in the 800px close-ups).
+
+## Step 3: Wu Gang beard + arms (commit pending this section)
+- Beard: wedge spike replaced with a goatee cluster (moustache bar, chin tuft, two jaw tufts) in skin-dark tone; reads as a beard in close-up captures.
+- Arms: single stiff tubes replaced with two-bone arms. Left: sleeve rot z=-20 + skin forearm rot z=-8, hanging pose. Right: sleeve rot z=45 (center 0.26,1.26) + forearm rot z=13 (center 0.360,1.244) + hand sphere at (0.383,1.15,0.05), bent at the elbow, hand gripping the axe haft low.
+- Grip verified by camera projection, not pixel eyeballing: hand center projects onto the haft line (both at screen (653,301) in the roty=12 capture); pixel-level min distance hand-to-haft = 2px front view, 8.5px side view.
+- Tooling: tools/w25_wugang_capture.gd (figure alone, cam (0,1.15,2.6) fov 30, optional roty arg). Note: cylinder rotation_degrees.z=theta maps the +y axis to (sin theta, cos theta) in the figure plane; the debug projection script (gitignored /tmp/wugang_proj2.gd) prints per-node screen coords.
+- Regression: 103/103 suites green (5 batches, 21+20+20+22+20, logs /tmp/w25c_r0..r4).

@@ -66,17 +66,24 @@ static func build(parent: Node3D) -> Node3D:
 	sash.position = Vector3(0, 0.92, 0)
 	sash.material_override = _mat(Color("d9a441"), 0.35)
 	figure.add_child(sash)
-	# Rolled sleeves: forearms bare, upper arms robed.
-	var arm_l = _cyl(0.045, 0.055, 0.46, Vector3(-0.235, 1.10, 0.05), Color("515c7a"))
-	arm_l.rotation_degrees = Vector3(-10, 0, -24)
-	figure.add_child(arm_l)
-	var hand_l = _sphere(0.05, Vector3(-0.315, 0.90, 0.10), Color("e8b98f"))
+	# W25: two-bone arms replace the stiff single tubes; rolled sleeves keep
+	# the forearms bare. Left arm hangs with a slight elbow bend.
+	var upper_l = _cyl(0.05, 0.058, 0.25, Vector3(-0.233, 1.163, 0.03), Color("515c7a"))
+	upper_l.rotation_degrees = Vector3(-6, 0, -20)
+	figure.add_child(upper_l)
+	var fore_l = _cyl(0.038, 0.047, 0.22, Vector3(-0.291, 0.936, 0.07), Color("e8b98f"))
+	fore_l.rotation_degrees = Vector3(-8, 0, -8)
+	figure.add_child(fore_l)
+	var hand_l = _sphere(0.05, Vector3(-0.306, 0.827, 0.09), Color("e8b98f"))
 	figure.add_child(hand_l)
-	# Right arm raised with the axe resting on the shoulder.
-	var arm_r = _cyl(0.045, 0.055, 0.44, Vector3(0.27, 1.22, 0.02), Color("515c7a"))
-	arm_r.rotation_degrees = Vector3(10, 0, 52)
-	figure.add_child(arm_r)
-	var hand_r = _sphere(0.05, Vector3(0.422, 1.40, 0.05), Color("e8b98f"))
+	# Right arm bent at the elbow so the hand grips the axe haft on the shoulder.
+	var upper_r = _cyl(0.05, 0.058, 0.22, Vector3(0.26, 1.26, 0.03), Color("515c7a"))
+	upper_r.rotation_degrees = Vector3(0, 0, 45)
+	figure.add_child(upper_r)
+	var fore_r = _cyl(0.038, 0.047, 0.194, Vector3(0.360, 1.244, 0.045), Color("e8b98f"))
+	fore_r.rotation_degrees = Vector3(0, 0, 13)
+	figure.add_child(fore_r)
+	var hand_r = _sphere(0.055, Vector3(0.383, 1.15, 0.05), Color("e8b98f"))
 	figure.add_child(hand_r)
 	# Axe: dark wood haft, pale steel head seated on the haft's top end.
 	var haft = _cyl(0.022, 0.026, 0.78, Vector3(0.50, 1.30, 0.05), Color("5a4326"))
@@ -97,10 +104,19 @@ static func build(parent: Node3D) -> Node3D:
 	figure.add_child(hair)
 	figure.add_child(_cyl(0.045, 0.055, 0.10, Vector3(0, 1.70, -0.02), Color("2a2320")))
 	figure.add_child(_cyl(0.058, 0.058, 0.03, Vector3(0, 1.665, -0.02), Color("d9a441"), 0.3))
-	# Beard: small dark wedge under the chin, fitting the woodcutter tale.
-	var beard = _cyl(0.012, 0.05, 0.11, Vector3(0, 1.405, 0.125), Color("4a3c32"))
-	beard.rotation_degrees.x = 14
-	figure.add_child(beard)
+	# W25: goatee cluster hugs the chin instead of the old wedge spike:
+	# moustache bar, wide chin tuft (wide end against the jaw), jaw tufts.
+	var moustache = _box(Vector3(0.07, 0.016, 0.02), Vector3(0, 1.455, 0.15), Color("5a463a"))
+	figure.add_child(moustache)
+	var chin_beard = _cyl(0.04, 0.014, 0.075, Vector3(0, 1.405, 0.126), Color("5a463a"))
+	chin_beard.rotation_degrees.x = 8
+	figure.add_child(chin_beard)
+	var jaw_l = _cyl(0.008, 0.026, 0.065, Vector3(-0.072, 1.425, 0.115), Color("5a463a"))
+	jaw_l.rotation_degrees = Vector3(8, 0, -14)
+	figure.add_child(jaw_l)
+	var jaw_r = _cyl(0.008, 0.026, 0.065, Vector3(0.072, 1.425, 0.115), Color("5a463a"))
+	jaw_r.rotation_degrees = Vector3(8, 0, 14)
+	figure.add_child(jaw_r)
 	# Eyes and calm brows, facing the camera.
 	figure.add_child(_sphere(0.018, Vector3(-0.055, 1.515, 0.145), Color("1d1712")))
 	figure.add_child(_sphere(0.018, Vector3(0.055, 1.515, 0.145), Color("1d1712")))

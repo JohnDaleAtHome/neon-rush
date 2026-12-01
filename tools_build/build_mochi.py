@@ -275,7 +275,13 @@ for comp in prim_components(sv,si):
     keep=np.isin(si,comp).all(1);remaining &= ~keep
     q=dict(sp);q['attributes']=dict(sp['attributes']);q['indices']=add_accessor(js,binb,si[keep].astype(np.uint32).reshape(-1),'SCALAR',34963);q['material']=mat
     q['attributes']['POSITION']=add_accessor(js,binb,sv.astype(np.float32),'VEC3',34962);prims.append(q)
-sp['indices']=add_accessor(js,binb,si[remaining].astype(np.uint32).reshape(-1),'SCALAR',34963)
+# W25: drop the leftover inner-ear blades from the secondary prim - they
+# z-fight with the rebuilt ear base and read as dark speckled arcs. Anything
+# below jaw height (chin/throat secondary fur) stays.
+svf=accessor(js,binb,sp['indices']).reshape(-1,3)
+low=sv[svf,2].min(1)<=.0210
+sp['indices']=add_accessor(js,binb,svf[low].astype(np.uint32).reshape(-1),'SCALAR',34963)
+print('inner-ear blades dropped:',int((~low).sum()),'faces kept',int(low.sum()))
 
 # Concept silhouette: tapered cheek tufts and forelock.
 # Work in the original mesh basis, so the existing skin and animation contract survives.
@@ -303,6 +309,9 @@ def fur_tuft(center, direction, width, length):
       'WEIGHTS_0':add_accessor(js,binb,np.tile(wts0[ni],(len(vv),1)).astype(np.float32),'VEC4')},
       'indices':add_accessor(js,binb,ff.astype(np.uint32).reshape(-1),'SCALAR',34963),
       'material':0,'mode':4})
+# W25: the concept cheek tufts (mesh basis: -y forward, z up).
+for side in [-1,1]:
+ fur_tuft(np.array([side*.0066,-.0046,.0205]),[side*.92,-.30,-.28],.00085,.0024)
 # --- accessories (world bind space) ---
 height = size[1]
 off_boot = height*0.012
@@ -680,6 +689,23 @@ for primitive in prims:
  primitive['attributes']['POSITION']=add_accessor(js,binb,v.astype(np.float32),'VEC3',34962)
 
 
+# W25: the leftover ear-base shell renders dark because its thin-shell
+# normals face inward. Re-point them radially outward from the ear-attach
+# axis so they light like the surrounding fur and read as ear-base fluff.
+for primitive in list(prims):
+ if mats[primitive['material']]['name']!='Bunny_Main':continue
+ v=accessor(js,binb,primitive['attributes']['POSITION']);n=accessor(js,binb,primitive['attributes']['NORMAL'])
+ ji=accessor(js,binb,primitive['attributes']['JOINTS_0']);ww=accessor(js,binb,primitive['attributes']['WEIGHTS_0'])
+ ew=np.zeros(len(v))
+ for k in range(4):ew+=ww[:,k]*np.array([jnames[int(q)].startswith('Ear') for q in ji[:,k]])
+ m=(ew>.35)&(v[:,2]>.0225)&(np.abs(v[:,0])>.0024)
+ if m.any():
+  radial=v.copy();radial[:,0]-=np.sign(v[:,0])*.006;radial[:,1]+=.0015;radial[:,2]-=.0245
+  radial/=np.maximum(np.linalg.norm(radial,axis=1,keepdims=True),1e-12)
+  nn=n.copy();nn[m]=radial[m]
+  primitive['attributes']['NORMAL']=add_accessor(js,binb,nn.astype(np.float32),'VEC3')
+  print('ear-base shell normals re-pointed:',int(m.sum()),'verts')
+
 # Reconstructed curved ear volumes replace the original thin upper-ear geometry.
 for primitive in list(prims):
  if mats[primitive['material']]['name'] not in ['Bunny_Main','Bunny_Secondary']:continue
@@ -691,7 +717,9 @@ for primitive in list(prims):
  if keep.any():primitive['indices']=add_accessor(js,binb,faces[keep].astype(np.uint32).reshape(-1),'SCALAR',34963)
  else:prims.remove(primitive)
 def ear_center(t,side):
- return np.array([side*(.0038+.0058*t+.0006*np.sin(t*np.pi)), -.0020+.0120*t*t, .0260+.0120*t-.0050*t*t])
+ # W25: flared base (lower, slightly wider anchor) covers the ear-base region
+ # left open by the shell cleanup; blends into the original curve by t~.3.
+ return np.array([side*(.0038+.0058*t+.0006*np.sin(t*np.pi)), -.0020+.0120*t*t, .0260+.0120*t-.0050*t*t])+np.array([side*.00075,-.0002,-.0021])*max(0,1-t*3.2)
 def ear_prim(side,inner=False,lock=0):
  vv=[];nn=[];jj=[];ww=[];ff=[];rows=18;cols=14
  for row in range(rows):
@@ -699,7 +727,7 @@ def ear_prim(side,inner=False,lock=0):
   center=ear_center(t,side)
   tangent=ear_center(min(1,t+.001),side)-ear_center(max(0,t-.001),side);tangent/=np.linalg.norm(tangent)
   across=np.cross(tangent,[0,1,0]);across/=np.linalg.norm(across);depth=np.cross(tangent,across)
-  width=(.00165*np.sin(np.pi*(t*.94+.04))**.65+.00004)*(1 if not inner else .61)
+  width=(.00165*np.sin(np.pi*(t*.94+.04))**.65+.00004)*(1 if not inner else .61)*(1+1.15*max(0,1-t*2.6))
   thick=.00028*(np.sin(t*np.pi)*.7+.3)
   if lock:
    center+=across*lock*.0007

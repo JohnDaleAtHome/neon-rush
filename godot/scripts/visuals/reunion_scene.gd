@@ -54,9 +54,13 @@ static func build(parent: Node3D) -> Node3D:
 	scene.add_child(rim)
 	# Cinnamon tree: warm trunk, layered autumn crown.
 	scene.add_child(_cyl(0.16, 0.24, 1.7, Vector3(-0.7, 0.85, -1.2), Color("6b4226")))
-	scene.add_child(_sphere(1.15, Vector3(-0.7, 2.2, -1.2), Color("b4642a")))
-	scene.add_child(_sphere(0.8, Vector3(-1.5, 1.8, -1.0), Color("c57a33")))
-	scene.add_child(_sphere(0.75, Vector3(0.05, 1.85, -1.3), Color("a8562a")))
+	# Crown as clustered puffs: the single smooth ball read as a flat orange
+	# disc from the runner's distance (W26 step 10). Same envelope, leafy silhouette.
+	var crown_tints = ["b4642a","c57a33","a8562a","d18a3f","9c4f24","cc7a2e","b25f2b","c98440"]
+	var crown_puffs = [[-0.7,2.2,-1.2,0.85],[-1.5,1.8,-1.0,0.65],[0.05,1.85,-1.3,0.62],[-1.1,2.6,-1.1,0.55],[-0.25,2.45,-1.35,0.5],[-1.75,2.3,-1.25,0.48],[0.35,2.2,-1.1,0.45],[-0.9,1.55,-0.9,0.42]]
+	for i in range(crown_puffs.size()):
+		var puff = crown_puffs[i]
+		scene.add_child(_sphere(puff[3], Vector3(puff[0], puff[1], puff[2]), Color(crown_tints[i])))
 	# Two red lanterns hanging from the crown.
 	scene.add_child(_sphere(0.14, Vector3(-1.3, 1.35, -0.7), Color("e04438"), 0.9))
 	scene.add_child(_sphere(0.14, Vector3(-0.1, 1.45, -0.8), Color("e04438"), 0.9))

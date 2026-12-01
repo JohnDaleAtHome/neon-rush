@@ -30,10 +30,21 @@ func run():
  var second = await sample(g, 240)
  assert(first == second, "same date seeds the same layout: %d vs %d entities" % [first.size(), second.size()])
 
- # a different mode does not reuse the daily seed stream
- g.mode = "normal"; g.start_level()
- var normal_run = await sample(g, 240)
- assert(normal_run != first, "endless normal is not pinned to the daily seed")
+ # a different mode does not reuse the daily seed stream. Normal mode keeps
+ # the ambient rng state instead of reseeding from the date, so drive it with
+ # known ambient seeds: identical seeds must reproduce the stream, a different
+ # seed must change it. (The old wholesale daily-vs-normal inequality was
+ # date-fragile: with only ~2 waves in the window the streams can coincide -
+ # it failed deterministically on the 2026-12-02 seed, passed on 2026-12-01.)
+ g.mode = "normal"
+ g.rng.seed = 123456789; g.start_level()
+ var normal_a = await sample(g, 240)
+ g.rng.seed = 123456789; g.start_level()
+ var normal_a2 = await sample(g, 240)
+ assert(normal_a == normal_a2, "normal mode follows the ambient rng seed")
+ g.rng.seed = 987654321; g.start_level()
+ var normal_b = await sample(g, 240)
+ assert(normal_b != normal_a, "normal mode is not pinned to one seed stream")
 
  # daily waves mix jump and dodge hazards like the endless modes
  g.rng.seed = g.daily_seed()

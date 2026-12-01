@@ -1,0 +1,153 @@
+{
+  "budget_breaches": [],
+  "frames_per_sample": 20,
+  "h": 844,
+  "renderer": "headless Godot 4.7.2 opengl3 (llvmpipe), emulated",
+  "results": [
+    {
+      "calls": {
+        "mean": 282.0,
+        "p50": 282,
+        "p95": 282
+      },
+      "objects": {
+        "mean": 703.0,
+        "p50": 703,
+        "p95": 703
+      },
+      "primitives": {
+        "mean": 222188.0,
+        "p50": 222188,
+        "p95": 222188
+      },
+      "world": "meadow"
+    },
+    {
+      "calls": {
+        "mean": 79.0,
+        "p50": 79,
+        "p95": 79
+      },
+      "objects": {
+        "mean": 500.0,
+        "p50": 500,
+        "p95": 500
+      },
+      "primitives": {
+        "mean": 58008.0,
+        "p50": 58008,
+        "p95": 58008
+      },
+      "world": "dunes"
+    },
+    {
+      "calls": {
+        "mean": 128.0,
+        "p50": 128,
+        "p95": 128
+      },
+      "objects": {
+        "mean": 549.0,
+        "p50": 549,
+        "p95": 549
+      },
+      "primitives": {
+        "mean": 68106.0,
+        "p50": 68106,
+        "p95": 68106
+      },
+      "world": "grove"
+    },
+    {
+      "calls": {
+        "mean": 109.0,
+        "p50": 109,
+        "p95": 109
+      },
+      "objects": {
+        "mean": 530.0,
+        "p50": 530,
+        "p95": 530
+      },
+      "primitives": {
+        "mean": 58086.0,
+        "p50": 58086,
+        "p95": 58086
+      },
+      "world": "sea"
+    },
+    {
+      "calls": {
+        "mean": 126.0,
+        "p50": 126,
+        "p95": 126
+      },
+      "objects": {
+        "mean": 547.0,
+        "p50": 547,
+        "p95": 547
+      },
+      "primitives": {
+        "mean": 40273.0,
+        "p50": 40273,
+        "p95": 40273
+      },
+      "world": "comet"
+    },
+    {
+      "calls": {
+        "mean": 260.0,
+        "p50": 260,
+        "p95": 260
+      },
+      "objects": {
+        "mean": 681.0,
+        "p50": 681,
+        "p95": 681
+      },
+      "primitives": {
+        "mean": 74342.0,
+        "p50": 74342,
+        "p95": 74342
+      },
+      "world": "palace"
+    },
+    {
+      "calls": {
+        "mean": 60.0,
+        "p50": 60,
+        "p95": 60
+      },
+      "objects": {
+        "mean": 481.0,
+        "p50": 481,
+        "p95": 481
+      },
+      "primitives": {
+        "mean": 23448.0,
+        "p50": 23448,
+        "p95": 23448
+      },
+      "world": "meadow_light"
+    },
+    {
+      "calls": {
+        "mean": 274.55,
+        "p50": 277,
+        "p95": 277
+      },
+      "objects": {
+        "mean": 614.55,
+        "p50": 617,
+        "p95": 617
+      },
+      "primitives": {
+        "mean": 213053.4,
+        "p50": 216286,
+        "p95": 216286
+      },
+      "world": "daily_busy"
+    }
+  ],
+  "w": 390
+}

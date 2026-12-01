@@ -63,3 +63,10 @@ visible at gameplay distance than in the 800px close-ups).
 - Fix: _ribbon() now builds a faceted drape, a quadratic bezier chain of box segments (sag with gravity + sideways curl + progressive roll per facet, params default to the old single-slab behavior). Six scarf calls updated: shoulder drapes 3 segs, tails 4 segs; emission dropped 0.8 to 0.55 so the directional light shapes the facets.
 - Evidence: tools/w25_change_capture.gd (figure alone, cam (0,1.15,2.6) fov 30, optional roty). Before /tmp/w25_change_before.png, after front /tmp/w25_change_after2.png, after 3/4 /tmp/w25_change_34.png. Front tails now bow outward with curl at the tips; shoulder drapes flow with visible facet shading.
 - Regression: 103/103 suites green (5 batches, 21+20+20+22+20, logs /tmp/w25e_r0..r4).
+
+## Step 5: Reunion diorama staging at 390px (this commit)
+- Nit: the finale reunion diorama read as a small far smudge at 390px gameplay width (was position (3.0,1.1,-28), scale 1.6).
+- Fix: moved to (2.8,0.9,-21), scale 2.0, rotation y -30 so the terrace face, cinnamon tree, Chang'e, mooncake table and turtle all read at the end of the lane. Wu Gang stands left of the tree, partly overlapped by the crown from this angle.
+- test_reunion_scene.gd asserted the old placement; updated to the new values (purpose of the assertion is the staging contract, not the numbers).
+- Tooling: tools/w25_finale_capture.gd (story level 5, pieces filled, begin_finale direct, 390x844 frame after 240 steps).
+- Regression: 103/103 suites green (5 batches, 21+20+20+22+20, logs /tmp/w25f_r0..r4; r3 re-run after the test update).

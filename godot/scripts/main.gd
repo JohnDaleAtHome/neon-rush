@@ -1131,9 +1131,9 @@ func begin_finale():
  # Chang'e, Wu Gang and the moon-turtle as 3D scene characters (plan week 13).
  # story_props membership lets finish_story's clear_encounter retire it.
  var reunion=load("res://scripts/visuals/reunion_scene.gd").build(self)
- reunion.position=Vector3(3.0,1.1,-28)
- reunion.rotation_degrees.y=-20
- reunion.scale=Vector3.ONE*1.6
+ reunion.position=Vector3(2.8,0.9,-21)
+ reunion.rotation_degrees.y=-30
+ reunion.scale=Vector3.ONE*2.0
  story_props.append(reunion)
 
 func update_star_storm(dt:float):

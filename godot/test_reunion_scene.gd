@@ -12,7 +12,8 @@ func run():
   assert(g.story_props.size()==1)
   var scene=g.story_props[0]
   assert(scene.name=="ReunionScene" and scene is Node3D)
-  assert(scene.position==Vector3(3.0,1.1,-28) and scene.scale.is_equal_approx(Vector3.ONE*1.6))
+  # W25: moved closer and scaled up so the diorama reads at 390px gameplay width.
+  assert(scene.position==Vector3(2.8,0.9,-21) and scene.scale.is_equal_approx(Vector3.ONE*2.0))
   assert(scene.has_node("ChangeFigure") and scene.has_node("WuGangFigure") and scene.has_node("ReunionTurtle"))
   var change=scene.get_node("ChangeFigure")
   assert(change.find_children("*","MeshInstance3D",true,false).size()>=15)

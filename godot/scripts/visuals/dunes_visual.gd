@@ -68,6 +68,31 @@ func bind(main_node)->void:
  var ejecta=MeshInstance3D.new();ejecta.name="DuneEjecta";ejecta.mesh=stones.commit()
  var gravel=ShaderMaterial.new();gravel.shader=load("res://scripts/visuals/dunes_sand.gdshader");gravel.set_shader_parameter("sand_texture",load("res://assets/textures/dunes_ripple_sand.jpg"));gravel.set_shader_parameter("is_rock",true)
  ejecta.material_override=gravel;landscape.add_child(ejecta)
+ # Moon-silver grass tufts hug the track edge, off the lanes, so the opening
+ # stretch reads tended instead of bare. Matte and muted so they never read as
+ # obstacles or fight the DODGE/JUMP cues; deterministic jitter, no rng use.
+ var tufts=SurfaceTool.new();tufts.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for i in range(150):
+  var tside=1.0 if i%2==0 else -1.0
+  var trow=i/2
+  var tz=18.0-trow*2.3+sin(i*1.37)*0.9
+  var tx=tside*(4.3+0.5*sin(i*2.71)+1.3*absf(sin(i*0.53)))
+  var th=0.45+0.35*absf(sin(i*1.93))
+  var tw=0.05+0.02*absf(sin(i*2.23))
+  var tbase=height(tx,tz)
+  var tint=0.82+0.18*sin(i*3.11)
+  var tcol=Color(0.62*tint,0.68*tint,0.55*tint)
+  for b in range(3):
+   var a=i*0.7+b*2.094
+   var lean=Vector3(cos(a)*0.14,0,sin(a)*0.14)
+   var bx=tx+cos(a)*0.07;var bz=tz+sin(a)*0.07
+   tufts.set_color(tcol)
+   tufts.add_vertex(Vector3(bx-tw,tbase,bz))
+   tufts.add_vertex(Vector3(bx+tw,tbase,bz))
+   tufts.add_vertex(Vector3(bx+lean.x,tbase+th,bz+lean.z))
+ var tuft_mesh=MeshInstance3D.new();tuft_mesh.name="DuneTufts";tuft_mesh.mesh=tufts.commit()
+ var tuft_mat=StandardMaterial3D.new();tuft_mat.vertex_color_use_as_albedo=true;tuft_mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;tuft_mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+ tuft_mesh.material_override=tuft_mat;landscape.add_child(tuft_mesh)
  _desert_architecture()
  _han_street()
  landscape.visible=false

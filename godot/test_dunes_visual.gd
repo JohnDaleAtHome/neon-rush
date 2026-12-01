@@ -19,7 +19,7 @@ func run():
  g.mode="story";g.level=1;g.start_level();g.apply_world(1);await process_frame
  var d=g.dunes_visual
  assert(d.active and d.landscape.visible)
- assert(d.landscape.get_child_count()==14) # W10: two batched Han-street blocks join the baseline scenery
+ assert(d.landscape.get_child_count()==15) # W10: two batched Han-street blocks; W26: moon-silver tuft mesh joins the baseline scenery
  var ejecta=d.landscape.get_node("DuneEjecta")
  assert(ejecta.mesh.get_surface_count()==1)
  assert(ejecta.material_override.get_shader_parameter("is_rock"))
@@ -36,7 +36,7 @@ func run():
  assert(terrain.get_shader_parameter("is_path"))
  assert(terrain.get_shader_parameter("sand_texture").resource_path.ends_with("dunes_ripple_sand.jpg"))
  for child in d.landscape.get_children():
-  if child is MeshInstance3D and child!=d.footing_skirt:
+  if child is MeshInstance3D and child!=d.footing_skirt and child.name!="DuneTufts":
    assert(child.material_override.get_shader_parameter("sand_texture").resource_path.ends_with("dunes_ripple_sand.jpg"))
  g.options.light=true;g.apply_options();await process_frame
  assert(not d.active and not d.landscape.visible)

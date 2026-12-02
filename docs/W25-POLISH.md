@@ -167,3 +167,12 @@ visible at gameplay distance than in the 800px close-ups).
 - C WITHDRAWN: L0 lows ARE bales (authored mesh+texture) and talls ARE bees (bee.glb swarm) - the hint matches the visuals; the red gate in the frame is track scenery. My earlier read was wrong.
 - D VERIFIED: orbs always spawn off the hazard lane; steering to dew is never taught. Lane-change prompt idea recorded.
 - Regression: not run - docs only.
+
+## Step 18: retry/pause/viewport edge-case measurements (data only, no changes)
+- Parent direction Dec 2 13:03: track (2) save/continue/retry/pause + small-screen edge cases, measurement first.
+- Method (tools/w26_edge_probe.gd, committed; viewport probe /tmp/w26_viewport_probe.gd): skilled bot to dew>=2 then idle to death, state snapshotted before/at/after retry; pause toggled with a hazard mid-reaction-window (z=-7.0), held 2s, resumed 0.5s; captures at 280x500 portrait and 800x390 landscape. Data: docs/w26-edge-cases.json.
+- Retry carryover (L0, seed 223): death resets dew 2->0, elapsed->0, hearts->3, shadow_gap->20, speed->12; pieces kept (as the beat promises). Death = full level restart; only prior-level pieces persist. Design question for Vic (Dec 9 list, not a defect): on L0 a death at dew 5/6 loses all six-drop progress - candidate for "keep dew on retry" behind a flag if he wants a gentler first level.
+- Pause fairness VERIFIED: 2s paused froze hazard z (-7.0), elapsed (4.6s) and hearts exactly; resume continued the same hazard from -7.0 to -1.0 over 0.5s (speed-exact) with no hit. hurt() also early-returns while paused. Fair.
+- Small portrait 280x500: HUD, wrapped hint text, DEW progress, JUMP cue and touch buttons all render readable (frame reviewed). Landscape 800x390: layout adapts; minor nit - the 6s story-line/hint panel overlaps the upper track where hazards approach, transient only.
+- Save/continue code read (no live probe): journey.json stores level+pieces only; load validates piece names/order and silently ignores corrupt saves (falls back to level 0) - acceptable failure mode, no write-loss risk found.
+- Regression: not run - tooling + docs only, no game code touched.

@@ -1,0 +1,60 @@
+{
+  "note": "machine data only",
+  "pause": {
+    "after_2s_paused": {
+      "elapsed": 4.6,
+      "hearts": 3,
+      "paused": true,
+      "running": true,
+      "z": -7.0
+    },
+    "after_resume_0.5s": {
+      "hearts": 3,
+      "z": -1.0
+    },
+    "before": {
+      "elapsed": 4.6,
+      "hearts": 3,
+      "kind": "low",
+      "z": -7.0
+    }
+  },
+  "retry": {
+    "after_retry": {
+      "dew": 0,
+      "elapsed": 0.0,
+      "hearts": 3,
+      "lane": 1,
+      "level": 0,
+      "pieces": 0,
+      "shadow_gap": 20.0,
+      "speed": 12
+    },
+    "at_death": {
+      "dew": 2,
+      "elapsed": 15.2,
+      "hearts": 0,
+      "lane": 1,
+      "level": 0,
+      "pieces": 0,
+      "shadow_gap": 20.0,
+      "speed": 12
+    },
+    "before_death": {
+      "dew": 2,
+      "elapsed": 10.1,
+      "hearts": 2,
+      "lane": 1,
+      "level": 0,
+      "pieces": 0,
+      "shadow_gap": 20.0,
+      "speed": 12
+    },
+    "death_action": "RETRY CHECKPOINT",
+    "reached": {
+      "dew2": true,
+      "hearts": 2,
+      "t": 10.1
+    }
+  }
+}

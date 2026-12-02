@@ -176,3 +176,9 @@ visible at gameplay distance than in the 800px close-ups).
 - Small portrait 280x500: HUD, wrapped hint text, DEW progress, JUMP cue and touch buttons all render readable (frame reviewed). Landscape 800x390: layout adapts; minor nit - the 6s story-line/hint panel overlaps the upper track where hazards approach, transient only.
 - Save/continue code read (no live probe): journey.json stores level+pieces only; load validates piece names/order and silently ignores corrupt saves (falls back to level 0) - acceptable failure mode, no write-loss risk found.
 - Regression: not run - tooling + docs only, no game code touched.
+
+## Step 19: flagged "steer to gather dew" one-time prompt (default off)
+- Parent direction Dec 2 13:03: track (3) design ideas behind flags; Dec 2 14:45: lane-change prompt only if cheap. This is the step-16 finding D idea, built opt-in.
+- Variant (godot/scripts/main.gd, tuning.dew_prompt default false): the first time a dew orb passes the player uncollected on story L0, a one-time 3s status prompt shows "DEW GLOWS OFF THE PATH - STEER TO GATHER" (reuses the pickup_feedback slot). Once per level attempt, no other behaviour touched.
+- Evidence: flag-on probe (idle bot, seed 104729) fires the prompt exactly once at t=4.4s when the first orb passes; frame docs/w26-dew-prompt.png shows it readable alongside the hint and JUMP cue. Default byte-identical: 3 isolated spot-check campaigns (skilled 811, delayed 104729, erratic 223) match pre-change code exactly (deaths, hits, end state).
+- Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26g_*). Machine-QA only; no deploy, default campaign untouched.

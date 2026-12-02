@@ -102,7 +102,10 @@ var spawn_time = 1.5
 # Opt-in tuning variants (W26 step 15): default = shipped behaviour, only set
 # by tooling/debug. l4_ease = wider L4 hazard spacing; l5_intense = denser
 # Guardian attacks (shorter bolt warning, rings every 2nd closed window).
-var tuning = {"l4_ease": false, "l5_intense": false}
+var tuning = {"l4_ease": false, "l5_intense": false, "dew_prompt": false}
+# dew_prompt (default off): one-time L0 nudge the first time a dew orb passes
+# uncollected - teaches the lane steering the hint text never explains.
+var dew_prompt_shown = false
 var hearts = 3
 var dew = 0
 var level = 0
@@ -656,6 +659,7 @@ func start_level():
  risk_bonus = 0
  pickup_feedback_time = 0
  pickup_feedback = ""
+ dew_prompt_shown = false
  run_best_at_start = int(stats.get(mode, {}).get("best", 0))
  new_best_announced = false
  shield = false
@@ -975,6 +979,10 @@ func _process(dt):
   if not running: break
   var kind: String = item.get_meta("kind")
   if kind == "orb" and not reduced_motion(): item.rotation.y += dt * 2
+  if tuning.get("dew_prompt", false) and kind == "orb" and not dew_prompt_shown and mode == "story" and level == 0 and item.position.z > 0.5:
+   dew_prompt_shown = true
+   pickup_feedback = "DEW GLOWS OFF THE PATH - STEER TO GATHER"
+   pickup_feedback_time = 3.0
   var item_start: Vector3 = item.position
   if item.has_meta("sway"):
    item.position.x = LANES[int(item.get_meta("lane"))] + sin(elapsed * 2 + float(item.get_instance_id() % 9)) * 0.8

@@ -159,3 +159,11 @@ visible at gameplay distance than in the 800px close-ups).
 - Finding C (naming vs visual, hypothesis): the hint says "bales"/"bees" but the meadow low hazard renders as a red moon-festival gate - the instruction words may not match what the player sees. Story voice is Vic's call.
 - Finding D (dew teaching is implicit): orbs always spawn in a lane the hazard is NOT in, so gathering dew requires lane changes the hint never explains; idle dies with dew 0. A lane-change prompt is a possible design idea (track 3, behind a flag if it changes feel).
 - Regression: not run - measurement tooling + docs only, no game code touched.
+
+## Step 17: FTPE findings verified against code (docs only, no changes)
+- Parent Dec 2 14:45: verify A and C against what really spawns/renders; B and D to the Dec 9 list as design ideas; no text edits.
+- A VERIFIED: the story fail beat advises "slide under arches" on all levels, but beams only spawn on L2/L3/L4. Proposed per-level wording recorded in docs/w26-ftpe-findings.md for Vic.
+- B VERIFIED: L0 tall eligibility is elapsed >= 4s at 25%/wave; first dodge moment measured ~32s. Early-bee design idea recorded.
+- C WITHDRAWN: L0 lows ARE bales (authored mesh+texture) and talls ARE bees (bee.glb swarm) - the hint matches the visuals; the red gate in the frame is track scenery. My earlier read was wrong.
+- D VERIFIED: orbs always spawn off the hazard lane; steering to dew is never taught. Lane-change prompt idea recorded.
+- Regression: not run - docs only.

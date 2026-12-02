@@ -1,0 +1,23 @@
+{
+  "mochi_beat": {
+    "action": "OFFER A MOCHI",
+    "elapsed": 28.0,
+    "entities_during_crossing": 0,
+    "hearts": 3,
+    "hearts_after_3s_beat": 3,
+    "level_after_crossing": 5,
+    "pieces_after_crossing": 5,
+    "shadow_after_3s_beat": 6.0,
+    "shadow_before": 6.0,
+    "shadow_during_6s_crossing": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    "unlock_after_action": true
+  },
+  "note": "machine data only"
+}

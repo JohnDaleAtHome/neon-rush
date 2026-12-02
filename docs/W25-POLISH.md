@@ -210,3 +210,9 @@ visible at gameplay distance than in the 800px close-ups).
 - Variant (godot/scripts/main.gd, tuning.l4_bridge_second default false): on story L4 the first wave of an attempt is never the collapsing star bridge - a bridge first wave becomes a low instead; later waves untouched. Story-only (chase mode players are past onboarding).
 - Evidence: flag-on probe on seed 104729 (unmodified: bridge first at t=1.5s) now opens with a low, and waves 2-4 are identical to unmodified (beam, beam, low). Default byte-identical: 3 isolated spot-check campaigns (skilled 811, delayed 104729, erratic 223) match pre-change code exactly.
 - Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26i_*). Machine-QA only; no deploy, default campaign untouched.
+
+## Step 24: shadow-gap freeze across the L4 end beat + crossing (data only, no changes)
+- Method (tools/w26_shadow_edge_probe.gd, committed): skilled bot through the campaign to the L4 mochi beat, beat held 3s without acting, then the 6s unlock crossing; shadow_gap/hearts/entities sampled throughout. Data: docs/w26-shadow-edge.json.
+- VERIFIED fair: shadow_gap frozen during the held beat (6.0m before and after 3s, hearts unchanged) and during the whole crossing (6.0m flat for 5s until the L5 start resets it to 20); entities cleared during the crossing, level advances to 5 with all 5 pieces.
+- Noted (no action): the skilled bot reached the beat with only 6.0m of shadow gap left (catch is 2.5m) - consistent with the step-13 L4 spike finding; the freeze means the close call is fair.
+- Regression: not run - tooling + docs only.

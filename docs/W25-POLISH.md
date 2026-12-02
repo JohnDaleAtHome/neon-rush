@@ -197,3 +197,10 @@ visible at gameplay distance than in the 800px close-ups).
 - Finding F (discard banks the score, design question for Vic): discarding a mid-run journey records the partial score as the mode best - a player can bail out of a failing run and keep a lucky early score. Verified: discard at 900 set best=900.
 - Boss fire (noted, fair): firing with the shield closed spawns the shot and consumes the 0.3s cooldown but cannot damage - mistimed fire is mildly punished, by design.
 - Regression: not run - tooling + docs only, no game code touched.
+
+## Step 22: per-level hint vs first-hazard measurement (data only, no changes)
+- Method (tools/w26_hint_probe.gd, committed): story L1-L4, idle bot, first 8 spawns per level vs the level hint text. Data: docs/w26-hint-hazard-match.json.
+- L2/L3 fine: first hazard matches the hint (L2 beam = "slide under branches"; L3 covers both actions).
+- Finding G VERIFIED: L1's hint teaches only jumping but L1 spawns dodge-talls 50% - measured first hazard is a tall arriving ~4.4s. The DODGE cue label on the hazard carries the read. Proposed wording recorded (Vic's voice).
+- Finding H VERIFIED: L4's first wave can be the never-before-seen collapsing bridge (t=1.5s) with no teaching on the hardest level; it does telegraph + JUMP cue. Design idea recorded (flag if built).
+- Regression: not run - tooling + docs only.

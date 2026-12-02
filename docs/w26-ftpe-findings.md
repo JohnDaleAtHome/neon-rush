@@ -30,3 +30,22 @@ Verification of step-16 findings against spawn and render code:
 - Design idea for Vic (not applied, flag if built): a one-time early prompt
   like "Dew glows off the path - steer to gather" the first time dew passes
   uncollected.
+
+## G - VERIFIED (step 22): L1 hint never mentions dodging
+- Current text (scripts/visuals/hud_theme.gd LEVEL_HINTS[1]): "Silver Moon:
+  long hops over the crater lips."
+- Reality: L1 spawns tall (sand serpent, dodge) and low (crater, jump) 50/50;
+  measured first hazard is a tall arriving ~4.4s. The DODGE action cue does
+  appear on the hazard itself, so the player is not lost, but the hint text
+  only teaches jumping. Data: docs/w26-hint-hazard-match.json.
+- Proposed wording for Vic (not applied): "Silver Moon: hop the craters,
+  dodge the serpents."
+
+## H - VERIFIED (step 22): L4's brand-new collapsing bridge arrives untaught
+- Reality: L4's very first wave (t=1.5s, arriving ~5s) can be the collapsing
+  star bridge - a mechanic seen nowhere before - on the hardest level, with
+  the hint "Gather light. Hits let the shadow closer." saying nothing about
+  it. The bridge does telegraph (warn then collapse) and carries a JUMP cue.
+- Design idea for Vic (not applied, flag if built): guarantee the first L4
+  wave is an ordinary hazard so the bridge always appears second, or add a
+  one-time "THE BRIDGE DROPS - JUMP EARLY" prompt on first bridge.

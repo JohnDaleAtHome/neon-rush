@@ -1,0 +1,147 @@
+{
+  "levels": [
+    {
+      "first_bridge_t": null,
+      "hint": "Silver Moon: long hops over the crater lips.",
+      "hint_matches_game": true,
+      "level": 1,
+      "spawns": [
+        {
+          "kind": "tall",
+          "lane": 1,
+          "t": 1.5
+        },
+        {
+          "kind": "low",
+          "lane": 2,
+          "t": 4.0
+        },
+        {
+          "kind": "low",
+          "lane": 2,
+          "t": 6.5
+        },
+        {
+          "kind": "tall",
+          "lane": 1,
+          "t": 9.1
+        },
+        {
+          "kind": "tall",
+          "lane": 1,
+          "t": 11.6
+        },
+        {
+          "kind": "low",
+          "lane": 2,
+          "t": 14.1
+        }
+      ]
+    },
+    {
+      "first_bridge_t": null,
+      "hint": "Cinnamon Moon: slide under branches. Help the firefly.",
+      "hint_matches_game": true,
+      "level": 2,
+      "spawns": [
+        {
+          "kind": "beam",
+          "lane": 1,
+          "t": 1.5
+        },
+        {
+          "kind": "low",
+          "lane": 2,
+          "t": 4.0
+        },
+        {
+          "kind": "low",
+          "lane": 2,
+          "t": 6.5
+        },
+        {
+          "kind": "beam",
+          "lane": 1,
+          "t": 9.1
+        },
+        {
+          "kind": "beam",
+          "lane": 1,
+          "t": 11.6
+        },
+        {
+          "kind": "low",
+          "lane": 2,
+          "t": 14.1
+        }
+      ]
+    },
+    {
+      "first_bridge_t": null,
+      "hint": "Storm Moon: jump waves. Slide under lightning arches.",
+      "hint_matches_game": true,
+      "level": 3,
+      "spawns": [
+        {
+          "kind": "beam",
+          "lane": 1,
+          "t": 1.5
+        },
+        {
+          "kind": "low",
+          "lane": 2,
+          "t": 4.0
+        },
+        {
+          "kind": "low",
+          "lane": 2,
+          "t": 6.5
+        },
+        {
+          "kind": "beam",
+          "lane": 1,
+          "t": 9.1
+        },
+        {
+          "kind": "beam",
+          "lane": 1,
+          "t": 11.6
+        },
+        {
+          "kind": "low",
+          "lane": 2,
+          "t": 14.1
+        }
+      ]
+    },
+    {
+      "first_bridge_t": 1.5,
+      "hint": "Gather light. Hits let the shadow closer.",
+      "hint_matches_game": true,
+      "level": 4,
+      "spawns": [
+        {
+          "kind": "bridge",
+          "lane": 1,
+          "t": 1.5
+        },
+        {
+          "kind": "beam",
+          "lane": 1,
+          "t": 3.2
+        },
+        {
+          "kind": "beam",
+          "lane": 2,
+          "t": 4.9
+        },
+        {
+          "kind": "low",
+          "lane": 2,
+          "t": 6.7
+        }
+      ]
+    }
+  ],
+  "note": "machine data only; wording is Vic's call"
+}

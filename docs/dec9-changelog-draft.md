@@ -35,11 +35,16 @@ no real-device performance claims, and human fun/playability is unvalidated.
    celebrated. Show NEW BEST on first runs too?
 6. Discard banks best: abandoning a run mid-way still records its score as
    the mode best. Should only completed runs count?
+7. L1 hint wording: it teaches only jumping, but half the dunes hazards need
+   dodging. Proposed: "Silver Moon: hop the craters, dodge the serpents."
+8. L4's collapsing star bridge (a mechanic seen nowhere else) can be the very
+   first hazard of the hardest level. OK to guarantee it appears second, or
+   add a one-time "bridge drops early" prompt?
 
 ## Needs Vic - try (both ready behind flags, default off)
-7. Dew-steer prompt: one-time nudge the first time dew passes uncollected.
-8. Early bee: guarantees one dodge moment in the first seconds of the game
-   (currently the first one can be ~30 seconds in).
+9. Dew-steer prompt: one-time nudge the first time dew passes uncollected.
+10. Early bee: guarantees one dodge moment in the first seconds of the game
+    (currently the first one can be ~30 seconds in).
 To try these he says yes to a local test build (nothing uploaded), plays,
 and tells us which to make default. Details: docs/w26-how-to-try-variants.md.
 

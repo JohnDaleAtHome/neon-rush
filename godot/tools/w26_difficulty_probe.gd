@@ -87,7 +87,8 @@ func attribute_hit(g) -> String:
  return best
 
 func play_story(g, profile, err_seed) -> Dictionary:
- var r={"deaths":[],"hits":[],"levels":{},"end":"","steps":0}
+ var r={"deaths":[],"hits":[],"levels":{},"end":"","steps":0,"wave_log":[]}
+ var seen={}
  var err_rng=RandomNumberGenerator.new();err_rng.seed=err_seed
  var queue=[]
  var cur=0
@@ -115,10 +116,22 @@ func play_story(g, profile, err_seed) -> Dictionary:
    g._process(1.0/60)
   else:
    g._process(1.0/60)
+  for item in g.entities:
+   var k=item.get_meta("kind")
+   if k in ["orb","shield","shot","star"]: continue
+   var id=item.get_instance_id()
+   if not seen.has(id):
+    seen[id]=true
+    r.wave_log.append({"t":snapped(level_step/60.0,0.1),"lvl":cur,"k":k,"lane":int(item.get_meta("lane"))})
   if g.level!=cur: level_step=0
   cur=g.level
   if g.hearts<last_hearts:
-   r.hits.append({"level":cur,"kind":danger})
+   var snap=[]
+   for item in g.entities:
+    var k=item.get_meta("kind")
+    if k in ["orb","shield","shot","star"]: continue
+    snap.append({"k":k,"lane":int(item.get_meta("lane")),"z":snapped(item.position.z,0.1)})
+   r.hits.append({"level":cur,"kind":danger,"t":snapped(level_step/60.0,0.1),"wave":snap,"lane":g.lane,"height":snapped(g.height,0.1)})
    last_hearts=g.hearts
   r.levels[cur]=true
  r.end=g.action.text
@@ -137,7 +150,7 @@ func run():
    var r=play_story(g,profile,seed*3+1)
    var hits_per={}
    for h in r.hits: hits_per[h.level]=hits_per.get(h.level,0)+1
-   doc.runs.append({"profile":profile,"seed":seed,"end":r.end,"deaths":r.deaths,"hits_per_level":hits_per,"levels_reached":r.levels.keys()})
+   doc.runs.append({"profile":profile,"seed":seed,"end":r.end,"deaths":r.deaths,"hits":r.hits,"wave_log":r.wave_log,"hits_per_level":hits_per,"levels_reached":r.levels.keys()})
    print("run ",profile," seed ",seed," end=",r.end," deaths=",r.deaths.size())
    g.queue_free();await process_frame
  var f=FileAccess.open(out,FileAccess.WRITE);f.store_string(JSON.stringify(doc,"  "));f.close()

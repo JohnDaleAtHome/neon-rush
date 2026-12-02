@@ -188,3 +188,12 @@ visible at gameplay distance than in the 800px close-ups).
 - Variant (godot/scripts/main.gd, tuning.l0_early_bee default false): on story L0, the first wave at elapsed >= 8.0s is forced to a tall (bee) if no tall has spawned yet this attempt; natural talls still count, so it only fires when the rng has not offered one.
 - Evidence: flag-on probe (seed 104729) puts the first bee at spawn t=9.1s (arrives ~12s) vs ~29.3s spawn (~32s arrival) unmodified - "dodge the bees" is practiced in the first seconds. Default byte-identical: 3 isolated spot-check campaigns (skilled 811, delayed 104729, erratic 223) match pre-change code exactly.
 - Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26h_*). Machine-QA only; no deploy, default campaign untouched.
+
+## Step 21: endless best-recording + boss-fire edge cases (data only, no changes)
+- Parent direction Dec 2 13:03: track (2) continued - endless finish/discard and best-recording edge cases, measurement first.
+- Method (tools/w26_stats_probe.gd, committed): scripted scores through the real finish_run / on_action / return_menu paths on mode easy, plus a fire-with-shield-closed check on the guardian. Data: docs/w26-stats-edge-cases.json.
+- Works: tie with best shows no NEW BEST (correct); exceeding best shows NEW BEST and records it (correct); bests only grow via maxi; beat shows the updated best immediately.
+- Finding E (first-run celebration gap, design question for Vic): the first-ever run on a mode records its best but never shows NEW BEST (the gate is run_best_at_start > 0), so a new player's first score goes uncelebrated.
+- Finding F (discard banks the score, design question for Vic): discarding a mid-run journey records the partial score as the mode best - a player can bail out of a failing run and keep a lucky early score. Verified: discard at 900 set best=900.
+- Boss fire (noted, fair): firing with the shield closed spawns the shot and consumes the 0.3s cooldown but cannot damage - mistimed fire is mildly punished, by design.
+- Regression: not run - tooling + docs only, no game code touched.

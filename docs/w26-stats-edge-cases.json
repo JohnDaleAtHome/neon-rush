@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "beat": "RUN COMPLETE\n\ntest first run\n500 points / 100m / 3 treats / 20s\nBest 500\n350 distance + 150 treats\n0 chain + 0 jump + 0 near miss",
+      "best_after": 500,
+      "case": "first run, no prior best",
+      "new_best_shown": false
+    },
+    {
+      "beat": "RUN COMPLETE\n\ntest lower\n300 points / 60m / 1 treats / 10s\nBest 500\n250 distance + 50 treats\n0 chain + 0 jump + 0 near miss",
+      "best_after": 500,
+      "case": "second run lower score",
+      "new_best_shown": false
+    },
+    {
+      "beat": "RUN COMPLETE\n\ntest tie\n500 points / 100m / 3 treats / 20s\nBest 500\n350 distance + 150 treats\n0 chain + 0 jump + 0 near miss",
+      "best_after": 500,
+      "case": "tie with best",
+      "new_best_shown": false
+    },
+    {
+      "beat": "RUN COMPLETE\n\ntest beat\n700 points / 140m / 4 treats / 25s\nBest 700 (NEW BEST)\n500 distance + 200 treats\n0 chain + 0 jump + 0 near miss",
+      "best_after": 700,
+      "case": "exceed best",
+      "new_best_shown": true
+    },
+    {
+      "best_after": 900,
+      "case": "discard mid-run at 900",
+      "runs_recorded": 5
+    },
+    {
+      "case": "fire with shield closed",
+      "fire_cooldown": 0.2,
+      "shield_open": false,
+      "shot_spawned": true
+    }
+  ],
+  "note": "machine data only, scripted scores"
+}

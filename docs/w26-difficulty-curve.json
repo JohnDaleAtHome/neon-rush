@@ -1,0 +1,409 @@
+{
+  "note": "machine bot data only; profiles bound input imperfection, not human fun",
+  "runs": [
+    {
+      "deaths": [
+        {
+          "kind": "",
+          "level": 0,
+          "t": 17.7
+        },
+        {
+          "kind": "",
+          "level": 0,
+          "t": 17.7
+        },
+        {
+          "kind": "",
+          "level": 0,
+          "t": 10.1
+        },
+        {
+          "kind": "low",
+          "level": 4,
+          "t": 9.3
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 7.8
+        },
+        {
+          "kind": "bridge",
+          "level": 4,
+          "t": 7.8
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 7.8
+        },
+        {
+          "kind": "bridge",
+          "level": 4,
+          "t": 16.2
+        },
+        {
+          "kind": "bridge",
+          "level": 4,
+          "t": 14.5
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 11.1
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 9.4
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 11.1
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 14.5
+        }
+      ],
+      "end": "RETRY CHECKPOINT",
+      "hits_per_level": {
+        "0": 11,
+        "4": 23
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "profile": "idle",
+      "seed": 104729
+    },
+    {
+      "deaths": [
+        {
+          "kind": "low",
+          "level": 0,
+          "t": 12.7
+        },
+        {
+          "kind": "",
+          "level": 0,
+          "t": 12.7
+        },
+        {
+          "kind": "tall",
+          "level": 0,
+          "t": 22.7
+        },
+        {
+          "kind": "low",
+          "level": 0,
+          "t": 22.7
+        },
+        {
+          "kind": "low",
+          "level": 1,
+          "t": 17.7
+        },
+        {
+          "kind": "beam",
+          "level": 2,
+          "t": 20.2
+        },
+        {
+          "kind": "",
+          "level": 2,
+          "t": 25.2
+        },
+        {
+          "kind": "",
+          "level": 2,
+          "t": 20.2
+        },
+        {
+          "kind": "beam",
+          "level": 2,
+          "t": 17.7
+        },
+        {
+          "kind": "low",
+          "level": 3,
+          "t": 12.7
+        },
+        {
+          "kind": "",
+          "level": 3,
+          "t": 22.7
+        },
+        {
+          "kind": "",
+          "level": 3,
+          "t": 15.2
+        },
+        {
+          "kind": "beam",
+          "level": 3,
+          "t": 15.2
+        }
+      ],
+      "end": "RETRY CHECKPOINT",
+      "hits_per_level": {
+        "0": 14,
+        "1": 3,
+        "2": 10,
+        "3": 12
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "profile": "idle",
+      "seed": 223
+    },
+    {
+      "deaths": [
+        {
+          "kind": "",
+          "level": 0,
+          "t": 17.7
+        },
+        {
+          "kind": "",
+          "level": 1,
+          "t": 22.7
+        },
+        {
+          "kind": "tall",
+          "level": 1,
+          "t": 17.7
+        },
+        {
+          "kind": "",
+          "level": 2,
+          "t": 17.7
+        },
+        {
+          "kind": "bridge",
+          "level": 4,
+          "t": 10.3
+        },
+        {
+          "kind": "bridge",
+          "level": 4,
+          "t": 10.3
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 23.1
+        },
+        {
+          "kind": "tall",
+          "level": 4,
+          "t": 12.8
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 10.3
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 9.3
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 7.8
+        },
+        {
+          "kind": "beam",
+          "level": 4,
+          "t": 17.9
+        },
+        {
+          "kind": "",
+          "level": 4,
+          "t": 14.5
+        }
+      ],
+      "end": "RETRY CHECKPOINT",
+      "hits_per_level": {
+        "0": 4,
+        "1": 7,
+        "2": 2,
+        "3": 1,
+        "4": 20
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "profile": "idle",
+      "seed": 811
+    },
+    {
+      "deaths": [],
+      "end": "NEW JOURNEY",
+      "hits_per_level": {
+        "1": 2
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "profile": "erratic",
+      "seed": 104729
+    },
+    {
+      "deaths": [],
+      "end": "NEW JOURNEY",
+      "hits_per_level": {
+        "1": 1
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "profile": "erratic",
+      "seed": 223
+    },
+    {
+      "deaths": [],
+      "end": "NEW JOURNEY",
+      "hits_per_level": {
+        "4": 1
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "profile": "erratic",
+      "seed": 811
+    },
+    {
+      "deaths": [],
+      "end": "NEW JOURNEY",
+      "hits_per_level": {
+        "1": 1
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "profile": "delayed",
+      "seed": 104729
+    },
+    {
+      "deaths": [],
+      "end": "NEW JOURNEY",
+      "hits_per_level": {},
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "profile": "delayed",
+      "seed": 223
+    },
+    {
+      "deaths": [],
+      "end": "NEW JOURNEY",
+      "hits_per_level": {
+        "4": 1
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "profile": "delayed",
+      "seed": 811
+    },
+    {
+      "deaths": [],
+      "end": "NEW JOURNEY",
+      "hits_per_level": {
+        "4": 2
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "profile": "skilled",
+      "seed": 104729
+    },
+    {
+      "deaths": [],
+      "end": "NEW JOURNEY",
+      "hits_per_level": {
+        "1": 1
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "profile": "skilled",
+      "seed": 223
+    },
+    {
+      "deaths": [],
+      "end": "NEW JOURNEY",
+      "hits_per_level": {
+        "4": 1
+      },
+      "levels_reached": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "profile": "skilled",
+      "seed": 811
+    }
+  ]
+}

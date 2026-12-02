@@ -118,3 +118,10 @@ visible at gameplay distance than in the 800px close-ups).
 - Test contract update: test_comet_visual.gd child count 47 -> 48 with the batch named in the comment (pre-adjustment failure would be the count check; updated with the same pattern as the dunes W10 note). Corridor rule (|x|>=3.65 per vertex) passes unchanged.
 - Verification (rendered pixels, 390x844, seed 104729, /tmp/w26_level_probe.gd): before/after pairs at path 5% (opening) and 14% (SLIDE+JUMP cues visible). After: violet crystal clusters along both bridge edges; cues unchanged and readable.
 - Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26d_*; comet suites solo first). Machine-QA only; human visual judgment unvalidated.
+
+## Step 12: perf soak + palace balustrade batching (this commit)
+- Parent direction Dec 2 10:45: perf soak next, machine-QA labelled, no device claims.
+- Baseline soak (tools/perf_probe.gd, 390x844, llvmpipe counters, 20-frame samples): meadow 282 calls / 218k prim, dunes 78 / 52k, grove 126 / 62k, sea 109 / 52k, comet 125 / 35k, palace 318 / 69k, meadow_light 58 / 17k, daily_busy 274 / 209k. Caps 360 calls p95 / 280k prim p95 per world: no breaches. Finding: palace was the draw-call outlier at 318 mean, and ~104 of those were the step-7 balustrade's individual boxes (17 posts x 2 sides x 3 members + rails).
+- Change (visual-identical batching, palace_visual.gd): balustrade boxes now batch per color via SurfaceTool.append_from into 3 meshes per side (104 nodes -> 6). Shapes, positions, colors, material (shaded StandardMaterial, roughness 0.85) unchanged.
+- Verification: rendered-pixel diff of the same finale-street capture (seed 104729, tools/w25_palace_capture.gd) shows ZERO changed pixels in the scenery; the only diff cluster is Mochi's animated pose between runs. Probe after: palace 232 calls / 69k prim (-86 calls, -27%), all other worlds identical, no breaches. Post-change record: docs/w26-perf-soak.json.
+- Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26e_*; palace + render-budget suites solo first). Machine-measured counters only; no device performance claims.

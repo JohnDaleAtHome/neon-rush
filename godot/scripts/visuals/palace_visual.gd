@@ -21,13 +21,16 @@ func bind(main_node)->void:
  for side in [-1.0,1.0]:
   var terrace=MeshInstance3D.new();var floor_mesh=BoxMesh.new();floor_mesh.size=Vector3(52,0.5,235);terrace.mesh=floor_mesh;terrace.position=Vector3(side*30.0,-0.55,-90);var paving=ShaderMaterial.new();paving.shader=load("res://scripts/visuals/palace_stone.gdshader");terrace.material_override=paving;landscape.add_child(terrace)
   # Balustrade: posts with darker bases and cap stones so the row reads as a
-  # crafted railing, not bare pale slabs along the house walls.
+  # crafted railing, not bare pale slabs along the house walls. W26: batched
+  # per color - 104 individual boxes cost ~104 draw calls; 3 batches cost 3.
+  var balustrade={Color("6f7264"):[],Color("565a4e"):[],Color("a2a58f"):[]}
   for i in range(17):
    var post_at=Vector3(side*5.1,0.1,12.0-i*13.0)
-   _box(landscape,Vector3(0.45,0.8,0.45),post_at,Color("6f7264"))
-   _box(landscape,Vector3(0.56,0.12,0.56),post_at+Vector3(0,-0.36,0),Color("565a4e"))
-   _box(landscape,Vector3(0.58,0.14,0.58),post_at+Vector3(0,0.61,0),Color("a2a58f"))
-  _box(landscape,Vector3(0.20,0.18,221),Vector3(side*5.1,0.55,-92),Color("a2a58f"))
+   balustrade[Color("6f7264")].append([Vector3(0.45,0.8,0.45),post_at])
+   balustrade[Color("565a4e")].append([Vector3(0.56,0.12,0.56),post_at+Vector3(0,-0.36,0)])
+   balustrade[Color("a2a58f")].append([Vector3(0.58,0.14,0.58),post_at+Vector3(0,0.61,0)])
+  balustrade[Color("a2a58f")].append([Vector3(0.20,0.18,221),Vector3(side*5.1,0.55,-92)])
+  for color in balustrade:_batch_boxes(landscape,balustrade[color],color)
  var gate=Node3D.new();gate.name="MoonlightGate";landscape.add_child(gate);gate.position=Vector3(0,0,-145);gate.scale=Vector3(1.05,0.65,1.0)
  for side in [-1.0,1.0]:
   var tower=Node3D.new();gate.add_child(tower);tower.position=Vector3(side*15.0,0,0)
@@ -81,6 +84,12 @@ func apply(index:int)->void:
  game.layout_moons(game.get_viewport().get_visible_rect().size)
 func _material(color:Color)->StandardMaterial3D:
  var mat=StandardMaterial3D.new();mat.albedo_color=color;mat.roughness=0.85;return mat
+func _batch_boxes(parent:Node3D,specs:Array,color:Color)->void:
+ var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for spec in specs:
+  var bm=BoxMesh.new();bm.size=spec[0]
+  st.append_from(bm,0,Transform3D(Basis.IDENTITY,spec[1]))
+ var node=MeshInstance3D.new();node.mesh=st.commit();node.material_override=_material(color);parent.add_child(node)
 func _box(parent:Node3D,size:Vector3,at:Vector3,color:Color)->void:
  var node=MeshInstance3D.new();var mesh=BoxMesh.new();mesh.size=size;node.mesh=mesh;node.position=at;node.material_override=_material(color);parent.add_child(node)
 func _roof(width:float,length:float,y:float)->ArrayMesh:

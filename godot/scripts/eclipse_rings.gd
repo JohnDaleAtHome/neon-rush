@@ -6,13 +6,14 @@ extends RefCounted
 # An opened shield window cancels a pending telegraph and consumes the window,
 # so a ring never launches into the player's firing window by surprise.
 const FIRST_WINDOW=2
-const RING_EVERY=3
+# ring_every is an opt-in tuning knob (default = shipped 3).
+var ring_every=3
 const TELEGRAPH_SECONDS=1.2
 var launched_window=-1
 var telegraphing=false
 var telegraph_age=0.0
 func is_ring_window(window:int)->bool:
- return window>=FIRST_WINDOW and (window-FIRST_WINDOW)%RING_EVERY==0
+ return window>=FIRST_WINDOW and (window-FIRST_WINDOW)%ring_every==0
 func reset():
  launched_window=-1
  telegraphing=false
@@ -24,7 +25,7 @@ func step(dt:float,closed:bool,window:int)->Dictionary:
   telegraph_age=0.0
   launched_window=window
   return {"event":"none"}
- if window<FIRST_WINDOW or (window-FIRST_WINDOW)%RING_EVERY!=0: return {"event":"none"}
+ if window<FIRST_WINDOW or (window-FIRST_WINDOW)%ring_every!=0: return {"event":"none"}
  if launched_window==window: return {"event":"none"}
  if not telegraphing:
   telegraphing=true

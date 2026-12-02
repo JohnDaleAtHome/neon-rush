@@ -141,16 +141,24 @@ func play_story(g, profile, err_seed) -> Dictionary:
 func run():
  var args=OS.get_cmdline_user_args()
  var out=args[0] if args.size()>0 else "/tmp/w26_difficulty.json"
+ var tmode=args[1] if args.size()>1 else "default"
+ var only_profile=args[2] if args.size()>2 else ""
+ var only_seed=int(args[3]) if args.size()>3 else -1
  var doc={"note":"machine bot data only; profiles bound input imperfection, not human fun","runs":[]}
  for profile in ["idle","erratic","delayed","skilled"]:
+  if only_profile!="" and profile!=only_profile: continue
   for seed in [104729,223,811]:
+   if only_seed>=0 and seed!=only_seed: continue
    var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
    g.mode="story";g.level=0;g.pieces=[];g.options.sound=false
+   if g.get("tuning")!=null:
+    g.tuning["l4_ease"]=tmode in ["l4_ease","both"]
+    g.tuning["l5_intense"]=tmode in ["l5_intense","both"]
    g.start_level();g.stop_audio();g.rng.seed=seed
    var r=play_story(g,profile,seed*3+1)
    var hits_per={}
    for h in r.hits: hits_per[h.level]=hits_per.get(h.level,0)+1
-   doc.runs.append({"profile":profile,"seed":seed,"end":r.end,"deaths":r.deaths,"hits":r.hits,"wave_log":r.wave_log,"hits_per_level":hits_per,"levels_reached":r.levels.keys()})
+   doc.runs.append({"tuning":tmode,"profile":profile,"seed":seed,"end":r.end,"deaths":r.deaths,"hits":r.hits,"wave_log":r.wave_log,"hits_per_level":hits_per,"levels_reached":r.levels.keys()})
    print("run ",profile," seed ",seed," end=",r.end," deaths=",r.deaths.size())
    g.queue_free();await process_frame
  var f=FileAccess.open(out,FileAccess.WRITE);f.store_string(JSON.stringify(doc,"  "));f.close()

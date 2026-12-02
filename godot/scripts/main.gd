@@ -99,6 +99,10 @@ var slide_time = 0.0
 var speed = 12.0
 var elapsed = 0.0
 var spawn_time = 1.5
+# Opt-in tuning variants (W26 step 15): default = shipped behaviour, only set
+# by tooling/debug. l4_ease = wider L4 hazard spacing; l5_intense = denser
+# Guardian attacks (shorter bolt warning, rings every 2nd closed window).
+var tuning = {"l4_ease": false, "l5_intense": false}
 var hearts = 3
 var dew = 0
 var level = 0
@@ -679,7 +683,9 @@ func start_level():
  boss_clock = 0
  guardian_aim.reset()
  guardian_aim_event="none"
+ guardian_aim.warning_seconds = 0.7 if tuning.get("l5_intense", false) else 1.0
  eclipse_rings.reset()
+ eclipse_rings.ring_every = 2 if tuning.get("l5_intense", false) else 3
  eclipse_ring_event="none"
  star_storm.reset()
  finale=false
@@ -923,7 +929,10 @@ func _process(dt):
   pass # Authored exit only: ordinary movement/contact, no random generation.
  elif not ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)):
   spawn_time -= dt
-  if spawn_time <= 0: spawn_wave(); spawn_time = 1.7 if mode == "chase" or (mode == "story" and level == 4) else 1.3 if mode in ["easy", "normal", "hard"] else 2.5
+  if spawn_time <= 0:
+   spawn_wave()
+   spawn_time = 1.7 if mode == "chase" or (mode == "story" and level == 4) else 1.3 if mode in ["easy", "normal", "hard"] else 2.5
+   if tuning.get("l4_ease", false) and mode == "story" and level == 4: spawn_time = 2.2
   if mode == "mission":
    mission_time += dt
    if mission_phase == 0 and mission_cores >= 6: mission_phase = 1; mission_time = 0; apply_world(1)

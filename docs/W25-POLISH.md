@@ -141,3 +141,11 @@ visible at gameplay distance than in the 800px close-ups).
 - Verdict: hand-scripted optimal replay of the exact 811 wave (hold lane, jump the low) completes with zero hits - avoidable with legal inputs. All skilled L4 hits are bot limitations, NOT fairness defects. No game-code change, no regression test needed.
 - Tuning proposal for Vic (data only, nothing changed): L4 Shadow Comet is a real difficulty spike (hits even the frame-perfect bot via tight two-hazard rhythms, worst idle survival) but provably fair; L1 mild second (one borderline combo); L5 guardian finale never hits any bot - candidate flat stretch at the payoff fight. Decision is Vic's.
 - Regression: not run - tooling + docs only, no game code touched.
+
+## Step 15: opt-in L4 easing + L5 intensity tuning variants (this commit)
+- Parent direction Dec 2 12:51: build the L4 easing and L5 intensity as opt-in variants (default unchanged, not deployed) with bot-measured before/after curves, so Vic can pick on Dec 9 after he plays.
+- Variants (godot/scripts/main.gd tuning dict, default off; guardian_aim.gd / eclipse_rings.gd consts became settable vars, same defaults): l4_ease = L4 story hazard interval 1.7s -> 2.2s; l5_intense = guardian bolt warning 1.0s -> 0.7s + eclipse rings every 3rd -> every 2nd closed window.
+- Measurement fix: bot campaigns share one process showed cross-run noise (sway phase is allocation-order dependent), so the before/after matrix runs each (mode, profile, seed) in its OWN process via new probe args. 36 isolated runs, docs/w26-tuning-variants.json.
+- Default unchanged: same 12 isolated runs on pre-change code vs post-change code with variants off - identical deaths, hits per level, and end state in all 12.
+- Results (machine data, bots bound input imperfection, not human fun): l4_ease cuts L4 exposure ~22% (idle L4 hits 23->18 and 20->18); the seed-811 L4 hit persists for all bot profiles even at 2.2s spacing (it is the known orb-chase bot limitation from step 14, not spacing). l5_intense lands zero hits on every bot - the harder finale stays bot-clean; whether it FEELS better is Vic's call.
+- Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26f_*). Machine-QA only; no deploy, default campaign untouched.

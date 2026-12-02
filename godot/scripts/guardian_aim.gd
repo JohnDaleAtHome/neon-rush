@@ -1,6 +1,7 @@
 extends RefCounted
 # One locked warning/launch per closed Guardian shield window.
-const WARNING_SECONDS=1.0
+# warning_seconds is an opt-in tuning knob (default = shipped 1.0s).
+var warning_seconds=1.0
 var window_id=-1
 var warned=false
 var launched=false
@@ -34,7 +35,7 @@ func step(dt:float,closed:bool,window:int,lane:int)->Dictionary:
   return {"event":"warn","lane":target_lane}
  if launched:return {"event":"none"}
  warning_age+=dt
- if warning_age>=WARNING_SECONDS:
+ if warning_age>=warning_seconds:
   launched=true
   return {"event":"launch","lane":target_lane}
  return {"event":"none"}

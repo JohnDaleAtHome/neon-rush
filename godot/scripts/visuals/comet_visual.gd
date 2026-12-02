@@ -30,6 +30,7 @@ func bind(main_node)->void:
   _fracture(st,pos+Vector3(-signf(spec[0])*spec[2]*0.55,0,-spec[2]*1.1),spec[2]*0.55,spec[3]*0.8)
  var cliffs=MeshInstance3D.new();cliffs.name="CometFractures";cliffs.mesh=st.commit();var cliff_mat=ShaderMaterial.new();cliff_mat.shader=mat.shader;cliff_mat.set_shader_parameter("cliff_surface",true);cliffs.material_override=cliff_mat;landscape.add_child(cliffs)
  _moon_ruins()
+ _stardust_crystals()
  landscape.visible=false
  light_landscape.name="CometLight";add_child(light_landscape)
  for i in range(14):light_landscape.add_child(landscape.get_child(i).duplicate())
@@ -71,6 +72,36 @@ func _moon_ruins():
   for i in range(6):
    var ember_mesh=MeshInstance3D.new();ember_mesh.name="LanternEmber";ember_mesh.set_meta("lantern_ember",true);var es=SphereMesh.new();es.radial_segments=8;es.rings=6;es.radius=0.24+0.06*float(i%2);es.height=es.radius*2.0;ember_mesh.mesh=es
    ember_mesh.position=Vector3(side*(6.8+float((i*5)%6)*1.6),1.0+float(i%3)*1.0,-16.0-i*26.0);ember_mesh.material_override=ember;ember_mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;landscape.add_child(ember_mesh)
+func _stardust_crystals():
+ # W26: star-dust crystal clusters cling to the bridge edges below deck level,
+ # so the opening roadside stops reading bare. Violet comet-stone glow, muted:
+ # never amber (JUMP/dew), cyan (SLIDE) or red (DODGE). Deterministic jitter,
+ # no rng, no collisions; every vertex keeps |x|>=3.65 outside the lanes.
+ var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for i in range(48):
+  var side=1.0 if i%2==0 else -1.0
+  var row=i/2
+  var z=16.0-row*7.0+sin(i*1.61)*2.2
+  var x=side*(4.4+0.9*absf(sin(i*0.83))+0.4*sin(i*2.13))
+  var tint=0.8+0.2*sin(i*2.71)
+  var col=Color(0.42*tint,0.36*tint,0.62*tint)
+  for b in range(3):
+   var a=i*0.9+b*2.094
+   var bx=x+cos(a)*0.16;var bz=z+sin(a)*0.16
+   var h=0.5+0.4*absf(sin(i*1.31+b))
+   var w=0.09+0.03*absf(sin(i*1.97+b))
+   var apex=Vector3(bx+0.10*cos(a*1.7),-1.0+h,bz+0.10*sin(a*1.7))
+   var b0=Vector3(bx-w,-1.0,bz-w);var b1=Vector3(bx+w,-1.0,bz-w)
+   var b2=Vector3(bx+w,-1.0,bz+w);var b3=Vector3(bx-w,-1.0,bz+w)
+   for tri in [[b0,b1,apex],[b1,b2,apex],[b2,b3,apex],[b3,b0,apex]]:
+    st.set_color(col)
+    for v in tri:st.add_vertex(v)
+ var mesh=MeshInstance3D.new();mesh.name="CometCrystals";mesh.mesh=st.commit()
+ var mat=StandardMaterial3D.new();mat.vertex_color_use_as_albedo=true
+ mat.emission_enabled=true;mat.emission=Color("6b5a9e");mat.emission_energy_multiplier=0.55
+ mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+ mesh.material_override=mat;mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ landscape.add_child(mesh)
 func _rock_material(node:Node)->void:
  if node is MeshInstance3D:
   var mat=ShaderMaterial.new();mat.shader=load("res://scripts/visuals/comet_stone.gdshader");node.material_override=mat

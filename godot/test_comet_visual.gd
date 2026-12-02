@@ -7,7 +7,7 @@ func run():
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
  g.level=4;g.apply_world(4)
  check(g.comet_visual.active,"Comet active")
- check(g.comet_visual.landscape.get_child_count()==47,"14plates4shards8chunks1fracturebatch; W11: eight moon ruins and twelve lantern embers")
+ check(g.comet_visual.landscape.get_child_count()==48,"14plates4shards8chunks1fracturebatch; W11: eight moon ruins and twelve lantern embers; W26: one batched star-dust crystal mesh")
  var cliffs=g.comet_visual.landscape.get_node("CometFractures")
  check(cliffs.mesh.get_faces().size()==972,"18fragments324triangles")
  check(cliffs.material_override.get_shader_parameter("cliff_surface"),"separate cliff material")

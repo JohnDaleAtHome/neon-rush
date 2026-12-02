@@ -111,3 +111,10 @@ visible at gameplay distance than in the 800px close-ups).
 - Change (visual-only, reunion_scene.gd): the 3 crown spheres become an 8-puff cluster (radii 0.42-0.85, 8 warm autumn tints b4642a..c98440) in the same envelope. Figures, turtle, table, lanterns, placement and scale untouched; test_reunion_scene asserts pass unchanged.
 - Verification (rendered pixels, 390x844, seed 104729, tools/w25_finale_capture.gd same camera/steps): before = one smooth orange ball dominating the diorama; after = leafy clustered crown, same palette. Figures and terrace unchanged.
 - Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26c_*; test_reunion_scene also solo first). Machine-QA only; human visual judgment unvalidated.
+
+## Step 11: Shadow Comet star-dust crystals fill the bare roadside (this commit)
+- Fourth player-visible improvement. Review evidence: post-changes level sweep (L0/L4 at ~1s and ~7-14%); L4's opening roadside read bare purple deck between the distant moon ruins (ruins start |x|>=12, embers float; nothing grounded near the deck edge).
+- Change (visual-only, comet_visual.gd): 48 star-dust crystal clusters (3 pyramid shards each, one batched "CometCrystals" mesh, vertex-color violet tints + fixed 6b5a9e emission at 0.55) along both bridge edges at |x| 4.0-6.2, y=-1.0 (below deck), z 16 to -150, deterministic sin-hash, no rng, no collisions. Violet is the world's own accent: no clash with JUMP amber, SLIDE cyan, DODGE red or dew glow.
+- Test contract update: test_comet_visual.gd child count 47 -> 48 with the batch named in the comment (pre-adjustment failure would be the count check; updated with the same pattern as the dunes W10 note). Corridor rule (|x|>=3.65 per vertex) passes unchanged.
+- Verification (rendered pixels, 390x844, seed 104729, /tmp/w26_level_probe.gd): before/after pairs at path 5% (opening) and 14% (SLIDE+JUMP cues visible). After: violet crystal clusters along both bridge edges; cues unchanged and readable.
+- Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26d_*; comet suites solo first). Machine-QA only; human visual judgment unvalidated.

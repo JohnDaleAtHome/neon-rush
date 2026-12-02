@@ -1,0 +1,322 @@
+{
+  "events": [
+    {
+      "ev": "hint",
+      "t": 0.0,
+      "text": "Gather six dew drops. Jump the bales, dodge the bees."
+    },
+    {
+      "ev": "story_line",
+      "t": 0.0,
+      "text": "Where the journey begins."
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 1,
+      "t": 1.5
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 2,
+      "t": 4.0
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 1,
+      "t": 4.4
+    },
+    {
+      "ev": "hit",
+      "hearts": 2,
+      "lane": 1,
+      "t": 5.1
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 2,
+      "t": 6.5
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 2,
+      "t": 6.9
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 0,
+      "t": 9.1
+    },
+    {
+      "after_spawn": 3.0,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 2,
+      "t": 9.5
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 1,
+      "t": 11.6
+    },
+    {
+      "after_spawn": 3.0,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 0,
+      "t": 12.0
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 1,
+      "t": 14.1
+    },
+    {
+      "after_spawn": 3.0,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 1,
+      "t": 14.5
+    },
+    {
+      "ev": "hit",
+      "hearts": 1,
+      "lane": 1,
+      "t": 15.2
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 0,
+      "t": 16.6
+    },
+    {
+      "after_spawn": 3.0,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 1,
+      "t": 17.0
+    },
+    {
+      "ev": "message",
+      "t": 17.7,
+      "text": "The silver bell rings\n\nYour bridge pieces are safe. Jump low hazards, dodge tall ones, slide under arches."
+    },
+    {
+      "ev": "hit",
+      "hearts": 0,
+      "lane": 1,
+      "t": 17.7
+    },
+    {
+      "action": "RETRY CHECKPOINT",
+      "ev": "death_screen",
+      "hearts": 0,
+      "t": 17.7
+    },
+    {
+      "ev": "message",
+      "t": 17.7,
+      "text": "Gather six dew drops. Jump the bales, dodge the bees."
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 2,
+      "t": 19.2
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 1,
+      "t": 21.7
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 2,
+      "t": 22.1
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 2,
+      "t": 24.2
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 1,
+      "t": 24.6
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 1,
+      "t": 26.7
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 2,
+      "t": 27.1
+    },
+    {
+      "ev": "spawn",
+      "kind": "tall",
+      "lane": 0,
+      "t": 29.3
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 1,
+      "t": 29.6
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 1,
+      "t": 31.8
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "tall",
+      "lane": 0,
+      "t": 32.2
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 2,
+      "t": 34.3
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 1,
+      "t": 34.7
+    },
+    {
+      "ev": "message",
+      "t": 35.3,
+      "text": "The silver bell rings\n\nYour bridge pieces are safe. Jump low hazards, dodge tall ones, slide under arches."
+    },
+    {
+      "action": "RETRY CHECKPOINT",
+      "ev": "death_screen",
+      "hearts": 0,
+      "t": 35.4
+    },
+    {
+      "ev": "message",
+      "t": 35.4,
+      "text": "Gather six dew drops. Jump the bales, dodge the bees."
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 1,
+      "t": 36.9
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 1,
+      "t": 39.4
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 1,
+      "t": 39.8
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 1,
+      "t": 41.9
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 1,
+      "t": 42.3
+    },
+    {
+      "ev": "spawn",
+      "kind": "low",
+      "lane": 0,
+      "t": 44.4
+    },
+    {
+      "after_spawn": 2.8,
+      "ev": "reaction_window",
+      "kind": "low",
+      "lane": 1,
+      "t": 44.8
+    },
+    {
+      "ev": "message",
+      "t": 45.5,
+      "text": "The silver bell rings\n\nYour bridge pieces are safe. Jump low hazards, dodge tall ones, slide under arches."
+    },
+    {
+      "action": "RETRY CHECKPOINT",
+      "ev": "death_screen",
+      "hearts": 0,
+      "t": 45.5
+    },
+    {
+      "ev": "message",
+      "t": 45.5,
+      "text": "Gather six dew drops. Jump the bales, dodge the bees."
+    },
+    {
+      "dew": 0,
+      "ev": "end",
+      "hearts": 3,
+      "t": 45.5
+    }
+  ],
+  "frames": [
+    {
+      "path": "/tmp/w26_first60/f00.png",
+      "t": 1.0
+    },
+    {
+      "path": "/tmp/w26_first60/f01.png",
+      "t": 3.0
+    },
+    {
+      "path": "/tmp/w26_first60/f02.png",
+      "t": 5.0
+    },
+    {
+      "path": "/tmp/w26_first60/f03.png",
+      "t": 7.0
+    },
+    {
+      "path": "/tmp/w26_first60/f04.png",
+      "t": 10.0
+    }
+  ],
+  "note": "idle bot, machine data only; new-player experience inference is a hypothesis for Vic"
+}

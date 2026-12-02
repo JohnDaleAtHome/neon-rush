@@ -102,10 +102,13 @@ var spawn_time = 1.5
 # Opt-in tuning variants (W26 step 15): default = shipped behaviour, only set
 # by tooling/debug. l4_ease = wider L4 hazard spacing; l5_intense = denser
 # Guardian attacks (shorter bolt warning, rings every 2nd closed window).
-var tuning = {"l4_ease": false, "l5_intense": false, "dew_prompt": false}
+var tuning = {"l4_ease": false, "l5_intense": false, "dew_prompt": false, "l0_early_bee": false}
 # dew_prompt (default off): one-time L0 nudge the first time a dew orb passes
 # uncollected - teaches the lane steering the hint text never explains.
 var dew_prompt_shown = false
+# l0_early_bee (default off): guarantees one bee (tall) wave early on L0 so
+# "dodge the bees" is practiced in the first seconds, not half a minute in.
+var early_bee_done = false
 var hearts = 3
 var dew = 0
 var level = 0
@@ -660,6 +663,7 @@ func start_level():
  pickup_feedback_time = 0
  pickup_feedback = ""
  dew_prompt_shown = false
+ early_bee_done = false
  run_best_at_start = int(stats.get(mode, {}).get("best", 0))
  new_best_announced = false
  shield = false
@@ -718,6 +722,8 @@ func spawn_wave():
  var safe = (l + 1 + rng.randi_range(0, 1)) % 3
  var kind = "low"
  if mode == "story" and level == 0 and elapsed >= 4.0: kind = "tall" if rng.randf() > 0.75 else "low"
+ if tuning.get("l0_early_bee", false) and mode == "story" and level == 0 and elapsed >= 8.0 and not early_bee_done: kind = "tall"
+ if mode == "story" and level == 0 and kind == "tall": early_bee_done = true
  if mode in ["easy", "normal", "hard", "daily"]: kind = "tall" if rng.randf() > 0.45 else "low"
  if mode == "story" and level == 1: kind = "tall" if rng.randf() > 0.5 else "low"
  if (mode == "story" and level in [2,3]) or (mode == "mission" and mission_phase == 1): kind = "beam" if rng.randf() > 0.5 else "low"

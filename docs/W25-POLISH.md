@@ -182,3 +182,9 @@ visible at gameplay distance than in the 800px close-ups).
 - Variant (godot/scripts/main.gd, tuning.dew_prompt default false): the first time a dew orb passes the player uncollected on story L0, a one-time 3s status prompt shows "DEW GLOWS OFF THE PATH - STEER TO GATHER" (reuses the pickup_feedback slot). Once per level attempt, no other behaviour touched.
 - Evidence: flag-on probe (idle bot, seed 104729) fires the prompt exactly once at t=4.4s when the first orb passes; frame docs/w26-dew-prompt.png shows it readable alongside the hint and JUMP cue. Default byte-identical: 3 isolated spot-check campaigns (skilled 811, delayed 104729, erratic 223) match pre-change code exactly (deaths, hits, end state).
 - Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26g_*). Machine-QA only; no deploy, default campaign untouched.
+
+## Step 20: flagged guaranteed-early-bee variant (default off)
+- Step-16 finding B idea, built opt-in per parent Dec 2 14:45 (design ideas flagged, no text edits).
+- Variant (godot/scripts/main.gd, tuning.l0_early_bee default false): on story L0, the first wave at elapsed >= 8.0s is forced to a tall (bee) if no tall has spawned yet this attempt; natural talls still count, so it only fires when the rng has not offered one.
+- Evidence: flag-on probe (seed 104729) puts the first bee at spawn t=9.1s (arrives ~12s) vs ~29.3s spawn (~32s arrival) unmodified - "dodge the bees" is practiced in the first seconds. Default byte-identical: 3 isolated spot-check campaigns (skilled 811, delayed 104729, erratic 223) match pre-change code exactly.
+- Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26h_*). Machine-QA only; no deploy, default campaign untouched.

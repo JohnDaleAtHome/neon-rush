@@ -102,13 +102,16 @@ var spawn_time = 1.5
 # Opt-in tuning variants (W26 step 15): default = shipped behaviour, only set
 # by tooling/debug. l4_ease = wider L4 hazard spacing; l5_intense = denser
 # Guardian attacks (shorter bolt warning, rings every 2nd closed window).
-var tuning = {"l4_ease": false, "l5_intense": false, "dew_prompt": false, "l0_early_bee": false}
+var tuning = {"l4_ease": false, "l5_intense": false, "dew_prompt": false, "l0_early_bee": false, "l4_bridge_second": false}
 # dew_prompt (default off): one-time L0 nudge the first time a dew orb passes
 # uncollected - teaches the lane steering the hint text never explains.
 var dew_prompt_shown = false
 # l0_early_bee (default off): guarantees one bee (tall) wave early on L0 so
 # "dodge the bees" is practiced in the first seconds, not half a minute in.
 var early_bee_done = false
+# l4_bridge_second (default off): the collapsing star bridge (a mechanic seen
+# nowhere else) never opens L4 - the first wave is always a familiar hazard.
+var l4_first_wave_done = false
 var hearts = 3
 var dew = 0
 var level = 0
@@ -664,6 +667,7 @@ func start_level():
  pickup_feedback = ""
  dew_prompt_shown = false
  early_bee_done = false
+ l4_first_wave_done = false
  run_best_at_start = int(stats.get(mode, {}).get("best", 0))
  new_best_announced = false
  shield = false
@@ -728,6 +732,9 @@ func spawn_wave():
  if mode == "story" and level == 1: kind = "tall" if rng.randf() > 0.5 else "low"
  if (mode == "story" and level in [2,3]) or (mode == "mission" and mission_phase == 1): kind = "beam" if rng.randf() > 0.5 else "low"
  if mode == "chase" or (mode == "story" and level == 4): kind = ["low", "tall", "beam", "bridge"][rng.randi_range(0, 3)]
+ if tuning.get("l4_bridge_second", false) and mode == "story" and level == 4 and not l4_first_wave_done:
+  l4_first_wave_done = true
+  if kind == "bridge": kind = "low"
  var size = Vector3(1.4, 0.8, 1.2) if kind == "low" else Vector3(1.4, 2.5, 1.2)
  if kind == "beam": size.y = 0.4
  if kind == "bridge": size = Vector3(5.6, 0.14, 1.6); l = 1

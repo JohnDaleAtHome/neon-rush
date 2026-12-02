@@ -204,3 +204,9 @@ visible at gameplay distance than in the 800px close-ups).
 - Finding G VERIFIED: L1's hint teaches only jumping but L1 spawns dodge-talls 50% - measured first hazard is a tall arriving ~4.4s. The DODGE cue label on the hazard carries the read. Proposed wording recorded (Vic's voice).
 - Finding H VERIFIED: L4's first wave can be the never-before-seen collapsing bridge (t=1.5s) with no teaching on the hardest level; it does telegraph + JUMP cue. Design idea recorded (flag if built).
 - Regression: not run - tooling + docs only.
+
+## Step 23: flagged L4 bridge-second variant (default off)
+- Step-22 finding H idea, built opt-in per parent Dec 2 13:03/14:45.
+- Variant (godot/scripts/main.gd, tuning.l4_bridge_second default false): on story L4 the first wave of an attempt is never the collapsing star bridge - a bridge first wave becomes a low instead; later waves untouched. Story-only (chase mode players are past onboarding).
+- Evidence: flag-on probe on seed 104729 (unmodified: bridge first at t=1.5s) now opens with a low, and waves 2-4 are identical to unmodified (beam, beam, low). Default byte-identical: 3 isolated spot-check campaigns (skilled 811, delayed 104729, erratic 223) match pre-change code exactly.
+- Regression: 103/103 suites green (chunks 11+10+10+10+10+10+11+11+10+10, logs /tmp/w26i_*). Machine-QA only; no deploy, default campaign untouched.

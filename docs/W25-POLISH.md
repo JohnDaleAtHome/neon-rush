@@ -270,3 +270,13 @@ Track (2): verified the stats and checkpoint persistence end to end with real pr
 - Corrupt journey.json: level out of range, or piece names not matching the expected prefix of PIECES, both rejected -> fresh journey (level=0).
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 29 — storage write-failure path (Dec 3)
+Track (2): verified what happens when saves cannot be written (probes: godot/tools/w26_storage_probe.gd, w26_storage_probe2.gd; data: docs/w26-storage-failure.json). Failure injected by pre-creating the app user dir read-only (fresh XDG per run).
+
+**Verified working:**
+- save_options/save_stats/save_checkpoint all fail gracefully against a read-only user dir: no script errors, no crash, game stable over 3 simulated seconds of frames.
+- The storage warning surfaces correctly: SAVE WARNING popup opens with the exact caution text ("Saving may not persist after closing..."), label visible, single popup only.
+- verified_save.replace_file cleans up on failure: no .pending temp files left behind.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

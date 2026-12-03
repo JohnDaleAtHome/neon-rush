@@ -1,0 +1,8 @@
+{
+  "probes": ["godot/tools/w26_storage_probe.gd", "godot/tools/w26_storage_probe2.gd"],
+  "setup": "fresh XDG_DATA_HOME, app user dir pre-created read-only (chmod a-w), real game instance",
+  "save_failure": "save_options/save_stats/save_checkpoint all fail gracefully: no script errors, no crash, game instance stable over 3 simulated seconds of frames",
+  "warning_ux": "storage_warning set; SAVE WARNING popup opens on the next idle frames with the exact caution text, label visible, one popup only",
+  "cleanup": "no .pending temp files left in the user dir after failed replace_file",
+  "verdict": "write-failure path behaves as coded; no defects"
+}

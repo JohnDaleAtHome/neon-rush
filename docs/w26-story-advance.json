@@ -1,0 +1,11 @@
+{
+  "probe": "godot/tools/w26_story_advance_probe.gd",
+  "scope": "story level-advance flow: L0 dew gate and L1 timed gate, encounter choice, unlock segment, piece award, checkpoint",
+  "results": {
+    "L0_dew_gate": "6 dew pickups -> pending_advance, action 'TAKE MOON DEW VIAL', run pauses for the encounter",
+    "L0_unlock": "tapping the choice resumes the run through the unlock segment; after 5s: level 0->1, 'Moon Dew Vial' awarded, dew reset, checkpoint {'level':1,'pieces':['Moon Dew Vial']} saved",
+    "L1_timed_gate": "elapsed reaching the 25s threshold -> pending_advance, action 'LIFT SILVER LANTERN'",
+    "L1_unlock": "unlock completes: level 1->2, 'Silver Lantern' awarded, checkpoint updated in order"
+  },
+  "verdict": "story advance flow behaves as coded; no defects"
+}

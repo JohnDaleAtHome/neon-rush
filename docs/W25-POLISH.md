@@ -259,3 +259,14 @@ Track (2): verified the settings flow end to end with real process relaunches (p
 **Behavior noted (not a defect, no change):** options.sound is forced to false at every launch in both load paths (desktop + browser). This matches the shipped default (sound:false) and web autoplay constraints; sound is a per-session toggle by design.
 
 No code changes this step; verification only. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 28 — stats / gold / journey checkpoint persistence across relaunch (Dec 3)
+Track (2): verified the stats and checkpoint persistence end to end with real process relaunches (probe: godot/tools/w26_stats_persist_probe.gd, data: docs/w26-stats-persistence.json), isolated user dir per run.
+
+**Verified working:**
+- Round trip: stats records, totals, totals_scope, gold_unlocked (via options.json) and the journey checkpoint (level=2, pieces in order) all survive a full process relaunch.
+- History validation on load: rows with an unknown mode or a negative score are rejected; valid rows keep their fields; story rows keep level + outcome.
+- Corrupt stats.json (garbage): stats empty, totals zeroed, no script errors; gold and checkpoint (separate files) unaffected.
+- Corrupt journey.json: level out of range, or piece names not matching the expected prefix of PIECES, both rejected -> fresh journey (level=0).
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

@@ -1,0 +1,15 @@
+{
+  "probe": "godot/tools/w26_stats_persist_probe.gd",
+  "isolation": "fresh XDG_DATA_HOME per run, real process relaunch between save and load",
+  "phaseA_saved": {
+    "records": {"easy": {"best":140,"runs":3}, "story": {"runs":5}},
+    "history_rows": ["easy-valid", "bogus-mode", "easy-negative-score", "story-L2-reunion", "daily-300"],
+    "totals": {"runs":9,"distance":700}, "gold_unlocked": true,
+    "checkpoint": {"level":2,"pieces":["Moon Dew Vial","Silver Lantern"]}
+  },
+  "phaseB_relaunch": "records + totals + totals_scope loaded; history kept exactly the 3 valid rows (bogus mode and negative score rejected); story row kept level=2 and outcome=reunion; gold_unlocked restored from options.json; checkpoint restored level=2 with both pieces",
+  "phaseC_garbage_stats_json": "stats empty, totals zeroed, no script errors; gold and checkpoint unaffected (separate files)",
+  "phaseD_journey_level_out_of_range": "level=9 with 1 piece rejected -> level=0, pieces=[]",
+  "phaseE_journey_wrong_piece_name": "level=1 with piece not matching PIECES[0] rejected -> level=0, pieces=[]",
+  "verdict": "all persistence and validation paths behave as coded; no defects"
+}

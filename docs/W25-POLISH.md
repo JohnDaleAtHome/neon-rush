@@ -306,3 +306,15 @@ Track (2): probed the full mission arc via real gameplay paths (probe: godot/too
 - Retry: start_level fully resets (phase=0, cores=0, timer=0, boss freed, running=true).
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 32 — chase mode shadow pressure (Dec 3)
+Track (2): probed the chase-mode shadow system end to end (probe: godot/tools/w26_chase_probe.gd, data: docs/w26-chase-flow.json), manual frame stepping.
+
+**Verified working:**
+- Decay: shadow gap closes at exactly 1.1m/s; the HUD "Shadow" metric renders.
+- Pushback: orb pickup adds +1.4m; capped at 28m.
+- Penalty: a hit costs exactly 4.5m plus a heart.
+- Catch: gap reaching 2.5m ends the run with the "The shadow caught up. Treats push it back." beat and RETRY RUN.
+- Retry: full reset (gap=20, hearts=3, running).
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

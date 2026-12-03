@@ -1,0 +1,13 @@
+{
+  "probe": "godot/tools/w26_chase_probe.gd",
+  "scope": "chase mode shadow pressure system",
+  "results": {
+    "decay": "shadow_gap decays at exactly 1.1/s (measured 20 -> 14.5 over 5s); HUD 'Shadow' metric renders",
+    "orb_pushback": "orb pickup pushes the shadow back +1.4 (10 -> ~11.35 after pickup frames)",
+    "cap": "pushback capped at 28 (27.95 + pickup -> ~27.96 after cap + decay frames)",
+    "hurt_penalty": "taking a hit costs exactly 4.5m of shadow gap plus a heart",
+    "catch": "gap reaching 2.5 -> run ends with 'The shadow caught up. Treats push it back.' beat and RETRY RUN action",
+    "retry": "start_level resets gap=20, hearts=3, running=true"
+  },
+  "verdict": "chase flow behaves as coded; no defects"
+}

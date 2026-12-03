@@ -280,3 +280,17 @@ Track (2): verified what happens when saves cannot be written (probes: godot/too
 - verified_save.replace_file cleans up on failure: no .pending temp files left behind.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 30 — story L5 guardian fight flow (Dec 3)
+Track (2): probed the boss fight end to end via the real fire path (input_action(3)), driving frames manually with wave spawns suppressed (probe: godot/tools/w26_boss_probe.gd, data: docs/w26-boss-flow.json).
+
+**Verified working:**
+- Shield cycle: closed-window shot -> "Shield closed - wait for green", no damage; open window is 2.4s of the 4.8s cycle.
+- Hit cap: two aligned hits land (hp 3->2->1 with "HIT! Guardian X / 3"); a third shot in the same window is capped ("Two hits landed - wait for green"); boss_hits resets when the shield reopens.
+- Miss: misaligned shot in a fresh window -> "Missed - align with guardian", no damage.
+- Kill: hp 0 -> begin_finale; the kill shot's HIT feedback is intentionally cleared by begin_finale (W14 note: finale banner carries it - documented design, not a defect).
+- Retry: start_level fully resets the fight (hp=3, hits=0, clock=0, shield closed, finale=false, running=true).
+
+One probe-side correction mid-step: initial runs read stale feedback from the previous shot (0.9s feedback window) - probe fixed to clear guardian_feedback before each fire; game code was correct throughout (confirmed with a frame-level trace: impact at the expected 0.26s flight time, hp decremented at the right frame).
+
+No code changes this step; verification only. Regression not re-run (no game code touched since 2e3e04d, 103/103).

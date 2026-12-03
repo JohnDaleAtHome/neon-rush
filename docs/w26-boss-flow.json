@@ -1,0 +1,14 @@
+{
+  "probe": "godot/tools/w26_boss_probe.gd",
+  "scope": "story L5 guardian fight: shield cycle, hit cap, miss, kill -> finale, retry reset",
+  "results": {
+    "closed_window_shot": "feedback 'Shield closed - wait for green', hp unchanged, no hit counted",
+    "open_window_hits": "two aligned shots -> 'HIT! Guardian 2 / 3' then 'HIT! Guardian 1 / 3', hp 3->2->1",
+    "per_window_cap": "third shot in same window -> 'Two hits landed - wait for green', hp unchanged (cap enforced)",
+    "window_transition": "boss_hits resets when the shield reopens (4.8s cycle, 2.4s open)",
+    "missed_shot": "misaligned shot in fresh window -> 'Missed - align with guardian', hp unchanged",
+    "kill_shot": "hp 0 -> finale begins; guardian_feedback intentionally cleared by begin_finale (W14: finale banner carries the message)",
+    "retry_reset": "start_level resets hp=3, hits=0, clock=0, shield closed, finale=false, running=true"
+  },
+  "verdict": "boss fight flow behaves as coded; no defects"
+}

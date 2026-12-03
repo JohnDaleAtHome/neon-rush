@@ -1,0 +1,10 @@
+{
+  "probe": "godot/tools/w26_options_probe.gd",
+  "isolation": "fresh XDG_DATA_HOME per run, real process relaunch between save and load",
+  "phaseA_saved": {"banners":false,"motion":true,"hand":"left","color":"mint","swipe":65,"last_mode":"easy","motion_system":false,"shape":"diamond"},
+  "phaseB_relaunch": "all 8 non-default values loaded; mode restored to easy; sound=false (forced off per launch, by design)",
+  "phaseC_garbage_json": "full defaults, no script errors, game boots",
+  "phaseD_invalid_values": "only valid bool (motion=true) merged; banners='yes', swipe=999/'fast', hand='up', color='blue', last_mode='impossible', shape='blob' all rejected to defaults; unknown_key ignored; legacy rule applied (motion bool + no motion_system key -> motion_system=false)",
+  "phaseE_empty_file": "full defaults, no script errors",
+  "sound_note": "options.sound is forced false at every launch in both load paths (desktop + browser); consistent with shipped default and web autoplay constraints - deliberate, not a defect"
+}

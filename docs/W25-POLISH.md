@@ -245,3 +245,17 @@ The line `if (elapsed > 7 or not options.banners) and not unlock: message.text =
 - Regression: 103/103 suites green (tools/run_tests.py, fresh isolated logs, chunks /tmp/w25g_0a..4b).
 
 **Not changed:** banner durations are the same 7s/3s the original code intended; no tuning, no feel changes beyond the two messages actually being visible.
+
+## Step 27 — options persistence across relaunch + corrupt-file safety (Dec 3)
+Track (2): verified the settings flow end to end with real process relaunches (probe: godot/tools/w26_options_probe.gd, data: docs/w26-options-persistence.json), isolated user dir per run.
+
+**Verified working:**
+- Round trip: 8 non-default options (banners, motion, hand, color, swipe, last_mode, motion_system, shape) saved via save_options() survive a full process relaunch; last_mode correctly restores the selected mode on launch.
+- Corrupt file: garbage JSON -> full defaults, no script errors, game boots.
+- Type-mismatched valid JSON: only entries passing validated_options() merge; every invalid value (wrong type, out-of-range swipe, unknown hand/color/shape/last_mode) falls back to defaults; unknown keys ignored.
+- Empty file: full defaults, no errors.
+- Legacy migration rule confirmed live: a file with a motion bool but no motion_system key sets motion_system=false (manual motion toggle wins over system).
+
+**Behavior noted (not a defect, no change):** options.sound is forced to false at every launch in both load paths (desktop + browser). This matches the shipped default (sound:false) and web autoplay constraints; sound is a per-session toggle by design.
+
+No code changes this step; verification only. Regression not re-run (no game code touched since 2e3e04d, 103/103).

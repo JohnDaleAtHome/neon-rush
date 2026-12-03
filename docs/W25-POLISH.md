@@ -346,3 +346,12 @@ Track (2): probed pause/resume at the two story transition states (probe: godot/
 **Noted, not changed (not a clear defect):** resuming any paused run clears message.text, so a level-hint banner interrupted by a pause does not return. Pre-existing behavior; borderline UX nit. Not added to the Dec 9 list (too minor); noted here for the record.
 
 No code changes this step; verification only. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 36 — discard-run confirm flow (Dec 4)
+Track (2): probed the two-press discard flow for both destinations (probe: godot/tools/w26_discard_probe.gd, data: docs/w26-discard-flow.json).
+
+**Verified working:** discard requests while unpaused are ignored; first press arms the confirm (KEEP RUN + reworded button, run untouched); KEEP RUN unpauses and resets the arm; switching destinations re-arms instead of executing; restart confirm restarts clean and banks the attempt; menu confirm exits to the menu beat with the record banked.
+
+The mid-run best banking observed here is the already-flagged Dec 9 item 6 (Vic's decision); mechanics are as coded.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

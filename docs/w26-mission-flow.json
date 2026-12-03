@@ -1,0 +1,13 @@
+{
+  "probe": "godot/tools/w26_mission_probe.gd",
+  "scope": "mission mode full flow: phase 0 core collection -> phase 1 timed -> phase 2 guardian -> finale -> completion beat -> retry",
+  "results": {
+    "phase0": "starts clean (phase 0, 0 cores, no boss); a real orb pickup increments cores and collected",
+    "phase0_to_1": "6 cores -> phase 1, mission timer reset",
+    "phase1_to_2": "18s -> phase 2, guardian spawned with mission hp=4",
+    "phase2_fight": "guardian killed over two shield windows (2-hit cap respected) -> finale",
+    "finale": "star storm completes -> running=false, completion beat 'MISSION COMPLETE' displayed (persists; confirms the step-26 banner fix on this path)",
+    "retry": "start_level resets phase/cores/timer, frees boss, running=true"
+  },
+  "verdict": "mission flow behaves as coded; no defects"
+}

@@ -294,3 +294,15 @@ Track (2): probed the boss fight end to end via the real fire path (input_action
 One probe-side correction mid-step: initial runs read stale feedback from the previous shot (0.9s feedback window) - probe fixed to clear guardian_feedback before each fire; game code was correct throughout (confirmed with a frame-level trace: impact at the expected 0.26s flight time, hp decremented at the right frame).
 
 No code changes this step; verification only. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 31 — mission mode flow (Dec 3)
+Track (2): probed the full mission arc via real gameplay paths (probe: godot/tools/w26_mission_probe.gd, data: docs/w26-mission-flow.json), manual frame stepping with wave spawns suppressed.
+
+**Verified working:**
+- Phase 0: a real orb pickup increments mission_cores (and collected); 6 cores -> phase 1 with the mission timer reset.
+- Phase 1: 18s -> phase 2, guardian spawned with mission hp=4.
+- Phase 2: guardian killed across two shield windows (per-window 2-hit cap respected) -> finale.
+- Finale: star storm runs to completion -> running=false and the "MISSION COMPLETE" beat displays (persists - the step-26 banner fix holds on this path too).
+- Retry: start_level fully resets (phase=0, cores=0, timer=0, boss freed, running=true).
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

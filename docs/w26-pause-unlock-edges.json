@@ -1,0 +1,11 @@
+{
+  "probe": "godot/tools/w26_pause_unlock_probe.gd",
+  "scope": "pause/resume behavior at story transition boundaries",
+  "results": {
+    "encounter_pause_noop": "during the pending_advance encounter (run paused for the beat), toggle_pause is a no-op: paused stays false, the choice action and beat text stay intact",
+    "unlock_pause_freeze": "pausing mid-unlock freezes unlock_time (1.0s before, 1.0s after 2s of frames), shows RESUME + 'PAUSED - your run is frozen.'",
+    "resume_completes": "resume clears the message, restores the PAUSE button, and the unlock completes normally (piece awarded, level advances)"
+  },
+  "noted_not_changed": "resuming any paused run clears message.text, so a level-hint banner interrupted by a pause does not come back (pre-existing behavior, borderline UX nit, not a clear defect - not changed)",
+  "verdict": "pause edges behave as coded; no defects"
+}

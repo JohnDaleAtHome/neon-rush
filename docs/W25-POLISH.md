@@ -334,3 +334,15 @@ Track (2): probed the story advance gates end to end via real pickup and action 
 - L1: the timed gate (25s) opens the encounter ("LIFT SILVER LANTERN"); unlock completes to level 2 with pieces in order and the checkpoint updated.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 35 — pause edges at story transitions (Dec 4)
+Track (2): probed pause/resume at the two story transition states (probe: godot/tools/w26_pause_unlock_probe.gd, data: docs/w26-pause-unlock-edges.json).
+
+**Verified working:**
+- Encounter state (pending_advance): pause is a no-op - the choice action and beat text stay intact.
+- Mid-unlock pause: the unlock clock freezes while paused; RESUME + frozen message show correctly.
+- Resume: message cleared, PAUSE restored, unlock completes (piece awarded, level advances).
+
+**Noted, not changed (not a clear defect):** resuming any paused run clears message.text, so a level-hint banner interrupted by a pause does not return. Pre-existing behavior; borderline UX nit. Not added to the Dec 9 list (too minor); noted here for the record.
+
+No code changes this step; verification only. Regression not re-run (no game code touched since 2e3e04d, 103/103).

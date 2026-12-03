@@ -49,6 +49,10 @@ no real-device performance claims, and human fun/playability is unvalidated.
 To try these he says yes to a local test build (nothing uploaded), plays,
 and tells us which to make default. Details: docs/w26-how-to-try-variants.md.
 
+12. Daily completion stamp: the game writes a "daily cleared on <date>" marker
+    but never reads it, and it is lost on relaunch. Dead code or the start of
+    an "already cleared today" badge - keep, build, or remove?
+
 ## Still his call from before
 - Release timing for the next public build (we never deploy without his yes).
 - A human listen of the W14/W15 per-world music pass.

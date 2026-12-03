@@ -1,0 +1,14 @@
+{
+  "probe": "godot/tools/w26_daily_rollover_probe.gd",
+  "scope": "daily ritual completion marker + same-day seed + relaunch persistence",
+  "verified": {
+    "completion": "reaching 300m sets stats.daily_last_date to today and shows the 'Daily ritual cleared' beat",
+    "same_day_seed": "restarting daily same day reseeds rng identically (hash of date)",
+    "record_persistence": "the daily mode record (best/distance/runs) survives save+relaunch"
+  },
+  "finding_I": {
+    "what": "stats.daily_last_date is written on daily completion but (1) never read by any game code, and (2) not restored by apply_stats_data, so it is lost on relaunch",
+    "impact": "none user-visible today: nothing consumes the marker; same-day replay works with the same seed; records persist",
+    "status": "dormant marker - either dead code or an unfinished 'already cleared today' feature; design call for Vic, no code change made"
+  }
+}

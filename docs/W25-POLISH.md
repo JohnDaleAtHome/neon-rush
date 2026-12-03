@@ -318,3 +318,10 @@ Track (2): probed the chase-mode shadow system end to end (probe: godot/tools/w2
 - Retry: full reset (gap=20, hearts=3, running).
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 33 — daily ritual marker lifecycle + date rollover (Dec 4)
+Track (2): verified the daily completion flow across a relaunch (probe: godot/tools/w26_daily_rollover_probe.gd, data: docs/w26-daily-rollover.json).
+
+**Verified working:** completion sets the date marker and shows the beat; same-day restarts reseed identically; the daily mode record (best/distance/runs) persists across relaunch.
+
+**Finding I (design question for Vic, no code change):** `stats.daily_last_date` is written on daily completion but never read anywhere, and `apply_stats_data` drops it on load, so it does not survive relaunch. Zero user-visible impact today (no "already cleared today" feature consumes it; same-day replay and records work). Looks like either dead code or an unfinished per-day completion feature - added to the Dec 9 draft for Vic's call (persist it and build the badge, or remove it).

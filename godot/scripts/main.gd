@@ -99,6 +99,10 @@ var slide_time = 0.0
 var speed = 12.0
 var elapsed = 0.0
 var spawn_time = 1.5
+# Banner timer for the level-hint / gold-unlock line (W26 step 26 fix): the
+# old elapsed>7 clear ran later in the same _process frame as the daily-goal
+# finish and the gold-unlock message, wiping both before they could display.
+var banner_time = 0.0
 # Opt-in tuning variants (W26 step 15): default = shipped behaviour, only set
 # by tooling/debug. l4_ease = wider L4 hazard spacing; l5_intense = denser
 # Guardian attacks (shorter bolt warning, rings every 2nd closed window).
@@ -714,6 +718,7 @@ func start_level():
   boss = create_guardian()
   message.text = "ECLIPSE KEY weakens the Guardian: one light breaks."
  if mode != "story": message.text = NeonHudTheme.mode_hint(mode)
+ banner_time = 7.0 if options.banners else 0.1
  story_line = STORY_INTRO_LINES[level] if mode == "story" else ""
  story_line_time = 6.0 if mode == "story" else 0.0
  apply_options()
@@ -900,6 +905,7 @@ func _process(dt):
   save_options()
   apply_options()
   message.text = "GOLD ACCENTS UNLOCKED - 250m + 10 treats"
+  banner_time = 3.0
  chain_time = maxf(0, chain_time - dt)
  magnet_time = maxf(0, magnet_time - dt)
  if chain_time <= 0: chain = 0
@@ -919,7 +925,9 @@ func _process(dt):
  var frame_start_slide: float = slide_time
  guard = maxf(0, guard - dt)
  slide_time = maxf(0, slide_time - dt)
- if (elapsed > 7 or not options.banners) and not unlock: message.text = ""
+ if running and not unlock and banner_time > 0:
+  banner_time -= dt
+  if banner_time <= 0: message.text = ""
  fire_time = maxf(0, fire_time - dt)
  guardian_feedback_time = maxf(0, guardian_feedback_time - dt)
  pickup_feedback_time = maxf(0, pickup_feedback_time - dt)

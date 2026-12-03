@@ -1,0 +1,26 @@
+{
+  "daily": {
+    "action": "RETRY RUN",
+    "after_retry": {
+      "distance": 0,
+      "running": true
+    },
+    "beat_has_ritual_text": false,
+    "distance": 300,
+    "finished": true,
+    "last_date_set": true
+  },
+  "note": "machine data only",
+  "story_replay": {
+    "after_new_journey": {
+      "boss_null": true,
+      "finale": false,
+      "level": 0,
+      "pieces": 0,
+      "running": true
+    },
+    "level_at_end": 0,
+    "pieces_at_end": 0,
+    "reunion_card_shown": true
+  }
+}

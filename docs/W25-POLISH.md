@@ -222,3 +222,26 @@ visible at gameplay distance than in the 800px close-ups).
 - VERIFIED: all four runs identical - same seed (625136207 today), same 12+ spawn sequence, 0 hits, same end state, and xvfb == headless exactly. The "same layout all day" promise holds and the historical daily-seed headless flake was not in the spawn stream itself.
 - Corrupt-save fallback (code read, load_stats/apply_stats_data): unparseable stats.json leaves defaults; malformed metric values clamp to 0; history rows validated per-field. No crash or poisoned-stats path found.
 - Regression: not run - tooling + docs only.
+
+## Step 26 — completion flows + same-frame banner-clear defect fix (Dec 3)
+Track (2): verified the two completion flows end to end, and fixed a clear defect found on the way.
+
+**Verified working (probe: godot/tools/w26_completion_probe.gd, data: docs/w26-completion-flow.json):**
+- Daily ritual: 300m goal reached -> "RUN COMPLETE" state, daily_last_date stamped, retry resets distance/run correctly.
+- Story reunion: final-beat -> NEW JOURNEY clean reset (level=0, pieces empty, boss null).
+
+**Defect found (clear defect, fix permitted under the standing rule):**
+The line `if (elapsed > 7 or not options.banners) and not unlock: message.text = ""` ran later in the SAME `_process` frame as two message writers, so both were wiped before a single frame could show them:
+1. Daily-goal completion beat (`finish_run("Daily ritual cleared...")`) — probe godot/tools/w26_daily_beat.gd showed message.text empty immediately after finishing.
+2. Gold-accents unlock message ("GOLD ACCENTS UNLOCKED - 250m + 10 treats") — set then cleared the same frame it was earned.
+
+**Fix (godot/scripts/main.gd):** replaced the elapsed-based clear with an explicit `banner_time` countdown: start_level sets it to 7.0s (0.1s when banners are off), the gold unlock sets 3.0s, and the clear only runs while `running` and `not unlock` when the timer expires. Death beats and story beats were never affected (they are written after the old clear point in the frame) and still behave identically.
+
+**Evidence after fix:**
+- Daily finish now displays the beat: probe shows MSG="RUN COMPLETE" (was empty).
+- L0 hint still clears by t=8s (HINT@8s empty: true) — pacing unchanged.
+- Gold message displays for exactly 3.0s (180 frames) then clears (godot/tools/w26_banner_probe.gd).
+- Behavior change is intentional and documented; byte-identical default check not applicable here.
+- Regression: 103/103 suites green (tools/run_tests.py, fresh isolated logs, chunks /tmp/w25g_0a..4b).
+
+**Not changed:** banner durations are the same 7s/3s the original code intended; no tuning, no feel changes beyond the two messages actually being visible.

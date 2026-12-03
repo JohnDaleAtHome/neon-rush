@@ -216,3 +216,9 @@ visible at gameplay distance than in the 800px close-ups).
 - VERIFIED fair: shadow_gap frozen during the held beat (6.0m before and after 3s, hearts unchanged) and during the whole crossing (6.0m flat for 5s until the L5 start resets it to 20); entities cleared during the crossing, level advances to 5 with all 5 pieces.
 - Noted (no action): the skilled bot reached the beat with only 6.0m of shadow gap left (catch is 2.5m) - consistent with the step-13 L4 spike finding; the freeze means the close call is fair.
 - Regression: not run - tooling + docs only.
+
+## Step 25: daily-mode determinism + corrupt-save fallback (data only, no changes)
+- Method (tools/w26_daily_probe.gd, committed): daily mode, skilled bot, 30s, spawn/hit/end-state logs; run twice under xvfb and twice headless, all four compared.
+- VERIFIED: all four runs identical - same seed (625136207 today), same 12+ spawn sequence, 0 hits, same end state, and xvfb == headless exactly. The "same layout all day" promise holds and the historical daily-seed headless flake was not in the spawn stream itself.
+- Corrupt-save fallback (code read, load_stats/apply_stats_data): unparseable stats.json leaves defaults; malformed metric values clamp to 0; history rows validated per-field. No crash or poisoned-stats path found.
+- Regression: not run - tooling + docs only.

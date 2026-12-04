@@ -397,3 +397,10 @@ Track (2): probed the W20 one-flash rule (probe: godot/tools/w26_newbest_probe.g
 **Verified working:** the run-start best is captured correctly; scores below it never flash; crossing it flashes "NEW BEST!" exactly once per run; the flag rearms on the next run; with no prior best it never flashes (the finding-E behavior already on Vic's Dec 9 list as item 5).
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 43 — input edges (Dec 4)
+Track (2): probed input handling edges via the real input_action path (probe: godot/tools/w26_input_probe.gd, data: docs/w26-input-edges.json).
+
+**Verified working:** lane clamps at both edges and rapid alternating inputs stay in range; the 0.12s jump buffer refires a late-air press on landing and correctly expires an early one; sliding ducks a beam while the same beam hits not sliding; slide is a no-op airborne and in endless modes (beams only exist in story/mission/chase).
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

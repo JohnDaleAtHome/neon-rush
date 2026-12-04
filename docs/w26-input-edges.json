@@ -1,0 +1,13 @@
+{
+  "probe": "godot/tools/w26_input_probe.gd",
+  "scope": "input edge cases: lane clamps, jump buffer, slide gating, rapid inputs",
+  "results": {
+    "lane_clamps": "lane movement clamps at both edges (0 and 2)",
+    "rapid_inputs": "10 rapid alternating lane inputs stay in range",
+    "jump_buffer": "a jump pressed late in the air is buffered (0.12s) and refires on landing",
+    "buffer_expiry": "a jump pressed early in the air expires and does not refire",
+    "slide_gate": "sliding ducks a beam (no heart lost); the same beam hits when not sliding",
+    "slide_restrictions": "slide is a no-op while airborne and in endless modes (easy) - slide exists only in story/mission/chase where beams spawn"
+  },
+  "verdict": "input edges behave as coded; no defects"
+}

@@ -1,0 +1,11 @@
+{
+  "probe": "godot/tools/w26_checkpoint_retry_probe.gd",
+  "scope": "story death -> checkpoint retry, NEW JOURNEY reset, L4 shadow-catch variant",
+  "results": {
+    "death_beat": "losing the last heart on L2 shows the silver-bell beat with RETRY CHECKPOINT; level and pieces preserved",
+    "retry": "RETRY CHECKPOINT restarts the same level with pieces intact and hearts restored to 3",
+    "new_journey": "NEW JOURNEY after a death resets to level 0 with empty pieces and saves a clean checkpoint",
+    "shadow_catch": "L4 shadow catch shows the shadow variant of the bell beat; retry restores level 4, all 4 pieces, shadow gap 20"
+  },
+  "verdict": "checkpoint retry flow behaves as coded; no defects"
+}

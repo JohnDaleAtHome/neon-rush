@@ -383,3 +383,10 @@ Track (2): probed the story L5 attack mechanics through real entities (probe: go
 **Verified working:** the aimed bolt warns on the player's lane and launches into it after 1.0s (grounded player in the lane is hit); the eclipse ring telegraphs ("READY TO JUMP") on its scheduled window, launches full-width after 1.2s, hits a grounded player in any lane, and an airborne player clears it for the +20 bonus.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 41 — story checkpoint retry flow (Dec 4)
+Track (2): probed story death and retry paths (probe: godot/tools/w26_checkpoint_retry_probe.gd, data: docs/w26-checkpoint-retry.json).
+
+**Verified working:** last-heart death shows the silver-bell beat with RETRY CHECKPOINT and preserves level/pieces; retry restarts the same level with pieces intact and hearts at 3; NEW JOURNEY after death resets to level 0 with a clean checkpoint; the L4 shadow catch shows its own bell variant and retry restores level 4 with all pieces and a fresh shadow gap.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

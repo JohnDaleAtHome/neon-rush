@@ -1,0 +1,12 @@
+{
+  "probe": "godot/tools/w26_reunion_probe.gd",
+  "scope": "story L5 finale: real star catches, storm completion, reunion beat, NEW JOURNEY reset",
+  "results": {
+    "finale_entry": "guardian kill shot -> begin_finale, star storm starts",
+    "star_catches": "steering the player under real falling stars: 8 catches in one storm, +10 each (score path)",
+    "storm_completion": "storm ends at its duration -> end_finale -> finish_story: run stops, 'Mooncake of Reunion' beat shows, action 'NEW JOURNEY'",
+    "reset": "level 0, pieces empty, checkpoint {'level':0,'pieces':[]} saved",
+    "new_journey": "pressing NEW JOURNEY starts a fresh story run (hearts 3, running)"
+  },
+  "verdict": "reunion finale behaves as coded; no defects"
+}

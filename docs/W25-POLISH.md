@@ -362,3 +362,10 @@ Track (2): probed the L5 finale end to end with real star entities (probe: godot
 **Verified working:** guardian kill shot starts the star storm; steering under real falling stars catches them (8 catches, +10 each through the normal score path); the storm's end runs finish_story - run stops, "The Mooncake of Reunion" beat shows with the NEW JOURNEY action, level and pieces reset, checkpoint saved clean; NEW JOURNEY starts a fresh story run.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 38 — chain / magnet / shield powerup flow (Dec 4)
+Track (2): probed the powerup systems on easy mode (probe: godot/tools/w26_powerup_probe.gd, data: docs/w26-powerup-flow.json).
+
+**Verified working:** 3 pickups inside the 4s chain window award the +25 bonus and ~3s magnet; magnet collects an orb a full lane off (2.2m) that is missed without it; the chain restarts after the window (no bonus); the shield pickup spawns on its 12s cycle; a held shield absorbs a hit ("SHIELD SAVED YOU", run continues); an unshielded hit ends the run with the beat shown.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

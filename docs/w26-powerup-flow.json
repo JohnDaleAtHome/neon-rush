@@ -1,0 +1,13 @@
+{
+  "probe": "godot/tools/w26_powerup_probe.gd",
+  "scope": "chain / magnet / shield powerup flow on easy mode",
+  "results": {
+    "chain_bonus": "3 orb pickups inside the 4s window -> +25 chain bonus (score delta 175 pickup points) and ~3s magnet",
+    "magnet_radius": "with magnet active an orb one full lane off (2.2m) is collected; without magnet the same orb is missed",
+    "chain_expiry": "after the 4s window the chain restarts; 2 later pickups give no bonus",
+    "shield_spawn": "a shield pickup entity spawns naturally after the 12s cycle",
+    "shield_block": "a held shield absorbs the hit ('SHIELD SAVED YOU'), shield consumed, run continues",
+    "unshielded_hit": "on easy an unshielded hit ends the run with the completion beat shown"
+  },
+  "verdict": "powerup flow behaves as coded; no defects"
+}

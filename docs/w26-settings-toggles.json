@@ -1,0 +1,15 @@
+{
+  "probe": "godot/tools/w26_toggles_probe.gd",
+  "scope": "settings panel toggles applying live via apply_options",
+  "results": {
+    "large": "touch controls resize (offset -110/-88, min height 78/56)",
+    "compact": "HUD font size swaps 14/17",
+    "contrast": "HUD font color swaps high-contrast yellow / white",
+    "guides": "lane guides hide and show",
+    "stars": "sky moons hide and show",
+    "motion": "reduced motion freezes and resumes the runner animator",
+    "shape": "rabbit/diamond runner mesh swaps visibility",
+    "light": "world re-applies in light mode, sky stars hidden"
+  },
+  "verdict": "all toggles apply live as coded; no defects"
+}

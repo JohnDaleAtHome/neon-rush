@@ -425,3 +425,10 @@ Track (2): probed keyboard input and focus behavior (probe: godot/tools/w26_keyb
 **Verified working:** arrows/WASD steer, jump and slide; key-repeat echoes ignored; M toggles sound, P pauses; application focus loss auto-pauses a run; a real popup swallows gameplay keys and ESC closes it (through popup_frame and its tree_exiting cleanup).
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 47 — layout reflow (Dec 5)
+Track (2): probed adapt_layout across viewport sizes (probe: godot/tools/w26_layout_probe.gd, data: docs/w26-layout-reflow.json).
+
+**Verified working:** the compact breakpoint (650px height) switches panel/message/progress positions and font sizes exactly; left/right hand options pin the touch controls to the correct edge per formula; controls width clamps to viewport-16 on narrow screens; guardian combat with buttons off narrows to the 96px fire pad. All values verified against the live viewport size (the project's 390x844 portrait viewport with expand stretch sets the 390px floor - environment math, not a game issue).
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

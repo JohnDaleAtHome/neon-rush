@@ -1,0 +1,12 @@
+{
+  "probe": "godot/tools/w26_layout_probe.gd",
+  "scope": "adapt_layout reflow across viewport sizes (project viewport is 390x844 portrait, stretch expand)",
+  "results": {
+    "compact_breakpoint": "viewport height >= 650: panel y=365, message font 16; height 600: compact layout (panel y=155, font 15, progress y=155)",
+    "hand_options": "left hand pins controls at offset 8 from the left edge; right hand at size.x-8 from the left edge - both exactly per formula against the live viewport size",
+    "narrow_clamp": "controls width clamps to size.x-16 on a narrow viewport (374 at the 390-minimum width)",
+    "fire_only": "guardian combat with buttons off narrows controls to the 96px fire pad"
+  },
+  "note": "the 390-wide minimum comes from the project's portrait viewport (390x844, stretch expand); all layout math verified against actual viewport sizes, no formula errors",
+  "verdict": "layout reflow behaves as coded; no defects"
+}

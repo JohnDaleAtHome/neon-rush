@@ -1,0 +1,10 @@
+{
+  "probe": "godot/tools/w26_export_probe.gd",
+  "scope": "stats export to user://neon-rush-stats.json and .csv (desktop path)",
+  "results": {
+    "json": "parses cleanly; contains records (easy best 140), both history rows, totals, format_version 2",
+    "csv": "header + one row per history entry; RFC4180 escaping verified: quotes doubled, fields containing comma/newline wrapped in quotes",
+    "story_fields": "story rows carry level and outcome; endless rows leave them empty"
+  },
+  "verdict": "stats export behaves as coded; no defects"
+}

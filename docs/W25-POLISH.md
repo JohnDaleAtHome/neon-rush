@@ -369,3 +369,10 @@ Track (2): probed the powerup systems on easy mode (probe: godot/tools/w26_power
 **Verified working:** 3 pickups inside the 4s chain window award the +25 bonus and ~3s magnet; magnet collects an orb a full lane off (2.2m) that is missed without it; the chain restarts after the window (no bonus); the shield pickup spawns on its 12s cycle; a held shield absorbs a hit ("SHIELD SAVED YOU", run continues); an unshielded hit ends the run with the beat shown.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 39 — stats export (Dec 4)
+Track (2): probed JSON and CSV stats exports (probe: godot/tools/w26_export_probe.gd, data: docs/w26-stats-export.json).
+
+**Verified working:** JSON export parses and carries records, history, totals and format_version; CSV export writes one row per history entry with correct RFC4180 escaping (quotes doubled, comma/newline fields wrapped); story rows carry level + outcome, endless rows leave those cells empty.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

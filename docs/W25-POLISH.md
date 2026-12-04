@@ -418,3 +418,10 @@ Track (2): probed touch input with synthesized touch/drag events through the rea
 **Verified working:** taps jump only inside the play zone; horizontal drags move one lane per threshold crossing with re-anchor (both 45 and 65 settings respected); diagonal drags with dominant vertical slide instead of changing lanes; swipe up jumps, swipe down slides; a canceled touch suppresses the ghost tap on release.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 46 — keyboard mapping + focus handling (Dec 5)
+Track (2): probed keyboard input and focus behavior (probe: godot/tools/w26_keyboard_probe.gd, data: docs/w26-keyboard-focus.json).
+
+**Verified working:** arrows/WASD steer, jump and slide; key-repeat echoes ignored; M toggles sound, P pauses; application focus loss auto-pauses a run; a real popup swallows gameplay keys and ESC closes it (through popup_frame and its tree_exiting cleanup).
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

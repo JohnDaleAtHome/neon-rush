@@ -1,0 +1,12 @@
+{
+  "probe": "godot/tools/w26_keyboard_probe.gd",
+  "scope": "keyboard mapping, key echo, popup key swallowing, focus-loss auto-pause",
+  "results": {
+    "mapping": "A/LEFT and D/RIGHT steer, SPACE/UP/W jump, S/DOWN slide, all through _unhandled_key_input",
+    "echo": "key-repeat echoes are ignored",
+    "sound_pause": "M toggles sound, P pauses/resumes",
+    "focus_loss": "application focus loss auto-pauses a running game",
+    "popup": "with a real popup open, gameplay keys are swallowed and ESC closes the popup (verified via popup_frame + tree_exiting cleanup)"
+  },
+  "verdict": "keyboard and focus handling behave as coded; no defects"
+}

@@ -411,3 +411,10 @@ Track (2): probed every settings toggle through apply_options (probe: godot/tool
 **Verified working:** large (control sizes), compact (HUD font), contrast (HUD color), guides (lane guide visibility), stars (sky visibility), motion (animator freeze/resume), shape (runner mesh swap), light (world re-apply + sky stars hidden). Each applies immediately and reverts cleanly.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 45 — touch input handling (Dec 5)
+Track (2): probed touch input with synthesized touch/drag events through the real _input path (probe: godot/tools/w26_swipe_probe.gd, data: docs/w26-swipe-input.json).
+
+**Verified working:** taps jump only inside the play zone; horizontal drags move one lane per threshold crossing with re-anchor (both 45 and 65 settings respected); diagonal drags with dominant vertical slide instead of changing lanes; swipe up jumps, swipe down slides; a canceled touch suppresses the ghost tap on release.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

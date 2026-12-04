@@ -1,0 +1,13 @@
+{
+  "probe": "godot/tools/w26_swipe_probe.gd",
+  "scope": "touch input: tap zone, swipe thresholds, vertical swipes, cancel handling",
+  "results": {
+    "tap": "tap inside the play zone jumps; tap above the zone is ignored",
+    "small_drag": "horizontal drag below the swipe threshold does not change lanes",
+    "threshold": "drag past the threshold moves one lane and re-anchors (per-drag, not per-pixel); threshold option 65 vs 45 respected",
+    "diagonal": "a diagonal drag with dominant vertical component slides instead of changing lanes",
+    "vertical": "swipe up jumps, swipe down slides (story mode)",
+    "cancel": "a canceled touch suppresses the release tap (no ghost jump)"
+  },
+  "verdict": "touch input behaves as coded; no defects"
+}

@@ -376,3 +376,10 @@ Track (2): probed JSON and CSV stats exports (probe: godot/tools/w26_export_prob
 **Verified working:** JSON export parses and carries records, history, totals and format_version; CSV export writes one row per history entry with correct RFC4180 escaping (quotes doubled, comma/newline fields wrapped); story rows carry level + outcome, endless rows leave those cells empty.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 40 — guardian attack patterns (Dec 4)
+Track (2): probed the story L5 attack mechanics through real entities (probe: godot/tools/w26_boss_attacks_probe.gd, data: docs/w26-boss-attacks.json).
+
+**Verified working:** the aimed bolt warns on the player's lane and launches into it after 1.0s (grounded player in the lane is hit); the eclipse ring telegraphs ("READY TO JUMP") on its scheduled window, launches full-width after 1.2s, hits a grounded player in any lane, and an airborne player clears it for the +20 bonus.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

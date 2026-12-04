@@ -1,0 +1,11 @@
+{
+  "probe": "godot/tools/w26_boss_attacks_probe.gd",
+  "scope": "story L5 guardian attack patterns: aimed bolt and eclipse ring",
+  "results": {
+    "aimed_bolt": "closed-window warn targets the player's current lane; bolt launches after the 1.0s warning into that lane; a grounded player in the warned lane is hit",
+    "ring_telegraph": "ring window (every 3rd closed window from window 2) telegraphs with 'ECLIPSE RING INBOUND - READY TO JUMP'",
+    "ring_launch": "after the 1.2s telegraph the full-width ring spawns; a grounded player is hit regardless of lane",
+    "ring_jump_clear": "an airborne player clears the ring for the +20 RING CLEAR bonus"
+  },
+  "verdict": "guardian attack patterns behave as coded; no defects"
+}

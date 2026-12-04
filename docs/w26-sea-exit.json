@@ -1,0 +1,11 @@
+{
+  "probe": "godot/tools/w26_sea_exit_probe.gd",
+  "scope": "story L3 playable sea exit (authored crossing) vs normal cinematic unlock",
+  "results": {
+    "trigger": "L3 timed gate (27s) opens the turtle encounter",
+    "playable": "during the sea-exit unlock, lane movement and jump stay live (playable_sea_exit)",
+    "contrast": "the L2 cinematic unlock blocks input as designed",
+    "completion": "the crossing completes with Tide Pearl awarded and level advancing to 4"
+  },
+  "verdict": "sea-exit authored path behaves as coded; no defects"
+}

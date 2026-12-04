@@ -1,0 +1,12 @@
+{
+  "probe": "godot/tools/w26_newbest_probe.gd",
+  "scope": "mid-run NEW BEST flash rules (W20)",
+  "results": {
+    "capture": "run_best_at_start is captured from the mode record at level start",
+    "below_best": "score below the prior best never flashes",
+    "pass": "crossing the prior best flashes 'NEW BEST!' exactly once per run",
+    "rearm": "a new run resets the flag so it can flash again",
+    "no_prior_best": "with no prior best it never flashes (finding E behavior, already Dec 9 item 5 for Vic)"
+  },
+  "verdict": "new-best flash behaves as coded; no defects"
+}

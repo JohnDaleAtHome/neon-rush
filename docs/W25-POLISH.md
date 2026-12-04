@@ -390,3 +390,10 @@ Track (2): probed story death and retry paths (probe: godot/tools/w26_checkpoint
 **Verified working:** last-heart death shows the silver-bell beat with RETRY CHECKPOINT and preserves level/pieces; retry restarts the same level with pieces intact and hearts at 3; NEW JOURNEY after death resets to level 0 with a clean checkpoint; the L4 shadow catch shows its own bell variant and retry restores level 4 with all pieces and a fresh shadow gap.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## Step 42 — mid-run NEW BEST flash (Dec 4)
+Track (2): probed the W20 one-flash rule (probe: godot/tools/w26_newbest_probe.gd, data: docs/w26-newbest-flash.json).
+
+**Verified working:** the run-start best is captured correctly; scores below it never flash; crossing it flashes "NEW BEST!" exactly once per run; the flag rearms on the next run; with no prior best it never flashes (the finding-E behavior already on Vic's Dec 9 list as item 5).
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

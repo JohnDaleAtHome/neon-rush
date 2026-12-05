@@ -457,3 +457,9 @@ Track (2): probed story line display timing and status priority (probe: godot/to
 **Verified working:** story start sets the level intro line with a 6.0s timer shown in the status strip, decaying per frame and clearing on expiry; pause freezes both timer and strip, unpause resumes; begin_unlock swaps in the level outro line for the 5.0s bridge crossing (progress label counts the crossing), after which the next level starts with its own intro; status priority is guardian feedback (story L5 / mission phase 2 only) > pickup > shield > magnet > chain > story line; non-story modes show no story line.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 52 — sound and music gating (Dec 5)
+Track (2): probed sound()/music gating under options.sound (probe: godot/tools/w26_sound_probe.gd, data: docs/w26-sound-gating.json).
+
+**Verified working:** sound() is a no-op with sound off and creates a playing one-shot when on; stop_audio clears one-shots and music; start_level starts music only with sound on; toggle_sound off stops music, on resumes only while running and unpaused (paused toggle-on stays silent); apply_music picks the per-level story track (L1 dunes, L2 grove verified) and the base loop for non-story, without reloading the same stream; all referenced sfx and music files exist in assets.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

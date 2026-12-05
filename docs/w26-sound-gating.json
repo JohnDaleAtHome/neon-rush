@@ -1,0 +1,22 @@
+{
+  "probe": "godot/tools/w26_sound_probe.gd",
+  "scope": "sound() one-shots, music start/stop, toggle_sound, apply_music track selection",
+  "checks": {
+    "sound_gated_off_by_options_sound": true,
+    "sound_on_creates_playing_one_shot": true,
+    "stop_audio_clears_players_and_music": true,
+    "start_level_music_only_when_sound_on": true,
+    "toggle_sound_off_stops_music": true,
+    "toggle_sound_on_resumes_when_running_not_paused": true,
+    "toggle_sound_on_while_paused_does_not_start_music": true,
+    "story_level_music_track": "WORLD_MUSIC[level] (L1 dunes, L2 grove verified)",
+    "non_story_music_is_base_loop": true,
+    "same_track_not_reloaded": true,
+    "multi_one_shot_cleanup": true,
+    "all_referenced_sfx_and_music_files_exist": true
+  },
+  "notes": [
+    "music finished handler replays only when sound && running && not paused (main.gd:1775-1777), code-read",
+    "verification only; no game code changed"
+  ]
+}

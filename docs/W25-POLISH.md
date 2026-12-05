@@ -481,3 +481,9 @@ Track (2): probed story checkpoint retry edges (probe: godot/tools/w26_retry_edg
 **Verified working:** three hits show the "RETRY CHECKPOINT" beat with level and pieces preserved; hurt is ignored while the beat is up; every retry restores the full 3 hearts with no decay across repeated failures and resumes running; losing all hearts during a bridge-crossing unlock resets the unlock flag and offers the retry beat. No starvation path found.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 56 — FIRE mechanic edges (Dec 5)
+Track (2): probed the gesture-only FIRE fallback (probe: godot/tools/w26_fire_probe.gd, data: docs/w26-fire-edges.json).
+
+**Verified working:** FIRE is ignored outside guardian combat; at story L5 and mission phase 2 it spawns a shot with a 0.3s cooldown that blocks immediate refire, decays and re-arms; FIRE is blocked while paused and while not running; the FIRE touch button is visible only in guardian combat and stays visible when movement buttons are off; fire_time resets on restart.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

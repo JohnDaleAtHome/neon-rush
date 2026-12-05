@@ -1,0 +1,20 @@
+{
+  "probe": "godot/tools/w26_fire_probe.gd",
+  "scope": "FIRE mechanic edges: guardian-combat gating, cooldown, pause/not-running guards, touch button visibility",
+  "checks": {
+    "fire_ignored_outside_guardian_combat": true,
+    "fire_spawns_shot_at_story_L5": true,
+    "cooldown_0.3s_blocks_immediate_refire": true,
+    "cooldown_decays_and_rearms": true,
+    "fire_blocked_while_paused": true,
+    "fire_blocked_while_not_running": true,
+    "fire_button_visible_in_guardian_combat": true,
+    "fire_button_stays_visible_when_movement_buttons_off": "gestures have no FIRE equivalent (main.gd:2089 comment)",
+    "fire_time_reset_on_restart": true,
+    "mission_phase_2_enables_fire": true
+  },
+  "notes": [
+    "mission_phase is reset to 0 by start_level (main.gd:680), so phase 2 is entered during the run, not at start",
+    "verification only; no game code changed"
+  ]
+}

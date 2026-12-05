@@ -439,3 +439,9 @@ Track (2): probed the playable sea exit (probe: godot/tools/w26_sea_exit_probe.g
 **Verified working:** the L3 timed gate opens the turtle encounter; during the sea-exit unlock, lane movement and jumping stay live (the authored crossing); the L2 cinematic unlock blocks input as designed; the crossing completes with Tide Pearl awarded and level advancing.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 49 — stats panel (open_stats) rendering and refresh (Dec 5)
+Track (2): probed the stats popup end to end (probe: godot/tools/w26_stats_panel_probe.gd, data: docs/w26-stats-panel.json).
+
+**Verified working:** popup opens with input blocker and "THIS BROWSER STATS" heading; totals line uses totals_scope plus recorded attempts/distance/treats/seconds; records list covers all seven modes (story counts level attempts); JSON/CSV export buttons present; mode filter (8 items incl. all-modes header) isolates story rows; order "Top score" sorts descending; limit toggle raises shown runs from 5 to up to 20; empty mode filter and empty history both show "No saved runs yet."; shown_average math correct; viewport resize repositions the popup inside the visible rect; ESC frees the popup and its input blocker.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

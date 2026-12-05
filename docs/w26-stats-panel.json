@@ -1,0 +1,27 @@
+{
+  "probe": "godot/tools/w26_stats_panel_probe.gd",
+  "scope": "stats panel (open_stats) rendering, filter/order/limit refresh, popup close, resize",
+  "seeded": {"stats_modes": ["story","easy","normal"], "history_rows": 25, "story_rows": 9},
+  "checks": {
+    "open_adds_popup_and_input_blocker": true,
+    "heading": "THIS BROWSER STATS",
+    "totals_label": "totals_scope + recorded attempts/distance/treats/seconds",
+    "records_label_all_modes": ["CHILL","CLASSIC","RUSH","STORY","MISSION","CHASE","DAILY"],
+    "export_buttons": ["EXPORT JSON","EXPORT CSV"],
+    "filter_items": 8,
+    "default_shows_5_plus_average": true,
+    "filter_story_only_story_rows": true,
+    "order_top_score_descending": true,
+    "limit_toggle_shows_up_to_20": true,
+    "empty_mode_filter_message": "No saved runs yet.",
+    "shown_average_math_correct": true,
+    "resize_repositions_popup_inside_viewport": true,
+    "esc_closes_popup_and_removes_blocker": true,
+    "empty_history_message": "No saved runs yet."
+  },
+  "notes": [
+    "history recorded with push_front (main.gd:1562,2080), so default Newest = slice(0,5) of array head; verified correct ordering assumption",
+    "storage_warning_label always inserts a (hidden when empty) label between heading and totals label",
+    "verification only; no game code changed"
+  ]
+}

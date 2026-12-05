@@ -1,0 +1,15 @@
+{
+  "probe": "godot/tools/w26_dew_probe.gd",
+  "scope": "L0 dew counter cap, progress label, dew_prompt variant default",
+  "checks": {
+    "dew_increments_per_orb_and_progress_shows_x_of_6": true,
+    "completion_beat_at_6": "TAKE MOON DEW VIAL, running stops",
+    "same_frame_double_orb_overshoots": "dew 7 shown raw in HUD for one frame while progress caps at 6/6 (cosmetic, recorded for Dec 9)",
+    "dew_prompt_default_off": true,
+    "dew_prompt_variant_fires_once_when_enabled": true
+  },
+  "notes": [
+    "completion check runs before entity processing each frame (main.gd:969), so overshoot is limited to same-frame doubles",
+    "verification only; no game code changed"
+  ]
+}

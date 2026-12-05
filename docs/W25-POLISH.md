@@ -493,3 +493,11 @@ Track (2): probed the post-Guardian star storm (probe: godot/tools/w26_starstorm
 **Verified working:** the finale starts clean with stars spawning during the 5s storm; an aligned catch scores +10, increments the starlight count and shows "+10 STARLIGHT"; a missed star is removed at the ground with no heart cost; after 5s the storm ends into the reunion beat with NEW JOURNEY regardless of catch count.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 58 — L0 dew counter cap (Dec 6)
+Track (2): probed the dew counter (probe: godot/tools/w26_dew_probe.gd, data: docs/w26-dew-counter.json).
+
+**Verified working:** dew increments per orb with the progress line reading "DEW x / 6"; the completion beat fires at 6; dew_prompt stays off by default and fires once when the flag is enabled.
+
+**Found (cosmetic, recorded as Dec 9 item 13, no code change):** two dew orbs landing in the same frame push the HUD to "Dew 7" for one frame while the progress line caps at "6 / 6". One-frame flash; wording decision is Vic's.
+
+No code changes this step; verification only. Regression not re-run (no game code touched since 2e3e04d, 103/103).

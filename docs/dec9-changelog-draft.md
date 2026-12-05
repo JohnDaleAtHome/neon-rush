@@ -56,3 +56,7 @@ and tells us which to make default. Details: docs/w26-how-to-try-variants.md.
 ## Still his call from before
 - Release timing for the next public build (we never deploy without his yes).
 - A human listen of the W14/W15 per-world music pass.
+13. Dew counter overshoot (cosmetic, one frame): if two dew orbs land in the
+    same frame at L0, the HUD shows "Dew 7" while the progress line says
+    "DEW 6 / 6" - the completion beat fires the next frame, so it is a
+    one-frame flash. Cap the HUD display at 6, or leave as is?

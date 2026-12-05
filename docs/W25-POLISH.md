@@ -445,3 +445,9 @@ Track (2): probed the stats popup end to end (probe: godot/tools/w26_stats_panel
 **Verified working:** popup opens with input blocker and "THIS BROWSER STATS" heading; totals line uses totals_scope plus recorded attempts/distance/treats/seconds; records list covers all seven modes (story counts level attempts); JSON/CSV export buttons present; mode filter (8 items incl. all-modes header) isolates story rows; order "Top score" sorts descending; limit toggle raises shown runs from 5 to up to 20; empty mode filter and empty history both show "No saved runs yet."; shown_average math correct; viewport resize repositions the popup inside the visible rect; ESC frees the popup and its input blocker.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 50 — hit-stop and screen-shake feel mechanics (Dec 5)
+Track (2)/(3): probed the W16 feel mechanics (probe: godot/tools/w26_feel_probe.gd, data: docs/w26-feel-mechanics.json).
+
+**Verified working:** feel_allowed true by default, false under reduced-motion and under light quality; hit_stop drops Engine.time_scale to 0.05, ignores re-entry while active, and restores 1.0 on its real-time timer; hurt with a shield sets shake 0.5 and fires hit-stop; update_feel clears shake and snaps the camera back to base when feel is disallowed, decays shake at 1.8/s and returns the camera to base when exhausted; hit_stop is blocked while paused and while not running; hurt under reduced motion adds no shake.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

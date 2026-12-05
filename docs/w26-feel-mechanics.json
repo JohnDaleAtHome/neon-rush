@@ -1,0 +1,24 @@
+{
+  "probe": "godot/tools/w26_feel_probe.gd",
+  "scope": "hit_stop + screen shake feel mechanics (feel_allowed gating, reduced motion, light mode, pause, not-running)",
+  "checks": {
+    "feel_allowed_default": true,
+    "hit_stop_sets_time_scale_0.05": true,
+    "hit_stop_reentry_blocked": true,
+    "hit_stop_restores_scale_after_timer": true,
+    "hurt_with_shield_shakes_and_stops": true,
+    "reduced_motion_disables_feel": true,
+    "update_feel_clears_shake_and_resets_camera_when_disallowed": true,
+    "hit_stop_blocked_under_reduced_motion": true,
+    "hurt_no_shake_under_reduced_motion": true,
+    "light_mode_disables_feel": true,
+    "hit_stop_blocked_while_paused": true,
+    "shake_decays_1.8_per_sec_and_camera_returns_to_base": true,
+    "hit_stop_blocked_when_not_running": true
+  },
+  "notes": [
+    "hit_stop timer uses ignore_time_scale=true so the 0.05 freeze lasts real seconds (main.gd:807-813)",
+    "reduced_motion() reads options.motion; web system preference applied via apply_system_motion (main.gd:1756+), web-only",
+    "verification only; no game code changed"
+  ]
+}

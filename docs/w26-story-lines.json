@@ -1,0 +1,21 @@
+{
+  "probe": "godot/tools/w26_story_lines_probe.gd",
+  "scope": "story intro/outro line timing, pause freeze, status priority ladder",
+  "checks": {
+    "intro_set_on_story_start": "INTRO[level] with 6.0s timer, shown in status label",
+    "intro_decays_with_dt": true,
+    "intro_expires_to_empty_status": true,
+    "pause_freezes_timer_and_status": true,
+    "unpause_resumes_decay": true,
+    "outro_set_on_begin_unlock": "OUTRO[level] with 5.0s timer, shown during crossing",
+    "crossing_progress_label": "BRIDGE CROSSING 20% at 1s of 5s",
+    "level_advances_after_5s_crossing": "start_level(level+1) sets next intro line",
+    "priority_order": "guardian (story L5 / mission phase 2 only) > pickup > shield > magnet > chain > story line",
+    "guardian_feedback_suppressed_at_other_levels": true,
+    "non_story_start_has_no_story_line": true
+  },
+  "notes": [
+    "update_unlock runs during unlock at non-sea levels (main.gd:921) and at sea exit (main.gd:1115)",
+    "verification only; no game code changed"
+  ]
+}

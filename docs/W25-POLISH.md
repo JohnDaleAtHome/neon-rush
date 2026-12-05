@@ -451,3 +451,9 @@ Track (2)/(3): probed the W16 feel mechanics (probe: godot/tools/w26_feel_probe.
 **Verified working:** feel_allowed true by default, false under reduced-motion and under light quality; hit_stop drops Engine.time_scale to 0.05, ignores re-entry while active, and restores 1.0 on its real-time timer; hurt with a shield sets shake 0.5 and fires hit-stop; update_feel clears shake and snaps the camera back to base when feel is disallowed, decays shake at 1.8/s and returns the camera to base when exhausted; hit_stop is blocked while paused and while not running; hurt under reduced motion adds no shake.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 51 — story intro/outro line timing (Dec 5)
+Track (2): probed story line display timing and status priority (probe: godot/tools/w26_story_lines_probe.gd, data: docs/w26-story-lines.json).
+
+**Verified working:** story start sets the level intro line with a 6.0s timer shown in the status strip, decaying per frame and clearing on expiry; pause freezes both timer and strip, unpause resumes; begin_unlock swaps in the level outro line for the 5.0s bridge crossing (progress label counts the crossing), after which the next level starts with its own intro; status priority is guardian feedback (story L5 / mission phase 2 only) > pickup > shield > magnet > chain > story line; non-story modes show no story line.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

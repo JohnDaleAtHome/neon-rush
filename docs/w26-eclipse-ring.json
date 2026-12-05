@@ -1,0 +1,16 @@
+{
+  "probe": "godot/tools/w26_eclipse_probe.gd",
+  "scope": "eclipse ring state machine (telegraph/launch windows) and in-game jump judgment",
+  "checks": {
+    "no_rings_before_window_2": true,
+    "window_2_telegraphs_then_launches_at_1.2s": true,
+    "open_window_cancels_telegraph_and_consumes_it": "ring never launches into the player's firing window (design comment in eclipse_rings.gd)",
+    "ring_spacing_every_3_windows": "windows 3,4 quiet, window 5 telegraphs",
+    "invalid_input_rejected": true,
+    "grounded_ring_judgment_costs_a_heart": true,
+    "airborne_ring_clear_scores": "+20 RING CLEAR, judged once"
+  },
+  "notes": [
+    "verification only; no game code changed"
+  ]
+}

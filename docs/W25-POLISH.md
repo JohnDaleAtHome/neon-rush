@@ -501,3 +501,9 @@ Track (2): probed the dew counter (probe: godot/tools/w26_dew_probe.gd, data: do
 **Found (cosmetic, recorded as Dec 9 item 13, no code change):** two dew orbs landing in the same frame push the HUD to "Dew 7" for one frame while the progress line caps at "6 / 6". One-frame flash; wording decision is Vic's.
 
 No code changes this step; verification only. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 59 — eclipse ring jump window (Dec 6)
+Track (2): probed the eclipse ring state machine and in-game judgment (probe: godot/tools/w26_eclipse_probe.gd, data: docs/w26-eclipse-ring.json).
+
+**Verified working:** no rings before window 2; window 2 telegraphs then launches after exactly 1.2s; an opened shield window cancels a pending telegraph and consumes the window (no surprise launch into the firing window); rings repeat every 3 windows; invalid input rejected; a grounded judgment costs a heart, an airborne clear scores +20 RING CLEAR and is judged once.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

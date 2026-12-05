@@ -1,0 +1,20 @@
+{
+  "probe": "godot/tools/w26_gfeedback_probe.gd",
+  "scope": "guardian_feedback timing and display in the story L5 guardian fight",
+  "checks": {
+    "start_level_clears_feedback": true,
+    "hit_requires_open_shield_window": "shot during open window lands: boss_hp 3->2, 'HIT! Guardian 2 / 3', 0.9s timer",
+    "feedback_shown_in_status_and_clears_banner_zone_at_L5": true,
+    "feedback_expires_back_to_story_line": true,
+    "off_lane_shot_feedback": "Missed - align with guardian",
+    "closed_shield_feedback": "Shield closed - wait for green",
+    "two_hits_landed_feedback": "Two hits landed - wait for green, boss_hp unchanged",
+    "telegraph_style_feedback_clears_message": true,
+    "final_hit_triggers_finale_and_clears_feedback": true,
+    "reset_on_restart": true
+  },
+  "notes": [
+    "last_open is driven by the guardian_aim state machine each frame; probe waits for real open windows rather than forcing state",
+    "verification only; no game code changed"
+  ]
+}

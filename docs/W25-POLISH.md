@@ -487,3 +487,9 @@ Track (2): probed the gesture-only FIRE fallback (probe: godot/tools/w26_fire_pr
 **Verified working:** FIRE is ignored outside guardian combat; at story L5 and mission phase 2 it spawns a shot with a 0.3s cooldown that blocks immediate refire, decays and re-arms; FIRE is blocked while paused and while not running; the FIRE touch button is visible only in guardian combat and stays visible when movement buttons are off; fire_time resets on restart.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 57 — star storm finale catch counting (Dec 6)
+Track (2): probed the post-Guardian star storm (probe: godot/tools/w26_starstorm_probe.gd, data: docs/w26-star-storm.json).
+
+**Verified working:** the finale starts clean with stars spawning during the 5s storm; an aligned catch scores +10, increments the starlight count and shows "+10 STARLIGHT"; a missed star is removed at the ground with no heart cost; after 5s the storm ends into the reunion beat with NEW JOURNEY regardless of catch count.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

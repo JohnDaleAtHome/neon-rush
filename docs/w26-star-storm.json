@@ -1,0 +1,15 @@
+{
+  "probe": "godot/tools/w26_starstorm_probe.gd",
+  "scope": "star storm finale: spawn cadence, catch counting, miss handling, finale end",
+  "checks": {
+    "finale_starts_clean": "entities cleared, finale_stars 0",
+    "stars_spawn_during_storm": true,
+    "catch_counts": "+10 score, finale_stars+1, '+10 STARLIGHT' feedback",
+    "miss_costs_nothing": "star removed at ground, hearts unchanged (non-lethal celebration per star_storm.gd comment)",
+    "storm_ends_after_5s": "end_finale -> finish_story -> reunion beat with NEW JOURNEY"
+  },
+  "notes": [
+    "storm never gates the reunion: done after 5.0s regardless of catches (scripts/star_storm.gd DURATION)",
+    "verification only; no game code changed"
+  ]
+}

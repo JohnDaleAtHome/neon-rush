@@ -507,3 +507,9 @@ Track (2): probed the eclipse ring state machine and in-game judgment (probe: go
 **Verified working:** no rings before window 2; window 2 telegraphs then launches after exactly 1.2s; an opened shield window cancels a pending telegraph and consumes the window (no surprise launch into the firing window); rings repeat every 3 windows; invalid input rejected; a grounded judgment costs a heart, an airborne clear scores +20 RING CLEAR and is judged once.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 60 — comet bridge warn/collapse thresholds (Dec 6)
+Track (2): probed the Shadow Comet collapsing bridge (probe: godot/tools/w26_comet_probe.gd, data: docs/w26-comet-bridge.json).
+
+**Verified working:** the authored bridge builds its Deck/Span structure; warn fires once at the speed-scaled threshold (~1.17s out at L4 speed 16) without collapsing; collapse fires at its threshold (~0.52s out); a grounded runner on the collapsed bridge loses a heart in any lane, an airborne runner is safe, and contact with the still-whole bridge is harmless.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

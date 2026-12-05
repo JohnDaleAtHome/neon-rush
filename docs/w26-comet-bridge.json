@@ -1,0 +1,17 @@
+{
+  "probe": "godot/tools/w26_comet_probe.gd",
+  "scope": "comet bridge (story L4 / chase) build, warn and collapse thresholds, contact rules",
+  "story_L4_speed": 16,
+  "checks": {
+    "bridge_build_structure": "Deck/Span nodes built by comet_bridge.build",
+    "warn_fires_once_at_threshold": "warned at z >= -(1.1 + 1.1*speed), collapsed not yet set",
+    "collapse_fires_at_threshold": "collapsed at z >= -(1.1 + 0.45*speed)",
+    "grounded_on_collapsed_bridge_hurts": "full-width gap: any lane, grounded runner caught",
+    "airborne_over_collapsed_bridge_safe": true,
+    "whole_bridge_contact_harmless": true
+  },
+  "notes": [
+    "thresholds scale with speed per the main.gd:1015 comment; at L4 speed 16 warn is ~1.17s out, collapse ~0.52s out",
+    "verification only; no game code changed"
+  ]
+}

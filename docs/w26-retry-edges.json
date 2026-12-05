@@ -1,0 +1,16 @@
+{
+  "probe": "godot/tools/w26_retry_edge_probe.gd",
+  "scope": "checkpoint retry hearts/starvation edges in story mode",
+  "checks": {
+    "three_hits_show_retry_checkpoint_beat": "hearts 0, running false, action RETRY CHECKPOINT, level and pieces preserved",
+    "hurt_ignored_while_beat_up": true,
+    "retry_restores_full_hearts": "start_level resets hearts to 3 on every retry, no decay across repeated failures",
+    "retry_preserves_level_and_pieces": true,
+    "retry_resumes_running": true,
+    "death_during_unlock_resets_unlock_flag": true
+  },
+  "notes": [
+    "no starvation path found: every retry starts with 3 hearts regardless of failure count",
+    "verification only; no game code changed"
+  ]
+}

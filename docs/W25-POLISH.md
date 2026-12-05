@@ -475,3 +475,9 @@ Track (2): probed guardian_feedback in the story guardian fight (probe: godot/to
 **Verified working:** start_level clears feedback; a shot through a real open-shield window lands ("HIT! Guardian 2 / 3", 0.9s), shows in the status strip and clears the banner zone at L5, then expires back to the story line; off-lane, closed-shield and two-hits-landed shots each give their coded feedback without boss damage; a telegraph-style feedback clears the message line; the final hit starts the finale with feedback cleared; restart resets feedback.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 55 — checkpoint retry starvation edges (Dec 5)
+Track (2): probed story checkpoint retry edges (probe: godot/tools/w26_retry_edge_probe.gd, data: docs/w26-retry-edges.json).
+
+**Verified working:** three hits show the "RETRY CHECKPOINT" beat with level and pieces preserved; hurt is ignored while the beat is up; every retry restores the full 3 hearts with no decay across repeated failures and resumes running; losing all hearts during a bridge-crossing unlock resets the unlock flag and offers the retry beat. No starvation path found.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

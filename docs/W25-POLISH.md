@@ -463,3 +463,9 @@ Track (2): probed sound()/music gating under options.sound (probe: godot/tools/w
 **Verified working:** sound() is a no-op with sound off and creates a playing one-shot when on; stop_audio clears one-shots and music; start_level starts music only with sound on; toggle_sound off stops music, on resumes only while running and unpaused (paused toggle-on stays silent); apply_music picks the per-level story track (L1 dunes, L2 grove verified) and the base loop for non-story, without reloading the same stream; all referenced sfx and music files exist in assets.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 53 — banner_time expiry edges (Dec 5)
+Track (2): probed banner expiry edges, including the step-26 same-frame regression (probe: godot/tools/w26_banner_edge_probe.gd, data: docs/w26-banner-edges.json).
+
+**Verified working:** start banner runs 7.0s with the mode hint and clears on expiry; banners-off clears after 0.1s; pause freezes the timer and message; a gold-unlock message landing on a near-expiry frame survives with the banner re-armed to 3.0s and clears later; a daily-finish completion beat landing on a near-expiry frame survives (RUN COMPLETE shown); the banner timer freezes during the bridge-crossing unlock.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

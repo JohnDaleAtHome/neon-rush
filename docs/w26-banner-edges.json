@@ -1,0 +1,17 @@
+{
+  "probe": "godot/tools/w26_banner_edge_probe.gd",
+  "scope": "banner_time expiry edges; regression guard for the step-26 same-frame banner-clear defect",
+  "checks": {
+    "banner_7s_on_start_with_hint_message": true,
+    "message_cleared_on_expiry": true,
+    "banners_off_clears_after_0.1s": true,
+    "pause_freezes_banner_timer_and_message": true,
+    "gold_unlock_on_near_expiry_frame_survives": "message kept, banner re-armed 3.0s, cleared after",
+    "daily_finish_on_near_expiry_frame_survives": "RUN COMPLETE beat shown, running stops",
+    "unlock_freezes_banner_decrement": true
+  },
+  "notes": [
+    "banner decrement sits after the daily-finish and gold-unlock blocks in _process (main.gd:898-930), so a message set this frame cannot be cleared this frame",
+    "verification only; no game code changed"
+  ]
+}

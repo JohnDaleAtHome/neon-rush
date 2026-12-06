@@ -1,0 +1,15 @@
+{
+  "probe": "godot/tools/w26_chain_probe.gd",
+  "scope": "chain bonus 4s window: build, refresh, lapse, payout, magnet grant, mode gating",
+  "checks": {
+    "chain_builds_per_orb": "chain 1 then 2, window refreshed to 4s each orb",
+    "window_lapse_resets_chain": "chain back to 0 after 4s, status clears",
+    "third_orb_pays_out": "chain resets to 0, chain_bonus +25, magnet 3s granted",
+    "magnet_not_extended_when_active": "active magnet_time 5.0 left alone, no stack or overwrite to 3",
+    "story_mode_has_no_chain": "orbs give dew instead"
+  },
+  "notes": [
+    "chain applies to easy/normal/hard/chase only (main.gd:1098)",
+    "verification only; no game code changed"
+  ]
+}

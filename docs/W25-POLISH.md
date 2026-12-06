@@ -513,3 +513,9 @@ Track (2): probed the Shadow Comet collapsing bridge (probe: godot/tools/w26_com
 **Verified working:** the authored bridge builds its Deck/Span structure; warn fires once at the speed-scaled threshold (~1.17s out at L4 speed 16) without collapsing; collapse fires at its threshold (~0.52s out); a grounded runner on the collapsed bridge loses a heart in any lane, an airborne runner is safe, and contact with the still-whole bridge is harmless.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 61 — chain bonus window expiry (Dec 6)
+Track (2): probed the chain window edges (probe: godot/tools/w26_chain_probe.gd, data: docs/w26-chain-expiry.json).
+
+**Verified working:** chain builds per orb with the 4s window refreshed each pickup; a lapsed window resets the chain and clears the status; the third orb pays +25, resets the chain and grants 3s magnet; an already-active magnet is left alone (no stack, no overwrite to the shorter 3s); story mode orbs give dew with no chain.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

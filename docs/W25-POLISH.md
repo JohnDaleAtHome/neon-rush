@@ -531,3 +531,9 @@ Track (2): probed the magnet window edges (probe: godot/tools/w26_magnet_probe.g
 **Verified working:** without magnet an orb at lateral 1.5 passes uncollected; with magnet it is collected (window x 3.4 / z 2.2); dx 3.3 collects, dx 3.5 misses; the widening applies to orbs only - a tall hazard at dx 1.5 with magnet is neither collected nor pulled (it pays the usual near-miss instead); after expiry the window shrinks back and dx 1.5 misses again.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 64 — mission phase progression (Dec 6)
+Track (2): probed mission phase transitions (probe: godot/tools/w26_mission_phases_probe.gd, data: docs/w26-mission-phases.json).
+
+**Verified working:** phase 0 counts orb cores (5 orbs = 5 cores, HUD "Mochi x / 6"); the sixth core advances to phase 1 on the next frame (transition check runs before entity processing, same pattern as story completion) with the survival timer reset; phase 1 accumulates time and at 18s creates the guardian, switches the world and adds the Guardian line to the HUD.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

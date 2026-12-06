@@ -1,0 +1,15 @@
+{
+  "probe": "godot/tools/w26_mission_phases_probe.gd",
+  "scope": "mission phase progression: 6 cores -> frost survival 18s -> guardian fight",
+  "checks": {
+    "phase_0_start": "HUD 'MISSION 1 / 3', 'Mochi 0 / 6'",
+    "cores_count_orb_pickups": "5 orbs = 5 cores, still phase 0",
+    "sixth_core_advances_next_frame": "phase transition check runs before entity processing each frame (main.gd:963), so the 6th core advances the phase on the following frame with mission_time reset",
+    "phase_1_survival_timer": "mission_time ~10s after 600 frames",
+    "phase_2_at_18s": "boss created, world switches, HUD gains Guardian line"
+  },
+  "notes": [
+    "phase 2 applies apply_world(5) and create_guardian (main.gd:964-968)",
+    "verification only; no game code changed"
+  ]
+}

@@ -519,3 +519,9 @@ Track (2): probed the chain window edges (probe: godot/tools/w26_chain_probe.gd,
 **Verified working:** chain builds per orb with the 4s window refreshed each pickup; a lapsed window resets the chain and clears the status; the third orb pays +25, resets the chain and grants 3s magnet; an already-active magnet is left alone (no stack, no overwrite to the shorter 3s); story mode orbs give dew with no chain.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 62 — near-miss scoring edges (Dec 6)
+Track (2): probed risk_bonus near-miss scoring (probe: godot/tools/w26_nearmiss_probe.gd, data: docs/w26-near-miss.json).
+
+**Verified working:** a late dodge past a tall hazard (lateral gap inside [1.0,1.8)) pays +15 with "+15 NEAR MISS" feedback exactly once per hazard; a completed dodge pays nothing; an active guard or being airborne blocks payment; story mode is excluded. With 2.2 lane spacing the window only catches incomplete dodges, matching the name.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

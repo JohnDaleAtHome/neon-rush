@@ -1,0 +1,17 @@
+{
+  "probe": "godot/tools/w26_nearmiss_probe.gd",
+  "scope": "risk_bonus near-miss scoring on tall hazards in endless/chase modes",
+  "checks": {
+    "near_miss_pays": "mid-dodge lateral gap 1.4 (in [1.0,1.8)): +15 score, risk_bonus 15, '+15 NEAR MISS' feedback",
+    "paid_once_per_hazard": "near_paid flag set",
+    "completed_dodge_pays_nothing": "full lane gap 2.2: near_seen never set",
+    "guard_blocks_payment": true,
+    "airborne_blocks_payment": true,
+    "story_mode_excluded": "endless/chase only (main.gd:1049)",
+    "extra_score_deltas_in_probe_are_distance_accrual": "risk_bonus is the exact measure"
+  },
+  "notes": [
+    "with lane spacing 2.2 the near window [1.0,1.8) only catches late/incomplete dodges, matching the 'near miss' name",
+    "verification only; no game code changed"
+  ]
+}

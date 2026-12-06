@@ -1,0 +1,17 @@
+{
+  "probe": "godot/tools/w26_magnet_probe.gd",
+  "scope": "magnet pickup window (x 3.4 / z 2.2 vs base 1.0 / 1.1), orb-only widening, expiry",
+  "checks": {
+    "no_magnet_dx_1.5_misses": true,
+    "magnet_collects_dx_1.5": "delta 2 in probe because the earlier uncollected dx-1.5 orb was still live when magnet engaged - both collected, as coded",
+    "magnet_collects_dx_3.3": true,
+    "magnet_misses_dx_3.5": true,
+    "magnet_collects_within_z_2.2": true,
+    "magnet_does_not_widen_hazard_window": "tall at dx 1.5 with magnet: no collection, no hit (and it correctly paid a near-miss per step 62 rules)",
+    "expiry_shrinks_window_back": "after magnet_time reaches 0, dx 1.5 misses again"
+  },
+  "notes": [
+    "magnet widens collection only for orbs (main.gd:1090 kind check); no visual pull, window widening only",
+    "verification only; no game code changed"
+  ]
+}

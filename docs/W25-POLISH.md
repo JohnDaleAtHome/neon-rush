@@ -525,3 +525,9 @@ Track (2): probed risk_bonus near-miss scoring (probe: godot/tools/w26_nearmiss_
 **Verified working:** a late dodge past a tall hazard (lateral gap inside [1.0,1.8)) pays +15 with "+15 NEAR MISS" feedback exactly once per hazard; a completed dodge pays nothing; an active guard or being airborne blocks payment; story mode is excluded. With 2.2 lane spacing the window only catches incomplete dodges, matching the name.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 63 — magnet pickup window (Dec 6)
+Track (2): probed the magnet window edges (probe: godot/tools/w26_magnet_probe.gd, data: docs/w26-magnet-radius.json).
+
+**Verified working:** without magnet an orb at lateral 1.5 passes uncollected; with magnet it is collected (window x 3.4 / z 2.2); dx 3.3 collects, dx 3.5 misses; the widening applies to orbs only - a tall hazard at dx 1.5 with magnet is neither collected nor pulled (it pays the usual near-miss instead); after expiry the window shrinks back and dx 1.5 misses again.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

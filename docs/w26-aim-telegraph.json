@@ -1,0 +1,34 @@
+{
+  "probe": "godot/tools/w26_aim_probe.gd",
+  "scope": "guardian aim telegraph accuracy, guardian_aim.gd unit + story L5 in-game bolt lane and timing",
+  "checks": {
+    "unit_warn_on_first_closed_step_with_player_lane": true,
+    "unit_no_double_warn_same_window": true,
+    "unit_launch_after_warning_seconds_1s": true,
+    "unit_lane_locked_at_warn_time": true,
+    "unit_no_second_launch": true,
+    "unit_open_consumes_window_no_stale_rearm": true,
+    "unit_open_mid_warning_cancels_launch": true,
+    "unit_invalid_inputs_rejected": true,
+    "game_warning_fires_at_closed_window_start": "boss_clock 0.017",
+    "game_launch_1s_after_warn": "launch at 1.017, delta 1.0 within one frame",
+    "game_bolt_kind_low_lane_matches_warn_lane": true,
+    "game_grounded_stay_in_warned_lane_gets_hit": "hearts 99 -> 98",
+    "game_dodge_after_warn_no_hit": "bolt locked to old lane",
+    "game_ring_window_suppresses_aim_and_telegraphs_ring": true
+  },
+  "measured_timing": {
+    "warn_at_boss_clock": 0.0167,
+    "launch_at_boss_clock": 1.0167,
+    "bolt_hit_at_boss_clock": 2.4167,
+    "warn_to_hit_seconds": 2.4,
+    "launch_to_hit_seconds": 1.4
+  },
+  "notes": [
+    "telegraph lead measured: 2.4s from warning to bolt reaching the player (1.0s warning + 1.4s bolt travel at speed 12-13); player can dodge by changing lane after the warning since the lane locks at warn time - as designed, measurement only",
+    "guardian aim runs only in story L5 and only in non-ring windows; ring windows reset the aim state and telegraph a ring instead",
+    "open shield mid-warning consumes the window, so a bolt never launches into the player's firing window",
+    "two probe fixes during the step: ring-window boundary counted window 3's warn (probe bug, not a defect), dodge pass-detector fired before the bolt spawned (probe bug)",
+    "verification only; no game code changed"
+  ]
+}

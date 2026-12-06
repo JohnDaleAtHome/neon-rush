@@ -549,3 +549,9 @@ Track (2): probed the skipped-contact fallback under simulated lag spikes (probe
 **Verified working:** the band detector fires only on a full one-frame crossing in the forward direction; unit rules give grounded contact, airborne jump-clear and magnet-aware orb radius; in-game at a 100ms frame and capped speed (3.8 units/frame, wider than the 2.2 contact band) an orb is still collected, a grounded low hazard ends the hard-mode run, and an airborne pass scores the +20 jump clear. Tunneling cannot occur at 60fps given the speed caps; the fallback covers lag spikes.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 67 — guardian aim telegraph accuracy (Dec 6)
+Track (2): probed the Guardian aimed-bolt telegraph in story L5 (probe: godot/tools/w26_aim_probe.gd, data: docs/w26-aim-telegraph.json).
+
+**Verified working:** unit - warn fires on the first closed step with the player's current lane, lane locks at warn time, launch after the 1.0s warning, one warn/launch per window, an opened shield consumes the window (no stale re-arm, open mid-warning cancels the launch), invalid inputs rejected. In-game - warning at window start, bolt spawns as a low hazard in exactly the warned lane, a grounded player in that lane loses a heart, moving lanes after the warning dodges (bolt stays locked), and ring windows suppress the aim and telegraph a ring instead. Measured telegraph lead: 2.4s from warning to bolt arrival (1.0s warning + 1.4s travel); dodging is a legal counter, as designed. Measurement only, no tuning change.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

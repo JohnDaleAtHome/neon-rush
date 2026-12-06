@@ -543,3 +543,9 @@ Track (2): probed the shield respawn timer (probe: godot/tools/w26_shield_timer_
 **Verified working:** the first shield pickup spawns at 12s in normal mode with the timer re-armed to 18s; collecting it grants the shield with "SHIELD READY" status; a second pickup arrives 18s later; story and chase modes spawn no shield pickups.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 66 — swept-contact tunneling fallback (Dec 6)
+Track (2): probed the skipped-contact fallback under simulated lag spikes (probe: godot/tools/w26_swept_probe.gd, data: docs/w26-swept-contact.json).
+
+**Verified working:** the band detector fires only on a full one-frame crossing in the forward direction; unit rules give grounded contact, airborne jump-clear and magnet-aware orb radius; in-game at a 100ms frame and capped speed (3.8 units/frame, wider than the 2.2 contact band) an orb is still collected, a grounded low hazard ends the hard-mode run, and an airborne pass scores the +20 jump clear. Tunneling cannot occur at 60fps given the speed caps; the fallback covers lag spikes.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

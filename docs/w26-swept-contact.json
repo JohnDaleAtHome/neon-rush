@@ -1,0 +1,18 @@
+{
+  "probe": "godot/tools/w26_swept_probe.gd",
+  "scope": "swept-contact fallback (skipped_contact.gd) for lag-spike tunneling, unit and in-game",
+  "checks": {
+    "skipped_band_detection": "true only when the entity crosses the whole +-r band in one frame, forward direction",
+    "low_grounded_contact": true,
+    "low_airborne_gives_jump_not_contact": true,
+    "orb_swept_radius_respects_magnet": "dx 2.5: no contact without magnet, contact with",
+    "ingame_lag_spike_orb_collected": "dt 0.1 at speed 38 (3.8/frame > 2.2 band): orb collected via swept path",
+    "ingame_lag_spike_low_contact_ends_hard_run": "one-hit endless: finish_run, RETRY RUN beat",
+    "ingame_lag_spike_low_airborne_jump_clear": "+20 jump clear, run continues"
+  },
+  "notes": [
+    "in-game speed is capped (23/32/38), so tunneling needs a frame longer than ~58ms; the fallback covers lag spikes, not normal play",
+    "probe expectation fix: hurt() in easy/normal/hard/daily ends the run rather than decrementing hearts (main.gd:778-781)",
+    "verification only; no game code changed"
+  ]
+}

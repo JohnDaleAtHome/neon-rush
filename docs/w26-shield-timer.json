@@ -1,0 +1,15 @@
+{
+  "probe": "godot/tools/w26_shield_timer_probe.gd",
+  "scope": "shield pickup respawn timer in easy/normal/hard",
+  "checks": {
+    "initial_timer_12s": "first shield pickup spawns at 12s, timer resets to 18",
+    "collect_grants_shield": "shield true, status SHIELD READY",
+    "second_spawn_at_18s": true,
+    "story_mode_no_respawn": true,
+    "chase_mode_no_respawn": true
+  },
+  "notes": [
+    "respawn block is gated to easy/normal/hard and shares the speed-ramp block (main.gd:912-919)",
+    "verification only; no game code changed"
+  ]
+}

@@ -537,3 +537,9 @@ Track (2): probed mission phase transitions (probe: godot/tools/w26_mission_phas
 **Verified working:** phase 0 counts orb cores (5 orbs = 5 cores, HUD "Mochi x / 6"); the sixth core advances to phase 1 on the next frame (transition check runs before entity processing, same pattern as story completion) with the survival timer reset; phase 1 accumulates time and at 18s creates the guardian, switches the world and adds the Guardian line to the HUD.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 65 — shield pickup respawn timer (Dec 6)
+Track (2): probed the shield respawn timer (probe: godot/tools/w26_shield_timer_probe.gd, data: docs/w26-shield-timer.json).
+
+**Verified working:** the first shield pickup spawns at 12s in normal mode with the timer re-armed to 18s; collecting it grants the shield with "SHIELD READY" status; a second pickup arrives 18s later; story and chase modes spawn no shield pickups.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

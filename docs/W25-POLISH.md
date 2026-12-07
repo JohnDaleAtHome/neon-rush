@@ -596,3 +596,10 @@ Probe `godot/tools/w26_discard_flow_probe.gd` (19 checks, all pass), data `docs/
 - Confirmed restart: running, unpaused, clock reset, exactly one 'discarded for restart' story attempt. Confirmed menu: mode select back, exactly one 'discarded' attempt.
 - Cross-arm (restart then menu) re-arms instead of executing; unpaused requests are ignored; zero-elapsed discards record nothing.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 74: story checkpoint save/restore
+Probe `godot/tools/w26_checkpoint_probe.gd` (12 checks, all pass), data `docs/w26-checkpoint.json`.
+- Round-trip: save at level 3 with 3 pieces restores exact level and ordered pieces in a fresh instance; level 5 boundary restores.
+- Strict validation: corrupt JSON, size/level mismatch, wrong piece names, out-of-range level all ignored with defaults kept, no crash.
+- Level-complete flow appends the piece, advances the level and saves the checkpoint atomically; NEW JOURNEY resets and saves the reset.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

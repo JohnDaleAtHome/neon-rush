@@ -1,0 +1,22 @@
+{
+ "step": 74,
+ "area": "story checkpoint save/restore (user://journey.json)",
+ "probe": "godot/tools/w26_checkpoint_probe.gd",
+ "scenarios": {
+  "S1_S2_round_trip": "save level 3 with 3 pieces -> fresh instance restores exact level and ordered pieces",
+  "S3_corrupt_json": "garbage file ignored, defaults kept, no crash",
+  "S4_size_mismatch": "pieces.size() != level ignored",
+  "S5_wrong_piece_name": "non-PIECES entry ignored",
+  "S6_out_of_range_level": "level 9 ignored",
+  "S7_boundary": "level 5 with all 5 pieces restores",
+  "S8_level_complete": "completion appends PIECES[level], advances, saves checkpoint atomically with the advance",
+  "S9_new_journey": "NEW JOURNEY resets level/pieces and saves the reset"
+ },
+ "result": "12/12 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "notes": [
+  "load_checkpoint validation is strict: integer level 0-5, pieces.size()==level, exact ordered match against PIECES; any violation keeps defaults.",
+  "desktop path is file-only; browser_backup/browser_restore are web-gated no-ops here (web path covered by step 71 audit)."
+ ],
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
+}

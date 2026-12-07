@@ -579,3 +579,13 @@ Track (2): audited the legacy web save import paths by code read (data: docs/w26
 **Verified sound:** all four import paths are web-only and one-shot (marker files, and totals_loaded which load_stats sets first); none can clobber engine-owned data (stats-backup check, had_engine_options check, journey existence check, totals order); every JS eval is try/catch wrapped; all imported numbers are typed, bounded and maxi-merged so values never drop; history import is capped at 20 validated rows and only fills an empty history; journey import requires the exact first-N piece names; options mapping is whitelisted on keys and values with gold forced off unless unlocked. One note, no action: legacy_date passes any string containing "T" through as a completed_at date, which is display-only. No defects found.
 
 No code changes this step; verification only. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+
+## W26 step 72: shadow_gap catch-up math probe (chase / story L4)
+Probe `godot/tools/w26_shadow_gap_probe.gd` (8 checks, all pass), data `docs/w26-shadow-gap.json`.
+- Mechanics verified live: gap starts 20, decays 1.1/s in chase and story L4, catch at <= 2.5, orb +1.4 (cap 28), hazard hit -4.5. Orbs always spawn in the safe lane, 2 per 1.7s wave = max +1.65/s vs -1.1/s decay.
+- A: no-input chase catches at 11.5s; pure no-hit decay floor is 15.9s, hits only accelerate.
+- B: orb-bot 120s chase: 0 catches, 0 hits, 136 orbs, gap pinned at 27-28 cap. Perfect play is sustainable indefinitely.
+- C: story L4 catches trigger RETRY CHECKPOINT; retry restarts the level and resets the gap to exactly 20.
+- D: recovery sweep - forced gap 3.0/3.5/4.0/5.0 with an orb 5-7m out all recover (min 2.56); the catch is only sealed when no orb is within ~(gap-2.5)/1.1 s of flight. Recovery to 10m takes ~11-13s of steady orb play.
+- Tuning notes recorded in the JSON (recovery slack at low gap, bridge jump edge timing): hard-only cases, no code change (tuning is Vic's taste).
+- Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

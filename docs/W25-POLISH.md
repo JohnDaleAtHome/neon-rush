@@ -589,3 +589,10 @@ Probe `godot/tools/w26_shadow_gap_probe.gd` (8 checks, all pass), data `docs/w26
 - D: recovery sweep - forced gap 3.0/3.5/4.0/5.0 with an orb 5-7m out all recover (min 2.56); the catch is only sealed when no orb is within ~(gap-2.5)/1.1 s of flight. Recovery to 10m takes ~11-13s of steady orb play.
 - Tuning notes recorded in the JSON (recovery slack at low gap, bridge jump edge timing): hard-only cases, no code change (tuning is Vic's taste).
 - Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 73: discard-prompt flow edges
+Probe `godot/tools/w26_discard_flow_probe.gd` (19 checks, all pass), data `docs/w26-discard-flow.json`.
+- Two-step confirm verified: arm relabels (KEEP RUN / DISCARD & RESTART? / DISCARD & MENU?), confirm executes; KEEP RUN resumes with run state intact and prompt reset.
+- Confirmed restart: running, unpaused, clock reset, exactly one 'discarded for restart' story attempt. Confirmed menu: mode select back, exactly one 'discarded' attempt.
+- Cross-arm (restart then menu) re-arms instead of executing; unpaused requests are ignored; zero-elapsed discards record nothing.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

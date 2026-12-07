@@ -1,14 +1,20 @@
 {
-  "probe": "godot/tools/w26_discard_probe.gd",
-  "scope": "discard-run two-press confirm flow (menu and restart destinations)",
-  "results": {
-    "not_paused_noop": "request_discard while running unpaused does nothing",
-    "arm": "first press while paused arms the confirm (action 'KEEP RUN', button 'DISCARD & MENU?'), run and distance untouched",
-    "keep_run": "pressing KEEP RUN unpauses and fully resets the arm",
-    "arm_switch": "arming menu then pressing restart re-arms to restart without executing",
-    "restart_confirm": "second press restarts clean (distance 0, hearts 3) and banks the abandoned run in mode records",
-    "menu_confirm": "second press exits to the menu beat ('START CHASE'), record banked (runs and best)"
-  },
-  "note": "best score banking on discard is the already-flagged Dec 9 item 6 (Vic's call); mechanics behave as coded",
-  "verdict": "discard flow behaves as coded; no defects"
+ "step": 73,
+ "area": "discard-prompt flow edges (pause -> arm -> confirm / keep / cross-arm)",
+ "probe": "godot/tools/w26_discard_flow_probe.gd",
+ "scenarios": {
+  "S1_arm_then_keep": "arm restart -> KEEP RUN resumes; run state (elapsed, hearts) preserved; prompt reset",
+  "S2_restart_confirm": "arm + confirm restart -> running, unpaused, clock reset, prompt cleared; exactly one story attempt recorded with outcome 'discarded for restart'",
+  "S3_menu_confirm": "arm + confirm menu -> not running, mode select visible, prompt cleared; exactly one 'discarded' attempt recorded",
+  "S4_cross_arm": "arm restart then press menu -> re-arms to menu (no execution); labels swap correctly; KEEP RUN resumes cleanly",
+  "S5_unpaused_guard": "request_discard while unpaused is a no-op",
+  "S6_zero_elapsed": "discard with zero elapsed records nothing (elapsed>0 guard)"
+ },
+ "result": "19/19 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "notes": [
+  "start_level resets paused=false and clears the prompt, so a confirmed discard-restart never leaves the game frozen on an armed prompt.",
+  "history is capped at 20 entries; probes must check the newest entry's identity rather than list growth (probe lesson)."
+ ],
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
 }

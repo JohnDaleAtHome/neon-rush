@@ -561,3 +561,9 @@ Track (2): probed the daily ritual's date handling (probe: godot/tools/w26_daily
 **Verified working:** daily_date() is the local device date; the daily seed is deterministic (hash of the date string) and differs across dates; two same-day runs spawn identical waves; the HUD shows "DAILY MM-DD - x / 300m"; crossing 300m finishes the run and stamps stats["daily_last_date"] with today's date. Edge notes: rollover is local midnight by design, and a run crossing midnight plays the old date's course but is stamped and labeled with the new date (cosmetic - the stamp is never read, already Dec 9 draft item 6). No new decision items.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 69 — speed ramp caps per mode (Dec 7)
+Track (2): probed start speeds, ramp rates and caps (probe: godot/tools/w26_speed_caps_probe.gd, data: docs/w26-speed-caps.json).
+
+**Verified working:** start speeds (easy 10, normal/daily/chase/mission 14, hard 19, story 12 except L4 16); ramp applies only to easy/normal/hard at 0.2/0.35/0.42 per second and holds at caps 23/32/38 with no overshoot (time to cap ~65s/51s/45s); daily, chase, mission and story do not ramp. Values measured, not judged - tuning is Vic's call.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

@@ -1,0 +1,17 @@
+{
+  "probe": "godot/tools/w26_speed_caps_probe.gd",
+  "scope": "speed ramp caps per mode: start speeds, ramp rates, caps, and which modes ramp",
+  "checks": {
+    "start_speeds": {"easy": 10, "normal": 14, "hard": 19, "daily": 14, "chase": 14, "mission": 14, "story_L0": 12, "story_L4": 16},
+    "ramp_rates_per_second": {"easy": 0.2, "normal": 0.35, "hard": 0.42},
+    "no_ramp_modes": ["daily", "chase", "story", "mission"],
+    "caps": {"easy": 23, "normal": 32, "hard": 38},
+    "cap_holds_no_overshoot": true
+  },
+  "measured_time_to_cap_seconds": {"easy": 65, "normal": 51.4, "hard": 45.2},
+  "notes": [
+    "ramp code is gated to easy/normal/hard (main.gd:912-913); daily/chase/mission/story hold start speed",
+    "story L4 starts at 16 (shadow chase level), other story levels at 12; begin_unlock resets to 7 for L3, else 12",
+    "verification only; no game code changed; tuning values are Vic's taste - measured, not judged"
+  ]
+}

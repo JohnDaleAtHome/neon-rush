@@ -1,0 +1,18 @@
+{
+  "probe": "code-read audit (web-only path; OS.has_feature(\"web\") is false in the desktop sandbox, so no live probe is possible)",
+  "scope": "legacy web save import: import_legacy_data, import_legacy_shape, import_legacy_preferences, import_totals_once, mapped_legacy_options, valid_legacy_journey, legacy_date, browser_restore (main.gd)",
+  "checks": {
+    "all_paths_web_gated_and_one_shot": "marker files legacy-imported / legacy-shape-v1 / legacy-preferences-v2; import_totals_once guarded by totals_loaded which load_stats sets first",
+    "never_clobbers_engine_data": "import_legacy_data skips when the engine stats backup exists; preferences merge only when no engine options existed; totals import skipped once engine totals load; journey import refuses to overwrite journey.json",
+    "all_js_eval_wrapped_in_try_catch": true,
+    "numeric_fields_typed_and_bounded": "bests and totals 0..1e12/1e14, ints validated; merges use maxi so values never drop",
+    "history_import_capped_and_validated": "max 20 rows, mode must be a known mode, fields clamped, only when local history is empty",
+    "journey_shape_strict": "level int 0..5 and pieces exactly the first N PIECES names in order",
+    "options_mapping_whitelisted": "keys and values whitelisted (shape, color, hand, swipe, booleans); gold forced off unless unlocked",
+    "options_save_base64_no_injection": "b64 alphabet contains no quote, so the atob interpolation cannot break out of the JS string"
+  },
+  "notes": [
+    "legacy_date passes any string containing 'T' through as a completed_at date - display-only field, no logic consumes it; recorded, no action",
+    "audit found no defects; the web-only paths cannot be exercised in the desktop sandbox, so this step is code-read verification, not a runtime probe"
+  ]
+}

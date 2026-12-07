@@ -1,0 +1,17 @@
+{
+  "probe": "godot/tools/w26_daily_date_probe.gd",
+  "scope": "daily_date timezone and rollover edges: local-date derivation, seed determinism, same-day course repeatability, goal completion stamping, HUD label",
+  "checks": {
+    "daily_date_is_local_today": "Time.get_date_dict_from_system, local device date",
+    "seed_deterministic_and_is_hash_of_date": true,
+    "seed_differs_across_dates": true,
+    "hud_label_format": "DAILY MM-DD - x / 300m",
+    "same_day_same_course": "three spawned waves identical across two same-day start_level runs",
+    "goal_300m_finishes_run_and_stamps_today": true
+  },
+  "edge_notes": [
+    "rollover is local device midnight, so two players in different timezones can play different seeds at the same UTC moment - intended local-daily design, not a defect",
+    "midnight-cross quirk (code read, main.gd:641 seeds at start_level, main.gd:899 stamps at finish): a run crossing local midnight plays the old date's course but is stamped with the new date, and the HUD date flips mid-run; cosmetic because the stamp is never read (Dec 9 draft item 6)",
+    "verification only; no game code changed"
+  ]
+}

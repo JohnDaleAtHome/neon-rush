@@ -555,3 +555,9 @@ Track (2): probed the Guardian aimed-bolt telegraph in story L5 (probe: godot/to
 **Verified working:** unit - warn fires on the first closed step with the player's current lane, lane locks at warn time, launch after the 1.0s warning, one warn/launch per window, an opened shield consumes the window (no stale re-arm, open mid-warning cancels the launch), invalid inputs rejected. In-game - warning at window start, bolt spawns as a low hazard in exactly the warned lane, a grounded player in that lane loses a heart, moving lanes after the warning dodges (bolt stays locked), and ring windows suppress the aim and telegraph a ring instead. Measured telegraph lead: 2.4s from warning to bolt arrival (1.0s warning + 1.4s travel); dodging is a legal counter, as designed. Measurement only, no tuning change.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 68 — daily_date timezone and rollover edges (Dec 7)
+Track (2): probed the daily ritual's date handling (probe: godot/tools/w26_daily_date_probe.gd, data: docs/w26-daily-date.json).
+
+**Verified working:** daily_date() is the local device date; the daily seed is deterministic (hash of the date string) and differs across dates; two same-day runs spawn identical waves; the HUD shows "DAILY MM-DD - x / 300m"; crossing 300m finishes the run and stamps stats["daily_last_date"] with today's date. Edge notes: rollover is local midnight by design, and a run crossing midnight plays the old date's course but is stamped and labeled with the new date (cosmetic - the stamp is never read, already Dec 9 draft item 6). No new decision items.
+
+No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).

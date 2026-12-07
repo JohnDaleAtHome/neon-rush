@@ -567,3 +567,9 @@ Track (2): probed start speeds, ramp rates and caps (probe: godot/tools/w26_spee
 **Verified working:** start speeds (easy 10, normal/daily/chase/mission 14, hard 19, story 12 except L4 16); ramp applies only to easy/normal/hard at 0.2/0.35/0.42 per second and holds at caps 23/32/38 with no overshoot (time to cap ~65s/51s/45s); daily, chase, mission and story do not ramp. Values measured, not judged - tuning is Vic's call.
 
 No code changes this step; verification only. No defects found. Regression not re-run (no game code touched since 2e3e04d, 103/103).
+## Step 70 — opening and reunion card arrange at viewport sizes (Dec 7)
+Track (2): probed both cards' arrange at 390x844, 320x568, 844x390 and 1280x800 (probe: godot/tools/w26_card_arrange_probe.gd, capture: godot/tools/w26_reunion_capture.gd, data: docs/w26-card-arrange.json).
+
+**Verified working:** opening card stays inside the logical viewport at all four sizes, the festival ribbon switches to its narrow variant under 500px card width, and in landscape the message and panel move right of the card while portrait stacks message, card, panel without overlap. Reunion card title/picture/words/actions stay inside and keep their stacking (portrait) or side-by-side (landscape) order; a rendered 390x844 capture was visually inspected - no overlap. Measured notes: logical viewport differs from physical under the canvas_items/expand stretch (320x568 -> 475x844, 844x390 -> 1082x500, so the compact breakpoint does fire in landscape), and an autowrap Label reads back a phantom rect height after size assignment (engine quirk, visually harmless, verified in the render). No defects, no new decision items.
+
+No code changes this step; verification only. Regression not re-run (no game code touched since 2e3e04d, 103/103).

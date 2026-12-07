@@ -1,0 +1,22 @@
+{
+  "probe": "godot/tools/w26_card_arrange_probe.gd (run once per --resolution)",
+  "capture": "godot/tools/w26_reunion_capture.gd",
+  "scope": "opening_card and reunion_card arrange at four viewport sizes (390x844, 320x568, 844x390, 1280x800 physical)",
+  "logical_viewports": {"390x844": "390x844", "320x568": "475x844", "844x390": "1082x500", "1280x800": "1280x800"},
+  "checks": {
+    "opening_card_rect_inside_viewport_all_sizes": true,
+    "opening_card_ribbon_variant": "narrow 'MOON FESTIVAL' when card width <500 (both portrait sizes), full text in landscape",
+    "message_inside_viewport_all_sizes": true,
+    "landscape_message_and_panel_right_of_card": true,
+    "portrait_card_below_message_and_panel_below_card_no_overlap": true,
+    "reunion_title_picture_words_actions_inside_all_sizes": true,
+    "reunion_portrait_stacking_order": true,
+    "reunion_landscape_words_right_of_picture": true,
+    "reunion_visual_render_390x844": "rendered and inspected: title, illustration, 3-line words, three buttons - no overlap (render at /tmp/shots/reunion_card.png)"
+  },
+  "notes": [
+    "project stretch is canvas_items/expand over a 390x844 base, so logical viewport differs from physical: 320x568 -> 475x844, 844x390 -> 1082x500 (compact breakpoint y<650 fires at logical height 500)",
+    "engine quirk measured: assigning size to an autowrap Label yields a phantom height (words.size.y reads 2415); the rendered text is 3 lines (~75px) and the buttons render clear of it - verified by rendered capture, harmless, no fix needed",
+    "verification only; no game code changed"
+  ]
+}

@@ -1,9 +1,17 @@
 # Neon Rush - Dec 9 update draft (for Vic; parent owns delivery)
 
 DRAFT for review. Plain list of what changed and what needs Vic. Nothing is
-deployed; the shipped game is unchanged. All results are machine-measured QA:
-no real-device performance claims, and human fun, readability and playability
-are unvalidated - nobody human has played these builds.
+deployed: the playable game at the shared link still runs the older November
+build, and everything below lives only in the GitHub source, which Vic's link
+does not touch. All results are machine-measured QA: no real-device
+performance claims, and human fun, readability and playability are
+unvalidated - nobody human has played these builds.
+
+Attached screenshots are machine-rendered frames from the current source at
+phone size (390x844): Silver Dunes grass tufts, Cinnamon Grove frost slides,
+Shadow Comet crystal roadside, the reunion finale's new tree crown, and the
+palace guardian telegraph. They show what the renderer draws, not how it
+feels to play.
 
 Short digest: a handful of real game changes this month (five visual changes,
 one defect fix), then mostly validation and docs. Six decisions are worth
@@ -24,11 +32,12 @@ Vic's call (1-6 below); the rest is optional.
   regression coverage.
 
 ## Validation and docs (no behavior change)
-- Steps 27-60 after the Dec 3 fix were verification-only probes: save/
+- Steps 27-67 after the Dec 3 fix were verification-only probes: save/
   continue/retry/pause flows, stats panel, sound gating, feel mechanics,
   guardian fight feedback, banner and retry edges, story line timing, star
-  storm, dew counter, eclipse rings, comet bridge. One cosmetic finding
-  (item 6 below).
+  storm, dew counter, eclipse rings, comet bridge, chain windows, near-miss
+  scoring, magnet window, mission phases, shield respawn, lag-spike swept
+  contacts, guardian aim telegraph. One cosmetic finding (item 10 below).
 - New measurement rigs: bot difficulty curves, first-60-seconds new-player
   timeline, retry/pause/viewport edge cases, best-recording edge cases.
 
@@ -43,6 +52,11 @@ Vic's call (1-6 below); the rest is optional.
 - Pause overlay spacing was checked in rendered pixels. Small-screen and
   landscape layouts reflowed as coded in scripted viewport checks. Human
   readability and play on a real phone are still open.
+- Guardian aim telegraph: the warning locks the player's lane at warn time,
+  the bolt lands 2.4s after the warning (1.0s warning + 1.4s travel), and
+  moving lanes after the warning dodges it - dodging is a legal counter, as
+  designed. A lag-spike fallback still registers contacts on frames slower
+  than ~58ms.
 
 ## Needs Vic - the meaningful decisions
 1. Easier L4 variant (built, flag off): hazards come ~30% less often. Keep

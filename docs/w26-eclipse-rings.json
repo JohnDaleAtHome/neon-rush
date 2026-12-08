@@ -1,0 +1,16 @@
+{
+ "step": 78,
+ "area": "eclipse ring timing (eclipse_rings.gd + story L5 integration)",
+ "probe": "godot/tools/w26_eclipse_ring_probe.gd",
+ "scenarios": {
+  "S1_invalid_inputs": "negative dt, infinite dt, negative window all rejected as invalid",
+  "S2_first_window": "no rings before window 2",
+  "S3_telegraph_launch": "window 2 telegraphs, launches at 1.2-1.3s, never relaunches in the same window",
+  "S4_open_cancels": "an opened window cancels the telegraph and consumes the window - no ring ever launches into the firing window",
+  "S5_spacing": "default ring_every=3: windows 2,5,8 ring; intense variant ring_every=2: 2,4,6",
+  "S6_integration": "story L5: telegraph fires in a ring window, launch spawns the full-width ring, a timed jump clears it, a grounded runner is caught"
+ },
+ "result": "17/17 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
+}

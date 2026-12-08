@@ -624,3 +624,9 @@ Probe `godot/tools/w26_mission_probe.gd` (9 checks, all pass), data `docs/w26-mi
 - Cores stay frozen at 6 through phase 1; phase 1 -> 2 after the 18s timed phase; hearts carry across all phases; guardian combat active in phase 2.
 - Discard-restart mid-phase-2 zeroes phase, cores and timer.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 78: eclipse ring timing
+Probe `godot/tools/w26_eclipse_ring_probe.gd` (17 checks, all pass), data `docs/w26-eclipse-rings.json`.
+- Unit: invalid inputs rejected; no rings before window 2; telegraph then launch at 1.2s, once per window; an opened window cancels and consumes; ring_every spacing 3 (default) and 2 (intense variant) verified.
+- Integration (story L5): telegraph fires in a ring window, launch spawns the full-width ring, a timed jump clears it, a grounded runner is caught.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

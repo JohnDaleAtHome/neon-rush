@@ -32,12 +32,16 @@ Vic's call (1-6 below); the rest is optional.
   regression coverage.
 
 ## Validation and docs (no behavior change)
-- Steps 27-67 after the Dec 3 fix were verification-only probes: save/
+- Steps 27-75 after the Dec 3 fix were verification-only probes: save/
   continue/retry/pause flows, stats panel, sound gating, feel mechanics,
   guardian fight feedback, banner and retry edges, story line timing, star
   storm, dew counter, eclipse rings, comet bridge, chain windows, near-miss
   scoring, magnet window, mission phases, shield respawn, lag-spike swept
-  contacts, guardian aim telegraph. One cosmetic finding (item 10 below).
+  contacts, guardian aim telegraph, daily-date timezone and rollover edges,
+  speed-ramp caps per mode, opening/reunion card layout at four viewport
+  sizes, legacy web import (code audit), shadow-gap catch-up math, discard-
+  prompt flow edges, story checkpoint save/restore, options round-trip and
+  validation. One cosmetic finding (item 10 below).
 - New measurement rigs: bot difficulty curves, first-60-seconds new-player
   timeline, retry/pause/viewport edge cases, best-recording edge cases.
 
@@ -57,6 +61,17 @@ Vic's call (1-6 below); the rest is optional.
   moving lanes after the warning dodges it - dodging is a legal counter, as
   designed. A lag-spike fallback still registers contacts on frames slower
   than ~58ms.
+- Shadow-gap catch-up math (chase / Shadow Comet): in scripted runs the gap
+  starts at 20, drains 1.1/s, a catch fires at 2.5, and orb pickups push it
+  back +1.4 (cap 28). Perfect orb play pins it at the cap indefinitely -
+  sustainability is not the risk. A catch is only sealed when no orb is
+  within ~(gap-2.5)/1.1 seconds of flight (about 0.45s of slack at gap 3.0),
+  and recovering from 3-5m back to 10m takes ~11-13s of steady orb play.
+- Bridge jump edge: the collapsing star bridge is clearable across a ~0.33s
+  jump window at chase speed, but a jump on the exact collapse frame lands
+  0.06 short of the needed height - the edge of the designed 0.45s reaction
+  window is tighter than intended in scripted play. Measured only; no human
+  has confirmed how it feels.
 
 ## Needs Vic - the meaningful decisions
 1. Easier L4 variant (built, flag off): hazards come ~30% less often. Keep
@@ -68,8 +83,9 @@ Vic's call (1-6 below); the rest is optional.
 4. Discard banks best: abandoning a run mid-way still records its score as
    the mode best. Should only completed runs count?
 5. L4's collapsing star bridge (a mechanic seen nowhere else) can be the very
-   first hazard of the hardest level. A "bridge never first" variant is built
-   behind a flag - make it default?
+   first hazard of the hardest level, and its clear window is tight at the
+   exact collapse frame (measured note above). A "bridge never first" variant
+   is built behind a flag - make it default, widen the window, or leave?
 6. Daily completion stamp: the game writes a "daily cleared on <date>" marker
    but never reads it, and it is lost on relaunch. Dead code or the start of
    an "already cleared today" badge - keep, build, or remove?
@@ -96,3 +112,9 @@ and tells us which to make default. Details: docs/w26-how-to-try-variants.md.
 ## Still his call from before
 - Release timing for the next public build (we never deploy without his yes).
 - A human listen of the W14/W15 per-world music pass.
+
+## Repo housekeeping (transparency, no action needed)
+- A repo-only deploy key named "agent-push-sandbox" exists on the neon-rush
+  GitHub repo. It was added Dec 7 to restore source pushes after token auth
+  broke, and Vic was told on Dec 7. It can read/write this repo only, and it
+  can be removed any time under the repo's Settings > Deploy keys.

@@ -1,17 +1,20 @@
 {
-  "probe": "godot/tools/w26_nearmiss_probe.gd",
-  "scope": "risk_bonus near-miss scoring on tall hazards in endless/chase modes",
-  "checks": {
-    "near_miss_pays": "mid-dodge lateral gap 1.4 (in [1.0,1.8)): +15 score, risk_bonus 15, '+15 NEAR MISS' feedback",
-    "paid_once_per_hazard": "near_paid flag set",
-    "completed_dodge_pays_nothing": "full lane gap 2.2: near_seen never set",
-    "guard_blocks_payment": true,
-    "airborne_blocks_payment": true,
-    "story_mode_excluded": "endless/chase only (main.gd:1049)",
-    "extra_score_deltas_in_probe_are_distance_accrual": "risk_bonus is the exact measure"
-  },
-  "notes": [
-    "with lane spacing 2.2 the near window [1.0,1.8) only catches late/incomplete dodges, matching the 'near miss' name",
-    "verification only; no game code changed"
-  ]
+ "step": 80,
+ "area": "near-miss scoring window (tall hazards, easy/normal/hard/chase)",
+ "probe": "godot/tools/w26_near_miss_probe.gd",
+ "scenarios": {
+  "S1_same_lane": "same-lane tall hazard is a hit, no near-miss pay",
+  "S2_full_dodge": "full lane dodge (dx 2.2) pays nothing",
+  "S3_graze": "mid-transition graze inside dx [1.0,1.8) pays +15 once, no hit",
+  "S4_boundaries": "dx 1.8 excluded (no mark); dx 0.9 is a hit, not a near miss",
+  "S5_airborne": "airborne graze unpaid (must be grounded)",
+  "S6_story": "story mode has no near-miss scoring"
+ },
+ "result": "7/7 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "notes": [
+  "near_seen marks while |z|<2.2 with dx in [1.0,1.8); payout at z>=1.1 requires near_seen, dx>=1.0, grounded, guard<=0.",
+  "probe lesson: hold-x probes must account for the in-frame lane lerp (factor 0.8 at 60fps) - the collision/scoring checks see the post-lerp position."
+ ],
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
 }

@@ -637,3 +637,9 @@ Probe `godot/tools/w26_chain_magnet_probe.gd` (14 checks, all pass), data `docs/
 - Magnet never refreshes while active (chain during an active magnet pays but leaves the remaining time); magnet widens orb pickup radius from 1.0 to 3.4 (verified at dx 2.0 both ways).
 - Chain runs in easy/normal/hard/chase only (story verified negative); score breakdown reports the chain line.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 80: near-miss scoring window
+Probe `godot/tools/w26_near_miss_probe.gd` (7 checks, all pass), data `docs/w26-near-miss.json`.
+- Same-lane tall hazard hits; full lane dodge (dx 2.2) pays nothing; graze inside dx [1.0,1.8) pays +15 once while grounded; dx 1.8 excluded, dx 0.9 is a hit; airborne graze unpaid; story mode has no near-miss scoring.
+- Probe lesson: hold-x probes must account for the in-frame lane lerp (post-lerp position is what collision/scoring checks see).
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

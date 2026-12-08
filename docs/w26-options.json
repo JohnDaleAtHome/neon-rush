@@ -1,0 +1,20 @@
+{
+ "step": 75,
+ "area": "options save/load round-trip, validation, legacy migration, apply effects",
+ "probe": "godot/tools/w26_options_probe.gd",
+ "scenarios": {
+  "S1_defaults": "missing options.json -> all defaults (hand center, swipe 45, shape rabbit, large off, buttons on)",
+  "S2_round_trip": "changed options (hand/color/shape/swipe/bools/last_mode/gold_unlocked) persist across a fresh instance",
+  "S3_validation": "invalid hand/color/shape/swipe/last_mode and non-bool bools all rejected, defaults kept",
+  "S4_legacy_motion": "legacy {motion:true} without motion_system migrates motion_system=false",
+  "S5_swipe_whitelist": "swipe 30 accepted (whitelist 30/45/65)",
+  "S6_apply_effects": "apply_options: large raises/enlarges controls, compact shrinks hud font to 14, contrast recolors hud, guides toggle, shape sphere swaps bunny mesh; restore works"
+ },
+ "result": "23/23 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "notes": [
+  "sound is forced off on every load by design (autoplay policy); verified as part of round-trip.",
+  "validated_options whitelists every non-bool field; unknown/invalid values cannot enter options."
+ ],
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
+}

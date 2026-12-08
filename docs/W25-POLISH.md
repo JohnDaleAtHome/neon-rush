@@ -603,3 +603,10 @@ Probe `godot/tools/w26_checkpoint_probe.gd` (12 checks, all pass), data `docs/w2
 - Strict validation: corrupt JSON, size/level mismatch, wrong piece names, out-of-range level all ignored with defaults kept, no crash.
 - Level-complete flow appends the piece, advances the level and saves the checkpoint atomically; NEW JOURNEY resets and saves the reset.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 75: options round-trip, validation and apply effects
+Probe `godot/tools/w26_options_probe.gd` (23 checks, all pass), data `docs/w26-options.json`.
+- Round-trip: all changed options (hand/color/shape/swipe/bools/last_mode/gold_unlocked) persist across a fresh instance; sound stays off on load by design.
+- Validation: invalid whitelisted values and non-bool bools rejected with defaults kept; legacy motion migrates motion_system=false; swipe whitelist 30/45/65 enforced.
+- apply_options effects verified live: large controls, compact hud font, contrast color, guides visibility, shape sphere mesh swap, and restore.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

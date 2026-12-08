@@ -643,3 +643,9 @@ Probe `godot/tools/w26_near_miss_probe.gd` (7 checks, all pass), data `docs/w26-
 - Same-lane tall hazard hits; full lane dodge (dx 2.2) pays nothing; graze inside dx [1.0,1.8) pays +15 once while grounded; dx 1.8 excluded, dx 0.9 is a hit; airborne graze unpaid; story mode has no near-miss scoring.
 - Probe lesson: hold-x probes must account for the in-frame lane lerp (post-lerp position is what collision/scoring checks see).
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 81: shield pickup respawn timing
+Probe `godot/tools/w26_shield_probe.gd` (11 checks, all pass), data `docs/w26-shield-respawn.json`.
+- First shield spawns exactly 12.0s into a run, respawn every 18.0s (easy/normal/hard only; chase and story verified negative).
+- Pickup grants shield; shield absorbs exactly one hit (guard 0.8, 'SHIELD SAVED YOU'); the next hit lands and ends the run in endless modes.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

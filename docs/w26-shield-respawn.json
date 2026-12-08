@@ -1,0 +1,16 @@
+{
+ "step": 81,
+ "area": "shield pickup respawn timing (easy/normal/hard)",
+ "probe": "godot/tools/w26_shield_probe.gd",
+ "scenarios": {
+  "S1_first_spawn": "first shield pickup spawns exactly 12.0s into a run",
+  "S2_respawn": "respawn cadence exactly 18.0s",
+  "S3_pickup": "collecting the pickup grants shield",
+  "S4_absorb": "shield blocks exactly one hit (guard 0.8, 'SHIELD SAVED YOU'); the next hit lands and ends the run in easy/normal/hard",
+  "S5_modes": "no shield spawns in chase or story",
+  "S6_label": "SHIELD READY status while held"
+ },
+ "result": "11/11 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
+}

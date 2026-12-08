@@ -1,0 +1,18 @@
+{
+ "step": 83,
+ "area": "fire/shot cooldown and bolt travel (guardian combat)",
+ "probe": "godot/tools/w26_fire_probe.gd",
+ "scenarios": {
+  "S1_gating": "FIRE does nothing outside guardian combat (story L1)",
+  "S2_cooldown": "first shot fires, immediate second blocked by the 0.3s cooldown (which outlasts the 0.26s travel), fires again once both clear",
+  "S3_travel": "shot reaches the z=-18 judgment line in 0.267s (17m at 65 m/s)",
+  "S4_open_hit": "aligned shot into an open shield hits: 'HIT! Guardian 2 / 3', boss_hp -1, boss_hits 1",
+  "S5_closed": "closed shield blocks: no damage, 'Shield closed - wait for green'",
+  "S6_misaligned": "open shield but dx >= 1.2: 'Missed - align with guardian'",
+  "S7_two_hit_cap": "with 2 hits banked, further open shots do no damage: 'Two hits landed - wait for green'"
+ },
+ "result": "14/14 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "probe_lesson": "boss-fight probes must hold boss_clock (last_open is derived from fmod(boss_clock,4.8)) and boss/player x (both lerp) across the trial",
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
+}

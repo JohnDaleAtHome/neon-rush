@@ -654,3 +654,10 @@ Probe `godot/tools/w26_shield_probe.gd` (11 checks, all pass), data `docs/w26-sh
 Probe `godot/tools/w26_bolt_dodge_probe.gd` (6 checks, all pass), data `docs/w26-bolt-dodge.json`.
 - 8-trial sweep on story L5: lane moves 0.0-2.2s after the warning all dodge the bolt; 2.4s is too late. Warn-to-hit ~2.5s, so ~2.2s of legal dodge time - comfortable; the lane lock at warn is honest.
 - Tuning datum only, no code change. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 83: fire/shot cooldown and bolt travel
+Probe `godot/tools/w26_fire_probe.gd` (14 checks, all pass), data `docs/w26-fire-shots.json`.
+- FIRE gated to guardian combat; 0.3s cooldown (outlasts 0.26s travel to the z=-18 judgment line at 65 m/s).
+- Aligned open-shield shot hits ('HIT! Guardian 2 / 3'); closed shield blocks; misaligned open shot misses; the two-hit-per-window cap holds with its own feedback.
+- Probe lesson: boss-fight probes hold boss_clock (last_open is derived) and boss/player x across the trial.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

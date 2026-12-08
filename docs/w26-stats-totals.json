@@ -1,0 +1,23 @@
+{
+  "step": 86,
+  "date": "2026-12-09",
+  "title": "Stats panel totals consistency (attempts, totals, history cap, validation, round-trip, legacy import)",
+  "probe": "godot/tools/w26_stats_probe.gd",
+  "checks": 24,
+  "passes": 24,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_idempotence": "record_endless_attempt guarded by campaign_run_recorded: a second call after the attempt is a no-op; runs and totals count exactly once",
+    "S2_maxima_vs_totals": "mode records keep per-metric maxima (best/distance/treats/seconds) while runs increments and totals accumulate both attempts",
+    "S3_history_cap": "history caps at 20 rows, newest first; totals still count all 21 attempts beyond the cap",
+    "S4_story_rows": "story attempts record outcome and 1-based level in the history row; story record runs increments",
+    "S5_apply_stats_data": "negative and >=1e14 values clamp to 0, valid values kept; malformed dict rejected without clearing current state; missing totals key zeroes totals and resets scope to 'Tracked from this engine update'",
+    "S6_round_trip": "save_stats -> clear -> load_stats reproduces per-mode records (all 7 modes), history and totals exactly",
+    "S7_legacy_import": "import_legacy_totals maps legacy orbs to treats, sets scope 'Legacy totals + new engine attempts', ignores invalid values"
+  },
+  "probe_lessons": [
+    "user://stats.json persists across probe runs in the headless profile: every boot loads stats accumulated by earlier probes. Probes must reset in-memory stats/history/totals after boot to measure only their own attempts.",
+    "apply_stats_data always populates zero records for all 7 mode_names, so a round-trip comparison must check per-mode records, not raw dict equality against a partially filled stats dict."
+  ],
+  "machine_qa_only": true
+}

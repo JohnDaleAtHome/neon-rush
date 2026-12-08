@@ -678,3 +678,12 @@ Probe `godot/tools/w26_hud_probe.gd` (15 checks, all pass), data `docs/w26-hud.j
 - Mission phase 2 HUD shows `MISSION  3 / 3` plus the Guardian counter.
 - Probe lesson: booting story L5 without five pieces trips the game's own `assert(pieces.size() == 5)` in start_level (main.gd:717) - the invariant guard working as intended; real play only reaches L5 with all five pieces. Probe seeds pieces to match the level.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 86 - Stats panel totals consistency
+Probe `godot/tools/w26_stats_probe.gd` (24 checks, all pass), data `docs/w26-stats-totals.json`.
+- Attempt recording is idempotent per run (campaign_run_recorded guard): finish and game-over paths cannot double-count.
+- Mode records keep per-metric maxima while totals accumulate every attempt; history caps at 20 rows, newest first, with totals still counting attempts beyond the cap.
+- Story attempts record outcome and 1-based level per history row.
+- apply_stats_data validation: negative and >=1e14 values clamp to 0, malformed dicts rejected without clearing state, missing totals key resets scope; save/load round-trips records (all 7 modes), history and totals exactly; legacy import maps orbs to treats and sets the legacy scope.
+- Probe lessons: user://stats.json persists across headless probe runs (reset in-memory stats after boot); apply_stats_data fills all 7 modes so round-trip checks compare per-mode.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

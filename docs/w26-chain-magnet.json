@@ -1,0 +1,17 @@
+{
+ "step": 79,
+ "area": "chain/magnet window interplay (easy/normal/hard/chase)",
+ "probe": "godot/tools/w26_chain_magnet_probe.gd",
+ "scenarios": {
+  "S1_chain_payout": "3 orbs inside 4s -> +25 chain bonus, magnet_time 3s, chain resets to 0",
+  "S2_expiry": "chain of 2 expires back to 0 after 4s idle, no bonus",
+  "S3_no_refresh": "chain pays +25 during an active magnet but does not refresh magnet_time (1.25s left, not reset to 3)",
+  "S4_radius": "magnet collects orbs at dx 2.0 (radius 3.4); without magnet the same orb is missed (radius 1.0)",
+  "S5_modes": "easy chains; story does not (chain is easy/normal/hard/chase only)",
+  "S6_breakdown": "score_breakdown reports the 25 chain line"
+ },
+ "result": "14/14 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "probe_lesson": "injected pickups need ~15 frames (3.5m at speed 14) to reach the player - 5 frames was too few",
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
+}

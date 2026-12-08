@@ -630,3 +630,10 @@ Probe `godot/tools/w26_eclipse_ring_probe.gd` (17 checks, all pass), data `docs/
 - Unit: invalid inputs rejected; no rings before window 2; telegraph then launch at 1.2s, once per window; an opened window cancels and consumes; ring_every spacing 3 (default) and 2 (intense variant) verified.
 - Integration (story L5): telegraph fires in a ring window, launch spawns the full-width ring, a timed jump clears it, a grounded runner is caught.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 79: chain/magnet window interplay
+Probe `godot/tools/w26_chain_magnet_probe.gd` (14 checks, all pass), data `docs/w26-chain-magnet.json`.
+- Chain of 3 orbs inside 4s pays +25 and starts the 3s magnet; chain resets on payout and on 4s idle expiry.
+- Magnet never refreshes while active (chain during an active magnet pays but leaves the remaining time); magnet widens orb pickup radius from 1.0 to 3.4 (verified at dx 2.0 both ways).
+- Chain runs in easy/normal/hard/chase only (story verified negative); score breakdown reports the chain line.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

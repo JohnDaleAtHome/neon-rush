@@ -1,15 +1,14 @@
 {
-  "probe": "godot/tools/w26_mission_phases_probe.gd",
-  "scope": "mission phase progression: 6 cores -> frost survival 18s -> guardian fight",
-  "checks": {
-    "phase_0_start": "HUD 'MISSION 1 / 3', 'Mochi 0 / 6'",
-    "cores_count_orb_pickups": "5 orbs = 5 cores, still phase 0",
-    "sixth_core_advances_next_frame": "phase transition check runs before entity processing each frame (main.gd:963), so the 6th core advances the phase on the following frame with mission_time reset",
-    "phase_1_survival_timer": "mission_time ~10s after 600 frames",
-    "phase_2_at_18s": "boss created, world switches, HUD gains Guardian line"
-  },
-  "notes": [
-    "phase 2 applies apply_world(5) and create_guardian (main.gd:964-968)",
-    "verification only; no game code changed"
-  ]
+ "step": 77,
+ "area": "mission phase transitions (cores -> timed -> guardian)",
+ "probe": "godot/tools/w26_mission_probe.gd",
+ "scenarios": {
+  "S1_phase0_to_1": "phase 1 reached via real orb pickups at exactly 6 cores (t=9.3s with steering bot); mission_time reset at transition",
+  "S2_cores_frozen": "cores stay 6 through phase 1 (only phase 0 counts pickups)",
+  "S3_phase1_to_2": "phase 2 (guardian) reached after the 18s timed phase; hearts carried across phases",
+  "S4_restart": "discard-restart mid-phase-2 zeroes mission_phase, mission_cores and mission_time"
+ },
+ "result": "9/9 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
 }

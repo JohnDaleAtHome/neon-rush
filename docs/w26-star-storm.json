@@ -1,15 +1,19 @@
 {
-  "probe": "godot/tools/w26_starstorm_probe.gd",
-  "scope": "star storm finale: spawn cadence, catch counting, miss handling, finale end",
-  "checks": {
-    "finale_starts_clean": "entities cleared, finale_stars 0",
-    "stars_spawn_during_storm": true,
-    "catch_counts": "+10 score, finale_stars+1, '+10 STARLIGHT' feedback",
-    "miss_costs_nothing": "star removed at ground, hearts unchanged (non-lethal celebration per star_storm.gd comment)",
-    "storm_ends_after_5s": "end_finale -> finish_story -> reunion beat with NEW JOURNEY"
-  },
-  "notes": [
-    "storm never gates the reunion: done after 5.0s regardless of catches (scripts/star_storm.gd DURATION)",
-    "verification only; no game code changed"
-  ]
+ "step": 76,
+ "area": "star storm spawn bounds (story L5 and mission finales)",
+ "probe": "godot/tools/w26_star_storm_probe.gd",
+ "scenarios": {
+  "S1_dt_validation": "negative and infinite dt rejected with age unchanged; reset zeroes clocks",
+  "S2_duration_bounds": "story L5 storm lasts ~5s, exactly 14 spawns (5.0/0.35), every star x within lane+-0.8 at y=9, z=-25",
+  "S3_catch_pay": "steering bot caught 8 stars; each pays +10 (score floor holds; distance also accrues); storm never hurts",
+  "S4_mission_end": "mission finale ends the run via finish_run",
+  "S5_cleanup": "stars still falling when the run ends are freed on the next start_level"
+ },
+ "result": "14/14 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "notes": [
+  "Non-lethal by design: missing a star costs nothing, matching the celebration-window comment.",
+  "Score during the storm also accrues with distance, so star pay asserts as a floor."
+ ],
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
 }

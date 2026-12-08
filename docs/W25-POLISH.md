@@ -610,3 +610,10 @@ Probe `godot/tools/w26_options_probe.gd` (23 checks, all pass), data `docs/w26-o
 - Validation: invalid whitelisted values and non-bool bools rejected with defaults kept; legacy motion migrates motion_system=false; swipe whitelist 30/45/65 enforced.
 - apply_options effects verified live: large controls, compact hud font, contrast color, guides visibility, shape sphere mesh swap, and restore.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 76: star storm spawn bounds
+Probe `godot/tools/w26_star_storm_probe.gd` (14 checks, all pass), data `docs/w26-star-storm.json`.
+- Storm lasts ~5s with exactly 14 spawns (5.0s / 0.35s); every star spawns within lane+-0.8 at y=9, z=-25.
+- Invalid dt (negative, infinite) rejected without aging; reset zeroes clocks.
+- Steering bot caught 8 stars, each +10; the storm never hurts (non-lethal by design); mission finale ends the run; leftover falling stars are freed on the next start_level.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

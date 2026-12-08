@@ -1,0 +1,15 @@
+{
+ "step": 84,
+ "area": "banner timing edges",
+ "probe": "godot/tools/w26_banner_probe.gd",
+ "scenarios": {
+  "S1_banners_on": "start banner holds 7s then clears",
+  "S2_banners_off": "options.banners=false collapses the banner to 0.1s",
+  "S3_same_frame": "step-26 regression: gold-unlock banner set the same frame the old banner expires survives (fired at 250m + 10 treats)",
+  "S4_pause": "banner clock freezes while paused and resumes from the frozen value; resuming clears the message area by design (the pause panel covered it)",
+  "S5_unlock": "banner/message held during the unlock sequence"
+ },
+ "result": "10/10 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
+}

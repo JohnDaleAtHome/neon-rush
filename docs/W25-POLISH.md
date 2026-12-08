@@ -661,3 +661,10 @@ Probe `godot/tools/w26_fire_probe.gd` (14 checks, all pass), data `docs/w26-fire
 - Aligned open-shield shot hits ('HIT! Guardian 2 / 3'); closed shield blocks; misaligned open shot misses; the two-hit-per-window cap holds with its own feedback.
 - Probe lesson: boss-fight probes hold boss_clock (last_open is derived) and boss/player x across the trial.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 84: banner timing edges
+Probe `godot/tools/w26_banner_probe.gd` (10 checks, all pass), data `docs/w26-banner-timing.json`.
+- Start banner holds 7s then clears; options.banners=false collapses it to 0.1s.
+- Step-26 regression verified live: the gold-unlock banner fired the same frame the old banner expires survives.
+- Banner clock freezes while paused (resume clears the message area by design, clock resumes from the frozen value); message held during the unlock sequence.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

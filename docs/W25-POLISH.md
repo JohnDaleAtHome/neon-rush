@@ -668,3 +668,13 @@ Probe `godot/tools/w26_banner_probe.gd` (10 checks, all pass), data `docs/w26-ba
 - Step-26 regression verified live: the gold-unlock banner fired the same frame the old banner expires survives.
 - Banner clock freezes while paused (resume clears the message area by design, clock resumes from the frozen value); message held during the unlock sequence.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 85 - HUD and progress label text edges across modes
+Probe `godot/tools/w26_hud_probe.gd` (15 checks, all pass), data `docs/w26-hud.json`.
+- Story L0 dew overshoot reproduced exactly as drafted in the Dec 9 notes (item 10): HUD shows raw `Dew 8`, progress caps `DEW 6 / 6`. Cosmetic only, documented, no change.
+- Chase appends `Shadow 20.0m` and uses the compact font 14 on the extra metric; story L2 progress reads `PATH TO CINNAMON BLOSSOM: 50%` at half of its 26s scale.
+- Daily line carries date and goal; endless flips from `EARN GOLD: x / 250m + y / 10 TREATS` to `GOAL COMPLETE` at run_goal; L3 sea exit shows `TIDE PEARL FOUND - CROSSING 50%`.
+- Status priority verified on L5: guardian feedback > pickup > SHIELD READY > MAGNET > chain.
+- Mission phase 2 HUD shows `MISSION  3 / 3` plus the Guardian counter.
+- Probe lesson: booting story L5 without five pieces trips the game's own `assert(pieces.size() == 5)` in start_level (main.gd:717) - the invariant guard working as intended; real play only reaches L5 with all five pieces. Probe seeds pieces to match the level.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

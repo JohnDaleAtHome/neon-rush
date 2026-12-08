@@ -1,0 +1,24 @@
+{
+  "step": 85,
+  "date": "2026-12-09",
+  "title": "HUD and progress label text edges across modes",
+  "probe": "godot/tools/w26_hud_probe.gd",
+  "checks": 15,
+  "passes": 15,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_l0_dew_overshoot": "story L0 with dew=8: HUD shows raw 'Dew 8' while progress caps 'DEW 6 / 6' - reproduces the documented cosmetic note (Dec 9 item 10) exactly as drafted",
+    "S2_chase": "chase HUD appends 'Shadow 20.0m' and extra-metric label uses font 14",
+    "S3_story_l2": "story L2: 'PATH TO CINNAMON BLOSSOM: 50%' at elapsed 13s (26s scale), HUD reads 'STORY  3 / 6'",
+    "S4_daily": "daily line begins 'DAILY ' with date and goal distance",
+    "S5_endless": "easy: 'EARN GOLD: 100 / 250m + 4 / 10 TREATS'; flips to 'GOAL COMPLETE' after run_goal",
+    "S6_sea_exit": "story L3 with unlock and playable_sea_exit: 'TIDE PEARL FOUND - CROSSING 50%'",
+    "S7_status_priority": "guardian feedback > pickup > SHIELD READY > MAGNET > chain > story line, verified in that order on story L5",
+    "S8_mission": "mission phase 2 HUD: 'MISSION  3 / 3' plus Guardian counter"
+  },
+  "notes": [
+    "Probe artifact found and fixed: booting story L5 without 5 pieces trips assert(pieces.size() == 5) at start_level (main.gd:717). That is the game's own invariant guard working as intended - real play only reaches L5 with all five pieces. Probe now seeds pieces to match the level.",
+    "update_hud is called directly after state setup; no frames driven, so no wave/distance interference."
+  ],
+  "machine_qa_only": true
+}

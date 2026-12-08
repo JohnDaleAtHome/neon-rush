@@ -1,0 +1,16 @@
+{
+ "step": 82,
+ "area": "guardian bolt dodge window (story L5)",
+ "probe": "godot/tools/w26_bolt_dodge_probe.gd",
+ "method": "force a closed non-ring shield window, record warn, move one lane at delays 0.0-2.4s, check hit vs dodge over 8 trials",
+ "measured": {
+  "warn_to_hit_s": 2.5,
+  "dodged_delays_s": [0.0, 0.5, 1.0, 1.4, 1.8, 2.0, 2.2],
+  "too_late_s": 2.4,
+  "latest_successful_dodge_s": 2.2
+ },
+ "result": "6/6 checks pass",
+ "verdict": "behaves as coded, no defects",
+ "tuning_note": "players have ~2.2s of legal dodge time after the warning - comfortable at every tested delay; the lane lock at warn time is honest. Tuning is Vic's call; no change made.",
+ "regression": "no game code touched since 2e3e04d (103/103), no regression re-run"
+}

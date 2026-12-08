@@ -649,3 +649,8 @@ Probe `godot/tools/w26_shield_probe.gd` (11 checks, all pass), data `docs/w26-sh
 - First shield spawns exactly 12.0s into a run, respawn every 18.0s (easy/normal/hard only; chase and story verified negative).
 - Pickup grants shield; shield absorbs exactly one hit (guard 0.8, 'SHIELD SAVED YOU'); the next hit lands and ends the run in endless modes.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 82: guardian bolt dodge window
+Probe `godot/tools/w26_bolt_dodge_probe.gd` (6 checks, all pass), data `docs/w26-bolt-dodge.json`.
+- 8-trial sweep on story L5: lane moves 0.0-2.2s after the warning all dodge the bolt; 2.4s is too late. Warn-to-hit ~2.5s, so ~2.2s of legal dodge time - comfortable; the lane lock at warn is honest.
+- Tuning datum only, no code change. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

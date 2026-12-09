@@ -1,0 +1,20 @@
+{
+  "step": 96,
+  "date": "2026-12-10",
+  "title": "Swipe/tap input thresholds",
+  "probe": "godot/tools/w26_swipe_probe.gd",
+  "checks": 15,
+  "passes": 15,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_tap": "tap release jumps only when options.tap is on",
+    "S2_band": "taps outside the y band (above 250px or in the control strip) are ignored",
+    "S3_threshold": "44px does not move at the default 45px sensitivity; 46px moves a lane",
+    "S4_dominance": "the dominant axis wins: 50x/48y moves a lane; 50x/60y slides instead (fixed 55px vertical thresholds)",
+    "S5_presets": "short preset (30px) moves at 31px; long preset (65px) holds at 64px",
+    "S6_chain_clamp": "after a recognized swipe the origin re-anchors so chained swipes move again; lane clamps at the edge",
+    "S7_gating": "no input while paused or after the run ends",
+    "S8_vertical": "swipe up jumps; swipe down slides only in story/mission/chase (not easy)"
+  },
+  "machine_qa_only": true
+}

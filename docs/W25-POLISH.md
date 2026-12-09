@@ -754,3 +754,9 @@ Probe `godot/tools/w26_pause_probe.gd` (15 checks, all pass post-fix), data `doc
 - DEFECT FOUND AND FIXED (1 line): resuming from pause set animator.speed_scale = 1.0 unconditionally, un-freezing animations for reduced-motion players until the next apply_options. toggle_pause now sets 0.0 if paused or reduced_motion() else 1.0, matching apply_options. Probe S6 failed pre-fix, passes post-fix.
 - Pause state verified: frozen run, panel/dimmer, hidden labels/controls, PAUSED copy, RESUME RUN / RESTART RUN buttons, button relabel; resume restores all; guard holds once the run has ended; elapsed frozen, discard prompt cleared; action button resumes; moons follow the stars option.
 - Full regression re-run (game code changed): 103/103 suites pass.
+
+## Step 96 - Swipe/tap input thresholds
+Probe `godot/tools/w26_swipe_probe.gd` (15 checks, all pass), data `docs/w26-swipe-tap.json`.
+- Tap jumps only with options.tap and inside the y band; swipe threshold honored at all three presets (30/45/65); dominant-axis rule between horizontal lane moves and fixed 55px vertical gestures.
+- Chained swipes re-anchor the origin; lane clamps at the edge; input gated by pause and run end; swipe down slides only in story/mission/chase.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.

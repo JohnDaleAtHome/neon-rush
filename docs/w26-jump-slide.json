@@ -1,0 +1,21 @@
+{
+  "step": 97,
+  "date": "2026-12-10",
+  "title": "Jump buffer, jump arc, slide timing",
+  "probe": "godot/tools/w26_jump_probe.gd",
+  "checks": 8,
+  "passes": 8,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_buffer": "an airborne tap sets the 0.12s jump buffer instead of jumping",
+    "S2_buffer_fires": "a tap buffered 0.05s before touchdown re-jumps on the landing frame (velocity back to 9.0)",
+    "S3_buffer_expires": "a tap buffered earlier than 0.12s before touchdown expires and does not re-jump",
+    "S4_arc": "gravity 26 gives a measured apex of ~1.34m and 0.60s airtime (semi-implicit Euler; continuous ideal would be 1.56m/0.69s)",
+    "S5_dunes": "story L1's gentler gravity 19 gives a measured apex of ~1.91m and 0.85s airtime",
+    "S6_slide_beam": "sliding grounded ducks under a beam (no heart lost)",
+    "S7_beam_hit": "a standing runner hit by a beam loses a heart",
+    "S8_slide_grounded": "slide requires ground contact; an airborne slide input is ignored"
+  },
+  "probe_lessons": ["jump integration is semi-implicit Euler (velocity decays before height integrates): measured apex/airtime run lower than the continuous ideal - assert measured values, not the textbook ones"],
+  "machine_qa_only": true
+}

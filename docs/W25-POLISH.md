@@ -760,3 +760,10 @@ Probe `godot/tools/w26_swipe_probe.gd` (15 checks, all pass), data `docs/w26-swi
 - Tap jumps only with options.tap and inside the y band; swipe threshold honored at all three presets (30/45/65); dominant-axis rule between horizontal lane moves and fixed 55px vertical gestures.
 - Chained swipes re-anchor the origin; lane clamps at the edge; input gated by pause and run end; swipe down slides only in story/mission/chase.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.
+
+## Step 97 - Jump buffer, jump arc, slide timing
+Probe `godot/tools/w26_jump_probe.gd` (8 checks, all pass), data `docs/w26-jump-slide.json`.
+- The 0.12s jump buffer fires on the landing frame when tapped inside the window and expires correctly otherwise.
+- Jump arcs measured: gravity 26 apex ~1.34m / 0.60s airtime; story L1 gravity 19 apex ~1.91m / 0.85s (semi-implicit Euler, below the continuous ideal - recorded as the measured baseline).
+- Slide ducks under beams while grounded, beams cost a heart standing, and slide input is ignored airborne.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.

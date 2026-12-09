@@ -696,3 +696,12 @@ Probe `godot/tools/w26_storyline_probe.gd` (16 checks, all pass), data `docs/w26
 - Status priority interplay: an active chain overrides the intro, which returns when the chain clears inside the window.
 - Both line tables cover all six levels; L5 intro verified.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 88 - Game-over / victory flow edges
+Probe `godot/tools/w26_flow_probe.gd` (23 checks, all pass), data `docs/w26-flow-edges.json`.
+- hurt() guards verified: no-op when not running, paused, or inside the guard window; shield absorb consumes the shield with a 0.8s guard and the SHIELD SAVED YOU status.
+- Endless modes end on the first hit with the RUN COMPLETE beat and exactly one recorded attempt; story keeps pieces on the checkpoint-retry beat and records the 'checkpoint retry' outcome; chase takes 4.5m of shadow gap per hit.
+- Level-end beat raises pending_advance with the per-level choice label and the action button routes through begin_unlock.
+- NEW BEST appears only when a stored best existed and was beaten; the in-run flash fires once and never on a first run; MISSION COMPLETE requires boss_hp <= 0.
+- Probe lessons: options.light keeps feel timers out of flow probes; sequential-hit scenarios clear guard between hits, mirroring the invulnerability window.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

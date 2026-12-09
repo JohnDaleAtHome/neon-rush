@@ -1,0 +1,25 @@
+{
+  "step": 88,
+  "date": "2026-12-09",
+  "title": "Game-over / victory flow edges",
+  "probe": "godot/tools/w26_flow_probe.gd",
+  "checks": 23,
+  "passes": 23,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_hurt_guards": "hurt() is a no-op when not running, while paused, or during guard",
+    "S2_shield": "shield absorbs the hit: shield consumed, guard 0.8s, 'SHIELD SAVED YOU', run continues, no heart lost",
+    "S3_endless": "easy hurt ends the run immediately: RUN COMPLETE beat with RETRY RUN action, attempt recorded exactly once in records and totals",
+    "S4_story_checkpoint": "story hearts drop one per hit; at zero the 'The silver bell rings' beat offers RETRY CHECKPOINT, pieces are preserved, attempt recorded with outcome 'checkpoint retry'",
+    "S5_chase_penalty": "chase hurt takes 4.5m off the shadow gap and one heart",
+    "S6_pending_advance": "story L0 with dew >= 6 raises pending_advance with the TAKE MOON DEW VIAL choice; the action button routes to begin_unlock (unlock set, running resumes)",
+    "S7_new_best_label": "finish_run adds '(NEW BEST)' only when a stored best existed and was beaten; first-ever runs show no tag",
+    "S8_mission_title": "mission beat reads MISSION COMPLETE only with boss_hp <= 0, otherwise RUN COMPLETE",
+    "S9_flash_once": "check_new_best flashes 'NEW BEST!' once past the stored best and never on a first run"
+  },
+  "probe_lessons": [
+    "options.light = true keeps feel effects (hit_stop's async timer, bursts) out of flow probes without changing the guarded logic under test.",
+    "hurt() sets guard after a hit; sequential-hit scenarios must clear guard between hits, mirroring the in-game invulnerability window."
+  ],
+  "machine_qa_only": true
+}

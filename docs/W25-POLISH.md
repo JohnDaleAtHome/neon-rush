@@ -741,3 +741,10 @@ Probe `godot/tools/w26_motion_probe.gd` (10 checks, all pass), data `docs/w26-mo
 - Orb spin is visual-only and gated (spins full motion, frozen reduced); apply_options freezes the animator (speed_scale 0) under reduced motion and restores 1 otherwise.
 - apply_system_motion is a no-op off the web build.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 94 - Gold unlock flow
+Probe `godot/tools/w26_gold_probe.gd` (9 checks, all pass), data `docs/w26-gold-unlock.json`.
+- Gold unlocks exactly when an endless-mode run (easy/normal/hard/chase) crosses 250m with 10 treats: run_goal, gold_unlocked, options.gold, GOLD ACCENTS message and a 3.0s banner, firing once per run.
+- Both thresholds are required (9 treats or short distance do not unlock); story, daily and mission are excluded; chase included.
+- Probe lesson: the banner decays in the arming frame, so assert a range under 3.0.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

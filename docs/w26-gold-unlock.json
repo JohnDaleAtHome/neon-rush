@@ -1,0 +1,20 @@
+{
+  "step": 94,
+  "date": "2026-12-09",
+  "title": "Gold unlock flow",
+  "probe": "godot/tools/w26_gold_probe.gd",
+  "checks": 9,
+  "passes": 9,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_unlock": "easy run crossing 250m with 10 treats sets run_goal, gold_unlocked, options.gold and the GOLD ACCENTS message; banner arms at 3.0s (decays within the arming frame, observed 2.95 after one 0.05s frame)",
+    "S2_once": "the unlock fires exactly once: the banner decays and is never re-armed while the run continues",
+    "S3_treats_short": "250m with only 9 treats does not unlock",
+    "S4_distance_short": "10 treats at 100m does not unlock",
+    "S5_story_excluded": "story mode past both thresholds does not unlock (journey has its own completion path)",
+    "S6_daily_mission_excluded": "daily and mission modes are excluded from the gold goal",
+    "S7_chase_unlocks": "chase mode, an endless mode, does unlock gold at the thresholds"
+  },
+  "probe_lessons": ["the gold banner decays in the same frame it arms; assert a small range under 3.0 rather than exact equality"],
+  "machine_qa_only": true
+}

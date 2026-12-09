@@ -767,3 +767,9 @@ Probe `godot/tools/w26_jump_probe.gd` (8 checks, all pass), data `docs/w26-jump-
 - Jump arcs measured: gravity 26 apex ~1.34m / 0.60s airtime; story L1 gravity 19 apex ~1.91m / 0.85s (semi-implicit Euler, below the continuous ideal - recorded as the measured baseline).
 - Slide ducks under beams while grounded, beams cost a heart standing, and slide input is ignored airborne.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.
+
+## Step 98 - Guardian shot targeting
+Probe `godot/tools/w26_shot_probe.gd` (11 checks, all pass), data `docs/w26-shot-targeting.json`.
+- Aligned open-shield shots land with HIT! feedback; closed-shield, misaligned and window-capped shots each give their own guidance line; the killing blow starts the finale; mission guardian max hp 4 (story 3); the 0.3s fire cooldown blocks double-shots; boss_hits resets on each new window.
+- Probe lessons: the window-open rising edge resets boss_hits (preset after it); mission boots have no boss until phase 2.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.

@@ -1,0 +1,24 @@
+{
+  "step": 98,
+  "date": "2026-12-10",
+  "title": "Guardian shot targeting",
+  "probe": "godot/tools/w26_shot_probe.gd",
+  "checks": 11,
+  "passes": 11,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_hit": "aligned shot while the shield is open lands: hp 3 -> 2, boss_hits 1, HIT! feedback",
+    "S2_closed": "shot into a closed shield does no damage: 'Shield closed - wait for green'",
+    "S3_misaligned": "shot from the wrong lane while open: 'Missed - align with guardian'",
+    "S4_cap": "after two hits in a window further shots are capped: 'Two hits landed - wait for green'",
+    "S5_finale": "the killing blow at zero hp starts the finale",
+    "S6_mission_hp": "mission guardian max hp is 4 (story L5 is 3)",
+    "S7_cooldown": "a second fire inside the 0.3s cooldown spawns no shot",
+    "S8_reset": "boss_hits resets when a new open window begins"
+  },
+  "probe_lessons": [
+    "the open-window rising edge resets boss_hits; presets must be applied after the transition frame",
+    "mission boots have no boss until the phase-2 transition; guard boss.position access"
+  ],
+  "machine_qa_only": true
+}

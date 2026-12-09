@@ -734,3 +734,10 @@ Probe `godot/tools/w26_magnet_radius_probe.gd` (6 checks, all pass), data `docs/
 - The widened radius applies to orbs only: a shield pickup 1.5m off-lane is not magnet-pulled.
 - Reach returns to normal after magnet expiry; same-lane control pickup collects in every state.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 93 - reduced_motion / feel gating
+Probe `godot/tools/w26_motion_probe.gd` (10 checks, all pass), data `docs/w26-motion-gating.json`.
+- reduced_motion() reads options.motion; feel_allowed() needs both light off and motion off; the two switches are independent.
+- Orb spin is visual-only and gated (spins full motion, frozen reduced); apply_options freezes the animator (speed_scale 0) under reduced motion and restores 1 otherwise.
+- apply_system_motion is a no-op off the web build.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

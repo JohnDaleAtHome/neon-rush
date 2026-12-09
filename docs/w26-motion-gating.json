@@ -1,0 +1,18 @@
+{
+  "step": 93,
+  "date": "2026-12-09",
+  "title": "reduced_motion / feel gating",
+  "probe": "godot/tools/w26_motion_probe.gd",
+  "checks": 10,
+  "passes": 10,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_defaults": "default options: reduced_motion() false, feel_allowed() true",
+    "S2_motion_on": "options.motion=true reads through and disables feel effects",
+    "S3_light_independent": "options.light disables feel without touching reduced_motion (independent switches)",
+    "S4_orb_spin": "orb spin is visual-only: spins under full motion, frozen under reduced motion",
+    "S5_animator": "apply_options runs the animator at speed 1 normally and freezes it (speed_scale 0) under reduced motion",
+    "S6_system_motion": "apply_system_motion is a no-op off the web build (no bridge, no option change)"
+  },
+  "machine_qa_only": true
+}

@@ -1,0 +1,16 @@
+{
+  "step": 90,
+  "date": "2026-12-09",
+  "title": "export_stats JSON/CSV content and csv_cell escaping",
+  "probe": "godot/tools/w26_export_probe.gd",
+  "checks": 14,
+  "passes": 14,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_json": "export_stats('JSON') writes user://neon-rush-stats.json (headless path) with game title, format_version 2, records/history/totals/totals_scope matching live state; history newest-first with story level carried",
+    "S2_csv": "export_stats('CSV') writes the header row plus one row per history entry; story rows carry story_level and outcome, endless rows leave them empty",
+    "S3_csv_cell": "escaping verified: plain values unquoted; comma, quote (doubled) and newline values quoted per RFC-style CSV"
+  },
+  "notes": ["checkpoint save/restore (step 74), discard flow (steps 36, 73) and checkpoint persistence (steps 28, 55) were already covered; this step fills the export gap."],
+  "machine_qa_only": true
+}

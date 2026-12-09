@@ -713,3 +713,11 @@ Probe `godot/tools/w26_unlock_probe.gd` (17 checks, all pass), data `docs/w26-un
 - Level completion at 5s: piece appended, 'level complete' attempt recorded, checkpoint saved, next level starts fresh; the L4 crossing lands on the guardian level with all five pieces.
 - Daily: rng seeded from the date hash (stable within a day); the 300m goal stamps daily_last_date, shows 'Daily ritual cleared' and ends the run.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 90 - export_stats JSON/CSV content and csv_cell escaping
+Probe `godot/tools/w26_export_probe.gd` (14 checks, all pass), data `docs/w26-export-stats.json`.
+- JSON export writes the full state snapshot (title, format_version 2, records, newest-first history with story level, totals, scope label) that parses back exactly.
+- CSV export emits the documented header plus one row per history entry; story rows carry level and outcome, endless rows leave those cells empty.
+- csv_cell escaping verified for comma, double-quote (doubled) and newline values; plain values stay unquoted.
+- Checkpoint/discard flows intentionally skipped (covered by steps 28, 36, 55, 73, 74); this step fills the export gap.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

@@ -1,0 +1,20 @@
+{
+  "step": 89,
+  "date": "2026-12-09",
+  "title": "Unlock sequence timing + daily goal/seed",
+  "probe": "godot/tools/w26_unlock_probe.gd",
+  "checks": 17,
+  "passes": 17,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_gating": "update_unlock accumulates only while unlock && running && !paused; frozen otherwise",
+    "S2_bridge_label": "bridge levels show BRIDGE CROSSING 50% at 2.5s of the 5s crossing",
+    "S3_l0_hop": "story L0 launch-pad hop fires once when unlock_time crosses 1.4s, velocity peaking just under 13 before decay",
+    "S4_level_complete": "at 5s the crossing advances the level: piece appended, attempt recorded with outcome 'level complete', checkpoint saved, next level starts fresh with its intro line",
+    "S5_sea_exit_label": "story L3 sea exit shows TIDE PEARL FOUND - CROSSING 50% (playable crossing keeps the main loop live; update_unlock runs exactly once per frame on both paths)",
+    "S6_guardian_arrival": "L4 crossing lands on level 5 with all five pieces and the guardian spawned",
+    "S7_daily_seed": "daily mode seeds rng from daily_seed() (hash of the date), stable within a day",
+    "S8_daily_goal": "reaching 300m in daily stamps stats.daily_last_date with today, shows the 'Daily ritual cleared' message and ends the run"
+  },
+  "machine_qa_only": true
+}

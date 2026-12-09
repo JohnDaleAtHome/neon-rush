@@ -705,3 +705,11 @@ Probe `godot/tools/w26_flow_probe.gd` (23 checks, all pass), data `docs/w26-flow
 - NEW BEST appears only when a stored best existed and was beaten; the in-run flash fires once and never on a first run; MISSION COMPLETE requires boss_hp <= 0.
 - Probe lessons: options.light keeps feel timers out of flow probes; sequential-hit scenarios clear guard between hits, mirroring the invulnerability window.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 89 - Unlock sequence timing + daily goal/seed
+Probe `godot/tools/w26_unlock_probe.gd` (17 checks, all pass), data `docs/w26-unlock-daily.json`.
+- update_unlock is gated by unlock && running && !paused; the 5s crossing shows BRIDGE CROSSING % on bridge levels and TIDE PEARL FOUND - CROSSING % on the L3 sea exit, with update_unlock called exactly once per frame on both paths (early-return vs playable sea exit).
+- The L0 launch-pad hop fires once at the 1.4s crossing mark (velocity peak just under 13 before decay).
+- Level completion at 5s: piece appended, 'level complete' attempt recorded, checkpoint saved, next level starts fresh; the L4 crossing lands on the guardian level with all five pieces.
+- Daily: rng seeded from the date hash (stable within a day); the 300m goal stamps daily_last_date, shows 'Daily ritual cleared' and ends the run.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

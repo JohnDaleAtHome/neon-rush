@@ -1,0 +1,26 @@
+{
+  "step": 95,
+  "date": "2026-12-10",
+  "title": "Pause/resume edges beyond clocks + reduced-motion animator fix",
+  "probe": "godot/tools/w26_pause_probe.gd",
+  "checks": 15,
+  "passes": 15,
+  "verdict": "one real defect found and fixed (1-line); all green after fix",
+  "defect": {
+    "summary": "Resuming from pause set animator.speed_scale = 1.0 unconditionally, un-freezing animations for players with the reduced-motion option on, until the next apply_options call.",
+    "why_defect": "accessibility option bypassed by a legal flow (pause -> resume); contradicted apply_options, which freezes the animator under reduced_motion",
+    "fix": "main.gd toggle_pause: animator.speed_scale = 0.0 if paused or reduced_motion() else 1.0",
+    "regression": "probe S6 asserts the animator stays frozen across pause/resume under reduced motion; failed pre-fix, passes post-fix"
+  },
+  "scenarios": {
+    "S1_pause_state": "pause freezes the run: panel+dimmer shown, labels and controls hidden, PAUSED copy, RESUME RUN action, RESTART RUN fresh button, animator frozen, PAUSE button relabelled RESUME",
+    "S2_resume": "resume restores panel/dimmer/labels/message, animator and button label",
+    "S3_guard": "toggle_pause is a no-op once the run has ended",
+    "S4_frozen": "elapsed frozen across pause; discard prompt cleared on pause",
+    "S5_action_resume": "the action button resumes from pause",
+    "S6_reduced_motion": "animator stays frozen across pause/resume when the reduced-motion option is on (the fixed defect)",
+    "S7_moons": "moons follow the stars option: visible while running, hidden while paused"
+  },
+  "regression_suite": "103/103 suites passed post-fix (run in 4 batches, logs /tmp/logs-b0..b3)",
+  "machine_qa_only": true
+}

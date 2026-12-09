@@ -748,3 +748,9 @@ Probe `godot/tools/w26_gold_probe.gd` (9 checks, all pass), data `docs/w26-gold-
 - Both thresholds are required (9 treats or short distance do not unlock); story, daily and mission are excluded; chase included.
 - Probe lesson: the banner decays in the arming frame, so assert a range under 3.0.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 95 - Pause/resume edges beyond clocks + reduced-motion animator fix
+Probe `godot/tools/w26_pause_probe.gd` (15 checks, all pass post-fix), data `docs/w26-pause-edges.json`.
+- DEFECT FOUND AND FIXED (1 line): resuming from pause set animator.speed_scale = 1.0 unconditionally, un-freezing animations for reduced-motion players until the next apply_options. toggle_pause now sets 0.0 if paused or reduced_motion() else 1.0, matching apply_options. Probe S6 failed pre-fix, passes post-fix.
+- Pause state verified: frozen run, panel/dimmer, hidden labels/controls, PAUSED copy, RESUME RUN / RESTART RUN buttons, button relabel; resume restores all; guard holds once the run has ended; elapsed frozen, discard prompt cleared; action button resumes; moons follow the stars option.
+- Full regression re-run (game code changed): 103/103 suites pass.

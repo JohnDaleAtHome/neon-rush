@@ -491,7 +491,7 @@ func toggle_pause():
  if not running: return
  paused = not paused
  reset_discard_prompt()
- if animator: animator.speed_scale = 0.0 if paused else 1.0
+ if animator: animator.speed_scale = 0.0 if paused or reduced_motion() else 1.0
  if paused:
   progress_label.hide()
   status_label.hide()

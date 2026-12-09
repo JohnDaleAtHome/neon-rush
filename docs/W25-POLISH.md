@@ -727,3 +727,10 @@ Probe `godot/tools/w26_breakdown_probe.gd` (7 checks, all pass), data `docs/w26-
 - Pure travel, live orb +50, full-component formatting, zero-clamp when tracked parts exceed the score, and start_level bonus resets all verified.
 - Measured note for Vic's list: finale starlight +10 (story L5 star pickups) has no tracked field, so it lands inside the 'distance' figure of the end-of-run breakdown. Cosmetic label observation only; text is Vic's call, no change made.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 92 - Magnet pickup radius interplay
+Probe `godot/tools/w26_magnet_radius_probe.gd` (6 checks, all pass), data `docs/w26-magnet-radius.json`.
+- Normal orb reach 1.0m widens to 3.4m (x) while magnet is active; 1.5m off-lane collects only with magnet, 3.6m is missed even with magnet.
+- The widened radius applies to orbs only: a shield pickup 1.5m off-lane is not magnet-pulled.
+- Reach returns to normal after magnet expiry; same-lane control pickup collects in every state.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

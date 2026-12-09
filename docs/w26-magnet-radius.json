@@ -1,17 +1,18 @@
 {
-  "probe": "godot/tools/w26_magnet_probe.gd",
-  "scope": "magnet pickup window (x 3.4 / z 2.2 vs base 1.0 / 1.1), orb-only widening, expiry",
-  "checks": {
-    "no_magnet_dx_1.5_misses": true,
-    "magnet_collects_dx_1.5": "delta 2 in probe because the earlier uncollected dx-1.5 orb was still live when magnet engaged - both collected, as coded",
-    "magnet_collects_dx_3.3": true,
-    "magnet_misses_dx_3.5": true,
-    "magnet_collects_within_z_2.2": true,
-    "magnet_does_not_widen_hazard_window": "tall at dx 1.5 with magnet: no collection, no hit (and it correctly paid a near-miss per step 62 rules)",
-    "expiry_shrinks_window_back": "after magnet_time reaches 0, dx 1.5 misses again"
+  "step": 92,
+  "date": "2026-12-09",
+  "title": "Magnet pickup radius interplay",
+  "probe": "godot/tools/w26_magnet_radius_probe.gd",
+  "checks": 6,
+  "passes": 6,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_no_magnet_miss": "orb 1.5m off-lane is missed without magnet (normal reach 1.0)",
+    "S2_magnet_collect": "the same orb is collected with magnet active (reach 3.4)",
+    "S3_magnet_bounded": "orb 3.6m off-lane is missed even with magnet",
+    "S4_orbs_only": "shield pickup at 1.5m off-lane is not collected with magnet active - the widened radius applies to orbs only",
+    "S5_expiry": "after magnet_time expires the off-lane orb is missed again",
+    "S6_control": "same-lane orb collects without magnet (control)"
   },
-  "notes": [
-    "magnet widens collection only for orbs (main.gd:1090 kind check); no visual pull, window widening only",
-    "verification only; no game code changed"
-  ]
+  "machine_qa_only": true
 }

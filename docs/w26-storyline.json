@@ -1,0 +1,20 @@
+{
+  "step": 87,
+  "date": "2026-12-09",
+  "title": "Story intro/outro line timing and labels",
+  "probe": "godot/tools/w26_storyline_probe.gd",
+  "checks": 16,
+  "passes": 16,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_intro_wiring": "story L0 starts with 'Where the journey begins.' and a 6.0s window; non-story modes start with empty line and 0s",
+    "S2_decay": "clock decays only with run time (6.0 -> 4.0 after 2.0s driven); line displayed throughout the window",
+    "S3_pause": "pause freezes the clock (no decay across 1.5s paused); resume continues from the frozen value",
+    "S4_expiry": "after 6.0s of run time the clock is <= 0 and the status line falls back to empty",
+    "S5_outro": "begin_unlock on story L2 sets the outro line ('Kindness opens more doors than axes. Take the blossom.') with a 5.0s window",
+    "S6_priority": "an active chain overrides the intro in the status label; the intro returns when the chain clears while the window remains",
+    "S7_l5": "story L5 intro is 'Home, at last.' with the same 6.0s window",
+    "S8_constants": "STORY_INTRO_LINES and STORY_OUTRO_LINES each cover all six levels"
+  },
+  "machine_qa_only": true
+}

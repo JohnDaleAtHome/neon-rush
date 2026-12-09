@@ -687,3 +687,12 @@ Probe `godot/tools/w26_stats_probe.gd` (24 checks, all pass), data `docs/w26-sta
 - apply_stats_data validation: negative and >=1e14 values clamp to 0, malformed dicts rejected without clearing state, missing totals key resets scope; save/load round-trips records (all 7 modes), history and totals exactly; legacy import maps orbs to treats and sets the legacy scope.
 - Probe lessons: user://stats.json persists across headless probe runs (reset in-memory stats after boot); apply_stats_data fills all 7 modes so round-trip checks compare per-mode.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 87 - Story intro/outro line timing and labels
+Probe `godot/tools/w26_storyline_probe.gd` (16 checks, all pass), data `docs/w26-storyline.json`.
+- Intro lines wired per level with a 6.0s window at start_level; non-story modes carry no line.
+- The clock decays only with run time and freezes while paused, matching the banner timing model verified in step 84.
+- Expiry at 6.0s returns the status line to empty; outro line (5.0s) is set by begin_unlock per level.
+- Status priority interplay: an active chain overrides the intro, which returns when the chain clears inside the window.
+- Both line tables cover all six levels; L5 intro verified.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

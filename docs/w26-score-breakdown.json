@@ -1,0 +1,18 @@
+{
+  "step": 91,
+  "date": "2026-12-09",
+  "title": "score_breakdown consistency",
+  "probe": "godot/tools/w26_breakdown_probe.gd",
+  "checks": 7,
+  "passes": 7,
+  "verdict": "behaves as coded, no defects; one cosmetic label note for Vic",
+  "scenarios": {
+    "S1_travel_only": "with no pickups the breakdown is pure distance",
+    "S2_live_orb": "a live orb pickup adds exactly the tracked 50; the distance figure excludes it",
+    "S3_full_string": "all components format exactly: '954 distance + 200 treats\\n25 chain + 40 jump + 15 near miss'",
+    "S4_clamp": "when tracked parts exceed the score, distance clamps to 0 rather than going negative",
+    "S5_starlight_note": "MEASURED NOTE for Vic's list: finale starlight +10 (story L5 star pickups) has no tracked field, so it is absorbed into the 'distance' figure of the end-of-run breakdown. Cosmetic label only; text is Vic's call.",
+    "S6_reset": "start_level resets chain/jump/risk bonus trackers to 0"
+  },
+  "machine_qa_only": true
+}

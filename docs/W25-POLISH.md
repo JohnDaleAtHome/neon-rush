@@ -721,3 +721,9 @@ Probe `godot/tools/w26_export_probe.gd` (14 checks, all pass), data `docs/w26-ex
 - csv_cell escaping verified for comma, double-quote (doubled) and newline values; plain values stay unquoted.
 - Checkpoint/discard flows intentionally skipped (covered by steps 28, 36, 55, 73, 74); this step fills the export gap.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.
+
+## Step 91 - score_breakdown consistency
+Probe `godot/tools/w26_breakdown_probe.gd` (7 checks, all pass), data `docs/w26-score-breakdown.json`.
+- Pure travel, live orb +50, full-component formatting, zero-clamp when tracked parts exceed the score, and start_level bonus resets all verified.
+- Measured note for Vic's list: finale starlight +10 (story L5 star pickups) has no tracked field, so it lands inside the 'distance' figure of the end-of-run breakdown. Cosmetic label observation only; text is Vic's call, no change made.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since 2e3e04d (103/103), no regression re-run.

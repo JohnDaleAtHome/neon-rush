@@ -152,6 +152,8 @@ var squash_amp = 0.0
 var prev_lane = 1
 # W26 cycle 9: soft green bubble while a shield is held (was invisible before).
 var shield_bubble: MeshInstance3D = null
+# W26 cycle 10: cyan aura ring at Mochi's feet while the magnet is active.
+var magnet_ring: MeshInstance3D = null
 var hit_stop_active = false
 const FEEL_CAMERA_BASE = Vector3(0, 4.0, 8.5)
 # W24 portrait framing: at phone-portrait aspects the default 75-degree
@@ -1084,6 +1086,29 @@ func _process(dt):
   velocity = 0
   if jump_buffer > 0: input_action(0)
  player.position.y = height
+ if magnet_time > 0 and magnet_ring == null and is_instance_valid(player):
+  magnet_ring = MeshInstance3D.new()
+  var rmesh = TorusMesh.new()
+  rmesh.inner_radius = 1.15
+  rmesh.outer_radius = 1.35
+  rmesh.rings = 24
+  rmesh.ring_segments = 10
+  magnet_ring.mesh = rmesh
+  var rmat = StandardMaterial3D.new()
+  rmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+  rmat.albedo_color = Color("6cd8ff", 0.55)
+  rmat.emission_enabled = true
+  rmat.emission = Color("6cd8ff")
+  rmat.emission_energy_multiplier = 0.8
+  magnet_ring.material_override = rmat
+  magnet_ring.position = Vector3(0, 0.12, 0)
+  player.add_child(magnet_ring)
+ if magnet_ring != null and is_instance_valid(magnet_ring):
+  magnet_ring.visible = magnet_time > 0
+  if magnet_ring.visible and feel_allowed():
+   magnet_ring.rotation.y += dt * 1.6
+   var mr = 1.0 + 0.08 * sin(elapsed * 4.0)
+   magnet_ring.scale = Vector3(mr, 1.0, mr)
  if shield and shield_bubble == null and is_instance_valid(player):
   shield_bubble = MeshInstance3D.new()
   var bmesh = SphereMesh.new()

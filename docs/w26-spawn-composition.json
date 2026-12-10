@@ -1,0 +1,15 @@
+{
+  "step": 104, "probe": "godot/tools/w26_spawn_probe.gd",
+  "pools": {
+    "easy_normal_hard_daily": ["tall", "low"],
+    "story_l1": ["tall", "low"],
+    "story_l2_l3_mission_phase1": ["beam", "low"],
+    "chase_story_l4": ["low", "tall", "beam", "bridge"],
+    "story_l0_early_lt4s": ["low"],
+    "story_l0_after4s": ["tall (25%)", "low"]
+  },
+  "orbs": {"per_wave": 2, "z": [-34, -39], "lane": "safe lane, never a hazard lane", "color_story_l0": "cyan b8ffff", "color_elsewhere": "warm ffe4b8"},
+  "cadence_seconds": {"easy_normal_hard": 1.3, "chase_story_l4": 1.7, "other": 2.5},
+  "cadence_measured_10s": {"chase": 5, "easy": 7, "story_l1": 4},
+  "result": "behaves as coded, no defects", "asserts": 10
+}

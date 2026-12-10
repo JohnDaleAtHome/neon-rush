@@ -1,5 +1,8 @@
 # W25-W26 buffer: character polish log
 
+## Step 104 - spawn wave composition (mode/level pools, safe-lane orbs, cadence)
+Spawn pools verified per mode and level: easy/normal/hard/daily draw from {tall, low}; story L1 {tall, low}; story L2/L3 and mission phase 1 {beam, low}; chase and story L4 {low, tall, beam, bridge} (bridge confirmed present in seeded draws). Story L0 spawns only low hazards for the first 4 seconds, then joins the tall pool (tall 25%). Every wave also drops two orbs in a safe lane that is never the hazard lane (orb color is cyan on story L0, warm elsewhere, cosmetic). Measured spawn cadence over 10s: chase 5 (1.7s interval), easy 7 (1.3s), story L1 4 (2.5s). All 10 assertions pass; behaves as coded, no defects. (Probe godot/tools/w26_spawn_probe.gd; data docs/w26-spawn-composition.json.) Note: measured cadences are the spawn-time contract - hit density and pacing feel are Vic's call.
+
 ## Step 1: Mochi cheek tufts + ear-base work (this commit)
 tools_build/build_mochi.py changes:
 - Cheek fuzz: fur_tuft() existed but was never called. Now adds one tapered

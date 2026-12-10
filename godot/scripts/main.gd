@@ -1164,6 +1164,7 @@ func _process(dt):
      score += 15
      risk_bonus += 15
      pickup_feedback = "+15 NEAR MISS"
+     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+15", Color("9fd8ff"))
      pickup_feedback_time = 0.9
   if kind == "low" and absf(item.position.z) < 1.1 and height > 0.65 and absf(item.position.x - player.position.x) < 1.0:
    item.set_meta("jump_clear",true)
@@ -1172,6 +1173,7 @@ func _process(dt):
    jump_bonus += 20
    score += 20
    pickup_feedback = "+20 JUMP CLEAR"
+   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("a8ffc9"))
    pickup_feedback_time = 0.9
   if kind == "ring" and not item.get_meta("ring_judged",false) and item.position.z >= -1.1:
    item.set_meta("ring_judged",true)
@@ -1182,11 +1184,13 @@ func _process(dt):
    jump_bonus += 20
    score += 20
    pickup_feedback = "+20 RING CLEAR"
+   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("d5a8ff"))
    pickup_feedback_time = 0.9
   if kind == "star" and absf(item.position.z) < 1.4 and absf(item.position.x - player.position.x) < 1.3 and item.position.y < 2.0:
    score += 10
    finale_stars += 1
    pickup_feedback = "+10 STARLIGHT"
+   if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.5, 0), "+10", Color("ffb347"))
    pickup_feedback_time = 0.9
    sound("star")
    spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffb347"), 9, 2.2, 2.6)
@@ -1212,6 +1216,7 @@ func _process(dt):
       chain = 0
       score += 25
       chain_bonus += 25
+      if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+25 CHAIN", Color("ffe9a8"))
       if magnet_time <= 0: magnet_time = 3
     if mode == "chase" or (mode == "story" and level == 4): shadow_gap = minf(28, shadow_gap + 1.4)
     entities.erase(item); item.queue_free()

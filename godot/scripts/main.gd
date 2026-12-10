@@ -1334,6 +1334,11 @@ func _process(dt):
     entities.erase(item); item.queue_free()
    elif kind == "shield" and (swept.get("contact",false) or height < 1.8):
     shield = true
+    # W26 cycle 13: shield pickup was silent - give it the same pickup
+    # feedback as dew orbs (burst + pop + chime), in shield green.
+    sound("coin")
+    spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fffc8"), 7, 1.8, 2.2)
+    if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "SHIELD UP", Color("b8ffd0"))
     entities.erase(item); item.queue_free()
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)

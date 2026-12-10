@@ -1488,7 +1488,7 @@ func update_hud():
    progress_label.text="BOLT RELEASED: %s" % ["LEFT","CENTER","RIGHT"][guardian_aim.target_lane]
   elif last_open:
    message.text="SHIELD OPEN - BOLT STILL IN FLIGHT" if guardian_bolt_approaching() else ""
- status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % magnet_time if magnet_time > 0 else "CHAIN %d / 3" % chain if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
+ status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % magnet_time if magnet_time > 0 else "CHAIN %d / 3 - %.1fs" % [chain, chain_time] if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
  # A visible story strip pushes the message and progress labels down so nothing overlaps,
  # in compact layouts (where their base positions collide with the strip) and whenever the
  # strip wraps to two lines.

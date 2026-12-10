@@ -488,7 +488,7 @@ func input_action(code: int):
   if height <= 0.01:
    velocity = 9.0
    jump_buffer = 0
-   if feel_allowed(): squash_t = 0.18; squash_amp = 0.16
+   if feel_allowed(): squash_t = 0.18; squash_amp = 0.16; spawn_takeoff_dust(player.position)
    sound("jump")
   else: jump_buffer = 0.12
  elif code == 2 and height <= 0.01 and mode in ["story", "mission", "chase"]: slide_time = 0.65
@@ -889,6 +889,32 @@ func spawn_dust(at: Vector3, streak := false):
  add_child(puff)
  dust_puffs.append({"node": puff, "age": 0.0, "life": 0.45})
 
+func spawn_takeoff_dust(at: Vector3):
+ # W26 cycle 17: small dust kick pressed down and out when a jump takes off,
+ # the mirror of the landing cluster (puffs sink via the vy puff meta).
+ for i in range(3):
+  if dust_puffs.size() >= 12: return
+  var puff = MeshInstance3D.new()
+  var mesh = SphereMesh.new()
+  mesh.radius = 0.07
+  mesh.height = 0.11
+  mesh.radial_segments = 6
+  mesh.rings = 3
+  puff.mesh = mesh
+  var mat = StandardMaterial3D.new()
+  mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+  var tint = Color("f5e6c8")
+  mat.albedo_color = Color(tint, 0.5)
+  mat.emission_enabled = true
+  mat.emission = tint
+  mat.emission_energy_multiplier = 0.4
+  puff.material_override = mat
+  puff.position = at + Vector3(randf_range(-0.12, 0.12), 0.04, 0.15 + i * 0.1)
+  puff.set_meta("vx", randf_range(0.5, 1.1) * (-1 if i % 2 == 0 else 1))
+  puff.set_meta("vy", -0.5)
+  add_child(puff)
+  dust_puffs.append({"node": puff, "age": 0.0, "life": 0.35})
+
 func spawn_land_dust(at: Vector3):
  # W26 cycle 2: small lateral puff cluster when Mochi lands from a jump.
  for i in range(4):
@@ -1012,7 +1038,7 @@ func update_feel(dt: float):
    dust_puffs.erase(puff)
    continue
   var k = 1.0 - puff.age / puff.life
-  pnode.position += Vector3(pnode.get_meta("vx", 0.0), 0.35, speed * 0.55) * dt
+  pnode.position += Vector3(pnode.get_meta("vx", 0.0), pnode.get_meta("vy", 0.35), speed * 0.55) * dt
   var grow = 0.8 + (1.0 - k) * 1.2
   pnode.scale = Vector3(1.25, 0.65, 1.9) * grow if pnode.get_meta("streak", false) else Vector3.ONE * grow
   pnode.material_override.albedo_color.a = 0.5 * k

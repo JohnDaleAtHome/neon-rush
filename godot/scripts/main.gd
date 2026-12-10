@@ -845,7 +845,7 @@ func spawn_burst(at: Vector3, tint: Color, count := 10, speed := 2.4, up := 3.0)
  add_child(burst)
  feel_bursts.append({"node": burst, "age": 0.0, "life": 0.65})
 
-func spawn_dust(at: Vector3):
+func spawn_dust(at: Vector3, streak := false):
  if dust_puffs.size() >= 10: return
  var puff = MeshInstance3D.new()
  var mesh = SphereMesh.new()
@@ -863,6 +863,7 @@ func spawn_dust(at: Vector3):
  mat.emission_energy_multiplier = 0.4
  puff.material_override = mat
  puff.position = at + Vector3(randf_range(-0.12, 0.12), 0.06, 0.45)
+ if streak: puff.set_meta("streak", true)
  add_child(puff)
  dust_puffs.append({"node": puff, "age": 0.0, "life": 0.45})
 
@@ -932,7 +933,8 @@ func update_feel(dt: float):
    continue
   var k = 1.0 - puff.age / puff.life
   pnode.position += Vector3(pnode.get_meta("vx", 0.0), 0.35, speed * 0.55) * dt
-  pnode.scale = Vector3.ONE * (0.8 + (1.0 - k) * 1.2)
+  var grow = 0.8 + (1.0 - k) * 1.2
+  pnode.scale = Vector3(1.25, 0.65, 1.9) * grow if pnode.get_meta("streak", false) else Vector3.ONE * grow
   pnode.material_override.albedo_color.a = 0.5 * k
 
 func _process(dt):
@@ -988,9 +990,11 @@ func _process(dt):
  guard = maxf(0, guard - dt)
  if feel_allowed() and height < 0.05:
   dust_time += dt
-  if dust_time >= 0.14:
+  # W26 cycle 3: slides kick up a denser, stretched dust streak.
+  var interval = 0.08 if slide_time > 0 else 0.14
+  if dust_time >= interval:
    dust_time = 0.0
-   spawn_dust(player.position)
+   spawn_dust(player.position, slide_time > 0)
  else: dust_time = 0.0
  slide_time = maxf(0, slide_time - dt)
  if running and not unlock and banner_time > 0:

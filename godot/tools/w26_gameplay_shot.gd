@@ -23,6 +23,7 @@ func run():
  g.start_level(); g.stop_audio()
  g.options.light = false
  g.options.motion = false  # full feel for captures (user:// options persist across runs)
+ g.apply_options()
  g.spawn_time = 9999
  g.lane = lane
  var dt = 1.0 / 60.0

@@ -159,6 +159,9 @@ var squash_amp = 0.0
 # W26 cycle 16: landing ripple - a flat ring that blooms outward on the road
 # where Mochi touches down (feel-gated like the dust it complements).
 var land_rings = []
+# W26 cycle 22: near-miss whoosh - thin speed lines flashing past on the
+# hazard's side when a near miss pays (feel-gated).
+var whooshes = []
 # W26 cycle 8: sideways dust kick on lane changes (feel-gated).
 var prev_lane = 1
 # W26 cycle 9: soft green bubble while a shield is held (was invisible before).
@@ -1022,6 +1025,24 @@ func spawn_lane_dust(dir: int):
   add_child(puff)
   dust_puffs.append({"node": puff, "age": 0.0, "life": 0.4})
 
+func spawn_whoosh(side: float):
+ # W26 cycle 22: three thin streaks racing past on the near-miss side.
+ for i in range(3):
+  if whooshes.size() >= 6: return
+  var w = MeshInstance3D.new()
+  var mesh = BoxMesh.new()
+  mesh.size = Vector3(0.07, 0.07, 1.8)
+  w.mesh = mesh
+  var mat = StandardMaterial3D.new()
+  mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+  mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+  var tint = Color("bfe8ff")
+  mat.albedo_color = Color(tint, 0.75)
+  w.material_override = mat
+  w.position = player.position + Vector3(side * randf_range(0.7, 1.0), 0.5 + i * 0.4, -1.2 - i * 0.6)
+  add_child(w)
+  whooshes.append({"node": w, "age": 0.0, "life": 0.38})
+
 func spawn_score_pop(at: Vector3, text: String, tint: Color):
  if score_pops.size() >= 5: return
  var label = Label3D.new()
@@ -1097,6 +1118,15 @@ func update_feel(dt: float):
   rnode.position.z += speed * 0.55 * dt
   rnode.scale = Vector3.ONE * (0.5 + (1.0 - rk) * 2.2)
   rnode.material_override.albedo_color.a = 0.55 * rk
+ for wsh in whooshes.duplicate():
+  wsh.age += dt
+  var wn = wsh.node
+  if wsh.age >= wsh.life or not is_instance_valid(wn):
+   if is_instance_valid(wn): wn.queue_free()
+   whooshes.erase(wsh)
+   continue
+  wn.position.z += 42.0 * dt
+  wn.material_override.albedo_color.a = 0.75 * (1.0 - wsh.age / wsh.life)
  for pop in score_pops.duplicate():
   pop.age += dt
   var lnode = pop.node
@@ -1401,7 +1431,7 @@ func _process(dt):
      score += 15
      risk_bonus += 15
      pickup_feedback = "+15 NEAR MISS"
-     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+15", Color("9fd8ff"))
+     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+15", Color("9fd8ff")); spawn_whoosh(signf(item.position.x - player.position.x))
      pickup_feedback_time = 0.9
   if kind == "low" and absf(item.position.z) < 1.1 and height > 0.65 and absf(item.position.x - player.position.x) < 1.0:
    item.set_meta("jump_clear",true)

@@ -1616,7 +1616,9 @@ func update_hud():
   hud.text = "MISSION  %d / 3\nHearts %d  Mochi %d / 6\nTime %ds" % [mission_phase + 1, hearts, mission_cores, int(elapsed)]
  else:
   hud.text = "%s  %d pts\n%d m  %d treats  %ds\nBest %d - %dm" % [display_mode(mode), int(score), int(distance), collected, int(elapsed), int(stats.get(mode, {}).get("best", 0)), int(stats.get(mode, {}).get("distance", 0))]
- if mode == "chase" or (mode == "story" and level == 4): hud.text += "\nShadow %.1fm" % shadow_gap
+ if mode == "chase" or (mode == "story" and level == 4): hud.text += "\nShadow %.1fm%s" % [shadow_gap, " - TOO CLOSE!" if shadow_gap < 6.0 and running else ""]
+ # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
+ # when the shadow nearly catches Mochi (display only; chase tuning untouched).
  if (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2): hud.text += "\nGuardian %d / %d" % [boss_hp,guardian_max_hp()]
  # W26 cycle 12: low-hearts warning - the HUD tints warm red once a single
  # heart remains (story/mission show hearts), with a soft pulse while feel

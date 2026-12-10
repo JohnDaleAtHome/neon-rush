@@ -1581,6 +1581,12 @@ func _process(dt):
    pickup_feedback = "+20 JUMP CLEAR"
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("a8ffc9"))
    pickup_feedback_time = 0.9
+  # W26 cycle 34: call out a clean slide under a beam (feedback only, no score).
+  if kind == "beam" and absf(item.position.z) < 1.1 and slide_time > 0 and height < 0.1 and absf(item.position.x - player.position.x) < 1.0:
+   item.set_meta("limbo_clear",true)
+  if kind == "beam" and item.position.z > 1.1 and item.get_meta("limbo_clear",false) and not jump_scored.has(item.get_instance_id()):
+   jump_scored[item.get_instance_id()] = true
+   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "LIMBO!", Color("9eccec"))
   if kind == "ring" and not item.get_meta("ring_judged",false) and item.position.z >= -1.1:
    item.set_meta("ring_judged",true)
    if eclipse_ring_event=="incoming":eclipse_ring_event="none"

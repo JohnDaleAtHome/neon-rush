@@ -1,0 +1,14 @@
+# Daily [improve] commit counts (SGT calendar days)
+
+Sprint rule: 100 validated [improve] commits per SGT day, Dec 11 2026 - Jan 19
+2027. [sprint] commits are scaffolding (log entries) and do NOT count.
+
+Recompute with:
+TZ=Asia/Singapore git log --since='YYYY-MM-DD 00:00 +0800' --until='YYYY-MM-DD+1 00:00 +0800' --format='%s' | grep -c '^\[improve\]'
+
+| Day (SGT) | [improve] commits | Note |
+| --- | --- | --- |
+| Dec 10 | 2 | sprint started 23:40 SGT (partial) |
+| Dec 11 | 41 as of 07:29 | running |
+
+Updated at each day's end and at report time; last update Dec 11 07:29 SGT.

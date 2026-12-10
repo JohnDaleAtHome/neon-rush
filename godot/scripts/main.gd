@@ -1532,7 +1532,27 @@ func _process(dt):
   if item.has_meta("sway"):
    item.position.x = LANES[int(item.get_meta("lane"))] + sin(elapsed * 2 + float(item.get_instance_id() % 9)) * 0.8
   item.position.z += (12.5 if kind == "star" else -65 if kind == "shot" else speed) * dt
-  if kind == "star": item.position.y -= 4.0 * dt
+  if kind == "star":
+   item.position.y -= 4.0 * dt
+   # W26 cycle 36: a gold landing disc tracks the ground under the falling star.
+   if feel_allowed():
+    var mk = item.get_meta("marker") if item.has_meta("marker") else null
+    if mk == null:
+     mk = MeshInstance3D.new()
+     var cyl = CylinderMesh.new()
+     cyl.top_radius = 0.55
+     cyl.bottom_radius = 0.55
+     cyl.height = 0.02
+     mk.mesh = cyl
+     var mmat = StandardMaterial3D.new()
+     mmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+     mmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+     mmat.albedo_color = Color("ffce6a", 0.5)
+     mk.material_override = mmat
+     item.add_child(mk)
+     item.set_meta("marker", mk)
+    mk.position = Vector3(0, 0.06 - item.position.y, 0)
+    mk.material_override.albedo_color.a = 0.35 + 0.2 * sin(elapsed * 4.0)
   if kind == "bridge" and not item.get_meta("collapsed", false):
    # The star bridge cracks as it nears, then drops away just ahead of
    # the runner, leaving a full-width gap that only a timed jump clears.

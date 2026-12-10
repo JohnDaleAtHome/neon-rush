@@ -1465,12 +1465,18 @@ func _process(dt):
    if tuning.get("l4_ease", false) and mode == "story" and level == 4: spawn_time = 2.2
   if mode == "mission":
    mission_time += dt
-   if mission_phase == 0 and mission_cores >= 6: mission_phase = 1; mission_time = 0; apply_world(1)
+   if mission_phase == 0 and mission_cores >= 6:
+    mission_phase = 1
+    mission_time = 0
+    apply_world(1)
+    # W26 cycle 32: announce the phase shift - the world palette changes silently otherwise.
+    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE SKY SHIFTS", Color("ffe9a8"))
    elif mission_phase == 1 and mission_time >= 18:
     mission_phase = 2
     apply_world(5)
     boss = create_guardian()
     apply_options()
+    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE GUARDIAN WAKES", Color("ffb27a"))
   if mode == "story" and ((level == 0 and dew >= 6) or (level > 0 and elapsed >= [24,25,26,27,28][level])):
    pending_advance = true
    var choice = ["TAKE MOON DEW VIAL", "LIFT SILVER LANTERN", "HELP THE FIREFLY", "SPEAK KINDLY TO THE TURTLE", "OFFER A MOCHI"][level]

@@ -1574,6 +1574,13 @@ func _process(dt):
   if item.has_meta("sway"):
    item.position.x = LANES[int(item.get_meta("lane"))] + sin(elapsed * 2 + float(item.get_instance_id() % 9)) * 0.8
   item.position.z += (12.5 if kind == "star" else -65 if kind == "shot" else speed) * dt
+  # W26 cycle 47: magnet drift - while the magnet is up, approaching orbs
+  # visibly slide toward Mochi instead of popping into her from a lane away.
+  # Drift is limited to the existing magnet pickup x-range, so the set of
+  # collectable orbs (and pickup timing) is unchanged: pure visual pull.
+  if kind == "orb" and magnet_time > 0 and feel_allowed() and item.position.z < 0:
+   if absf(item.position.x - player.position.x) <= 3.4:
+    item.position.x = lerpf(item.position.x, player.position.x, minf(1.0, dt * 3.0))
   if kind == "star":
    item.position.y -= 4.0 * dt
    # W26 cycle 36: a gold landing disc tracks the ground under the falling star.

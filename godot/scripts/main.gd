@@ -150,6 +150,8 @@ var squash_t = 0.0
 var squash_amp = 0.0
 # W26 cycle 8: sideways dust kick on lane changes (feel-gated).
 var prev_lane = 1
+# W26 cycle 9: soft green bubble while a shield is held (was invisible before).
+var shield_bubble: MeshInstance3D = null
 var hit_stop_active = false
 const FEEL_CAMERA_BASE = Vector3(0, 4.0, 8.5)
 # W24 portrait framing: at phone-portrait aspects the default 75-degree
@@ -1082,6 +1084,27 @@ func _process(dt):
   velocity = 0
   if jump_buffer > 0: input_action(0)
  player.position.y = height
+ if shield and shield_bubble == null and is_instance_valid(player):
+  shield_bubble = MeshInstance3D.new()
+  var bmesh = SphereMesh.new()
+  bmesh.radius = 0.95
+  bmesh.height = 1.6
+  bmesh.radial_segments = 14
+  bmesh.rings = 8
+  shield_bubble.mesh = bmesh
+  var bmat = StandardMaterial3D.new()
+  bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+  bmat.albedo_color = Color("6cffb9", 0.22)
+  bmat.emission_enabled = true
+  bmat.emission = Color("6cffb9")
+  bmat.emission_energy_multiplier = 0.5
+  shield_bubble.material_override = bmat
+  shield_bubble.position = Vector3(0, 0.85, 0)
+  player.add_child(shield_bubble)
+ if shield_bubble != null and is_instance_valid(shield_bubble):
+  shield_bubble.visible = shield
+  if shield and feel_allowed():
+   shield_bubble.material_override.albedo_color.a = 0.22 + 0.08 * sin(elapsed * 3.0)
  if squash_t > 0.0 and feel_allowed():
   squash_t = maxf(0.0, squash_t - dt)
   var d = squash_amp * sin(PI * (1.0 - squash_t / 0.18))

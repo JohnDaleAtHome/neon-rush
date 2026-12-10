@@ -88,6 +88,10 @@ var progress_label: Label
 var dimmer: ColorRect
 var scene_props: Array[Node3D] = []
 var sky_stars: MultiMeshInstance3D
+# W26 cycle 4: gentle twinkle on 36 hero stars (base transform + phase each).
+# Feel-gated: reduced motion and light quality keep the sky perfectly still.
+var star_data = []
+var star_twinkle = 0.0
 var ground_scroll = 0.0
 var lane_guides: Array[MeshInstance3D] = []
 var running = false
@@ -948,6 +952,12 @@ func _process(dt):
  if story_line_time > 0: story_line_time -= dt
  ground_scroll = fmod(ground_scroll + speed * dt / 25.0, 1.0)
  ground.material_override.set_shader_parameter("scroll",-ground_scroll)
+ if sky_stars and sky_stars.visible and feel_allowed():
+  star_twinkle += dt
+  for i in range(mini(36, star_data.size())):
+   var d = star_data[i]
+   var sc = d.base * (1.0 + 0.45 * sin(star_twinkle * 2.4 + d.phase))
+   sky_stars.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * sc), d.pos))
  if not reduced_motion():
   for p in scene_props:
    p.position.z += speed * dt
@@ -2674,6 +2684,7 @@ func build_stars():
  for i in range(140):
   var pos = Vector3(star_rng.randf_range(-65,65),star_rng.randf_range(12,65),star_rng.randf_range(-110,-60))
   mm.set_instance_transform(i,Transform3D(Basis.IDENTITY,pos))
+  star_data.append({"pos": pos, "phase": star_rng.randf() * TAU, "base": 2.2 if i < 12 else 1.0})
  sky_stars.multimesh = mm
  var m = material(Color("d5e8f9"),true)
  m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

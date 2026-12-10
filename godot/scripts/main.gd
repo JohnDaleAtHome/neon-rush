@@ -145,6 +145,9 @@ var dust_puffs = []
 var dust_time = 0.0
 # W26 cycle 5: floating score pop where a dew orb is collected.
 var score_pops = []
+# W26 cycle 7: squash-and-stretch on jump takeoff and landing (feel-gated).
+var squash_t = 0.0
+var squash_amp = 0.0
 var hit_stop_active = false
 const FEEL_CAMERA_BASE = Vector3(0, 4.0, 8.5)
 # W24 portrait framing: at phone-portrait aspects the default 75-degree
@@ -474,6 +477,7 @@ func input_action(code: int):
   if height <= 0.01:
    velocity = 9.0
    jump_buffer = 0
+   if feel_allowed(): squash_t = 0.18; squash_amp = 0.16
    sound("jump")
   else: jump_buffer = 0.12
  elif code == 2 and height <= 0.01 and mode in ["story", "mission", "chase"]: slide_time = 0.65
@@ -1043,11 +1047,17 @@ func _process(dt):
  velocity -= (19 if mode == "story" and level == 1 else 26) * dt
  var was_air = height > 0.05
  height = maxf(0, height + velocity * dt)
- if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position)
+ if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); squash_t = 0.18; squash_amp = -0.14
  if height == 0:
   velocity = 0
   if jump_buffer > 0: input_action(0)
  player.position.y = height
+ if squash_t > 0.0 and feel_allowed():
+  squash_t = maxf(0.0, squash_t - dt)
+  var d = squash_amp * sin(PI * (1.0 - squash_t / 0.18))
+  player.scale = Vector3(1.0 - 0.5 * d, 1.0 + d, 1.0 - 0.5 * d)
+ elif player.scale != Vector3.ONE:
+  player.scale = Vector3.ONE
  play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
  if mode == "chase" or (mode == "story" and level == 4):

@@ -1,0 +1,11 @@
+{
+  "step": 106, "probe": "godot/tools/w26_sway_probe.gd",
+  "mechanics": {
+    "scope": "tall hazards in story L0/L1/L3/L4 only; never endless, chase, mission, L5",
+    "formula": "x = LANES[lane] + sin(elapsed*2 + instance_id%9) * 0.8; z advances at speed",
+    "amplitude": 0.8, "period_seconds": 3.14,
+    "fairness": "amplitude 0.8 < 1.0 contact half-width of own lane and >= 1.4 clear of adjacent lane centers: sway never changes hit outcomes, visual pressure only",
+    "pause": "elapsed freezes while paused, so sway freezes and resumes cleanly"
+  },
+  "result": "behaves as coded, no defects", "asserts": 10
+}

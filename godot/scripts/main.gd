@@ -107,6 +107,8 @@ var height = 0.0
 var velocity = 0.0
 var slide_time = 0.0
 var speed = 12.0
+# W26 cycle 35: highest FASTER! milestone already announced this run.
+var speed_mark = 0
 var elapsed = 0.0
 var spawn_time = 1.5
 # Banner timer for the level-hint / gold-unlock line (W26 step 26 fix): the
@@ -749,6 +751,7 @@ func start_level():
  lane = 1
  prev_lane = lane
  speed = 16 if mode == "story" and level == 4 else 10 if mode == "easy" else 19 if mode == "hard" else 14 if mode != "story" else 12
+ speed_mark = 0
  guard = 0
  shadow_gap = 20
  boss_hp = guardian_max_hp()
@@ -1328,6 +1331,12 @@ func _process(dt):
  if chain_time <= 0: chain = 0
  if mode in ["easy", "normal", "hard"]:
   speed = minf(23 if mode == "easy" else 38 if mode == "hard" else 32, speed + dt * (0.2 if mode == "easy" else 0.42 if mode == "hard" else 0.35))
+  for m in [32, 26, 20]:
+   if speed >= m and speed_mark < m:
+    speed_mark = m
+    # W26 cycle 35: call out speed milestones - the ramp is silent otherwise.
+    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.2, 0), "FASTER!", Color("ffcf9f"))
+    break
   shield_time -= dt
   if shield_time <= 0:
    var shield_pickup = box(Vector3(0.6, 0.6, 0.6), Vector3(LANES[rng.randi_range(0,2)], 1.0, -40), Color("6cffb9"))

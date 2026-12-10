@@ -1,0 +1,18 @@
+{
+  "step": 101,
+  "date": "2026-12-10",
+  "title": "Speed ramp curve measurement (record-only tuning datum)",
+  "probe": "godot/tools/w26_speed_probe.gd",
+  "checks": 7,
+  "passes": 7,
+  "verdict": "behaves as coded, no defects; measured curve recorded",
+  "measured": {
+    "start_speeds": {"easy": 10, "normal": 14, "hard": 19, "chase": 14, "story": 12, "story_L4": 16, "story_L3_sea_exit": 7},
+    "easy": {"rate_per_s": 0.2, "cap": 23, "time_to_cap_s": 65, "samples": {"10s": 12.0, "70s": 23.0}},
+    "normal": {"rate_per_s": 0.35, "cap": 32, "time_to_cap_s": 51.4, "samples": {"20s": 21.0, "55s": 32.0}},
+    "hard": {"rate_per_s": 0.42, "cap": 38, "time_to_cap_s": 45.2, "samples": {"10s": 23.2, "50s": 38.0}},
+    "no_ramp": ["chase (constant 14)", "story (constant 12; L4 16)"]
+  },
+  "note": "Measured datum for Vic's tuning list; no change made or proposed. Ramp applies to easy/normal/hard only.",
+  "machine_qa_only": true
+}

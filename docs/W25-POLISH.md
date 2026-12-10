@@ -785,3 +785,8 @@ Probe `godot/tools/w26_shadow_end_probe.gd` (10 checks, all pass), data `docs/w2
 - At shadow_gap <= 2.5 the shadow catches up: story L4 shows the RETRY CHECKPOINT bell beat with a 'shadow checkpoint retry' attempt and pieces preserved; chase ends the run with its own finish message and a recorded attempt.
 - Above the threshold the gap only decays 1.1/s; hearts do not shield; no decay outside chase/L4.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.
+
+## Step 101 - Speed ramp curve measurement
+Probe `godot/tools/w26_speed_probe.gd` (7 checks, all pass), data `docs/w26-speed-ramp.json`.
+- Measured curve (record-only datum for Vic's tuning list): easy 10 -> 23 at +0.2/s (cap 65s); normal 14 -> 32 at +0.35/s (cap ~51.4s); hard 19 -> 38 at +0.42/s (cap ~45.2s). Chase constant 14; story constant 12 (L4 16, L3 sea-exit crossing 7).
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.

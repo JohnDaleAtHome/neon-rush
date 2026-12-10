@@ -1883,6 +1883,10 @@ func check_new_best():
   new_best_announced = true
   pickup_feedback = "NEW BEST!"
   pickup_feedback_time = 1.6
+  # W26 cycle 18: celebrate a new best with a mint burst and chime, not just
+  # the status line (burst is feel-gated inside spawn_burst).
+  sound("star")
+  spawn_burst(player.position + Vector3(0, 1.1, 0), Color("8affd8"), 12, 2.6, 3.2)
 
 func add_run_totals():
  totals.runs += 1

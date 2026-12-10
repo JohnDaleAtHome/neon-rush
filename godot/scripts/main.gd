@@ -236,6 +236,8 @@ var finale_stars=0
 var boss_lane = 1
 var boss: MeshInstance3D
 var boss_hits = 0
+# W26 cycle 41: red lane strip marks the guardian bolt's target lane.
+var bolt_warn_strip: MeshInstance3D = null
 var last_open = false
 var fire_time = 0.0
 var pending_advance = false
@@ -1707,6 +1709,24 @@ func update_guardian_aim(dt:float):
  if event.event=="warn":
   guardian_aim_event="warning"
   sound("bolt_warning")
+  # W26 cycle 41: paint the target lane for the 1s warning window.
+  if feel_allowed() and bolt_warn_strip == null:
+   bolt_warn_strip = MeshInstance3D.new()
+   var wmesh = BoxMesh.new()
+   wmesh.size = Vector3(1.8, 0.02, 16.0)
+   bolt_warn_strip.mesh = wmesh
+   var wmat = StandardMaterial3D.new()
+   wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+   wmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+   wmat.albedo_color = Color("ff5a4a", 0.28)
+   bolt_warn_strip.material_override = wmat
+   bolt_warn_strip.position = Vector3(LANES[event.lane], 0.05, -7.0)
+   add_child(bolt_warn_strip)
+ if bolt_warn_strip != null and is_instance_valid(bolt_warn_strip):
+  bolt_warn_strip.material_override.albedo_color.a = 0.18 + 0.14 * sin(elapsed * 10.0)
+ if (event.event=="launch" or last_open) and bolt_warn_strip != null:
+  if is_instance_valid(bolt_warn_strip): bolt_warn_strip.queue_free()
+  bolt_warn_strip = null
  if event.event=="launch":
   guardian_aim_event="released"
   var hazard=box(Vector3(1.4,0.8,1.2),Vector3(LANES[event.lane],0.4,-18),hazard_color("low"))

@@ -1484,7 +1484,11 @@ func _process(dt):
       score += 25
       chain_bonus += 25
       if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+25 CHAIN", Color("ffe9a8"))
-      if magnet_time <= 0: magnet_time = 3
+      if magnet_time <= 0:
+       magnet_time = 3
+       # W26 cycle 24: name the reward - the cyan aura ring appears with no
+       # explanation otherwise.
+       if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.3, 0), "MAGNET!", Color("9fe8ff"))
     if mode == "chase" or (mode == "story" and level == 4): shadow_gap = minf(28, shadow_gap + 1.4)
     entities.erase(item); item.queue_free()
    elif kind == "shield" and (swept.get("contact",false) or height < 1.8):

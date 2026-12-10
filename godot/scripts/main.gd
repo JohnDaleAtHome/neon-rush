@@ -1584,7 +1584,8 @@ func _process(dt):
      guardian_feedback = "HIT! Guardian %d / %d" % [boss_hp,guardian_max_hp()]
      guardian_feedback_time = 0.9
      sound("guardian_hit")
-     spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ffaa00"), 10, 2.6, 3.0)
+     # W26 cycle 39: the impact burst belongs on the guardian, not the bunny.
+     spawn_burst(boss.position + Vector3(0, 1.2, 0), Color("ffaa00"), 12, 3.2, 3.4)
      if feel_allowed(): shake = 0.35
      hit_stop(0.06)
      if boss_hp <= 0:

@@ -1,17 +1,23 @@
 {
-  "probe": "godot/tools/w26_comet_probe.gd",
-  "scope": "comet bridge (story L4 / chase) build, warn and collapse thresholds, contact rules",
-  "story_L4_speed": 16,
-  "checks": {
-    "bridge_build_structure": "Deck/Span nodes built by comet_bridge.build",
-    "warn_fires_once_at_threshold": "warned at z >= -(1.1 + 1.1*speed), collapsed not yet set",
-    "collapse_fires_at_threshold": "collapsed at z >= -(1.1 + 0.45*speed)",
-    "grounded_on_collapsed_bridge_hurts": "full-width gap: any lane, grounded runner caught",
-    "airborne_over_collapsed_bridge_safe": true,
-    "whole_bridge_contact_harmless": true
+  "step": 102,
+  "date": "2026-12-10",
+  "title": "Comet bridge warn/collapse flow",
+  "probe": "godot/tools/w26_bridge_probe.gd",
+  "checks": 9,
+  "passes": 9,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_quiet": "a far bridge shows neither warn nor collapse",
+    "S2_warn": "warn fires at the speed-scaled threshold (chase 14: z >= -16.5, about 1.1s out)",
+    "S3_collapse": "collapse fires at its own threshold (chase 14: z >= -7.4, about 0.45s out)",
+    "S4_caught": "a grounded runner over the collapsed bridge is caught (full width, any lane)",
+    "S5_clear": "an airborne runner (height > 0.65) clears the gap",
+    "S6_S7_scaling": "both thresholds scale with speed (hard start 19: collapse -9.65), keeping the 1.1s warn and 0.45s reaction windows constant",
+    "S8_pools": "bridges roll only in the chase and story L4 spawn pools; easy/normal/hard/daily pools never include bridge"
   },
-  "notes": [
-    "thresholds scale with speed per the main.gd:1015 comment; at L4 speed 16 warn is ~1.17s out, collapse ~0.52s out",
-    "verification only; no game code changed"
-  ]
+  "probe_lessons": [
+    "float landing near a threshold can fire warn and collapse on separate frames; assert on the second frame",
+    "an entity injected inside the catch zone collapses and catches in the same frame - the 0.45s reaction window only holds for bridges approaching from spawn range"
+  ],
+  "machine_qa_only": true
 }

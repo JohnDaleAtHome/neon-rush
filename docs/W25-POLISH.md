@@ -790,3 +790,9 @@ Probe `godot/tools/w26_shadow_end_probe.gd` (10 checks, all pass), data `docs/w2
 Probe `godot/tools/w26_speed_probe.gd` (7 checks, all pass), data `docs/w26-speed-ramp.json`.
 - Measured curve (record-only datum for Vic's tuning list): easy 10 -> 23 at +0.2/s (cap 65s); normal 14 -> 32 at +0.35/s (cap ~51.4s); hard 19 -> 38 at +0.42/s (cap ~45.2s). Chase constant 14; story constant 12 (L4 16, L3 sea-exit crossing 7).
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.
+
+## Step 102 - Comet bridge warn/collapse flow
+Probe `godot/tools/w26_bridge_probe.gd` (9 checks, all pass), data `docs/w26-comet-bridge.json`.
+- Warn and collapse thresholds verified and speed-scaled (chase 14: warn -16.5 / collapse -7.4; hard 19: collapse -9.65), keeping the 1.1s warn and 0.45s reaction windows constant.
+- Collapsed bridge catches a grounded runner full-width; airborne clears; bridges roll only in chase and story L4 pools.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.

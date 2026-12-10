@@ -148,6 +148,8 @@ var score_pops = []
 # W26 cycle 7: squash-and-stretch on jump takeoff and landing (feel-gated).
 var squash_t = 0.0
 var squash_amp = 0.0
+# W26 cycle 8: sideways dust kick on lane changes (feel-gated).
+var prev_lane = 1
 var hit_stop_active = false
 const FEEL_CAMERA_BASE = Vector3(0, 4.0, 8.5)
 # W24 portrait framing: at phone-portrait aspects the default 75-degree
@@ -707,6 +709,7 @@ func start_level():
  touch_moved = false
  touch_origin = Vector2.ZERO
  lane = 1
+ prev_lane = lane
  speed = 16 if mode == "story" and level == 4 else 10 if mode == "easy" else 19 if mode == "hard" else 14 if mode != "story" else 12
  guard = 0
  shadow_gap = 20
@@ -901,6 +904,30 @@ func spawn_land_dust(at: Vector3):
   add_child(puff)
   dust_puffs.append({"node": puff, "age": 0.0, "life": 0.4})
 
+func spawn_lane_dust(dir: int):
+ # Puffs kick opposite to the dodge direction.
+ for i in range(3):
+  if dust_puffs.size() >= 12: return
+  var puff = MeshInstance3D.new()
+  var mesh = SphereMesh.new()
+  mesh.radius = 0.08
+  mesh.height = 0.12
+  mesh.radial_segments = 6
+  mesh.rings = 3
+  puff.mesh = mesh
+  var mat = StandardMaterial3D.new()
+  mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+  var tint = Color("f5e6c8")
+  mat.albedo_color = Color(tint, 0.5)
+  mat.emission_enabled = true
+  mat.emission = tint
+  mat.emission_energy_multiplier = 0.4
+  puff.material_override = mat
+  puff.position = player.position + Vector3(randf_range(-0.1, 0.1), 0.08, 0.2 + i * 0.12)
+  puff.set_meta("vx", -dir * randf_range(0.9, 1.6))
+  add_child(puff)
+  dust_puffs.append({"node": puff, "age": 0.0, "life": 0.4})
+
 func spawn_score_pop(at: Vector3, text: String, tint: Color):
  if score_pops.size() >= 5: return
  var label = Label3D.new()
@@ -1042,6 +1069,9 @@ func _process(dt):
  fire_time = maxf(0, fire_time - dt)
  guardian_feedback_time = maxf(0, guardian_feedback_time - dt)
  pickup_feedback_time = maxf(0, pickup_feedback_time - dt)
+ if lane != prev_lane:
+  if feel_allowed() and height < 0.05: spawn_lane_dust(lane - prev_lane)
+  prev_lane = lane
  player.position.x = lerpf(player.position.x, LANES[lane], minf(1, dt * 12))
  jump_buffer = maxf(0, jump_buffer - dt)
  velocity -= (19 if mode == "story" and level == 1 else 26) * dt

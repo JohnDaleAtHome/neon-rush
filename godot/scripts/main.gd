@@ -134,6 +134,11 @@ var camera: Camera3D
 # budget holds (plan week 16; acceptance: machine-measured perf budget).
 var shake = 0.0
 var feel_bursts = []
+# W26 cycle 1: moon-dust run trail - soft puffs kicked up behind Mochi while
+# grounded. Gated by feel_allowed() so light mode and reduced motion stay
+# perfectly still. Pure visual polish: no gameplay numbers touched.
+var dust_puffs = []
+var dust_time = 0.0
 var hit_stop_active = false
 const FEEL_CAMERA_BASE = Vector3(0, 4.0, 8.5)
 # W24 portrait framing: at phone-portrait aspects the default 75-degree
@@ -840,6 +845,27 @@ func spawn_burst(at: Vector3, tint: Color, count := 10, speed := 2.4, up := 3.0)
  add_child(burst)
  feel_bursts.append({"node": burst, "age": 0.0, "life": 0.65})
 
+func spawn_dust(at: Vector3):
+ if dust_puffs.size() >= 10: return
+ var puff = MeshInstance3D.new()
+ var mesh = SphereMesh.new()
+ mesh.radius = 0.09
+ mesh.height = 0.14
+ mesh.radial_segments = 6
+ mesh.rings = 3
+ puff.mesh = mesh
+ var mat = StandardMaterial3D.new()
+ mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+ var tint = Color("f5e6c8")
+ mat.albedo_color = Color(tint, 0.5)
+ mat.emission_enabled = true
+ mat.emission = tint
+ mat.emission_energy_multiplier = 0.4
+ puff.material_override = mat
+ puff.position = at + Vector3(randf_range(-0.12, 0.12), 0.06, 0.45)
+ add_child(puff)
+ dust_puffs.append({"node": puff, "age": 0.0, "life": 0.45})
+
 static func portrait_fov(aspect: float) -> float:
  if aspect <= 0.0: return 75.0
  var base_half = deg_to_rad(75.0) / 2.0
@@ -872,6 +898,18 @@ func update_feel(dt: float):
    chip.set_meta("vel", vel)
    chip.position += vel * dt
    chip.scale = Vector3.ONE * maxf(0.05, fade)
+
+ for puff in dust_puffs.duplicate():
+  puff.age += dt
+  var pnode = puff.node
+  if puff.age >= puff.life or not is_instance_valid(pnode):
+   if is_instance_valid(pnode): pnode.queue_free()
+   dust_puffs.erase(puff)
+   continue
+  var k = 1.0 - puff.age / puff.life
+  pnode.position += Vector3(0, 0.35, speed * 0.55) * dt
+  pnode.scale = Vector3.ONE * (0.8 + (1.0 - k) * 1.2)
+  pnode.material_override.albedo_color.a = 0.5 * k
 
 func _process(dt):
  if OS.has_feature("web") and OS.has_feature("debug"):
@@ -924,6 +962,12 @@ func _process(dt):
  var frame_start_height: float = height
  var frame_start_slide: float = slide_time
  guard = maxf(0, guard - dt)
+ if feel_allowed() and height < 0.05:
+  dust_time += dt
+  if dust_time >= 0.14:
+   dust_time = 0.0
+   spawn_dust(player.position)
+ else: dust_time = 0.0
  slide_time = maxf(0, slide_time - dt)
  if running and not unlock and banner_time > 0:
   banner_time -= dt

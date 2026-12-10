@@ -1614,6 +1614,9 @@ func _process(dt):
     sound("coin")
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fd8ff"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "+50", Color("ffe9a8"))
+    if height > 1.0 and feel_allowed():
+     # W26 cycle 33: call out treats caught mid-jump.
+     spawn_score_pop(item.position + Vector3(0, 1.3, 0), "SKY TREAT!", Color("b8ffff"))
     if mode == "mission" and mission_phase == 0: mission_cores += 1
     if mode in ["easy", "normal", "hard", "chase"]:
      chain += 1

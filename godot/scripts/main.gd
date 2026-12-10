@@ -154,6 +154,8 @@ var prev_lane = 1
 var shield_bubble: MeshInstance3D = null
 # W26 cycle 10: cyan aura ring at Mochi's feet while the magnet is active.
 var magnet_ring: MeshInstance3D = null
+# W26 cycle 11: warm ghost glow during the post-hit guard window (was invisible).
+var guard_bubble: MeshInstance3D = null
 var hit_stop_active = false
 const FEEL_CAMERA_BASE = Vector3(0, 4.0, 8.5)
 # W24 portrait framing: at phone-portrait aspects the default 75-degree
@@ -1086,6 +1088,28 @@ func _process(dt):
   velocity = 0
   if jump_buffer > 0: input_action(0)
  player.position.y = height
+ if guard > 0 and guard_bubble == null and is_instance_valid(player):
+  guard_bubble = MeshInstance3D.new()
+  var gmesh = SphereMesh.new()
+  gmesh.radius = 0.9
+  gmesh.height = 1.5
+  gmesh.radial_segments = 12
+  gmesh.rings = 7
+  guard_bubble.mesh = gmesh
+  var gmat = StandardMaterial3D.new()
+  gmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+  gmat.albedo_color = Color("ffb27a", 0.3)
+  gmat.emission_enabled = true
+  gmat.emission = Color("ff8a4d")
+  gmat.emission_energy_multiplier = 1.4
+  gmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+  guard_bubble.material_override = gmat
+  guard_bubble.position = Vector3(0, 0.85, 0)
+  player.add_child(guard_bubble)
+ if guard_bubble != null and is_instance_valid(guard_bubble):
+  guard_bubble.visible = guard > 0
+  if guard_bubble.visible and feel_allowed():
+   guard_bubble.material_override.albedo_color.a = 0.26 + 0.1 * sin(elapsed * 9.0)
  if magnet_time > 0 and magnet_ring == null and is_instance_valid(player):
   magnet_ring = MeshInstance3D.new()
   var rmesh = TorusMesh.new()

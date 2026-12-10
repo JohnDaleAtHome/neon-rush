@@ -165,6 +165,10 @@ var land_rings = []
 # W26 cycle 22: near-miss whoosh - thin speed lines flashing past on the
 # hazard's side when a near miss pays (feel-gated).
 var whooshes = []
+# W26 cycle 28: apex sparkle - a small star flash at the top of each jump
+# (feel-gated), a beat of polish at the arc's highest point.
+var apex_sparks = []
+var apex_done = true
 # W26 cycle 8: sideways dust kick on lane changes (feel-gated).
 var prev_lane = 1
 # W26 cycle 9: soft green bubble while a shield is held (was invisible before).
@@ -502,6 +506,7 @@ func input_action(code: int):
   if height <= 0.01:
    velocity = 9.0
    jump_buffer = 0
+   apex_done = false
    if feel_allowed(): squash_t = 0.18; squash_amp = 0.16; spawn_takeoff_dust(player.position)
    sound("jump")
   else: jump_buffer = 0.12
@@ -1033,6 +1038,27 @@ func spawn_lane_dust(dir: int):
   add_child(puff)
   dust_puffs.append({"node": puff, "age": 0.0, "life": 0.4})
 
+func spawn_apex_spark(at: Vector3):
+ # W26 cycle 28: a camera-facing 4-point star flash at the jump apex - two
+ # crossed bright arms read as a sparkle where a plain sphere did not.
+ if apex_sparks.size() >= 2: return
+ var sp = Node3D.new()
+ var mat = StandardMaterial3D.new()
+ mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+ mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+ mat.albedo_color = Color("fff6d8", 0.95)
+ for arm_size in [Vector3(0.07, 0.55, 0.07), Vector3(0.55, 0.07, 0.07)]:
+  var arm = MeshInstance3D.new()
+  var mesh = BoxMesh.new()
+  mesh.size = arm_size
+  arm.mesh = mesh
+  arm.material_override = mat
+  sp.add_child(arm)
+ sp.set_meta("mat", mat)
+ sp.position = at
+ add_child(sp)
+ apex_sparks.append({"node": sp, "age": 0.0, "life": 0.35})
+
 func spawn_whoosh(side: float):
  # W26 cycle 22: three thin streaks racing past on the near-miss side.
  for i in range(3):
@@ -1126,6 +1152,16 @@ func update_feel(dt: float):
   rnode.position.z += speed * 0.55 * dt
   rnode.scale = Vector3.ONE * (0.5 + (1.0 - rk) * 2.2)
   rnode.material_override.albedo_color.a = 0.55 * rk
+ for spk in apex_sparks.duplicate():
+  spk.age += dt
+  var snode = spk.node
+  if spk.age >= spk.life or not is_instance_valid(snode):
+   if is_instance_valid(snode): snode.queue_free()
+   apex_sparks.erase(spk)
+   continue
+  var sk = 1.0 - spk.age / spk.life
+  snode.scale = Vector3.ONE * (0.6 + (1.0 - sk) * 1.6)
+  snode.get_meta("mat").albedo_color.a = 0.95 * sk
  for wsh in whooshes.duplicate():
   wsh.age += dt
   var wn = wsh.node
@@ -1246,6 +1282,9 @@ func _process(dt):
  var was_air = height > 0.05
  height = maxf(0, height + velocity * dt)
  if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); spawn_land_ring(player.position); squash_t = 0.18; squash_amp = -0.14
+ if feel_allowed() and not apex_done and velocity <= 0 and height > 0.3:
+  apex_done = true
+  spawn_apex_spark(player.position + Vector3(0, 1.7, 0))
  if height == 0:
   velocity = 0
   if jump_buffer > 0: input_action(0)

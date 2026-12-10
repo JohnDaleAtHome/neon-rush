@@ -1529,6 +1529,9 @@ func _process(dt):
     if mode in ["easy", "normal", "hard", "chase"]:
      chain += 1
      chain_time = 4
+     if chain == 2 and feel_allowed():
+      # W26 cycle 29: telegraph the chain payoff - one pickup left.
+      spawn_score_pop(player.position + Vector3(0, 1.0, 0), "1 MORE!", Color("ffe9a8"))
      if chain >= 3:
       chain = 0
       score += 25

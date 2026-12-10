@@ -24,7 +24,11 @@ func run():
  var dt = 1.0 / 60.0
  for i in range(frames): g._process(dt)
  await process_frame
- print("SHOT height=", g.height, " puffs=", g.dust_puffs.size())
+ print("SHOT height=", g.height, " puffs=", g.dust_puffs.size(), " sparks=", g.apex_sparks.size() if "apex_sparks" in g else -1)
+ if ("apex_sparks" in g) and g.apex_sparks.size() > 0:
+  var sp = g.apex_sparks[0].node
+  var sp2 = g.apex_sparks[0].node
+  print("SHOT spark pos=", sp2.global_position, " screen=", g.camera.unproject_position(sp2.global_position), " behind=", g.camera.is_position_behind(sp2.global_position))
  var img = root.get_viewport().get_texture().get_image()
  img.save_png(out)
  print("SHOT-OK -> ", out)

@@ -106,6 +106,8 @@ var lane = 1
 var height = 0.0
 var velocity = 0.0
 var slide_time = 0.0
+# W26 cycle 37: the bunny rolls into lane changes, easing back to upright.
+var lane_lean = 0.0
 var speed = 12.0
 # W26 cycle 35: highest FASTER! milestone already announced this run.
 var speed_mark = 0
@@ -512,7 +514,10 @@ func play_animation(suffix: String):
 
 func input_action(code: int):
  if not running or paused or (unlock and not playable_sea_exit()): return
- if code == -1 or code == 1: lane = clampi(lane + code, 0, 2)
+ if code == -1 or code == 1:
+  var prev = lane
+  lane = clampi(lane + code, 0, 2)
+  if lane != prev and feel_allowed(): lane_lean = -float(code)
  elif code == 0:
   if height <= 0.01:
    velocity = 9.0
@@ -1453,6 +1458,11 @@ func _process(dt):
   player.scale = Vector3(1.0 - 0.5 * d, 1.0 + d, 1.0 - 0.5 * d)
  elif player.scale != Vector3.ONE:
   player.scale = Vector3.ONE
+ if feel_allowed():
+  lane_lean = move_toward(lane_lean, 0.0, dt * 5.0)
+  player.rotation.z = lane_lean * 0.28
+ elif player.rotation.z != 0.0:
+  player.rotation.z = 0.0
  play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
  if mode == "chase" or (mode == "story" and level == 4):

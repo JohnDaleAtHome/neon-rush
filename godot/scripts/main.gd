@@ -168,6 +168,12 @@ var whooshes = []
 # W26 cycle 28: apex sparkle - a small star flash at the top of each jump
 # (feel-gated), a beat of polish at the arc's highest point.
 var apex_sparks = []
+# W26 cycle 30: occasional shooting star streaking across the sky.
+var shooting_stars = []
+var shoot_star_clock = 7.0
+# Dedicated stream: cosmetic effects must never consume the shared gameplay rng
+# (it would shift seeded obstacle spawns; caught by test_difficulty_data).
+var shoot_rng = RandomNumberGenerator.new()
 var apex_done = true
 # W26 cycle 8: sideways dust kick on lane changes (feel-gated).
 var prev_lane = 1
@@ -1059,6 +1065,36 @@ func spawn_apex_spark(at: Vector3):
  add_child(sp)
  apex_sparks.append({"node": sp, "age": 0.0, "life": 0.35})
 
+func spawn_shooting_star():
+ if shooting_stars.size() >= 2: return
+ var node = Node3D.new()
+ var mat = StandardMaterial3D.new()
+ mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+ mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+ mat.albedo_color = Color("fff3d0", 1.0)
+ var tail = MeshInstance3D.new()
+ var tmesh = BoxMesh.new()
+ tmesh.size = Vector3(7.0, 0.22, 0.22)
+ tail.mesh = tmesh
+ tail.material_override = mat
+ node.add_child(tail)
+ var head = MeshInstance3D.new()
+ var hmesh = SphereMesh.new()
+ hmesh.radius = 0.32
+ hmesh.height = 0.64
+ head.mesh = hmesh
+ head.material_override = mat
+ head.position = Vector3(3.7, 0, 0)
+ node.add_child(head)
+ shoot_rng.seed = int(elapsed * 1000.0) + 4242
+ var from_left = shoot_rng.randf() < 0.5
+ node.position = Vector3(-20.0 if from_left else 20.0, shoot_rng.randf_range(12.0, 16.0), -40.0)
+ var vel = Vector3(20.0 if from_left else -20.0, shoot_rng.randf_range(-7.0, -4.0), 0.0)
+ node.rotation.z = atan2(vel.y, vel.x)
+ node.set_meta("mat", mat)
+ add_child(node)
+ shooting_stars.append({"node": node, "vel": vel, "age": 0.0, "life": 0.9})
+
 func spawn_whoosh(side: float):
  # W26 cycle 22: three thin streaks racing past on the near-miss side.
  for i in range(3):
@@ -1198,6 +1234,20 @@ func _process(dt):
    var d = star_data[i]
    var sc = d.base * (1.0 + 0.45 * sin(star_twinkle * 2.4 + d.phase))
    sky_stars.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * sc), d.pos))
+ shoot_star_clock -= dt
+ if shoot_star_clock <= 0 and feel_allowed():
+  spawn_shooting_star()
+  shoot_rng.seed = int(elapsed * 1000.0) + 999
+ shoot_star_clock = shoot_rng.randf_range(9.0, 16.0)
+ for st in shooting_stars.duplicate():
+  st.age += dt
+  var sn = st.node
+  if st.age >= st.life or not is_instance_valid(sn):
+   if is_instance_valid(sn): sn.queue_free()
+   shooting_stars.erase(st)
+   continue
+  sn.position += st.vel * dt
+  sn.get_meta("mat").albedo_color.a = 1.0 - st.age / st.life
  var motes_on = feel_allowed() and running
  if motes_on and motes.size() == 0: spawn_motes()
  for m in motes:

@@ -137,6 +137,11 @@ var camera: Camera3D
 # behind the quality setting (options.light) and reduced motion so the phone
 # budget holds (plan week 16; acceptance: machine-measured perf budget).
 var shake = 0.0
+# W26 cycle 19: hurt flash - brief red screen vignette when a hit lands,
+# fading over 0.3s; created lazily and fully feel-gated so reduced motion and
+# light mode never flash.
+var hurt_flash: ColorRect = null
+var hurt_flash_t = 0.0
 var feel_bursts = []
 # W26 cycle 1: moon-dust run trail - soft puffs kicked up behind Mochi while
 # grounded. Gated by feel_allowed() so light mode and reduced motion stay
@@ -795,6 +800,15 @@ func spawn_wave():
 func hurt():
  if not running or paused or guard > 0: return
  spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ff0028"), 12, 3.0, 3.4)
+ if feel_allowed():
+  if hurt_flash == null:
+   hurt_flash = ColorRect.new()
+   hurt_flash.color = Color(1.0, 0.1, 0.15, 0.0)
+   hurt_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+   hurt_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+   overlay_root.add_child(hurt_flash)
+  hurt_flash_t = 0.3
+  hurt_flash.visible = true
  if feel_allowed(): shake = 0.5
  hit_stop(0.08)
  if shield:
@@ -1015,6 +1029,11 @@ func update_feel(dt: float):
   camera.position = FEEL_CAMERA_BASE + Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * shake * 0.35
  elif camera.position != FEEL_CAMERA_BASE:
   camera.position = FEEL_CAMERA_BASE
+ if hurt_flash_t > 0.0:
+  hurt_flash_t = maxf(0.0, hurt_flash_t - dt)
+  if is_instance_valid(hurt_flash):
+   hurt_flash.color.a = 0.22 * (hurt_flash_t / 0.3)
+   if hurt_flash_t <= 0.0: hurt_flash.visible = false
  for burst in feel_bursts.duplicate():
   burst.age += dt
   var node = burst.node

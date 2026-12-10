@@ -1316,7 +1316,10 @@ func _process(dt):
  score += speed * dt * 2
  if mode in ["easy","normal","hard","chase","daily"] and int(distance) / 100 > dist_mark:
   dist_mark = int(distance) / 100
-  if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.4, 0), "%dm" % [dist_mark * 100], Color("d8ccff"))
+  # W26 cycle 40: every fifth milestone pops gold - the big marks earn a beat.
+  if feel_allowed():
+   var big = dist_mark % 5 == 0
+   spawn_score_pop(player.position + Vector3(0, 1.4, 0), "%dm!" % [dist_mark * 100] if big else "%dm" % [dist_mark * 100], Color("ffe9a8") if big else Color("d8ccff"))
  check_new_best()
  if mode == "daily" and running and distance >= DAILY_GOAL:
   stats["daily_last_date"] = daily_date()

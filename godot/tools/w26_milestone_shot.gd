@@ -1,6 +1,6 @@
 extends SceneTree
-# Milestone-pop capture: stage distance just under 100m, step past it. usage:
-# xvfb-run Godot --rendering-driver opengl3 --resolution 390x844 -s tools/w26_milestone_shot.gd -- <out.png>
+# Milestone capture: push distance just under 500m, step until the mark pops.
+# usage: xvfb-run Godot --rendering-driver opengl3 --resolution 390x844 -s tools/w26_milestone_shot.gd -- <out.png>
 func _init(): call_deferred("run")
 func run():
  var args = OS.get_cmdline_user_args()
@@ -19,11 +19,12 @@ func run():
  g.apply_options()
  g.spawn_time = 9999
  g.lane = 1
- g.distance = 99.2
+ g.distance = 499.5
+ g.dist_mark = 4
  var dt = 1.0 / 60.0
- for i in range(12): g._process(dt)
+ for i in range(10): g._process(dt)
  await process_frame
- print("SHOT dist=", g.distance, " mark=", g.dist_mark if "dist_mark" in g else -1, " pops=", g.score_pops.size())
+ print("SHOT dist=", g.distance, " mark=", g.dist_mark)
  var img = root.get_viewport().get_texture().get_image()
  img.save_png(out)
  print("SHOT-OK -> ", out)

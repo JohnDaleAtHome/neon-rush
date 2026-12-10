@@ -796,3 +796,9 @@ Probe `godot/tools/w26_bridge_probe.gd` (9 checks, all pass), data `docs/w26-com
 - Warn and collapse thresholds verified and speed-scaled (chase 14: warn -16.5 / collapse -7.4; hard 19: collapse -9.65), keeping the 1.1s warn and 0.45s reaction windows constant.
 - Collapsed bridge catches a grounded runner full-width; airborne clears; bridges roll only in chase and story L4 pools.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.
+
+## Step 103 - Guardian bolt lane lock
+Probe `godot/tools/w26_bolt_lane_probe.gd` (11 checks, all pass), data `docs/w26-bolt-lane.json`.
+- Warn fires once per closed window at the player's lane and locks it; later movement does not retarget (verified end-to-end: the bolt spawns on the locked lane after the player moves).
+- Launch at 1.0s warning (0.7s under the default-off l5_intense knob, unit-verified); an opened shield consumes the window; new windows warn fresh; invalid inputs rejected.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.

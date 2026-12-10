@@ -1,0 +1,20 @@
+{
+  "step": 103,
+  "date": "2026-12-10",
+  "title": "Guardian bolt lane lock",
+  "probe": "godot/tools/w26_bolt_lane_probe.gd",
+  "checks": 11,
+  "passes": 11,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_warn": "warn fires once per closed window at the player's current lane",
+    "S2_lock": "the lane locks at warn: moving afterwards does not retarget the launch",
+    "S3_timing": "default launch at 1.0s of warning",
+    "S4_consume": "an opened shield consumes the window - closing again on the same id does not re-warn",
+    "S5_fresh": "the next window warns fresh at the then-current lane",
+    "S6_invalid": "invalid inputs rejected",
+    "S7_intense": "the l5_intense flag's 0.7s warning knob verified at the unit level (flag remains default-off)",
+    "S8_integration": "story L5: warn locks the player's lane, the player moves, and the bolt spawns on the locked lane (lane meta and x position)"
+  },
+  "machine_qa_only": true
+}

@@ -1304,6 +1304,10 @@ func _process(dt):
   if not running: break
   var kind: String = item.get_meta("kind")
   if kind == "orb" and not reduced_motion(): item.rotation.y += dt * 2
+  # W26 cycle 20: magnet glint - orbs pulse gently while the magnet is up so
+  # the attraction window is readable from the track, not just the aura ring.
+  if kind == "orb" and not reduced_motion():
+   item.scale = Vector3.ONE * (1.0 + 0.18 * sin(elapsed * 9.0)) if magnet_time > 0 else Vector3.ONE
   if tuning.get("dew_prompt", false) and kind == "orb" and not dew_prompt_shown and mode == "story" and level == 0 and item.position.z > 0.5:
    dew_prompt_shown = true
    pickup_feedback = "DEW GLOWS OFF THE PATH - STEER TO GATHER"

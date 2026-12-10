@@ -143,6 +143,8 @@ var feel_bursts = []
 # perfectly still. Pure visual polish: no gameplay numbers touched.
 var dust_puffs = []
 var dust_time = 0.0
+# W26 cycle 5: floating score pop where a dew orb is collected.
+var score_pops = []
 var hit_stop_active = false
 const FEEL_CAMERA_BASE = Vector3(0, 4.0, 8.5)
 # W24 portrait framing: at phone-portrait aspects the default 75-degree
@@ -895,6 +897,20 @@ func spawn_land_dust(at: Vector3):
   add_child(puff)
   dust_puffs.append({"node": puff, "age": 0.0, "life": 0.4})
 
+func spawn_score_pop(at: Vector3, text: String, tint: Color):
+ if score_pops.size() >= 5: return
+ var label = Label3D.new()
+ label.text = text
+ label.font_size = 72
+ label.pixel_size = 0.012
+ label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+ label.modulate = tint
+ label.outline_size = 10
+ label.outline_modulate = Color(0.1, 0.08, 0.05, 0.8)
+ label.position = at
+ add_child(label)
+ score_pops.append({"node": label, "age": 0.0, "life": 0.7})
+
 static func portrait_fov(aspect: float) -> float:
  if aspect <= 0.0: return 75.0
  var base_half = deg_to_rad(75.0) / 2.0
@@ -940,6 +956,15 @@ func update_feel(dt: float):
   var grow = 0.8 + (1.0 - k) * 1.2
   pnode.scale = Vector3(1.25, 0.65, 1.9) * grow if pnode.get_meta("streak", false) else Vector3.ONE * grow
   pnode.material_override.albedo_color.a = 0.5 * k
+ for pop in score_pops.duplicate():
+  pop.age += dt
+  var lnode = pop.node
+  if pop.age >= pop.life or not is_instance_valid(lnode):
+   if is_instance_valid(lnode): lnode.queue_free()
+   score_pops.erase(pop)
+   continue
+  lnode.position.y += dt * 1.2
+  lnode.modulate.a = 1.0 - pop.age / pop.life
 
 func _process(dt):
  if OS.has_feature("web") and OS.has_feature("debug"):
@@ -1178,6 +1203,7 @@ func _process(dt):
     score += 50
     sound("coin")
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fd8ff"), 7, 1.8, 2.2)
+    if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "+50", Color("ffe9a8"))
     if mode == "mission" and mission_phase == 0: mission_cores += 1
     if mode in ["easy", "normal", "hard", "chase"]:
      chain += 1

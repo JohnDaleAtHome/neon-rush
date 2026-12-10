@@ -779,3 +779,9 @@ Probe `godot/tools/w26_finale_probe.gd` (11 checks, all pass), data `docs/w26-fi
 - begin_finale clears the field and arms a 5s non-lethal star storm; caught stars pay +10 and count; missed stars cost nothing.
 - Storm end routes story to the reunion beat (NEW JOURNEY, journey reset, 'reunion' attempt recorded) and mission to the MISSION COMPLETE finish with its own message.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.
+
+## Step 100 - Shadow catch-up end path
+Probe `godot/tools/w26_shadow_end_probe.gd` (10 checks, all pass), data `docs/w26-shadow-end.json`.
+- At shadow_gap <= 2.5 the shadow catches up: story L4 shows the RETRY CHECKPOINT bell beat with a 'shadow checkpoint retry' attempt and pieces preserved; chase ends the run with its own finish message and a recorded attempt.
+- Above the threshold the gap only decays 1.1/s; hearts do not shield; no decay outside chase/L4.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.

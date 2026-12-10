@@ -1,0 +1,17 @@
+{
+  "step": 100,
+  "date": "2026-12-10",
+  "title": "Shadow catch-up end path",
+  "probe": "godot/tools/w26_shadow_end_probe.gd",
+  "checks": 10,
+  "passes": 10,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_story_caught": "story L4 at shadow_gap <= 2.5: run stops, 'The silver bell rings' RETRY CHECKPOINT beat, attempt recorded with outcome 'shadow checkpoint retry', pieces preserved",
+    "S2_chase_caught": "chase at shadow_gap <= 2.5: run ends with the 'The shadow caught up. Treats push it back.' finish and one recorded chase attempt",
+    "S3_decay_only": "above the threshold the gap decays 1.1/s with no end",
+    "S4_hearts_irrelevant": "remaining hearts do not shield against the shadow",
+    "S5_scope": "no shadow decay outside chase and story L4"
+  },
+  "machine_qa_only": true
+}

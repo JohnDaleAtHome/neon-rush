@@ -174,6 +174,9 @@ var shoot_star_clock = 7.0
 # Dedicated stream: cosmetic effects must never consume the shared gameplay rng
 # (it would shift seeded obstacle spawns; caught by test_difficulty_data).
 var shoot_rng = RandomNumberGenerator.new()
+# W26 cycle 31: wind streaks stream past the track edges at high speed.
+var wind_streaks = []
+var wind_clock = 0.0
 var apex_done = true
 # W26 cycle 8: sideways dust kick on lane changes (feel-gated).
 var prev_lane = 1
@@ -1095,6 +1098,23 @@ func spawn_shooting_star():
  add_child(node)
  shooting_stars.append({"node": node, "vel": vel, "age": 0.0, "life": 0.9})
 
+func spawn_wind_streak():
+ if wind_streaks.size() >= 6: return
+ var st = MeshInstance3D.new()
+ var mesh = BoxMesh.new()
+ mesh.size = Vector3(0.1, 0.1, 4.0)
+ st.mesh = mesh
+ var mat = StandardMaterial3D.new()
+ mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+ mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+ mat.albedo_color = Color("e8f4ff", 0.55)
+ st.material_override = mat
+ shoot_rng.seed = int(elapsed * 1000.0) + 777
+ var side = -1.0 if shoot_rng.randf() < 0.5 else 1.0
+ st.position = Vector3(side * shoot_rng.randf_range(3.8, 5.4), shoot_rng.randf_range(0.5, 3.0), -22.0)
+ add_child(st)
+ wind_streaks.append({"node": st, "age": 0.0, "life": 0.45})
+
 func spawn_whoosh(side: float):
  # W26 cycle 22: three thin streaks racing past on the near-miss side.
  for i in range(3):
@@ -1248,6 +1268,19 @@ func _process(dt):
    continue
   sn.position += st.vel * dt
   sn.get_meta("mat").albedo_color.a = 1.0 - st.age / st.life
+ wind_clock -= dt
+ if speed > 20 and wind_clock <= 0 and feel_allowed():
+  spawn_wind_streak()
+  wind_clock = 0.16
+ for ws2 in wind_streaks.duplicate():
+  ws2.age += dt
+  var wn2 = ws2.node
+  if ws2.age >= ws2.life or not is_instance_valid(wn2):
+   if is_instance_valid(wn2): wn2.queue_free()
+   wind_streaks.erase(ws2)
+   continue
+  wn2.position.z += speed * 1.6 * dt
+  wn2.material_override.albedo_color.a = 0.55 * (1.0 - ws2.age / ws2.life)
  var motes_on = feel_allowed() and running
  if motes_on and motes.size() == 0: spawn_motes()
  for m in motes:

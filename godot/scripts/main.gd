@@ -1148,7 +1148,7 @@ func spawn_whoosh(side: float):
   whooshes.append({"node": w, "age": 0.0, "life": 0.38})
 
 func spawn_score_pop(at: Vector3, text: String, tint: Color):
- if score_pops.size() >= 5: return
+ if score_pops.size() >= 6: return
  var label = Label3D.new()
  label.text = text
  label.font_size = 72
@@ -1706,12 +1706,19 @@ func _process(dt):
       chain = 0
       score += 25
       chain_bonus += 25
+      # The "1 MORE!" callout is obsolete the instant the payoff fires - clear
+      # it so it never fights "+25 CHAIN" for the same anchor at fast pickups.
+      for pop in score_pops.duplicate():
+       if is_instance_valid(pop.node) and pop.node.text == "1 MORE!":
+        pop.node.queue_free(); score_pops.erase(pop)
       if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+25 CHAIN", Color("ffe9a8"))
+      # W26 cycle 46: gold burst punctuates the chain payoff.
+      spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 10, 2.6, 3.0)
       if magnet_time <= 0:
        magnet_time = 3
        # W26 cycle 24: name the reward - the cyan aura ring appears with no
        # explanation otherwise.
-       if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.3, 0), "MAGNET!", Color("9fe8ff"))
+       if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "MAGNET!", Color("9fe8ff"))
     if mode == "chase" or (mode == "story" and level == 4): shadow_gap = minf(28, shadow_gap + 1.4)
     entities.erase(item); item.queue_free()
    elif kind == "shield" and (swept.get("contact",false) or height < 1.8):

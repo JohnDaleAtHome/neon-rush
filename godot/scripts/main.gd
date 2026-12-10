@@ -1364,6 +1364,11 @@ func _process(dt):
  var frame_start_height: float = height
  var frame_start_slide: float = slide_time
  guard = maxf(0, guard - dt)
+ # W26 cycle 45: the bunny flickers while the guard window protects it.
+ if feel_allowed():
+  player.visible = guard <= 0 or int(elapsed * 9.0) % 2 == 0
+ elif not player.visible:
+  player.visible = true
  if feel_allowed() and height < 0.05:
   dust_time += dt
   # W26 cycle 3: slides kick up a denser, stretched dust streak.

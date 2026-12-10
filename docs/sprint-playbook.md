@@ -1,0 +1,50 @@
+# Neon Rush 40-day improvement sprint playbook (Dec 10 2026 - Jan 19 2027)
+
+Vic's mandate (WhatsApp Dec 10 11:30-11:31pm SGT): improve every 10 minutes for
+the next 24h, validate true improvement each cycle, rework if not improved;
+then 100 commits/day of real validated improvements for 40 days; if the pace
+slips, scale out (parent spins up more agents) instead of failing silently.
+Evidence of progress goes to Vic via the parent; no per-cycle pings.
+
+## Cycle procedure (one wake = one cycle, 10-minute cadence)
+1. Verify env: repo /tmp/neon-final, toolchain /tmp/neon-toolchain
+   (re-download Godot 4.7.2 if wiped), SSH key ~/.ssh/id_ed25519.
+   Push fails: STOP, report to parent, never recreate credentials.
+2. Pick the next improvement from the queue below (append new ideas as found).
+   Scope guardrails: player-facing fun/visual/feel improvements only. Never
+   change core balance numbers (speeds, hearts, spawn rates, windows) - those
+   are Vic's taste. Keep reduced-motion and light-mode options respected
+   (gate new motion/flash behind feel_allowed()).
+3. Implement the smallest focused change.
+4. Validate TRUE improvement, evidence per kind:
+   - Visual: rendered before/after screenshots via xvfb-run (reuse
+     tools/w25_*_capture.gd patterns or a gameplay capture), inspected
+     directly, attached in the log entry.
+   - Feel/logic: a targeted probe under godot/tools/ with measured values.
+   Verdict must be 'improved' with the evidence, else rework or revert.
+   Never commit a non-improvement.
+5. Regression: full 103-suite (4 batches, tools/run_tests.py, fresh logs dir)
+   at least once per hour and after any gameplay-logic change; otherwise the
+   fast subset. Suite must stay green before pushing.
+6. Commit as '[improve] <what changed>' and push
+   git push git@github.com:JohnDaleAtHome/neon-rush.git main.
+7. Append a cycle entry to docs/sprint-log.md: cycle no., what changed,
+   evidence (probe path / screenshot paths), verdict, commit id. Log-only or
+   scaffolding commits use the '[sprint]' prefix and do NOT count toward 100.
+
+## Daily counting (SGT calendar days, Dec 11 2026 - Jan 19 2027 = 40 days)
+- Target: 100 '[improve]' commits per day.
+  Count: TZ=Asia/Singapore git log --since='<day> 00:00 +0800'
+  --until='<day+1> 00:00 +0800' --format='%s' | grep -c '^\[improve\]'
+- Pace check every cycle: expected = elapsed_minutes_today / 14.4.
+  If behind by >10, note it in the log; if behind by >20 or the gap grows
+  two checks in a row, report to parent so more agents can be spun up
+  (task agents cannot spawn agents; parent owns scale-out).
+- The 24h phase ends Dec 11 23:30 SGT: concise final summary with rendered
+  screenshots goes to the parent (one-shot wake fires 23:20). The 10-minute
+  cadence continues afterward for the daily count.
+
+## Standing gates (unchanged)
+No deploy/release/publishing (Vic's call). No new spending. Don't contact or
+share with anyone. No messages to Vic per cycle. Balance/tuning numbers are
+Vic's taste: report findings, don't change them.

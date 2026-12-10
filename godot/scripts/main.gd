@@ -1042,6 +1042,10 @@ func _process(dt):
   apply_options()
   message.text = "GOLD ACCENTS UNLOCKED - 250m + 10 treats"
   banner_time = 3.0
+  # W26 cycle 14: goal-complete celebration - golden burst around Mochi and a
+  # chime when the gold goal lands (burst is feel-gated inside spawn_burst).
+  sound("star")
+  spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 16, 3.0, 3.6)
  chain_time = maxf(0, chain_time - dt)
  magnet_time = maxf(0, magnet_time - dt)
  if chain_time <= 0: chain = 0

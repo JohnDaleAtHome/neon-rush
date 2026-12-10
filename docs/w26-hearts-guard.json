@@ -1,0 +1,13 @@
+{
+  "step": 105, "probe": "godot/tools/w26_hearts_guard_probe.gd",
+  "mechanics": {
+    "guard_invuln": "guard>0 or paused -> hurt() no-op; guard decays 1.0/s",
+    "shield": "absorbs one hit: guard 0.8, no heart loss, 'SHIELD SAVED YOU'",
+    "story_chase_mission_hit": "hearts -1, guard 1.2; chase and story L4 also shadow_gap -4.5",
+    "story_zero_hearts": "checkpoint retry beat, pieces kept, unlock cleared",
+    "endless_hit_no_shield": "run ends immediately (no hearts in easy/normal/hard/daily)",
+    "shield_pickup": "endless modes only; first spawn 12s, then every 18s; collected on contact or height < 1.8",
+    "hazard_erasure": "a connecting hazard erases itself even when hurt() is a guard no-op"
+  },
+  "result": "behaves as coded, no defects", "asserts": 14
+}

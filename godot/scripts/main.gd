@@ -26,6 +26,9 @@ var score = 0.0
 var distance = 0.0
 var collected = 0
 var chain = 0
+# W26 cycle 26: 100m distance milestones in the endless modes - a small pop
+# so long runs feel their progress (display only, no tuning change).
+var dist_mark = 0
 var chain_time = 0.0
 var chain_bonus = 0
 var jump_bonus = 0
@@ -700,6 +703,7 @@ func start_level():
  distance = 0
  collected = 0
  chain = 0
+ dist_mark = 0
  chain_time = 0
  chain_bonus = 0
  jump_bonus = 0
@@ -1181,6 +1185,9 @@ func _process(dt):
     if p.position.z > 10: p.position.z -= 85
  distance += speed * dt
  score += speed * dt * 2
+ if mode in ["easy","normal","hard","chase","daily"] and int(distance) / 100 > dist_mark:
+  dist_mark = int(distance) / 100
+  if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.4, 0), "%dm" % [dist_mark * 100], Color("d8ccff"))
  check_new_best()
  if mode == "daily" and running and distance >= DAILY_GOAL:
   stats["daily_last_date"] = daily_date()

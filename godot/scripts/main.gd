@@ -866,6 +866,30 @@ func spawn_dust(at: Vector3):
  add_child(puff)
  dust_puffs.append({"node": puff, "age": 0.0, "life": 0.45})
 
+func spawn_land_dust(at: Vector3):
+ # W26 cycle 2: small lateral puff cluster when Mochi lands from a jump.
+ for i in range(4):
+  if dust_puffs.size() >= 12: return
+  var puff = MeshInstance3D.new()
+  var mesh = SphereMesh.new()
+  mesh.radius = 0.08
+  mesh.height = 0.12
+  mesh.radial_segments = 6
+  mesh.rings = 3
+  puff.mesh = mesh
+  var mat = StandardMaterial3D.new()
+  mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+  var tint = Color("f5e6c8")
+  mat.albedo_color = Color(tint, 0.55)
+  mat.emission_enabled = true
+  mat.emission = tint
+  mat.emission_energy_multiplier = 0.45
+  puff.material_override = mat
+  puff.position = at + Vector3(randf_range(-0.15, 0.15), 0.05, randf_range(-0.1, 0.4))
+  puff.set_meta("vx", randf_range(0.6, 1.4) * (-1 if i % 2 == 0 else 1))
+  add_child(puff)
+  dust_puffs.append({"node": puff, "age": 0.0, "life": 0.4})
+
 static func portrait_fov(aspect: float) -> float:
  if aspect <= 0.0: return 75.0
  var base_half = deg_to_rad(75.0) / 2.0
@@ -907,7 +931,7 @@ func update_feel(dt: float):
    dust_puffs.erase(puff)
    continue
   var k = 1.0 - puff.age / puff.life
-  pnode.position += Vector3(0, 0.35, speed * 0.55) * dt
+  pnode.position += Vector3(pnode.get_meta("vx", 0.0), 0.35, speed * 0.55) * dt
   pnode.scale = Vector3.ONE * (0.8 + (1.0 - k) * 1.2)
   pnode.material_override.albedo_color.a = 0.5 * k
 
@@ -978,7 +1002,9 @@ func _process(dt):
  player.position.x = lerpf(player.position.x, LANES[lane], minf(1, dt * 12))
  jump_buffer = maxf(0, jump_buffer - dt)
  velocity -= (19 if mode == "story" and level == 1 else 26) * dt
+ var was_air = height > 0.05
  height = maxf(0, height + velocity * dt)
+ if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position)
  if height == 0:
   velocity = 0
   if jump_buffer > 0: input_action(0)

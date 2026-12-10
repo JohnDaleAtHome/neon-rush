@@ -1,0 +1,18 @@
+{
+  "step": 99,
+  "date": "2026-12-10",
+  "title": "Finale star storm -> reunion completion path",
+  "probe": "godot/tools/w26_finale_probe.gd",
+  "checks": 11,
+  "passes": 11,
+  "verdict": "behaves as coded, no defects",
+  "scenarios": {
+    "S1_arm": "begin_finale sets finale, clears all entities and guardian feedback, resets the storm",
+    "S2_spawn": "stars spawn through the window (multiple present after 1.2s at the 0.35s cadence)",
+    "S3_catch": "a caught star pays +10, counts finale_stars and flashes '+10 STARLIGHT'",
+    "S4_harmless": "a missed star costs nothing (no heart, no count) - the storm never hurts",
+    "S5_story_end": "at 5s the storm ends and the story completes: 'The Mooncake of Reunion' beat with NEW JOURNEY, journey reset to level 0 with pieces cleared, attempt recorded with outcome 'reunion'",
+    "S6_mission_end": "the mission storm ends in finish_run with the 'Mission complete! Mochi gathered, frost crossed, guardian calmed.' message and MISSION COMPLETE title"
+  },
+  "machine_qa_only": true
+}

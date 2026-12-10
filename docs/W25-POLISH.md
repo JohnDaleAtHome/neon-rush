@@ -773,3 +773,9 @@ Probe `godot/tools/w26_shot_probe.gd` (11 checks, all pass), data `docs/w26-shot
 - Aligned open-shield shots land with HIT! feedback; closed-shield, misaligned and window-capped shots each give their own guidance line; the killing blow starts the finale; mission guardian max hp 4 (story 3); the 0.3s fire cooldown blocks double-shots; boss_hits resets on each new window.
 - Probe lessons: the window-open rising edge resets boss_hits (preset after it); mission boots have no boss until phase 2.
 - Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.
+
+## Step 99 - Finale star storm -> reunion completion path
+Probe `godot/tools/w26_finale_probe.gd` (11 checks, all pass), data `docs/w26-finale-reunion.json`.
+- begin_finale clears the field and arms a 5s non-lethal star storm; caught stars pay +10 and count; missed stars cost nothing.
+- Storm end routes story to the reunion beat (NEW JOURNEY, journey reset, 'reunion' attempt recorded) and mission to the MISSION COMPLETE finish with its own message.
+- Behaves as coded, no defects. Machine-QA-only; no game code touched since step 95's fix (103/103), no regression re-run needed.

@@ -8,3 +8,4 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 |---|---|---|---|---|---|
 | 1 | Dec 10 23:46 | Moon-dust run trail behind Mochi while grounded; feel_allowed() gated so light mode/reduced motion stay still | docs/sprint-shots/c01-before.png vs c01-after.png (visible trail); full suite 103/103 green | improved | 367ddbe |
 | 2 | Dec 10 23:52 | Landing dust puff cluster on jump touchdown, lateral spread, feel-gated | docs/sprint-shots/c02-after.png (puffs visible at feet; before: none); fast subset 5/5 green | improved | cae33de |
+| 3 | Dec 11 00:02 | Slide dust streak: 0.08s cadence + stretched puffs while sliding | docs/sprint-shots/c03-before.png vs c03-after.png (3 round puffs -> 6-puff stretched streak); fast subset 6/6 green | improved | fbc9859 |

@@ -92,6 +92,9 @@ var sky_stars: MultiMeshInstance3D
 # Feel-gated: reduced motion and light quality keep the sky perfectly still.
 var star_data = []
 var star_twinkle = 0.0
+# W26 cycle 21: firefly motes - soft glowing specks drifting beside the road
+# with a slow bob and twinkle, sharing the prop parallax wrap (feel-gated).
+var motes = []
 var ground_scroll = 0.0
 var lane_guides: Array[MeshInstance3D] = []
 var running = false
@@ -903,6 +906,28 @@ func spawn_dust(at: Vector3, streak := false):
  add_child(puff)
  dust_puffs.append({"node": puff, "age": 0.0, "life": 0.45})
 
+func spawn_motes():
+ # W26 cycle 21: eight lazy motes off both road edges.
+ if motes.size() > 0: return
+ for i in range(8):
+  var mote = MeshInstance3D.new()
+  var mesh = SphereMesh.new()
+  mesh.radius = 0.09
+  mesh.height = 0.14
+  mesh.radial_segments = 6
+  mesh.rings = 3
+  mote.mesh = mesh
+  var mat = StandardMaterial3D.new()
+  mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+  mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+  var tint = Color("d8ffb8") if i % 2 == 0 else Color("ffe9a8")
+  mat.albedo_color = Color(tint, 0.85)
+  mote.material_override = mat
+  var side = -1.0 if i % 2 == 0 else 1.0
+  mote.position = Vector3(side * randf_range(1.7, 2.9), randf_range(0.5, 2.0), randf_range(-45, 4))
+  add_child(mote)
+  motes.append({"node": mote, "phase": randf() * TAU, "base_y": mote.position.y})
+
 func spawn_takeoff_dust(at: Vector3):
  # W26 cycle 17: small dust kick pressed down and out when a jump takes off,
  # the mirror of the landing cluster (puffs sink via the vy puff meta).
@@ -1099,6 +1124,19 @@ func _process(dt):
    var d = star_data[i]
    var sc = d.base * (1.0 + 0.45 * sin(star_twinkle * 2.4 + d.phase))
    sky_stars.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * sc), d.pos))
+ var motes_on = feel_allowed() and running
+ if motes_on and motes.size() == 0: spawn_motes()
+ for m in motes:
+  var mn = m.node
+  if not is_instance_valid(mn): continue
+  mn.visible = motes_on
+  if motes_on:
+   mn.position.z += speed * dt * 0.5
+   if mn.position.z > 6:
+    mn.position.z = -55
+    mn.position.x = (-1.0 if randf() < 0.5 else 1.0) * randf_range(1.7, 2.9)
+   mn.position.y = m.base_y + 0.25 * sin(elapsed * 1.6 + m.phase)
+   mn.material_override.albedo_color.a = 0.55 + 0.35 * sin(elapsed * 3.0 + m.phase)
  if not reduced_motion():
   for p in scene_props:
    p.position.z += speed * dt

@@ -151,6 +151,8 @@ var shake = 0.0
 # fading over 0.3s; created lazily and fully feel-gated so reduced motion and
 # light mode never flash.
 var hurt_flash: ColorRect = null
+# W26 cycle 43: bottom-edge darkness creeps up as the shadow closes in.
+var shadow_creep: TextureRect = null
 var hurt_flash_t = 0.0
 var feel_bursts = []
 # W26 cycle 1: moon-dust run trail - soft puffs kicked up behind Mochi while
@@ -1474,6 +1476,24 @@ func _process(dt):
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
  if mode == "chase" or (mode == "story" and level == 4):
   shadow_gap -= dt * 1.1
+  # W26 cycle 43: the shadow was only a HUD number - now it looms on screen.
+  if feel_allowed() and shadow_creep == null:
+   shadow_creep = TextureRect.new()
+   var grad = Gradient.new()
+   grad.set_color(0, Color(0.02, 0.0, 0.05, 0.0))
+   grad.set_color(1, Color(0.02, 0.0, 0.05, 0.85))
+   var gtex = GradientTexture2D.new()
+   gtex.gradient = grad
+   gtex.fill_from = Vector2(0.5, 0.0)
+   gtex.fill_to = Vector2(0.5, 1.0)
+   shadow_creep.texture = gtex
+   shadow_creep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+   shadow_creep.set_anchors_preset(Control.PRESET_FULL_RECT)
+   shadow_creep.modulate.a = 0.0
+   overlay_root.add_child(shadow_creep)
+  if shadow_creep != null and is_instance_valid(shadow_creep):
+   var ck = clampf((14.0 - shadow_gap) / 11.5, 0.0, 1.0)
+   shadow_creep.modulate.a = ck * (0.85 + 0.15 * sin(elapsed * 5.0)) if feel_allowed() else 0.0
   if shadow_gap <= 2.5:
    if mode == "story":
     record_story_attempt("shadow checkpoint retry")

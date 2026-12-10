@@ -805,6 +805,17 @@ func spawn_wave():
 
 func hurt():
  if not running or paused or guard > 0: return
+ if feel_allowed(): shake = 0.5
+ hit_stop(0.08)
+ if shield:
+  shield = false
+  guard = 0.8
+  status_label.text = "SHIELD SAVED YOU"
+  # W26 cycle 25: a save reads green, not hit-red - the red burst and red
+  # flash below now fire only when the hit actually costs a heart / ends a
+  # run.
+  spawn_burst(player.position + Vector3(0, 0.8, 0), Color("6cffb9"), 12, 3.0, 3.4)
+  return
  spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ff0028"), 12, 3.0, 3.4)
  if feel_allowed():
   if hurt_flash == null:
@@ -815,13 +826,6 @@ func hurt():
    overlay_root.add_child(hurt_flash)
   hurt_flash_t = 0.3
   hurt_flash.visible = true
- if feel_allowed(): shake = 0.5
- hit_stop(0.08)
- if shield:
-  shield = false
-  guard = 0.8
-  status_label.text = "SHIELD SAVED YOU"
-  return
  if mode in ["easy", "normal", "hard", "daily"]:
   sound("hurt")
   finish_run("Jump low blocks. Dodge tall blocks.")

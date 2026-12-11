@@ -1961,6 +1961,12 @@ func update_hud():
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(mission_frac, 0.0, 1.0)
    chain_bar.color = Color("6a5a8a") if options.light else Color("d5a8ff")
+  elif mode == "daily":
+   # W26 cycle 61: daily bar - distance toward the 300m ritual goal (daily
+   # never builds chains, so the slot is free; text was numeric-only).
+   chain_bar.visible = running and not paused
+   chain_bar.size.x = 180.0 * clampf(distance / DAILY_GOAL, 0.0, 1.0)
+   chain_bar.color = Color("2e5f7e") if options.light else Color("9fd8ff")
   elif magnet_time > 0:
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(magnet_time / 3.0, 0.0, 1.0)

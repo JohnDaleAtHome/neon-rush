@@ -25,6 +25,7 @@ var mode_names = ["story", "easy", "normal", "hard", "chase", "mission", "daily"
 var score = 0.0
 var distance = 0.0
 var collected = 0
+var treats_this_frame = 0
 var chain = 0
 # W26 cycle 26: 100m distance milestones in the endless modes - a small pop
 # so long runs feel their progress (display only, no tuning change).
@@ -1677,6 +1678,7 @@ func _process(dt):
   update_unlock(dt)
   return
  var frame_start_x: float = player.position.x
+ treats_this_frame = 0
  var frame_start_height: float = height
  var frame_start_slide: float = slide_time
  guard = maxf(0, guard - dt)
@@ -2106,6 +2108,12 @@ func _process(dt):
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fd8ff"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "+50", Color("ffe9a8"))
     spawn_collect_spark(item.position)
+    treats_this_frame += 1
+    # W26 cycle 101: a magnet-pulled burst of treats reads as separate +50
+    # pops; name the shower when three land in the same frame.
+    if treats_this_frame == 3:
+     pickup_feedback = "TREAT SHOWER!"
+     pickup_feedback_time = 1.2
     if height > 1.0 and feel_allowed():
      # W26 cycle 33: call out treats caught mid-jump.
      spawn_score_pop(item.position + Vector3(0, 2.0, 0), "SKY TREAT!", Color("b8ffff"))

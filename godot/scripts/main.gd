@@ -3705,7 +3705,8 @@ func open_stats():
    # W26 cycle 121: rows printed the raw save timestamp ("2026-12-11T20:41:00");
    # recent runs read better as "today" / "yesterday" / "N days ago".
    history_label.text += "%s %d pts / %dm\n%d treats / %s\n%s%s\n\n" % [display_mode(r.mode),r.score,r.distance,r.treats,fmt_playtime(int(r.seconds)),details,friendly_run_date(str(r.get("completed_at","")))]
-  if rows.is_empty(): history_label.text += "No saved runs yet."
+  if rows.is_empty():
+   history_label.text += "No saved runs for %s. Try all modes." % display_mode(mode_names[filter.selected-1]) if filter.selected > 0 and not history.is_empty() else "No saved runs yet."
  filter.item_selected.connect(func(_i): refresh.call())
  order.item_selected.connect(func(_i): refresh.call())
  limit.toggled.connect(func(_on): refresh.call())

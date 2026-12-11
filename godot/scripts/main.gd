@@ -698,7 +698,10 @@ func toggle_pause():
   elif mode == "chase":
    message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%d pts - %dm - %d treats" % [pause_shadow_text(), hearts, int(score), int(distance), collected]
   else:
-   message.text = "PAUSED - your run is frozen.\n%d pts - %dm - %d treats" % [int(score), int(distance), collected]
+   # W26 cycle 167: the endless pause card showed raw stats but not the
+   # gold-goal progress - the run's objective (mirrors the live goal strip).
+   var goal_line := "Gold goal met!" if run_goal else "Gold: %d / 250m - %d / 10 treats" % [mini(250, int(distance)), mini(10, collected)]
+   message.text = "PAUSED - your run is frozen.\n%d pts - %dm - %d treats\n%s" % [int(score), int(distance), collected, goal_line]
  else:
   progress_label.show()
   status_label.show()

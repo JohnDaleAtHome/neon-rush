@@ -207,6 +207,8 @@ const CAMERA_PLAYER_DEPTH = 8.5
 var track_edges: Array[MeshInstance3D] = []
 var ground: MeshInstance3D
 var hud: Label
+# W26 cycle 51: chain timer bar under the status line (built in HUD setup).
+var chain_bar: ColorRect = null
 var message: Label
 var panel: VBoxContainer
 var action: Button
@@ -472,6 +474,15 @@ func _ready():
  status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART # story quotes must never clip at the screen edge
  status_label.clip_text = true
  root.add_child(status_label)
+ # W26 cycle 51: chain timer bar - a thin gold bar under the status line that
+ # drains over the 4s chain window, so third-treat timing is readable at a
+ # glance instead of parsing the numeric countdown mid-run.
+ chain_bar = ColorRect.new()
+ chain_bar.color = Color("ffe9a8")
+ chain_bar.position = Vector2(16 + (350 - 180) / 2.0, 140)
+ chain_bar.size = Vector2(180, 4)
+ chain_bar.visible = false
+ root.add_child(chain_bar)
  progress_label = Label.new()
  progress_label.position = Vector2(20,200)
  progress_label.size = Vector2(350,34)
@@ -1894,6 +1905,11 @@ func update_hud():
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).
  if (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2): hud.text += "\nGuardian %d / %d" % [boss_hp,guardian_max_hp()]
+ # W26 cycle 51: drain the chain bar with the 4s window (UI only).
+ if chain_bar != null:
+  chain_bar.visible = running and not paused and chain > 0
+  chain_bar.size.x = 180.0 * clampf(chain_time / 4.0, 0.0, 1.0)
+  chain_bar.color = Color("8a6a1a") if options.light else Color("ffe9a8")
  # W26 cycle 12: low-hearts warning - the HUD tints warm red once a single
  # heart remains (story/mission show hearts), with a soft pulse while feel
  # effects are allowed; a steady red under light mode / reduced motion. Pure

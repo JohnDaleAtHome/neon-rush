@@ -2972,6 +2972,9 @@ func apply_stats_data(data: Dictionary) -> bool:
   if row.mode == "story" and (row.get("level") is float or row.get("level") is int) and row.level >= 1 and row.level <= 6:
    clean.level = int(row.level)
    clean.outcome = str(row.get("outcome","attempt")).left(80)
+  elif row.mode != "story" and row.get("outcome") is String:
+   # Keep the same run-end reason after a local or browser-backup reload.
+   clean.outcome = row.outcome.left(160)
   history.append(clean)
  return true
 

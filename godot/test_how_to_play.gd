@@ -3,10 +3,10 @@ func _init():call_deferred("run")
 func run():
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
  var help=load("res://scripts/visuals/how_to_play.gd")
- assert(help.SECTIONS.size()==4)
+ assert(help.SECTIONS.size()==5)
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
- for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Swipe left / right","FIRE stays visible","not bridge pieces","current level again","not a restorable journey save","two hits"]:assert(required in text)
+ for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Swipe left / right","FIRE stays visible","250m and 10 treats","day streak","not bridge pieces","current level again","not a restorable journey save","two hits"]:assert(required in text)
  for paused in [false,true]:
   if paused:g.start_level();g.toggle_pause()
   var state=[g.level,g.pieces.duplicate(),g.options.duplicate(true),g.stats.duplicate(true),g.elapsed,g.running,g.paused]

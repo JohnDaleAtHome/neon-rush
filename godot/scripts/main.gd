@@ -3645,7 +3645,7 @@ func open_stats():
   recent.text = "RECENT RUNS\n"
   for entry in history.slice(0, 5):
    if not entry is Dictionary: continue
-   recent.text += "%s  %d pts / %dm / %d treats / %ds\n" % [display_mode(str(entry.get("mode",""))), int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), int(entry.get("seconds",0))]
+   recent.text += "%s  %d pts / %dm / %d treats / %s\n" % [display_mode(str(entry.get("mode",""))), int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0")]
   list.add_child(recent)
  var records = Label.new()
  records.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

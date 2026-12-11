@@ -1417,7 +1417,11 @@ func _process(dt):
    if speed >= m and speed_mark < m:
     speed_mark = m
     # W26 cycle 35: call out speed milestones - the ramp is silent otherwise.
-    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.2, 0), "FASTER!", Color("ffcf9f"))
+    if feel_allowed():
+     spawn_score_pop(player.position + Vector3(0, 1.2, 0), "FASTER!", Color("ffcf9f"))
+     # W26 cycle 65: wind rush on both sides sells the speed milestone.
+     spawn_whoosh(-1)
+     spawn_whoosh(1)
     break
   shield_time -= dt
   if shield_time <= 0:

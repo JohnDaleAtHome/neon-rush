@@ -1971,10 +1971,18 @@ func update_hud():
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(magnet_time / 3.0, 0.0, 1.0)
    chain_bar.color = Color("2e6f7e") if options.light else Color("9fe8ff")
-  else:
-   chain_bar.visible = running and not paused and chain > 0
+  elif chain > 0:
+   chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(chain_time / 4.0, 0.0, 1.0)
    chain_bar.color = Color("8a6a1a") if options.light else Color("ffe9a8")
+  else:
+   # W26 cycle 62: while no chain or magnet is live, the slot shows gold-goal
+   # progress in endless/chase - the bottleneck of 250m and 10 treats, so a
+   # glance says what is still missing. Hides once the goal is met.
+   chain_bar.visible = running and not paused and not run_goal
+   var goal_frac = minf(clampf(distance / 250.0, 0.0, 1.0), clampf(collected / 10.0, 0.0, 1.0))
+   chain_bar.size.x = 180.0 * goal_frac
+   chain_bar.color = Color("8a6a1a") if options.light else Color("ffd76a")
  # W26 cycle 12: low-hearts warning - the HUD tints warm red once a single
  # heart remains (story/mission show hearts), with a soft pulse while feel
  # effects are allowed; a steady red under light mode / reduced motion. Pure

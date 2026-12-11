@@ -81,7 +81,7 @@ func run():
    field_step(g)
   g._process(1.0/60)
   if g.pickup_feedback=="+20 RING CLEAR" and g.pickup_feedback_time>0.85: ring_clears+=1
- assert(not g.running and g.action.text=="RETRY RUN" and g.boss_hp<=0)
+ assert(not g.running and g.action.text=="RETRY MISSION" and g.boss_hp<=0)
  assert(telegraph_seen and max_window>=5)
  assert(g.hearts>0 and ring_clears>=2)
  g.stop_audio();g.queue_free();await process_frame

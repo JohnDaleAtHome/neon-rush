@@ -181,13 +181,13 @@ func run():
  # takes are printed as candidate unfair spots for the tuning doc.
  for s in range(3):
   assert(matrix.skilled.story[s].end=="NEW JOURNEY" and matrix.skilled.story[s].deaths==0)
-  assert(matrix.skilled.mission[s].end=="RETRY RUN")
+  assert(matrix.skilled.mission[s].end=="RETRY MISSION")
  # Imperfect profiles must still be able to finish the campaign; the exact
  # hit counts are data, not floors.
  for s in range(3):
   assert(matrix.delayed.story[s].end=="NEW JOURNEY")
   assert(matrix.erratic.story[s].end=="NEW JOURNEY")
-  assert(matrix.delayed.mission[s].end=="RETRY RUN")
-  assert(matrix.erratic.mission[s].end=="RETRY RUN")
+  assert(matrix.delayed.mission[s].end=="RETRY MISSION")
+  assert(matrix.erratic.mission[s].end=="RETRY MISSION")
  print("DIFFICULTY_MATRIX_TEST_PASS 3 profiles x 3 seeds x story+mission: all completions hold MEASURED")
  quit()

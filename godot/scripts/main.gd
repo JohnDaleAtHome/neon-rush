@@ -2900,7 +2900,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # screen (set up after show_beat, which cancels any older count).
  var count_up = feel_allowed() and int(score) > 0
  if count_up: beat_args[1] = 0
- var retry_label := "RETRY RUN"
+ # W26 cycle 160: the results retry button names its mode, matching RETRY
+ # CHECKPOINT / RETRY DAILY - mission and chase no longer read as a generic run.
+ var retry_label := "RETRY MISSION" if mode == "mission" else "RETRY CHASE" if mode == "chase" else "RETRY RUN"
  if mode == "daily": retry_label = "REPLAY DAILY" if str(stats.get("daily_last_date", "")) == daily_date() else "RETRY DAILY"
  show_beat(beat_title, format_run_result(beat_args), retry_label)
  if count_up:

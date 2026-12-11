@@ -109,7 +109,7 @@ func run():
    field_step(g)
   g._process(1.0/60)
  print("MISSION_END running=",g.running," action=",g.action.text," hearts=",g.hearts," steps=",msteps," rings=",ring_heights)
- assert(not g.running and g.action.text=="RETRY RUN" and g.hearts>0)
+ assert(not g.running and g.action.text=="RETRY MISSION" and g.hearts>0)
  assert(ring_heights.size()>=2)
  var mission_min=99.0
  for h in ring_heights:

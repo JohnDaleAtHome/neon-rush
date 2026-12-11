@@ -105,7 +105,7 @@ func run():
  assert(g.finale and g.running)
  for t in range(400):g._process(1.0/60)
  assert(not g.finale and not g.running)
- assert(g.action.text=="RETRY RUN")
+ assert(g.action.text=="RETRY MISSION")
  g.stop_audio();g.queue_free();await process_frame
  print("STAR_STORM_TEST_PASS spawner/entry/visual/catch/miss/harmless/pause/reunion/mission SYNTHETIC")
  quit()

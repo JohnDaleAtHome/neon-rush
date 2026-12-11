@@ -144,7 +144,7 @@ func run():
    mhits+=mlast-g.hearts
    mlast=g.hearts
  print("BASELINE_DATA mission steps=%d hits=%d hearts_left=%d end=%s" % [msteps,mhits,g.hearts,g.action.text])
- assert(not g.running and g.action.text=="RETRY RUN" and g.hearts>0)
+ assert(not g.running and g.action.text=="RETRY MISSION" and g.hearts>0)
  g.stop_audio();g.queue_free();await process_frame
  print("DIFFICULTY_DATA_TEST_PASS story zero-death completion + per-level data, mission completion + data MEASURED")
  quit()

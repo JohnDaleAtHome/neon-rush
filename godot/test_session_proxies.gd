@@ -112,7 +112,7 @@ func run():
    while steps < max_steps:
     steps+=1
     if not g.running:
-     if g.action.text in ["NEW JOURNEY","RETRY RUN"]: break
+     if g.action.text in ["NEW JOURNEY","RETRY RUN","RETRY MISSION","RETRY CHASE"]: break
      if g.pending_advance: g.on_action()
      else:
       deaths+=1
@@ -145,7 +145,7 @@ func run():
     for p in d.conflict_kinds: conf+=d.conflict_kinds[p]
     print("PROXY %s seed=%d %s spawns=%d kinds=[%s] entropy=%.2f threat=%.2f min_window=%.2fs mean_window=%.2fs conflicts=%d %s nocue=%d min_hearts=%d" % [mode,s,key,d.spawns,", ".join(kinds),H,tfr,d.min_window,mean_window,conf,str(d.conflict_kinds),d.no_cue,d.min_hearts])
    print("PROXY %s seed=%d end=%s steps=%d" % [mode,s,g.action.text,steps])
-   assert(g.action.text=="NEW JOURNEY" if mode=="story" else "RETRY RUN","completion: unexpected end "+g.action.text)
+   assert(g.action.text=="NEW JOURNEY" if mode=="story" else g.action.text in ["RETRY RUN","RETRY MISSION","RETRY CHASE"],"completion: unexpected end "+g.action.text)
    assert(steps<max_steps,"completion: hit step cap "+str(steps))
    for key in L:
     var d=L[key]

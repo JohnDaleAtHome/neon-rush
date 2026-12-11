@@ -1058,6 +1058,10 @@ func hurt(side := 0.0):
    sound("bell")
   # W26 cycle 108: a chase ending on three hits read as a generic journey
   # end - name the mode and teach the hit-shadow coupling it runs on.
+  # W26 cycle 115: a mission ending on three hits got the generic journey
+  # line - name the mode and teach the shield rhythm like story (c109) and
+  # chase (c108) already do.
+  elif mode == "mission": finish_run("Three hits ended the mission. Dodge while the shield is closed; fire when it glows green.")
   else: finish_run("Three hits ended the chase. Each hit also pulled the shadow closer." if mode == "chase" else "Three hits ended this journey. Try a new route.")
 
 # W19 comfort: one palette source for hazard bodies and their action-word

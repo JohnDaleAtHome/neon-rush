@@ -181,6 +181,8 @@ var beat_countup_t = 0.0
 var beat_countup_title = ""
 var beat_countup_fmt = ""
 var beat_countup_args = []
+var beat_countup_dist_target = 0
+var beat_countup_treats_target = 0
 # W26 cycle 88: run-start fade - the world fades in over ~0.35s instead of
 # popping in (feel-gated; dedicated overlay so the shared dimmer is untouched).
 var run_fade: ColorRect = null
@@ -1530,7 +1532,12 @@ func _process(dt):
  if beat_countup_target >= 0:
   beat_countup_t += dt
   var count_frac = clampf(beat_countup_t / 1.0, 0.0, 1.0)
-  beat_countup_args[1] = int(round(beat_countup_target * (1.0 - (1.0 - count_frac) * (1.0 - count_frac))))
+  var count_ease = 1.0 - (1.0 - count_frac) * (1.0 - count_frac)
+  beat_countup_args[1] = int(round(beat_countup_target * count_ease))
+  # W26 cycle 98: distance and treats tick up alongside the points
+  # instead of sitting at their final values during the count.
+  beat_countup_args[2] = int(round(beat_countup_dist_target * count_ease))
+  beat_countup_args[3] = int(round(beat_countup_treats_target * count_ease))
   message.text = beat_countup_title + "\n\n" + (beat_countup_fmt % beat_countup_args)
   if count_frac >= 1.0: beat_countup_target = -1
  if not running or paused: return
@@ -2741,6 +2748,8 @@ func finish_run(reason: String):
  if count_up:
   beat_countup_target = int(score)
   beat_countup_t = 0.0
+  beat_countup_dist_target = int(distance)
+  beat_countup_treats_target = collected
   beat_countup_title = beat_title
   beat_countup_fmt = beat_fmt
   beat_countup_args = [reason, 0, int(distance), collected, int(elapsed), int(record.best), " (NEW BEST)" if is_new_best else "", score_breakdown()]

@@ -148,6 +148,8 @@ var early_bee_done = false
 # nowhere else) never opens L4 - the first wave is always a familiar hazard.
 var l4_first_wave_done = false
 var hearts = 3
+var near_miss_streak = 0
+var near_miss_last = -99.0
 var dew = 0
 var level = 0
 var pieces: Array = []
@@ -860,6 +862,8 @@ func start_level():
  mission_time = 0
  spawn_time = 1.5
  hearts = 3
+ near_miss_streak = 0
+ near_miss_last = -99.0
  dew = 0
  height = 0
  velocity = 0
@@ -1004,6 +1008,8 @@ func hurt(side := 0.0):
   finish_run({"beam": "Slide under blue arches.", "low": "Jump low blocks.", "tall": "Dodge tall blocks.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks."))
   return
  hearts -= 1
+ near_miss_streak = 0
+ near_miss_last = -99.0
  guard = 1.2
  # W26 cycle 56: name the cost - a heart lost reads as a red pop, not only a
  # quieter HUD number three lines up.
@@ -2018,7 +2024,11 @@ func _process(dt):
     if item.get_meta("near_seen",false) and dx >= 1.0 and height < 0.65 and guard <= 0:
      score += 15
      risk_bonus += 15
-     pickup_feedback = "+15 NEAR MISS"
+     # W26 cycle 97: consecutive close calls escalate the callout (text
+     # only - the +15 stays the same). 4s without one, or a hit, resets it.
+     near_miss_streak = near_miss_streak + 1 if elapsed - near_miss_last < 4.0 else 1
+     near_miss_last = elapsed
+     pickup_feedback = "+15 NEAR MISS" if near_miss_streak < 2 else "+15 NEAR MISS x%d" % near_miss_streak
      if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+15", Color("9fd8ff")); spawn_whoosh(signf(item.position.x - player.position.x))
      pickup_feedback_time = 0.9
   if kind == "low" and absf(item.position.z) < 1.1 and height > 0.65 and absf(item.position.x - player.position.x) < 1.0:

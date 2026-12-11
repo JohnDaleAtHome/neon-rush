@@ -756,6 +756,7 @@ func show_beat(title: String, words: String, label: String, illustrated_menu: bo
  stop_audio()
  status_label.text = ""
  progress_label.text = ""
+ story_back.hide()
  status_back.hide()
  if chain_bar != null: chain_bar.hide()
  menu_button.hide()
@@ -4077,6 +4078,15 @@ func adapt_layout():
  message.add_theme_font_size_override("font_size",15 if compact else 16)
  progress_label.position.y = 155 if compact else 200
  message.position.x = (size.x-354)/2
+ var art_card := (is_instance_valid(opening_card) and opening_card.visible) or (is_instance_valid(reunion_card) and reunion_card.visible)
+ if not compact and not running and panel.visible and not pending_advance and mode_select.visible and not art_card:
+  # Fit the portrait results backing to its full text instead of the last run hint.
+  var font_size := message.get_theme_font_size("font_size")
+  var text_height := message.get_theme_default_font().get_height(font_size) * message.get_line_count()
+  var spacing := message.get_theme_constant("line_spacing") * maxi(0, message.get_line_count() - 1)
+  story_back.position = message.position - Vector2(4, 4)
+  story_back.size = Vector2(message.size.x + 8.0, minf(text_height + spacing + 8.0, panel.position.y - story_back.position.y - 8.0))
+  story_back.show()
  if is_instance_valid(opening_card): opening_card.arrange(self)
  pause_button.position.x = size.x-104
  status_label.position.x = (size.x-350)/2

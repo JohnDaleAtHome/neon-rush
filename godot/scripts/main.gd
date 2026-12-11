@@ -1652,7 +1652,7 @@ func _process(dt):
   if prev_daily != daily_date():
    stats["daily_streak"] = int(stats.get("daily_streak", 0)) + 1 if prev_daily == date_days_ago(1) else 1
   stats["daily_last_date"] = daily_date()
-  finish_run("Daily ritual cleared - a new seeded run arrives tomorrow")
+  finish_run("A new seeded run arrives tomorrow", "DAILY RITUAL CLEARED", "Daily ritual cleared - a new seeded run arrives tomorrow")
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).
   if feel_allowed(): flash_gold_beat()
@@ -2819,8 +2819,8 @@ func record_endless_attempt(outcome := ""):
  history = history.slice(0,20)
  save_stats()
 
-func finish_run(reason: String):
- record_endless_attempt(reason)
+func finish_run(reason: String, title_override: String = "", history_outcome: String = ""):
+ record_endless_attempt(reason if history_outcome.is_empty() else history_outcome)
  var record: Dictionary = stats.get(mode,{"best":0})
  var is_new_best = run_best_at_start > 0 and int(score) > run_best_at_start
  # W26 cycle 103: a run that lands just short of the best read the same flat
@@ -2833,6 +2833,7 @@ func finish_run(reason: String):
  if not is_new_best and run_best_at_start > 0 and int(score) < run_best_at_start and int(score) >= int(run_best_at_start * 0.9):
   best_suffix = " - only %d pts short!" % [run_best_at_start - int(score)]
  var beat_title = "MISSION COMPLETE" if mode == "mission" and boss_hp <= 0 else "RUN COMPLETE"
+ if not title_override.is_empty(): beat_title = title_override
  var beat_fmt = "%s\n%d points / %dm / %d treats / %ds\nBest %d%s\n%s"
  var beat_args = [reason, int(score), int(distance), collected, int(elapsed), int(record.best), best_suffix, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat

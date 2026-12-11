@@ -165,6 +165,14 @@ var hurt_flash: ColorRect = null
 # W26 cycle 69: beat cards ease in - a short fade softens the hard cut from
 # run to story card (skipped under light mode / reduced motion).
 var beat_fade_t = 1.0
+# W26 cycle 84: run-complete score count-up - the points line ticks up from
+# zero to the final score over ~1s with an ease-out (feel-gated; the final
+# value shows instantly under reduced motion/light mode or for a 0 score).
+var beat_countup_target = -1
+var beat_countup_t = 0.0
+var beat_countup_title = ""
+var beat_countup_fmt = ""
+var beat_countup_args = []
 # W26 cycle 70: UI clock for menu-space animation (elapsed only ticks while
 # running, so button pulses need their own time).
 var ui_clock = 0.0
@@ -703,6 +711,7 @@ func return_menu():
  pause_button.hide()
 
 func show_beat(title: String, words: String, label: String, illustrated_menu: bool = false):
+ beat_countup_target = -1
  if is_instance_valid(opening_card): opening_card.visible = illustrated_menu
  if is_instance_valid(reunion_card): reunion_card.hide()
  message.show()
@@ -1473,6 +1482,12 @@ func _process(dt):
  if beat_fade_t < 1.0:
   beat_fade_t = minf(1.0, beat_fade_t + dt / 0.3)
   if is_instance_valid(panel): panel.modulate.a = 1.0 - (1.0 - beat_fade_t) * (1.0 - beat_fade_t)
+ if beat_countup_target >= 0:
+  beat_countup_t += dt
+  var count_frac = clampf(beat_countup_t / 1.0, 0.0, 1.0)
+  beat_countup_args[1] = int(round(beat_countup_target * (1.0 - (1.0 - count_frac) * (1.0 - count_frac))))
+  message.text = beat_countup_title + "\n\n" + (beat_countup_fmt % beat_countup_args)
+  if count_frac >= 1.0: beat_countup_target = -1
  if not running or paused: return
  elapsed += dt
  if story_line_time > 0: story_line_time -= dt
@@ -2628,7 +2643,20 @@ func finish_run(reason: String):
  record_endless_attempt()
  var record: Dictionary = stats.get(mode,{"best":0})
  var is_new_best = run_best_at_start > 0 and int(score) > run_best_at_start
- show_beat("MISSION COMPLETE" if mode == "mission" and boss_hp <= 0 else "RUN COMPLETE", "%s\n%d points / %dm / %d treats / %ds\nBest %d%s\n%s" % [reason, int(score), int(distance), collected, int(elapsed), int(record.best), " (NEW BEST)" if is_new_best else "",score_breakdown()], "RETRY RUN")
+ var beat_title = "MISSION COMPLETE" if mode == "mission" and boss_hp <= 0 else "RUN COMPLETE"
+ var beat_fmt = "%s\n%d points / %dm / %d treats / %ds\nBest %d%s\n%s"
+ var beat_args = [reason, int(score), int(distance), collected, int(elapsed), int(record.best), " (NEW BEST)" if is_new_best else "", score_breakdown()]
+ # W26 cycle 84: the points number counts up to the final score on the beat
+ # screen (set up after show_beat, which cancels any older count).
+ var count_up = feel_allowed() and int(score) > 0
+ if count_up: beat_args[1] = 0
+ show_beat(beat_title, beat_fmt % beat_args, "RETRY RUN")
+ if count_up:
+  beat_countup_target = int(score)
+  beat_countup_t = 0.0
+  beat_countup_title = beat_title
+  beat_countup_fmt = beat_fmt
+  beat_countup_args = [reason, 0, int(distance), collected, int(elapsed), int(record.best), " (NEW BEST)" if is_new_best else "", score_breakdown()]
  # W26 cycle 58: a run that ends on a new best gets a gold flash over the
  # beat screen (overlay reads through the dimmer, unlike world bursts).
  if is_new_best and feel_allowed():

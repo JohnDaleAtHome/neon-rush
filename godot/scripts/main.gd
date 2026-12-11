@@ -640,6 +640,9 @@ func _unhandled_key_input(event):
   KEY_M: toggle_sound()
   KEY_P, KEY_ESCAPE: toggle_pause()
 
+func mission_wake_seconds() -> int:
+ return maxi(1, int(ceil(18.0 - mission_time)))
+
 func toggle_pause():
  if not running: return
  paused = not paused
@@ -667,7 +670,10 @@ func toggle_pause():
   if mode == "story":
    message.text = "PAUSED - your run is frozen.\nGuardian %d / %d - Hearts %d" % [boss_hp, guardian_max_hp(), hearts] if level == 5 else "PAUSED - your run is frozen.\nLevel %d / 6: %s\nHearts %d  /  Bridge %d of 5  /  Dew %d" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), dew]
   elif mode == "mission":
-   message.text = "PAUSED - your run is frozen.\nGuardian %d / %d - Hearts %d" % [boss_hp, guardian_max_hp(), hearts] if mission_phase == 2 else "PAUSED - your run is frozen.\nPhase %d / 3 - Hearts %d - Mochi %d / 6" % [mission_phase + 1, hearts, mission_cores]
+   if mission_phase == 1:
+    message.text = "PAUSED - your run is frozen.\nGuardian wakes in %ds  /  Hearts %d" % [mission_wake_seconds(), hearts]
+   else:
+    message.text = "PAUSED - your run is frozen.\nGuardian %d / %d - Hearts %d" % [boss_hp, guardian_max_hp(), hearts] if mission_phase == 2 else "PAUSED - your run is frozen.\nPhase %d / 3 - Hearts %d - Mochi %d / 6" % [mission_phase + 1, hearts, mission_cores]
   elif mode == "daily":
    message.text = "PAUSED - your run is frozen.\nDaily Ritual: %d / %dm\n%d pts - %d treats" % [mini(DAILY_GOAL, int(distance)), DAILY_GOAL, int(score), collected]
   elif mode == "chase":
@@ -2469,7 +2475,7 @@ func update_hud():
   # W26 cycle 107: the first two mission phases showed an unlabeled
   # purple bar only - name what it is filling toward. The 18s literal
   # mirrors the phase-2 trigger above; display only, not a tuning change.
-  progress_label.text = "GATHER MOCHI: %d / 6" % mission_cores if mission_phase == 0 else "THE GUARDIAN WAKES IN %ds" % maxi(1, int(ceil(18.0 - mission_time)))
+  progress_label.text = "GATHER MOCHI: %d / 6" % mission_cores if mission_phase == 0 else "THE GUARDIAN WAKES IN %ds" % mission_wake_seconds()
  elif mode == "mission" and running and mission_phase == 2:
   progress_label.text = "CATCH THE STARLIGHT: %d" % finale_stars if finale else "RING COMING - READY TO JUMP" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
  elif running and mode == "daily":

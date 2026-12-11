@@ -4077,6 +4077,8 @@ func adapt_layout():
  var size = get_viewport().get_visible_rect().size
  if not is_instance_valid(panel): return
  var compact = size.y < 650
+ # On a short screen the live HUD can sit under the centered pause summary.
+ if running: hud.visible = not (compact and paused)
  layout_moons(size)
  panel.position = Vector2((size.x-340)/2,size.y-90 if pending_advance else 155 if compact else 365)
  layout_encounter(size)

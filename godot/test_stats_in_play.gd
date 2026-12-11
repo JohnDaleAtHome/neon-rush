@@ -44,11 +44,27 @@ func run():
  g.check_new_best()
  assert(not g.new_best_announced, "first-ever run does not flash")
 
- # 2. HUD best line carries score and distance bests
- g.stats["daily"] = {"best": 1240, "distance": 380, "treats": 0, "seconds": 0, "runs": 3}
- g.mode = "daily"
+ # 2. The standard HUD best line carries score and distance bests.
+ g.stats["easy"] = {"best": 1240, "distance": 380, "treats": 0, "seconds": 0, "runs": 3}
+ g.mode = "easy"
  g.update_hud()
  assert(g.hud.text.contains("Best 1240 - 380m"), "HUD shows score and distance best: %s" % g.hud.text.replace("\n", " | "))
+ # Daily uses today's goal, never an all-time best from a different seed.
+ g.mode = "daily"
+ g.stats["daily_last_date"] = g.date_days_ago(1)
+ g.update_hud()
+ assert(g.hud.text.contains("Goal: reach 300m"), "yesterday's clear does not count today")
+ g.stats["daily_last_date"] = g.daily_date()
+ g.update_hud()
+ assert(g.hud.text.contains("Cleared today"), "today's clear remains visible on replay")
+ g.start_level()
+ g.distance = 280.2
+ g.finish_run("OUT OF HEARTS")
+ assert(g.message.text.contains("20m short of the ritual goal"), "Daily result shows the remaining distance")
+ g.start_level()
+ g.distance = 300.2
+ g.finish_run("A new seeded run arrives tomorrow", "DAILY RITUAL CLEARED")
+ assert(g.message.text.contains("Ritual goal reached: 300m"), "Daily clear result confirms the goal")
 
  # 3. completion beat marks a new record only when the run set it
  g.stats["easy"] = {"best": 100, "distance": 0, "treats": 0, "seconds": 0, "runs": 1}

@@ -2841,9 +2841,16 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   best_suffix = " - only %d pts short!" % [run_best_at_start - int(score)]
  var beat_title = "MISSION COMPLETE" if mode == "mission" and boss_hp <= 0 else "RUN COMPLETE"
  if not title_override.is_empty(): beat_title = title_override
- var beat_fmt = "%s\n%d points / %dm / %d treats / %s\nBest %d%s\n%s"
+ var result_note := "Best %d%s" % [int(record.best), best_suffix]
+ if mode == "daily":
+  var remaining := DAILY_GOAL - int(distance)
+  if not title_override.is_empty():
+   result_note = "Ritual goal reached: %dm" % DAILY_GOAL
+  else:
+   result_note = "%dm short of the ritual goal" % remaining if remaining > 0 else "Ritual not cleared"
+ var beat_fmt = "%s\n%d points / %dm / %d treats / %s\n%s\n%s"
  var duration := fmt_playtime(int(elapsed))
- var beat_args = [reason, int(score), int(distance), collected, duration, int(record.best), best_suffix, score_breakdown()]
+ var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat
  # screen (set up after show_beat, which cancels any older count).
  var count_up = feel_allowed() and int(score) > 0
@@ -2856,7 +2863,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   beat_countup_treats_target = collected
   beat_countup_title = beat_title
   beat_countup_fmt = beat_fmt
-  beat_countup_args = [reason, 0, int(distance), collected, duration, int(record.best), best_suffix, score_breakdown()]
+  beat_countup_args = [reason, 0, int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 58: a run that ends on a new best gets a gold flash over the
  # beat screen (overlay reads through the dimmer, unlike world bursts).
  if is_new_best and feel_allowed(): flash_gold_beat()

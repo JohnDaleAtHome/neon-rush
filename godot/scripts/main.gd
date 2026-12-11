@@ -3696,7 +3696,8 @@ func shown_average(rows: Array) -> String:
  var sums = {"score":0.0,"distance":0.0,"treats":0.0,"seconds":0.0}
  for row in rows:
   for metric in sums: sums[metric] += float(row.get(metric,0))
- return "Shown average (%d runs):\n%d pts / %dm / %.1f treats / %ds\n\n" % [rows.size(),roundi(sums.score/rows.size()),roundi(sums.distance/rows.size()),sums.treats/rows.size(),roundi(sums.seconds/rows.size())]
+ # W26 cycle 118: "Shown average (1 runs)" - plural agreement in the stats popup.
+ return "Shown average (%d %s):\n%d pts / %dm / %.1f treats / %ds\n\n" % [rows.size(),"run" if rows.size() == 1 else "runs",roundi(sums.score/rows.size()),roundi(sums.distance/rows.size()),sums.treats/rows.size(),roundi(sums.seconds/rows.size())]
 
 func display_mode(key: String) -> String:
  return {"easy":"CHILL","normal":"CLASSIC","hard":"RUSH","story":"STORY","mission":"MISSION","chase":"CHASE"}.get(key,key.to_upper())

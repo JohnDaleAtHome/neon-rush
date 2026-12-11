@@ -574,6 +574,9 @@ func _ready():
  import_totals_once()
  restore_selected_mode()
  load_checkpoint()
+ # W26 cycle 158: _ready refreshed the picker before the journey checkpoint
+ # loaded - refresh again so launch shows the resume level too.
+ refresh_mode_bests()
  apply_options()
  apply_world(level if mode == "story" else -1)
  show_beat("Mochi and the Moon Bridge", NeonHudTheme.INTRO_WORDS, "BEGIN / RESUME JOURNEY" if mode == "story" else "START " + display_mode(mode), true)
@@ -2569,6 +2572,9 @@ func update_hud():
 func save_checkpoint():
  browser_backup("journey",{"level":level,"pieces":pieces})
  if not save_file_text("user://journey.json",JSON.stringify({"level":level,"pieces":pieces})): set_storage_warning()
+ # W26 cycle 158: the picker names the saved resume point - refresh on every
+ # checkpoint write (level advance, journey reset, reunion) so it never lags.
+ refresh_mode_bests()
 
 func load_checkpoint():
  var saved = browser_restore("journey")
@@ -2972,6 +2978,12 @@ func refresh_mode_bests():
   var rec = stats.get(mode_names[i], {})
   var best = int(rec.get("best", 0)) if rec is Dictionary else 0
   var label = base[i] if best <= 0 else "%s - best %d" % [base[i], best]
+  # W26 cycle 158: a journey in progress resumes at its checkpoint - name
+  # that moon on the picker instead of a story best score. Display only.
+  if mode_names[i] == "story" and level > 0 and level <= 5:
+   # Keep it short: the picker panel grows with the item text and long
+   # labels pushed the whole menu off a 390px portrait screen.
+   label = "STORY - Lv %d/6 %s" % [level + 1, LEVEL_NAMES[level]]
   # W26 cycle 89: name today's state - the picker says when the daily ritual
   # is already done, not only the mode's record.
   if mode_names[i] == "daily":

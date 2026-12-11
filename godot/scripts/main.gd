@@ -2337,7 +2337,13 @@ func update_hud():
  elif mode == "mission":
   hud.text = "MISSION  %d / 3\nHearts %d  Mochi %d / 6\nTime %ds" % [mission_phase + 1, hearts, mission_cores, int(elapsed)]
  else:
-  hud.text = "%s  %d pts\n%d m  %d treats  %ds\nBest %d - %dm" % [display_mode(mode), int(score), int(distance), collected, int(elapsed), int(stats.get(mode, {}).get("best", 0)), int(stats.get(mode, {}).get("distance", 0))]
+  # W26 cycle 113: a first-ever endless run showed "Best 0 - 0m" - an empty
+  # record, not a goal. Name the first run instead; recorded runs keep the
+  # best line. Display only.
+  var best_pts = int(stats.get(mode, {}).get("best", 0))
+  var best_m = int(stats.get(mode, {}).get("distance", 0))
+  var best_line = "Best %d - %dm" % [best_pts, best_m] if best_pts > 0 or best_m > 0 else "First run - set a record!"
+  hud.text = "%s  %d pts\n%d m  %d treats  %ds\n%s" % [display_mode(mode), int(score), int(distance), collected, int(elapsed), best_line]
  if mode == "chase" or (mode == "story" and level == 4): hud.text += "\nShadow %.1fm%s" % [shadow_gap, " - TOO CLOSE!" if shadow_gap < 6.0 and running else ""]
  # W26 cycle 90: chase costs hearts on hits but never showed the count - the
  # story HUD has always named them, chase now does too (display only).

@@ -2759,9 +2759,14 @@ func finish_run(reason: String):
  record_endless_attempt()
  var record: Dictionary = stats.get(mode,{"best":0})
  var is_new_best = run_best_at_start > 0 and int(score) > run_best_at_start
+ # W26 cycle 103: a run that lands just short of the best read the same flat
+ # "Best N" as any other - name how close it came (within 10%).
+ var best_suffix = " (NEW BEST)" if is_new_best else ""
+ if not is_new_best and run_best_at_start > 0 and int(score) < run_best_at_start and int(score) >= int(run_best_at_start * 0.9):
+  best_suffix = " - only %d pts short!" % [run_best_at_start - int(score)]
  var beat_title = "MISSION COMPLETE" if mode == "mission" and boss_hp <= 0 else "RUN COMPLETE"
  var beat_fmt = "%s\n%d points / %dm / %d treats / %ds\nBest %d%s\n%s"
- var beat_args = [reason, int(score), int(distance), collected, int(elapsed), int(record.best), " (NEW BEST)" if is_new_best else "", score_breakdown()]
+ var beat_args = [reason, int(score), int(distance), collected, int(elapsed), int(record.best), best_suffix, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat
  # screen (set up after show_beat, which cancels any older count).
  var count_up = feel_allowed() and int(score) > 0
@@ -2774,7 +2779,7 @@ func finish_run(reason: String):
   beat_countup_treats_target = collected
   beat_countup_title = beat_title
   beat_countup_fmt = beat_fmt
-  beat_countup_args = [reason, 0, int(distance), collected, int(elapsed), int(record.best), " (NEW BEST)" if is_new_best else "", score_breakdown()]
+  beat_countup_args = [reason, 0, int(distance), collected, int(elapsed), int(record.best), best_suffix, score_breakdown()]
  # W26 cycle 58: a run that ends on a new best gets a gold flash over the
  # beat screen (overlay reads through the dimmer, unlike world bursts).
  if is_new_best and feel_allowed(): flash_gold_beat()

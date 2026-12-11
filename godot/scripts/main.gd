@@ -958,7 +958,11 @@ func hurt(side := 0.0):
  if shield:
   shield = false
   guard = 0.8
-  status_label.text = "SHIELD SAVED YOU"
+  # W26 cycle 95: route the save message through pickup_feedback - a direct
+  # status_label write was recomputed by update_hud within a frame, so the
+  # save text never actually displayed.
+  pickup_feedback = "SHIELD SAVED YOU"
+  pickup_feedback_time = 1.2
   # W26 cycle 25: a save reads green, not hit-red - the red burst and red
   # flash below now fire only when the hit actually costs a heart / ends a
   # run.

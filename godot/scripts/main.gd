@@ -3678,6 +3678,7 @@ func open_stats():
  limit.text = "Show 20 runs (otherwise 5)"
  list.add_child(limit)
  var history_label = Label.new()
+ history_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  history_label.add_theme_font_size_override("font_size",14)
  list.add_child(history_label)
  var refresh = func():

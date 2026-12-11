@@ -782,6 +782,9 @@ func start_level():
  mode_select.select(mode_names.find(mode))
  reset_discard_prompt()
  campaign_run_recorded = false
+ # W26 cycle 85: RETRY hit during the score count-up (c84) must cancel it,
+ # or it keeps overwriting message.text into the fresh run.
+ beat_countup_target = -1
  if mode == "daily": rng.seed = daily_seed()
  clear_encounter()
  for item in entities: item.queue_free()
@@ -3422,6 +3425,17 @@ func open_stats():
  totals_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  totals_label.text = "%s\n%d recorded attempts / %dm / %d treats\n%d seconds tracked by engine" % [totals_scope,totals.runs,totals.distance,totals.treats,totals.seconds]
  list.add_child(totals_label)
+ # W26 cycle 85: recent-run history - the last 5 recorded attempts up top,
+ # so the popup shows how runs are trending, not only lifetime records.
+ if not history.is_empty():
+  var recent = Label.new()
+  recent.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+  recent.add_theme_font_size_override("font_size",15)
+  recent.text = "RECENT RUNS\n"
+  for entry in history.slice(0, 5):
+   if not entry is Dictionary: continue
+   recent.text += "%s  %d pts / %dm / %d treats / %ds\n" % [display_mode(str(entry.get("mode",""))), int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), int(entry.get("seconds",0))]
+  list.add_child(recent)
  var records = Label.new()
  records.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  records.text = "Independent records, not one attempt.\nStory counts level attempts, not full journeys.\n\n"

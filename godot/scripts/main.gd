@@ -677,7 +677,8 @@ func toggle_pause():
   elif mode == "daily":
    message.text = "PAUSED - your run is frozen.\nDaily Ritual: %d / %dm\n%d pts - %d treats" % [mini(DAILY_GOAL, int(distance)), DAILY_GOAL, int(score), collected]
   elif mode == "chase":
-   message.text = "PAUSED - your run is frozen.\n%d pts - %dm - %d treats - Hearts %d - Shadow %.1fm" % [int(score), int(distance), collected, hearts, shadow_gap]
+   var shadow_text := "Shadow %.1fm%s" % [shadow_gap, " (too close!)" if shadow_gap < 6.0 else " behind"]
+   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%d pts - %dm - %d treats" % [shadow_text, hearts, int(score), int(distance), collected]
   else:
    message.text = "PAUSED - your run is frozen.\n%d pts - %dm - %d treats" % [int(score), int(distance), collected]
  else:

@@ -1954,6 +1954,13 @@ func update_hud():
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(story_frac, 0.0, 1.0)
    chain_bar.color = Color("2e7e4a") if options.light else Color("9fffc8")
+  elif mode == "mission":
+   # W26 cycle 60: mission bar - mochi gathered in P0, the survive timer in
+   # P1 (P2 uses the red boss HP bar above). Purple, the mochi tint.
+   var mission_frac = mission_cores / 6.0 if mission_phase == 0 else clampf(mission_time / 18.0, 0.0, 1.0)
+   chain_bar.visible = running and not paused
+   chain_bar.size.x = 180.0 * clampf(mission_frac, 0.0, 1.0)
+   chain_bar.color = Color("6a5a8a") if options.light else Color("d5a8ff")
   elif magnet_time > 0:
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(magnet_time / 3.0, 0.0, 1.0)

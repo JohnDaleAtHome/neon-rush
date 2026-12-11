@@ -3545,14 +3545,21 @@ func open_settings():
  NeonHudTheme.style_popup(list)
 
 func mode_records_text(key: String, record: Dictionary) -> String:
- return "%s\nBest score: %d pts\nLongest distance: %dm\nMost treats: %d\nLongest time: %ds\nRecorded %s: %d" % [display_mode(key),int(record.get("best",0)),int(record.get("distance",0)),int(record.get("treats",0)),int(record.get("seconds",0)),"level attempts" if key == "story" else "attempts",int(record.get("runs",0))]
+ return "%s\nBest score: %d pts\nLongest distance: %dm\nMost treats: %d\nLongest time: %s\nRecorded %s: %d" % [display_mode(key),int(record.get("best",0)),int(record.get("distance",0)),int(record.get("treats",0)),fmt_playtime(int(record.get("seconds",0))),"level attempts" if key == "story" else "attempts",int(record.get("runs",0))]
+
+# W26 cycle 104: tracked playtime read as raw seconds ("152340 seconds")
+# - format it as h/m so the totals line stays readable as it grows.
+func fmt_playtime(sec: int) -> String:
+ if sec < 60: return "%ds" % sec
+ if sec < 3600: return "%dm %02ds" % [sec / 60, sec % 60]
+ return "%dh %02dm" % [sec / 3600, (sec % 3600) / 60]
 
 func open_stats():
  var list = popup_frame("THIS BROWSER STATS")
  storage_warning_label(list)
  var totals_label = Label.new()
  totals_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
- totals_label.text = "%s\n%d recorded attempts / %dm / %d treats\n%d seconds tracked by engine" % [totals_scope,totals.runs,totals.distance,totals.treats,totals.seconds]
+ totals_label.text = "%s\n%d recorded attempts / %dm / %d treats\n%s of play tracked by engine" % [totals_scope,totals.runs,totals.distance,totals.treats,fmt_playtime(totals.seconds)]
  list.add_child(totals_label)
  # W26 cycle 85: recent-run history - the last 5 recorded attempts up top,
  # so the popup shows how runs are trending, not only lifetime records.

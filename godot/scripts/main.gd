@@ -2233,6 +2233,9 @@ func update_hud():
  else:
   hud.text = "%s  %d pts\n%d m  %d treats  %ds\nBest %d - %dm" % [display_mode(mode), int(score), int(distance), collected, int(elapsed), int(stats.get(mode, {}).get("best", 0)), int(stats.get(mode, {}).get("distance", 0))]
  if mode == "chase" or (mode == "story" and level == 4): hud.text += "\nShadow %.1fm%s" % [shadow_gap, " - TOO CLOSE!" if shadow_gap < 6.0 and running else ""]
+ # W26 cycle 90: chase costs hearts on hits but never showed the count - the
+ # story HUD has always named them, chase now does too (display only).
+ if mode == "chase": hud.text += "  -  %d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"]
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).
  if (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2): hud.text += "\nGuardian %d / %d" % [boss_hp,guardian_max_hp()]

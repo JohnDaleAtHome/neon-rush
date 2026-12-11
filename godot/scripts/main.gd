@@ -643,6 +643,9 @@ func _unhandled_key_input(event):
 func mission_wake_seconds() -> int:
  return maxi(1, int(ceil(18.0 - mission_time)))
 
+func pause_shadow_text() -> String:
+ return "Shadow %.1fm%s" % [shadow_gap, " (too close!)" if shadow_gap < 6.0 else " behind"]
+
 func toggle_pause():
  if not running: return
  paused = not paused
@@ -667,7 +670,9 @@ func toggle_pause():
   # story/mission/chase now name their own run state (display only).
   # W26 cycle 116: pausing mid-guardian-fight showed dew/mochi - irrelevant
   # during the boss; the fight's state is guardian HP and hearts.
-  if mode == "story":
+  if mode == "story" and level == 4:
+   message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_shadow_text(), hearts]
+  elif mode == "story":
    message.text = "PAUSED - your run is frozen.\nGuardian %d / %d - Hearts %d" % [boss_hp, guardian_max_hp(), hearts] if level == 5 else "PAUSED - your run is frozen.\nLevel %d / 6: %s\nHearts %d  /  Bridge %d of 5  /  Dew %d" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), dew]
   elif mode == "mission":
    if mission_phase == 1:
@@ -677,8 +682,7 @@ func toggle_pause():
   elif mode == "daily":
    message.text = "PAUSED - your run is frozen.\nDaily Ritual: %d / %dm\n%d pts - %d treats" % [mini(DAILY_GOAL, int(distance)), DAILY_GOAL, int(score), collected]
   elif mode == "chase":
-   var shadow_text := "Shadow %.1fm%s" % [shadow_gap, " (too close!)" if shadow_gap < 6.0 else " behind"]
-   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%d pts - %dm - %d treats" % [shadow_text, hearts, int(score), int(distance), collected]
+   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%d pts - %dm - %d treats" % [pause_shadow_text(), hearts, int(score), int(distance), collected]
   else:
    message.text = "PAUSED - your run is frozen.\n%d pts - %dm - %d treats" % [int(score), int(distance), collected]
  else:

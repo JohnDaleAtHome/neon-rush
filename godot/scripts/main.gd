@@ -2917,7 +2917,12 @@ func import_legacy_totals(data: Dictionary):
 
 func score_breakdown() -> String:
  var travel = maxi(0,int(score)-collected*50-chain_bonus-jump_bonus-risk_bonus)
- return "%d distance + %d treats\n%d chain + %d jump + %d near miss" % [travel,collected*50,chain_bonus,jump_bonus,risk_bonus]
+ var base := "%d distance + %d treats" % [travel, collected * 50]
+ var bonuses := PackedStringArray()
+ if chain_bonus > 0: bonuses.append("%d chain" % chain_bonus)
+ if jump_bonus > 0: bonuses.append("%d jump" % jump_bonus)
+ if risk_bonus > 0: bonuses.append("%d near miss" % risk_bonus)
+ return base if bonuses.is_empty() else base + "\n" + " + ".join(bonuses)
 
 func show_stats():
  open_stats()

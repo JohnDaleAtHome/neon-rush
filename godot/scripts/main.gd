@@ -155,6 +155,9 @@ var shake = 0.0
 # fading over 0.3s; created lazily and fully feel-gated so reduced motion and
 # light mode never flash.
 var hurt_flash: ColorRect = null
+# W26 cycle 69: beat cards ease in - a short fade softens the hard cut from
+# run to story card (skipped under light mode / reduced motion).
+var beat_fade_t = 1.0
 # W26 cycle 58: gold beat-screen flash when a run ends on a new best.
 var gold_flash: ColorRect = null
 var gold_flash_t = 0.0
@@ -690,6 +693,11 @@ func show_beat(title: String, words: String, label: String, illustrated_menu: bo
  options_button.visible = not pending_advance
  stats_button.visible = not pending_advance
  adapt_layout()
+ if feel_allowed():
+  beat_fade_t = 0.0
+  panel.modulate.a = 0.0
+ else:
+  panel.modulate.a = 1.0
  play_animation("Idle")
  show_storage_notice.call_deferred()
 
@@ -1356,6 +1364,10 @@ func _process(dt):
   for item in entities: debug_entities.append({"kind":item.get_meta("kind"),"x":item.position.x,"z":item.position.z,"lane":item.get_meta("lane",-1)})
   JavaScriptBridge.eval("window.neonQA="+JSON.stringify({"mode":mode,"level":level,"lane":lane,"height":height,"running":running,"paused":paused,"unlock":unlock,"pending":pending_advance,"action":action.text,"entities":debug_entities,"boss_lane":boss_lane,"boss_open":last_open,"boss_hp":boss_hp,"message":message.text,"pieces":pieces,"hearts":hearts,"dew":dew,"stats":stats,"options":options})+";",true)
  if not paused: update_feel(dt)
+ # W26 cycle 69: advance the beat-card fade even while the run is stopped.
+ if beat_fade_t < 1.0:
+  beat_fade_t = minf(1.0, beat_fade_t + dt / 0.3)
+  if is_instance_valid(panel): panel.modulate.a = 1.0 - (1.0 - beat_fade_t) * (1.0 - beat_fade_t)
  if not running or paused: return
  elapsed += dt
  if story_line_time > 0: story_line_time -= dt

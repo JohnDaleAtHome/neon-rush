@@ -2882,7 +2882,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   best_suffix = " - first record!"
  if not is_new_best and run_best_at_start > 0 and int(score) < run_best_at_start and int(score) >= int(run_best_at_start * 0.9):
   best_suffix = " - only %d pts short!" % [run_best_at_start - int(score)]
- var beat_title = "MISSION COMPLETE" if mode == "mission" and boss_hp <= 0 else "RUN COMPLETE"
+ # W26 cycle 159: a mission that ends with the Guardian alive still read
+ # "RUN COMPLETE" - name the failure as plainly as the success. Display only.
+ var beat_title = "RUN COMPLETE"
+ if mode == "mission": beat_title = "MISSION COMPLETE" if boss_hp <= 0 else "MISSION FAILED"
  if not title_override.is_empty(): beat_title = title_override
  var result_note := "Best %d%s" % [int(record.best), best_suffix]
  if mode == "daily":

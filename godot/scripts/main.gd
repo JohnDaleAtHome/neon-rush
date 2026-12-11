@@ -2859,7 +2859,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # screen (set up after show_beat, which cancels any older count).
  var count_up = feel_allowed() and int(score) > 0
  if count_up: beat_args[1] = 0
- show_beat(beat_title, beat_fmt % beat_args, "RETRY RUN")
+ var retry_label := "RETRY RUN"
+ if mode == "daily": retry_label = "REPLAY DAILY" if str(stats.get("daily_last_date", "")) == daily_date() else "RETRY DAILY"
+ show_beat(beat_title, beat_fmt % beat_args, retry_label)
  if count_up:
   beat_countup_target = int(score)
   beat_countup_t = 0.0

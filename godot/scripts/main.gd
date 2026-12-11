@@ -2763,7 +2763,12 @@ func refresh_mode_bests():
  for i in range(base.size()):
   var rec = stats.get(mode_names[i], {})
   var best = int(rec.get("best", 0)) if rec is Dictionary else 0
-  mode_select.set_item_text(i, base[i] if best <= 0 else "%s - best %d" % [base[i], best])
+  var label = base[i] if best <= 0 else "%s - best %d" % [base[i], best]
+  # W26 cycle 89: name today's state - the picker says when the daily ritual
+  # is already done, not only the mode's record.
+  if mode_names[i] == "daily" and str(stats.get("daily_last_date", "")) == daily_date():
+   label = "DAILY - done today" + ("" if best <= 0 else " (best %d)" % best)
+  mode_select.set_item_text(i, label)
 
 func load_stats():
  var backup = browser_restore("stats")

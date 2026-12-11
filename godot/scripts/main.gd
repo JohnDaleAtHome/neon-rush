@@ -3716,7 +3716,16 @@ func open_settings():
  NeonHudTheme.style_popup(list)
 
 func mode_records_text(key: String, record: Dictionary) -> String:
- return "%s\nBest score: %d pts\nLongest distance: %dm\nMost treats: %d\nLongest time: %s\nRecorded %s: %d" % [display_mode(key),int(record.get("best",0)),int(record.get("distance",0)),int(record.get("treats",0)),fmt_playtime(int(record.get("seconds",0))),"level attempts" if key == "story" else "attempts",int(record.get("runs",0))]
+ var text := "%s\nBest score: %d pts\nLongest distance: %dm\nMost treats: %d\nLongest time: %s\nRecorded %s: %d" % [display_mode(key),int(record.get("best",0)),int(record.get("distance",0)),int(record.get("treats",0)),fmt_playtime(int(record.get("seconds",0))),"level attempts" if key == "story" else "attempts",int(record.get("runs",0))]
+ # W26 cycle 165: the daily's last clear and streak only showed on the picker
+ # and the clear beat - the stats record now names them too. Display only.
+ if key == "daily":
+  var last_clear := str(stats.get("daily_last_date", ""))
+  if last_clear != "":
+   text += "\nLast clear: " + friendly_run_date(last_clear)
+   var streak := int(stats.get("daily_streak", 0))
+   if streak >= 2: text += " - %d day streak" % streak
+ return text
 
 # W26 cycle 104: tracked playtime read as raw seconds ("152340 seconds")
 # - format it as h/m so the totals line stays readable as it grows.

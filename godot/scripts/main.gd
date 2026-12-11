@@ -681,9 +681,11 @@ func toggle_pause():
   panel.hide()
   refresh_touch_controls()
   message.text = ""
+  story_back.hide()
   if options.sound: music_player.play()
  for moon in moons: moon.visible = options.stars and running and not paused
  pause_button.text = "RESUME" if paused else "PAUSE"
+ adapt_layout()
  if paused: show_storage_notice.call_deferred()
 
 func reset_discard_prompt():
@@ -4075,7 +4077,7 @@ func adapt_layout():
  panel.position = Vector2((size.x-340)/2,size.y-90 if pending_advance else 155 if compact else 365)
  layout_encounter(size)
  if is_instance_valid(reunion_card) and reunion_card.visible: reunion_card.arrange()
- message.position.y = 15 if compact and not running else 100 if compact else 145
+ message.position.y = 15 if compact and (not running or paused) else 100 if compact else 145
  message.size.y = 120 if compact else 170
  message.add_theme_font_size_override("font_size",15 if compact else 16)
  progress_label.position.y = 155 if compact else 200
@@ -4086,8 +4088,8 @@ func adapt_layout():
   message.add_theme_constant_override("line_spacing", 0)
  else:
   message.remove_theme_constant_override("line_spacing")
- if text_result:
-  # Fit the result backing to its full text and reserve space before the first button.
+ if text_result or (compact and paused):
+  # Fit the card backing to its full text and reserve space before the first button.
   var font_size := message.get_theme_font_size("font_size")
   var text_height := message.get_theme_default_font().get_height(font_size) * message.get_line_count()
   var spacing := message.get_theme_constant("line_spacing") * maxi(0, message.get_line_count() - 1)

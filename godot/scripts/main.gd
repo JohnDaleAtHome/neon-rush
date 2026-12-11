@@ -1589,6 +1589,9 @@ func _process(dt):
  if mode == "daily" and running and distance >= DAILY_GOAL:
   stats["daily_last_date"] = daily_date()
   finish_run("Daily ritual cleared - a new seeded run arrives tomorrow")
+  # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
+  # gold beat-screen flash a new best earns (c58).
+  if feel_allowed(): flash_gold_beat()
  if not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]:
   run_goal = true
   gold_unlocked = true
@@ -2709,16 +2712,20 @@ func finish_run(reason: String):
   beat_countup_args = [reason, 0, int(distance), collected, int(elapsed), int(record.best), " (NEW BEST)" if is_new_best else "", score_breakdown()]
  # W26 cycle 58: a run that ends on a new best gets a gold flash over the
  # beat screen (overlay reads through the dimmer, unlike world bursts).
- if is_new_best and feel_allowed():
-  if gold_flash == null:
-   gold_flash = ColorRect.new()
-   gold_flash.color = Color(1.0, 0.85, 0.4, 0.0)
-   gold_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-   gold_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
-   overlay_root.add_child(gold_flash)
-  gold_flash_t = 0.6
-  gold_flash.visible = true
+ if is_new_best and feel_allowed(): flash_gold_beat()
  mode_select.show()
+
+# W26 cycle 92: the gold beat-screen flash, shared by the new-best moment
+# (c58) and the daily ritual clear.
+func flash_gold_beat():
+ if gold_flash == null:
+  gold_flash = ColorRect.new()
+  gold_flash.color = Color(1.0, 0.85, 0.4, 0.0)
+  gold_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+  gold_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+  overlay_root.add_child(gold_flash)
+ gold_flash_t = 0.6
+ gold_flash.visible = true
 
 # W20: one in-run flash the first time this run passes the stored mode best.
 # Skipped when there is no prior best (run_best_at_start == 0) so a first-ever

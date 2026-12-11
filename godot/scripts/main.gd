@@ -2334,6 +2334,9 @@ func playable_sea_exit() -> bool:
  return unlock and mode == "story" and level == 3
 
 func update_hud():
+ var seconds := int(elapsed)
+ # Always keep seconds visible on the live timer, even on hour-long runs.
+ var timer := "%ds" % seconds if seconds < 60 else "%dm %02ds" % [seconds / 60, seconds % 60]
  if running and not paused and mode == "story" and level == 5 and guardian_feedback_time > 0: message.text = ""
  var extra_metric=mode=="chase" or (mode=="story" and level in [4,5]) or (mode=="mission" and mission_phase==2)
  hud.add_theme_font_size_override("font_size",14 if options.compact or extra_metric else 17)
@@ -2341,9 +2344,9 @@ func update_hud():
  hud_chip.content_margin_top=3 if extra_metric else 5
  hud_chip.content_margin_bottom=3 if extra_metric else 5
  if mode == "story":
-  hud.text = "STORY  %d / 6 %s\nHearts %d   Bridge %d / 5\nDew %d   Time %ds" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), dew, int(elapsed)]
+  hud.text = "STORY  %d / 6 %s\nHearts %d   Bridge %d / 5\nDew %d   Time %s" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), dew, timer]
  elif mode == "mission":
-  hud.text = "MISSION  %d / 3\nHearts %d  Mochi %d / 6\nTime %ds" % [mission_phase + 1, hearts, mission_cores, int(elapsed)]
+  hud.text = "MISSION  %d / 3\nHearts %d  Mochi %d / 6\nTime %s" % [mission_phase + 1, hearts, mission_cores, timer]
  else:
   # W26 cycle 113: a first-ever endless run showed "Best 0 - 0m" - an empty
   # record, not a goal. Name the first run instead; recorded runs keep the
@@ -2351,7 +2354,7 @@ func update_hud():
   var best_pts = int(stats.get(mode, {}).get("best", 0))
   var best_m = int(stats.get(mode, {}).get("distance", 0))
   var best_line = "Best %d - %dm" % [best_pts, best_m] if best_pts > 0 or best_m > 0 else "First run - set a record!"
-  hud.text = "%s  %d pts\n%d m  %d treats  %ds\n%s" % [display_mode(mode), int(score), int(distance), collected, int(elapsed), best_line]
+  hud.text = "%s  %d pts\n%d m  %d treats  %s\n%s" % [display_mode(mode), int(score), int(distance), collected, timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4): hud.text += "\nShadow %.1fm%s" % [shadow_gap, " - TOO CLOSE!" if shadow_gap < 6.0 and running else ""]
  # W26 cycle 90: chase costs hearts on hits but never showed the count - the
  # story HUD has always named them, chase now does too (display only).

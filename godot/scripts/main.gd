@@ -2320,7 +2320,9 @@ func update_hud():
  # heart remains (story/mission show hearts), with a soft pulse while feel
  # effects are allowed; a steady red under light mode / reduced motion. Pure
  # UI feedback: no gameplay numbers touched.
- if (mode == "story" or mode == "mission") and running and hearts <= 1:
+ # W26 cycle 91: chase shows hearts too now (c90), so the warning applies
+ # there as well - endless modes never reach it (one hit ends those runs).
+ if (mode == "story" or mode == "mission" or mode == "chase") and running and hearts <= 1:
   var warn_p = 0.55 + 0.45 * sin(elapsed * 6.0) if feel_allowed() else 0.75
   hud.modulate = Color(1.0, warn_p, warn_p)
  else: hud.modulate = Color(1, 1, 1)

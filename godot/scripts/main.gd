@@ -181,7 +181,6 @@ var beat_fade_t = 1.0
 var beat_countup_target = -1
 var beat_countup_t = 0.0
 var beat_countup_title = ""
-var beat_countup_fmt = ""
 var beat_countup_args = []
 var beat_countup_dist_target = 0
 var beat_countup_treats_target = 0
@@ -1584,7 +1583,7 @@ func _process(dt):
   # instead of sitting at their final values during the count.
   beat_countup_args[2] = int(round(beat_countup_dist_target * count_ease))
   beat_countup_args[3] = int(round(beat_countup_treats_target * count_ease))
-  message.text = beat_countup_title + "\n\n" + (beat_countup_fmt % beat_countup_args)
+  message.text = beat_countup_title + "\n\n" + format_run_result(beat_countup_args)
   if count_frac >= 1.0: beat_countup_target = -1
  if not running or paused: return
  elapsed += dt
@@ -2831,6 +2830,11 @@ func record_endless_attempt(outcome := ""):
  history = history.slice(0,20)
  save_stats()
 
+func format_run_result(args: Array) -> String:
+ var points := int(args[1])
+ var treats := int(args[3])
+ return "%s\n%d %s / %dm / %d %s / %s\n%s\n%s" % [args[0], points, "point" if points == 1 else "points", args[2], treats, "treat" if treats == 1 else "treats", args[4], args[5], args[6]]
+
 func finish_run(reason: String, title_override: String = "", history_outcome: String = ""):
  record_endless_attempt(reason if history_outcome.is_empty() else history_outcome)
  var record: Dictionary = stats.get(mode,{"best":0})
@@ -2853,7 +2857,6 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
    result_note = "Ritual goal reached: %dm" % DAILY_GOAL
   else:
    result_note = "%dm short of the ritual goal" % remaining if remaining > 0 else "Ritual not cleared"
- var beat_fmt = "%s\n%d points / %dm / %d treats / %s\n%s\n%s"
  var duration := fmt_playtime(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat
@@ -2862,14 +2865,13 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  if count_up: beat_args[1] = 0
  var retry_label := "RETRY RUN"
  if mode == "daily": retry_label = "REPLAY DAILY" if str(stats.get("daily_last_date", "")) == daily_date() else "RETRY DAILY"
- show_beat(beat_title, beat_fmt % beat_args, retry_label)
+ show_beat(beat_title, format_run_result(beat_args), retry_label)
  if count_up:
   beat_countup_target = int(score)
   beat_countup_t = 0.0
   beat_countup_dist_target = int(distance)
   beat_countup_treats_target = collected
   beat_countup_title = beat_title
-  beat_countup_fmt = beat_fmt
   beat_countup_args = [reason, 0, int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 58: a run that ends on a new best gets a gold flash over the
  # beat screen (overlay reads through the dimmer, unlike world bursts).

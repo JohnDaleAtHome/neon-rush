@@ -3697,7 +3697,10 @@ func open_stats():
    var key = ["","score","distance","treats","seconds"][order.selected]
    rows.sort_custom(func(a,b): return a.get(key,0) > b.get(key,0))
   var shown = rows.slice(0,20 if limit.button_pressed else 5)
-  history_label.text = "SHOWN RUNS / LAST 20 SAVED\n" + shown_average(shown)
+  history_label.text = "RUN HISTORY\n"
+  if not shown.is_empty():
+   history_label.text += "Showing %d of %d %s\n" % [shown.size(),rows.size(),"matching runs" if filter.selected > 0 else "saved runs"] if rows.size() != 1 else "Showing 1 run\n"
+   history_label.text += shown_average(shown)
   for r in shown:
    var details = "Level %d - %s\n" % [int(r.get("level",1)),str(r.get("outcome","attempt"))] if r.mode == "story" and r.has("level") else (str(r.get("outcome")) + "\n" if r.get("outcome") != null and str(r.get("outcome")) != "" else "")
    # W26 cycle 120: history rows showed raw seconds ("95s") while the records

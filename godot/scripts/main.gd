@@ -585,7 +585,8 @@ func toggle_pause():
   fresh_button.text = "RESTART RUN"
   fresh_button.show()
   menu_button.show()
-  message.text = "PAUSED - your run is frozen."
+  # W26 cycle 54: pause shows the run so far, not just that it is frozen.
+  message.text = "PAUSED - your run is frozen.\n%d pts - %dm - %d treats" % [int(score), int(distance), collected]
  else:
   progress_label.show()
   status_label.show()

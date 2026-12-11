@@ -2827,6 +2827,10 @@ func finish_run(reason: String):
  # W26 cycle 103: a run that lands just short of the best read the same flat
  # "Best N" as any other - name how close it came (within 10%).
  var best_suffix = " (NEW BEST)" if is_new_best else ""
+ # W26 cycle 119: a first-ever run ended with a bare "Best N" - the NEW BEST
+ # tag intentionally skips first runs (c20), so name the first record.
+ if not is_new_best and run_best_at_start <= 0 and int(score) > 0:
+  best_suffix = " - first record!"
  if not is_new_best and run_best_at_start > 0 and int(score) < run_best_at_start and int(score) >= int(run_best_at_start * 0.9):
   best_suffix = " - only %d pts short!" % [run_best_at_start - int(score)]
  var beat_title = "MISSION COMPLETE" if mode == "mission" and boss_hp <= 0 else "RUN COMPLETE"

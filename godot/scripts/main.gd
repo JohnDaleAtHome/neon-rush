@@ -3631,6 +3631,7 @@ func fmt_playtime(sec: int) -> String:
 
 func open_stats():
  var list = popup_frame("THIS BROWSER STATS")
+ var history_jump: Button
  storage_warning_label(list)
  var totals_label = Label.new()
  totals_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -3647,6 +3648,10 @@ func open_stats():
    if not entry is Dictionary: continue
    recent.text += "%s  %d pts / %dm / %d treats / %s\n" % [display_mode(str(entry.get("mode",""))), int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0")]
   list.add_child(recent)
+  history_jump = Button.new()
+  history_jump.text = "VIEW FULL RUN HISTORY"
+  history_jump.custom_minimum_size.y = 44
+  list.add_child(history_jump)
  var records = Label.new()
  records.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  records.text = "Independent records, not one attempt.\nStory counts level attempts, not full journeys.\n\n"
@@ -3680,6 +3685,12 @@ func open_stats():
  filter.add_item("History: all modes")
  for key in mode_names: filter.add_item(display_mode(key))
  list.add_child(filter)
+ if history_jump != null:
+  var scroll := list.get_parent() as ScrollContainer
+  history_jump.pressed.connect(func():
+   filter.grab_focus()
+   scroll.scroll_vertical = int(filter.position.y)
+  )
  var order = OptionButton.new()
  for title in ["Newest","Top score","Longest distance","Most treats","Longest survival"]: order.add_item(title)
  list.add_child(order)

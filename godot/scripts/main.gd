@@ -688,7 +688,10 @@ func toggle_pause():
    else:
     message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary() if mission_phase == 2 else "PAUSED - your run is frozen.\nPhase %d / 3 - Hearts %d - Mochi %d / 6" % [mission_phase + 1, hearts, mission_cores]
   elif mode == "daily":
-   message.text = "PAUSED - your run is frozen.\nDaily Ritual: %d / %dm\n%d pts - %d treats" % [mini(DAILY_GOAL, int(distance)), DAILY_GOAL, int(score), collected]
+   var retry := str(stats.get("daily_last_date", "")) == daily_date()
+   var progress := "%d / %dm" % [mini(DAILY_GOAL, int(distance)), DAILY_GOAL]
+   var ritual := "Daily replay: %s" % progress if retry else "Daily Ritual: %s" % progress
+   message.text = "PAUSED - your run is frozen.\n%s\n%d pts - %d treats" % [ritual, int(score), collected]
   elif mode == "chase":
    message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%d pts - %dm - %d treats" % [pause_shadow_text(), hearts, int(score), int(distance), collected]
   else:

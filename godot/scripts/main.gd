@@ -3616,13 +3616,18 @@ func open_stats():
  records.add_theme_font_size_override("font_size",15)
  list.add_child(records)
  var exports = HBoxContainer.new()
+ # W26 cycle 110: the export buttons fired silently - name what was saved,
+ # or that it failed (the non-web file write can).
+ var export_status = Label.new()
  for kind in ["JSON","CSV"]:
   var button = Button.new()
   button.text = "EXPORT " + kind
   button.custom_minimum_size = Vector2(145,44)
-  button.pressed.connect(func(): export_stats(kind))
+  button.pressed.connect(func(): export_status.text = "Exported neon-rush-stats.%s - check downloads" % kind.to_lower() if export_stats(kind) else "Export failed - storage unavailable")
   exports.add_child(button)
  list.add_child(exports)
+ export_status.add_theme_font_size_override("font_size",14)
+ list.add_child(export_status)
  var filter = OptionButton.new()
  filter.add_item("History: all modes")
  for key in mode_names: filter.add_item(display_mode(key))
@@ -3677,14 +3682,17 @@ func stats_csv() -> String:
   text += ",".join(escaped) + "\n"
  return text
 
-func export_stats(kind: String):
+func export_stats(kind: String) -> bool:
  var text = JSON.stringify({"game":"Mochi and the Moon Bridge","format_version":2,"scope":"This browser only; history last 20 attempts, totals scope labeled separately","records":stats,"history":history,"totals":totals,"totals_scope":totals_scope},"  ")
  if kind == "CSV":
   text = stats_csv()
- if OS.has_feature("web"): JavaScriptBridge.download_buffer(text.to_utf8_buffer(),"neon-rush-stats."+kind.to_lower(),"text/csv" if kind == "CSV" else "application/json")
- else:
-  var f = FileAccess.open("user://neon-rush-stats."+kind.to_lower(),FileAccess.WRITE)
-  if f: f.store_string(text)
+ if OS.has_feature("web"):
+  JavaScriptBridge.download_buffer(text.to_utf8_buffer(),"neon-rush-stats."+kind.to_lower(),"text/csv" if kind == "CSV" else "application/json")
+  return true
+ var f = FileAccess.open("user://neon-rush-stats."+kind.to_lower(),FileAccess.WRITE)
+ if f == null: return false
+ f.store_string(text)
+ return true
 
 func import_legacy_data():
  if not OS.has_feature("web") or FileAccess.file_exists("user://legacy-imported") or browser_restore("stats") is Dictionary: return

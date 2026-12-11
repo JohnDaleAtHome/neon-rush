@@ -661,10 +661,12 @@ func toggle_pause():
   # W26 cycle 54: pause shows the run so far, not just that it is frozen.
   # W26 cycle 111: the summary named endless pts/m/treats on every mode -
   # story/mission/chase now name their own run state (display only).
+  # W26 cycle 116: pausing mid-guardian-fight showed dew/mochi - irrelevant
+  # during the boss; the fight's state is guardian HP and hearts.
   if mode == "story":
-   message.text = "PAUSED - your run is frozen.\nLevel %d / 6 %s - Hearts %d - Bridge %d / 5 - Dew %d" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), dew]
+   message.text = "PAUSED - your run is frozen.\nGuardian %d / %d - Hearts %d" % [boss_hp, guardian_max_hp(), hearts] if level == 5 else "PAUSED - your run is frozen.\nLevel %d / 6 %s - Hearts %d - Bridge %d / 5 - Dew %d" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), dew]
   elif mode == "mission":
-   message.text = "PAUSED - your run is frozen.\nPhase %d / 3 - Hearts %d - Mochi %d / 6" % [mission_phase + 1, hearts, mission_cores]
+   message.text = "PAUSED - your run is frozen.\nGuardian %d / %d - Hearts %d" % [boss_hp, guardian_max_hp(), hearts] if mission_phase == 2 else "PAUSED - your run is frozen.\nPhase %d / 3 - Hearts %d - Mochi %d / 6" % [mission_phase + 1, hearts, mission_cores]
   elif mode == "chase":
    message.text = "PAUSED - your run is frozen.\n%d pts - %dm - %d treats - Hearts %d - Shadow %.1fm" % [int(score), int(distance), collected, hearts, shadow_gap]
   else:

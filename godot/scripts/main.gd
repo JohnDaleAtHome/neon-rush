@@ -1763,6 +1763,13 @@ func _process(dt):
   if shadow_creep != null and is_instance_valid(shadow_creep):
    var ck = clampf((14.0 - shadow_gap) / 11.5, 0.0, 1.0)
    shadow_creep.modulate.a = ck * (0.85 + 0.15 * sin(elapsed * 5.0)) if feel_allowed() else 0.0
+   # W26 cycle 83: inside the TOO CLOSE! window the creep flushes red and
+   # pulses harder - the danger escalation reads before the text is parsed.
+   if shadow_gap < 6.0 and running:
+    var danger = 0.5 + 0.5 * sin(elapsed * 11.0) if feel_allowed() else 0.6
+    shadow_creep.modulate = Color(1.0, 0.55 + 0.25 * (1.0 - danger), 0.6, ck * (0.85 + 0.15 * danger))
+   else:
+    shadow_creep.modulate = Color(1, 1, 1, shadow_creep.modulate.a)
   if shadow_gap <= 2.5:
    if mode == "story":
     record_story_attempt("shadow checkpoint retry")

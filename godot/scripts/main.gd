@@ -283,6 +283,7 @@ var shadow_gap = 20.0
 var story_line = ""
 var story_line_time = 0.0
 var boss_hp = 4
+var guardian_waver_announced = false
 var boss_clock = 0.0
 var guardian_aim=preload("res://scripts/guardian_aim.gd").new()
 var shadow_bolt=preload("res://scripts/visuals/shadow_bolt.gd")
@@ -882,6 +883,7 @@ func start_level():
  guard = 0
  shadow_gap = 20
  boss_hp = guardian_max_hp()
+ guardian_waver_announced = false
  boss_clock = 0
  guardian_aim.reset()
  guardian_aim_event="none"
@@ -2007,7 +2009,10 @@ func _process(dt):
     if (not finale) and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and last_open and boss_hits < 2 and absf(item.position.x - boss.position.x) < 1.2:
      boss_hp -= 1
      boss_hits += 1
-     guardian_feedback = "HIT! Guardian %d / %d" % [boss_hp,guardian_max_hp()]
+     # W26 cycle 100: a mid-fight beat once the guardian starts to waver.
+     var wavering = boss_hp > 0 and not guardian_waver_announced and boss_hp <= guardian_max_hp() / 2.0
+     if wavering: guardian_waver_announced = true
+     guardian_feedback = "HIT! Guardian %d / %d - WAVERING!" % [boss_hp,guardian_max_hp()] if wavering else "HIT! Guardian %d / %d" % [boss_hp,guardian_max_hp()]
      guardian_feedback_time = 0.9
      sound("guardian_hit")
      # W26 cycle 39: the impact burst belongs on the guardian, not the bunny.

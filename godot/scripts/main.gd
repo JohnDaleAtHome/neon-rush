@@ -151,6 +151,9 @@ var shake = 0.0
 # fading over 0.3s; created lazily and fully feel-gated so reduced motion and
 # light mode never flash.
 var hurt_flash: ColorRect = null
+# W26 cycle 58: gold beat-screen flash when a run ends on a new best.
+var gold_flash: ColorRect = null
+var gold_flash_t = 0.0
 # W26 cycle 43: bottom-edge darkness creeps up as the shadow closes in.
 var shadow_creep: TextureRect = null
 var hurt_flash_t = 0.0
@@ -1224,6 +1227,11 @@ func update_feel(dt: float):
   if is_instance_valid(hurt_flash):
    hurt_flash.color.a = 0.22 * (hurt_flash_t / 0.3)
    if hurt_flash_t <= 0.0: hurt_flash.visible = false
+ if gold_flash_t > 0.0:
+  gold_flash_t = maxf(0.0, gold_flash_t - dt)
+  if is_instance_valid(gold_flash):
+   gold_flash.color.a = 0.3 * (gold_flash_t / 0.6)
+   if gold_flash_t <= 0.0: gold_flash.visible = false
  for burst in feel_bursts.duplicate():
   burst.age += dt
   var node = burst.node
@@ -2317,6 +2325,17 @@ func finish_run(reason: String):
  var record: Dictionary = stats.get(mode,{"best":0})
  var is_new_best = run_best_at_start > 0 and int(score) > run_best_at_start
  show_beat("MISSION COMPLETE" if mode == "mission" and boss_hp <= 0 else "RUN COMPLETE", "%s\n%d points / %dm / %d treats / %ds\nBest %d%s\n%s" % [reason, int(score), int(distance), collected, int(elapsed), int(record.best), " (NEW BEST)" if is_new_best else "",score_breakdown()], "RETRY RUN")
+ # W26 cycle 58: a run that ends on a new best gets a gold flash over the
+ # beat screen (overlay reads through the dimmer, unlike world bursts).
+ if is_new_best and feel_allowed():
+  if gold_flash == null:
+   gold_flash = ColorRect.new()
+   gold_flash.color = Color(1.0, 0.85, 0.4, 0.0)
+   gold_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+   gold_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+   overlay_root.add_child(gold_flash)
+  gold_flash_t = 0.6
+  gold_flash.visible = true
  mode_select.show()
 
 # W20: one in-run flash the first time this run passes the stored mode best.

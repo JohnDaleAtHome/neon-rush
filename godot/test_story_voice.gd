@@ -6,6 +6,10 @@ extends SceneTree
 func _init():call_deferred('run')
 func run():
  var g=load('res://scenes/main.tscn').instantiate();root.add_child(g);await process_frame;g.set_process(false)
+ # Light mode: the W26 cycle 53 typewriter reveal is feel-gated, so the strip
+ # shows the full line at once and this test checks WHICH line is selected,
+ # not the reveal timing (reveal evidence lives in the sprint shots).
+ g.options.light=true
  g.mode='story';g.level=0;g.pieces=[];g.start_level()
  g._process(1./60)
  assert(g.story_line==g.STORY_INTRO_LINES[0],'intro line set at level start')

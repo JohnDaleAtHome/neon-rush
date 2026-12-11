@@ -1644,6 +1644,22 @@ func _process(dt):
      item.set_meta("marker", mk)
     mk.position = Vector3(0, 0.06 - item.position.y, 0)
     mk.material_override.albedo_color.a = 0.35 + 0.2 * sin(elapsed * 4.0)
+    # W26 cycle 55: a short light streak above the falling star sells the
+    # drop instead of a cube hovering down the sky.
+    var tr = item.get_meta("trail") if item.has_meta("trail") else null
+    if tr == null:
+     tr = MeshInstance3D.new()
+     var tbox = BoxMesh.new()
+     tbox.size = Vector3(0.1, 1.6, 0.1)
+     tr.mesh = tbox
+     var tmat = StandardMaterial3D.new()
+     tmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+     tmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+     tmat.albedo_color = Color("ffb347", 0.3)
+     tr.material_override = tmat
+     tr.position = Vector3(0, 1.1, 0)
+     item.add_child(tr)
+     item.set_meta("trail", tr)
   if kind == "bridge" and not item.get_meta("collapsed", false):
    # The star bridge cracks as it nears, then drops away just ahead of
    # the runner, leaving a full-width gap that only a timed jump clears.

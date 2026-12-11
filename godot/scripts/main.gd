@@ -1930,11 +1930,20 @@ func update_hud():
  # magnet never co-occur (magnet starts as the chain pays off), and this
  # matches the status text's magnet-first precedence.
  if chain_bar != null:
-  chain_bar.visible = running and not paused and (chain > 0 or magnet_time > 0)
-  if magnet_time > 0:
+  # W26 cycle 57: guardian fights reuse the same slot as a boss HP bar -
+  # story/mission never build chains, so the slot is free there, and the
+  # fight's progress was numeric-only ("Guardian 3 / 5" in the HUD chip).
+  var boss_fight = (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)
+  if boss_fight:
+   chain_bar.visible = running and not paused and boss_hp > 0
+   chain_bar.size.x = 180.0 * clampf(float(boss_hp) / float(guardian_max_hp()), 0.0, 1.0)
+   chain_bar.color = Color("7e2e3a") if options.light else Color("ff6a5e")
+  elif magnet_time > 0:
+   chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(magnet_time / 3.0, 0.0, 1.0)
    chain_bar.color = Color("2e6f7e") if options.light else Color("9fe8ff")
   else:
+   chain_bar.visible = running and not paused and chain > 0
    chain_bar.size.x = 180.0 * clampf(chain_time / 4.0, 0.0, 1.0)
    chain_bar.color = Color("8a6a1a") if options.light else Color("ffe9a8")
  # W26 cycle 12: low-hearts warning - the HUD tints warm red once a single

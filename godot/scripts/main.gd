@@ -1906,10 +1906,17 @@ func update_hud():
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).
  if (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2): hud.text += "\nGuardian %d / %d" % [boss_hp,guardian_max_hp()]
  # W26 cycle 51: drain the chain bar with the 4s window (UI only).
+ # W26 cycle 52: the same bar turns cyan for the 3s magnet window - chain and
+ # magnet never co-occur (magnet starts as the chain pays off), and this
+ # matches the status text's magnet-first precedence.
  if chain_bar != null:
-  chain_bar.visible = running and not paused and chain > 0
-  chain_bar.size.x = 180.0 * clampf(chain_time / 4.0, 0.0, 1.0)
-  chain_bar.color = Color("8a6a1a") if options.light else Color("ffe9a8")
+  chain_bar.visible = running and not paused and (chain > 0 or magnet_time > 0)
+  if magnet_time > 0:
+   chain_bar.size.x = 180.0 * clampf(magnet_time / 3.0, 0.0, 1.0)
+   chain_bar.color = Color("2e6f7e") if options.light else Color("9fe8ff")
+  else:
+   chain_bar.size.x = 180.0 * clampf(chain_time / 4.0, 0.0, 1.0)
+   chain_bar.color = Color("8a6a1a") if options.light else Color("ffe9a8")
  # W26 cycle 12: low-hearts warning - the HUD tints warm red once a single
  # heart remains (story/mission show hearts), with a soft pulse while feel
  # effects are allowed; a steady red under light mode / reduced motion. Pure

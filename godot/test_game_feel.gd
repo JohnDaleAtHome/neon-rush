@@ -12,7 +12,9 @@ func avg_process_frames(n):
 func run():
  # Gated: light quality disables every effect.
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
- g.mode="story";g.level=0;g.start_level();g.options.light=true;g.apply_options()
+ # Production order: options are applied before the run starts, so a light-mode
+ # player never gets the W26 cycle 48 run-start GO! burst either.
+ g.mode="story";g.level=0;g.options.light=true;g.apply_options();g.start_level()
  g.hurt()
  await process_frame
  assert(g.find_children("FeelBurst","Node3D",true,false).is_empty(),"light quality skips bursts")
@@ -23,6 +25,10 @@ func run():
  g.mode="story";g.level=0;g.start_level();g.options.light=false;g.apply_options()
  await avg_process_frames(40) # warm-up: world build spikes settle
  var baseline=await avg_process_frames(60)
+ # Clear the W26 cycle 48 run-start GO! burst so the hurt check counts only
+ # the hurt burst (the GO! spark is intended behavior, tested separately).
+ for old_burst in g.find_children("FeelBurst","Node3D",true,false): old_burst.queue_free()
+ await process_frame
  g.hurt()
  await process_frame
  assert(g.find_children("FeelBurst","Node3D",true,false).size()==1,"hurt spawns one burst")

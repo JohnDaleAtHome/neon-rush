@@ -2125,6 +2125,11 @@ func update_hud():
    chain_bar.visible = running and not paused and boss_hp > 0
    chain_bar.size.x = 180.0 * clampf(float(boss_hp) / float(guardian_max_hp()), 0.0, 1.0)
    chain_bar.color = Color("7e2e3a") if options.light else Color("ff6a5e")
+   # W26 cycle 74: the HP bar goes green while the shield is open - "fire
+   # now" reads from the bar itself, not only the progress text.
+   if last_open:
+    var open_glow = 0.6 + 0.4 * sin(elapsed * 10.0) if feel_allowed() else 0.7
+    chain_bar.color = (Color("7e2e3a") if options.light else Color("ff6a5e")).lerp(Color("6cffb9"), open_glow)
   elif mode == "story":
    # W26 cycle 59: story levels fill the slot with level progress - dew
    # gathered on L0, the path timer on L1-4, the crossing on the unlock

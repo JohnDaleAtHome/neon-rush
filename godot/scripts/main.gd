@@ -35,6 +35,9 @@ var jump_bonus = 0
 var jump_buffer = 0.0
 var risk_bonus = 0
 var pickup_feedback = ""
+# W26 cycle 94: the endless death advice names the remedy for the hazard
+# that actually killed the run (beam deaths said "Jump low blocks" before).
+var last_hit_kind = ""
 var pickup_feedback_time = 0.0
 # W20 stats in play: the mode best captured when the run starts, so a run can
 # celebrate crossing it once (in-run flash + completion marker) without
@@ -840,6 +843,7 @@ func start_level():
  risk_bonus = 0
  pickup_feedback_time = 0
  pickup_feedback = ""
+ last_hit_kind = ""
  dew_prompt_shown = false
  early_bee_done = false
  l4_first_wave_done = false
@@ -992,7 +996,8 @@ func hurt(side := 0.0):
    hurt_edge.visible = true
  if mode in ["easy", "normal", "hard", "daily"]:
   sound("hurt")
-  finish_run("Jump low blocks. Dodge tall blocks.")
+  # W26 cycle 94: name the remedy for the hazard that ended the run.
+  finish_run({"beam": "Slide under blue arches.", "low": "Jump low blocks.", "tall": "Dodge tall blocks.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks."))
   return
  hearts -= 1
  guard = 1.2
@@ -2035,6 +2040,7 @@ func _process(dt):
    item.set_meta("ring_judged",true)
    if eclipse_ring_event=="incoming":eclipse_ring_event="none"
    if height < 0.65:
+    last_hit_kind = "ring"
     hurt()
     entities.erase(item);item.queue_free();continue
    jump_bonus += 20
@@ -2057,6 +2063,7 @@ func _process(dt):
   if kind == "bridge":
    # Full-width collapsed bridge: any lane, grounded runner is caught.
    if item.get_meta("collapsed", false) and absf(item.position.z) < 1.1 and height < 0.65:
+    last_hit_kind = "bridge"
     hurt(); entities.erase(item); item.queue_free()
   elif swept.get("contact",false) or (absf(item.position.z) < (2.2 if magnet_time > 0 and kind == "orb" else 1.1) and absf(item.position.x - player.position.x) < (3.4 if magnet_time > 0 and kind == "orb" else 1.0)):
    if kind == "orb" and (swept.get("contact",false) or height < 1.8):
@@ -2113,7 +2120,7 @@ func _process(dt):
     entities.erase(item); item.queue_free()
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
-    if swept.get("contact",false) or collision: hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+    if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)
  update_hud()

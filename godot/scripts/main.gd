@@ -2068,6 +2068,11 @@ func update_hud():
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(chain_time / 4.0, 0.0, 1.0)
    chain_bar.color = Color("8a6a1a") if options.light else Color("ffe9a8")
+   # W26 cycle 68: one treat left with the window closing - the bar flashes
+   # hot so the payoff does not slip by silently (steady warm under light mode).
+   if chain == 2 and chain_time < 1.0:
+    var hot = 0.5 + 0.5 * sin(elapsed * 14.0) if feel_allowed() else 0.6
+    chain_bar.color = (Color("8a6a1a") if options.light else Color("ffe9a8")).lerp(Color("ff5a3c"), hot)
   else:
    # W26 cycle 62: while no chain or magnet is live, the slot shows gold-goal
    # progress in endless/chase - the bottleneck of 250m and 10 treats, so a

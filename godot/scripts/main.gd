@@ -480,7 +480,7 @@ func _ready():
   mode = mode_names[i]
   options.last_mode = mode
   save_options()
-  action.text = "START " + display_mode(mode)
+  action.text = start_action_label()
   fresh_button.show()
  )
  mode_select.custom_minimum_size.y = 48
@@ -579,7 +579,7 @@ func _ready():
  refresh_mode_bests()
  apply_options()
  apply_world(level if mode == "story" else -1)
- show_beat("Mochi and the Moon Bridge", NeonHudTheme.INTRO_WORDS, "BEGIN / RESUME JOURNEY" if mode == "story" else "START " + display_mode(mode), true)
+ show_beat("Mochi and the Moon Bridge", NeonHudTheme.INTRO_WORDS, start_action_label(), true)
  print("GODOT_READY ", Engine.get_version_info().string, " animations=", animation_names)
 
 func hide_carrot(node: Node):
@@ -767,7 +767,7 @@ func return_menu():
  for foot in footprints: foot.queue_free()
  footprints.clear()
  stop_audio()
- show_beat("Mochi and the Moon Bridge", "Choose a journey. STORY saves each level checkpoint; endless modes save separate local bests. DAILY is a short seeded run, the same layout all day. Lanterns burn in the Meadow for the Moon Festival.", "START " + display_mode(mode), true)
+ show_beat("Mochi and the Moon Bridge", "Choose a journey. STORY saves each level checkpoint; endless modes save separate local bests. DAILY is a short seeded run, the same layout all day. Lanterns burn in the Meadow for the Moon Festival.", start_action_label(), true)
  mode_select.show()
  menu_button.hide()
  pause_button.hide()
@@ -3866,6 +3866,14 @@ func shown_average(rows: Array) -> String:
   for metric in sums: sums[metric] += float(row.get(metric,0))
  # W26 cycle 118: "Shown average (1 runs)" - plural agreement in the stats popup.
  return "Shown average (%d %s):\n%d pts / %dm / %.1f treats / %s\n\n" % [rows.size(),"run" if rows.size() == 1 else "runs",roundi(sums.score/rows.size()),roundi(sums.distance/rows.size()),sums.treats/rows.size(),fmt_playtime(roundi(sums.seconds/rows.size()))]
+
+# W26 cycle 163: name the real start state - a first journey is BEGIN, a
+# saved checkpoint is RESUME, endless modes START their mode. Before, a
+# first-ever launch read "BEGIN / RESUME JOURNEY" and re-picking Story with
+# a saved checkpoint read "START STORY".
+func start_action_label() -> String:
+ if mode == "story": return "RESUME JOURNEY" if level > 0 else "BEGIN JOURNEY"
+ return "START " + display_mode(mode)
 
 func display_mode(key: String) -> String:
  return {"easy":"CHILL","normal":"CLASSIC","hard":"RUSH","story":"STORY","mission":"MISSION","chase":"CHASE"}.get(key,key.to_upper())

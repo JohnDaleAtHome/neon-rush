@@ -164,6 +164,15 @@ var beat_fade_t = 1.0
 # W26 cycle 70: UI clock for menu-space animation (elapsed only ticks while
 # running, so button pulses need their own time).
 var ui_clock = 0.0
+# W26 cycle 72: ambient shooting star - a rare streak crosses the top of the
+# sky. Dedicated RNG (never the gameplay rng), skipped under light mode /
+# reduced motion.
+var shoot_star: ColorRect = null
+var shoot_star_t = 0.0
+var shoot_star_from = Vector2.ZERO
+var shoot_star_to = Vector2.ZERO
+var shoot_star_next = 5.0
+var shoot_star_rng = RandomNumberGenerator.new()
 # W26 cycle 58: gold beat-screen flash when a run ends on a new best.
 var gold_flash: ColorRect = null
 var gold_flash_t = 0.0
@@ -304,6 +313,7 @@ func box(size: Vector3, pos: Vector3, color: Color) -> MeshInstance3D:
 func _ready():
  preload("res://scripts/web_touch_cancel.gd").install()
  rng.randomize()
+ shoot_star_rng.seed = 917331
  var env = WorldEnvironment.new()
  env_world = env
  var e = Environment.new()
@@ -1382,6 +1392,33 @@ func _process(dt):
   for item in entities: debug_entities.append({"kind":item.get_meta("kind"),"x":item.position.x,"z":item.position.z,"lane":item.get_meta("lane",-1)})
   JavaScriptBridge.eval("window.neonQA="+JSON.stringify({"mode":mode,"level":level,"lane":lane,"height":height,"running":running,"paused":paused,"unlock":unlock,"pending":pending_advance,"action":action.text,"entities":debug_entities,"boss_lane":boss_lane,"boss_open":last_open,"boss_hp":boss_hp,"message":message.text,"pieces":pieces,"hearts":hearts,"dew":dew,"stats":stats,"options":options})+";",true)
  ui_clock += dt
+ # W26 cycle 72: shoot the star across the top of the sky, then fade it out.
+ if feel_allowed() and not paused:
+  shoot_star_next -= dt
+  if shoot_star_next <= 0 and shoot_star == null and is_instance_valid(overlay_root):
+   shoot_star = ColorRect.new()
+   shoot_star.color = Color("fff6d8")
+   shoot_star.size = Vector2(46, 2)
+   shoot_star.rotation = deg_to_rad(14)
+   shoot_star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+   var sy = shoot_star_rng.randf_range(30.0, 170.0)
+   shoot_star_from = Vector2(430.0, sy)
+   shoot_star_to = Vector2(-80.0, sy + 130.0)
+   shoot_star.position = shoot_star_from
+   overlay_root.add_child(shoot_star)
+   shoot_star_t = 0.0
+   shoot_star_next = shoot_star_rng.randf_range(8.0, 16.0)
+ if shoot_star != null:
+  if is_instance_valid(shoot_star):
+   shoot_star_t += dt / 0.9
+   var sk = clampf(shoot_star_t, 0.0, 1.0)
+   shoot_star.position = shoot_star_from.lerp(shoot_star_to, sk)
+   shoot_star.modulate.a = (1.0 - sk) * 0.9
+   if shoot_star_t >= 1.0 or not feel_allowed():
+    shoot_star.queue_free()
+    shoot_star = null
+  else:
+   shoot_star = null
  if not paused: update_feel(dt)
  # W26 cycle 70: the primary action button breathes while a card is up, so the
  # next step draws the eye (steady under light mode / reduced motion).

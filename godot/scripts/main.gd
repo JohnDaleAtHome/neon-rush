@@ -926,7 +926,10 @@ func start_level():
   assert(pieces.size() == 5)
   boss = create_guardian()
   message.text = "ECLIPSE KEY weakens the Guardian: one light breaks."
- if mode != "story": message.text = NeonHudTheme.mode_hint(mode)
+ # W26 cycle 112: the daily ritual opened with the generic endless hint
+ # ("Three treats build a magnet chain") - name the actual ritual instead.
+ if mode == "daily": message.text = "Same layout all day - reach %dm to clear today's ritual." % DAILY_GOAL
+ elif mode != "story": message.text = NeonHudTheme.mode_hint(mode)
  banner_time = 7.0 if options.banners else 0.1
  story_line = STORY_INTRO_LINES[level] if mode == "story" else ""
  story_line_time = 6.0 if mode == "story" else 0.0

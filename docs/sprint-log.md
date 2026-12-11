@@ -145,3 +145,5 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 | 137 | Dec 12 01:00 | Format the run result duration | The end card now uses the same minute/hour display as history. Score count-up keeps the same duration, and recorded seconds are unchanged. | Improved: 155s to 2m 35s at both start and finish of the score count-up, 155 stored in both. 390px rendered pair docs/sprint-shots/c137-result-time-{before,after}.png; full 103/103. | 695aa67 |
 
 - **138 · 2afb113** · Format the live HUD timer in Story, Mission and other modes. Classic at 390×844: 155s → 2m 35s, with space beside Pause; a 3,715-second probe still shows live seconds (61m 55s). Fast regression: 4/4. [Before](sprint-shots/c138-hud-time-before.png) · [After](sprint-shots/c138-hud-time-after.png).
+
+- **139 · e5f6064** · Show Daily Ritual progress against its goal on pause. Improved: 150m alone became 150 / 300m in the 390px render, points and treats retained, and the Classic pause text matched exactly. Fast and Daily regression: 5/5. [Before](sprint-shots/c139-daily-pause-before.png) · [After](sprint-shots/c139-daily-pause-after.png).

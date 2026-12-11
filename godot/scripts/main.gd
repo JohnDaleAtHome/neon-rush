@@ -528,6 +528,7 @@ func _ready():
  NeonHudTheme.apply(root, {"primary": action, "pad": controls, "pause": pause_button, "hud": hud, "title": message, "status": status_label, "progress": progress_label, "dimmer": dimmer})
  var had_engine_options = FileAccess.file_exists("user://options.json") or browser_options_exist()
  load_stats()
+ refresh_mode_bests()
  load_options()
  setup_audio()
  apply_system_motion()
@@ -2594,6 +2595,17 @@ func show_stats():
 func save_stats():
  browser_backup("stats",{"records":stats,"history":history,"totals":totals,"totals_scope":totals_scope})
  if not save_file_text("user://stats.json",JSON.stringify({"records":stats,"history":history,"totals":totals,"totals_scope":totals_scope})): set_storage_warning()
+ refresh_mode_bests()
+
+# W26 cycle 75: the mode picker shows each mode's stored best, so a glance
+# says where the next record hunt is.
+func refresh_mode_bests():
+ if mode_select == null: return
+ var base = ["STORY - Moon Bridge", "CHILL", "CLASSIC", "RUSH", "CHASE", "MISSION", "DAILY"]
+ for i in range(base.size()):
+  var rec = stats.get(mode_names[i], {})
+  var best = int(rec.get("best", 0)) if rec is Dictionary else 0
+  mode_select.set_item_text(i, base[i] if best <= 0 else "%s - best %d" % [base[i], best])
 
 func load_stats():
  var backup = browser_restore("stats")

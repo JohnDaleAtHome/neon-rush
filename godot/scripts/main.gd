@@ -2892,6 +2892,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   var remaining := DAILY_GOAL - int(distance)
   if not title_override.is_empty():
    result_note = "Ritual goal reached: %dm" % DAILY_GOAL
+   # W26 cycle 164: the clear beat never named the streak it just grew -
+   # the picker is the only place streaks show. Two or more days earns a line.
+   var streak := int(stats.get("daily_streak", 0))
+   if streak >= 2: result_note += " - %d day streak" % streak
   else:
    # W26 cycle 161: crashing on a same-day replay read "Nm short of the
    # ritual goal" though the goal is already cleared - name the replay.

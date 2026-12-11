@@ -2256,6 +2256,12 @@ func update_hud():
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(magnet_time / 3.0, 0.0, 1.0)
    chain_bar.color = Color("2e6f7e") if options.light else Color("9fe8ff")
+   # W26 cycle 87: last second of the magnet window - the bar flashes hot so
+   # the vacuum-now moment does not slip by silently (mirrors the chain
+   # payoff warning, c68; steady warm under light mode / reduced motion).
+   if magnet_time < 1.0:
+    var mag_hot = 0.5 + 0.5 * sin(elapsed * 14.0) if feel_allowed() else 0.6
+    chain_bar.color = (Color("2e6f7e") if options.light else Color("9fe8ff")).lerp(Color("ff5a3c"), mag_hot)
   elif chain > 0:
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(chain_time / 4.0, 0.0, 1.0)

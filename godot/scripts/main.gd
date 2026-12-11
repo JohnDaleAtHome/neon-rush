@@ -1521,7 +1521,11 @@ func _process(dt):
   spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 16, 3.0, 3.6)
  chain_time = maxf(0, chain_time - dt)
  magnet_time = maxf(0, magnet_time - dt)
- if chain_time <= 0: chain = 0
+ # W26 cycle 73: a 2/3 chain expiring earns a soft "SO CLOSE!" - the miss was
+ # silent, and the hot-bar warning (c68) needs a beat when it goes unheeded.
+ if chain_time <= 0:
+  if chain == 2 and feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.4, 0), "SO CLOSE!", Color("d8ccff"))
+  chain = 0
  if mode in ["easy", "normal", "hard"]:
   speed = minf(23 if mode == "easy" else 38 if mode == "hard" else 32, speed + dt * (0.2 if mode == "easy" else 0.42 if mode == "hard" else 0.35))
   for m in [32, 26, 20]:

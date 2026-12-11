@@ -795,6 +795,12 @@ func start_level():
  apply_music()
  if options.sound: music_player.play()
  update_hud()
+ # W26 cycle 48: run-start spark - a gold GO! pop and a small burst at Mochi's
+ # feet mark the moment the run comes alive instead of the world silently
+ # starting to scroll.
+ if feel_allowed():
+  spawn_score_pop(player.position + Vector3(0, 2.0, -1.0), "GO!", Color("ffe9a8"))
+  spawn_burst(player.position + Vector3(0, 0.5, 0), Color("ffe9a8"), 8, 2.0, 2.4)
 
 func spawn_wave():
  var l = rng.randi_range(0, 2)

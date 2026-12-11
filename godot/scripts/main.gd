@@ -2356,6 +2356,8 @@ func update_hud():
   var best_pts = int(stats.get(mode, {}).get("best", 0))
   var best_m = int(stats.get(mode, {}).get("distance", 0))
   var best_line = "Best %d - %dm" % [best_pts, best_m] if best_pts > 0 or best_m > 0 else "First run - set a record!"
+  if mode == "daily":
+   best_line = "Cleared today" if str(stats.get("daily_last_date", "")) == daily_date() else "Goal: reach %dm" % DAILY_GOAL
   hud.text = "%s  %d pts\n%d m  %d treats  %s\n%s" % [display_mode(mode), int(score), int(distance), collected, timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4): hud.text += "\nShadow %.1fm%s" % [shadow_gap, " - TOO CLOSE!" if shadow_gap < 6.0 and running else ""]
  # W26 cycle 90: chase costs hearts on hits but never showed the count - the

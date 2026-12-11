@@ -169,6 +169,9 @@ var dust_puffs = []
 var dust_time = 0.0
 # W26 cycle 5: floating score pop where a dew orb is collected.
 var score_pops = []
+# W26 cycle 67: collect sparks - a gold mote arcs from the pickup to the HUD
+# score counter so a collect reads as score flowing in (feel-gated).
+var collect_sparks = []
 # W26 cycle 49: HUD score pulse - chip pops gold/scales when the score ticks.
 var hud_pulse = 0.0
 var hud_pulse_score = 0
@@ -1198,6 +1201,20 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color):
  add_child(label)
  score_pops.append({"node": label, "age": 0.0, "life": 0.7})
 
+func spawn_collect_spark(world_pos: Vector3):
+ if not feel_allowed(): return
+ if collect_sparks.size() >= 8: return
+ if camera == null or not is_instance_valid(camera): return
+ if overlay_root == null or not is_instance_valid(overlay_root): return
+ var c = ColorRect.new()
+ c.color = Color("ffe9a8")
+ c.size = Vector2(8, 8)
+ c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ overlay_root.add_child(c)
+ var from = camera.unproject_position(world_pos + Vector3(0, 0.6, 0)) - c.size * 0.5
+ c.position = from
+ collect_sparks.append({"node": c, "t": 0.0, "from": from})
+
 static func portrait_fov(aspect: float) -> float:
  if aspect <= 0.0: return 75.0
  var base_half = deg_to_rad(75.0) / 2.0
@@ -1222,6 +1239,18 @@ func update_feel(dt: float):
   hud.self_modulate = Color(1, 1, 1).lerp(Color(1.0, 0.9, 0.6), pulse_k)
  else:
   hud.scale = Vector2.ONE
+ # W26 cycle 67: sparks ease toward the HUD score chip and fade out on arrival.
+ var spark_target = Vector2(60, 38)
+ for spark in collect_sparks.duplicate():
+  if not is_instance_valid(spark.node): collect_sparks.erase(spark); continue
+  spark.t += dt / 0.45
+  var k = clampf(spark.t, 0.0, 1.0)
+  var ease = 1.0 - (1.0 - k) * (1.0 - k)
+  spark.node.position = spark.from.lerp(spark_target, ease)
+  spark.node.modulate.a = 1.0 - k * k
+  if spark.t >= 1.0:
+   spark.node.queue_free()
+   collect_sparks.erase(spark)
   hud.self_modulate = Color(1, 1, 1)
  # W26 cycle 63: the DEW n / 6 progress line flashes mint and scales when a
  # dew drop lands, so gathering reads on the HUD, not only in the world.
@@ -1831,6 +1860,7 @@ func _process(dt):
     sound("coin")
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fd8ff"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "+50", Color("ffe9a8"))
+    spawn_collect_spark(item.position)
     if height > 1.0 and feel_allowed():
      # W26 cycle 33: call out treats caught mid-jump.
      spawn_score_pop(item.position + Vector3(0, 2.0, 0), "SKY TREAT!", Color("b8ffff"))

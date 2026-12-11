@@ -712,7 +712,11 @@ func request_discard(destination: String):
   action.text = "KEEP RUN"
   fresh_button.text = "DISCARD & RESTART?" if destination == "restart" else "RESTART RUN"
   menu_button.text = "DISCARD & EXIT TO MENU?" if destination == "menu" else "DISCARD RUN / MAIN MENU"
-  message.text = "Restart from the beginning?\nYour current attempt will end." if destination == "restart" else "Return to the main menu?\nYour current attempt will end."
+  var prompt := "Return to the main menu?"
+  if destination == "restart":
+   prompt = "Restart this level from its checkpoint?" if mode == "story" else "Restart from the beginning?"
+  message.text = prompt + "\nYour current attempt will end."
+  adapt_layout()
   return
  if destination == "restart":
   if elapsed > 0:

@@ -3658,11 +3658,20 @@ func open_stats():
  # W26 cycle 110: the export buttons fired silently - name what was saved,
  # or that it failed (the non-web file write can).
  var export_status = Label.new()
+ export_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  for kind in ["JSON","CSV"]:
   var button = Button.new()
   button.text = "EXPORT " + kind
   button.custom_minimum_size = Vector2(145,44)
-  button.pressed.connect(func(): export_status.text = "Exported neon-rush-stats.%s - check downloads" % kind.to_lower() if export_stats(kind) else "Export failed - storage unavailable")
+  button.pressed.connect(func():
+   var filename = "neon-rush-stats." + kind.to_lower()
+   if not export_stats(kind):
+    export_status.text = "Export failed - storage unavailable"
+   elif OS.has_feature("web"):
+    export_status.text = "Download requested: " + filename
+   else:
+    export_status.text = "Saved %s in the game data folder." % filename
+  )
   exports.add_child(button)
  list.add_child(exports)
  export_status.add_theme_font_size_override("font_size",14)

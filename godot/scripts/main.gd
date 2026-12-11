@@ -41,6 +41,10 @@ var pickup_feedback_time = 0.0
 # re-reading stats after record_endless_attempt has already raised it.
 var run_best_at_start = -1
 var new_best_announced = false
+# W26 cycle 66: personal-best finish tape - a gold strip across the track at
+# the stored best distance in endless modes; crossing it earns a celebration.
+var best_tape: MeshInstance3D = null
+var best_tape_dist = -1
 var shield = false
 var shield_time = 12.0
 var magnet_time = 0.0
@@ -763,6 +767,9 @@ func start_level():
  l4_first_wave_done = false
  run_best_at_start = int(stats.get(mode, {}).get("best", 0))
  new_best_announced = false
+ if best_tape != null and is_instance_valid(best_tape): best_tape.queue_free()
+ best_tape = null
+ best_tape_dist = int(stats.get(mode, {}).get("distance", 0)) if mode in ["easy", "normal", "hard", "daily"] else -1
  shield = false
  shield_time = 12
  magnet_time = 0
@@ -1459,6 +1466,26 @@ func _process(dt):
  if lane != prev_lane:
   if feel_allowed() and height < 0.05: spawn_lane_dust(lane - prev_lane)
   prev_lane = lane
+ # W26 cycle 66: the personal-best tape slides toward the player like track
+ # geometry; crossing it pops a gold celebration.
+ if best_tape_dist > 0 and running:
+  var tape_left = best_tape_dist - distance
+  if tape_left <= 0:
+   if best_tape != null and is_instance_valid(best_tape): best_tape.queue_free()
+   best_tape = null
+   best_tape_dist = -1
+   sound("star")
+   if feel_allowed():
+    spawn_score_pop(player.position + Vector3(0, 1.8, 0), "BEST DISTANCE!", Color("ffd76a"))
+    spawn_burst(player.position + Vector3(0, 1.1, 0), Color("ffd76a"), 10, 2.6, 3.0)
+  elif tape_left < 90:
+   if best_tape == null:
+    best_tape = box(Vector3(6.6, 0.06, 3.0), Vector3(0, 0.05, 0), Color("ffd76a"))
+    best_tape.material_override.emission_enabled = true
+    best_tape.material_override.emission = Color("ffd76a")
+    best_tape.material_override.emission_energy_multiplier = 2.0
+   best_tape.position.z = -tape_left
+   if feel_allowed(): best_tape.material_override.emission_energy_multiplier = 1.2 + 0.8 * sin(elapsed * 6.0)
  player.position.x = lerpf(player.position.x, LANES[lane], minf(1, dt * 12))
  jump_buffer = maxf(0, jump_buffer - dt)
  velocity -= (19 if mode == "story" and level == 1 else 26) * dt

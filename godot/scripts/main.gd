@@ -162,6 +162,9 @@ var dust_puffs = []
 var dust_time = 0.0
 # W26 cycle 5: floating score pop where a dew orb is collected.
 var score_pops = []
+# W26 cycle 49: HUD score pulse - chip pops gold/scales when the score ticks.
+var hud_pulse = 0.0
+var hud_pulse_score = 0
 # W26 cycle 7: squash-and-stretch on jump takeoff and landing (feel-gated).
 var squash_t = 0.0
 var squash_amp = 0.0
@@ -1176,6 +1179,22 @@ func _update_camera_framing() -> void:
  var vp = get_viewport().get_visible_rect().size
  camera.fov = portrait_fov(vp.x / maxf(vp.y, 1.0))
 func update_feel(dt: float):
+ # W26 cycle 49: HUD score pulse - the counter chip flashes gold and scales
+ # up briefly when the score ticks, so gains register on the HUD itself, not
+ # only on world pops. self_modulate leaves the low-hearts red tint
+ # (hud.modulate) untouched.
+ # Distance trickles in continuously (score += speed*dt*2), so pulse only on
+ # real pickups/bonuses: a jump of 5+ points in one frame.
+ if score - hud_pulse_score >= 5.0: hud_pulse = 0.3
+ hud_pulse_score = score
+ if hud_pulse > 0.0 and feel_allowed():
+  hud_pulse = maxf(0.0, hud_pulse - dt)
+  var pulse_k = hud_pulse / 0.3
+  hud.scale = Vector2.ONE * (1.0 + 0.12 * pulse_k)
+  hud.self_modulate = Color(1, 1, 1).lerp(Color(1.0, 0.9, 0.6), pulse_k)
+ else:
+  hud.scale = Vector2.ONE
+  hud.self_modulate = Color(1, 1, 1)
  if not feel_allowed():
   shake = 0.0
   if camera.position != FEEL_CAMERA_BASE: camera.position = FEEL_CAMERA_BASE

@@ -3728,11 +3728,19 @@ func friendly_run_date(ts: String) -> String:
  if bits.size() != 3: return raw
  for b in bits:
   if not b.is_valid_int(): return raw
- var run_noon := {"year": int(bits[0]), "month": int(bits[1]), "day": int(bits[2]), "hour": 12, "minute": 0, "second": 0}
+ var year := int(bits[0])
+ var month := int(bits[1])
+ var day := int(bits[2])
+ if year < 1 or month < 1 or month > 12 or day < 1: return raw
+ var leap := year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+ var month_lengths := [31,29 if leap else 28,31,30,31,30,31,31,30,31,30,31]
+ if day > month_lengths[month - 1]: return raw
+ var run_noon := {"year": year, "month": month, "day": day, "hour": 12, "minute": 0, "second": 0}
  var t := Time.get_date_dict_from_system()
  var today_noon := {"year": t.year, "month": t.month, "day": t.day, "hour": 12, "minute": 0, "second": 0}
  var days := int(round((Time.get_unix_time_from_datetime_dict(today_noon) - Time.get_unix_time_from_datetime_dict(run_noon)) / 86400.0))
- if days <= 0: return "today"
+ if days < 0: return date_part
+ if days == 0: return "today"
  if days == 1: return "yesterday"
  if days < 7: return "%d days ago" % days
  return date_part

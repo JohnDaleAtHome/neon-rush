@@ -649,6 +649,8 @@ func toggle_pause():
  if paused:
   progress_label.hide()
   status_label.hide()
+  status_back.hide()
+  if chain_bar != null: chain_bar.hide()
   dimmer.show()
   stop_audio()
   controls.hide()
@@ -754,6 +756,8 @@ func show_beat(title: String, words: String, label: String, illustrated_menu: bo
  stop_audio()
  status_label.text = ""
  progress_label.text = ""
+ status_back.hide()
+ if chain_bar != null: chain_bar.hide()
  menu_button.hide()
  mode_select.visible = not pending_advance
  pause_button.hide()

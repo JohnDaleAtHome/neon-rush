@@ -2209,7 +2209,11 @@ func update_star_storm(dt:float):
 func end_finale():
  finale=false
  if mode=="story":finish_story()
- else:finish_run("Mission complete! Mochi gathered, frost crossed, guardian calmed.")
+ else:
+  finish_run("Mission complete! Mochi gathered, frost crossed, guardian calmed.")
+  # W26 cycle 93: calming the guardian is the mission's payoff - give it the
+  # same gold beat-screen flash a new best (c58) or daily clear (c92) earns.
+  if feel_allowed(): flash_gold_beat()
 
 func guardian_bolt_approaching() -> bool:
  for item in entities:

@@ -712,7 +712,7 @@ func request_discard(destination: String):
  if destination == "restart":
   if elapsed > 0:
    if mode == "story": record_story_attempt("discarded for restart")
-   else: record_endless_attempt()
+   else: record_endless_attempt("discarded for restart")
   start_level()
  else: return_menu()
 
@@ -721,7 +721,7 @@ func return_menu():
  reset_discard_prompt()
  if elapsed > 0 and not campaign_run_recorded:
   if mode == "story": record_story_attempt("discarded")
-  else: record_endless_attempt()
+  else: record_endless_attempt("discarded")
  running = false
  paused = false
  for item in entities: item.queue_free()
@@ -2800,7 +2800,10 @@ func update_unlock(dt: float):
   save_checkpoint()
   start_level()
 
-func record_endless_attempt():
+# W26 cycle 117: endless history rows stored no outcome - RECENT RUNS showed
+# what happened numerically but never why the run ended (story rows have
+# outcomes). The finish reason now rides along and displays like story's.
+func record_endless_attempt(outcome := ""):
  if campaign_run_recorded: return
  campaign_run_recorded = true
  var record: Dictionary = stats.get(mode, {"best": 0, "distance": 0, "treats": 0, "seconds": 0, "runs": 0})
@@ -2811,12 +2814,14 @@ func record_endless_attempt():
  record.runs = int(record.runs) + 1
  stats[mode] = record
  add_run_totals()
- history.push_front({"mode":mode,"score":int(score),"distance":int(distance),"treats":collected,"seconds":int(elapsed),"completed_at":Time.get_datetime_string_from_system()})
+ var row = {"mode":mode,"score":int(score),"distance":int(distance),"treats":collected,"seconds":int(elapsed),"completed_at":Time.get_datetime_string_from_system()}
+ if outcome != "": row["outcome"] = outcome
+ history.push_front(row)
  history = history.slice(0,20)
  save_stats()
 
 func finish_run(reason: String):
- record_endless_attempt()
+ record_endless_attempt(reason)
  var record: Dictionary = stats.get(mode,{"best":0})
  var is_new_best = run_best_at_start > 0 and int(score) > run_best_at_start
  # W26 cycle 103: a run that lands just short of the best read the same flat
@@ -3677,7 +3682,7 @@ func open_stats():
   var shown = rows.slice(0,20 if limit.button_pressed else 5)
   history_label.text = "SHOWN RUNS / LAST 20 SAVED\n" + shown_average(shown)
   for r in shown:
-   var details = "Level %d - %s\n" % [int(r.get("level",1)),str(r.get("outcome","attempt"))] if r.mode == "story" and r.has("level") else ""
+   var details = "Level %d - %s\n" % [int(r.get("level",1)),str(r.get("outcome","attempt"))] if r.mode == "story" and r.has("level") else (str(r.get("outcome")) + "\n" if r.get("outcome") != null and str(r.get("outcome")) != "" else "")
    history_label.text += "%s %d pts / %dm\n%d treats / %ds\n%s%s\n\n" % [display_mode(r.mode),r.score,r.distance,r.treats,r.seconds,details,r.get("completed_at","")]
   if rows.is_empty(): history_label.text += "No saved runs yet."
  filter.item_selected.connect(func(_i): refresh.call())

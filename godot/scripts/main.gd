@@ -1360,6 +1360,11 @@ func _process(dt):
   save_options()
   apply_options()
   message.text = "GOLD ACCENTS UNLOCKED - 250m + 10 treats"
+  # W26 cycle 50: the gold unlock is the run's payoff moment - celebrate it
+  # with a gold burst and pop, not just a message line (feel-gated).
+  if feel_allowed():
+   spawn_score_pop(player.position + Vector3(0, 2.0, -1.0), "GOLD!", Color("ffd76a"))
+   spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 14, 3.2, 3.6)
   banner_time = 3.0
   # W26 cycle 14: goal-complete celebration - golden burst around Mochi and a
   # chime when the gold goal lands (burst is feel-gated inside spawn_burst).

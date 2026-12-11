@@ -92,6 +92,9 @@ var run_goal = false
 # W26 cycle 71: one-time callout when the 10-treat leg of the endless gold
 # goal lands - the 250m leg already pops distance milestones, this was silent.
 var treat_goal_announced = false
+# W26 cycle 86: the 250m distance leg of the gold goal announces itself once
+# per run (treat leg already pops TREAT GOAL!).
+var dist_goal_announced = false
 var campaign_run_recorded = false
 var storage_warning = ""
 var storage_notice_shown = false
@@ -795,6 +798,7 @@ func start_level():
  unlock = false
  run_goal = false
  treat_goal_announced = false
+ dist_goal_announced = false
  jump_scored.clear()
  for foot in footprints: foot.queue_free()
  footprints.clear()
@@ -1579,6 +1583,15 @@ func _process(dt):
   # chime when the gold goal lands (burst is feel-gated inside spawn_burst).
   sound("star")
   spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 16, 3.0, 3.6)
+ # W26 cycle 86: distance milestones land at 100/200/300m, so the 250m goal
+ # leg completes silently - call it out when treats are still short (when
+ # both legs land together, the gold celebration above owns the moment).
+ if not dist_goal_announced and distance >= 250 and mode in ["easy","normal","hard","chase"]:
+  dist_goal_announced = true
+  if collected < 10 and not run_goal:
+   pickup_feedback = "250M DONE - %d TREATS TO GO" % [10 - collected]
+   pickup_feedback_time = 2.0
+   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "250M DONE!", Color("ffe9a8"))
  chain_time = maxf(0, chain_time - dt)
  magnet_time = maxf(0, magnet_time - dt)
  # W26 cycle 73: a 2/3 chain expiring earns a soft "SO CLOSE!" - the miss was

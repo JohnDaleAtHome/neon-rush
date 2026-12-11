@@ -39,7 +39,7 @@ func run():
  g.shadow_gap = 2.55
  g._process(0.05)
  check("S2 chase run ends", not g.running and g.panel.visible)
- check("S2 chase message", "The shadow caught up" in g.message.text and g.action.text == "RETRY RUN")
+ check("S2 chase message", "The shadow caught up" in g.message.text and g.action.text == "RETRY CHASE")
  check("S2 chase attempt recorded", int(g.stats.chase.runs) == 1)
  # S3: above the threshold the gap only decays
  await boot("chase")

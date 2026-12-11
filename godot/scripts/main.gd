@@ -2918,10 +2918,13 @@ func refresh_mode_bests():
   # W26 cycle 89: name today's state - the picker says when the daily ritual
   # is already done, not only the mode's record.
   if mode_names[i] == "daily":
-   if str(stats.get("daily_last_date", "")) == daily_date():
+   var last_clear := str(stats.get("daily_last_date", ""))
+   var cleared_today := last_clear == daily_date()
+   if cleared_today:
     label = "DAILY - done today" + ("" if best <= 0 else " (best %d)" % best)
    var streak = int(stats.get("daily_streak", 0))
-   if streak >= 2: label += " - %d day streak" % streak
+   if streak >= 2 and (cleared_today or last_clear == date_days_ago(1)):
+    label += " - %d day streak" % streak
   mode_select.set_item_text(i, label)
 
 func load_stats():

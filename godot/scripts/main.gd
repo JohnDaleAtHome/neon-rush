@@ -4079,11 +4079,18 @@ func adapt_layout():
  progress_label.position.y = 155 if compact else 200
  message.position.x = (size.x-354)/2
  var art_card := (is_instance_valid(opening_card) and opening_card.visible) or (is_instance_valid(reunion_card) and reunion_card.visible)
- if not compact and not running and panel.visible and not pending_advance and mode_select.visible and not art_card:
-  # Fit the portrait results backing to its full text instead of the last run hint.
+ var text_result := not running and panel.visible and not pending_advance and mode_select.visible and not art_card
+ if compact and text_result:
+  message.add_theme_constant_override("line_spacing", 0)
+ else:
+  message.remove_theme_constant_override("line_spacing")
+ if text_result:
+  # Fit the result backing to its full text and reserve space before the first button.
   var font_size := message.get_theme_font_size("font_size")
   var text_height := message.get_theme_default_font().get_height(font_size) * message.get_line_count()
   var spacing := message.get_theme_constant("line_spacing") * maxi(0, message.get_line_count() - 1)
+  if compact:
+   panel.position.y = maxf(panel.position.y, message.position.y + text_height + spacing + 10.0)
   story_back.position = message.position - Vector2(4, 4)
   story_back.size = Vector2(message.size.x + 8.0, minf(text_height + spacing + 8.0, panel.position.y - story_back.position.y - 8.0))
   story_back.show()

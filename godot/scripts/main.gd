@@ -85,6 +85,9 @@ var stats_panel: PanelContainer
 var history: Array = []
 var gold_unlocked = false
 var run_goal = false
+# W26 cycle 71: one-time callout when the 10-treat leg of the endless gold
+# goal lands - the 250m leg already pops distance milestones, this was silent.
+var treat_goal_announced = false
 var campaign_run_recorded = false
 var storage_warning = ""
 var storage_notice_shown = false
@@ -753,6 +756,7 @@ func start_level():
  pending_advance = false
  unlock = false
  run_goal = false
+ treat_goal_announced = false
  jump_scored.clear()
  for foot in footprints: foot.queue_free()
  footprints.clear()
@@ -1200,6 +1204,17 @@ func spawn_whoosh(side: float):
 
 func spawn_score_pop(at: Vector3, text: String, tint: Color):
  if score_pops.size() >= 6: return
+ # W26 cycle 71: never stack pops - a new pop rises above any live pop
+ # crowding its slot so simultaneous callouts both stay readable.
+ var pos = at
+ var clear = false
+ while not clear:
+  clear = true
+  for pop in score_pops:
+   if is_instance_valid(pop.node) and absf(pop.node.position.y - pos.y) < 0.7 and absf(pop.node.position.x - pos.x) < 1.5 and absf(pop.node.position.z - pos.z) < 1.5:
+    pos.y += 0.8
+    clear = false
+    break
  var label = Label3D.new()
  label.text = text
  label.font_size = 72
@@ -1208,7 +1223,7 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color):
  label.modulate = tint
  label.outline_size = 10
  label.outline_modulate = Color(0.1, 0.08, 0.05, 0.8)
- label.position = at
+ label.position = pos
  add_child(label)
  score_pops.append({"node": label, "age": 0.0, "life": 0.7})
 
@@ -1888,6 +1903,13 @@ func _process(dt):
      # W26 cycle 33: call out treats caught mid-jump.
      spawn_score_pop(item.position + Vector3(0, 2.0, 0), "SKY TREAT!", Color("b8ffff"))
     if mode == "mission" and mission_phase == 0: mission_cores += 1
+    # W26 cycle 71: name the treat leg of the gold goal when it lands.
+    if not treat_goal_announced and collected >= 10 and mode in ["easy", "normal", "hard", "chase"]:
+     treat_goal_announced = true
+     sound("star")
+     if feel_allowed():
+      spawn_score_pop(player.position + Vector3(0, 2.4, 0), "TREAT GOAL!", Color("ffd76a"))
+      spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 9, 2.4, 2.8)
     if mode in ["easy", "normal", "hard", "chase"]:
      chain += 1
      chain_time = 4

@@ -3519,6 +3519,7 @@ func popup_frame(title: String) -> VBoxContainer:
   show_storage_notice.call_deferred()
  )
  var scroll = ScrollContainer.new()
+ scroll.follow_focus = true
  bg.add_child(scroll)
  var arrange = func():
   var viewport_size = get_viewport().get_visible_rect().size

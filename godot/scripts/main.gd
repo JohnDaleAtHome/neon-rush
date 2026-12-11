@@ -240,6 +240,9 @@ var ground: MeshInstance3D
 var hud: Label
 # W26 cycle 51: chain timer bar under the status line (built in HUD setup).
 var chain_bar: ColorRect = null
+# W26 cycle 77: FIRE button mirrors the guardian shield - dimmed while closed,
+# glowing mint while the fire window is open.
+var fire_button: Button = null
 var message: Label
 var panel: VBoxContainer
 var action: Button
@@ -492,6 +495,7 @@ func _ready():
   var code: int = entry[1]
   btn.pressed.connect(func(): input_action(code))
   controls.add_child(btn)
+  if code == 3: fire_button = btn
  pause_button = Button.new()
  pause_button.text = "PAUSE"
  pause_button.position = Vector2(286, 62)
@@ -2188,6 +2192,17 @@ func update_hud():
    var goal_frac = minf(clampf(distance / 250.0, 0.0, 1.0), clampf(collected / 10.0, 0.0, 1.0))
    chain_bar.size.x = 180.0 * goal_frac
    chain_bar.color = Color("8a6a1a") if options.light else Color("ffd76a")
+ # W26 cycle 77: FIRE mirrors the shield - dim while closed, mint glow while open.
+ if fire_button != null and is_instance_valid(fire_button):
+  var fire_fight = (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)
+  if fire_fight and running and not paused:
+   if last_open:
+    var fire_glow = 0.5 + 0.5 * sin(elapsed * 10.0) if feel_allowed() else 0.65
+    fire_button.modulate = Color(1, 1, 1).lerp(Color(0.6, 1.0, 0.78), fire_glow)
+   else:
+    fire_button.modulate = Color(0.55, 0.55, 0.6)
+  else:
+   fire_button.modulate = Color(1, 1, 1)
  # W26 cycle 12: low-hearts warning - the HUD tints warm red once a single
  # heart remains (story/mission show hearts), with a soft pulse while feel
  # effects are allowed; a steady red under light mode / reduced motion. Pure

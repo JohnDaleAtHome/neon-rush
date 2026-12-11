@@ -2893,7 +2893,12 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   if not title_override.is_empty():
    result_note = "Ritual goal reached: %dm" % DAILY_GOAL
   else:
-   result_note = "%dm short of the ritual goal" % remaining if remaining > 0 else "Ritual not cleared"
+   # W26 cycle 161: crashing on a same-day replay read "Nm short of the
+   # ritual goal" though the goal is already cleared - name the replay.
+   if str(stats.get("daily_last_date", "")) == daily_date():
+    result_note = "Ritual already cleared today - replay reached %dm" % int(distance)
+   else:
+    result_note = "%dm short of the ritual goal" % remaining if remaining > 0 else "Ritual not cleared"
  var duration := fmt_playtime(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat

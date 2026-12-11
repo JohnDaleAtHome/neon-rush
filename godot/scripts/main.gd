@@ -176,6 +176,10 @@ var beat_countup_t = 0.0
 var beat_countup_title = ""
 var beat_countup_fmt = ""
 var beat_countup_args = []
+# W26 cycle 88: run-start fade - the world fades in over ~0.35s instead of
+# popping in (feel-gated; dedicated overlay so the shared dimmer is untouched).
+var run_fade: ColorRect = null
+var run_fade_t = 0.0
 # W26 cycle 70: UI clock for menu-space animation (elapsed only ticks while
 # running, so button pulses need their own time).
 var ui_clock = 0.0
@@ -715,6 +719,9 @@ func return_menu():
 
 func show_beat(title: String, words: String, label: String, illustrated_menu: bool = false):
  beat_countup_target = -1
+ # a beat screen cancels any run-start fade still in flight
+ run_fade_t = 0.0
+ if run_fade != null and is_instance_valid(run_fade): run_fade.visible = false
  if is_instance_valid(opening_card): opening_card.visible = illustrated_menu
  if is_instance_valid(reunion_card): reunion_card.hide()
  message.show()
@@ -793,6 +800,17 @@ func start_level():
  for item in entities: item.queue_free()
  entities.clear()
  dimmer.hide()
+ # W26 cycle 88: fade the world in on run start.
+ if feel_allowed():
+  if run_fade == null:
+   run_fade = ColorRect.new()
+   run_fade.color = Color(0.025, 0.03, 0.06, 1.0)
+   run_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+   run_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+   overlay_root.add_child(run_fade)
+  run_fade_t = 0.35
+  run_fade.modulate.a = 1.0
+  run_fade.visible = true
  running = true
  pending_advance = false
  unlock = false
@@ -1489,6 +1507,11 @@ func _process(dt):
  if beat_fade_t < 1.0:
   beat_fade_t = minf(1.0, beat_fade_t + dt / 0.3)
   if is_instance_valid(panel): panel.modulate.a = 1.0 - (1.0 - beat_fade_t) * (1.0 - beat_fade_t)
+ if run_fade_t > 0:
+  run_fade_t = maxf(0.0, run_fade_t - dt)
+  if run_fade != null and is_instance_valid(run_fade):
+   run_fade.modulate.a = run_fade_t / 0.35
+   if run_fade_t <= 0: run_fade.visible = false
  if beat_countup_target >= 0:
   beat_countup_t += dt
   var count_frac = clampf(beat_countup_t / 1.0, 0.0, 1.0)

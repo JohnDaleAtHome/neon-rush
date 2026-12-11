@@ -885,6 +885,9 @@ func hurt():
   return
  hearts -= 1
  guard = 1.2
+ # W26 cycle 56: name the cost - a heart lost reads as a red pop, not only a
+ # quieter HUD number three lines up.
+ if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.6, 0), "-1 HEART", Color("ff6a5e"))
  sound("hurt")
  if mode == "chase" or (mode == "story" and level == 4): shadow_gap -= 4.5
  if hearts <= 0:

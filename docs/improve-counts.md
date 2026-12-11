@@ -10,6 +10,6 @@ TZ=Asia/Singapore git log --since='YYYY-MM-DD 00:00 +0800' --until='YYYY-MM-DD+1
 | --- | --- | --- |
 | Dec 10 | 2 | sprint started 23:40 SGT (partial) |
 | Dec 11 | 129 | final; target met |
-| Dec 12 | 29 | in progress as of 06:55 SGT |
+| Dec 12 | 30 | in progress as of 07:05 SGT |
 
 Updated at each day's end and at report time; last update Dec 12 05:30 SGT.

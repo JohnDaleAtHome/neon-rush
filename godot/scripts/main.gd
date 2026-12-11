@@ -1956,6 +1956,8 @@ func _process(dt):
    score += 20
    pickup_feedback = "+20 JUMP CLEAR"
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("a8ffc9"))
+   # W26 cycle 81: a small mint burst matches the juice of every other clear cue.
+   spawn_burst(player.position + Vector3(0, 0.9, 0), Color("a8ffc9"), 6, 1.7, 2.0)
    pickup_feedback_time = 0.9
   # W26 cycle 34: call out a clean slide under a beam (feedback only, no score).
   if kind == "beam" and absf(item.position.z) < 1.1 and slide_time > 0 and height < 0.1 and absf(item.position.x - player.position.x) < 1.0:
@@ -1963,6 +1965,8 @@ func _process(dt):
   if kind == "beam" and item.position.z > 1.1 and item.get_meta("limbo_clear",false) and not jump_scored.has(item.get_instance_id()):
    jump_scored[item.get_instance_id()] = true
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "LIMBO!", Color("9eccec"))
+   # W26 cycle 81: a small blue burst matches the juice of every other clear cue.
+   spawn_burst(player.position + Vector3(0, 0.6, 0), Color("9eccec"), 6, 1.7, 1.6)
   if kind == "ring" and not item.get_meta("ring_judged",false) and item.position.z >= -1.1:
    item.set_meta("ring_judged",true)
    if eclipse_ring_event=="incoming":eclipse_ring_event="none"

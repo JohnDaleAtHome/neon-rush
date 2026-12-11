@@ -3687,7 +3687,9 @@ func open_stats():
   history_label.text = "SHOWN RUNS / LAST 20 SAVED\n" + shown_average(shown)
   for r in shown:
    var details = "Level %d - %s\n" % [int(r.get("level",1)),str(r.get("outcome","attempt"))] if r.mode == "story" and r.has("level") else (str(r.get("outcome")) + "\n" if r.get("outcome") != null and str(r.get("outcome")) != "" else "")
-   history_label.text += "%s %d pts / %dm\n%d treats / %ds\n%s%s\n\n" % [display_mode(r.mode),r.score,r.distance,r.treats,r.seconds,details,r.get("completed_at","")]
+   # W26 cycle 120: history rows showed raw seconds ("95s") while the records
+   # section formats playtime (c104) - same clock, same format.
+   history_label.text += "%s %d pts / %dm\n%d treats / %s\n%s%s\n\n" % [display_mode(r.mode),r.score,r.distance,r.treats,fmt_playtime(int(r.seconds)),details,r.get("completed_at","")]
   if rows.is_empty(): history_label.text += "No saved runs yet."
  filter.item_selected.connect(func(_i): refresh.call())
  order.item_selected.connect(func(_i): refresh.call())
@@ -3701,7 +3703,7 @@ func shown_average(rows: Array) -> String:
  for row in rows:
   for metric in sums: sums[metric] += float(row.get(metric,0))
  # W26 cycle 118: "Shown average (1 runs)" - plural agreement in the stats popup.
- return "Shown average (%d %s):\n%d pts / %dm / %.1f treats / %ds\n\n" % [rows.size(),"run" if rows.size() == 1 else "runs",roundi(sums.score/rows.size()),roundi(sums.distance/rows.size()),sums.treats/rows.size(),roundi(sums.seconds/rows.size())]
+ return "Shown average (%d %s):\n%d pts / %dm / %.1f treats / %s\n\n" % [rows.size(),"run" if rows.size() == 1 else "runs",roundi(sums.score/rows.size()),roundi(sums.distance/rows.size()),sums.treats/rows.size(),fmt_playtime(roundi(sums.seconds/rows.size()))]
 
 func display_mode(key: String) -> String:
  return {"easy":"CHILL","normal":"CLASSIC","hard":"RUSH","story":"STORY","mission":"MISSION","chase":"CHASE"}.get(key,key.to_upper())

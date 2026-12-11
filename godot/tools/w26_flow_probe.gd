@@ -44,7 +44,7 @@ func run():
  g.shield = true
  g.hurt()
  check("S2 shield absorbed the hit", not g.shield and g.hearts == 99 and g.running)
- check("S2 guard and status set", abs(g.guard - 0.8) < 0.001 and g.status_label.text == "SHIELD SAVED YOU")
+ check("S2 guard and status set", abs(g.guard - 0.8) < 0.001 and g.pickup_feedback == "SHIELD SAVED YOU")
  # S3: endless hurt ends the run once
  await boot("easy")
  g.score = 500; g.distance = 120; g.collected = 3; g.elapsed = 20
@@ -92,7 +92,7 @@ func run():
  await boot("mission")
  g.mission_phase = 2; g.boss_hp = 3
  g.finish_run("test")
- check("S8 boss alive gives RUN COMPLETE", g.message.text.begins_with("RUN COMPLETE"))
+ check("S8 boss alive gives MISSION FAILED", g.message.text.begins_with("MISSION FAILED"))
  # S9: in-run new-best flash fires once and never on a first run
  await boot("normal")
  g.run_best_at_start = 0; g.score = 100

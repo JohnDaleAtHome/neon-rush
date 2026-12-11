@@ -2957,6 +2957,15 @@ func apply_stats_data(data: Dictionary) -> bool:
     var n = v.get(metric,0)
     record[metric] = int(n) if (n is float or n is int) and n >= 0 and n < 1e12 else 0
    stats[key] = record
+ # These keys describe Daily progress across sessions, not per-mode records.
+ var last_daily = records.get("daily_last_date")
+ if last_daily is String and last_daily.length() == 10 and last_daily.substr(4,1) == "-" and last_daily.substr(7,1) == "-":
+  var digits: String = last_daily.replace("-", "")
+  if digits.length() == 8 and digits.is_valid_int() and not digits.begins_with("+"):
+   stats["daily_last_date"] = last_daily
+   var streak = records.get("daily_streak")
+   if (streak is int or streak is float) and streak >= 1 and streak < 1e9 and streak == floor(streak):
+    stats["daily_streak"] = int(streak)
  for row in rows.slice(0,20):
   if not row is Dictionary or not row.get("mode","") in mode_names: continue
   var clean = {"mode":row.mode}

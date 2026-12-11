@@ -1977,6 +1977,8 @@ func _process(dt):
    score += 20
    pickup_feedback = "+20 RING CLEAR"
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("d5a8ff"))
+   # W26 cycle 82: ring clears get the same burst juice as jump/limbo clears (c81).
+   spawn_burst(player.position + Vector3(0, 1.2, 0), Color("d5a8ff"), 6, 1.7, 2.0)
    pickup_feedback_time = 0.9
   if kind == "star" and absf(item.position.z) < 1.4 and absf(item.position.x - player.position.x) < 1.3 and item.position.y < 2.0:
    score += 10

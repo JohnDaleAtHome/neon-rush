@@ -3689,13 +3689,35 @@ func open_stats():
    var details = "Level %d - %s\n" % [int(r.get("level",1)),str(r.get("outcome","attempt"))] if r.mode == "story" and r.has("level") else (str(r.get("outcome")) + "\n" if r.get("outcome") != null and str(r.get("outcome")) != "" else "")
    # W26 cycle 120: history rows showed raw seconds ("95s") while the records
    # section formats playtime (c104) - same clock, same format.
-   history_label.text += "%s %d pts / %dm\n%d treats / %s\n%s%s\n\n" % [display_mode(r.mode),r.score,r.distance,r.treats,fmt_playtime(int(r.seconds)),details,r.get("completed_at","")]
+   # W26 cycle 121: rows printed the raw save timestamp ("2026-12-11T20:41:00");
+   # recent runs read better as "today" / "yesterday" / "N days ago".
+   history_label.text += "%s %d pts / %dm\n%d treats / %s\n%s%s\n\n" % [display_mode(r.mode),r.score,r.distance,r.treats,fmt_playtime(int(r.seconds)),details,friendly_run_date(str(r.get("completed_at","")))]
   if rows.is_empty(): history_label.text += "No saved runs yet."
  filter.item_selected.connect(func(_i): refresh.call())
  order.item_selected.connect(func(_i): refresh.call())
  limit.toggled.connect(func(_on): refresh.call())
  refresh.call()
  NeonHudTheme.style_popup(list)
+
+# W26 cycle 121: friendly date for history rows - "today" / "yesterday" /
+# "N days ago" for the last week, the plain date beyond that, raw text when the
+# saved value is missing or not a date.
+func friendly_run_date(ts: String) -> String:
+ var raw := str(ts).strip_edges()
+ if raw.length() < 10: return raw
+ var date_part := raw.substr(0, 10)
+ var bits := date_part.split("-")
+ if bits.size() != 3: return raw
+ for b in bits:
+  if not b.is_valid_int(): return raw
+ var run_noon := {"year": int(bits[0]), "month": int(bits[1]), "day": int(bits[2]), "hour": 12, "minute": 0, "second": 0}
+ var t := Time.get_date_dict_from_system()
+ var today_noon := {"year": t.year, "month": t.month, "day": t.day, "hour": 12, "minute": 0, "second": 0}
+ var days := int(round((Time.get_unix_time_from_datetime_dict(today_noon) - Time.get_unix_time_from_datetime_dict(run_noon)) / 86400.0))
+ if days <= 0: return "today"
+ if days == 1: return "yesterday"
+ if days < 7: return "%d days ago" % days
+ return date_part
 
 func shown_average(rows: Array) -> String:
  if rows.is_empty(): return ""

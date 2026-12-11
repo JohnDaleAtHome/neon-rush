@@ -3727,6 +3727,17 @@ func open_stats():
  order.item_selected.connect(func(_i): refresh.call())
  limit.toggled.connect(func(_on): refresh.call())
  refresh.call()
+ if history_jump != null:
+  var back_to_top = Button.new()
+  back_to_top.text = "BACK TO TOP"
+  back_to_top.custom_minimum_size.y = 44
+  list.add_child(back_to_top)
+  var scroll := list.get_parent() as ScrollContainer
+  var close := list.get_child(1) as Button
+  back_to_top.pressed.connect(func():
+   close.grab_focus()
+   scroll.scroll_vertical = 0
+  )
  NeonHudTheme.style_popup(list)
 
 # W26 cycle 121: friendly date for history rows - "today" / "yesterday" /

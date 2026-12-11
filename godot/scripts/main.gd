@@ -1642,6 +1642,23 @@ func _process(dt):
   if item.has_meta("sway"):
    item.position.x = LANES[int(item.get_meta("lane"))] + sin(elapsed * 2 + float(item.get_instance_id() % 9)) * 0.8
   item.position.z += (12.5 if kind == "star" else -65 if kind == "shot" else speed) * dt
+  # W26 cycle 64: mint trail behind the guardian shot - the bolt reads as a
+  # streak, not a darting cube (feel-gated, lazy meta-child like c55).
+  if kind == "shot" and feel_allowed():
+   var strail = item.get_meta("trail") if item.has_meta("trail") else null
+   if strail == null:
+    strail = MeshInstance3D.new()
+    var sbox = BoxMesh.new()
+    sbox.size = Vector3(0.06, 0.06, 1.4)
+    strail.mesh = sbox
+    var smat = StandardMaterial3D.new()
+    smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    smat.albedo_color = Color("aaffdd", 0.35)
+    strail.material_override = smat
+    strail.position = Vector3(0, 0, 1.0)
+    item.add_child(strail)
+    item.set_meta("trail", strail)
   # W26 cycle 47: magnet drift - while the magnet is up, approaching orbs
   # visibly slide toward Mochi instead of popping into her from a lane away.
   # Drift is limited to the existing magnet pickup x-range, so the set of

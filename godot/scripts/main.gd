@@ -784,6 +784,15 @@ func daily_date() -> String:
  var d = Time.get_date_dict_from_system()
  return "%04d-%02d-%02d" % [d.year, d.month, d.day]
 
+# W26 cycle 106: the daily ritual tracks a consecutive-day streak.
+func date_days_ago(n: int) -> String:
+ # Note: get_date_dict_from_system() ignores a passed timestamp (Godot 4), so
+ # do calendar math on the local today via the UTC round-trip instead.
+ var today = Time.get_date_dict_from_system()
+ var unix0 = Time.get_unix_time_from_datetime_dict({"year": today.year, "month": today.month, "day": today.day, "hour": 0, "minute": 0, "second": 0})
+ var d = Time.get_date_dict_from_unix_time(unix0 - n * 86400)
+ return "%04d-%02d-%02d" % [d.year, d.month, d.day]
+
 func daily_seed() -> int:
  return hash(daily_date()) & 0x7fffffff
 
@@ -1614,6 +1623,9 @@ func _process(dt):
    spawn_score_pop(player.position + Vector3(0, 1.4, 0), "%dm!" % [dist_mark * 100] if big else "%dm" % [dist_mark * 100], Color("ffe9a8") if big else Color("d8ccff"))
  check_new_best()
  if mode == "daily" and running and distance >= DAILY_GOAL:
+  var prev_daily = str(stats.get("daily_last_date", ""))
+  if prev_daily != daily_date():
+   stats["daily_streak"] = int(stats.get("daily_streak", 0)) + 1 if prev_daily == date_days_ago(1) else 1
   stats["daily_last_date"] = daily_date()
   finish_run("Daily ritual cleared - a new seeded run arrives tomorrow")
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
@@ -2859,8 +2871,11 @@ func refresh_mode_bests():
   var label = base[i] if best <= 0 else "%s - best %d" % [base[i], best]
   # W26 cycle 89: name today's state - the picker says when the daily ritual
   # is already done, not only the mode's record.
-  if mode_names[i] == "daily" and str(stats.get("daily_last_date", "")) == daily_date():
-   label = "DAILY - done today" + ("" if best <= 0 else " (best %d)" % best)
+  if mode_names[i] == "daily":
+   if str(stats.get("daily_last_date", "")) == daily_date():
+    label = "DAILY - done today" + ("" if best <= 0 else " (best %d)" % best)
+   var streak = int(stats.get("daily_streak", 0))
+   if streak >= 2: label += " - %d day streak" % streak
   mode_select.set_item_text(i, label)
 
 func load_stats():

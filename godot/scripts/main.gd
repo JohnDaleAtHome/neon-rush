@@ -168,6 +168,9 @@ var score_pops = []
 # W26 cycle 49: HUD score pulse - chip pops gold/scales when the score ticks.
 var hud_pulse = 0.0
 var hud_pulse_score = 0
+# W26 cycle 63: progress-label pulse when dew is gathered on story L0.
+var progress_pulse = 0.0
+var progress_pulse_dew = 0
 # W26 cycle 7: squash-and-stretch on jump takeoff and landing (feel-gated).
 var squash_t = 0.0
 var squash_amp = 0.0
@@ -1213,6 +1216,18 @@ func update_feel(dt: float):
  else:
   hud.scale = Vector2.ONE
   hud.self_modulate = Color(1, 1, 1)
+ # W26 cycle 63: the DEW n / 6 progress line flashes mint and scales when a
+ # dew drop lands, so gathering reads on the HUD, not only in the world.
+ if dew > progress_pulse_dew: progress_pulse = 0.3
+ progress_pulse_dew = dew
+ if progress_pulse > 0.0 and feel_allowed():
+  progress_pulse = maxf(0.0, progress_pulse - dt)
+  var pp_k = progress_pulse / 0.3
+  progress_label.scale = Vector2.ONE * (1.0 + 0.15 * pp_k)
+  progress_label.self_modulate = Color(1, 1, 1).lerp(Color(0.65, 1.0, 0.85), pp_k)
+ else:
+  progress_label.scale = Vector2.ONE
+  progress_label.self_modulate = Color(1, 1, 1)
  if not feel_allowed():
   shake = 0.0
   if camera.position != FEEL_CAMERA_BASE: camera.position = FEEL_CAMERA_BASE

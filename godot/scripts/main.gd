@@ -589,7 +589,10 @@ func input_action(code: int):
    if feel_allowed(): squash_t = 0.18; squash_amp = 0.16; spawn_takeoff_dust(player.position)
    sound("jump")
   else: jump_buffer = 0.12
- elif code == 2 and height <= 0.01 and mode in ["story", "mission", "chase"]: slide_time = 0.65
+ elif code == 2 and height <= 0.01 and mode in ["story", "mission", "chase"]:
+  slide_time = 0.65
+  # W26 cycle 80: low whooshes sell the slide's burst of speed.
+  if feel_allowed(): spawn_whoosh(-1, 0.3); spawn_whoosh(1, 0.3)
  elif code == 3 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and fire_time <= 0:
   fire_time = 0.3
   # W26 cycle 38: mint muzzle flash gives the guardian shot some punch.
@@ -1227,8 +1230,9 @@ func spawn_wind_streak():
  add_child(st)
  wind_streaks.append({"node": st, "age": 0.0, "life": 0.45})
 
-func spawn_whoosh(side: float):
+func spawn_whoosh(side: float, y_base := 0.5):
  # W26 cycle 22: three thin streaks racing past on the near-miss side.
+ # y_base: cycle 80 - slides call with a low base so the streaks hug the ground.
  for i in range(3):
   if whooshes.size() >= 6: return
   var w = MeshInstance3D.new()
@@ -1241,7 +1245,7 @@ func spawn_whoosh(side: float):
   var tint = Color("bfe8ff")
   mat.albedo_color = Color(tint, 0.75)
   w.material_override = mat
-  w.position = player.position + Vector3(side * randf_range(0.7, 1.0), 0.5 + i * 0.4, -1.2 - i * 0.6)
+  w.position = player.position + Vector3(side * randf_range(0.7, 1.0), y_base + i * 0.4, -1.2 - i * 0.6)
   add_child(w)
   whooshes.append({"node": w, "age": 0.0, "life": 0.38})
 

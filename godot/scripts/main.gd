@@ -2112,7 +2112,16 @@ func _process(dt):
        # W26 cycle 24: name the reward - the cyan aura ring appears with no
        # explanation otherwise.
        if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "MAGNET!", Color("9fe8ff"))
-    if mode == "chase" or (mode == "story" and level == 4): shadow_gap = minf(28, shadow_gap + 1.4)
+    if mode == "chase" or (mode == "story" and level == 4):
+     var gap_before = shadow_gap
+     shadow_gap = minf(28, shadow_gap + 1.4)
+     # W26 cycle 96: a treat that pushes the shadow back out of the TOO
+     # CLOSE! window earns a relief beat - the escape was only inferable
+     # from the HUD number before.
+     if gap_before < 6.0 and shadow_gap >= 6.0:
+      pickup_feedback = "BREATHING ROOM"
+      pickup_feedback_time = 1.4
+      if feel_allowed(): spawn_burst(player.position + Vector3(0, 1.0, 0), Color("8affd8"), 7, 1.8, 2.2)
     entities.erase(item); item.queue_free()
    elif kind == "shield" and (swept.get("contact",false) or height < 1.8):
     shield = true

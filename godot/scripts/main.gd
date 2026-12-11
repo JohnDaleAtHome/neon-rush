@@ -66,6 +66,10 @@ var options_button: Button
 var popup_stack: Array[PanelContainer] = []
 var unlock = false
 var unlock_time = 0.0
+# W26 cycle 78: gold motes rise along the bridge during the unlock crossing -
+# the 5s walk is the story payoff and was visually plain (feel-gated via
+# spawn_burst; global randf only, never the gameplay rng).
+var unlock_mote_t = 0.0
 var gate: Node3D
 var footprints: Array[Node3D] = []
 var mission_phase = 0
@@ -2530,6 +2534,11 @@ func build_crossing_bridge() -> Node3D:
 func update_unlock(dt: float):
  if not unlock or not running or paused: return
  unlock_time += dt
+ # W26 cycle 78: celebration motes drift up around the crossing.
+ unlock_mote_t += dt
+ if unlock_mote_t >= 0.16:
+  unlock_mote_t = 0.0
+  spawn_burst(player.position + Vector3(randf_range(-2.4, 2.4), randf_range(0.2, 1.2), randf_range(-4.0, 1.0)), Color("ffd76a"), 3, 0.7, 1.4)
  if level == 0: MoonDewLight.update(gate,unlock_time,reduced_motion())
  if level == 2: blossom_gate.update(gate,unlock_time,reduced_motion())
  if level == 0 and unlock_time > 1.4 and unlock_time - dt <= 1.4: velocity = 13

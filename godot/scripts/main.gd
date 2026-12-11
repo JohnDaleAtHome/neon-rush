@@ -183,6 +183,10 @@ var gold_flash_t = 0.0
 # W26 cycle 43: bottom-edge darkness creeps up as the shadow closes in.
 var shadow_creep: TextureRect = null
 var hurt_flash_t = 0.0
+# W26 cycle 79: directional edge flash - a hit from the left/right also flashes
+# that screen edge so the side that hurt you reads peripherally (feel-gated).
+var hurt_edge: ColorRect = null
+var hurt_edge_t = 0.0
 var feel_bursts = []
 # W26 cycle 1: moon-dust run trail - soft puffs kicked up behind Mochi while
 # grounded. Gated by feel_allowed() so light mode and reduced motion stay
@@ -906,7 +910,7 @@ func spawn_wave():
   orb.set_meta("kind", "orb")
   entities.append(orb)
 
-func hurt():
+func hurt(side := 0.0):
  if not running or paused or guard > 0: return
  if feel_allowed(): shake = 0.5
  hit_stop(0.08)
@@ -929,6 +933,26 @@ func hurt():
    overlay_root.add_child(hurt_flash)
   hurt_flash_t = 0.3
   hurt_flash.visible = true
+  if side != 0.0:
+   if hurt_edge == null:
+    hurt_edge = ColorRect.new()
+    hurt_edge.color = Color(1.0, 0.1, 0.15, 0.0)
+    hurt_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    overlay_root.add_child(hurt_edge)
+   if side < 0:
+    hurt_edge.anchor_left = 0.0
+    hurt_edge.anchor_right = 0.38
+   else:
+    hurt_edge.anchor_left = 0.62
+    hurt_edge.anchor_right = 1.0
+   hurt_edge.anchor_top = 0.0
+   hurt_edge.anchor_bottom = 1.0
+   hurt_edge.offset_left = 0
+   hurt_edge.offset_right = 0
+   hurt_edge.offset_top = 0
+   hurt_edge.offset_bottom = 0
+   hurt_edge_t = 0.35
+   hurt_edge.visible = true
  if mode in ["easy", "normal", "hard", "daily"]:
   sound("hurt")
   finish_run("Jump low blocks. Dodge tall blocks.")
@@ -1323,6 +1347,11 @@ func update_feel(dt: float):
   if is_instance_valid(hurt_flash):
    hurt_flash.color.a = 0.22 * (hurt_flash_t / 0.3)
    if hurt_flash_t <= 0.0: hurt_flash.visible = false
+ if hurt_edge_t > 0.0:
+  hurt_edge_t = maxf(0.0, hurt_edge_t - dt)
+  if is_instance_valid(hurt_edge):
+   hurt_edge.color.a = 0.3 * (hurt_edge_t / 0.35)
+   if hurt_edge_t <= 0.0: hurt_edge.visible = false
  if gold_flash_t > 0.0:
   gold_flash_t = maxf(0.0, gold_flash_t - dt)
   if is_instance_valid(gold_flash):
@@ -2010,7 +2039,7 @@ func _process(dt):
     entities.erase(item); item.queue_free()
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
-    if swept.get("contact",false) or collision: hurt(); entities.erase(item); item.queue_free()
+    if swept.get("contact",false) or collision: hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)
  update_hud()

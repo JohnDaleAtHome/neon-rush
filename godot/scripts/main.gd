@@ -158,6 +158,9 @@ var hurt_flash: ColorRect = null
 # W26 cycle 69: beat cards ease in - a short fade softens the hard cut from
 # run to story card (skipped under light mode / reduced motion).
 var beat_fade_t = 1.0
+# W26 cycle 70: UI clock for menu-space animation (elapsed only ticks while
+# running, so button pulses need their own time).
+var ui_clock = 0.0
 # W26 cycle 58: gold beat-screen flash when a run ends on a new best.
 var gold_flash: ColorRect = null
 var gold_flash_t = 0.0
@@ -1363,7 +1366,15 @@ func _process(dt):
   var debug_entities = []
   for item in entities: debug_entities.append({"kind":item.get_meta("kind"),"x":item.position.x,"z":item.position.z,"lane":item.get_meta("lane",-1)})
   JavaScriptBridge.eval("window.neonQA="+JSON.stringify({"mode":mode,"level":level,"lane":lane,"height":height,"running":running,"paused":paused,"unlock":unlock,"pending":pending_advance,"action":action.text,"entities":debug_entities,"boss_lane":boss_lane,"boss_open":last_open,"boss_hp":boss_hp,"message":message.text,"pieces":pieces,"hearts":hearts,"dew":dew,"stats":stats,"options":options})+";",true)
+ ui_clock += dt
  if not paused: update_feel(dt)
+ # W26 cycle 70: the primary action button breathes while a card is up, so the
+ # next step draws the eye (steady under light mode / reduced motion).
+ if is_instance_valid(action):
+  if action.visible and feel_allowed():
+   action.self_modulate = Color(1, 1, 1).lerp(Color(1.0, 0.93, 0.7), 0.5 + 0.5 * sin(ui_clock * 3.0))
+  else:
+   action.self_modulate = Color(1, 1, 1)
  # W26 cycle 69: advance the beat-card fade even while the run is stopped.
  if beat_fade_t < 1.0:
   beat_fade_t = minf(1.0, beat_fade_t + dt / 0.3)

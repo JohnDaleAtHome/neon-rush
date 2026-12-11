@@ -1641,7 +1641,13 @@ func _process(dt):
    pickup_feedback_time = 2.0
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "250M DONE!", Color("ffe9a8"))
  chain_time = maxf(0, chain_time - dt)
+ # W26 cycle 99: the magnet window closing was silent - the aura ring
+ # just vanished and the pull radius snapped back. Name the fade.
+ var magnet_was = magnet_time
  magnet_time = maxf(0, magnet_time - dt)
+ if magnet_was > 0 and magnet_time <= 0:
+  pickup_feedback = "MAGNET FADED"
+  pickup_feedback_time = 0.9
  # W26 cycle 73: a 2/3 chain expiring earns a soft "SO CLOSE!" - the miss was
  # silent, and the hot-bar warning (c68) needs a beat when it goes unheeded.
  if chain_time <= 0:

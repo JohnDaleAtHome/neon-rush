@@ -295,6 +295,7 @@ var controls: HBoxContainer
 var current_action = ""
 var guard = 0.0
 var shadow_gap = 20.0
+var shadow_warning_active := false
 var story_line = ""
 var story_line_time = 0.0
 var boss_hp = 4
@@ -985,6 +986,7 @@ func start_level():
  top_speed_announced = false
  guard = 0
  shadow_gap = 20
+ shadow_warning_active = false
  boss_hp = guardian_max_hp()
  guardian_waver_announced = false
  boss_clock = 0
@@ -2073,6 +2075,10 @@ func _process(dt):
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
  if mode == "chase" or (mode == "story" and level == 4):
   shadow_gap -= dt * 1.1
+  var shadow_too_close: bool = shadow_gap < 6.0
+  if shadow_too_close and not shadow_warning_active and shadow_gap > 2.5:
+   sound("powerdown", 0.68)
+  shadow_warning_active = shadow_too_close
   # W26 cycle 43: the shadow was only a HUD number - now it looms on screen.
   if feel_allowed() and shadow_creep == null:
    shadow_creep = TextureRect.new()
@@ -2436,6 +2442,7 @@ func _process(dt):
     if mode == "chase" or (mode == "story" and level == 4):
      var gap_before = shadow_gap
      shadow_gap = minf(28, shadow_gap + 1.4)
+     if shadow_gap >= 6.0: shadow_warning_active = false
      # W26 cycle 96: a treat that pushes the shadow back out of the TOO
      # CLOSE! window earns a relief beat - the escape was only inferable
      # from the HUD number before.

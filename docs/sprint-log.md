@@ -303,3 +303,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: c115 fixed the generic journey line but left one advisory for three different hazard sets; phase 0 spawns only low blocks, phase 1 arches, phase 2 the guardian.
 - Evidence: probe tools/w26_c183_missionfail.gd stages hearts=1 deaths at all three phases: each shows its own reason + advice; 390x844 capture of the longest (guardian) text inspected: wraps inside the beat panel (/tmp/c183-after.png).
 - Validation: fast subset + test_guardian_feedback (7 suites) green, 0 errors. Full 103-suite run in progress (/tmp/full182, 58+/103 logs, no errors so far).
+
+## Full 103-suite regression - COMPLETE 12:28 SGT (started 11:35)
+- Result: 103/103 green with positive completion evidence per suite, zero SCRIPT ERROR. Logs in /tmp/full182/logs, audited for completion output (not just error absence).
+- Env handling (same as the 10:48 run): test_game_feel under --fixed-fps 60; test_stats_in_play and test_w24_portrait_framing at the default portrait window; test_daily_ritual solo; test_verified_save needed a fresh XDG dir (a killed earlier run left a directory that trips its line-12 assert). 16 suites truncated by the 12:02 sandbox restart were rerun.
+- Covers HEAD through 54ac1b4 (cycle 183). Ran ~40 min past the hourly mark due to the restart; cadence note kept honest here.

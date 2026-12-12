@@ -864,10 +864,10 @@ func apply_music():
  if music_player.stream==null or music_player.stream.resource_path!=path:
   var was_playing=music_player.playing
   music_player.stream=load(path)
-  if was_playing and options.sound:
-   music_player.play()
-   music_fade_t = 1.0
-   music_player.volume_db = -40.0
+  # A fresh world can start from a silent menu or retry card.
+  music_fade_t = 1.0 if options.sound else 0.0
+  music_player.volume_db = -40.0 if options.sound else -16.0
+  if was_playing and options.sound: music_player.play()
 
 func daily_date() -> String:
  var d = Time.get_date_dict_from_system()

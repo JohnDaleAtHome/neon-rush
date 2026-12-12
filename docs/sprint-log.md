@@ -587,3 +587,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: repeated slide inputs still refresh the slide timer but no longer layer another whoosh onto the active slide. A new slide plays its own cue.
 - Verdict: improved. tools/w26_c225_slide_cue.gd measured five simultaneous cues on one sustained slide before, versus one after. The timer still refreshed to 0.65s, and a fresh slide queued a second cue. Standalone probe emitted resource cleanup warnings at exit in both builds.
 - Validation: 8/8 targeted suites, including game feel and the Pearl route slide. Last full native regression: 106/106 at about 20:19 SGT.
+
+## Cycle 226 - world music fades in from silence (2b88e54)
+- What: the existing fade-in now applies when the track changes from a silent screen, rather than only while the old track is playing. Same-track retries do not trigger a new fade.
+- Verdict: improved. tools/w26_c226_world_music_start.gd measured the Dunes track starting at -16 dB from silence before, versus -40 dB and settling at -16 dB after. Same-world retry stayed at -16 dB. Both probe runs emitted cleanup warnings at exit.
+- Validation: 8/8 targeted suites, including both music suites. Last full native regression: 106/106 at about 20:19 SGT.

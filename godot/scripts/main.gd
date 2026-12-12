@@ -1019,7 +1019,7 @@ func start_level():
  story_line_time = 6.0 if mode == "story" else 0.0
  apply_options()
  apply_music()
- if options.sound: music_player.play()
+ if options.sound: resume_music()
  update_hud()
  # W26 cycle 48: run-start spark - a gold GO! pop and a small burst at Mochi's
  # feet mark the moment the run comes alive instead of the world silently

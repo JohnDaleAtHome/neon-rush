@@ -632,3 +632,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the player's shot uses a higher, shorter version of the shared whoosh. The incoming guardian attacks keep their original sound.
 - Verdict: improved. tools/w26_c234_shot_tone.gd measured 1.45x pitch for the player shot versus 1.0x for the standard whoosh; one projectile and the 0.3s cooldown were unchanged. The standalone probe emitted resource cleanup warnings at exit.
 - Validation: full native regression 106/106 in three batches (36/36 + 36/36 + 34/34). The first batch resumed from 24 explicit passing verdicts after the call timed out, and finished 36/36.
+
+## Cycle 235 - share the best-distance tape chime (1bed8d7)
+- What: the best-distance tape shares the chime if a big distance milestone or new score best already played it that frame. The tape still chimes on its own and the callout is unchanged.
+- Verdict: improved. tools/w26_c235_tape_cue.gd measured two simultaneous star clips before and one after when all three events crossed. The solo tape cue still played once, with the same BEST DISTANCE! message. Both probes emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites, including stats in play. Last full native regression: 106/106 at about 22:24 SGT.

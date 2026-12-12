@@ -279,3 +279,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the gold goal is the endless run objective; only best numbers were kept, so repeat golds left no mark.
 - Evidence: probe tools/w26_c179_golds.gd - non-gold run does not count, gold run counts (golds=1, runs=2), record text gains "Gold goals met: 1", empty record unchanged, save/load round trip preserves it (LOADED=1).
 - Validation: test_stats_labels, test_stats_in_play, test_verified_save, test_stats_csv, test_campaign, test_session_proxies, test_systems, test_pause_guard green, 0 errors. Full 103-suite green at 10:48 SGT; next due ~11:48.
+
+## Cycle 180 - How to Play names the collapsing bridge (4922048)
+- What: READ THE TRACK gained "In Chase and the Shadow Comet, the star bridge cracks, then drops away - jump the gap." The bridge is a distinct full-width timed-jump hazard that the help never mentioned (death advice names it, help did not).
+- Why: players meet the bridge in Chase and Story level 5; the only in-game explanation previously arrived after dying to one.
+- Evidence: capture tools/w26_c180_help.gd scrolls READ THE TRACK into view at 390x844 (before/after: /tmp/c180-before.png, /tmp/c180-after.png) - the new sentence wraps cleanly inside the popup, no overflow.
+- Validation: test_how_to_play + fast subset (7 suites) green, 0 errors. Full 103-suite green at 10:48 SGT; next due ~11:48.

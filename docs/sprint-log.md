@@ -254,3 +254,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Result: 103/103 green, each with positive completion evidence (suite PASS markers / failures=0 lines), zero SCRIPT ERROR. Logs in /tmp/full173/logs (audit script: every log required non-startup completion output and no errors).
 - Method notes: parallel lanes were OOM-killed by the box, so the second half ran strictly one suite at a time. test_game_feel (timing-sensitive: 80ms hit-stop window vs slow llvmpipe frames) only passes with --fixed-fps 60, which restores deterministic frame deltas; it fails on untouched pre-c170 baseline 59bbcbe without it, and an instrumented replica proved the product behavior correct (exactly 1 hurt FeelBurst, shake, guard, 3->2 hearts). daily_ritual passed solo (DAILY_RITUAL_TEST_PASS).
 - Coverage caveat: the run spanned HEADs 59bbcbe..9f57861 as cycles 173-175 landed mid-run; the suites covering those changes (stats_labels, stats_in_play, story_voice, session_proxies, campaign, systems) re-ran green at or after their change's HEAD, and cycles 173-175 each ran the fast subset green. Next full run due ~11:48 SGT.
+
+## Cycle 176 - expiring 2/3 chain named in text (9321b50)
+- What: the "SO CLOSE!" beat for a 2/3 chain expiring was a feel-gated pop only; the pickup-feedback line now reads "SO CLOSE! CHAIN LOST" at every motion/quality setting.
+- Why: the miss teaches the 4s chain window - it is mechanic feedback, not juice, and reduced-motion players never saw it. Same parity pattern as cycles 172-175.
+- Evidence: probe tools/w26_c176_chain.gd with light mode on (chain=2, timer expiring): baseline silent; after -> "SO CLOSE! CHAIN LOST", chain resets as before.
+- Validation: fast subset (test_campaign, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_story_voice) green, 0 errors. Full 103-suite regression completed green at 10:48 SGT this cycle (see entry above).

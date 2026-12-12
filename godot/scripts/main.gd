@@ -861,7 +861,8 @@ func on_action():
 # W14: each story moon plays its own variation of the 46 s loop (plan week 14).
 const WORLD_MUSIC=["res://assets/music.wav","res://assets/music_dunes.wav","res://assets/music_grove.wav","res://assets/music_sea.wav","res://assets/music_comet.wav","res://assets/music_palace.wav"]
 func apply_music():
- var path=WORLD_MUSIC[level] if mode=="story" else "res://assets/music.wav"
+ var world_index: int = level if mode == "story" else visual_world_index if mode == "mission" else 0
+ var path = WORLD_MUSIC[world_index]
  if music_player.stream==null or music_player.stream.resource_path!=path:
   var was_playing=music_player.playing
   music_player.stream=load(path)
@@ -2117,6 +2118,7 @@ func _process(dt):
     mission_phase = 1
     mission_time = 0
     apply_world(1)
+    apply_music()
     # W26 cycle 32: announce the phase shift - the world palette changes silently otherwise.
     if feel_allowed():
      spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE SKY SHIFTS", Color("ffe9a8"))
@@ -2128,6 +2130,7 @@ func _process(dt):
    elif mission_phase == 1 and mission_time >= 18:
     mission_phase = 2
     apply_world(5)
+    apply_music()
     boss = create_guardian()
     apply_options()
     if feel_allowed():

@@ -1859,7 +1859,7 @@ func _process(dt):
   var speed_cap = 23.0 if mode == "easy" else 38.0 if mode == "hard" else 32.0
   if not top_speed_announced and speed >= speed_cap and mode != "normal":
    top_speed_announced = true
-   sound("whoosh") # W26 cycle 209: cap the ramp with a rush of air
+   sound("whoosh", 1.28) # A brighter cue marks the final speed.
    if feel_allowed():
     spawn_score_pop(player.position + Vector3(0, 1.2, 0), "TOP SPEED!", Color("ffcf9f"))
     spawn_whoosh(-1)
@@ -1871,7 +1871,7 @@ func _process(dt):
   for m in [32, 26, 20]:
    if speed >= m and speed_mark < m:
     speed_mark = m
-    sound("whoosh") # W26 cycle 209: the ramp milestone gets its own rush
+    sound("whoosh", 1.28 if m == speed_cap else 1.0)
     # W26 cycle 35: call out speed milestones - the ramp is silent otherwise.
     if feel_allowed():
      spawn_score_pop(player.position + Vector3(0, 1.2, 0), "FASTER!", Color("ffcf9f"))

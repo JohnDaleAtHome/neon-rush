@@ -2076,11 +2076,11 @@ func _process(dt):
   player.rotation.z = 0.0
  play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
+ var shadow_warning_due := false
  if mode == "chase" or (mode == "story" and level == 4):
   shadow_gap -= dt * 1.1
   var shadow_too_close: bool = shadow_gap < 6.0
-  if shadow_too_close and not shadow_warning_active and shadow_gap > 2.5:
-   sound("powerdown", 0.68)
+  shadow_warning_due = shadow_too_close and not shadow_warning_active and shadow_gap > 2.5
   shadow_warning_active = shadow_too_close
   # W26 cycle 43: the shadow was only a HUD number - now it looms on screen.
   if feel_allowed() and shadow_creep == null:
@@ -2481,6 +2481,9 @@ func _process(dt):
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+ # Collecting a treat this frame can resolve the threat before we sound it.
+ if shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0:
+  sound("powerdown", 0.68)
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)
  update_hud()

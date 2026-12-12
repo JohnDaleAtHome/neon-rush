@@ -635,6 +635,9 @@ func input_action(code: int):
   if feel_allowed(): spawn_whoosh(-1, 0.3); spawn_whoosh(1, 0.3)
  elif code == 3 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and fire_time <= 0:
   fire_time = 0.3
+  # W26 cycle 213: the shot had a muzzle flash (c38) but no sound - whoosh
+  # the launch like the bolt and ring launches (c211, c212).
+  sound("whoosh")
   # W26 cycle 38: mint muzzle flash gives the guardian shot some punch.
   spawn_burst(player.position + Vector3(0, 1.4, -0.8), Color("aaffdd"), 5, 1.4, 1.2)
   var shot = box(Vector3(0.1, 0.1, 0.9), Vector3(player.position.x, 1.4, -1), Color("aaffdd"))

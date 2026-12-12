@@ -657,3 +657,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the jump-only eclipse ring uses a lower launch tone than the aimed bolt. The ring warning stays unchanged.
 - Verdict: improved. tools/w26_c239_ring_tone.gd measured the same ring telegraph and one launched ring on both versions, with ring playback at 0.78x pitch instead of the bolt's standard 1.0x. The baseline probe emitted resource cleanup warnings at exit.
 - Validation: 7/7 targeted suites including eclipse rings, guardian aim and the in-flight HUD. Last full native regression: 106/106 at about 22:24 SGT.
+
+## Cycle 240 - keep music position while muted (ef522e1)
+- What: muting remembers the current music position. Unmuting during the same run resumes from there, including when mute and pause overlap. A new run or track clears the old position.
+- Verdict: improved. tools/w26_c240_unmute_resume.gd measured music jumping from 11.28s back to 0.19s before, versus continuing from 11.19s to 11.48s after. The retry started at 0.28s, and neither mute nor pause played music. Both standalone probes emitted resource cleanup warnings at exit.
+- Validation: full native regression 106/106 in three batches (36/36 + 36/36 + 34/34).

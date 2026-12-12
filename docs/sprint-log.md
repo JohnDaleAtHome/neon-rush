@@ -220,3 +220,10 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Evidence: probe tools/w26_c171_treatleg.gd (10th treat at 180m): before -> feedback empty; after -> "10 TREATS DONE - 70M TO GO". Guard case at 260m: gold fires, no "TO GO" line, identical to baseline.
 - Also this cycle: an endless start-banner change naming the gold goal was REVERTED uncommitted - the longer banner wrapped to a third line clipped by the live goal strip at 390x844, and the strip already shows the goal (evidence /tmp/c171-after.png inspected).
 - Validation: fast subset (6 suites) green under the wide window; display-only change in the pickup path, full 103-suite run still due at ~09:15 SGT.
+
+## Cycle 172 - mission phase shifts named in text (067c030)
+- What: the mission's phase transitions ("THE SKY SHIFTS" at the frost moon, "THE GUARDIAN WAKES" at the boss) were announced only by feel-gated score pops. Both now also set pickup feedback, so reduced-motion and light-quality players get the same announcement in text.
+- Why: information parity - a world palette swap and a boss spawn are load-bearing events, and the only announcement vanished exactly for players who asked for fewer effects.
+- Evidence: probe tools/w26_c172_phases.gd with light mode on: baseline -> phase advances with empty feedback; after -> "THE SKY SHIFTS" then "THE GUARDIAN WAKES".
+- Also this cycle: a mid-run "NEW BEST SCORE!" pop was REVERTED uncommitted - c18 already flashes "NEW BEST!" on crossing the stored best (scripts/main.gd check pinned by test_stats_in_play). Duplicate, caught by grep before commit.
+- Validation: fast subset (6 suites) green, 0 errors; display-only text-channel change. Full 103-suite run due ~09:15 SGT.

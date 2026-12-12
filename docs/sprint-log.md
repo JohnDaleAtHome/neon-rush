@@ -612,3 +612,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: Mission changes to the existing Dunes loop as the frost moon starts and the Palace loop as the guardian wakes. Both reuse the track fade. Retry returns to the opening loop.
 - Verdict: improved. tools/w26_c230_mission_music.gd measured the base loop in all three phases on baseline versus base, Dunes, Palace, then base on retry with the change. Both phase changes began playing at -40 dB. Standalone probes emitted resource cleanup warnings at exit.
 - Validation: 8/8 targeted suites, including both music suites and eclipse rings. Last full native regression: 106/106 at about 21:28 SGT.
+
+## Cycle 231 - magnet activation cue (743e4c3)
+- What: the first chain that turns on the magnet adds the existing piece chime, distinguishing activation from a regular treat. Chains completed while the magnet is already active do not replay it.
+- Verdict: improved. tools/w26_c231_magnet_cue.gd measured coin.wav alone before and coin.wav plus piece.wav after for a new magnet. An active magnet still queued only coin.wav; muted play queued nothing. Chain bonus and remaining magnet time matched baseline in all cases. Both standalone probes emitted cleanup warnings at exit.
+- Validation: 8/8 targeted suites, including game feel, near miss and daily ritual. Last full native regression: 106/106 at about 21:28 SGT.

@@ -320,3 +320,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: a same-day run replays the same seed - START mislabels it on the last mislabeled surface.
 - Evidence: probe tools/w26_c185_label.gd: fresh day -> "START DAILY"; cleared today -> "REPLAY DAILY"; endless unaffected ("START CLASSIC").
 - Validation: fast subset (6 suites) green. test_daily_ritual flaked once on its stream-sampling assert ("4 vs 2 entities") under load and passed solo on rerun - the sampling is frame-timing dependent and the change does not touch seeding. Full 103-suite green at 12:28 SGT; next due ~13:28.
+
+## Cycle 186 - no defeated-guardian HP during the finale (259d3dc)
+- What: the story HUD's "Guardian N / 3" line is suppressed once the finale (starlight catch) starts; it showed "Guardian 0 / 3" through the whole finale before.
+- Why: the fight is over by then - the 0 HP line is stale weight under the "CATCH THE STARLIGHT" moment.
+- Evidence: probe tools/w26_c186_finalehud.gd: fight HUD keeps "Guardian 1 / 3"; finale HUD drops the line, rest unchanged.
+- Validation: test_campaign, test_hud_telemetry, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_star_storm green, 0 errors. Full 103-suite green at 12:28 SGT; next due ~13:28.

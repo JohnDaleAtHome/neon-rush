@@ -3600,7 +3600,9 @@ func refresh_touch_controls():
  controls.visible = running and not paused and (options.buttons or guardian_combat())
  for i in [0,1,3]: controls.get_child(i).visible = options.buttons
  controls.get_child(2).visible = options.buttons and mode in ["story","mission","chase"]
- controls.get_child(4).visible = guardian_combat()
+ # W26 cycle 192: FIRE glowed on through the starlight finale though shots
+ # are inert once the guardian falls - hide it for the celebration.
+ controls.get_child(4).visible = guardian_combat() and not finale
 
 func apply_options():
  if visual_world_ready and visual_light_enabled != bool(options.light):

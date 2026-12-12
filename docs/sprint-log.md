@@ -426,3 +426,6 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: same parity gap as c197's daily clear - the payoff was silent for reduced-motion players.
 - Evidence: probe tools/w26_c198_chime.gd (end_finale with guardian calmed): star.wav queued, "MISSION COMPLETE" beat.
 - Validation: fast subset + test_guardian_feedback (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run due this cycle/next (~15:58).
+
+## Full 106-suite regression - green 15:51 SGT
+- 106/106 passed via the hardened headless runner (two resumable chunks, ~2.5 min total). Covers HEAD 50c50a1 (cycle 198). Logs /tmp/fullrun-1558.

@@ -717,3 +717,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: an aligned third shot in the same Guardian window now sounds a deflection, matching the existing wait-for-green callout. No change to damage, hit limits, or timing.
 - Verdict: improved. tools/w26_c251_spent_guardian_window.gd measured silence before and one shield-absorb cue after for the spent window, with zero damage in both cases. Closed shield, open hit, miss, and mute retained their earlier behavior. Both standalone probes emitted resource cleanup warnings at exit.
 - Validation: 7/7 targeted suites. Last full native regression: 106/106 about 01:14 SGT.
+
+## Cycle 252 - audible Guardian waver (360264c)
+- What: the existing one-time WAVERING! hit uses a lower impact cue, so the fight's turning point is signaled in audio as well as text. The ordinary hit is unchanged.
+- Verdict: improved. tools/w26_c252_guardian_waver.gd measured 1.00x for the first hit in both builds and 0.74x for the wavering hit after versus 1.00x before. HP and text matched throughout. Both standalone probes emitted resource cleanup warnings at exit.
+- Validation: 7/7 targeted suites. Last full native regression: 106/106 about 01:14 SGT.

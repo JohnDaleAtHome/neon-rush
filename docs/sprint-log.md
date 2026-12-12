@@ -622,3 +622,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: reaching the gold goal's distance while still short on treats plays the same chime as the treat milestone. Completing the whole goal at 250m still plays only its existing chime.
 - Verdict: improved. tools/w26_c232_distance_goal.gd crossed 250m with eight treats: unchanged "2 TREATS TO GO" feedback, now with one star.wav instead of silence. Crossing with ten treats still triggered the full goal and exactly one cue. The after probe emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites. Last full native regression: 106/106 at about 21:28 SGT.
+
+## Cycle 233 - avoid stacked milestone chimes (fd5d543)
+- What: crossing a 500m milestone on the same frame as a new score best plays their shared chime once. Both milestone indicators still update.
+- Verdict: improved. tools/w26_c233_milestone_overlap.gd isolated both cues: the simultaneous case queued two copies of star.wav before and one after. A distance milestone on its own still queued one, and the score-best flag and distance mark matched. The after probe emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites including stats in play and daily ritual. Last full native regression: 106/106 at about 21:28 SGT.

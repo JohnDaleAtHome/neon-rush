@@ -273,3 +273,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Evidence: probe tools/w26_c178_mission.gd - failed mission (guardian alive) does not count, calmed-guardian mission counts (completions=1, runs=2), record text gains "Missions completed: 1", empty record unchanged (test_stats_labels format preserved), save/load round trip preserves the count (LOADED=1).
 - Also this cycle: retitling the chase caught end ("RUN COMPLETE" when the shadow catches you) was evaluated and SKIPPED - chase has no win state, so its every-end-is-an-end reading matches the other endless modes; that is art direction (Vic's taste), not a defect like c159's mission failure.
 - Validation: test_stats_labels, test_stats_in_play, test_verified_save, test_stats_csv, test_campaign, test_session_proxies, test_systems, test_pause_guard, test_guardian_inflight_hud green, 0 errors. Full 103-suite green at 10:48 SGT; next due ~11:48.
+
+## Cycle 179 - stats count gold-goal runs (8874f8a)
+- What: endless records (CHILL/CLASSIC/RUSH/CHASE) now count runs that met the 250m + 10 treats gold goal and show "Gold goals met: N" once N > 0. Save/load whitelist learned "golds".
+- Why: the gold goal is the endless run objective; only best numbers were kept, so repeat golds left no mark.
+- Evidence: probe tools/w26_c179_golds.gd - non-gold run does not count, gold run counts (golds=1, runs=2), record text gains "Gold goals met: 1", empty record unchanged, save/load round trip preserves it (LOADED=1).
+- Validation: test_stats_labels, test_stats_in_play, test_verified_save, test_stats_csv, test_campaign, test_session_proxies, test_systems, test_pause_guard green, 0 errors. Full 103-suite green at 10:48 SGT; next due ~11:48.

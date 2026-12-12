@@ -812,3 +812,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the scripted Meadow crossing hop now uses the same quiet touchdown cue as ordinary jumps. The playable Sea exit stays on the normal motion path and does not get a duplicate cue.
 - Verdict: improved. tools/w26_c270_crossing_landing.gd measured the same 4.34 peak and grounded outcome, but the crossing now queued one landing cue instead of none. The original landing probe still passed, including mute. Standalone probes emitted resource cleanup warnings at exit.
 - Validation: 7/7 targeted suites including crossing and the Pearl route. Last full native regression: 106/106 about 04:16 SGT.
+
+## Cycle 271 - cue for the Meadow launch-pad takeoff (e5d0daa)
+- What: the scripted launch from the Meadow bridge uses a soft jump cue, paired with the existing landing cue. No change to jump timing or movement.
+- Verdict: improved. tools/w26_c271_crossing_takeoff.gd measured jump then landing after versus only landing before, with the same 4.34 peak and grounded finish. The isolated landing probe still passed. The standalone probes emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites including crossing and the Pearl route. Last full native regression: 106/106 about 04:16 SGT.

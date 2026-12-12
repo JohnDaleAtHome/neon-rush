@@ -624,11 +624,12 @@ func input_action(code: int):
   if lane != prev and feel_allowed(): lane_lean = -float(code)
  elif code == 0:
   if height <= 0.01:
+   # Several inputs can arrive before the next frame moves Mochi upward.
+   if velocity <= 0.0: sound("jump")
    velocity = 9.0
    jump_buffer = 0
    apex_done = false
    if feel_allowed(): squash_t = 0.18; squash_amp = 0.16; spawn_takeoff_dust(player.position)
-   sound("jump")
   else: jump_buffer = 0.12
  elif code == 2 and height <= 0.01 and mode in ["story", "mission", "chase"]:
   # A renewed input extends the same slide without stacking another cue.

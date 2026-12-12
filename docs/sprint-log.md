@@ -897,3 +897,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a very quiet cue marks the instant the short post-hit guard ends, without relying on the flicker.
 - Verdict: improved. tools/w26_c287_guard_end.gd measured zero cues before and one at -28 dB on the release frame after, no repeat or muted playback, and identical guard timer values. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:17 SGT.
+
+## Cycle 288 - soft heads-up for an upcoming shield (f4431bb)
+- What: a light bell flags a shield appearing ahead when Mochi isn't already protected. It doesn't imply the shield has been collected and doesn't sound for a spare.
+- Verdict: improved. tools/w26_c288_shield_ahead.gd measured silence before and one -26 dB cue after for an unprotected runner. No playback when muted or already shielded; each case still spawned one token without changing protection.
+- Validation: 6/6 targeted native suites including the difficulty matrix. Last full native regression: 106/106 at 07:17 SGT.

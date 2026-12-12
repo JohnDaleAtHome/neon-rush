@@ -617,3 +617,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the first chain that turns on the magnet adds the existing piece chime, distinguishing activation from a regular treat. Chains completed while the magnet is already active do not replay it.
 - Verdict: improved. tools/w26_c231_magnet_cue.gd measured coin.wav alone before and coin.wav plus piece.wav after for a new magnet. An active magnet still queued only coin.wav; muted play queued nothing. Chain bonus and remaining magnet time matched baseline in all cases. Both standalone probes emitted cleanup warnings at exit.
 - Validation: 8/8 targeted suites, including game feel, near miss and daily ritual. Last full native regression: 106/106 at about 21:28 SGT.
+
+## Cycle 232 - distance-side gold milestone chime (ecbb406)
+- What: reaching the gold goal's distance while still short on treats plays the same chime as the treat milestone. Completing the whole goal at 250m still plays only its existing chime.
+- Verdict: improved. tools/w26_c232_distance_goal.gd crossed 250m with eight treats: unchanged "2 TREATS TO GO" feedback, now with one star.wav instead of silence. Crossing with ten treats still triggered the full goal and exactly one cue. The after probe emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites. Last full native regression: 106/106 at about 21:28 SGT.

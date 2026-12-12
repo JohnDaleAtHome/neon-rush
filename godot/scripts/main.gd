@@ -2361,7 +2361,8 @@ func _process(dt):
    pickup_feedback = "+10 STARLIGHT"
    if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.5, 0), "+10", Color("ffb347"))
    pickup_feedback_time = 0.9
-   sound("star")
+   # The finale pickups play a repeating four-note climb.
+   sound("star", [1.0, 1.122, 1.26, 1.498][(finale_stars - 1) % 4])
    spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffb347"), 9, 2.2, 2.6)
    entities.erase(item); item.queue_free(); continue
   if item.position.z > 10 or (kind == "star" and item.position.y < 0.15): entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue

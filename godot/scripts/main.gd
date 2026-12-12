@@ -732,6 +732,12 @@ func on_fresh_pressed():
  if paused:
   request_discard("restart")
   return
+ # W26 cycle 190: one tap on NEW JOURNEY used to wipe a saved story
+ # checkpoint with no warning - the pause discard flow double-checks, so
+ # gate the reset the same way when a journey is in progress.
+ if level > 0 and fresh_button.text != "ERASE SAVE & RESTART?":
+  fresh_button.text = "ERASE SAVE & RESTART?"
+  return
  mode = "story"
  mode_select.select(0)
  level = 0

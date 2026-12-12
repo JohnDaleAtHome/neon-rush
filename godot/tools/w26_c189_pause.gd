@@ -1,7 +1,7 @@
 extends SceneTree
 func _init(): call_deferred("run")
 func run():
- for lv in [0, 2]:
+ for lv in [0, 2, 5]:
   var g = load("res://scenes/main.tscn").instantiate()
   root.add_child(g)
   for i in range(8): await process_frame

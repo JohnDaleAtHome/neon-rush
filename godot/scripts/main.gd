@@ -687,7 +687,7 @@ func toggle_pause():
    # W26 cycle 189: pausing hid the live "PATH TO X: N%" strip with no
    # replacement - name the current level's progress on the pause card
    # (the Meadow's dew count already carries its own progress).
-   var path_suffix := " - %d%%" % mini(100,int(elapsed/[24,25,26,27,28][level]*100)) if level > 0 else ""
+   var path_suffix := " - %d%%" % mini(100,int(elapsed/[24,25,26,27,28][level]*100)) if level > 0 and level < 5 else ""
    message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary() if level == 5 else "PAUSED - your run is frozen.\nLevel %d / 6: %s%s\nHearts %d  /  Bridge %d of 5  /  %s" % [level + 1, LEVEL_NAMES[level], path_suffix, hearts, pieces.size(), "Dew %d" % dew if level == 0 else "Pts %d" % int(score)]
   elif mode == "mission":
    if mission_phase == 1:

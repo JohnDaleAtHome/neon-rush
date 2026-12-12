@@ -882,3 +882,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the middle speed milestone has a brighter whoosh than the first, rising toward the existing top-speed cue without changing speed or thresholds.
 - Verdict: improved. tools/w26_c241_cap_tone.gd measured the middle note at 1.13x after versus 1.0x before, with the first still 1.0x and all three mode caps still 1.28x. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including the difficulty matrix. Last full native regression: 106/106 at 06:16 SGT.
+
+## Cycle 285 - distinguish the mission completion from a catch (815d50d)
+- What: the mission result chimes with a reward note rather than an ordinary starlight pickup, distinguishing the completion from the catches that just preceded it.
+- Verdict: improved. tools/w26_c285_mission_resolve.gd measured one star clip before and one pitched piece clip after. Completion text and end state remained intact; mute played nothing. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:16 SGT.

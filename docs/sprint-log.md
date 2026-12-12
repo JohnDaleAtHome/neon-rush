@@ -732,3 +732,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: first runs and same-track retries reuse the short music fade. Changing to another moon still uses the longer track fade. The sound toggle remains in charge.
 - Verdict: improved. tools/w26_c254_run_music.gd measured an opening of -21.76dB instead of -16dB, settling at -16dB; the Dunes track still started at -40dB and muted runs stayed silent. Both standalone probes emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites including music loop and world music. Last full native regression: 106/106 around 01:14 SGT.
+
+## Cycle 255 - one gold celebration when the tenth treat finishes it (6a2074a)
+- What: once the distance goal is met, the tenth treat leaves the celebration chime to the full gold unlock instead of stacking a second star cue. The treat-first milestone still chimes normally.
+- Verdict: improved. tools/w26_c255_gold_pickup_overlap.gd measured two star cues before and one after when the tenth treat completed gold, with the same tenth pickup and unlock. The tenth treat before 250m still gave one star cue and did not unlock gold.
+- Validation: 7/7 targeted suites, including game feel, near miss and daily ritual. Last full native regression: 106/106 about 01:14 SGT.

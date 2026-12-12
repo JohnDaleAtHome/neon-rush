@@ -1,0 +1,45 @@
+extends SceneTree
+
+func _init(): call_deferred("run")
+
+func run():
+ var g = load("res://scenes/main.tscn").instantiate()
+ root.add_child(g)
+ await process_frame
+ g.set_process(false)
+ # All Classic runs have tied scores and no dates (as on some legacy saves).
+ # Distance identifies each run; stored order is most recent first.
+ for i in range(20):
+  g.history.append({"mode":"normal","score":2000 if i == 19 else 1000,"distance":200+i,"treats":5,"seconds":70})
+ var saved: Array = g.history.duplicate(true)
+ g.open_stats()
+ await process_frame
+ var list := g.popup_stack.back().get_child(0).get_child(0) as VBoxContainer
+ var selectors := list.get_children().filter(func(child): return child is OptionButton)
+ var order := selectors[1] as OptionButton
+ var expand := list.get_children().filter(func(child): return child is CheckButton)[0] as CheckButton
+ var history_label := list.get_child(expand.get_index() + 1) as Label
+ order.select(1)
+ order.item_selected.emit(1)
+ var expected := [19, 0, 1, 2, 3]
+ assert(rows_are_ordered(history_label.text, expected))
+ expand.button_pressed = true
+ expected.append_array(range(4, 19))
+ assert(rows_are_ordered(history_label.text, expected))
+ order.select(0)
+ order.item_selected.emit(0)
+ assert(rows_are_ordered(history_label.text, range(20)))
+ assert(g.history == saved)
+ g.queue_free()
+ await process_frame
+ print("PASS sorted run history puts the newest of tied runs first and leaves saved order unchanged")
+ quit()
+
+func rows_are_ordered(text: String, indices: Array) -> bool:
+ var last := -1
+ for i in indices:
+  var metric := "CLASSIC %d pts / %dm" % [2000 if i == 19 else 1000, 200+i]
+  var found := text.find(metric)
+  if found <= last: return false
+  last = found
+ return true

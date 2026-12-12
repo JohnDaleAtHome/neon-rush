@@ -3926,7 +3926,15 @@ func open_stats():
   if filter.selected > 0: rows = rows.filter(func(r): return r.mode == mode_names[filter.selected-1])
   if order.selected > 0:
    var key = ["","score","distance","treats","seconds"][order.selected]
-   rows.sort_custom(func(a,b): return a.get(key,0) > b.get(key,0))
+   # Godot's sort is not stable. Order equal metrics by their position in
+   # the newest-first history, even if older saves have no reliable date.
+   var ranked: Array = range(rows.size())
+   ranked.sort_custom(func(a, b):
+    var first = rows[a].get(key, 0)
+    var second = rows[b].get(key, 0)
+    return first > second if first != second else a < b
+   )
+   rows = ranked.map(func(index): return rows[index])
   limit.visible = rows.size() > 5
   limit.text = "Show all %d runs" % rows.size()
   var shown = rows if limit.button_pressed else rows.slice(0,5)

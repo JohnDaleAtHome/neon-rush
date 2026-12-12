@@ -2308,7 +2308,7 @@ func _process(dt):
      near_miss_last = elapsed
      # W26 cycle 202: the +15 near-miss was the only reward beat with no
      # chime - every pickup, shield and save chimes. Sound the dodge too.
-     sound("coin")
+     sound("coin", 1.0 + 0.12 * mini(near_miss_streak - 1, 3))
      pickup_feedback = "+15 NEAR MISS" if near_miss_streak < 2 else "+15 NEAR MISS x%d" % near_miss_streak
      if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+15", Color("9fd8ff")); spawn_whoosh(signf(item.position.x - player.position.x))
      pickup_feedback_time = 0.9

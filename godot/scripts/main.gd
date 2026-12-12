@@ -1089,6 +1089,15 @@ func hurt(side := 0.0):
  # W26 cycle 56: name the cost - a heart lost reads as a red pop, not only a
  # quieter HUD number three lines up.
  if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.6, 0), "-1 HEART", Color("ff6a5e"))
+ # W26 cycle 177: losing a heart was a feel-gated pop plus a quieter HUD
+ # digit - survival information needs the text channel too (c172-c176
+ # parity). Only while the run continues; the death beat owns zero hearts.
+ if hearts > 0:
+  pickup_feedback = "-1 HEART - %d LEFT" % hearts
+  pickup_feedback_time = 1.2
+ else:
+  pickup_feedback = ""
+  pickup_feedback_time = 0
  sound("hurt")
  if mode == "chase" or (mode == "story" and level == 4): shadow_gap -= 4.5
  if hearts <= 0:

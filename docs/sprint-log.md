@@ -722,3 +722,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the existing one-time WAVERING! hit uses a lower impact cue, so the fight's turning point is signaled in audio as well as text. The ordinary hit is unchanged.
 - Verdict: improved. tools/w26_c252_guardian_waver.gd measured 1.00x for the first hit in both builds and 0.74x for the wavering hit after versus 1.00x before. HP and text matched throughout. Both standalone probes emitted resource cleanup warnings at exit.
 - Validation: 7/7 targeted suites. Last full native regression: 106/106 about 01:14 SGT.
+
+## Cycle 253 - fade back into the run music (d45fb7c)
+- What: music fades back in over about a quarter second when resuming play or unmuting instead of jumping straight to normal level. It still resumes at the saved playback position.
+- Verdict: improved. tools/w26_c253_music_return_fade.gd measured a flat -16dB before versus -21.76dB, -18.88dB midway, then -16dB after. Pause stayed silent. Both standalone probes emitted resource cleanup warnings at exit.
+- Validation: 7/7 targeted suites including pause and both music suites. Last full native regression: 106/106 about 01:14 SGT.

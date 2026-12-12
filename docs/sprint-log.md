@@ -757,3 +757,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the existing TOO CLOSE! threshold now plays a low cue once when entered. Staying in range does not replay it; escaping rearms it. The capture cue remains separate.
 - Verdict: improved. tools/w26_c259_shadow_warning.gd measured zero warning cues across all baseline frames and counts of 0/1/0/0/1 afterward for safe, entry, held, safe and re-entry. Both probes emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites, including shadow bell and Comet fairness. Last full native regression: 106/106 about 02:18 SGT.
+
+## Cycle 260 - Mission Guardian arrival cue (1458817)
+- What: a low bell marks the start of the Guardian fight in Mission while the Palace track fades in. No change to encounter timing or HP.
+- Verdict: improved. tools/w26_c260_guardian_arrival.gd measured 0/0/0 bells before and 0/1/1 after at frost start, fight entry and the next frame. The Guardian spawned with the same four HP. Both probes emitted resource cleanup warnings at exit.
+- Validation: 7/7 targeted suites including Guardian feedback, eclipse rings and world music. Last full native regression: 106/106 about 02:18 SGT.

@@ -496,3 +496,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: c35/c65/c105 made the ramp visual-only (pop + side whooshes); the escalation had no audio channel.
 - Evidence: probe tools/w26_c209_whoosh.gd: crossing the 20 mark queues whoosh.wav and the stream loads. Asset stats measured at generation: quarter RMS 0.117/0.105/0.061/0.035 (loud swell, clean decay), peak 0.5 (headroom under the -8dB bus).
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 17:31 SGT; next due ~18:31.
+
+## Cycle 210 - slide whoosh sound (3a9ec06)
+- What: the slide input plays sound("whoosh") alongside its c80 visual streaks.
+- Why: parity - a jump plays jump.wav; the slide's only feedback was visual.
+- Evidence: probe tools/w26_c210_slide.gd: grounded slide input queues whoosh.wav, slide_time=0.65.
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 17:31 SGT; next due ~18:31.

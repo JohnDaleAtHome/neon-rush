@@ -887,7 +887,7 @@ func date_days_ago(n: int) -> String:
 func daily_seed() -> int:
  return hash(daily_date()) & 0x7fffffff
 
-func start_level():
+func start_level(play_start_cue: bool = true):
  saved_music_position = 0.0
  if is_instance_valid(opening_card): opening_card.hide()
  if gate: gate.queue_free(); gate = null
@@ -1031,7 +1031,7 @@ func start_level():
   spawn_burst(player.position + Vector3(0, 0.5, 0), Color("ffe9a8"), 8, 2.0, 2.4)
  # W26 cycle 215: the GO! moment had pop and burst (c48) but no sound -
  # a short whoosh sells the run coming alive.
- sound("whoosh")
+ if play_start_cue: sound("whoosh")
 
 func spawn_wave():
  var l = rng.randi_range(0, 2)
@@ -3103,7 +3103,7 @@ func update_unlock(dt: float):
   if feel_allowed(): shake = 0.2
   level += 1
   save_checkpoint()
-  start_level()
+  start_level(false) # Keep the bridge-piece chime clear at the chapter handoff.
 
 # W26 cycle 117: endless history rows stored no outcome - RECENT RUNS showed
 # what happened numerically but never why the run ended (story rows have

@@ -1877,7 +1877,8 @@ func _process(dt):
   for m in [32, 26, 20]:
    if speed >= m and speed_mark < m:
     speed_mark = m
-    sound("whoosh", 1.28 if m == speed_cap else 1.0)
+    # The early and middle ramps build audibly toward top speed.
+    sound("whoosh", 1.28 if m == speed_cap else 1.13 if m == 26 else 1.0)
     # W26 cycle 35: call out speed milestones - the ramp is silent otherwise.
     if feel_allowed():
      spawn_score_pop(player.position + Vector3(0, 1.2, 0), "FASTER!", Color("ffcf9f"))

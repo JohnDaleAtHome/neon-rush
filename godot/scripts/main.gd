@@ -3963,6 +3963,9 @@ func shown_average(rows: Array) -> String:
 # a saved checkpoint read "START STORY".
 func start_action_label() -> String:
  if mode == "story": return "RESUME JOURNEY" if level > 0 else "BEGIN JOURNEY"
+ # W26 cycle 185: a cleared ritual replays the same seed - say REPLAY like
+ # the pause card (c157) and the results button (c160), not START.
+ if mode == "daily" and str(stats.get("daily_last_date", "")) == daily_date(): return "REPLAY DAILY"
  return "START " + display_mode(mode)
 
 func display_mode(key: String) -> String:

@@ -447,3 +447,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the story branch rings "bell" for the identical moment; the chase branch was silent, unlike every other run-ending moment (hazard deaths play "hurt").
 - Evidence: probe tools/w26_c201_catch.gd: shadow_gap <= 2.5 in chase queues hurt.wav, shows "shadow caught up" beat, running=false. Note: sound must follow finish_run (stop_audio in show_beat clears queued players - first probe with sound before the call showed AUDIO=[] and caught the ordering).
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 15:51 SGT; next due ~16:51.
+
+## Cycle 202 - near-miss chime (d0bbdc2)
+- What: the +15 near-miss reward plays sound("coin") with its pop and whoosh.
+- Why: every other reward beat (pickups, shield pickup, shield save, chains) chimes; the dodge reward was the silent exception.
+- Evidence: probe tools/w26_c202_nearmiss.gd: tall-hazard near-miss queues coin.wav, "+15 NEAR MISS", risk_bonus=15.
+- Validation: fast subset + test_near_miss + test_game_feel (8 suites) 8/8 passed. Full 106-suite green 15:51 SGT; next due ~16:51.

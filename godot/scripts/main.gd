@@ -2501,9 +2501,8 @@ func update_eclipse_rings(dt:float):
   sound("ring_telegraph")
  if event.event=="launch":
   eclipse_ring_event="incoming"
-  # W26 cycle 212: the ring's telegraph rings but the launch was silent -
-  # whoosh it like the guardian bolt's launch (c211).
-  sound("whoosh")
+  # The lower launch cue distinguishes the jump-only ring from the aimed bolt.
+  sound("whoosh", 0.78)
   var hazard=box(Vector3(6.8,0.8,0.9),Vector3(0,0.4,-18),Color("171029"))
   eclipse_ring_visual.build(hazard)
   hazard.set_meta("kind","ring")

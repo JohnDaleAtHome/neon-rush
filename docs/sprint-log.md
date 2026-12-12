@@ -702,3 +702,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a short falling cue marks the transition from open to closed. The opening cue and bolt warning still play, and timing is unchanged.
 - Verdict: improved. tools/w26_c248_shield_close.gd measured the original shield-open cue on both builds and exactly one new powerdown cue across two closed frames. The original bolt warning remained. Both standalone probes emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites including Guardian feedback, aim and eclipse rings. Last full native regression: 106/106 around 00:22 SGT.
+
+## Cycle 249 - starlight pickup melody (4317acb)
+- What: each finale star advances through a repeating four-note climb instead of playing the same pitch. Score, star count, and feedback are unchanged.
+- Verdict: improved. tools/w26_c249_starlight_melody.gd recorded five identical cues before versus 1.00x, 1.12x, 1.26x, 1.50x and back to 1.00x after, with five stars and the same +10 STARLIGHT feedback. Both standalone probes emitted resource cleanup warnings at exit.
+- Validation: 7/7 targeted suites including Star Storm. Last full native regression: 106/106 around 00:22 SGT.

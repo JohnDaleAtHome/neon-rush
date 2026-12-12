@@ -2288,7 +2288,7 @@ func _process(dt):
       begin_finale()
       return
     elif not finale:
-     if not last_open and absf(item.position.x - boss.position.x) < 1.2:
+     if is_instance_valid(boss) and (not last_open or boss_hits >= 2) and absf(item.position.x - boss.position.x) < 1.2:
       sound("shield_absorb", 1.65) # A short deflection, distinct from a hit.
      guardian_feedback = "Shield closed - wait for green" if not last_open else "Two hits landed - wait for green" if boss_hits >= 2 else "Missed - align with guardian"
      guardian_feedback_time = 0.9

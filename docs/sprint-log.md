@@ -652,3 +652,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the existing BREATHING ROOM callout gets a low chime when a treat pushes the shadow out of the danger zone. Ordinary pickups already outside the zone still use only their normal pickup sound.
 - Verdict: improved. tools/w26_c238_chase_relief.gd measured an ordinary coin cue before and coin plus star on escape after. The shadow gap and callout were unchanged, safe pickups stayed coin-only, and mute stayed silent.
 - Validation: 7/7 targeted suites including shadow-bell and Comet fairness. Last full native regression: 106/106 at about 22:24 SGT.
+
+## Cycle 239 - distinguish the eclipse ring launch (bc62a8a)
+- What: the jump-only eclipse ring uses a lower launch tone than the aimed bolt. The ring warning stays unchanged.
+- Verdict: improved. tools/w26_c239_ring_tone.gd measured the same ring telegraph and one launched ring on both versions, with ring playback at 0.78x pitch instead of the bolt's standard 1.0x. The baseline probe emitted resource cleanup warnings at exit.
+- Validation: 7/7 targeted suites including eclipse rings, guardian aim and the in-flight HUD. Last full native regression: 106/106 at about 22:24 SGT.

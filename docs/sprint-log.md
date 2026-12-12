@@ -647,3 +647,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: an absorbed hit replaces the generic coin clip with a short synthesized falling impact tone. It sounds distinct from both picking up a shield and losing a heart.
 - Verdict: improved. tools/w26_c237_shield_save.gd measured one shield_absorb.wav (0.190s, peak 0.415) instead of coin.wav. The shield was consumed, all three hearts and the status text stayed intact, and the muted case queued nothing. Both standalone probes emitted resource cleanup warnings at exit.
 - Validation: 7/7 targeted suites. Last full native regression: 106/106 at about 22:24 SGT.
+
+## Cycle 238 - audible breathing room (acb93e9)
+- What: the existing BREATHING ROOM callout gets a low chime when a treat pushes the shadow out of the danger zone. Ordinary pickups already outside the zone still use only their normal pickup sound.
+- Verdict: improved. tools/w26_c238_chase_relief.gd measured an ordinary coin cue before and coin plus star on escape after. The shadow gap and callout were unchanged, safe pickups stayed coin-only, and mute stayed silent.
+- Validation: 7/7 targeted suites including shadow-bell and Comet fairness. Last full native regression: 106/106 at about 22:24 SGT.

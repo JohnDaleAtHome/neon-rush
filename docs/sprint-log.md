@@ -842,3 +842,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when gold unlocks on the frame of a new score best or big distance milestone, the identical celebration sound no longer stacks. An unshared gold unlock keeps its chime.
 - Verdict: improved. tools/w26_c276_gold_best_overlap.gd measured 2 simultaneous star clips before and 1 after for each of the two overlaps. Solo gold stayed at 1; milestone and unlock state were unchanged. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted campaign, pause, session, systems, feel and cue suites. Last full native regression: 106/106 at 05:16 SGT.
+
+## Cycle 277 - clear audio handoff from Guardian to finale (af10bd9)
+- What: the final blow uses the dedicated finale sound without overlapping the regular hit clip. Other hits retain their normal cues.
+- Verdict: improved. tools/w26_c277_finale_handoff.gd measured two simultaneous sounds before versus just finale_start after the last hit. Ordinary impact, HP loss and finale state matched the baseline. Also refreshed the c246/c251 probes' old silence expectations for the c273 fly-by.
+- Validation: 7/7 targeted native suites. Standalone before/after and legacy cue probes passed their expected outcome checks, some with resource cleanup warnings. Last full native regression: 106/106 at 05:16 SGT.

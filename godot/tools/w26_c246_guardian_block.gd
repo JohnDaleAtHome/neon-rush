@@ -31,7 +31,7 @@ func run():
  var muted = check_hit(g, 0.0, true, false)
  print("GUARDIAN IMPACT: blocked=", blocked, " open miss=", open_miss, " hit=", open_hit, " mute=", muted)
  var ok: bool = blocked == [["shield_absorb.wav"], 0, "Shield closed - wait for green"]
- ok = ok and open_miss == [[], 0, "Missed - align with guardian"] and open_hit[0] == ["guardian_hit.wav"] and open_hit[1] == 1
+ ok = ok and open_miss == [["whoosh.wav"], 0, "Missed - align with guardian"] and open_hit[0] == ["guardian_hit.wav"] and open_hit[1] == 1
  ok = ok and muted == [[], 0, "Shield closed - wait for green"]
  g.stop_audio()
  g.queue_free()

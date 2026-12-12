@@ -607,3 +607,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: rapid jump inputs before the next physics update no longer stack the takeoff cue. Jump velocity, buffering, and controls are unchanged.
 - Verdict: improved. tools/w26_c229_jump_cue.gd measured three simultaneous jump cues on baseline and one after. The next jump after landing still queued one cue, and takeoff velocity and buffer matched. Both standalone probes emitted resource cleanup warnings at exit.
 - Validation: full native regression 106/106 (36/36 + 36/36 + 34/34).
+
+## Cycle 230 - Mission moon music (630297a)
+- What: Mission changes to the existing Dunes loop as the frost moon starts and the Palace loop as the guardian wakes. Both reuse the track fade. Retry returns to the opening loop.
+- Verdict: improved. tools/w26_c230_mission_music.gd measured the base loop in all three phases on baseline versus base, Dunes, Palace, then base on retry with the change. Both phase changes began playing at -40 dB. Standalone probes emitted resource cleanup warnings at exit.
+- Validation: 8/8 targeted suites, including both music suites and eclipse rings. Last full native regression: 106/106 at about 21:28 SGT.

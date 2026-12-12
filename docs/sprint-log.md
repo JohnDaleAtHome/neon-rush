@@ -752,3 +752,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a short falling cue accompanies the nonfatal hit that leaves exactly one heart. Ordinary hits and defeat keep their own existing cue.
 - Verdict: improved. tools/w26_c258_last_heart_warning.gd measured the extra cue only on the one-heart transition. Hit damage, surviving and defeat states, and mute all matched the baseline.
 - Validation: 7/7 targeted suites. Last full native regression: 106/106 around 02:18 SGT.
+
+## Cycle 259 - shadow proximity warning (9769ef7)
+- What: the existing TOO CLOSE! threshold now plays a low cue once when entered. Staying in range does not replay it; escaping rearms it. The capture cue remains separate.
+- Verdict: improved. tools/w26_c259_shadow_warning.gd measured zero warning cues across all baseline frames and counts of 0/1/0/0/1 afterward for safe, entry, held, safe and re-entry. Both probes emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites, including shadow bell and Comet fairness. Last full native regression: 106/106 about 02:18 SGT.

@@ -538,3 +538,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: story world changes cut to a new track at full volume - a jarring jump right at the phase-shift moment.
 - Evidence: probe tools/w26_c216_music.gd: meadow -> dunes swap gives fade_t=1.0, -40 dB at swap, -28 dB at 0.5s, -16 dB at 1s.
 - Validation: fast subset + test_game_feel + test_music_loop (8 suites) 8/8 passed. Full 106-suite green 18:32 SGT; next due ~19:32.
+
+## Cycle 217 - sound-toggle chime (aedbb34)
+- What: toggling sound ON plays sound("coin") once; toggling off still stops all audio.
+- Why: the sound toggle had no audible confirmation - the one control whose effect is audio.
+- Evidence: probe tools/w26_c217_sndtoggle.gd: toggle on queues coin.wav and shows SOUND ON; toggle off leaves 0 players.
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 18:32 SGT; next due ~19:32.

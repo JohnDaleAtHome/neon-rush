@@ -1824,7 +1824,7 @@ func _process(dt):
   dist_goal_announced = true
   if collected < 10 and not run_goal:
    pickup_feedback = "250M DONE - %d TREATS TO GO" % [10 - collected]
-   sound("star") # Match the other half of the gold goal.
+   sound("star", 0.84) # Reserve the full-pitch cue for the unlock.
    pickup_feedback_time = 2.0
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "250M DONE!", Color("ffe9a8"))
  chain_time = maxf(0, chain_time - dt)
@@ -2397,7 +2397,7 @@ func _process(dt):
     if not treat_goal_announced and collected >= 10 and mode in ["easy", "normal", "hard", "chase"]:
      treat_goal_announced = true
      # If this pickup finishes both halves, let the full goal chime on the next frame.
-     if distance < 250.0: sound("star")
+     if distance < 250.0: sound("star", 0.84)
      if feel_allowed():
       spawn_score_pop(player.position + Vector3(0, 2.4, 0), "TREAT GOAL!", Color("ffd76a"))
       spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 9, 2.4, 2.8)

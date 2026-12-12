@@ -3590,6 +3590,10 @@ func finish_story():
  pieces = []
  save_checkpoint()
  show_beat("The Mooncake of Reunion", "Chang'e: You came all this way. Sit. Share this mooncake with me. Wu Gang joins them beneath the cinnamon tree.", "NEW JOURNEY")
+ # W26 cycle 199: the journey's payoff was the last silent beat - chime at
+ # every motion setting (daily c197, mission c198). After show_beat, whose
+ # stop_audio would cut the chime off.
+ sound("star")
  if not is_instance_valid(reunion_card):
   reunion_card=load("res://scripts/visuals/reunion_card.gd").new(self)
   overlay_root.add_child(reunion_card)

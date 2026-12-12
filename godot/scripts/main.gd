@@ -2943,6 +2943,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  if mode == "mission": beat_title = "MISSION COMPLETE" if boss_hp <= 0 else "MISSION FAILED"
  if not title_override.is_empty(): beat_title = title_override
  var result_note := "Best %d%s" % [int(record.best), best_suffix]
+ # W26 cycle 182: a run that met the 250m + 10 treats gold goal ended with
+ # the same results note as any other - the mid-run unlock message is long
+ # gone by then. Name the achievement on the results screen too.
+ if run_goal: result_note = "Gold goal met! " + result_note
  if mode == "daily":
   var remaining := DAILY_GOAL - int(distance)
   if not title_override.is_empty():

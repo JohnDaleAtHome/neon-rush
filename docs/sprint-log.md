@@ -582,3 +582,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: Chase and Mission play the fatal hit cue after the result card stops the rest of the run audio. Story keeps its checkpoint bell, and nonfatal hits retain the usual sound.
 - Verdict: improved. tools/w26_c224_fatal_heart.gd measured zero queued cues on fatal Chase and Mission hits in the baseline and exactly one hurt.wav after the fix. Story still queued bell.wav, a nonfatal hit still queued hurt.wav, and mute queued nothing. The probe emitted the same cleanup warning in both runs.
 - Validation: 8/8 targeted suites. Last full native regression: 106/106 at about 20:19 SGT.
+
+## Cycle 225 - one sound per slide (3750f9a)
+- What: repeated slide inputs still refresh the slide timer but no longer layer another whoosh onto the active slide. A new slide plays its own cue.
+- Verdict: improved. tools/w26_c225_slide_cue.gd measured five simultaneous cues on one sustained slide before, versus one after. The timer still refreshed to 0.65s, and a fresh slide queued a second cue. Standalone probe emitted resource cleanup warnings at exit in both builds.
+- Validation: 8/8 targeted suites, including game feel and the Pearl route slide. Last full native regression: 106/106 at about 20:19 SGT.

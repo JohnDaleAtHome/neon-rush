@@ -852,3 +852,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a treat offsets the same frame's shadow approach, the recovery cue no longer plays over a danger warning. A sustained threat still warns on entry.
 - Verdict: improved. tools/w26_c278_shadow_overlap.gd measured warning + coin + relief before versus coin + relief after the same-frame recovery. The no-pickup warning, shadow gaps and warning state matched; entry/re-entry and muted recovery checks still passed. Some standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:16 SGT.
+
+## Cycle 279 - distinct slide-entry sound (eccdd5e)
+- What: the slide begins with a lower, softer whoosh so it doesn't share the same sound as starting a run.
+- Verdict: improved. tools/w26_c225_slide_cue.gd measured identical 1.0x pitches before and a 0.72x slide versus 1.0x run start after. There was still no retrigger on a held slide, the timer refreshed identically, and the next new slide still sounded. Standalone probe emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:16 SGT.

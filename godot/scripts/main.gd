@@ -3838,6 +3838,11 @@ func fmt_playtime(sec: int) -> String:
 func open_stats():
  var list = popup_frame("THIS BROWSER STATS")
  var history_jump: Button
+ var scroll := list.get_parent() as ScrollContainer
+ var close := list.get_child(1) as Button
+ var show_stats_overview := func():
+  close.grab_focus()
+  scroll.scroll_vertical = 0
  storage_warning_label(list)
  var totals_label = Label.new()
  totals_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -3887,15 +3892,21 @@ func open_stats():
  list.add_child(exports)
  export_status.add_theme_font_size_override("font_size",14)
  list.add_child(export_status)
+ var history_top: Button
+ if history_jump != null:
+  history_top = Button.new()
+  history_top.text = "BACK TO STATS OVERVIEW"
+  history_top.custom_minimum_size.y = 44
+  history_top.pressed.connect(show_stats_overview)
+  list.add_child(history_top)
  var filter = OptionButton.new()
  filter.add_item("History: all modes")
  for key in mode_names: filter.add_item(display_mode(key))
  list.add_child(filter)
  if history_jump != null:
-  var scroll := list.get_parent() as ScrollContainer
   history_jump.pressed.connect(func():
    filter.grab_focus()
-   scroll.scroll_vertical = int(filter.position.y)
+   scroll.scroll_vertical = int(history_top.position.y)
   )
  var order = OptionButton.new()
  for title in ["Newest","Top score","Longest distance","Most treats","Longest survival"]: order.add_item(title)
@@ -3937,12 +3948,7 @@ func open_stats():
   back_to_top.text = "BACK TO TOP"
   back_to_top.custom_minimum_size.y = 44
   list.add_child(back_to_top)
-  var scroll := list.get_parent() as ScrollContainer
-  var close := list.get_child(1) as Button
-  back_to_top.pressed.connect(func():
-   close.grab_focus()
-   scroll.scroll_vertical = 0
-  )
+  back_to_top.pressed.connect(show_stats_overview)
  NeonHudTheme.style_popup(list)
 
 # W26 cycle 121: friendly date for history rows - "today" / "yesterday" /

@@ -747,3 +747,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the two partial gold milestones play a lower chime, leaving the full version for the unlock. Thresholds and award timing are unchanged.
 - Verdict: improved. tools/w26_c257_gold_checkpoint.gd measured 0.84x instead of 1.00x at partial distance progress and retained 1.00x at the unlock. The treat-order probe still measured one star cue per event, with the unlock state unchanged.
 - Validation: 7/7 targeted suites. Last full native regression: 106/106 about 02:18 SGT.
+
+## Cycle 258 - last-heart warning cue (ce4e72b)
+- What: a short falling cue accompanies the nonfatal hit that leaves exactly one heart. Ordinary hits and defeat keep their own existing cue.
+- Verdict: improved. tools/w26_c258_last_heart_warning.gd measured the extra cue only on the one-heart transition. Hit damage, surviving and defeat states, and mute all matched the baseline.
+- Validation: 7/7 targeted suites. Last full native regression: 106/106 around 02:18 SGT.

@@ -2420,6 +2420,9 @@ func end_finale():
  if mode=="story":finish_story()
  else:
   finish_run("Mission complete! Mochi gathered, frost crossed, guardian calmed.")
+  # W26 cycle 198: the mission's payoff was as silent as the daily's before
+  # c197 - chime at every motion setting (sound() respects the toggle).
+  sound("star")
   # W26 cycle 93: calming the guardian is the mission's payoff - give it the
   # same gold beat-screen flash a new best (c58) or daily clear (c92) earns.
   if feel_allowed(): flash_gold_beat()

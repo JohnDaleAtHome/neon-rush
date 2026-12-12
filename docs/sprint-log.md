@@ -544,3 +544,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the sound toggle had no audible confirmation - the one control whose effect is audio.
 - Evidence: probe tools/w26_c217_sndtoggle.gd: toggle on queues coin.wav and shows SOUND ON; toggle off leaves 0 players.
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 18:32 SGT; next due ~19:32.
+
+## Cycle 218 - loss cue (b58154a)
+- What: new assets/powerdown.wav (sine glide 700 -> 280 Hz, 0.3s, peak 0.45) plays at MAGNET FADED and SO CLOSE! CHAIN LOST.
+- Why: gains all chime (coin/star/whoosh); the two named loss moments were text-only.
+- Evidence: probe tools/w26_c218_loss.gd: magnet expiry and chain-2 expiry each queue powerdown.wav with their feedback text. Asset stats at generation: peak 0.45, RMS 0.114.
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 18:32 SGT; next due ~19:32.

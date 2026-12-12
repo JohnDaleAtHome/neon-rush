@@ -677,3 +677,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: clearing a low block gets a brighter chime than a regular treat pickup.
 - Verdict: improved. tools/w26_c243_jump_clear_tone.gd measured a single cue at 1.24x pitch versus 1.00x before, with the same +20 bonus and JUMP CLEAR text.
 - Validation: 7/7 targeted suites including jump buffer and game feel. Last full native regression: 106/106 at about 23:29 SGT.
+
+## Cycle 244 - distinct slide-clear chime (7a49174)
+- What: slipping under a beam uses a lower confirmation chime than jumping a block or picking up a treat.
+- Verdict: improved. tools/w26_c244_limbo_tone.gd found one cue at 0.86x pitch versus a single 1.00x cue before. The slide cleared cleanly with all three hearts and no jump bonus in both versions; both standalone probes emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites including the Pearl route and Grove hazards. Last full native regression: 106/106 at about 23:29 SGT on Dec 12.

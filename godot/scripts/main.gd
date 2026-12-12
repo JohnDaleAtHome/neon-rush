@@ -2150,6 +2150,8 @@ func _process(dt):
     # W26 cycle 172: same gap at the guardian wake - text parity with the pop.
     pickup_feedback = "THE GUARDIAN WAKES"
     pickup_feedback_time = 1.8
+    # Mark the start of the fight while the Palace music fades in.
+    sound("bell", 0.8)
   if mode == "story" and ((level == 0 and dew >= 6) or (level > 0 and elapsed >= [24,25,26,27,28][level])):
    pending_advance = true
    var choice = ["TAKE MOON DEW VIAL", "LIFT SILVER LANTERN", "HELP THE FIREFLY", "SPEAK KINDLY TO THE TURTLE", "OFFER A MOCHI"][level]

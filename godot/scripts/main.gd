@@ -3012,6 +3012,7 @@ func begin_unlock():
  # W26 cycle 44: golden burst + chime as the player accepts the level-complete
  # choice and the crossing begins (a burst behind the beat dimmer never read).
  if mode == "story":
+  if options.sound and not music_player.playing: resume_music()
   sound("star")
   spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 16, 3.0, 3.6)
  panel.hide()

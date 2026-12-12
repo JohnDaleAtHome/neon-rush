@@ -285,3 +285,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: players meet the bridge in Chase and Story level 5; the only in-game explanation previously arrived after dying to one.
 - Evidence: capture tools/w26_c180_help.gd scrolls READ THE TRACK into view at 390x844 (before/after: /tmp/c180-before.png, /tmp/c180-after.png) - the new sentence wraps cleanly inside the popup, no overflow.
 - Validation: test_how_to_play + fast subset (7 suites) green, 0 errors. Full 103-suite green at 10:48 SGT; next due ~11:48.
+
+## Cycle 181 - How to Play names the shield pickup (ef831c5)
+- What: MODES AND GOALS gained "A shield pickup blocks one hit." in the endless-modes line. Shields spawn only in CHILL/CLASSIC/RUSH (spawn is gated to easy/normal/hard), which matches the sentence's scope.
+- Why: the help's only "shield" was the Guardian's; the pickup that saves a run was unexplained until it fired.
+- Evidence: capture tools/w26_c180_help.gd at 390x844 (/tmp/c181-after.png) - the sentence wraps cleanly inside MODES AND GOALS, no overflow.
+- Validation: test_how_to_play + fast subset (7 suites) green, 0 errors. Full 103-suite green at 10:48 SGT; next due ~11:48.

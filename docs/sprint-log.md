@@ -420,3 +420,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: failure beats all have audio (bell, hurt); the daily payoff was silent exactly for reduced-motion players who never see the flash.
 - Evidence: probe tools/w26_c197_chime.gd: reaching 300m queues star.wav and the "DAILY RITUAL CLEARED" beat.
 - Validation: fast subset + test_daily_ritual (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run due ~15:58 (starting next cycle).
+
+## Cycle 198 - mission completion chimes (487786a)
+- What: the mission-complete beat plays sound("star") alongside the feel-gated flash.
+- Why: same parity gap as c197's daily clear - the payoff was silent for reduced-motion players.
+- Evidence: probe tools/w26_c198_chime.gd (end_finale with guardian calmed): star.wav queued, "MISSION COMPLETE" beat.
+- Validation: fast subset + test_guardian_feedback (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run due this cycle/next (~15:58).

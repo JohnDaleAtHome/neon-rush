@@ -807,3 +807,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a soft, short sound marks the frame Mochi's feet meet the track. It is much quieter than reward and hazard sounds and respects mute; the jump controls, timing and visuals are unchanged.
 - Verdict: improved. tools/w26_c269_landing_cue.gd measured no cue before and one at -25dB across two landing/grounded frames after. Landing height and velocity reached zero in both cases, and mute queued nothing. Both probes emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites, including jump buffer and cue pass. Last full native regression: 106/106 about 04:16 SGT.
+
+## Cycle 270 - audible landing after the Meadow crossing hop (bc5b9a4)
+- What: the scripted Meadow crossing hop now uses the same quiet touchdown cue as ordinary jumps. The playable Sea exit stays on the normal motion path and does not get a duplicate cue.
+- Verdict: improved. tools/w26_c270_crossing_landing.gd measured the same 4.34 peak and grounded outcome, but the crossing now queued one landing cue instead of none. The original landing probe still passed, including mute. Standalone probes emitted resource cleanup warnings at exit.
+- Validation: 7/7 targeted suites including crossing and the Pearl route. Last full native regression: 106/106 about 04:16 SGT.

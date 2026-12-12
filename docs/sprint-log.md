@@ -435,3 +435,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the journey's payoff was the last silent beat; daily (c197) and mission (c198) already chime.
 - Evidence: probe tools/w26_c199_chime.gd: star.wav queued with "The Mooncake of Reunion" showing.
 - Validation: fast subset + test_reunion_card (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run green 15:51 SGT; next due ~16:51.
+
+## Cycle 200 - shield save chimes (54dccb1)
+- What: the shield-absorbs-a-hit moment plays sound("coin") alongside "SHIELD SAVED YOU".
+- Why: every other run event of that weight has audio; the save was silent and its burst is feel-gated.
+- Evidence: probe tools/w26_c200_save.gd: hurt with shield up queues coin.wav, "SHIELD SAVED YOU", hearts unchanged (3).
+- Validation: fast subset + test_game_feel (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run green 15:51 SGT; next due ~16:51.

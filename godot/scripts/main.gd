@@ -2212,6 +2212,9 @@ func _process(dt):
    jump_bonus += 20
    score += 20
    pickup_feedback = "+20 JUMP CLEAR"
+   # W26 cycle 203: the +20 jump-clear reward had pop and burst but no
+   # chime - the last silent reward beat after c200-c202.
+   sound("coin")
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("a8ffc9"))
    # W26 cycle 81: a small mint burst matches the juice of every other clear cue.
    spawn_burst(player.position + Vector3(0, 0.9, 0), Color("a8ffc9"), 6, 1.7, 2.0)

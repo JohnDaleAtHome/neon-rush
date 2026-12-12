@@ -1115,7 +1115,13 @@ func hurt(side := 0.0):
   # W26 cycle 115: a mission ending on three hits got the generic journey
   # line - name the mode and teach the shield rhythm like story (c109) and
   # chase (c108) already do.
-  elif mode == "mission": finish_run("Three hits ended the mission. Dodge while the shield is closed; fire when it glows green.")
+  elif mode == "mission":
+   # W26 cycle 183: the failure reason was the same guardian advice at every
+   # phase - name how far the run got and match the advice to the phase's
+   # actual hazards (mirrors c109's story-level advice).
+   var phase_name = ["gathering mochi", "crossing the frost moon", "facing the guardian"][mission_phase]
+   var phase_advice = ["Jump low blocks.", "Slide under blue arches.", "Dodge while the shield is closed; fire when it glows green."][mission_phase]
+   finish_run("Three hits ended the mission while %s. %s" % [phase_name, phase_advice])
   else: finish_run("Three hits ended the chase. Each hit also pulled the shadow closer." if mode == "chase" else "Three hits ended this journey. Try a new route.")
 
 # W19 comfort: one palette source for hazard bodies and their action-word

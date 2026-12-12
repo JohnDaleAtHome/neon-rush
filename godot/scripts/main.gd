@@ -1970,7 +1970,8 @@ func _process(dt):
  var was_air = height > 0.05
  var feet_were_off_track: bool = height > 0.0
  height = maxf(0, height + velocity * dt)
- if feet_were_off_track and height == 0: play_landing_cue()
+ # When a buffered jump fires on contact, let its takeoff own the sound.
+ if feet_were_off_track and height == 0 and jump_buffer <= 0.0: play_landing_cue()
  if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); spawn_land_ring(player.position); squash_t = 0.18; squash_amp = -0.14
  if feel_allowed() and not apex_done and velocity <= 0 and height > 0.3:
   apex_done = true

@@ -2438,7 +2438,12 @@ func update_hud():
   var third := "Dew %d" % dew if level == 0 else "Pts %d" % int(score)
   hud.text = "STORY  %d / 6 %s\nHearts %d   Bridge %d / 5\n%s   Time %s" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), third, timer]
  elif mode == "mission":
-  hud.text = "MISSION  %d / 3\nHearts %d  Mochi %d / 6\nTime %s" % [mission_phase + 1, hearts, mission_cores, timer]
+  # W26 cycle 187: the mochi count is done from phase 1 on - a pinned
+  # "Mochi 6 / 6" was dead weight through the crossing and the guardian.
+  # Show points there instead (mirrors c184's story HUD swap).
+  var mission_mid := "Hearts %d  Mochi %d / 6" % [hearts, mission_cores]
+  if mission_phase > 0: mission_mid = "Hearts %d  Pts %d" % [hearts, int(score)]
+  hud.text = "MISSION  %d / 3\n%s\nTime %s" % [mission_phase + 1, mission_mid, timer]
  else:
   # W26 cycle 113: a first-ever endless run showed "Best 0 - 0m" - an empty
   # record, not a goal. Name the first run instead; recorded runs keep the

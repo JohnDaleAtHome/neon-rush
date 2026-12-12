@@ -2004,7 +2004,11 @@ func _process(dt):
     record_story_attempt("shadow checkpoint retry")
     show_beat("The silver bell rings", "The shadow caught up. Gather light to push it back.", "RETRY CHECKPOINT")
     sound("bell")
-   else: finish_run("The shadow caught up. Treats push it back.")
+   else:
+    # W26 cycle 201: the story shadow-catch rings the bell; the chase-mode
+    # catch ended the run in silence. Sound the defeat like a hazard death.
+    finish_run("The shadow caught up. Treats push it back.")
+    sound("hurt") # after show_beat - stop_audio inside it clears queued players
    return
  if playable_sea_exit():
   pass # Authored exit only: ordinary movement/contact, no random generation.

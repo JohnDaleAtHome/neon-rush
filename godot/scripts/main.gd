@@ -3088,6 +3088,12 @@ func refresh_mode_bests():
    # Keep it short: the picker panel grows with the item text and long
    # labels pushed the whole menu off a 390px portrait screen.
    label = "STORY - Lv %d/6 %s" % [level + 1, LEVEL_NAMES[level]]
+  # W26 cycle 194: finishing the journey left no mark on the picker - a
+  # completed story showed only its best score. Name the reunion (counted
+  # since c173); an in-progress journey still names its checkpoint.
+  if mode_names[i] == "story" and level == 0:
+   var reunions = int(rec.get("reunions", 0)) if rec is Dictionary else 0
+   if reunions > 0: label = "STORY - reunited" + ("" if best <= 0 else " - best %d" % best)
   # W26 cycle 193: a calmed guardian only showed as a score - name mission
   # completions on the picker (completions counted since c178).
   if mode_names[i] == "mission":

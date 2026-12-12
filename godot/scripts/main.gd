@@ -1725,6 +1725,9 @@ func _process(dt):
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).
   if feel_allowed(): flash_gold_beat()
+  # W26 cycle 197: the flash is feel-gated and failure beats all have sound -
+  # the day's payoff was the only silent beat. Chime at every motion setting.
+  sound("star")
  if not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]:
   run_goal = true
   gold_unlocked = true

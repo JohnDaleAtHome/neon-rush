@@ -297,3 +297,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: meeting the gold goal is the run's achievement, but by the results screen the mid-run unlock banner was gone and nothing marked it.
 - Evidence: probe tools/w26_c182_goldresult.gd stages a 260m/11-treat gold run and finishes it: baseline note "Best 300 - first record!"; after "Gold goal met! Best 300". Results panel inspected at 390x844 (/tmp/c182-after.png): note line fits, no overflow.
 - Validation: fast subset (6 suites) green, 0 errors. Full 103-suite green at 10:48 SGT; next due ~11:48 (this cycle starts it).
+
+## Cycle 183 - mission failure names the phase (69e3e92)
+- What: the mission three-hit failure reason now names the phase reached ("while gathering mochi / crossing the frost moon / facing the guardian") and gives phase-matched advice; before, every phase showed guardian advice.
+- Why: c115 fixed the generic journey line but left one advisory for three different hazard sets; phase 0 spawns only low blocks, phase 1 arches, phase 2 the guardian.
+- Evidence: probe tools/w26_c183_missionfail.gd stages hearts=1 deaths at all three phases: each shows its own reason + advice; 390x844 capture of the longest (guardian) text inspected: wraps inside the beat panel (/tmp/c183-after.png).
+- Validation: fast subset + test_guardian_feedback (7 suites) green, 0 errors. Full 103-suite run in progress (/tmp/full182, 58+/103 logs, no errors so far).

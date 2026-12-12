@@ -877,3 +877,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a distance record without a simultaneous score or big distance milestone gets a higher note than the regular milestone chime. A shared milestone still sounds only once.
 - Verdict: improved. tools/w26_c235_tape_cue.gd measured a 1.33x solo finish note instead of 1.0x, with one 1.0x clip for the shared case before and after. The tape cleared and the same record feedback appeared in both versions. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:16 SGT.
+
+## Cycle 284 - audible progression through the speed milestones (b252d67)
+- What: the middle speed milestone has a brighter whoosh than the first, rising toward the existing top-speed cue without changing speed or thresholds.
+- Verdict: improved. tools/w26_c241_cap_tone.gd measured the middle note at 1.13x after versus 1.0x before, with the first still 1.0x and all three mode caps still 1.28x. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including the difficulty matrix. Last full native regression: 106/106 at 06:16 SGT.

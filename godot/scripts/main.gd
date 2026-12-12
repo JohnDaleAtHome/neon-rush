@@ -1928,7 +1928,8 @@ func _process(dt):
    if best_tape != null and is_instance_valid(best_tape): best_tape.queue_free()
    best_tape = null
    best_tape_dist = -1
-   sound("star")
+   # Score best and the 500m mark already chime on this frame.
+   if not best_just_announced and not big_distance_mark: sound("star")
    # W26 cycle 175: crossing your best distance announced itself only in a
    # feel-gated pop - text parity for reduced-motion players (c172/c174).
    pickup_feedback = "BEST DISTANCE!"

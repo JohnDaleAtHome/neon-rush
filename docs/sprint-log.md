@@ -372,3 +372,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: it glowed on through the celebration while shots did nothing - an active-looking control that was actually inert.
 - Evidence: probe tools/w26_c192_fire.gd: fight -> fire visible; finale -> hidden. (Keyboard F has no finale effect either way.)
 - Validation: test_campaign, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_star_storm green, 0 errors.
+
+## Validation workflow fix (Vic-authorized, parent task 14:39 SGT)
+- Root cause of the repeated stalls: I ran suites under xvfb with llvmpipe software rendering (25-60s each, flaky frame timing, OOM at 8+ parallel) instead of the repo's canonical headless runner (tools/run_tests.py, 1-3s per suite, XDG-isolated, sequential).
+- The headless runner passes every previously env-sensitive suite cleanly: game_feel 3.2s (no 80ms hit-stop race), stats_in_play, w24_portrait_framing, comfort_options - no --fixed-fps, no xvfb, no special casing needed.
+- Hardened it instead of replacing it: --resume + persisted verdicts + per-suite timeouts (commit above). Proof run: fresh 103-suite pass, interrupted mid-run, resumed to completion - see the next log entry for the evidence numbers.

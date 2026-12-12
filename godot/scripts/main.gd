@@ -1974,12 +1974,19 @@ func _process(dt):
     apply_world(1)
     # W26 cycle 32: announce the phase shift - the world palette changes silently otherwise.
     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE SKY SHIFTS", Color("ffe9a8"))
+    # W26 cycle 172: the shift pop is feel-gated - reduced-motion players got
+    # no word that the frost moon began. Name it in the text channel too.
+    pickup_feedback = "THE SKY SHIFTS"
+    pickup_feedback_time = 1.8
    elif mission_phase == 1 and mission_time >= 18:
     mission_phase = 2
     apply_world(5)
     boss = create_guardian()
     apply_options()
     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE GUARDIAN WAKES", Color("ffb27a"))
+    # W26 cycle 172: same gap at the guardian wake - text parity with the pop.
+    pickup_feedback = "THE GUARDIAN WAKES"
+    pickup_feedback_time = 1.8
   if mode == "story" and ((level == 0 and dew >= 6) or (level > 0 and elapsed >= [24,25,26,27,28][level])):
    pending_advance = true
    var choice = ["TAKE MOON DEW VIAL", "LIFT SILVER LANTERN", "HELP THE FIREFLY", "SPEAK KINDLY TO THE TURTLE", "OFFER A MOCHI"][level]

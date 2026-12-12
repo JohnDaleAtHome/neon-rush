@@ -862,3 +862,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the bridge drop uses a deeper whoosh than ordinary movement, separate from the earlier crack.
 - Verdict: improved. tools/w26_c247_bridge_warning.gd measured 1.0x drop pitch before and 0.57x after, with the same warning clip, collapse outcome and cue order. Baseline standalone probe emitted cleanup warnings.
 - Validation: full native regression 106/106 at 06:16 SGT, in four batches (28/28/28/22), including grounded and jumping bridge cases.
+
+## Cycle 281 - the first falling star marks the start of the catch (cce61c4)
+- What: a soft, low star note marks the first falling star. Later spawns stay silent and catches still have their separate melody.
+- Verdict: improved. tools/w26_c281_starlight_arrival.gd measured no spawn cue before and exactly one at -20 dB after, with zero cues when muted and identical spawn and catch counts. The five-note catch probe still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including star storm. Last full native regression: 106/106 at 06:16 SGT.

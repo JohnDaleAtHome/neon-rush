@@ -1970,7 +1970,7 @@ func _process(dt):
  var was_air = height > 0.05
  var feet_were_off_track: bool = height > 0.0
  height = maxf(0, height + velocity * dt)
- if feet_were_off_track and height == 0: sound("shield_absorb", 1.6, -25.0)
+ if feet_were_off_track and height == 0: play_landing_cue()
  if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); spawn_land_ring(player.position); squash_t = 0.18; squash_amp = -0.14
  if feel_allowed() and not apex_done and velocity <= 0 and height > 0.3:
   apex_done = true
@@ -3079,7 +3079,9 @@ func update_unlock(dt: float):
  if level == 0 and unlock_time > 1.4 and unlock_time - dt <= 1.4: velocity = 13
  if not playable_sea_exit():
   velocity -= 19 * dt
+  var feet_were_off_track: bool = height > 0.0
   height = maxf(0, height + velocity * dt)
+  if feet_were_off_track and height == 0: play_landing_cue()
   player.position.y = height
   play_animation("Jump_Idle" if height > 0.1 else "Run")
  for foot in footprints:
@@ -3510,6 +3512,9 @@ func sound(kind: String, pitch: float = 1.0, volume_db: float = -8.0):
  audio_players.append(p)
  p.finished.connect(func(): audio_players.erase(p); p.queue_free())
  p.play()
+
+func play_landing_cue():
+ sound("shield_absorb", 1.6, -25.0)
 
 func stop_audio():
  if music_player: music_player.stop()

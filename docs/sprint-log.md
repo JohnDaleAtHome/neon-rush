@@ -350,3 +350,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: one stray tap on a results/menu screen wiped a multi-level saved journey; the pause flow already double-checks every discard.
 - Evidence: probe tools/w26_c190_fresh.gd: tap 1 changes the label and keeps level=2; tap 2 resets to level 0 and starts a fresh journey.
 - Validation: test_campaign, test_retry_inputs, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_story_voice green, 0 errors. Full 103-suite regression due ~13:28 SGT (starting next cycle); this change is checkpoint-flow adjacent and will be covered there.
+
+## Cycle 190b - fix L5 pause crash from c189 (7428f49)
+- What: c189's pause-card path percentage indexed [24,25,26,27,28][level] without excluding the guardian level, crashing toggle_pause at story level 5. Caught by test_eclipse_rings during the hourly full run; the suffix now applies only to levels 1-4.
+- Evidence: tools/w26_c189_pause.gd extended to stage L5 - before: SCRIPT ERROR (invalid index 5) at main.gd:690; after: L5 shows the guardian pause summary, L0/L2 unchanged.
+- Validation: test_eclipse_rings, test_pause_guard, test_campaign, test_star_storm, test_ring_exposure, test_guardian_feedback green, 0 errors. Hourly full run continuing.

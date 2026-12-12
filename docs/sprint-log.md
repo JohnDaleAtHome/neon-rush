@@ -857,3 +857,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the slide begins with a lower, softer whoosh so it doesn't share the same sound as starting a run.
 - Verdict: improved. tools/w26_c225_slide_cue.gd measured identical 1.0x pitches before and a 0.72x slide versus 1.0x run start after. There was still no retrigger on a held slide, the timer refreshed identically, and the next new slide still sounded. Standalone probe emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:16 SGT.
+
+## Cycle 280 - distinct comet bridge drop (1c6b858)
+- What: the bridge drop uses a deeper whoosh than ordinary movement, separate from the earlier crack.
+- Verdict: improved. tools/w26_c247_bridge_warning.gd measured 1.0x drop pitch before and 0.57x after, with the same warning clip, collapse outcome and cue order. Baseline standalone probe emitted cleanup warnings.
+- Validation: full native regression 106/106 at 06:16 SGT, in four batches (28/28/28/22), including grounded and jumping bridge cases.

@@ -22,9 +22,10 @@ func run():
  g._process(0.01)
  var after: Array[String] = []
  for p in g.audio_players: after.append(p.stream.resource_path.get_file())
+ var drop_pitch: int = roundi(g.audio_players.back().pitch_scale * 100) if not g.audio_players.is_empty() else 0
  var dropped: bool = bridge.get_meta("collapsed", false)
- print("BRIDGE WARN: warned=", warned, " cues=", before, " drop=", dropped, " cues=", after)
- var ok: bool = warned and dropped and before == ["shield_absorb.wav"] and after == ["shield_absorb.wav", "whoosh.wav"]
+ print("BRIDGE WARN: warned=", warned, " cues=", before, " drop=", dropped, " cues=", after, " drop pitch %=", drop_pitch)
+ var ok: bool = warned and dropped and before == ["shield_absorb.wav"] and after == ["shield_absorb.wav", "whoosh.wav"] and drop_pitch == 57
  g.stop_audio()
  g.queue_free()
  await process_frame

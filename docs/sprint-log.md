@@ -697,3 +697,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the existing bridge warning plays a short crack before the drop. The collapse keeps its separate whoosh, and the warning and collision timings are unchanged.
 - Verdict: improved. tools/w26_c247_bridge_warning.gd measured silence on the warned-but-not-collapsed bridge before, and one crack cue across consecutive warning frames after. The collapse still queued its original whoosh. The standalone after probe emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites including the bridge and Comet fairness. Last full native regression: 106/106 around 00:22 SGT.
+
+## Cycle 248 - audible Guardian shield closure (7e135fb)
+- What: a short falling cue marks the transition from open to closed. The opening cue and bolt warning still play, and timing is unchanged.
+- Verdict: improved. tools/w26_c248_shield_close.gd measured the original shield-open cue on both builds and exactly one new powerdown cue across two closed frames. The original bolt warning remained. Both standalone probes emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites including Guardian feedback, aim and eclipse rings. Last full native regression: 106/106 around 00:22 SGT.

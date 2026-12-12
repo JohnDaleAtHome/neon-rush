@@ -637,3 +637,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the best-distance tape shares the chime if a big distance milestone or new score best already played it that frame. The tape still chimes on its own and the callout is unchanged.
 - Verdict: improved. tools/w26_c235_tape_cue.gd measured two simultaneous star clips before and one after when all three events crossed. The solo tape cue still played once, with the same BEST DISTANCE! message. Both probes emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites, including stats in play. Last full native regression: 106/106 at about 22:24 SGT.
+
+## Cycle 236 - shield pickup tone (a91f5d4)
+- What: equipping a shield plays a lower pickup tone. A spare shield while one is already held still plays the ordinary pickup tone.
+- Verdict: improved. tools/w26_c236_shield_tone.gd measured 0.72x pitch on fresh protection versus 1.0x before, with spares at 1.0x and mute still silent. Equipping and consuming the pickup were unchanged.
+- Validation: 7/7 targeted suites including game feel and systems. Last full native regression: 106/106 at about 22:24 SGT.

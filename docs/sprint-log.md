@@ -787,3 +787,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a Daily Ritual clear that extends yesterday's streak uses a brighter chime. A first clear or same-day replay keeps its ordinary cue. Streak accounting is unchanged.
 - Verdict: improved. tools/w26_c265_daily_streak_tone.gd measured 1.00x / 1.19x / 1.00x for first clear, streak extension and replay, instead of three identical cues. Streak values still read 1 / 2 / 2. Both standalone probes emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites including Daily Ritual. Last full native regression: 106/106 about 03:15 SGT.
+
+## Cycle 266 - music returns for the story crossing (72cc658)
+- What: accepting the story encounter and starting its crossing brings back the current moon's music with the short fade. The encounter still pauses the music, and mute remains silent.
+- Verdict: improved. tools/w26_c266_crossing_music.gd found the run track stopped on the encounter in both builds. It stayed stopped in the audible baseline crossing, then played the Meadow loop after the change. The muted crossing stayed silent.
+- Validation: 7/7 targeted suites including crossing visuals and the Pearl route. Last full native regression: 106/106 about 03:15 SGT.

@@ -742,3 +742,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the end of the magnet window plays a lower tone than a missed chain. When both windows end together, only the magnet cue plays.
 - Verdict: improved. tools/w26_c256_magnet_expiry_tone.gd measured one 0.8x cue for simultaneous or magnet-only expiry and one unchanged 1.0x cue for chain-only expiry. The standalone probe emitted resource cleanup warnings at exit.
 - Validation: full native regression 106/106 (36/36 + 36/36 + 34/34). Repaired the source-string assertion in test_cue_pass.gd to accept the pitched Guardian hit call from cycle 252 while still requiring the dedicated sound. The first batch resumed from explicit passing verdicts after the initial timeouts.
+
+## Cycle 257 - distinct gold progress and unlock sounds (e2eebba)
+- What: the two partial gold milestones play a lower chime, leaving the full version for the unlock. Thresholds and award timing are unchanged.
+- Verdict: improved. tools/w26_c257_gold_checkpoint.gd measured 0.84x instead of 1.00x at partial distance progress and retained 1.00x at the unlock. The treat-order probe still measured one star cue per event, with the unlock state unchanged.
+- Validation: 7/7 targeted suites. Last full native regression: 106/106 about 02:18 SGT.

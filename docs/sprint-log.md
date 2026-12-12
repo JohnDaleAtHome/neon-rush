@@ -712,3 +712,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a quiet chime confirms the story objective as its encounter card opens, distinct from the existing full-pitch crossing chime after accepting the choice.
 - Verdict: improved. tools/w26_c250_encounter_cue.gd recorded no cue before and one star cue after the Meadow objective. In both cases the exact encounter choice opened and run music stopped. The after probe emitted cleanup warnings at exit.
 - Validation: full native regression 106/106 in three batches (36/36 + 36/36 + 34/34).
+
+## Cycle 251 - audible feedback when the two-hit window is spent (da7a9aa)
+- What: an aligned third shot in the same Guardian window now sounds a deflection, matching the existing wait-for-green callout. No change to damage, hit limits, or timing.
+- Verdict: improved. tools/w26_c251_spent_guardian_window.gd measured silence before and one shield-absorb cue after for the spent window, with zero damage in both cases. Closed shield, open hit, miss, and mute retained their earlier behavior. Both standalone probes emitted resource cleanup warnings at exit.
+- Validation: 7/7 targeted suites. Last full native regression: 106/106 about 01:14 SGT.

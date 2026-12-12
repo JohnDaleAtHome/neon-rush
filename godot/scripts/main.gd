@@ -1169,6 +1169,7 @@ func hurt(side := 0.0):
   if mode != "story": sound("hurt")
  else:
   sound("hurt")
+  if hearts == 1: sound("powerdown", 0.95) # One heart remains.
 
 # W19 comfort: one palette source for hazard bodies and their action-word
 # cues. Default keeps the launch palette; the colorblind-safe set is derived

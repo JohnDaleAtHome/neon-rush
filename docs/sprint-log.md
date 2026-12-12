@@ -682,3 +682,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: slipping under a beam uses a lower confirmation chime than jumping a block or picking up a treat.
 - Verdict: improved. tools/w26_c244_limbo_tone.gd found one cue at 0.86x pitch versus a single 1.00x cue before. The slide cleared cleanly with all three hearts and no jump bonus in both versions; both standalone probes emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites including the Pearl route and Grove hazards. Last full native regression: 106/106 at about 23:29 SGT on Dec 12.
+
+## Cycle 245 - distinct eclipse ring clear cue (97bee5b)
+- What: clearing an eclipse ring plays a brighter cue than collecting a treat. The warning and launch sounds are unchanged.
+- Verdict: improved. tools/w26_c245_ringclear_tone.gd measured one confirmation cue at 1.42x versus 1.00x before with +20 bonus, three hearts, and the same callout. Both standalone probes emitted cleanup warnings at exit.
+- Validation: full native regression 106/106 (36/36 + 36/36 + 34/34).

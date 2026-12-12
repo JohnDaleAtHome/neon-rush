@@ -344,3 +344,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: pausing hides the "PATH TO X: N%" strip, and the pause card said which level but not how far in.
 - Evidence: probe tools/w26_c189_pause.gd: L0 card unchanged ("Neon Meadow", Dew 0); L2 at 13s reads "Level 3 / 6: Cinnamon Grove - 50%"; re-verified at 844x390 landscape (same text, no layout error).
 - Validation: fast subset (6 suites) green, 0 errors. Full 103-suite green at 12:28 SGT; next due ~13:28.
+
+## Cycle 190 - NEW JOURNEY confirms checkpoint erasure (b73a83b)
+- What: with a story checkpoint in progress (level > 0), NEW JOURNEY now reads "ERASE SAVE & RESTART?" on the first tap and only resets on the second. Without a checkpoint it starts immediately as before.
+- Why: one stray tap on a results/menu screen wiped a multi-level saved journey; the pause flow already double-checks every discard.
+- Evidence: probe tools/w26_c190_fresh.gd: tap 1 changes the label and keeps level=2; tap 2 resets to level 0 and starts a fresh journey.
+- Validation: test_campaign, test_retry_inputs, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_story_voice green, 0 errors. Full 103-suite regression due ~13:28 SGT (starting next cycle); this change is checkpoint-flow adjacent and will be covered there.

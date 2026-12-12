@@ -260,3 +260,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the miss teaches the 4s chain window - it is mechanic feedback, not juice, and reduced-motion players never saw it. Same parity pattern as cycles 172-175.
 - Evidence: probe tools/w26_c176_chain.gd with light mode on (chain=2, timer expiring): baseline silent; after -> "SO CLOSE! CHAIN LOST", chain resets as before.
 - Validation: fast subset (test_campaign, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_story_voice) green, 0 errors. Full 103-suite regression completed green at 10:48 SGT this cycle (see entry above).
+
+## Cycle 177 - heart loss named in text (8b6651e)
+- What: the "-1 HEART" hit callout was a feel-gated pop only; the pickup-feedback line now reads "-1 HEART - N LEFT" at every motion/quality setting, and clears at zero hearts so no stale count sits under the death beat.
+- Why: heart loss is survival information, and reduced-motion / light-quality players got only a chime and a HUD digit. Same parity pattern as cycles 172-176.
+- Evidence: probe tools/w26_c177_heart.gd with light mode on, three staged hits: baseline silent on all; after -> "-1 HEART - 2 LEFT", "-1 HEART - 1 LEFT", and at zero hearts feedback cleared while the bell beat shows.
+- Validation: fast subset + test_shadow_bell (7 suites) green, 0 errors. Full 103-suite regression completed green 10:48 SGT; next full due ~11:48.

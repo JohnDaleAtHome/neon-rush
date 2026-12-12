@@ -2217,6 +2217,12 @@ func _process(dt):
      if feel_allowed():
       spawn_score_pop(player.position + Vector3(0, 2.4, 0), "TREAT GOAL!", Color("ffd76a"))
       spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 9, 2.4, 2.8)
+     # W26 cycle 171: the distance leg names what's left ("250M DONE - N
+     # TREATS TO GO") but the treat leg landing first was silent about the
+     # meters remaining - mirror it.
+     if distance < 250 and not run_goal:
+      pickup_feedback = "10 TREATS DONE - %dM TO GO" % [250 - int(distance)]
+      pickup_feedback_time = 2.0
     if mode in ["easy", "normal", "hard", "chase"]:
      chain += 1
      chain_time = 4

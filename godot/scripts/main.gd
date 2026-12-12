@@ -1814,6 +1814,10 @@ func _process(dt):
    best_tape = null
    best_tape_dist = -1
    sound("star")
+   # W26 cycle 175: crossing your best distance announced itself only in a
+   # feel-gated pop - text parity for reduced-motion players (c172/c174).
+   pickup_feedback = "BEST DISTANCE!"
+   pickup_feedback_time = 1.6
    if feel_allowed():
     spawn_score_pop(player.position + Vector3(0, 1.8, 0), "BEST DISTANCE!", Color("ffd76a"))
     spawn_burst(player.position + Vector3(0, 1.1, 0), Color("ffd76a"), 10, 2.6, 3.0)

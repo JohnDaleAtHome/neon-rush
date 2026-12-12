@@ -696,7 +696,10 @@ func toggle_pause():
    var ritual := "Daily replay: %s" % progress if retry else "Daily Ritual: %s" % progress
    message.text = "PAUSED - your run is frozen.\n%s\n%d pts - %d treats" % [ritual, int(score), collected]
   elif mode == "chase":
-   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%d pts - %dm - %d treats" % [pause_shadow_text(), hearts, int(score), int(distance), collected]
+   # W26 cycle 168: chase runs the same 250m + 10 treats gold goal as the
+   # other endless modes - the pause card never showed its progress.
+   var chase_goal := "Gold goal met!" if run_goal else "Gold: %d / 250m - %d / 10 treats" % [mini(250, int(distance)), mini(10, collected)]
+   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%d pts - %dm - %d treats\n%s" % [pause_shadow_text(), hearts, int(score), int(distance), collected, chase_goal]
   else:
    # W26 cycle 167: the endless pause card showed raw stats but not the
    # gold-goal progress - the run's objective (mirrors the live goal strip).

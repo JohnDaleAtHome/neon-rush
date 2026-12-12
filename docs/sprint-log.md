@@ -366,3 +366,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the story's final moment was the only undocumented beat in the guardian fight.
 - Evidence: capture tools/w26_c180_help.gd at 390x844 (/tmp/c191-after.png): the sentence wraps cleanly at the section's end, no overflow.
 - Validation: test_how_to_play + fast subset (7 suites) green, 0 errors. f15e3bf full-suite evidence: independent QA 103/103 (14:07 SGT); later revisions get the next batched full run.
+
+## Cycle 192 - FIRE hides during the finale (c595abf)
+- What: the FIRE touch button is hidden during the starlight finale (guardian_combat() and not finale in refresh_touch_controls).
+- Why: it glowed on through the celebration while shots did nothing - an active-looking control that was actually inert.
+- Evidence: probe tools/w26_c192_fire.gd: fight -> fire visible; finale -> hidden. (Keyboard F has no finale effect either way.)
+- Validation: test_campaign, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_star_storm green, 0 errors.

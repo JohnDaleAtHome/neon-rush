@@ -2455,7 +2455,9 @@ func update_hud():
  if mode == "chase": hud.text += "  -  %d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"]
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).
- if (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2): hud.text += "\nGuardian %d / %d" % [boss_hp,guardian_max_hp()]
+ # W26 cycle 186: the fight is won once the finale starts - stop printing
+ # the defeated guardian's 0 HP under the starlight catch.
+ if ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and not finale: hud.text += "\nGuardian %d / %d" % [boss_hp,guardian_max_hp()]
  # W26 cycle 51: drain the chain bar with the 4s window (UI only).
  # W26 cycle 52: the same bar turns cyan for the 3s magnet window - chain and
  # magnet never co-occur (magnet starts as the chain pays off), and this

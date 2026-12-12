@@ -508,3 +508,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the warn phase has bolt_warning; the release - the moment to move - had no audio.
 - Evidence: probe tools/w26_c211_bolt.gd (story L5): guardian_aim_event reaches "released" with whoosh.wav queued.
 - Validation: fast subset + test_game_feel + test_eclipse_rings + guardian/bolt suites (10 total) 10/10 passed. Full 106-suite green 17:31 SGT; next due ~18:31.
+
+## Cycle 212 - eclipse ring launch whoosh (72e22d9)
+- What: eclipse ring launch plays sound("whoosh") at event "launch".
+- Why: telegraph has ring_telegraph; the dodge-now moment had no audio, same gap as the bolt launch fixed in c211.
+- Evidence: probe tools/w26_c212_ring.gd (story L5): eclipse_ring_event reaches "incoming" with whoosh.wav queued.
+- Validation: fast subset + test_game_feel + test_eclipse_rings (8 suites) 8/8 passed. Full 106-suite green 17:31 SGT; next due ~18:31.

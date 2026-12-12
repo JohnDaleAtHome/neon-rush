@@ -556,3 +556,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: whoosh streaks (c22) and the ramp callouts sell speed, but the frame itself never changed - a static camera reads flat at top speed.
 - Evidence: probe tools/w26_c219_fov.gd: at speed 38 fov eases 80.07 -> 83.45 toward the 84.48 target; light mode returns it to 80.08. Capture docs/sprint-shots/c219_fast_fov.png: framing intact at top speed.
 - Validation: full 106-suite regression in 3 batches (36/36, 36/36, 34/34) - covers the hourly gate (previous full green 18:32 SGT) and the camera change.
+
+## Cycle 220 - limbo clear chime (3ca42ca)
+- What: the beam slide-clear (LIMBO!) plays sound("coin").
+- Why: every clear cue now chimes - jump clear (c203), near miss (c202); the limbo was the exception.
+- Evidence: probe tools/w26_c220_limbo.gd (story L2): sliding under a beam sets limbo_clear, queues coin.wav, hearts unchanged.
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 19:23 SGT; next due ~20:23.

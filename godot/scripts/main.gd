@@ -1121,9 +1121,9 @@ func hurt(side := 0.0):
    hurt_edge_t = 0.35
    hurt_edge.visible = true
  if mode in ["easy", "normal", "hard", "daily"]:
-  sound("hurt")
   # W26 cycle 94: name the remedy for the hazard that ended the run.
   finish_run({"beam": "Slide under blue arches.", "low": "Jump low blocks.", "tall": "Dodge tall blocks.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks."))
+  sound("hurt") # The result screen stops the run audio before showing its card.
   return
  hearts -= 1
  near_miss_streak = 0

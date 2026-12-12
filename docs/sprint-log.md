@@ -887,3 +887,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the mission result chimes with a reward note rather than an ordinary starlight pickup, distinguishing the completion from the catches that just preceded it.
 - Verdict: improved. tools/w26_c285_mission_resolve.gd measured one star clip before and one pitched piece clip after. Completion text and end state remained intact; mute played nothing. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:16 SGT.
+
+## Cycle 286 - a silver bell reprise for the reunion (292f794)
+- What: the story closes with the silver bell in a higher, softer register instead of the ordinary starlight pickup sound.
+- Verdict: improved. tools/w26_c286_reunion_bell.gd measured a star clip at 1.0x and -8 dB before and a bell at 1.33x and -16 dB after, distinct from the checkpoint bell at its default pitch and volume. Mute, the card being shown, the ended run and the level reset were unchanged. Standalone probes emitted cleanup warnings.
+- Validation: full native regression 106/106 at 07:17 SGT (28/28/28/22).

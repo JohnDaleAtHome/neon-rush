@@ -2418,6 +2418,8 @@ func _process(dt):
       spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 10, 2.6, 3.0)
       if magnet_time <= 0:
        magnet_time = 3
+       # Distinguish starting the magnet from an ordinary treat pickup.
+       sound("piece")
        # W26 cycle 24: name the reward - the cyan aura ring appears with no
        # explanation otherwise.
        if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "MAGNET!", Color("9fe8ff"))

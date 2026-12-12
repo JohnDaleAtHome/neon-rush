@@ -1141,7 +1141,6 @@ func hurt(side := 0.0):
  else:
   pickup_feedback = ""
   pickup_feedback_time = 0
- sound("hurt")
  if mode == "chase" or (mode == "story" and level == 4): shadow_gap -= 4.5
  if hearts <= 0:
   if mode == "story":
@@ -1166,6 +1165,10 @@ func hurt(side := 0.0):
    var phase_advice = ["Jump low blocks.", "Slide under blue arches.", "Dodge while the shield is closed; fire when it glows green."][mission_phase]
    finish_run("Three hits ended the mission while %s. %s" % [phase_name, phase_advice])
   else: finish_run("Three hits ended the chase. Each hit also pulled the shadow closer." if mode == "chase" else "Three hits ended this journey. Try a new route.")
+  # Play after the results card has stopped the run audio. Story keeps its bell.
+  if mode != "story": sound("hurt")
+ else:
+  sound("hurt")
 
 # W19 comfort: one palette source for hazard bodies and their action-word
 # cues. Default keeps the launch palette; the colorblind-safe set is derived

@@ -266,3 +266,10 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: heart loss is survival information, and reduced-motion / light-quality players got only a chime and a HUD digit. Same parity pattern as cycles 172-176.
 - Evidence: probe tools/w26_c177_heart.gd with light mode on, three staged hits: baseline silent on all; after -> "-1 HEART - 2 LEFT", "-1 HEART - 1 LEFT", and at zero hearts feedback cleared while the bell beat shows.
 - Validation: fast subset + test_shadow_bell (7 suites) green, 0 errors. Full 103-suite regression completed green 10:48 SGT; next full due ~11:48.
+
+## Cycle 178 - stats record completed missions (539945f)
+- What: the mission record counted attempts only; a mission ending with the guardian calmed now increments "completions" and the stats popup shows "Missions completed: N" once N > 0. Save/load whitelist learned the field. Mirrors c173's story reunion count.
+- Why: the mission is a discrete quest with pass/fail - attempts alone hide how often the player actually finishes it.
+- Evidence: probe tools/w26_c178_mission.gd - failed mission (guardian alive) does not count, calmed-guardian mission counts (completions=1, runs=2), record text gains "Missions completed: 1", empty record unchanged (test_stats_labels format preserved), save/load round trip preserves the count (LOADED=1).
+- Also this cycle: retitling the chase caught end ("RUN COMPLETE" when the shadow catches you) was evaluated and SKIPPED - chase has no win state, so its every-end-is-an-end reading matches the other endless modes; that is art direction (Vic's taste), not a defect like c159's mission failure.
+- Validation: test_stats_labels, test_stats_in_play, test_verified_save, test_stats_csv, test_campaign, test_session_proxies, test_systems, test_pause_guard, test_guardian_inflight_hud green, 0 errors. Full 103-suite green at 10:48 SGT; next due ~11:48.

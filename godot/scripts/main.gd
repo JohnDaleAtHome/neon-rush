@@ -3419,6 +3419,9 @@ func setup_audio():
 func toggle_sound():
  options.sound = not options.sound
  sound_button.text = "SOUND ON" if options.sound else "SOUND OFF"
+ # W26 cycle 217: turning sound on was silent - chime so the player hears
+ # the toggle take effect.
+ if options.sound: sound("coin")
  if not options.sound: stop_audio()
  elif running and not paused: music_player.play()
 

@@ -526,3 +526,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the crack warning (c? visual) and the drop were both silent; the drop is the dodge-now moment.
 - Evidence: probe tools/w26_c214_bridge.gd (story L2): bridge crosses its collapse threshold -> collapsed=true, whoosh.wav queued.
 - Validation: full 106-suite regression in 3 batches (36/36, 36/36, 34/34) - covers the hourly gate (previous full green 17:31 SGT).
+
+## Cycle 215 - run-start whoosh (22b2bd8)
+- What: start_level plays sound("whoosh") at the GO! moment (not feel-gated; sound() respects the toggle).
+- Why: c48 made the run start visual-only; the moment the run comes alive had no audio.
+- Evidence: probe tools/w26_c215_go.gd: start_level queues whoosh.wav, running=true.
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 18:32 SGT; next due ~19:32.

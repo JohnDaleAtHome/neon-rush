@@ -782,3 +782,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: completing a chain with a magnet already active gives the pickup a brighter payoff tone. New magnet activation keeps its own chime and no second pickup clip is added.
 - Verdict: improved. tools/w26_c264_active_magnet_chain.gd measured one 1.28x pickup cue instead of one 1.00x cue for an already-active magnet. Fresh activation, muted playback, +25 bonuses and magnet timing were unchanged. Both standalone probes emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites. Last full native regression: 106/106 about 03:15 SGT.
+
+## Cycle 265 - distinguish a daily streak clear (cf25b13)
+- What: a Daily Ritual clear that extends yesterday's streak uses a brighter chime. A first clear or same-day replay keeps its ordinary cue. Streak accounting is unchanged.
+- Verdict: improved. tools/w26_c265_daily_streak_tone.gd measured 1.00x / 1.19x / 1.00x for first clear, streak extension and replay, instead of three identical cues. Streak values still read 1 / 2 / 2. Both standalone probes emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites including Daily Ritual. Last full native regression: 106/106 about 03:15 SGT.

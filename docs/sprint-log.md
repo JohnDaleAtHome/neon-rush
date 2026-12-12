@@ -453,3 +453,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: every other reward beat (pickups, shield pickup, shield save, chains) chimes; the dodge reward was the silent exception.
 - Evidence: probe tools/w26_c202_nearmiss.gd: tall-hazard near-miss queues coin.wav, "+15 NEAR MISS", risk_bonus=15.
 - Validation: fast subset + test_near_miss + test_game_feel (8 suites) 8/8 passed. Full 106-suite green 15:51 SGT; next due ~16:51.
+
+## Cycle 203 - jump-clear chime + full regression (cb8ef90)
+- What: the +20 JUMP CLEAR reward plays sound("coin") with its pop and burst.
+- Why: pickups, shields, saves and near-misses all chime; the jump clear was the last silent reward beat.
+- Evidence: probe tools/w26_c203_jumpclear.gd: hopping a low block queues coin.wav, "+20 JUMP CLEAR", jump_bonus=20.
+- Validation: full 106-suite regression in 3 batches (36/36, 36/36, 34/34) via the hardened headless runner - covers c201/c202 gameplay-path touches and the hourly gate (previous full green 15:51 SGT).

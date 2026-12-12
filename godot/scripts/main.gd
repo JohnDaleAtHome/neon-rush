@@ -684,7 +684,7 @@ func toggle_pause():
   if mode == "story" and level == 4:
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_shadow_text(), hearts]
   elif mode == "story":
-   message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary() if level == 5 else "PAUSED - your run is frozen.\nLevel %d / 6: %s\nHearts %d  /  Bridge %d of 5  /  Dew %d" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), dew]
+   message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary() if level == 5 else "PAUSED - your run is frozen.\nLevel %d / 6: %s\nHearts %d  /  Bridge %d of 5  /  %s" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), "Dew %d" % dew if level == 0 else "Pts %d" % int(score)]
   elif mode == "mission":
    if mission_phase == 1:
     message.text = "PAUSED - your run is frozen.\nGuardian wakes in %ds  /  Hearts %d" % [mission_wake_seconds(), hearts]
@@ -2433,7 +2433,10 @@ func update_hud():
  hud_chip.content_margin_top=3 if extra_metric else 5
  hud_chip.content_margin_bottom=3 if extra_metric else 5
  if mode == "story":
-  hud.text = "STORY  %d / 6 %s\nHearts %d   Bridge %d / 5\nDew %d   Time %s" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), dew, timer]
+  # W26 cycle 184: dew only exists on the Meadow - levels 1-5 displayed a
+  # dead "Dew 0" cell. Show the run's points there instead.
+  var third := "Dew %d" % dew if level == 0 else "Pts %d" % int(score)
+  hud.text = "STORY  %d / 6 %s\nHearts %d   Bridge %d / 5\n%s   Time %s" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), third, timer]
  elif mode == "mission":
   hud.text = "MISSION  %d / 3\nHearts %d  Mochi %d / 6\nTime %s" % [mission_phase + 1, hearts, mission_cores, timer]
  else:

@@ -597,3 +597,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the magnet and chain expire in the same frame, play their shared cue once. Both timers and their feedback logic are unchanged.
 - Verdict: improved. tools/w26_c227_loss_overlap.gd measured two stacked cues on simultaneous expiry before and one after. Each individual expiry still queues one cue. Standalone probe emitted cleanup warnings at exit after the fix; the eight regression suites passed.
 - Validation: 8/8 targeted suites. Last full native regression: 106/106 at about 20:19 SGT.
+
+## Cycle 228 - one pickup chime for a treat shower (7b5e231)
+- What: multiple treats picked up on the same frame share one coin chime. Pickups on separate frames still chime normally.
+- Verdict: improved. tools/w26_c228_treat_cue.gd measured three overlapping cues for a three-treat shower before and one after. All treats, the +25 chain bonus, and the shower callout still landed; the next pickup had its own cue. Both standalone probes emitted cleanup warnings at exit.
+- Validation: 8/8 targeted suites, including daily ritual and game feel. Last full native regression: 106/106 at about 20:19 SGT.

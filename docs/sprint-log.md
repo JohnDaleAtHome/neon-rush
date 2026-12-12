@@ -338,3 +338,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: a same-day replay is a run against your own mark; the HUD named the state but not the target.
 - Evidence: probe tools/w26_c188_dailyhud.gd (cleared today, distance record 300): HUD reads "Cleared today - best 300m".
 - Validation: test_campaign, test_stats_in_play (its "Cleared today" contains-check unaffected), test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud green, 0 errors. Full 103-suite green at 12:28 SGT; next due ~13:28.
+
+## Cycle 189 - story pause card names level progress (193d653)
+- What: the story pause card's level line appends " - N%" (same elapsed-based computation as the live strip) on levels 2-5; the Meadow keeps its dew count as progress; the guardian fight keeps its own summary.
+- Why: pausing hides the "PATH TO X: N%" strip, and the pause card said which level but not how far in.
+- Evidence: probe tools/w26_c189_pause.gd: L0 card unchanged ("Neon Meadow", Dew 0); L2 at 13s reads "Level 3 / 6: Cinnamon Grove - 50%"; re-verified at 844x390 landscape (same text, no layout error).
+- Validation: fast subset (6 suites) green, 0 errors. Full 103-suite green at 12:28 SGT; next due ~13:28.

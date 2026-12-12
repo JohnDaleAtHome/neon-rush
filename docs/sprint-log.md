@@ -592,3 +592,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the existing fade-in now applies when the track changes from a silent screen, rather than only while the old track is playing. Same-track retries do not trigger a new fade.
 - Verdict: improved. tools/w26_c226_world_music_start.gd measured the Dunes track starting at -16 dB from silence before, versus -40 dB and settling at -16 dB after. Same-world retry stayed at -16 dB. Both probe runs emitted cleanup warnings at exit.
 - Validation: 8/8 targeted suites, including both music suites. Last full native regression: 106/106 at about 20:19 SGT.
+
+## Cycle 227 - avoid stacked expiry cues (42fc7ea)
+- What: when the magnet and chain expire in the same frame, play their shared cue once. Both timers and their feedback logic are unchanged.
+- Verdict: improved. tools/w26_c227_loss_overlap.gd measured two stacked cues on simultaneous expiry before and one after. Each individual expiry still queues one cue. Standalone probe emitted cleanup warnings at exit after the fix; the eight regression suites passed.
+- Validation: 8/8 targeted suites. Last full native regression: 106/106 at about 20:19 SGT.

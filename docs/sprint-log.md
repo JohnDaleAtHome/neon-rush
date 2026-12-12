@@ -672,3 +672,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the near-miss chime rises with the existing streak, up to 1.36x, and returns to its original pitch when the streak resets. No score or timing changes.
 - Verdict: improved. tools/w26_c242_near_streak.gd measured pitch steps of 1.00x, 1.12x, then 1.00x after the existing timeout, versus three identical cues before. Counts, text, and +15 per dodge matched.
 - Validation: 7/7 targeted suites, including near misses and game feel. Last full native regression: 106/106 at about 23:29 SGT.
+
+## Cycle 243 - distinct jump-clear chime (ba1b0c0)
+- What: clearing a low block gets a brighter chime than a regular treat pickup.
+- Verdict: improved. tools/w26_c243_jump_clear_tone.gd measured a single cue at 1.24x pitch versus 1.00x before, with the same +20 bonus and JUMP CLEAR text.
+- Validation: 7/7 targeted suites including jump buffer and game feel. Last full native regression: 106/106 at about 23:29 SGT.

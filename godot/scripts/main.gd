@@ -2435,6 +2435,7 @@ func _process(dt):
      if gap_before < 6.0 and shadow_gap >= 6.0:
       pickup_feedback = "BREATHING ROOM"
       pickup_feedback_time = 1.4
+      sound("star", 0.8) # Confirm that the shadow has fallen out of danger range.
       if feel_allowed(): spawn_burst(player.position + Vector3(0, 1.0, 0), Color("8affd8"), 7, 1.8, 2.2)
     entities.erase(item); item.queue_free()
    elif kind == "shield" and (swept.get("contact",false) or height < 1.8):

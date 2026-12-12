@@ -1776,16 +1776,19 @@ func _process(dt):
     if p.position.z > 10: p.position.z -= 85
  distance += speed * dt
  score += speed * dt * 2
+ var big_distance_mark := false
  if mode in ["easy","normal","hard","chase","daily"] and int(distance) / 100 > dist_mark:
   dist_mark = int(distance) / 100
   # W26 cycle 40: every fifth milestone pops gold - the big marks earn a beat.
   var big = dist_mark % 5 == 0
   # W26 cycle 207: the 500m marks already pop gold (c40) - chime them too,
   # so the big milestones read in the audio channel like every other payoff.
-  if big: sound("star")
+  big_distance_mark = big
   if feel_allowed():
    spawn_score_pop(player.position + Vector3(0, 1.4, 0), "%dm!" % [dist_mark * 100] if big else "%dm" % [dist_mark * 100], Color("ffe9a8") if big else Color("d8ccff"))
- check_new_best()
+ var best_just_announced := check_new_best()
+ # Both milestones use the same chime. Play it only once if they coincide.
+ if big_distance_mark and not best_just_announced: sound("star")
  if mode == "daily" and running and distance >= DAILY_GOAL:
   var prev_daily = str(stats.get("daily_last_date", ""))
   if prev_daily != daily_date():
@@ -3182,8 +3185,8 @@ func flash_gold_beat():
 # W20: one in-run flash the first time this run passes the stored mode best.
 # Skipped when there is no prior best (run_best_at_start == 0) so a first-ever
 # run does not flash from its first point.
-func check_new_best():
- if new_best_announced or run_best_at_start <= 0 or not running: return
+func check_new_best() -> bool:
+ if new_best_announced or run_best_at_start <= 0 or not running: return false
  if score > run_best_at_start:
   new_best_announced = true
   pickup_feedback = "NEW BEST!"
@@ -3192,6 +3195,8 @@ func check_new_best():
   # the status line (burst is feel-gated inside spawn_burst).
   sound("star")
   spawn_burst(player.position + Vector3(0, 1.1, 0), Color("8affd8"), 12, 2.6, 3.2)
+  return true
+ return false
 
 func add_run_totals():
  totals.runs += 1

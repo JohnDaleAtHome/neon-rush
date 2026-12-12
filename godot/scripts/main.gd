@@ -2331,6 +2331,9 @@ func _process(dt):
    jump_bonus += 20
    score += 20
    pickup_feedback = "+20 RING CLEAR"
+   # W26 cycle 221: the ring clear was the last clear cue without a chime
+   # (jump c203, limbo c220, near miss c202).
+   sound("coin")
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("d5a8ff"))
    # W26 cycle 82: ring clears get the same burst juice as jump/limbo clears (c81).
    spawn_burst(player.position + Vector3(0, 1.2, 0), Color("d5a8ff"), 6, 1.7, 2.0)

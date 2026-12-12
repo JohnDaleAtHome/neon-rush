@@ -1815,6 +1815,9 @@ func _process(dt):
  if magnet_was > 0 and magnet_time <= 0:
   pickup_feedback = "MAGNET FADED"
   pickup_feedback_time = 0.9
+  # W26 cycle 218: losses were silent while gains chime - a soft descending
+  # cue for the window closing (pairs with the c205 ring fade).
+  sound("powerdown")
   if feel_allowed(): magnet_fade_t = 0.4
  # W26 cycle 73: a 2/3 chain expiring earns a soft "SO CLOSE!" - the miss was
  # silent, and the hot-bar warning (c68) needs a beat when it goes unheeded.
@@ -1825,6 +1828,7 @@ func _process(dt):
    # miss teaches the window, so name it in text too (c172-c175 parity).
    pickup_feedback = "SO CLOSE! CHAIN LOST"
    pickup_feedback_time = 1.4
+   sound("powerdown") # W26 cycle 218: same descending cue as the magnet fade
   chain = 0
  if mode in ["easy", "normal", "hard"]:
   speed = minf(23 if mode == "easy" else 38 if mode == "hard" else 32, speed + dt * (0.2 if mode == "easy" else 0.42 if mode == "hard" else 0.35))

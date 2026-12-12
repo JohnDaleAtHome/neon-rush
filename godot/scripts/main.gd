@@ -2366,7 +2366,8 @@ func _process(dt):
     dew += 1
     collected += 1
     score += 50
-    sound("coin")
+    # A magnet shower can collect multiple treats on the same frame.
+    if treats_this_frame == 0: sound("coin")
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fd8ff"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "+50", Color("ffe9a8"))
     spawn_collect_spark(item.position)

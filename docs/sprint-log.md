@@ -390,3 +390,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - 74c4f1c [improve] Keep the newest attempts first when run history metrics tie (patch 03).
 - Applied in order onto main (c2123c2) with git am --keep-non-patch; no overlap with my stats-record changes (golds/completions/reunions lines verified intact). The patches add three new native suites (106 test files now).
 - Validation on main: full suite via the hardened runner - 106/106 passed, 0 failed (/tmp/fullrun-int). Lane's own QA on detached 64caa4b was 106/106 too; main validation is authoritative.
+
+## Cycle 193 - mission picker names completions (7c73e20)
+- What: the MISSION picker row reads "MISSION - cleared xN" when completions > 0, else the usual best line.
+- Why: the quest's pass/fail is its point; the picker only showed a score.
+- Evidence: probe tools/w26_c193_picker.gd (2 completions + best 1200): picker reads "MISSION - cleared x2" (19 chars, well inside the 390px panel budget from c158).
+- Validation: fast subset + test_remember_mode (7 suites) via the hardened headless runner, 7/7 passed in 12s. Full 106-suite run last green 14:58 SGT; next due ~15:58.

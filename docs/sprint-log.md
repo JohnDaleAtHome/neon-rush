@@ -892,3 +892,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the story closes with the silver bell in a higher, softer register instead of the ordinary starlight pickup sound.
 - Verdict: improved. tools/w26_c286_reunion_bell.gd measured a star clip at 1.0x and -8 dB before and a bell at 1.33x and -16 dB after, distinct from the checkpoint bell at its default pitch and volume. Mute, the card being shown, the ended run and the level reset were unchanged. Standalone probes emitted cleanup warnings.
 - Validation: full native regression 106/106 at 07:17 SGT (28/28/28/22).
+
+## Cycle 287 - audible end to post-hit protection (57f6e80)
+- What: a very quiet cue marks the instant the short post-hit guard ends, without relying on the flicker.
+- Verdict: improved. tools/w26_c287_guard_end.gd measured zero cues before and one at -28 dB on the release frame after, no repeat or muted playback, and identical guard timer values. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:17 SGT.

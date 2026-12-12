@@ -3088,6 +3088,11 @@ func refresh_mode_bests():
    # Keep it short: the picker panel grows with the item text and long
    # labels pushed the whole menu off a 390px portrait screen.
    label = "STORY - Lv %d/6 %s" % [level + 1, LEVEL_NAMES[level]]
+  # W26 cycle 193: a calmed guardian only showed as a score - name mission
+  # completions on the picker (completions counted since c178).
+  if mode_names[i] == "mission":
+   var clears = int(rec.get("completions", 0)) if rec is Dictionary else 0
+   if clears > 0: label = "MISSION - cleared x%d" % clears
   # W26 cycle 89: name today's state - the picker says when the daily ritual
   # is already done, not only the mode's record.
   if mode_names[i] == "daily":

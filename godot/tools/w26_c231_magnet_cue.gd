@@ -15,7 +15,7 @@ func collect_third(g, active: bool, audible: bool) -> Dictionary:
  g._process(0.01)
  var clips: Array[String] = []
  for p in g.audio_players: clips.append(p.stream.resource_path.get_file())
- return {"clips": clips, "bonus": g.chain_bonus, "magnet": snappedf(g.magnet_time, 0.01)}
+ return {"clips": clips, "bonus": g.chain_bonus, "magnet": roundi(g.magnet_time * 100)}
 
 func run():
  var g = load("res://scenes/main.tscn").instantiate()
@@ -27,9 +27,9 @@ func run():
  var active = collect_third(g, true, true)
  var muted = collect_third(g, false, false)
  print("MAGNET CUES: new=", activated, " already active=", active, " muted=", muted)
- var passed: bool = activated == {"clips":["coin.wav", "piece.wav"], "bonus":25, "magnet":3.0}
- passed = passed and active == {"clips":["coin.wav"], "bonus":25, "magnet":1.99}
- passed = passed and muted == {"clips":[], "bonus":25, "magnet":3.0}
+ var passed: bool = activated == {"clips":["piece.wav"], "bonus":25, "magnet":300}
+ passed = passed and active == {"clips":["coin.wav"], "bonus":25, "magnet":199}
+ passed = passed and muted == {"clips":[], "bonus":25, "magnet":300}
  g.stop_audio()
  g.queue_free()
  await process_frame

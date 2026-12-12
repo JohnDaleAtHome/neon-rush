@@ -902,3 +902,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a light bell flags a shield appearing ahead when Mochi isn't already protected. It doesn't imply the shield has been collected and doesn't sound for a spare.
 - Verdict: improved. tools/w26_c288_shield_ahead.gd measured silence before and one -26 dB cue after for an unprotected runner. No playback when muted or already shielded; each case still spawned one token without changing protection.
 - Validation: 6/6 targeted native suites including the difficulty matrix. Last full native regression: 106/106 at 07:17 SGT.
+
+## Cycle 289 - clean magnet activation cue (92ce281)
+- What: if the first treat collected that frame activates the magnet, its activation chime replaces the ordinary treat sound instead of playing over it.
+- Verdict: improved. tools/w26_c231_magnet_cue.gd and tools/w26_c264_active_magnet_chain.gd measured one activation clip instead of two coincident clips. A chain while already active kept its own pitched note, mute stayed silent, and +25 and timer outcomes were unchanged. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:17 SGT.

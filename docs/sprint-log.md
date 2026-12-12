@@ -465,3 +465,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: c32/c172 gave the shifts a pop and text parity, but the world palette change itself had no punctuation - the moment reads as the same scene with new words.
 - Evidence: before/after captures docs/sprint-shots/c204_shift_before.png vs c204_shift_after.png (mid-flash, 390x844) - the after frame reads clearly cooler/paler across sky, dunes and track. First pass at peak 0.18 was imperceptible over the bright dune palette; raised to 0.34 and re-verified. Gate probe tools/w26_c204_gate.gd: light mode still shifts phase with flash_t=0.0 and no flash node.
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 16:40 SGT; next due ~17:40.
+
+## Cycle 205 - magnet ring shrink-fade (7a65d82)
+- What: on magnet expiry the aura ring scales 1.0 -> 0.35 and fades 0.55 -> 0 alpha over 0.4s (feel-gated; reduced motion keeps the snap). Alpha restores to 0.55 when the fade completes so the next activation is unaffected.
+- Why: c99 named the fade in text, but the ring itself still popped out of existence - the window closing had no visual transition.
+- Evidence: docs/sprint-shots/c205_magnet_before.png (baseline at the same post-expiry frame: no ring) vs c205_magnet_fade.png (ring visible at alpha 0.32, scale 0.76, mid-fade). Probe tools/w26_c205_magnet.gd: fade values measured, post-fade alpha restored to 0.55.
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 16:40 SGT; next due ~17:40.

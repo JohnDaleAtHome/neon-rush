@@ -907,3 +907,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the first treat collected that frame activates the magnet, its activation chime replaces the ordinary treat sound instead of playing over it.
 - Verdict: improved. tools/w26_c231_magnet_cue.gd and tools/w26_c264_active_magnet_chain.gd measured one activation clip instead of two coincident clips. A chain while already active kept its own pitched note, mute stayed silent, and +25 and timer outcomes were unchanged. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:17 SGT.
+
+## Cycle 290 - sharpen the aimed bolt release (f02f486)
+- What: the aimed bolt releases with a higher whoosh than the low eclipse ring, giving the two jump hazards more distinct sounds.
+- Verdict: improved. tools/w26_c290_bolt_release.gd measured a rise from 1.0x to 1.25x for the release only. The original warning and single bolt in the locked lane were unchanged. Both standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites, including Guardian aim and shadow bolt. Last full native regression: 106/106 at 07:17 SGT.

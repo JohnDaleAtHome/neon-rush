@@ -414,3 +414,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the replay's only point is beating your mark; the results note never said when you did.
 - Evidence: probe tools/w26_c196_replay.gd: replay at 250 > 100 best -> "...replay reached 340m - new best!"; replay at 250 < 500 -> unchanged note.
 - Validation: fast subset + test_daily_ritual (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run last green 14:58 SGT; next due ~15:58.
+
+## Cycle 197 - daily clear chimes (e9a5379)
+- What: the daily ritual clear plays sound("star") alongside the feel-gated gold flash.
+- Why: failure beats all have audio (bell, hurt); the daily payoff was silent exactly for reduced-motion players who never see the flash.
+- Evidence: probe tools/w26_c197_chime.gd: reaching 300m queues star.wav and the "DAILY RITUAL CLEARED" beat.
+- Validation: fast subset + test_daily_ritual (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run due ~15:58 (starting next cycle).

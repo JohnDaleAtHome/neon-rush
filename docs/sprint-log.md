@@ -707,3 +707,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: each finale star advances through a repeating four-note climb instead of playing the same pitch. Score, star count, and feedback are unchanged.
 - Verdict: improved. tools/w26_c249_starlight_melody.gd recorded five identical cues before versus 1.00x, 1.12x, 1.26x, 1.50x and back to 1.00x after, with five stars and the same +10 STARLIGHT feedback. Both standalone probes emitted resource cleanup warnings at exit.
 - Validation: 7/7 targeted suites including Star Storm. Last full native regression: 106/106 around 00:22 SGT.
+
+## Cycle 250 - story encounter confirmation (df428e2)
+- What: a quiet chime confirms the story objective as its encounter card opens, distinct from the existing full-pitch crossing chime after accepting the choice.
+- Verdict: improved. tools/w26_c250_encounter_cue.gd recorded no cue before and one star cue after the Meadow objective. In both cases the exact encounter choice opened and run music stopped. The after probe emitted cleanup warnings at exit.
+- Validation: full native regression 106/106 in three batches (36/36 + 36/36 + 34/34).

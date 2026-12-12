@@ -484,3 +484,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Evidence: probe tools/w26_c207_milestones.gd: crossing 400m queues no sound, crossing 500m queues exactly one star.wav.
 - Note: first candidate this cycle (gold-unlock chime) was a duplicate of c14's existing star - caught by probe showing two star.wav queued, reverted before commit per the no-duplicate rule.
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 16:40 SGT; next due ~17:40.
+
+## Cycle 208 - chase shadow-gap meter + full regression (bff9c1c)
+- What: in chase with run_goal met, the meter slot shows shadow_gap / 28 (purple, hot-red flashing under 6m, steady under light mode/reduced motion). Chain/magnet windows still take the slot; pre-goal the c62 gold bar is unchanged.
+- Why: c57-c62 turned every mode's numeric-only progress into bars; chase's survival meter was the exception, and post-goal the slot was empty.
+- Evidence: probe tools/w26_c208_shadowbar.gd: pre-goal gold bar intact; post-goal 14m gap -> 89.8px purple bar, 4m gap -> 25.6px hot red.
+- Validation: full 106-suite regression in 3 batches (36/36, 36/36, 34/34) - covers the hourly gate (previous full green 16:40 SGT) and the HUD-logic change.

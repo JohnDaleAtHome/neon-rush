@@ -3094,6 +3094,12 @@ func refresh_mode_bests():
   if mode_names[i] == "story" and level == 0:
    var reunions = int(rec.get("reunions", 0)) if rec is Dictionary else 0
    if reunions > 0: label = "STORY - reunited" + ("" if best <= 0 else " - best %d" % best)
+  # W26 cycle 195: the endless gold goal is the run objective, but the
+  # picker only showed the best score - add the gold-run count (c179).
+  if mode_names[i] in ["easy", "normal", "hard", "chase"]:
+   var golds = int(rec.get("golds", 0)) if rec is Dictionary else 0
+   if golds > 0:
+    label = "%s - best %d - gold x%d" % [base[i], best, golds] if best > 0 else "%s - gold x%d" % [base[i], golds]
   # W26 cycle 193: a calmed guardian only showed as a score - name mission
   # completions on the picker (completions counted since c178).
   if mode_names[i] == "mission":

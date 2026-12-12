@@ -1895,6 +1895,7 @@ func _process(dt):
    var shield_pickup = box(Vector3(0.6, 0.6, 0.6), Vector3(LANES[rng.randi_range(0,2)], 1.0, -40), Color("6cffb9"))
    shield_pickup.set_meta("kind", "shield")
    entities.append(shield_pickup)
+   if not shield: sound("bell", 1.72, -26.0) # A shield is ahead, not yet equipped.
    shield_time = 18
  if unlock and not playable_sea_exit():
   update_unlock(dt)

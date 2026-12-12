@@ -572,3 +572,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: resume from the music position saved on pause rather than restarting the loop. Pause and mute still stop audio.
 - Verdict: improved. tools/w26_c222_music_resume.gd measured 11.19s before pause and 0.28s after resume on baseline, versus 11.28s before and 11.57s after with the fix. Both were silent while paused. The standalone probe emitted a resource cleanup warning at exit in both builds.
 - Validation: 8/8 targeted suites, including pause and music loop. Last full regression: 106/106 at about 19:24 SGT.
+
+## Cycle 223 - audible defeat cue (97f5f22)
+- What: a fatal hit in Easy, Normal, Hard, or Daily waits until the results screen has stopped the run audio before playing the defeat cue.
+- Verdict: improved. tools/w26_c223_defeat_sound.gd showed no cue surviving the results card on baseline; the fix queues exactly one hurt.wav with the same hazard advice, and stays silent when muted. Both standalone probe runs emitted cleanup warnings at exit.
+- Validation: full native regression 106/106 in three batches, 36/36 + 36/36 + 34/34.

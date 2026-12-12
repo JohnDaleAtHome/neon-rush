@@ -2396,7 +2396,8 @@ func _process(dt):
     # W26 cycle 71: name the treat leg of the gold goal when it lands.
     if not treat_goal_announced and collected >= 10 and mode in ["easy", "normal", "hard", "chase"]:
      treat_goal_announced = true
-     sound("star")
+     # If this pickup finishes both halves, let the full goal chime on the next frame.
+     if distance < 250.0: sound("star")
      if feel_allowed():
       spawn_score_pop(player.position + Vector3(0, 2.4, 0), "TREAT GOAL!", Color("ffd76a"))
       spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 9, 2.4, 2.8)

@@ -2443,9 +2443,8 @@ func _process(dt):
     # "SHIELD UP" as if it changed something - name the no-op honestly.
     var already_shielded = shield
     shield = true
-    # W26 cycle 13: shield pickup was silent - give it the same pickup
-    # feedback as dew orbs (burst + pop + chime), in shield green.
-    sound("coin")
+    # A newly equipped shield has a lower chime than a treat or spare shield.
+    sound("coin", 1.0 if already_shielded else 0.72)
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fffc8"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "SHIELD HELD" if already_shielded else "SHIELD UP", Color("b8ffd0"))
     entities.erase(item); item.queue_free()

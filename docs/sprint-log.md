@@ -459,3 +459,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: pickups, shields, saves and near-misses all chime; the jump clear was the last silent reward beat.
 - Evidence: probe tools/w26_c203_jumpclear.gd: hopping a low block queues coin.wav, "+20 JUMP CLEAR", jump_bonus=20.
 - Validation: full 106-suite regression in 3 batches (36/36, 36/36, 34/34) via the hardened headless runner - covers c201/c202 gameplay-path touches and the hourly gate (previous full green 15:51 SGT).
+
+## Cycle 204 - mission phase-shift flash (90c3a8b)
+- What: a one-shot full-screen tint (flash_phase helper, peak alpha 0.34 over 0.5s) fires at both mission phase shifts: frost blue for THE SKY SHIFTS, warm orange for THE GUARDIAN WAKES. Inside the existing feel_allowed() gate.
+- Why: c32/c172 gave the shifts a pop and text parity, but the world palette change itself had no punctuation - the moment reads as the same scene with new words.
+- Evidence: before/after captures docs/sprint-shots/c204_shift_before.png vs c204_shift_after.png (mid-flash, 390x844) - the after frame reads clearly cooler/paler across sky, dunes and track. First pass at peak 0.18 was imperceptible over the bright dune palette; raised to 0.34 and re-verified. Gate probe tools/w26_c204_gate.gd: light mode still shifts phase with flash_t=0.0 and no flash node.
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 16:40 SGT; next due ~17:40.

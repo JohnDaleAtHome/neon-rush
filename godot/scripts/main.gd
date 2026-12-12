@@ -623,7 +623,9 @@ func input_action(code: int):
  if code == -1 or code == 1:
   var prev = lane
   lane = clampi(lane + code, 0, 2)
-  if lane != prev and feel_allowed(): lane_lean = -float(code)
+  if lane != prev:
+   if height < 0.05 and slide_time <= 0.0: sound("whoosh", 1.15, -28.0)
+   if feel_allowed(): lane_lean = -float(code)
  elif code == 0:
   if height <= 0.01:
    # Several inputs can arrive before the next frame moves Mochi upward.

@@ -837,3 +837,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the automatic next chapter keeps the bridge-piece reward chime clear rather than layering the standard run-start whoosh over it. A fresh start keeps its whoosh.
 - Verdict: improved. tools/w26_c275_piece_handoff.gd measured piece plus whoosh before versus only the piece after the Meadow crossing. Chapter increment, piece count, and the next music track starting were unchanged. Standalone probe emitted cleanup warnings in both runs.
 - Validation: 7/7 targeted campaign, cue, game-feel, music and pause suites. Last full native regression: 106/106 at 05:16 SGT.
+
+## Cycle 276 - one payoff chime for a shared milestone frame (993c4dd)
+- What: when gold unlocks on the frame of a new score best or big distance milestone, the identical celebration sound no longer stacks. An unshared gold unlock keeps its chime.
+- Verdict: improved. tools/w26_c276_gold_best_overlap.gd measured 2 simultaneous star clips before and 1 after for each of the two overlaps. Solo gold stayed at 1; milestone and unlock state were unchanged. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted campaign, pause, session, systems, feel and cue suites. Last full native regression: 106/106 at 05:16 SGT.

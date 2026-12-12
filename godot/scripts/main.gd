@@ -2389,7 +2389,9 @@ func _process(dt):
     collected += 1
     score += 50
     # A magnet shower can collect multiple treats on the same frame.
-    if treats_this_frame == 0: sound("coin", 1.16 if height > 1.0 else 1.0)
+    if treats_this_frame == 0:
+     var one_more: bool = chain == 1 and mode in ["easy", "normal", "hard", "chase"]
+     sound("coin", 1.16 if height > 1.0 else 1.12 if one_more else 1.0)
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fd8ff"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "+50", Color("ffe9a8"))
     spawn_collect_spark(item.position)

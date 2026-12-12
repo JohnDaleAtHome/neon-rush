@@ -2292,7 +2292,8 @@ func _process(dt):
      if wavering: guardian_waver_announced = true
      guardian_feedback = "HIT! Guardian %d / %d - WAVERING!" % [boss_hp,guardian_max_hp()] if wavering else "HIT! Guardian %d / %d" % [boss_hp,guardian_max_hp()]
      guardian_feedback_time = 0.9
-     sound("guardian_hit", 0.74 if wavering else 1.0)
+     # The last hit hands off to the finale cue rather than talking over it.
+     if boss_hp > 0: sound("guardian_hit", 0.74 if wavering else 1.0)
      # W26 cycle 39: the impact burst belongs on the guardian, not the bunny.
      spawn_burst(boss.position + Vector3(0, 1.2, 0), Color("ffaa00"), 12, 3.2, 3.4)
      if feel_allowed(): shake = 0.35

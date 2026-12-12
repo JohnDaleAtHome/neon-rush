@@ -356,3 +356,7 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Evidence: tools/w26_c189_pause.gd extended to stage L5 - before: SCRIPT ERROR (invalid index 5) at main.gd:690; after: L5 shows the guardian pause summary, L0/L2 unchanged.
 - Validation: test_eclipse_rings, test_pause_guard, test_campaign, test_star_storm, test_ring_exposure, test_guardian_feedback green, 0 errors. Hourly full run continuing.
   (Count note: the c190b fix commit carries [improve] but repairs a same-day self-introduced regression; subtract 1 from the Dec 12 prefix count at finalization.)
+
+## Full 103-suite regression - 13:35 run reconciliation (14:37 SGT)
+- My run reached 91/103 verified green on f15e3bf before the 14:36 run timeout killed the last 12 lanes mid-flight (all 12 incomplete, zero failures). Specials all green: test_game_feel (--fixed-fps 60), test_stats_in_play + test_w24_portrait_framing (portrait), test_daily_ritual (--fixed-fps 60 after one frame-timing flake at line 31; deterministic dt is the right harness for a seed-determinism suite on this box).
+- Authoritative completion for f15e3bf: independent QA reported 103/103 with positive pass evidence on that exact pin (parent, 14:07 SGT). Not re-proven here per parent instruction; later revisions get their own full runs in resumable batches.

@@ -213,3 +213,10 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: a reassurance about pieces you don't have reads as a bug on the first level; naming the count makes the checkpoint promise concrete on later levels.
 - Evidence: tools/w26_c170_bell.gd stages story level/pieces/hearts and calls hurt(); captures at 390x844 before/after for level 1 (pieces 0) and level 4 (pieces 3). Before: "Your bridge pieces are safe." at both. After: "No bridge pieces to lose yet." / "3 of 5 bridge pieces safe." Beat panel inspected at 390x844: text wraps inside the panel, no overflow.
 - Validation: fast subset (test_campaign, test_comfort_options, test_guardian_inflight_hud, test_pause_guard, test_session_proxies, test_systems) + test_story_voice green. Note: test_comfort_options fails standalone in a portrait window on both baseline 59bbcbe and this tree (cluster-left assertion is viewport-width dependent); green under the wide window used by the hourly full runs. Full 103-suite run next due ~09:15 SGT.
+
+## Cycle 171 - treat leg of the gold goal names meters left (898343a)
+- What: when the 10-treat leg of the endless gold goal lands first, pickup feedback now reads "10 TREATS DONE - NM TO GO", mirroring the distance leg's "250M DONE - N TREATS TO GO". Skipped when the 250m leg is already done (gold celebration owns that moment).
+- Why: the treat leg's payoff pop ("TREAT GOAL!") left the remaining objective unsaid; the distance leg already narrates its remainder.
+- Evidence: probe tools/w26_c171_treatleg.gd (10th treat at 180m): before -> feedback empty; after -> "10 TREATS DONE - 70M TO GO". Guard case at 260m: gold fires, no "TO GO" line, identical to baseline.
+- Also this cycle: an endless start-banner change naming the gold goal was REVERTED uncommitted - the longer banner wrapped to a third line clipped by the live goal strip at 390x844, and the strip already shows the goal (evidence /tmp/c171-after.png inspected).
+- Validation: fast subset (6 suites) green under the wide window; display-only change in the pickup path, full 103-suite run still due at ~09:15 SGT.

@@ -490,3 +490,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: c57-c62 turned every mode's numeric-only progress into bars; chase's survival meter was the exception, and post-goal the slot was empty.
 - Evidence: probe tools/w26_c208_shadowbar.gd: pre-goal gold bar intact; post-goal 14m gap -> 89.8px purple bar, 4m gap -> 25.6px hot red.
 - Validation: full 106-suite regression in 3 batches (36/36, 36/36, 34/34) - covers the hourly gate (previous full green 16:40 SGT) and the HUD-logic change.
+
+## Cycle 209 - speed-milestone whoosh (8868536)
+- What: new assets/whoosh.wav (synthesized: white noise through a lowpass sweeping 500 -> 5200 Hz, 40ms attack, exp decay, 0.38s, peak 0.5) plays at each FASTER! mark and the TOP SPEED! cap.
+- Why: c35/c65/c105 made the ramp visual-only (pop + side whooshes); the escalation had no audio channel.
+- Evidence: probe tools/w26_c209_whoosh.gd: crossing the 20 mark queues whoosh.wav and the stream loads. Asset stats measured at generation: quarter RMS 0.117/0.105/0.061/0.035 (loud swell, clean decay), peak 0.5 (headroom under the -8dB bus).
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 17:31 SGT; next due ~18:31.

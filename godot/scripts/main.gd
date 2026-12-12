@@ -2158,6 +2158,8 @@ func _process(dt):
    if opened and not last_open:
     boss_hits = 0
     sound("shield_open")
+   elif not opened and last_open:
+    sound("powerdown", 1.35) # The firing window has ended.
    last_open = opened
    if not opened:
     boss_lane = int(boss_clock / 2.4) % 3

@@ -550,3 +550,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: gains all chime (coin/star/whoosh); the two named loss moments were text-only.
 - Evidence: probe tools/w26_c218_loss.gd: magnet expiry and chain-2 expiry each queue powerdown.wav with their feedback text. Asset stats at generation: peak 0.45, RMS 0.114.
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 18:32 SGT; next due ~19:32.
+
+## Cycle 219 - speed FOV + full regression (20b2818)
+- What: camera.fov eases from base_fov toward base * (1 + 0.055 * (speed-12)/26 clamped) while running; reduced motion / light mode keep the static frame. View-only, no gameplay numbers.
+- Why: whoosh streaks (c22) and the ramp callouts sell speed, but the frame itself never changed - a static camera reads flat at top speed.
+- Evidence: probe tools/w26_c219_fov.gd: at speed 38 fov eases 80.07 -> 83.45 toward the 84.48 target; light mode returns it to 80.08. Capture docs/sprint-shots/c219_fast_fov.png: framing intact at top speed.
+- Validation: full 106-suite regression in 3 batches (36/36, 36/36, 34/34) - covers the hourly gate (previous full green 18:32 SGT) and the camera change.

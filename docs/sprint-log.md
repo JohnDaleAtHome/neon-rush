@@ -817,3 +817,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the scripted launch from the Meadow bridge uses a soft jump cue, paired with the existing landing cue. No change to jump timing or movement.
 - Verdict: improved. tools/w26_c271_crossing_takeoff.gd measured jump then landing after versus only landing before, with the same 4.34 peak and grounded finish. The isolated landing probe still passed. The standalone probes emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites including crossing and the Pearl route. Last full native regression: 106/106 about 04:16 SGT.
+
+## Cycle 272 - clean audio on an immediate rebound (c7573bc)
+- What: when a buffered jump fires on the landing frame, the takeoff cue plays without the overlapping touchdown sound. Landing normally still plays its cue.
+- Verdict: improved. tools/w26_c272_buffered_jump_sound.gd recorded two simultaneous clips before and one jump clip after for the same rebound. The ordinary landing clip, velocity and buffer reset were unchanged. The baseline probe emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites including jump buffer and touch cancel. Last full native regression: 106/106 about 04:16 SGT.

@@ -360,3 +360,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 ## Full 103-suite regression - 13:35 run reconciliation (14:37 SGT)
 - My run reached 91/103 verified green on f15e3bf before the 14:36 run timeout killed the last 12 lanes mid-flight (all 12 incomplete, zero failures). Specials all green: test_game_feel (--fixed-fps 60), test_stats_in_play + test_w24_portrait_framing (portrait), test_daily_ritual (--fixed-fps 60 after one frame-timing flake at line 31; deterministic dt is the right harness for a seed-determinism suite on this box).
 - Authoritative completion for f15e3bf: independent QA reported 103/103 with positive pass evidence on that exact pin (parent, 14:07 SGT). Not re-proven here per parent instruction; later revisions get their own full runs in resumable batches.
+
+## Cycle 191 - How to Play names the starlight finale (1a0af37)
+- What: READ THE TRACK's guardian line now ends "When the Guardian falls, catch the starlight."
+- Why: the story's final moment was the only undocumented beat in the guardian fight.
+- Evidence: capture tools/w26_c180_help.gd at 390x844 (/tmp/c191-after.png): the sentence wraps cleanly at the section's end, no overflow.
+- Validation: test_how_to_play + fast subset (7 suites) green, 0 errors. f15e3bf full-suite evidence: independent QA 103/103 (14:07 SGT); later revisions get the next batched full run.

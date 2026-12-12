@@ -562,3 +562,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: every clear cue now chimes - jump clear (c203), near miss (c202); the limbo was the exception.
 - Evidence: probe tools/w26_c220_limbo.gd (story L2): sliding under a beam sets limbo_clear, queues coin.wav, hearts unchanged.
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 19:23 SGT; next due ~20:23.
+
+## Cycle 221 - eclipse ring clear chime (6db99f0)
+- What: clearing an eclipse ring plays the same chime as a jump clear.
+- Evidence: tools/w26_c221_ringclear.gd queued coin.wav with +20 RING CLEAR, jump bonus 20, and all three hearts intact. The probe emitted a resource-in-use warning at exit; the regression run passed.
+- Validation: 8/8 targeted suites (including eclipse rings and game feel). Last full regression: 106/106 at 19:24 SGT.

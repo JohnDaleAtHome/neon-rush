@@ -832,3 +832,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: an extra shield gives a quiet shield note instead of the full ordinary treat sound. The first shield's equip note stays unchanged.
 - Verdict: improved. tools/w26_c236_shield_tone.gd measured the spare changing from 1.0x at -8 dB to 0.72x at -20 dB, the first shield unchanged at 0.72x and -8 dB, and muted still silent. Both pickups were consumed and kept protection. Standalone probes emitted cleanup warnings.
 - Validation: full native regression 106/106 at 05:16 SGT, in four batches (28/28/28/22).
+
+## Cycle 275 - clean story bridge-piece handoff (bbd96ed)
+- What: the automatic next chapter keeps the bridge-piece reward chime clear rather than layering the standard run-start whoosh over it. A fresh start keeps its whoosh.
+- Verdict: improved. tools/w26_c275_piece_handoff.gd measured piece plus whoosh before versus only the piece after the Meadow crossing. Chapter increment, piece count, and the next music track starting were unchanged. Standalone probe emitted cleanup warnings in both runs.
+- Validation: 7/7 targeted campaign, cue, game-feel, music and pause suites. Last full native regression: 106/106 at 05:16 SGT.

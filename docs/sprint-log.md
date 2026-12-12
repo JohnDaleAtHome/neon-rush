@@ -477,3 +477,10 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: c25/c200 gave the save green text, burst and chime, but the bubble itself vanished instantly - the one piece of the moment with no transition.
 - Evidence: docs/sprint-shots/c206_shield_before.png (baseline at the same frame: bubble gone) vs c206_shield_pop.png (expanded translucent bubble around Mochi mid-pop). Probe tools/w26_c206_shieldpop.gd: mid-pop alpha 0.157, scale 1.21; post-pop visible=false, scale restored to 1.0.
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 16:40 SGT; next due ~17:40.
+
+## Cycle 207 - 500m milestone chime (23fe956)
+- What: the big every-500m distance marks play sound("star"); the 100m marks stay silent.
+- Why: the gold 500m pop (c40) was visual-only while every other payoff moment chimes.
+- Evidence: probe tools/w26_c207_milestones.gd: crossing 400m queues no sound, crossing 500m queues exactly one star.wav.
+- Note: first candidate this cycle (gold-unlock chime) was a duplicate of c14's existing star - caught by probe showing two star.wav queued, reverted before commit per the no-duplicate rule.
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 16:40 SGT; next due ~17:40.

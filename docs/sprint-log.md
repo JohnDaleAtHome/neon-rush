@@ -822,3 +822,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a buffered jump fires on the landing frame, the takeoff cue plays without the overlapping touchdown sound. Landing normally still plays its cue.
 - Verdict: improved. tools/w26_c272_buffered_jump_sound.gd recorded two simultaneous clips before and one jump clip after for the same rebound. The ordinary landing clip, velocity and buffer reset were unchanged. The baseline probe emitted cleanup warnings at exit.
 - Validation: 7/7 targeted suites including jump buffer and touch cancel. Last full native regression: 106/106 about 04:16 SGT.
+
+## Cycle 273 - distinguish a Guardian miss by ear (2a69a63)
+- What: an off-lane shot during an unspent firing window now has a quiet fly-by cue rather than silence, distinct from a shield deflection or a hit.
+- Verdict: improved. tools/w26_c273_guardian_miss.gd compared silence before to a 0.58x whoosh at -23 dB after. The blocked and hitting clips, HP outcomes, and feedback text were unchanged. Standalone probe emitted cleanup warnings.
+- Validation: 7/7 targeted campaign, game-feel, cue and Guardian suites. Last full native regression: 106/106 about 04:16 SGT.

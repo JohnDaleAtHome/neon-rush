@@ -355,3 +355,4 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: c189's pause-card path percentage indexed [24,25,26,27,28][level] without excluding the guardian level, crashing toggle_pause at story level 5. Caught by test_eclipse_rings during the hourly full run; the suffix now applies only to levels 1-4.
 - Evidence: tools/w26_c189_pause.gd extended to stage L5 - before: SCRIPT ERROR (invalid index 5) at main.gd:690; after: L5 shows the guardian pause summary, L0/L2 unchanged.
 - Validation: test_eclipse_rings, test_pause_guard, test_campaign, test_star_storm, test_ring_exposure, test_guardian_feedback green, 0 errors. Hourly full run continuing.
+  (Count note: the c190b fix commit carries [improve] but repairs a same-day self-introduced regression; subtract 1 from the Dec 12 prefix count at finalization.)

@@ -802,3 +802,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a near miss starts at a deeper pitch than an ordinary pickup and still climbs over consecutive dodges. The score and streak window are untouched.
 - Verdict: improved. tools/w26_c268_near_miss_tone.gd measured 0.76x / 0.88x / 0.76x for first dodge, streak and reset versus 1.00x / 1.12x / 1.00x before. The same callouts and +15 per dodge remained. Both standalone probes emitted cleanup warnings at exit.
 - Validation: full native regression 106/106 in three batches (36/36 + 36/36 + 34/34).
+
+## Cycle 269 - quiet landing cue (c38a3fc)
+- What: a soft, short sound marks the frame Mochi's feet meet the track. It is much quieter than reward and hazard sounds and respects mute; the jump controls, timing and visuals are unchanged.
+- Verdict: improved. tools/w26_c269_landing_cue.gd measured no cue before and one at -25dB across two landing/grounded frames after. Landing height and velocity reached zero in both cases, and mute queued nothing. Both probes emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites, including jump buffer and cue pass. Last full native regression: 106/106 about 04:16 SGT.

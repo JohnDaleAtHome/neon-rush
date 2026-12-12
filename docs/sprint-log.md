@@ -502,3 +502,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: parity - a jump plays jump.wav; the slide's only feedback was visual.
 - Evidence: probe tools/w26_c210_slide.gd: grounded slide input queues whoosh.wav, slide_time=0.65.
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 17:31 SGT; next due ~18:31.
+
+## Cycle 211 - bolt launch whoosh (561553d)
+- What: guardian bolt launch plays sound("whoosh") at event "launch".
+- Why: the warn phase has bolt_warning; the release - the moment to move - had no audio.
+- Evidence: probe tools/w26_c211_bolt.gd (story L5): guardian_aim_event reaches "released" with whoosh.wav queued.
+- Validation: fast subset + test_game_feel + test_eclipse_rings + guardian/bolt suites (10 total) 10/10 passed. Full 106-suite green 17:31 SGT; next due ~18:31.

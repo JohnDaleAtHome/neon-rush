@@ -2149,6 +2149,8 @@ func _process(dt):
    var words = ["The vial is full. Moon Dew lights the launch pad. Bell's ringing louder. That way, toward the Moon.", "Chang'e's lantern lies in the dunes. Her footprints. I'm on the right path.", "A firefly is caught in crystal vines. Free it before asking Wu Gang for the blossom.", "A sleepy moon-turtle guards the pearl. Wake a friend with a kind word.", "The shadow corners Mochi. You don't have to be dark alone. Have a mochi."][level]
    show_beat(LEVEL_NAMES[level], words, choice)
    show_story_encounter(level)
+   # Mark the objective being met after the card stops the run audio.
+   sound("star", 0.75)
  else:
   if finale:
    update_star_storm(dt)

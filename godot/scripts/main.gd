@@ -1098,7 +1098,8 @@ func hurt(side := 0.0):
    # W26 cycle 109: checkpoint advice named standard hazards even on the
    # bridge/shadow/guardian levels - match the advice to the level.
    var level_advice = {3: "Jump the collapsing bridge.", 4: "Dodge the comet strikes. Treats push the shadow back.", 5: "Dodge the guardian's bolts. Jump the shadow rings."}.get(level, "Jump low hazards, dodge tall ones, slide under arches.")
-   show_beat("The silver bell rings", "Your bridge pieces are safe. " + level_advice, "RETRY CHECKPOINT")
+   var kept := "No bridge pieces to lose yet. " if pieces.is_empty() else "%d of 5 bridge pieces safe. " % pieces.size()
+   show_beat("The silver bell rings", kept + level_advice, "RETRY CHECKPOINT")
    sound("bell")
   # W26 cycle 108: a chase ending on three hits read as a generic journey
   # end - name the mode and teach the hit-shadow coupling it runs on.

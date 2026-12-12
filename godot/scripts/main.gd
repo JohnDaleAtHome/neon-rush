@@ -1817,9 +1817,8 @@ func _process(dt):
    spawn_score_pop(player.position + Vector3(0, 2.0, -1.0), "GOLD!", Color("ffd76a"))
    spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 14, 3.2, 3.6)
   banner_time = 3.0
-  # W26 cycle 14: goal-complete celebration - golden burst around Mochi and a
-  # chime when the gold goal lands (burst is feel-gated inside spawn_burst).
-  sound("star")
+  # Score best and big distance marks already use this same chime.
+  if not best_just_announced and not big_distance_mark: sound("star")
   spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 16, 3.0, 3.6)
  # W26 cycle 86: distance milestones land at 100/200/300m, so the 250m goal
  # leg completes silently - call it out when treats are still short (when

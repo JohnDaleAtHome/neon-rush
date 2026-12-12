@@ -867,3 +867,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a soft, low star note marks the first falling star. Later spawns stay silent and catches still have their separate melody.
 - Verdict: improved. tools/w26_c281_starlight_arrival.gd measured no spawn cue before and exactly one at -20 dB after, with zero cues when muted and identical spawn and catch counts. The five-note catch probe still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including star storm. Last full native regression: 106/106 at 06:16 SGT.
+
+## Cycle 282 - quiet feedback for a grounded lane change (73d5e01)
+- What: a successful lane shift while running on the ground gets a soft shuffle. An already-blocked shift at the outside edge remains silent; aerial and sliding shifts do not add a second movement sound.
+- Verdict: improved. tools/w26_c282_lane_audio.gd measured silence before and a single 1.15x whoosh at -28 dB for grounded left and right moves after. Lane results, silent edge/air cases and mute behavior were unchanged. The standalone probe emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:16 SGT.

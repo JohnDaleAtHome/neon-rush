@@ -628,6 +628,9 @@ func input_action(code: int):
   else: jump_buffer = 0.12
  elif code == 2 and height <= 0.01 and mode in ["story", "mission", "chase"]:
   slide_time = 0.65
+  # W26 cycle 210: the slide had visual whooshes (c80) but no sound while a
+  # jump sounds - audio parity with the new whoosh asset (c209).
+  sound("whoosh")
   # W26 cycle 80: low whooshes sell the slide's burst of speed.
   if feel_allowed(): spawn_whoosh(-1, 0.3); spawn_whoosh(1, 0.3)
  elif code == 3 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and fire_time <= 0:

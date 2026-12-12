@@ -408,3 +408,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the gold goal is the endless run objective; the picker showed only the best score.
 - Evidence: probe + menu capture tools/w26_c195_menu.gd at 390x844 with a worst-case record (best 99999, gold x12, 31 chars) inspected (/tmp/c195-after2.png): row fits, no overflow.
 - Validation: fast subset + test_remember_mode (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run last green 14:58 SGT; next due ~15:58.
+
+## Cycle 196 - daily replay names a new best (c77edfd)
+- What: a same-day replay ending short of the goal appends " - new best!" when it beats the day's best score.
+- Why: the replay's only point is beating your mark; the results note never said when you did.
+- Evidence: probe tools/w26_c196_replay.gd: replay at 250 > 100 best -> "...replay reached 340m - new best!"; replay at 250 < 500 -> unchanged note.
+- Validation: fast subset + test_daily_ritual (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run last green 14:58 SGT; next due ~15:58.

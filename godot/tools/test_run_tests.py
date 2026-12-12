@@ -62,6 +62,35 @@ print('PASS fixture', flush=True)
             self.assertEqual(len(calls.read_text().splitlines()), count)
             self.assertFalse((root/'invalid').exists())
 
+    def test_resume_skips_passed_suites_and_refuses_nothing_new(self):
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            (root / 'tools').mkdir()
+            runner = root / 'tools/run_tests.py'
+            shutil.copyfile(Path(__file__).with_name('run_tests.py'), runner)
+            (root / 'test_a.gd').touch()
+            (root / 'test_b.gd').touch()
+            calls = root / 'calls.jsonl'
+            fake = root / 'fake-godot'
+            fake.write_text('''#!/usr/bin/env python3
+import os, sys
+with open(os.environ['CALLS'], 'a') as f: f.write(sys.argv[-1]+' | ')
+print('PASS fixture', flush=True)
+''')
+            fake.chmod(0o755)
+            env = dict(os.environ, CALLS=str(calls))
+            command = [sys.executable, str(runner), '--godot', str(fake), '--logs', str(root/'logs')]
+            first = subprocess.run(command + ['test_a.gd'], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=8)
+            self.assertEqual(first.returncode, 0, first.stdout)
+            # Resume after a crash between suites: test_a must be skipped,
+            # test_b must run, and no PASS verdict means a rerun.
+            resumed = subprocess.run(command + ['--resume', 'test_a.gd', 'test_b.gd'], env=env,
+                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=8)
+            self.assertEqual(resumed.returncode, 0, resumed.stdout)
+            self.assertIn('SKIP', resumed.stdout)
+            self.assertIn('2/2 passed', resumed.stdout)
+            self.assertEqual(calls.read_text(), 'res://test_a.gd | res://test_b.gd | ')
+
 
 if __name__ == '__main__':
     unittest.main()

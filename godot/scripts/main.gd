@@ -1744,8 +1744,11 @@ func _process(dt):
  if mode in ["easy","normal","hard","chase","daily"] and int(distance) / 100 > dist_mark:
   dist_mark = int(distance) / 100
   # W26 cycle 40: every fifth milestone pops gold - the big marks earn a beat.
+  var big = dist_mark % 5 == 0
+  # W26 cycle 207: the 500m marks already pop gold (c40) - chime them too,
+  # so the big milestones read in the audio channel like every other payoff.
+  if big: sound("star")
   if feel_allowed():
-   var big = dist_mark % 5 == 0
    spawn_score_pop(player.position + Vector3(0, 1.4, 0), "%dm!" % [dist_mark * 100] if big else "%dm" % [dist_mark * 100], Color("ffe9a8") if big else Color("d8ccff"))
  check_new_best()
  if mode == "daily" and running and distance >= DAILY_GOAL:

@@ -402,3 +402,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the reunion is the story's payoff; the picker showed only a score.
 - Evidence: probe tools/w26_c194_picker.gd ("STORY - reunited - best 1200", 28 chars) + menu capture tools/w26_c194_menu.gd inspected at 390x844 (/tmp/c194-after.png): row fits, no overflow.
 - Validation: fast subset + test_remember_mode (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run last green 14:58 SGT; next due ~15:58.
+
+## Cycle 195 - endless pickers show gold-run counts (39106c3)
+- What: endless picker rows read "MODE - best N - gold xN" when golds > 0 (gold-only label when no best yet).
+- Why: the gold goal is the endless run objective; the picker showed only the best score.
+- Evidence: probe + menu capture tools/w26_c195_menu.gd at 390x844 with a worst-case record (best 99999, gold x12, 31 chars) inspected (/tmp/c195-after2.png): row fits, no overflow.
+- Validation: fast subset + test_remember_mode (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run last green 14:58 SGT; next due ~15:58.

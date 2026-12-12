@@ -1494,10 +1494,19 @@ static func portrait_fov(aspect: float) -> float:
  var base_half = deg_to_rad(75.0) / 2.0
  if CAMERA_PLAYER_DEPTH * tan(base_half) * aspect >= PORTRAIT_MIN_HALF_WIDTH: return 75.0
  return clampf(rad_to_deg(atan(PORTRAIT_MIN_HALF_WIDTH / (CAMERA_PLAYER_DEPTH * aspect))) * 2.0, 75.0, 95.0)
+# W26 cycle 219: base portrait FOV - the per-frame speed FOV eases from it.
+var base_fov = 75.0
 func _update_camera_framing() -> void:
  var vp = get_viewport().get_visible_rect().size
- camera.fov = portrait_fov(vp.x / maxf(vp.y, 1.0))
+ base_fov = portrait_fov(vp.x / maxf(vp.y, 1.0))
+ camera.fov = base_fov
 func update_feel(dt: float):
+ # W26 cycle 219: subtle speed FOV - the view widens ~5.5% from cruise to
+ # top speed, selling the ramp without touching gameplay numbers. Reduced
+ # motion / light mode keep the static frame.
+ var fov_target = base_fov
+ if running and feel_allowed(): fov_target = base_fov * (1.0 + 0.055 * clampf((speed - 12.0) / 26.0, 0.0, 1.0))
+ if absf(camera.fov - fov_target) > 0.01: camera.fov = lerpf(camera.fov, fov_target, minf(1.0, dt * 3.0))
  # W26 cycle 49: HUD score pulse - the counter chip flashes gold and scales
  # up briefly when the score ticks, so gains register on the HUD itself, not
  # only on world pops. self_modulate leaves the low-hearts red tint

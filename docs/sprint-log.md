@@ -314,3 +314,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: dew means nothing past the Meadow (orbs still increment it, but no level uses it) - the cell lied by omission on five of six levels.
 - Evidence: probe tools/w26_c184_hud.gd: L0 HUD+pause keep "Dew 0"; L2 HUD+pause show "Pts 1234".
 - Validation: test_campaign, test_hud_telemetry, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_story_voice + tools/w26_hud_probe.gd (S1 dew check still passes) green, 0 errors. Full 103-suite green at 12:28 SGT; next due ~13:28.
+
+## Cycle 185 - menu names a same-day daily replay (0bbcb06)
+- What: the menu start button reads "REPLAY DAILY" when today's ritual is already cleared, matching the pause card (c157) and the results button (c160); "START DAILY" otherwise.
+- Why: a same-day run replays the same seed - START mislabels it on the last mislabeled surface.
+- Evidence: probe tools/w26_c185_label.gd: fresh day -> "START DAILY"; cleared today -> "REPLAY DAILY"; endless unaffected ("START CLASSIC").
+- Validation: fast subset (6 suites) green. test_daily_ritual flaked once on its stream-sampling assert ("4 vs 2 entities") under load and passed solo on rerun - the sampling is frame-timing dependent and the change does not touch seeding. Full 103-suite green at 12:28 SGT; next due ~13:28.

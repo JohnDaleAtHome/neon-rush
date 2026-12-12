@@ -308,3 +308,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Result: 103/103 green with positive completion evidence per suite, zero SCRIPT ERROR. Logs in /tmp/full182/logs, audited for completion output (not just error absence).
 - Env handling (same as the 10:48 run): test_game_feel under --fixed-fps 60; test_stats_in_play and test_w24_portrait_framing at the default portrait window; test_daily_ritual solo; test_verified_save needed a fresh XDG dir (a killed earlier run left a directory that trips its line-12 assert). 16 suites truncated by the 12:02 sandbox restart were rerun.
 - Covers HEAD through 54ac1b4 (cycle 183). Ran ~40 min past the hourly mark due to the restart; cadence note kept honest here.
+
+## Cycle 184 - story HUD shows points past the Meadow (8e58893)
+- What: the story HUD and pause card show "Dew N" only on level 1; levels 2-6 show "Pts N" in that cell instead of a dead "Dew 0".
+- Why: dew means nothing past the Meadow (orbs still increment it, but no level uses it) - the cell lied by omission on five of six levels.
+- Evidence: probe tools/w26_c184_hud.gd: L0 HUD+pause keep "Dew 0"; L2 HUD+pause show "Pts 1234".
+- Validation: test_campaign, test_hud_telemetry, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_story_voice + tools/w26_hud_probe.gd (S1 dew check still passes) green, 0 errors. Full 103-suite green at 12:28 SGT; next due ~13:28.

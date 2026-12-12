@@ -62,6 +62,7 @@ var music_player: AudioStreamPlayer
 # W26 cycle 216: world music used to slam in at full volume on a track swap.
 # New tracks fade in from -40 dB to the -16 dB base over ~1s.
 var music_fade_t = 0.0
+var paused_music_position := 0.0
 var status_label: Label
 var story_back: ColorRect
 var status_back: ColorRect
@@ -687,6 +688,8 @@ func toggle_pause():
   status_back.hide()
   if chain_bar != null: chain_bar.hide()
   dimmer.show()
+  # Resume this phrase rather than replaying the track opening.
+  paused_music_position = music_player.get_playback_position() if music_player.playing else 0.0
   stop_audio()
   controls.hide()
   panel.show()
@@ -736,7 +739,8 @@ func toggle_pause():
   refresh_touch_controls()
   message.text = ""
   story_back.hide()
-  if options.sound: music_player.play()
+  if options.sound: music_player.play(paused_music_position)
+  paused_music_position = 0.0
  for moon in moons: moon.visible = options.stars and running and not paused
  pause_button.text = "RESUME" if paused else "PAUSE"
  adapt_layout()

@@ -847,3 +847,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the final blow uses the dedicated finale sound without overlapping the regular hit clip. Other hits retain their normal cues.
 - Verdict: improved. tools/w26_c277_finale_handoff.gd measured two simultaneous sounds before versus just finale_start after the last hit. Ordinary impact, HP loss and finale state matched the baseline. Also refreshed the c246/c251 probes' old silence expectations for the c273 fly-by.
 - Validation: 7/7 targeted native suites. Standalone before/after and legacy cue probes passed their expected outcome checks, some with resource cleanup warnings. Last full native regression: 106/106 at 05:16 SGT.
+
+## Cycle 278 - avoid contradictory shadow cues (cdf3224)
+- What: if a treat offsets the same frame's shadow approach, the recovery cue no longer plays over a danger warning. A sustained threat still warns on entry.
+- Verdict: improved. tools/w26_c278_shadow_overlap.gd measured warning + coin + relief before versus coin + relief after the same-frame recovery. The no-pickup warning, shadow gaps and warning state matched; entry/re-entry and muted recovery checks still passed. Some standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:16 SGT.

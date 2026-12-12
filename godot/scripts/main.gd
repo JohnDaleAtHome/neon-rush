@@ -1750,6 +1750,10 @@ func _process(dt):
     spawn_score_pop(player.position + Vector3(0, 1.2, 0), "TOP SPEED!", Color("ffcf9f"))
     spawn_whoosh(-1)
     spawn_whoosh(1)
+   # W26 cycle 174: the pop is feel-gated - reduced-motion players got no
+   # word the run hit its cap. Text parity, same as c172's phase shifts.
+   pickup_feedback = "TOP SPEED!"
+   pickup_feedback_time = 1.2
   for m in [32, 26, 20]:
    if speed >= m and speed_mark < m:
     speed_mark = m
@@ -1759,6 +1763,10 @@ func _process(dt):
      # W26 cycle 65: wind rush on both sides sells the speed milestone.
      spawn_whoosh(-1)
      spawn_whoosh(1)
+    # W26 cycle 174: same parity for the speed milestones - the ramp is a
+    # survival fact, not just juice, so name it in the text channel too.
+    pickup_feedback = "FASTER!"
+    pickup_feedback_time = 1.2
     break
   shield_time -= dt
   if shield_time <= 0:

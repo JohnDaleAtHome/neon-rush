@@ -687,3 +687,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: clearing an eclipse ring plays a brighter cue than collecting a treat. The warning and launch sounds are unchanged.
 - Verdict: improved. tools/w26_c245_ringclear_tone.gd measured one confirmation cue at 1.42x versus 1.00x before with +20 bonus, three hearts, and the same callout. Both standalone probes emitted cleanup warnings at exit.
 - Validation: full native regression 106/106 (36/36 + 36/36 + 34/34).
+
+## Cycle 246 - Guardian shield deflection cue (cab0bf7)
+- What: a shot lined up with the closed Guardian shield makes a short deflection sound, distinct from a damage hit. Missing an open Guardian remains silent.
+- Verdict: improved. tools/w26_c246_guardian_block.gd measured no impact cue before and one after on a blocked shot, with no change to Guardian HP or the existing text. An open hit retained its normal cue and damage; a miss and muted block stayed silent. The standalone after probe emitted resource cleanup warnings at exit.
+- Validation: 7/7 targeted suites, including Guardian feedback, aim and eclipse rings. Last full native regression: 106/106 around 00:22 SGT.

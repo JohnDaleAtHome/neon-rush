@@ -22,7 +22,7 @@ func run():
   assert(g.audio_players[before+i].stream.resource_path=="res://assets/"+kinds[i]+".wav")
  # Guardian hit no longer borrows the pickup cue.
  var main_src=FileAccess.get_file_as_string("res://scripts/main.gd")
- assert(main_src.count('sound("guardian_hit")')>=1 and main_src.count('sound("piece")')>=1)
+ assert((main_src.contains('sound("guardian_hit",') or main_src.count('sound("guardian_hit")')>=1) and main_src.count('sound("piece")')>=1)
  g.stop_audio()
  await create_timer(2.0).timeout
  g.queue_free();await process_frame

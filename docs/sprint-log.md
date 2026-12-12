@@ -737,3 +737,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: once the distance goal is met, the tenth treat leaves the celebration chime to the full gold unlock instead of stacking a second star cue. The treat-first milestone still chimes normally.
 - Verdict: improved. tools/w26_c255_gold_pickup_overlap.gd measured two star cues before and one after when the tenth treat completed gold, with the same tenth pickup and unlock. The tenth treat before 250m still gave one star cue and did not unlock gold.
 - Validation: 7/7 targeted suites, including game feel, near miss and daily ritual. Last full native regression: 106/106 about 01:14 SGT.
+
+## Cycle 256 - distinguish the end of the magnet from a lost chain (0d2e546)
+- What: the end of the magnet window plays a lower tone than a missed chain. When both windows end together, only the magnet cue plays.
+- Verdict: improved. tools/w26_c256_magnet_expiry_tone.gd measured one 0.8x cue for simultaneous or magnet-only expiry and one unchanged 1.0x cue for chain-only expiry. The standalone probe emitted resource cleanup warnings at exit.
+- Validation: full native regression 106/106 (36/36 + 36/36 + 34/34). Repaired the source-string assertion in test_cue_pass.gd to accept the pitched Guardian hit call from cycle 252 while still requiring the dedicated sound. The first batch resumed from explicit passing verdicts after the initial timeouts.

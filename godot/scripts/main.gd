@@ -1052,6 +1052,9 @@ func hurt(side := 0.0):
   # save text never actually displayed.
   pickup_feedback = "SHIELD SAVED YOU"
   pickup_feedback_time = 1.2
+  # W26 cycle 200: the save reads green (c25) but had no sound - the hit it
+  # absorbed would have sounded "hurt". Chime like the pickup that gave it.
+  sound("coin")
   # W26 cycle 25: a save reads green, not hit-red - the red burst and red
   # flash below now fire only when the hit actually costs a heart / ends a
   # run.

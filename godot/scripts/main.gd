@@ -3917,6 +3917,10 @@ func open_stats():
  history_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  history_label.add_theme_font_size_override("font_size",14)
  list.add_child(history_label)
+ var clear_filter = Button.new()
+ clear_filter.text = "SHOW RUNS FROM ALL MODES"
+ clear_filter.custom_minimum_size.y = 44
+ list.add_child(clear_filter)
  var refresh = func():
   var rows = history.duplicate()
   if filter.selected > 0: rows = rows.filter(func(r): return r.mode == mode_names[filter.selected-1])
@@ -3937,8 +3941,14 @@ func open_stats():
    # W26 cycle 121: rows printed the raw save timestamp ("2026-12-11T20:41:00");
    # recent runs read better as "today" / "yesterday" / "N days ago".
    history_label.text += "%s %d pts / %dm\n%d treats / %s\n%s%s\n\n" % [display_mode(r.mode),r.score,r.distance,r.treats,fmt_playtime(int(r.seconds)),details,friendly_run_date(str(r.get("completed_at","")))]
+  clear_filter.visible = rows.is_empty() and filter.selected > 0 and not history.is_empty()
   if rows.is_empty():
-   history_label.text += "No saved runs for %s. Try all modes." % display_mode(mode_names[filter.selected-1]) if filter.selected > 0 and not history.is_empty() else "No saved runs yet."
+   history_label.text += "No saved runs for %s." % display_mode(mode_names[filter.selected-1]) if clear_filter.visible else "No saved runs yet."
+ clear_filter.pressed.connect(func():
+  filter.select(0)
+  filter.grab_focus()
+  refresh.call()
+ )
  filter.item_selected.connect(func(_i): refresh.call())
  order.item_selected.connect(func(_i): refresh.call())
  limit.toggled.connect(func(_on): refresh.call())

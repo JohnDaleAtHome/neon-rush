@@ -441,3 +441,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: every other run event of that weight has audio; the save was silent and its burst is feel-gated.
 - Evidence: probe tools/w26_c200_save.gd: hurt with shield up queues coin.wav, "SHIELD SAVED YOU", hearts unchanged (3).
 - Validation: fast subset + test_game_feel (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run green 15:51 SGT; next due ~16:51.
+
+## Cycle 201 - chase shadow-catch defeat sting (c19f38a)
+- What: the non-story shadow catch-up plays sound("hurt") after show_beat.
+- Why: the story branch rings "bell" for the identical moment; the chase branch was silent, unlike every other run-ending moment (hazard deaths play "hurt").
+- Evidence: probe tools/w26_c201_catch.gd: shadow_gap <= 2.5 in chase queues hurt.wav, shows "shadow caught up" beat, running=false. Note: sound must follow finish_run (stop_audio in show_beat clears queued players - first probe with sound before the call showed AUDIO=[] and caught the ordering).
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 15:51 SGT; next due ~16:51.

@@ -727,3 +727,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: music fades back in over about a quarter second when resuming play or unmuting instead of jumping straight to normal level. It still resumes at the saved playback position.
 - Verdict: improved. tools/w26_c253_music_return_fade.gd measured a flat -16dB before versus -21.76dB, -18.88dB midway, then -16dB after. Pause stayed silent. Both standalone probes emitted resource cleanup warnings at exit.
 - Validation: 7/7 targeted suites including pause and both music suites. Last full native regression: 106/106 about 01:14 SGT.
+
+## Cycle 254 - ease into run music (8f5d515)
+- What: first runs and same-track retries reuse the short music fade. Changing to another moon still uses the longer track fade. The sound toggle remains in charge.
+- Verdict: improved. tools/w26_c254_run_music.gd measured an opening of -21.76dB instead of -16dB, settling at -16dB; the Dunes track still started at -40dB and muted runs stayed silent. Both standalone probes emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites including music loop and world music. Last full native regression: 106/106 around 01:14 SGT.

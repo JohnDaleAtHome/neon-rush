@@ -797,3 +797,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a story encounter remembers where the moon loop stopped. Starting the crossing now fades back into that phrase rather than repeating the opening.
 - Verdict: improved. tools/w26_c267_crossing_resume.gd measured the same stop at 12.10s, followed by 0.19s of the loop on baseline versus 12.38s on the new build. The encounter stayed quiet in both cases. Both standalone probes emitted cleanup warnings at exit.
 - Validation: 8/8 targeted suites including pause, crossing, Pearl route and world music. Last full native regression: 106/106 about 03:15 SGT.
+
+## Cycle 268 - separate near-miss and pickup sounds (77f4b54)
+- What: a near miss starts at a deeper pitch than an ordinary pickup and still climbs over consecutive dodges. The score and streak window are untouched.
+- Verdict: improved. tools/w26_c268_near_miss_tone.gd measured 0.76x / 0.88x / 0.76x for first dodge, streak and reset versus 1.00x / 1.12x / 1.00x before. The same callouts and +15 per dodge remained. Both standalone probes emitted cleanup warnings at exit.
+- Validation: full native regression 106/106 in three batches (36/36 + 36/36 + 34/34).

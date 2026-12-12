@@ -396,3 +396,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the quest's pass/fail is its point; the picker only showed a score.
 - Evidence: probe tools/w26_c193_picker.gd (2 completions + best 1200): picker reads "MISSION - cleared x2" (19 chars, well inside the 390px panel budget from c158).
 - Validation: fast subset + test_remember_mode (7 suites) via the hardened headless runner, 7/7 passed in 12s. Full 106-suite run last green 14:58 SGT; next due ~15:58.
+
+## Cycle 194 - story picker names a finished journey (6855cd4)
+- What: the STORY picker row reads "STORY - reunited - best N" once reunions > 0 and no journey is in progress (the c158 resume label still wins mid-journey).
+- Why: the reunion is the story's payoff; the picker showed only a score.
+- Evidence: probe tools/w26_c194_picker.gd ("STORY - reunited - best 1200", 28 chars) + menu capture tools/w26_c194_menu.gd inspected at 390x844 (/tmp/c194-after.png): row fits, no overflow.
+- Validation: fast subset + test_remember_mode (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run last green 14:58 SGT; next due ~15:58.

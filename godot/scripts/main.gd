@@ -321,6 +321,7 @@ var guardian_aim_event="none"
 var eclipse_ring_event="none"
 var finale=false
 var finale_stars=0
+var starlight_arrival_cue_pending := false
 var boss_lane = 1
 var boss: MeshInstance3D
 var boss_hits = 0
@@ -2549,6 +2550,7 @@ func begin_finale():
  finale=true
  finale_stars=0
  star_storm.reset()
+ starlight_arrival_cue_pending = true
  guardian_aim_event="none"
  eclipse_ring_event="none"
  # W14: no guardian_feedback flash here - the finale banner already shows
@@ -2574,6 +2576,9 @@ func update_star_storm(dt:float):
  var event=star_storm.step(dt)
  if event.event=="spawn":
   var l=rng.randi_range(0,2)
+  if starlight_arrival_cue_pending:
+   starlight_arrival_cue_pending = false
+   sound("star", 0.67, -20.0) # Mark the first falling star, not every spawn.
   var star=box(Vector3(0.5,0.5,0.5),Vector3(LANES[l]+rng.randf_range(-0.8,0.8),9.0,-25.0),Color("ffb347"))
   falling_star.build(star)
   star.set_meta("kind","star")

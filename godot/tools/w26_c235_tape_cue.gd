@@ -11,9 +11,9 @@ func cross(g, mark: float, best: int) -> Array:
  g.dist_goal_announced = true
  g.score = 100.0
  g._process(0.025)
- var cues := 0
+ var cues: Array[int] = []
  for p in g.audio_players:
-  if p.stream.resource_path.ends_with("star.wav"): cues += 1
+  if p.stream.resource_path.ends_with("star.wav"): cues.append(roundi(p.pitch_scale * 100))
  return [cues, g.new_best_announced, g.best_tape_dist, g.pickup_feedback]
 func run():
  var g = load("res://scenes/main.tscn").instantiate()
@@ -28,4 +28,4 @@ func run():
  g.stop_audio()
  g.queue_free()
  await process_frame
- quit(0 if both == [1, true, -1, "BEST DISTANCE!"] and solo == [1, false, -1, "BEST DISTANCE!"] else 1)
+ quit(0 if both == [[100], true, -1, "BEST DISTANCE!"] and solo == [[133], false, -1, "BEST DISTANCE!"] else 1)

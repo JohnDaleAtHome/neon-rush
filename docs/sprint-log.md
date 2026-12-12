@@ -872,3 +872,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a successful lane shift while running on the ground gets a soft shuffle. An already-blocked shift at the outside edge remains silent; aerial and sliding shifts do not add a second movement sound.
 - Verdict: improved. tools/w26_c282_lane_audio.gd measured silence before and a single 1.15x whoosh at -28 dB for grounded left and right moves after. Lane results, silent edge/air cases and mute behavior were unchanged. The standalone probe emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:16 SGT.
+
+## Cycle 283 - distinguish the distance tape by ear (811ffb0)
+- What: a distance record without a simultaneous score or big distance milestone gets a higher note than the regular milestone chime. A shared milestone still sounds only once.
+- Verdict: improved. tools/w26_c235_tape_cue.gd measured a 1.33x solo finish note instead of 1.0x, with one 1.0x clip for the shared case before and after. The tape cleared and the same record feedback appeared in both versions. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:16 SGT.

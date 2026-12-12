@@ -259,6 +259,9 @@ var prev_lane = 1
 var shield_bubble: MeshInstance3D = null
 # W26 cycle 10: cyan aura ring at Mochi's feet while the magnet is active.
 var magnet_ring: MeshInstance3D = null
+# W26 cycle 205: when the magnet window closes the aura ring shrinks and
+# fades over 0.4s instead of snapping off. Reduced motion keeps the snap.
+var magnet_fade_t = 0.0
 # W26 cycle 11: warm ghost glow during the post-hit guard window (was invisible).
 var guard_bubble: MeshInstance3D = null
 var hit_stop_active = false
@@ -1787,6 +1790,7 @@ func _process(dt):
  if magnet_was > 0 and magnet_time <= 0:
   pickup_feedback = "MAGNET FADED"
   pickup_feedback_time = 0.9
+  if feel_allowed(): magnet_fade_t = 0.4
  # W26 cycle 73: a 2/3 chain expiring earns a soft "SO CLOSE!" - the miss was
  # silent, and the hot-bar warning (c68) needs a beat when it goes unheeded.
  if chain_time <= 0:
@@ -1955,11 +1959,21 @@ func _process(dt):
   magnet_ring.position = Vector3(0, 0.12, 0)
   player.add_child(magnet_ring)
  if magnet_ring != null and is_instance_valid(magnet_ring):
-  magnet_ring.visible = magnet_time > 0
+  if magnet_time > 0: magnet_fade_t = 0.0
+  elif magnet_fade_t > 0.0:
+   magnet_fade_t = maxf(0.0, magnet_fade_t - dt)
+   if magnet_fade_t <= 0.0: magnet_ring.material_override.albedo_color.a = 0.55
+  magnet_ring.visible = magnet_time > 0 or magnet_fade_t > 0.0
   if magnet_ring.visible and feel_allowed():
    magnet_ring.rotation.y += dt * 1.6
    var mr = 1.0 + 0.08 * sin(elapsed * 4.0)
+   var ma = 0.55
+   if magnet_fade_t > 0.0:
+    var k = magnet_fade_t / 0.4
+    mr *= 0.35 + 0.65 * k
+    ma *= k
    magnet_ring.scale = Vector3(mr, 1.0, mr)
+   magnet_ring.material_override.albedo_color.a = ma
  if shield and shield_bubble == null and is_instance_valid(player):
   shield_bubble = MeshInstance3D.new()
   var bmesh = SphereMesh.new()

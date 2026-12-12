@@ -692,3 +692,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a shot lined up with the closed Guardian shield makes a short deflection sound, distinct from a damage hit. Missing an open Guardian remains silent.
 - Verdict: improved. tools/w26_c246_guardian_block.gd measured no impact cue before and one after on a blocked shot, with no change to Guardian HP or the existing text. An open hit retained its normal cue and damage; a miss and muted block stayed silent. The standalone after probe emitted resource cleanup warnings at exit.
 - Validation: 7/7 targeted suites, including Guardian feedback, aim and eclipse rings. Last full native regression: 106/106 around 00:22 SGT.
+
+## Cycle 247 - audible bridge warning (eb3d4f7)
+- What: the existing bridge warning plays a short crack before the drop. The collapse keeps its separate whoosh, and the warning and collision timings are unchanged.
+- Verdict: improved. tools/w26_c247_bridge_warning.gd measured silence on the warned-but-not-collapsed bridge before, and one crack cue across consecutive warning frames after. The collapse still queued its original whoosh. The standalone after probe emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites including the bridge and Comet fairness. Last full native regression: 106/106 around 00:22 SGT.

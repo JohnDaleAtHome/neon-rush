@@ -10,10 +10,10 @@ func collect_shield(g, held: bool, audible: bool) -> Dictionary:
  token.set_meta("kind", "shield")
  g.entities.append(token)
  g._process(0.01)
- var pitches: Array[float] = []
+ var tones: Array = []
  for p in g.audio_players:
-  if p.stream.resource_path.get_file() == "coin.wav": pitches.append(snappedf(p.pitch_scale, 0.01))
- return {"pitches": pitches, "protected": g.shield, "consumed": not g.entities.has(token)}
+  if p.stream.resource_path.get_file() == "coin.wav": tones.append([snappedf(p.pitch_scale, 0.01), roundi(p.volume_db)])
+ return {"tones": tones, "protected": g.shield, "consumed": not g.entities.has(token)}
 func run():
  var g = load("res://scenes/main.tscn").instantiate()
  root.add_child(g)
@@ -24,9 +24,9 @@ func run():
  var held = collect_shield(g, true, true)
  var muted = collect_shield(g, false, false)
  print("SHIELD: active=", fresh, " held=", held, " muted=", muted)
- var ok: bool = fresh == {"pitches":[0.72], "protected":true, "consumed":true}
- ok = ok and held == {"pitches":[1.0], "protected":true, "consumed":true}
- ok = ok and muted == {"pitches":[], "protected":true, "consumed":true}
+ var ok: bool = fresh == {"tones":[[0.72,-8]], "protected":true, "consumed":true}
+ ok = ok and held == {"tones":[[0.72,-20]], "protected":true, "consumed":true}
+ ok = ok and muted == {"tones":[], "protected":true, "consumed":true}
  g.stop_audio()
  g.queue_free()
  await process_frame

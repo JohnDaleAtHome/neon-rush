@@ -827,3 +827,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: an off-lane shot during an unspent firing window now has a quiet fly-by cue rather than silence, distinct from a shield deflection or a hit.
 - Verdict: improved. tools/w26_c273_guardian_miss.gd compared silence before to a 0.58x whoosh at -23 dB after. The blocked and hitting clips, HP outcomes, and feedback text were unchanged. Standalone probe emitted cleanup warnings.
 - Validation: 7/7 targeted campaign, game-feel, cue and Guardian suites. Last full native regression: 106/106 about 04:16 SGT.
+
+## Cycle 274 - acknowledge an extra shield without implying new protection (9100e3d)
+- What: an extra shield gives a quiet shield note instead of the full ordinary treat sound. The first shield's equip note stays unchanged.
+- Verdict: improved. tools/w26_c236_shield_tone.gd measured the spare changing from 1.0x at -8 dB to 0.72x at -20 dB, the first shield unchanged at 0.72x and -8 dB, and muted still silent. Both pickups were consumed and kept protection. Standalone probes emitted cleanup warnings.
+- Validation: full native regression 106/106 at 05:16 SGT, in four batches (28/28/28/22).

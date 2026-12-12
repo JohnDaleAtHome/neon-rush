@@ -1903,7 +1903,10 @@ func _process(dt):
  treats_this_frame = 0
  var frame_start_height: float = height
  var frame_start_slide: float = slide_time
+ var was_guarded: bool = guard > 0.0
  guard = maxf(0, guard - dt)
+ # A quiet release marks the end of the brief post-hit protection.
+ if was_guarded and guard <= 0.0: sound("powerdown", 1.52, -28.0)
  # W26 cycle 45: the bunny flickers while the guard window protects it.
  if feel_allowed():
   player.visible = guard <= 0 or int(elapsed * 9.0) % 2 == 0

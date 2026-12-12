@@ -1838,7 +1838,7 @@ func _process(dt):
   pickup_feedback_time = 0.9
   # W26 cycle 218: losses were silent while gains chime - a soft descending
   # cue for the window closing (pairs with the c205 ring fade).
-  sound("powerdown")
+  sound("powerdown", 0.8) # Lower than the missed-chain cue.
   if feel_allowed(): magnet_fade_t = 0.4
  # W26 cycle 73: a 2/3 chain expiring earns a soft "SO CLOSE!" - the miss was
  # silent, and the hot-bar warning (c68) needs a beat when it goes unheeded.

@@ -520,3 +520,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the muzzle flash (c38) was visual-only; every other launch (bolt c211, ring c212) now whooshes.
 - Evidence: probe tools/w26_c213_shot.gd: input_action(3) queues whoosh.wav, fire_time=0.3.
 - Validation: fast subset + test_game_feel + difficulty/guardian-aim suites (9 total) 9/9 passed. Full 106-suite green 17:31 SGT; next due ~18:31.
+
+## Cycle 214 - bridge collapse whoosh + full regression (5c02058)
+- What: the comet bridge collapse plays sound("whoosh").
+- Why: the crack warning (c? visual) and the drop were both silent; the drop is the dodge-now moment.
+- Evidence: probe tools/w26_c214_bridge.gd (story L2): bridge crosses its collapse threshold -> collapsed=true, whoosh.wav queued.
+- Validation: full 106-suite regression in 3 batches (36/36, 36/36, 34/34) - covers the hourly gate (previous full green 17:31 SGT).

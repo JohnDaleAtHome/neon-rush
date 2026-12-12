@@ -2902,6 +2902,11 @@ func record_endless_attempt(outcome := ""):
  record.treats = maxi(int(record.treats), collected)
  record.seconds = maxi(int(record.seconds), int(elapsed))
  record.runs = int(record.runs) + 1
+ # W26 cycle 178: mission attempts were counted but completions were not -
+ # the quest's pass/fail is its point. Count calmed-guardian finishes
+ # (display only; mirrors c173's story reunion count).
+ if mode == "mission" and boss_hp <= 0:
+  record.completions = int(record.get("completions",0)) + 1
  stats[mode] = record
  add_run_totals()
  var row = {"mode":mode,"score":int(score),"distance":int(distance),"treats":collected,"seconds":int(elapsed),"completed_at":Time.get_datetime_string_from_system()}
@@ -3085,7 +3090,7 @@ func apply_stats_data(data: Dictionary) -> bool:
   var v = records.get(key,{})
   if v is Dictionary:
    var record = {}
-   for metric in ["best","distance","treats","seconds","runs","reunions"]:
+   for metric in ["best","distance","treats","seconds","runs","reunions","completions"]:
     var n = v.get(metric,0)
     record[metric] = int(n) if (n is float or n is int) and n >= 0 and n < 1e12 else 0
    stats[key] = record
@@ -3770,6 +3775,8 @@ func mode_records_text(key: String, record: Dictionary) -> String:
  # and the clear beat - the stats record now names them too. Display only.
  if key == "story" and int(record.get("reunions",0)) > 0:
   text += "\nJourneys completed: %d" % int(record.get("reunions",0))
+ if key == "mission" and int(record.get("completions",0)) > 0:
+  text += "\nMissions completed: %d" % int(record.get("completions",0))
  if key == "daily":
   var last_clear := str(stats.get("daily_last_date", ""))
   if last_clear != "":

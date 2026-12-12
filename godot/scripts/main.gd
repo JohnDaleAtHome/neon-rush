@@ -1793,8 +1793,9 @@ func _process(dt):
  if big_distance_mark and not best_just_announced: sound("star")
  if mode == "daily" and running and distance >= DAILY_GOAL:
   var prev_daily = str(stats.get("daily_last_date", ""))
+  var extends_streak: bool = prev_daily == date_days_ago(1)
   if prev_daily != daily_date():
-   stats["daily_streak"] = int(stats.get("daily_streak", 0)) + 1 if prev_daily == date_days_ago(1) else 1
+   stats["daily_streak"] = int(stats.get("daily_streak", 0)) + 1 if extends_streak else 1
   stats["daily_last_date"] = daily_date()
   finish_run("A new seeded run arrives tomorrow", "DAILY RITUAL CLEARED", "Daily ritual cleared - a new seeded run arrives tomorrow")
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
@@ -1802,7 +1803,7 @@ func _process(dt):
   if feel_allowed(): flash_gold_beat()
   # W26 cycle 197: the flash is feel-gated and failure beats all have sound -
   # the day's payoff was the only silent beat. Chime at every motion setting.
-  sound("star")
+  sound("star", 1.19 if extends_streak else 1.0)
  if not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]:
   run_goal = true
   gold_unlocked = true

@@ -62,7 +62,7 @@ var music_player: AudioStreamPlayer
 # W26 cycle 216: world music used to slam in at full volume on a track swap.
 # New tracks fade in from -40 dB to the -16 dB base over ~1s.
 var music_fade_t = 0.0
-var paused_music_position := 0.0
+var saved_music_position := 0.0
 var status_label: Label
 var story_back: ColorRect
 var status_back: ColorRect
@@ -688,7 +688,7 @@ func toggle_pause():
   if chain_bar != null: chain_bar.hide()
   dimmer.show()
   # Resume this phrase rather than replaying the track opening.
-  paused_music_position = music_player.get_playback_position() if music_player.playing else 0.0
+  if music_player.playing: saved_music_position = music_player.get_playback_position()
   stop_audio()
   controls.hide()
   panel.show()
@@ -738,8 +738,7 @@ func toggle_pause():
   refresh_touch_controls()
   message.text = ""
   story_back.hide()
-  if options.sound: music_player.play(paused_music_position)
-  paused_music_position = 0.0
+  if options.sound: resume_music()
  for moon in moons: moon.visible = options.stars and running and not paused
  pause_button.text = "RESUME" if paused else "PAUSE"
  adapt_layout()
@@ -865,6 +864,7 @@ func apply_music():
  if music_player.stream==null or music_player.stream.resource_path!=path:
   var was_playing=music_player.playing
   music_player.stream=load(path)
+  saved_music_position = 0.0
   # A fresh world can start from a silent menu or retry card.
   music_fade_t = 1.0 if options.sound else 0.0
   music_player.volume_db = -40.0 if options.sound else -16.0
@@ -887,6 +887,7 @@ func daily_seed() -> int:
  return hash(daily_date()) & 0x7fffffff
 
 func start_level():
+ saved_music_position = 0.0
  if is_instance_valid(opening_card): opening_card.hide()
  if gate: gate.queue_free(); gate = null
  if is_instance_valid(reunion_card): reunion_card.hide()
@@ -3460,8 +3461,14 @@ func toggle_sound():
  # W26 cycle 217: turning sound on was silent - chime so the player hears
  # the toggle take effect.
  if options.sound: sound("coin")
- if not options.sound: stop_audio()
- elif running and not paused: music_player.play()
+ if not options.sound:
+  if music_player.playing: saved_music_position = music_player.get_playback_position()
+  stop_audio()
+ elif running and not paused: resume_music()
+
+func resume_music():
+ music_player.play(saved_music_position)
+ saved_music_position = 0.0
 
 func sound(kind: String, pitch: float = 1.0):
  if not options.sound: return

@@ -471,3 +471,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: c99 named the fade in text, but the ring itself still popped out of existence - the window closing had no visual transition.
 - Evidence: docs/sprint-shots/c205_magnet_before.png (baseline at the same post-expiry frame: no ring) vs c205_magnet_fade.png (ring visible at alpha 0.32, scale 0.76, mid-fade). Probe tools/w26_c205_magnet.gd: fade values measured, post-fade alpha restored to 0.55.
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 16:40 SGT; next due ~17:40.
+
+## Cycle 206 - shield bubble pop (08c8ed3)
+- What: on a shield save the bubble scales 1.0 -> 1.45 and fades 0.30 -> 0 alpha over 0.35s (feel-gated; reduced motion keeps the snap). Scale restores to 1.0 when the pop completes so the next shield is unaffected.
+- Why: c25/c200 gave the save green text, burst and chime, but the bubble itself vanished instantly - the one piece of the moment with no transition.
+- Evidence: docs/sprint-shots/c206_shield_before.png (baseline at the same frame: bubble gone) vs c206_shield_pop.png (expanded translucent bubble around Mochi mid-pop). Probe tools/w26_c206_shieldpop.gd: mid-pop alpha 0.157, scale 1.21; post-pop visible=false, scale restored to 1.0.
+- Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 16:40 SGT; next due ~17:40.

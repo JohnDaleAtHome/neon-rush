@@ -227,3 +227,11 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Evidence: probe tools/w26_c172_phases.gd with light mode on: baseline -> phase advances with empty feedback; after -> "THE SKY SHIFTS" then "THE GUARDIAN WAKES".
 - Also this cycle: a mid-run "NEW BEST SCORE!" pop was REVERTED uncommitted - c18 already flashes "NEW BEST!" on crossing the stored best (scripts/main.gd check pinned by test_stats_in_play). Duplicate, caught by grep before commit.
 - Validation: fast subset (6 suites) green, 0 errors; display-only text-channel change. Full 103-suite run due ~09:15 SGT.
+
+## Cycle 173 - stats record completed journeys (ea6a10a)
+- What: the story stats record counted level attempts only; it now also counts reunions and shows "Journeys completed: N" in the stats popup once N > 0. Save/load whitelist learned the "reunions" metric.
+- Why: finishing the whole journey is the story's payoff and left no mark in the player's own stats.
+- Evidence: probe tools/w26_c173_reunions.gd - two reunion attempts + one bell: reunions=2, runs=3, record text gains "Journeys completed: 2"; empty record unchanged (keeps the test_stats_labels pinned format); save/load round trip preserves the count (LOADED_REUNIONS=2).
+- Also this cycle: a mission phase-1 HUD countdown was REVERTED uncommitted - the live goal strip already reads "THE GUARDIAN WAKES IN Ns" (scripts/main.gd:2522); duplicate caught on the staged capture.
+- Validation: test_stats_labels, test_stats_in_play, test_verified_save, test_stats_csv, test_campaign, test_session_proxies, test_systems, test_pause_guard, test_guardian_inflight_hud, test_story_voice green. Env notes: suites need XDG_DATA_HOME containing "neon-rush-test-" (test_verified_save asserts it); test_stats_in_play's layout assert is portrait-sensitive (2px strip overlap when run at 1152x648 under load, passes at the default window) and test_comfort_options's hand-cluster assert is wide-window-only - both resolution sensitivities reproduce on unmodified baseline.
+- Full 103-suite regression: in progress this cycle (detached lanes, /tmp/full173/logs); ~24 suites green so far, rest running. Hourly cadence slipped ~15 min while the sandbox restart rebuilt the lane runner; noted here per playbook.

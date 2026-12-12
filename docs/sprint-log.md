@@ -291,3 +291,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the help's only "shield" was the Guardian's; the pickup that saves a run was unexplained until it fired.
 - Evidence: capture tools/w26_c180_help.gd at 390x844 (/tmp/c181-after.png) - the sentence wraps cleanly inside MODES AND GOALS, no overflow.
 - Validation: test_how_to_play + fast subset (7 suites) green, 0 errors. Full 103-suite green at 10:48 SGT; next due ~11:48.
+
+## Cycle 182 - results name a met gold goal (e47ac68)
+- What: when run_goal is set, the endless/chase results note reads "Gold goal met! Best N ..." instead of the bare best line.
+- Why: meeting the gold goal is the run's achievement, but by the results screen the mid-run unlock banner was gone and nothing marked it.
+- Evidence: probe tools/w26_c182_goldresult.gd stages a 260m/11-treat gold run and finishes it: baseline note "Best 300 - first record!"; after "Gold goal met! Best 300". Results panel inspected at 390x844 (/tmp/c182-after.png): note line fits, no overflow.
+- Validation: fast subset (6 suites) green, 0 errors. Full 103-suite green at 10:48 SGT; next due ~11:48 (this cycle starts it).

@@ -602,3 +602,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: multiple treats picked up on the same frame share one coin chime. Pickups on separate frames still chime normally.
 - Verdict: improved. tools/w26_c228_treat_cue.gd measured three overlapping cues for a three-treat shower before and one after. All treats, the +25 chain bonus, and the shower callout still landed; the next pickup had its own cue. Both standalone probes emitted cleanup warnings at exit.
 - Validation: 8/8 targeted suites, including daily ritual and game feel. Last full native regression: 106/106 at about 20:19 SGT.
+
+## Cycle 229 - one cue per takeoff (734a22c)
+- What: rapid jump inputs before the next physics update no longer stack the takeoff cue. Jump velocity, buffering, and controls are unchanged.
+- Verdict: improved. tools/w26_c229_jump_cue.gd measured three simultaneous jump cues on baseline and one after. The next jump after landing still queued one cue, and takeoff velocity and buffer matched. Both standalone probes emitted resource cleanup warnings at exit.
+- Validation: full native regression 106/106 (36/36 + 36/36 + 34/34).

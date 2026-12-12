@@ -383,3 +383,10 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Resume: `python3 tools/run_tests.py --logs /tmp/fullrun-a --resume` skipped the 51 completed suites and finished the rest in 54s: "103/103 passed; 0 failed".
 - Audit: all 103 logs carry "RUN_TESTS_VERDICT: PASS"; zero SCRIPT ERROR anywhere. Total wall time ~4.5 min vs ~40 min of fragile xvfb lanes before the fix.
 - This also re-verifies current main (through the runner-hardening commit) on the canonical path. Future full runs: one command; interrupted runs resume with the same command + --resume.
+
+## Parallel-lane run-history integrations (14:58 SGT)
+- 2831f72 [improve] Return to the stats overview from the start of run history (parallel lane, patch 01).
+- fa15e08 [improve] Recover from an empty run history filter in one tap (patch 02).
+- 74c4f1c [improve] Keep the newest attempts first when run history metrics tie (patch 03).
+- Applied in order onto main (c2123c2) with git am --keep-non-patch; no overlap with my stats-record changes (golds/completions/reunions lines verified intact). The patches add three new native suites (106 test files now).
+- Validation on main: full suite via the hardened runner - 106/106 passed, 0 failed (/tmp/fullrun-int). Lane's own QA on detached 64caa4b was 106/106 too; main validation is authoritative.

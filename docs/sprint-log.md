@@ -332,3 +332,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the count is necessarily complete past phase 1 - dead display weight on two of three phases.
 - Evidence: probe tools/w26_c187_missionhud.gd: P0 keeps "Mochi 3 / 6"; P1/P2 show "Pts 800"; P2 still appends the guardian HP line.
 - Validation: test_campaign, test_hud_telemetry, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_story_voice green, 0 errors. Full 103-suite green at 12:28 SGT; next due ~13:28.
+
+## Cycle 188 - daily replay HUD names the mark (af3ee10)
+- What: the daily HUD's cleared-today line appends " - best Nm" when the mode has a distance record.
+- Why: a same-day replay is a run against your own mark; the HUD named the state but not the target.
+- Evidence: probe tools/w26_c188_dailyhud.gd (cleared today, distance record 300): HUD reads "Cleared today - best 300m".
+- Validation: test_campaign, test_stats_in_play (its "Cleared today" contains-check unaffected), test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud green, 0 errors. Full 103-suite green at 12:28 SGT; next due ~13:28.

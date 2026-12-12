@@ -567,3 +567,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: clearing an eclipse ring plays the same chime as a jump clear.
 - Evidence: tools/w26_c221_ringclear.gd queued coin.wav with +20 RING CLEAR, jump bonus 20, and all three hearts intact. The probe emitted a resource-in-use warning at exit; the regression run passed.
 - Validation: 8/8 targeted suites (including eclipse rings and game feel). Last full regression: 106/106 at 19:24 SGT.
+
+## Cycle 222 - resume the music after pause (0559978)
+- What: resume from the music position saved on pause rather than restarting the loop. Pause and mute still stop audio.
+- Verdict: improved. tools/w26_c222_music_resume.gd measured 11.19s before pause and 0.28s after resume on baseline, versus 11.28s before and 11.57s after with the fix. Both were silent while paused. The standalone probe emitted a resource cleanup warning at exit in both builds.
+- Validation: 8/8 targeted suites, including pause and music loop. Last full regression: 106/106 at about 19:24 SGT.

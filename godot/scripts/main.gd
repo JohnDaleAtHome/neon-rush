@@ -172,6 +172,10 @@ var shake = 0.0
 # fading over 0.3s; created lazily and fully feel-gated so reduced motion and
 # light mode never flash.
 var hurt_flash: ColorRect = null
+# W26 cycle 204: a brief full-screen tint sells each mission phase shift
+# (frost blue into the frost moon, warm orange at the guardian wake).
+var phase_flash: ColorRect = null
+var phase_flash_t = 0.0
 # W26 cycle 69: beat cards ease in - a short fade softens the hard cut from
 # run to story card (skipped under light mode / reduced motion).
 var beat_fade_t = 1.0
@@ -1147,6 +1151,19 @@ func hazard_color(kind: String) -> Color:
   return {"low": Color("f0e442"), "beam": Color("56b4e9"), "tall": Color("d55e00"), "bridge": Color("f0e442")}.get(kind, Color.WHITE)
  return {"low": Color("e4a35b"), "beam": Color("9eccec"), "tall": Color("b84569"), "bridge": Color("e4a35b")}.get(kind, Color.WHITE)
 
+# W26 cycle 204: one-shot full-screen tint for world phase shifts. Peak
+# alpha 0.34 over 0.5s - a wash, not a blink. Caller must gate feel_allowed().
+func flash_phase(tint: Color):
+ if phase_flash == null:
+  phase_flash = ColorRect.new()
+  phase_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+  phase_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+  overlay_root.add_child(phase_flash)
+ tint.a = 0.0
+ phase_flash.color = tint
+ phase_flash_t = 0.5
+ phase_flash.visible = true
+
 func feel_allowed() -> bool:
  return not options.light and not reduced_motion()
 
@@ -1513,6 +1530,11 @@ func update_feel(dt: float):
   if is_instance_valid(hurt_flash):
    hurt_flash.color.a = 0.22 * (hurt_flash_t / 0.3)
    if hurt_flash_t <= 0.0: hurt_flash.visible = false
+ if phase_flash_t > 0.0:
+  phase_flash_t = maxf(0.0, phase_flash_t - dt)
+  if is_instance_valid(phase_flash):
+   phase_flash.color.a = 0.34 * (phase_flash_t / 0.5)
+   if phase_flash_t <= 0.0: phase_flash.visible = false
  if hurt_edge_t > 0.0:
   hurt_edge_t = maxf(0.0, hurt_edge_t - dt)
   if is_instance_valid(hurt_edge):
@@ -2025,7 +2047,9 @@ func _process(dt):
     mission_time = 0
     apply_world(1)
     # W26 cycle 32: announce the phase shift - the world palette changes silently otherwise.
-    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE SKY SHIFTS", Color("ffe9a8"))
+    if feel_allowed():
+     spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE SKY SHIFTS", Color("ffe9a8"))
+     flash_phase(Color(0.55, 0.75, 1.0))
     # W26 cycle 172: the shift pop is feel-gated - reduced-motion players got
     # no word that the frost moon began. Name it in the text channel too.
     pickup_feedback = "THE SKY SHIFTS"
@@ -2035,7 +2059,9 @@ func _process(dt):
     apply_world(5)
     boss = create_guardian()
     apply_options()
-    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE GUARDIAN WAKES", Color("ffb27a"))
+    if feel_allowed():
+     spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE GUARDIAN WAKES", Color("ffb27a"))
+     flash_phase(Color(1.0, 0.65, 0.35))
     # W26 cycle 172: same gap at the guardian wake - text parity with the pop.
     pickup_feedback = "THE GUARDIAN WAKES"
     pickup_feedback_time = 1.8

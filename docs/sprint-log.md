@@ -772,3 +772,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a treat collected at the existing SKY TREAT height uses a brighter pitch, without adding another clip or changing pickup rules.
 - Verdict: improved. tools/w26_c262_sky_treat.gd measured 1.00x for both baseline pickups versus 1.00x grounded and 1.16x airborne after. Each case still collected one treat. Both standalone probes emitted resource cleanup warnings at exit.
 - Validation: full native regression 106/106 in three batches (36/36 + 36/36 + 34/34).
+
+## Cycle 263 - audible one-more-treat cue (3e8df93)
+- What: the grounded pickup that brings a chain to two treats uses a slightly higher pitch. The third keeps the established chain payoff, airborne pickup retains its own cue, and clusters still play only one pickup chime per frame.
+- Verdict: improved. tools/w26_c263_chain_build.gd measured pickup pitches of 100/112/100/100 instead of 100/100/100/100; four treats and the +25 chain bonus matched. The treat-shower probe retained one cue and its callout. Standalone probes emitted resource cleanup warnings at exit.
+- Validation: 7/7 targeted suites. Last full native regression: 106/106 about 03:15 SGT.

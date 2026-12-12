@@ -514,3 +514,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: telegraph has ring_telegraph; the dodge-now moment had no audio, same gap as the bolt launch fixed in c211.
 - Evidence: probe tools/w26_c212_ring.gd (story L5): eclipse_ring_event reaches "incoming" with whoosh.wav queued.
 - Validation: fast subset + test_game_feel + test_eclipse_rings (8 suites) 8/8 passed. Full 106-suite green 17:31 SGT; next due ~18:31.
+
+## Cycle 213 - guardian shot whoosh (cb4ebd8)
+- What: firing the guardian shot (story L5 / mission P2) plays sound("whoosh").
+- Why: the muzzle flash (c38) was visual-only; every other launch (bolt c211, ring c212) now whooshes.
+- Evidence: probe tools/w26_c213_shot.gd: input_action(3) queues whoosh.wav, fire_time=0.3.
+- Validation: fast subset + test_game_feel + difficulty/guardian-aim suites (9 total) 9/9 passed. Full 106-suite green 17:31 SGT; next due ~18:31.

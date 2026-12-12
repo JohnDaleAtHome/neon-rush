@@ -3076,7 +3076,9 @@ func update_unlock(dt: float):
   spawn_burst(player.position + Vector3(randf_range(-2.4, 2.4), randf_range(0.2, 1.2), randf_range(-4.0, 1.0)), Color("ffd76a"), 3, 0.7, 1.4)
  if level == 0: MoonDewLight.update(gate,unlock_time,reduced_motion())
  if level == 2: blossom_gate.update(gate,unlock_time,reduced_motion())
- if level == 0 and unlock_time > 1.4 and unlock_time - dt <= 1.4: velocity = 13
+ if level == 0 and unlock_time > 1.4 and unlock_time - dt <= 1.4:
+  velocity = 13
+  sound("jump", 1.1, -15.0)
  if not playable_sea_exit():
   velocity -= 19 * dt
   var feet_were_off_track: bool = height > 0.0

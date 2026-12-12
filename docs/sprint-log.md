@@ -326,3 +326,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: the fight is over by then - the 0 HP line is stale weight under the "CATCH THE STARLIGHT" moment.
 - Evidence: probe tools/w26_c186_finalehud.gd: fight HUD keeps "Guardian 1 / 3"; finale HUD drops the line, rest unchanged.
 - Validation: test_campaign, test_hud_telemetry, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_star_storm green, 0 errors. Full 103-suite green at 12:28 SGT; next due ~13:28.
+
+## Cycle 187 - mission HUD shows points past the gather (5ea31db)
+- What: the mission HUD shows "Mochi N / 6" only during the gather phase; the frost-moon crossing and guardian fight show "Pts N" instead of a pinned "Mochi 6 / 6".
+- Why: the count is necessarily complete past phase 1 - dead display weight on two of three phases.
+- Evidence: probe tools/w26_c187_missionhud.gd: P0 keeps "Mochi 3 / 6"; P1/P2 show "Pts 800"; P2 still appends the guardian HP line.
+- Validation: test_campaign, test_hud_telemetry, test_pause_guard, test_session_proxies, test_systems, test_guardian_inflight_hud, test_story_voice green, 0 errors. Full 103-suite green at 12:28 SGT; next due ~13:28.

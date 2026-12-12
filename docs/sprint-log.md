@@ -377,3 +377,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Root cause of the repeated stalls: I ran suites under xvfb with llvmpipe software rendering (25-60s each, flaky frame timing, OOM at 8+ parallel) instead of the repo's canonical headless runner (tools/run_tests.py, 1-3s per suite, XDG-isolated, sequential).
 - The headless runner passes every previously env-sensitive suite cleanly: game_feel 3.2s (no 80ms hit-stop race), stats_in_play, w24_portrait_framing, comfort_options - no --fixed-fps, no xvfb, no special casing needed.
 - Hardened it instead of replacing it: --resume + persisted verdicts + per-suite timeouts (commit above). Proof run: fresh 103-suite pass, interrupted mid-run, resumed to completion - see the next log entry for the evidence numbers.
+
+## Validation workflow fix - PROOF (14:53 SGT)
+- Fresh full run: 103 suites via the hardened runner, headless + sequential + XDG-isolated. Deliberately killed (pkill) after 51 suites had PASS verdicts on file.
+- Resume: `python3 tools/run_tests.py --logs /tmp/fullrun-a --resume` skipped the 51 completed suites and finished the rest in 54s: "103/103 passed; 0 failed".
+- Audit: all 103 logs carry "RUN_TESTS_VERDICT: PASS"; zero SCRIPT ERROR anywhere. Total wall time ~4.5 min vs ~40 min of fragile xvfb lanes before the fix.
+- This also re-verifies current main (through the runner-hardening commit) on the canonical path. Future full runs: one command; interrupted runs resume with the same command + --resume.

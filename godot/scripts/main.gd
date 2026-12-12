@@ -2138,6 +2138,7 @@ func _process(dt):
     # no word that the frost moon began. Name it in the text channel too.
     pickup_feedback = "THE SKY SHIFTS"
     pickup_feedback_time = 1.8
+    sound("star", 1.18) # A light cue before the frost route.
    elif mission_phase == 1 and mission_time >= 18:
     mission_phase = 2
     apply_world(5)

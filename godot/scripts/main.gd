@@ -2316,6 +2316,9 @@ func _process(dt):
   if kind == "beam" and item.position.z > 1.1 and item.get_meta("limbo_clear",false) and not jump_scored.has(item.get_instance_id()):
    jump_scored[item.get_instance_id()] = true
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "LIMBO!", Color("9eccec"))
+   # W26 cycle 220: the limbo clear was the only clear cue without a chime
+   # (jump clear c203, near miss c202) - chime it too.
+   sound("coin")
    # W26 cycle 81: a small blue burst matches the juice of every other clear cue.
    spawn_burst(player.position + Vector3(0, 0.6, 0), Color("9eccec"), 6, 1.7, 1.6)
   if kind == "ring" and not item.get_meta("ring_judged",false) and item.position.z >= -1.1:

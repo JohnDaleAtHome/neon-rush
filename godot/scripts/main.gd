@@ -1968,7 +1968,9 @@ func _process(dt):
  jump_buffer = maxf(0, jump_buffer - dt)
  velocity -= (19 if mode == "story" and level == 1 else 26) * dt
  var was_air = height > 0.05
+ var feet_were_off_track: bool = height > 0.0
  height = maxf(0, height + velocity * dt)
+ if feet_were_off_track and height == 0: sound("shield_absorb", 1.6, -25.0)
  if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); spawn_land_ring(player.position); squash_t = 0.18; squash_amp = -0.14
  if feel_allowed() and not apex_done and velocity <= 0 and height > 0.3:
   apex_done = true
@@ -3498,11 +3500,11 @@ func resume_music():
  music_player.play(saved_music_position)
  saved_music_position = 0.0
 
-func sound(kind: String, pitch: float = 1.0):
+func sound(kind: String, pitch: float = 1.0, volume_db: float = -8.0):
  if not options.sound: return
  var p = AudioStreamPlayer.new()
  p.stream = load("res://assets/" + kind + ".wav")
- p.volume_db = -8
+ p.volume_db = volume_db
  p.pitch_scale = pitch
  add_child(p)
  audio_players.append(p)

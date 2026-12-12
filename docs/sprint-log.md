@@ -532,3 +532,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Why: c48 made the run start visual-only; the moment the run comes alive had no audio.
 - Evidence: probe tools/w26_c215_go.gd: start_level queues whoosh.wav, running=true.
 - Validation: fast subset + test_game_feel (7 suites) 7/7 passed. Full 106-suite green 18:32 SGT; next due ~19:32.
+
+## Cycle 216 - music fade-in on track swap (360a68b)
+- What: on a music track swap, volume starts at -40 dB and ramps to the -16 dB base over 1s (music_fade_t in _process).
+- Why: story world changes cut to a new track at full volume - a jarring jump right at the phase-shift moment.
+- Evidence: probe tools/w26_c216_music.gd: meadow -> dunes swap gives fade_t=1.0, -40 dB at swap, -28 dB at 0.5s, -16 dB at 1s.
+- Validation: fast subset + test_game_feel + test_music_loop (8 suites) 8/8 passed. Full 106-suite green 18:32 SGT; next due ~19:32.

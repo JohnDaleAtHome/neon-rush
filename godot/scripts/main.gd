@@ -2257,12 +2257,12 @@ func _process(dt):
    # reaction window (0.45s) stay constant at any chase speed.
    if item.position.z >= -(1.1 + 0.45*speed):
     item.set_meta("collapsed", true)
-    # W26 cycle 214: the crack warning is visual-only and the drop itself
-    # silent - whoosh the collapse like the other launches (c211-c213).
+    # Keep the actual drop distinct from the earlier crack.
     sound("whoosh")
     comet_bridge.collapse(item)
    elif item.position.z >= -(1.1 + 1.1*speed) and not item.get_meta("warned", false):
     item.set_meta("warned", true)
+    sound("shield_absorb", 1.25) # A short crack before the drop.
     comet_bridge.warn(item)
   if kind == "shot":
    if item.position.z <= -18:

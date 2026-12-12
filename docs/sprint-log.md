@@ -792,3 +792,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: accepting the story encounter and starting its crossing brings back the current moon's music with the short fade. The encounter still pauses the music, and mute remains silent.
 - Verdict: improved. tools/w26_c266_crossing_music.gd found the run track stopped on the encounter in both builds. It stayed stopped in the audible baseline crossing, then played the Meadow loop after the change. The muted crossing stayed silent.
 - Validation: 7/7 targeted suites including crossing visuals and the Pearl route. Last full native regression: 106/106 about 03:15 SGT.
+
+## Cycle 267 - resume the musical phrase at the crossing (4b8c6eb)
+- What: a story encounter remembers where the moon loop stopped. Starting the crossing now fades back into that phrase rather than repeating the opening.
+- Verdict: improved. tools/w26_c267_crossing_resume.gd measured the same stop at 12.10s, followed by 0.19s of the loop on baseline versus 12.38s on the new build. The encounter stayed quiet in both cases. Both standalone probes emitted cleanup warnings at exit.
+- Validation: 8/8 targeted suites including pause, crossing, Pearl route and world music. Last full native regression: 106/106 about 03:15 SGT.

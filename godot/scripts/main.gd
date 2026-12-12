@@ -2275,8 +2275,8 @@ func _process(dt):
    # reaction window (0.45s) stay constant at any chase speed.
    if item.position.z >= -(1.1 + 0.45*speed):
     item.set_meta("collapsed", true)
-    # Keep the actual drop distinct from the earlier crack.
-    sound("whoosh")
+    # The whole bridge falling has a deeper sound than movement whooshes.
+    sound("whoosh", 0.57)
     comet_bridge.collapse(item)
    elif item.position.z >= -(1.1 + 1.1*speed) and not item.get_meta("warned", false):
     item.set_meta("warned", true)

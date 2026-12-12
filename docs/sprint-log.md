@@ -429,3 +429,9 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 
 ## Full 106-suite regression - green 15:51 SGT
 - 106/106 passed via the hardened headless runner (two resumable chunks, ~2.5 min total). Covers HEAD 50c50a1 (cycle 198). Logs /tmp/fullrun-1558.
+
+## Cycle 199 - reunion chimes (f540386)
+- What: the reunion beat plays sound("star") after show_beat (whose stop_audio would otherwise cut it off - caught by the probe: placed before, the chime never played).
+- Why: the journey's payoff was the last silent beat; daily (c197) and mission (c198) already chime.
+- Evidence: probe tools/w26_c199_chime.gd: star.wav queued with "The Mooncake of Reunion" showing.
+- Validation: fast subset + test_reunion_card (7 suites) via the hardened headless runner, 7/7 passed. Full 106-suite run green 15:51 SGT; next due ~16:51.

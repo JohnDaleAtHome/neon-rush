@@ -2425,6 +2425,9 @@ func update_guardian_aim(dt:float):
   bolt_warn_strip = null
  if event.event=="launch":
   guardian_aim_event="released"
+  # W26 cycle 211: the warning beep ends and the bolt actually flies in
+  # silence - whoosh the launch so the release reads in audio too.
+  sound("whoosh")
   var hazard=box(Vector3(1.4,0.8,1.2),Vector3(LANES[event.lane],0.4,-18),hazard_color("low"))
   shadow_bolt.build(hazard)
   hazard.set_meta("kind","low")

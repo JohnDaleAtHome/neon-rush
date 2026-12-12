@@ -257,6 +257,9 @@ var apex_done = true
 var prev_lane = 1
 # W26 cycle 9: soft green bubble while a shield is held (was invisible before).
 var shield_bubble: MeshInstance3D = null
+# W26 cycle 206: when the shield absorbs a hit the bubble pops - a quick
+# expand and fade instead of snapping off. Reduced motion keeps the snap.
+var shield_pop_t = 0.0
 # W26 cycle 10: cyan aura ring at Mochi's feet while the magnet is active.
 var magnet_ring: MeshInstance3D = null
 # W26 cycle 205: when the magnet window closes the aura ring shrinks and
@@ -1066,6 +1069,7 @@ func hurt(side := 0.0):
   # flash below now fire only when the hit actually costs a heart / ends a
   # run.
   spawn_burst(player.position + Vector3(0, 0.8, 0), Color("6cffb9"), 12, 3.0, 3.4)
+  if feel_allowed(): shield_pop_t = 0.35
   return
  spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ff0028"), 12, 3.0, 3.4)
  if feel_allowed():
@@ -1992,9 +1996,17 @@ func _process(dt):
   shield_bubble.position = Vector3(0, 0.85, 0)
   player.add_child(shield_bubble)
  if shield_bubble != null and is_instance_valid(shield_bubble):
-  shield_bubble.visible = shield
+  if shield_pop_t > 0.0:
+   shield_pop_t = maxf(0.0, shield_pop_t - dt)
+   if shield_pop_t <= 0.0: shield_bubble.scale = Vector3.ONE
+  shield_bubble.visible = shield or shield_pop_t > 0.0
   if shield and feel_allowed():
    shield_bubble.material_override.albedo_color.a = 0.22 + 0.08 * sin(elapsed * 3.0)
+   shield_bubble.scale = Vector3.ONE
+  elif shield_pop_t > 0.0:
+   var pk = shield_pop_t / 0.35
+   shield_bubble.scale = Vector3.ONE * (1.45 - 0.45 * pk)
+   shield_bubble.material_override.albedo_color.a = 0.30 * pk
  if squash_t > 0.0 and feel_allowed():
   squash_t = maxf(0.0, squash_t - dt)
   var d = squash_amp * sin(PI * (1.0 - squash_t / 0.18))

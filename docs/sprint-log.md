@@ -577,3 +577,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a fatal hit in Easy, Normal, Hard, or Daily waits until the results screen has stopped the run audio before playing the defeat cue.
 - Verdict: improved. tools/w26_c223_defeat_sound.gd showed no cue surviving the results card on baseline; the fix queues exactly one hurt.wav with the same hazard advice, and stays silent when muted. Both standalone probe runs emitted cleanup warnings at exit.
 - Validation: full native regression 106/106 in three batches, 36/36 + 36/36 + 34/34.
+
+## Cycle 224 - last-heart defeat cue (68e119b)
+- What: Chase and Mission play the fatal hit cue after the result card stops the rest of the run audio. Story keeps its checkpoint bell, and nonfatal hits retain the usual sound.
+- Verdict: improved. tools/w26_c224_fatal_heart.gd measured zero queued cues on fatal Chase and Mission hits in the baseline and exactly one hurt.wav after the fix. Story still queued bell.wav, a nonfatal hit still queued hurt.wav, and mute queued nothing. The probe emitted the same cleanup warning in both runs.
+- Validation: 8/8 targeted suites. Last full native regression: 106/106 at about 20:19 SGT.

@@ -767,3 +767,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the frost route in Mission starts with a short bright cue that contrasts with the later low Guardian bell. The music swap, phase timing and callout are unchanged.
 - Verdict: improved. tools/w26_c261_frost_transition.gd measured zero star cues before and one on the new route, still one on the next frame. Both builds reached phase 1 with THE SKY SHIFTS. Both standalone probes emitted resource cleanup warnings at exit.
 - Validation: 7/7 targeted suites including world music and the Guardian. Last full native regression: 106/106 about 02:18 SGT.
+
+## Cycle 262 - sky treat sound (69a0aba)
+- What: a treat collected at the existing SKY TREAT height uses a brighter pitch, without adding another clip or changing pickup rules.
+- Verdict: improved. tools/w26_c262_sky_treat.gd measured 1.00x for both baseline pickups versus 1.00x grounded and 1.16x airborne after. Each case still collected one treat. Both standalone probes emitted resource cleanup warnings at exit.
+- Validation: full native regression 106/106 in three batches (36/36 + 36/36 + 34/34).

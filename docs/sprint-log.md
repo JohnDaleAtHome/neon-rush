@@ -777,3 +777,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the grounded pickup that brings a chain to two treats uses a slightly higher pitch. The third keeps the established chain payoff, airborne pickup retains its own cue, and clusters still play only one pickup chime per frame.
 - Verdict: improved. tools/w26_c263_chain_build.gd measured pickup pitches of 100/112/100/100 instead of 100/100/100/100; four treats and the +25 chain bonus matched. The treat-shower probe retained one cue and its callout. Standalone probes emitted resource cleanup warnings at exit.
 - Validation: 7/7 targeted suites. Last full native regression: 106/106 about 03:15 SGT.
+
+## Cycle 264 - audible chain payoff while the magnet is active (2699e10)
+- What: completing a chain with a magnet already active gives the pickup a brighter payoff tone. New magnet activation keeps its own chime and no second pickup clip is added.
+- Verdict: improved. tools/w26_c264_active_magnet_chain.gd measured one 1.28x pickup cue instead of one 1.00x cue for an already-active magnet. Fresh activation, muted playback, +25 bonuses and magnet timing were unchanged. Both standalone probes emitted cleanup warnings at exit.
+- Validation: 7/7 targeted suites. Last full native regression: 106/106 about 03:15 SGT.

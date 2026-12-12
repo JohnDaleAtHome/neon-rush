@@ -662,3 +662,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: muting remembers the current music position. Unmuting during the same run resumes from there, including when mute and pause overlap. A new run or track clears the old position.
 - Verdict: improved. tools/w26_c240_unmute_resume.gd measured music jumping from 11.28s back to 0.19s before, versus continuing from 11.19s to 11.48s after. The retry started at 0.28s, and neither mute nor pause played music. Both standalone probes emitted resource cleanup warnings at exit.
 - Validation: full native regression 106/106 in three batches (36/36 + 36/36 + 34/34).
+
+## Cycle 241 - top-speed cue (092f1ec)
+- What: reaching the existing speed cap plays a brighter whoosh than the intermediate ramp marks, including Normal where the last ramp mark is the cap.
+- Verdict: improved. tools/w26_c241_cap_tone.gd measured exactly one cue at 1.28x pitch at each Easy, Normal and Hard cap, versus 1.0x before. An early mark retained the original 1.0x cue. The probe emitted resource cleanup warnings at exit after the change.
+- Validation: 7/7 targeted suites. Last full native regression: 106/106 at about 23:29 SGT.

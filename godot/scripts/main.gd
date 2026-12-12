@@ -2610,6 +2610,16 @@ func update_hud():
    if chain == 2 and chain_time < 1.0:
     var hot = 0.5 + 0.5 * sin(elapsed * 14.0) if feel_allowed() else 0.6
     chain_bar.color = (Color("8a6a1a") if options.light else Color("ffe9a8")).lerp(Color("ff5a3c"), hot)
+  elif mode == "chase" and run_goal:
+   # W26 cycle 208: once the gold goal is met the c62 bar hides and the
+   # slot sits empty - show the shadow gap, chase's survival meter, which
+   # was HUD-numerals only. Flashes hot inside the TOO CLOSE! window.
+   chain_bar.visible = running and not paused
+   chain_bar.size.x = 180.0 * clampf(shadow_gap / 28.0, 0.0, 1.0)
+   chain_bar.color = Color("5a4a7e") if options.light else Color("b8a8ff")
+   if shadow_gap < 6.0:
+    var sh_hot = 0.5 + 0.5 * sin(elapsed * 14.0) if feel_allowed() else 0.6
+    chain_bar.color = (Color("5a4a7e") if options.light else Color("b8a8ff")).lerp(Color("ff5a3c"), sh_hot)
   else:
    # W26 cycle 62: while no chain or magnet is live, the slot shows gold-goal
    # progress in endless/chase - the bottleneck of 250m and 10 treats, so a

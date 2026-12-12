@@ -667,3 +667,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: reaching the existing speed cap plays a brighter whoosh than the intermediate ramp marks, including Normal where the last ramp mark is the cap.
 - Verdict: improved. tools/w26_c241_cap_tone.gd measured exactly one cue at 1.28x pitch at each Easy, Normal and Hard cap, versus 1.0x before. An early mark retained the original 1.0x cue. The probe emitted resource cleanup warnings at exit after the change.
 - Validation: 7/7 targeted suites. Last full native regression: 106/106 at about 23:29 SGT.
+
+## Cycle 242 - rising near-miss streak cue (4944dda)
+- What: the near-miss chime rises with the existing streak, up to 1.36x, and returns to its original pitch when the streak resets. No score or timing changes.
+- Verdict: improved. tools/w26_c242_near_streak.gd measured pitch steps of 1.00x, 1.12x, then 1.00x after the existing timeout, versus three identical cues before. Counts, text, and +15 per dodge matched.
+- Validation: 7/7 targeted suites, including near misses and game feel. Last full native regression: 106/106 at about 23:29 SGT.

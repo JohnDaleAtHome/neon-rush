@@ -59,6 +59,9 @@ var totals_scope = "Tracked from this engine update"
 var options: Dictionary = {"sound": false, "light": false, "cbsafe": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
 var audio_players: Array[AudioStreamPlayer] = []
 var music_player: AudioStreamPlayer
+# W26 cycle 216: world music used to slam in at full volume on a track swap.
+# New tracks fade in from -40 dB to the -16 dB base over ~1s.
+var music_fade_t = 0.0
 var status_label: Label
 var story_back: ColorRect
 var status_back: ColorRect
@@ -858,7 +861,10 @@ func apply_music():
  if music_player.stream==null or music_player.stream.resource_path!=path:
   var was_playing=music_player.playing
   music_player.stream=load(path)
-  if was_playing and options.sound: music_player.play()
+  if was_playing and options.sound:
+   music_player.play()
+   music_fade_t = 1.0
+   music_player.volume_db = -40.0
 
 func daily_date() -> String:
  var d = Time.get_date_dict_from_system()
@@ -1541,6 +1547,9 @@ func update_feel(dt: float):
   camera.position = FEEL_CAMERA_BASE + Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * shake * 0.35
  elif camera.position != FEEL_CAMERA_BASE:
   camera.position = FEEL_CAMERA_BASE
+ if music_fade_t > 0.0:
+  music_fade_t = maxf(0.0, music_fade_t - dt)
+  if is_instance_valid(music_player): music_player.volume_db = -16.0 - 24.0 * music_fade_t
  if hurt_flash_t > 0.0:
   hurt_flash_t = maxf(0.0, hurt_flash_t - dt)
   if is_instance_valid(hurt_flash):

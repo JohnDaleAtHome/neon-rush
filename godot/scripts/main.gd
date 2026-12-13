@@ -2192,7 +2192,7 @@ func _process(dt):
     boss_hits = 0
     sound("shield_open", 1.24 if boss_hp == 1 else 1.0) # One hit left to open the finale.
    elif not opened and last_open:
-    sound("powerdown", 1.35) # The firing window has ended.
+    sound("powerdown", 1.35, -19.0) # Leave room for the aimed-bolt warning.
    last_open = opened
    if not opened:
     boss_lane = int(boss_clock / 2.4) % 3

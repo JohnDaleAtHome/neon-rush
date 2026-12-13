@@ -1397,3 +1397,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a ring clear and a missed chain share one frame, the ring chime softens so the quiet loss cue can still be heard.
 - Verdict: improved. tools/w26_c387_clear_chain_loss.gd measured the clear at -8 dB before and -24 dB after, with loss unchanged at -18 dB. The +20, zero chain, standalone clear and adjacent impact and timer cases all matched. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:50 SGT.
+
+## Cycle 388 - keep protection expiry audible over a close call (ef61b1e)
+- What: a near-miss chime plays more quietly when protection expires, so the release cue still tells the player they are vulnerable.
+- Verdict: improved. tools/w26_c388_dodge_guard.gd measured the close call at -8 dB before and -32 dB after under an unchanged -28 dB release. The +15, streak and expired protection matched. Solo dodges and shadow, chain, magnet and treat mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:50 SGT.

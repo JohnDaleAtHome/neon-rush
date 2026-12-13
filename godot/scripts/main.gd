@@ -858,6 +858,8 @@ func on_action():
  if pending_advance:
   begin_unlock()
   return
+ # An immediate retry should not carry the result cue into the new run.
+ stop_audio()
  start_level()
 
 # W14: each story moon plays its own variation of the 46 s loop (plan week 14).

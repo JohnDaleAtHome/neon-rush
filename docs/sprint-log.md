@@ -1542,3 +1542,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the chain countdown sounds on the same frame that post-hit protection ends, only the protection release plays.
 - Verdict: improved. tools/w26_c416_chain_reminder_guard.gd measured both clips before and only the release after, with the same zero guard and 0.99 seconds left on the chain. Solo reminder, magnet countdown and chain-expiry overlap probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:54 SGT.
+
+## Cycle 417 - keep chain loss distinct from the magnet reminder (849ba24)
+- What: the last-second magnet reminder makes room if a two-treat chain times out on that frame, so the timeout and the still-active magnet are not signaled with competing sounds.
+- Verdict: improved. tools/w26_c417_magnet_reminder_chain_loss.gd measured two clips before versus just the chain loss after, with 0.99 seconds of magnet time and a zero chain count in both. Solo countdown, chain loss and simultaneous expiry still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:54 SGT.

@@ -1492,3 +1492,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the near-miss chime softens if it shares a frame with the last-second chain reminder.
 - Verdict: improved. tools/w26_c406_dodge_chain_reminder.gd measured near-miss gain changing from -8 dB to -30 dB while the reminder stayed at -26 dB, with the same +15, streak and 0.99 seconds left. Solo dodge and the magnet, crest and chain loss mixes still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:51 SGT.
+
+## Cycle 407 - keep the chain reminder clear during a ring clear (e7b6cf7)
+- What: the ring-clear sound plays more softly when the last-second chain reminder falls on the same frame.
+- Verdict: improved. tools/w26_c407_clear_chain_reminder.gd measured the clear moving from -8 dB to -30 dB, with the countdown unchanged at -26 dB. The same +20 and 0.99 seconds remaining were measured. Solo clear, magnet reminder, near miss and missed-chain overlap cases passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:51 SGT.

@@ -1132,3 +1132,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if two shield tokens are collected together, the equip sound isn't doubled by the spare sound. A separate spare pickup still sounds softly.
 - Verdict: improved. tools/w26_c334_shield_pair.gd measured -8 and -20 dB clips before versus the single -8 dB clip after, with both tokens consumed and protection unchanged. Separate equip, spare and mute checks still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:26 SGT.
+
+## Cycle 335 - hear the save when a shield is spent instantly (7c42ac4)
+- What: if a newly collected shield absorbs a hit on the same frame, the save is heard without the overlapping equip cue.
+- Verdict: improved. tools/w26_c335_shield_impact_mix.gd measured pickup plus absorption before versus absorption alone after, with the same shield consumption, hearts and save text. Solo, dual-token, spare and mute checks still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:26 SGT.

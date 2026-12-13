@@ -1077,3 +1077,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a partial ten-treat goal that lands on the personal distance tape frame no longer adds a competing chime, even after the tape has been cleared from the track.
 - Verdict: improved. tools/w26_c323_treat_tape.gd measured two star clips before vs. one after. Unshared treat progress, full gold clear and the previously fixed score-best overlap kept their single cue and the same treat and unlock outcomes. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:24 SGT.
+
+## Cycle 324 - keep the sky-treat pickup clear at the crest (5b59f04)
+- What: when a treat is caught at the jump crest, only the pickup sound plays. The quiet crest note is unchanged without a pickup, and the visual sparkle keeps its existing gate.
+- Verdict: improved. tools/w26_c324_crest_pickup_mix.gd measured crest plus pickup before versus pickup only after, with identical crest height and collection. The unshared crest and mute probe still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:24 SGT.

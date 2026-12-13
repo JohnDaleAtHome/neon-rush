@@ -2544,7 +2544,7 @@ func _process(dt):
  if cue_chain_loss:
   sound("powerdown", 1.0, -18.0)
  # A new shield or impact takes priority over treat and magnet audio.
- var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact
+ var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact and not equipped_shield
  var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact and not equipped_shield
  var reward_gain: float = -8.0
  if contact_impact: reward_gain = -20.0

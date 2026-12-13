@@ -1257,3 +1257,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: equipping a shield at touchdown plays the shield chime without the routine landing clip. An extra shield while already protected does not suppress the landing cue.
 - Verdict: improved. tools/w26_c359_landing_shield.gd measured two clips before and just the equip chime after, with the same hearts, active shield and grounded state. Treat, save, impact, solo landing and spare-shield probes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:39 SGT.
+
+## Cycle 360 - keep the new shield chime clear at a jump crest (28bf7f5)
+- What: a new shield collected at the top of a jump sounds on its own instead of being layered with the ordinary crest chime.
+- Verdict: improved. tools/w26_c360_crest_equip.gd measured the equip and crest clips before versus the single equip clip after, at the same jump height and shield state. The standalone crest, shield save, touchdown and magnet mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:39 SGT.

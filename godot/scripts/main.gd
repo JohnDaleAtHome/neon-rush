@@ -2524,11 +2524,11 @@ func _process(dt):
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
  # A pickup or hazard clear already confirms the jump more clearly.
  if reached_jump_crest and running and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts: sound("star", 1.75, -30.0)
- # A pickup can restore the magnet this frame; sound only a loss that held.
- if magnet_expired and running and magnet_time <= 0.0: sound("powerdown", 0.8)
- # Collecting a treat this frame can resolve the threat before we sound it.
+ # Let the approaching shadow take priority over the expiring magnet.
  if shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0:
   sound("powerdown", 0.68)
+ elif magnet_expired and running and magnet_time <= 0.0:
+  sound("powerdown", 0.8)
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)
  update_hud()

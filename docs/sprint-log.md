@@ -1127,3 +1127,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the relief note is softer when a treat pushes the shadow back, avoiding two full-level clips on the same pickup.
 - Verdict: improved. tools/w26_c333_relief_mix.gd measured the relief note at -15 dB instead of -8 dB, with the pickup unchanged at -8 dB, the same gap and text, and no cue when muted. Standalone probes emitted cleanup warnings.
 - Validation: full native regression 106/106 at 15:26 SGT (27/27/27/25).
+
+## Cycle 334 - one shield cue for simultaneous pickups (5d4dfe0)
+- What: if two shield tokens are collected together, the equip sound isn't doubled by the spare sound. A separate spare pickup still sounds softly.
+- Verdict: improved. tools/w26_c334_shield_pair.gd measured -8 and -20 dB clips before versus the single -8 dB clip after, with both tokens consumed and protection unchanged. Separate equip, spare and mute checks still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:26 SGT.

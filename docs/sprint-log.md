@@ -1032,3 +1032,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the New Journey button clears lingering card audio before the new run, matching the clean retry handoff.
 - Verdict: improved. tools/w26_c314_fresh_audio.gd measured bell plus whoosh before and only whoosh after starting a new journey from the first chapter's retry card. The card still rang, and the new run had three hearts, restored music and a fresh checkpoint. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including campaign, checkpoint bell and session. Last full native regression: 106/106 at 11:21 SGT.
+
+## Cycle 315 - a quiet sound at the jump crest (0ba19c1)
+- What: a soft high note marks the top of the jump, complementing takeoff and touchdown even in reduced motion. The sparkle is still gated by the visual comfort settings.
+- Verdict: improved. tools/w26_c315_apex_audio.gd measured one new crest clip after takeoff, with no clips when muted and the same measured descent in both runs. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including jump buffer. Last full native regression: 106/106 at 11:21 SGT.

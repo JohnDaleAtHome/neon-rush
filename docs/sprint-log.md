@@ -1072,3 +1072,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the partial ten-treat goal no longer adds a star chime when the same frame already played a score-best chime. Standalone progress and full gold clear keep their audio.
 - Verdict: improved. tools/w26_c322_treat_progress_mix.gd measured two star clips before vs. one after on the shared score-best frame. Both unshared cases stayed at one, with the same pickup and unlock outcomes. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 at 13:24 SGT (27/27/27/25).
+
+## Cycle 323 - one chime for the distance tape and partial treat goal (0da7b94)
+- What: a partial ten-treat goal that lands on the personal distance tape frame no longer adds a competing chime, even after the tape has been cleared from the track.
+- Verdict: improved. tools/w26_c323_treat_tape.gd measured two star clips before vs. one after. Unshared treat progress, full gold clear and the previously fixed score-best overlap kept their single cue and the same treat and unlock outcomes. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:24 SGT.

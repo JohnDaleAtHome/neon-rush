@@ -1452,3 +1452,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the last-second magnet reminder plays without the stand-up whoosh if it falls on the slide-end frame.
 - Verdict: improved. tools/w26_c398_reminder_slide.gd measured both clips before and only the reminder after, with unchanged slide time and 0.99 seconds left on the magnet. Solo release, standalone countdown, guard release and damage overlap still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:51 SGT.
+
+## Cycle 399 - keep the magnet countdown clear on touchdown (b79ea19)
+- What: when the last-second magnet note falls on the landing frame, the ordinary touchdown sound makes room for it.
+- Verdict: improved. tools/w26_c399_reminder_landing.gd measured both clips before and only the countdown after, with the same landing height and 0.99 seconds of magnet time. Solo landing and warning, landing weight, slide and impact overlaps still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:51 SGT.

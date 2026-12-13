@@ -927,3 +927,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: finding the Tide Pearl and taking the calmer sea route starts with a lower, softer chime than other bridge crossings.
 - Verdict: improved. tools/w26_c293_tide_pearl.gd measured the Sea cue at 0.74x/-13 dB after versus 1.0x/-8 dB before; Meadow stayed at 1.0x/-8 dB. Music and the two playable Sea exit hazards were unchanged. Both standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites, including Sea hazards and world music. Last full native regression: 106/106 at 08:17 SGT.
+
+## Cycle 294 - a distinct cue for the silver lantern (48b2be8)
+- What: reaching Chang'e's lantern gives it a soft bell, distinct from finding the Moon Dew vial and from the checkpoint bell.
+- Verdict: improved. tools/w26_c294_lantern.gd measured the lantern cue changing from the shared 0.75x star to a 1.52x bell. The Meadow cue, choices, pending chapter advance and silence of the music on the card were unchanged. Baseline standalone probe emitted cleanup warnings.
+- Validation: 6/6 targeted native suites, including campaign and checkpoint bell. Last full native regression: 106/106 at 08:17 SGT.

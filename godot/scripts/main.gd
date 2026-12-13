@@ -2536,6 +2536,7 @@ func _process(dt):
  if running and shield and shield_pickup_gain < 0.0: sound("coin", 0.72, shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ if contact_impact and is_instance_valid(treat_note): treat_note.volume_db = -20.0
  # Keep the earned clear note audible without competing with the impact.
  if clear_pitch > 0.0: sound("coin", clear_pitch, -20.0 if contact_impact else -8.0)
  # Simultaneous close calls share the note for the resulting streak.

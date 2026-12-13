@@ -1939,8 +1939,7 @@ func _process(dt):
  else: dust_time = 0.0
  var was_sliding: bool = slide_time > 0.0
  slide_time = maxf(0, slide_time - dt)
- if was_sliding and slide_time == 0.0 and height < 0.05:
-  sound("whoosh", 1.32, -30.0) # A quiet rise back to running.
+ var slide_ended: bool = was_sliding and slide_time == 0.0
  if running and not unlock and banner_time > 0:
   banner_time -= dt
   if banner_time <= 0: message.text = ""
@@ -2009,6 +2008,8 @@ func _process(dt):
   velocity = 0
   if jump_buffer > 0: input_action(0)
  player.position.y = height
+ if slide_ended and height == 0.0 and velocity <= 0.0:
+  sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
  if guard > 0 and guard_bubble == null and is_instance_valid(player):
   guard_bubble = MeshInstance3D.new()
   var gmesh = SphereMesh.new()

@@ -1482,3 +1482,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a close-call chime softens if it shares the frame with the magnet's last-second reminder.
 - Verdict: improved. tools/w26_c404_dodge_magnet_reminder.gd measured the near miss changing from -8 dB to -30 dB with the reminder unchanged at -25 dB. The +15, streak and 0.99 seconds left matched. Solo dodge, expiry, shadow and crest mixes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:51 SGT.
+
+## Cycle 405 - keep the magnet reminder audible during a ring clear (38b8052)
+- What: the ring-clear chime plays more softly when it shares a frame with the magnet's last-second reminder.
+- Verdict: improved. tools/w26_c405_clear_magnet_reminder.gd measured the clear moving from -8 to -30 dB under the unchanged -25 dB reminder. The +20 and 0.99 seconds remaining matched. Solo clear, close-call, expiry and protection mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:51 SGT.

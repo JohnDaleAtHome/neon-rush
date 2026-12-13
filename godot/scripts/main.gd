@@ -3120,7 +3120,7 @@ func update_unlock(dt: float):
   velocity -= 19 * dt
   var feet_were_off_track: bool = height > 0.0
   height = maxf(0, height + velocity * dt)
-  if feet_were_off_track and height == 0: play_landing_cue()
+  if feet_were_off_track and height == 0: play_landing_cue(-velocity)
   player.position.y = height
   play_animation("Jump_Idle" if height > 0.1 else "Run")
  for foot in footprints:
@@ -3552,7 +3552,7 @@ func sound(kind: String, pitch: float = 1.0, volume_db: float = -8.0):
  p.finished.connect(func(): audio_players.erase(p); p.queue_free())
  p.play()
 
-func play_landing_cue(downward_speed: float = 0.0):
+func play_landing_cue(downward_speed: float):
  # Keep a light touch quiet and give a faster landing slightly more weight.
  var weight := clampf((downward_speed - 4.0) / 5.0, 0.0, 1.0)
  sound("shield_absorb", 1.6, lerpf(-25.0, -21.0, weight))

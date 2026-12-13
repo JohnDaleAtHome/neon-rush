@@ -1472,3 +1472,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a last-second chain countdown plays without the ordinary landing sound when the two share a frame.
 - Verdict: improved. tools/w26_c402_chain_reminder_land.gd measured two clips before and just the chain note after, with the same grounded state and 0.99 seconds left. Solo landing, chain and magnet reminders, and the slide-end mix passed. Standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 03:51 SGT (22/22/22/22/18).
+
+## Cycle 403 - keep the chain countdown clear at the jump crest (cd4cbae)
+- What: the last-second chain reminder plays without the ordinary crest chime if both land on the same frame.
+- Verdict: improved. tools/w26_c403_chain_reminder_crest.gd measured two clips before and only the chain reminder after, at the same crest height and 0.99 seconds remaining. Solo crest and the landing and magnet reminder cases still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:51 SGT.

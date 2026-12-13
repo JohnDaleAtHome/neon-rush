@@ -1953,12 +1953,14 @@ func _process(dt):
   prev_lane = lane
  # W26 cycle 66: the personal-best tape slides toward the player like track
  # geometry; crossing it pops a gold celebration.
+ var crossed_best_tape := false
  if best_tape_dist > 0 and running:
   var tape_left = best_tape_dist - distance
   if tape_left <= 0:
    if best_tape != null and is_instance_valid(best_tape): best_tape.queue_free()
    best_tape = null
    best_tape_dist = -1
+   crossed_best_tape = true
    # A solo distance record has a bright finish note; shared marks chime once.
    if not best_just_announced and not big_distance_mark and not gold_just_unlocked: sound("star", 1.33)
    # W26 cycle 175: crossing your best distance announced itself only in a
@@ -2456,7 +2458,7 @@ func _process(dt):
     if not treat_goal_announced and collected >= 10 and mode in ["easy", "normal", "hard", "chase"]:
      treat_goal_announced = true
      # If this pickup finishes both halves, let the full goal chime on the next frame.
-     if distance < 250.0 and not best_just_announced and not big_distance_mark:
+     if distance < 250.0 and not best_just_announced and not big_distance_mark and not crossed_best_tape:
       sound("star", 0.84)
      if feel_allowed():
       spawn_score_pop(player.position + Vector3(0, 2.4, 0), "TREAT GOAL!", Color("ffd76a"))

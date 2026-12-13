@@ -2540,7 +2540,7 @@ func _process(dt):
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
  # Play the missed-chain note only after checking for more important feedback.
- var cue_chain_loss: bool = chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended
+ var cue_chain_loss: bool = chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended and not equipped_shield
  if cue_chain_loss:
   sound("powerdown", 1.0, -18.0)
  # A new shield or impact takes priority over treat and magnet audio.

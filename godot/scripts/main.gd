@@ -2541,7 +2541,8 @@ func _process(dt):
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
  # Play the missed-chain note only after checking for more important feedback.
- if chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended:
+ var cue_chain_loss: bool = chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended
+ if cue_chain_loss:
   sound("powerdown", 1.0, -18.0)
  # A new shield or impact takes priority over treat and magnet audio.
  var equipped_shield: bool = running and shield and shield_pickup_gain == -8.0
@@ -2559,7 +2560,7 @@ func _process(dt):
  var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact
  if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry:
   sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
- if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry:
+ if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss:
   play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.
  if reached_jump_crest and running and not contact_impact and not equipped_shield and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts and not warn_shadow_now and not cue_magnet_expiry:

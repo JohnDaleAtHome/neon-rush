@@ -1852,9 +1852,6 @@ func _process(dt):
  if magnet_expired:
   pickup_feedback = "MAGNET FADED"
   pickup_feedback_time = 0.9
-  # W26 cycle 218: losses were silent while gains chime - a soft descending
-  # cue for the window closing (pairs with the c205 ring fade).
-  sound("powerdown", 0.8) # Lower than the missed-chain cue.
   if feel_allowed(): magnet_fade_t = 0.4
  # W26 cycle 73: a 2/3 chain expiring earns a soft "SO CLOSE!" - the miss was
  # silent, and the hot-bar warning (c68) needs a beat when it goes unheeded.
@@ -2506,6 +2503,8 @@ func _process(dt):
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+ # A pickup can restore the magnet this frame; sound only a loss that held.
+ if magnet_expired and running and magnet_time <= 0.0: sound("powerdown", 0.8)
  # Collecting a treat this frame can resolve the threat before we sound it.
  if shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0:
   sound("powerdown", 0.68)

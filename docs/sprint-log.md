@@ -1527,3 +1527,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a chain expires while a new shield equips, the shield sound plays on its own. The chain still times out.
 - Verdict: improved. tools/w26_c413_chain_loss_equip.gd measured shield and timeout clips before and only the shield clip after, with the same hearts, zero chain timer and equipped protection. Solo loss, chain reminder and old-protection overlap probes passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:52 SGT.
+
+## Cycle 414 - keep the shadow warning audible over a new shield (5c6c53d)
+- What: if the shadow warning and a shield pickup happen together, the equip chime makes room for the warning. A spare shield stays at its quieter level.
+- Verdict: improved. tools/w26_c414_shadow_equip.gd measured both clips at -8 dB before versus shield at -17 dB and the warning unchanged after. The same protection, hearts and warning state were measured. Solo shield, spare shield, missed-chain and magnet overlap probes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 05:54 SGT (22/22/22/22/18).

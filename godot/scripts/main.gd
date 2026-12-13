@@ -1863,7 +1863,7 @@ func _process(dt):
    pickup_feedback = "SO CLOSE! CHAIN LOST"
    pickup_feedback_time = 1.4
    # If both windows expire together, the magnet cue already covers this beat.
-   if not magnet_expired: sound("powerdown")
+   if not magnet_expired: sound("powerdown", 1.0, -18.0) # A soft miss, not a danger cue.
   chain = 0
  if mode in ["easy", "normal", "hard"]:
   speed = minf(23 if mode == "easy" else 38 if mode == "hard" else 32, speed + dt * (0.2 if mode == "easy" else 0.42 if mode == "hard" else 0.35))

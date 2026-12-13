@@ -1347,3 +1347,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the two-treat chain expires as a slide ends, the quiet loss note plays without the stand-up whoosh.
 - Verdict: improved. tools/w26_c377_chain_slide.gd measured the two clips before and just the chain note after, with unchanged chain and slide timers. Solo release and chain loss, landing and magnet expiry still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:50 SGT.
+
+## Cycle 378 - let the missed-chain tone lead at the jump crest (e4deb89)
+- What: when a two-treat chain expires at jump crest, the quiet loss tone plays without an overlapping crest chime.
+- Verdict: improved. tools/w26_c378_chain_crest.gd measured both clips before and only the chain loss after, with the same crest height and zero chain count. Solo crest and nearby magnet, shadow and slide overlap probes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 23:50 SGT (22/22/22/22/18).

@@ -2172,8 +2172,9 @@ func _process(dt):
    if music_player.playing: saved_music_position = music_player.get_playback_position()
    show_beat(LEVEL_NAMES[level], words, choice)
    show_story_encounter(level)
-   # Mark the objective being met after the card stops the run audio.
-   sound("star", 0.75)
+   # A soft bell marks discovering the silver lantern, after the beat stops run audio.
+   if level == 1: sound("bell", 1.52, -18.0)
+   else: sound("star", 0.75)
  else:
   if finale:
    update_star_storm(dt)

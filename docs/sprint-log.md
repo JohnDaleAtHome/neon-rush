@@ -1147,3 +1147,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a slide ending on the jump's takeoff frame no longer plays the grounded stand-up cue. A slide ending on the ground still has its quiet release sound.
 - Verdict: improved. tools/w26_c337_slide_jump.gd measured one false stand-up clip before and none after the jump input; the ordinary grounded release probe still measured exactly one cue with the same timer. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including jump buffer. Last full native regression: 106/106 at 15:26 SGT.
+
+## Cycle 338 - keep world music moving across loop seams (702d83c)
+- What: world music wraps in the audio mixer at the existing WAV seam, instead of ending playback and waiting for a frame callback to restart it.
+- Verdict: improved. tools/w26_c338_music_seam.gd checked all six tracks around their ends, with six end signals before and zero after. Each track wrapped to its beginning and kept playing. This was a playback-state measurement, not a listening test. Both standalone probes emitted cleanup warnings.
+- Validation: full native regression 106/106 at 16:24 SGT (27/27/27/25). The first batch resumed on the same candidate after a tool timeout at 26 passes.

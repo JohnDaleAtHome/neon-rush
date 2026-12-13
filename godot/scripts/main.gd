@@ -2530,14 +2530,14 @@ func _process(dt):
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
- # One clear note per jump frame, with the brighter ring cue taking priority.
- if clear_pitch > 0.0: sound("coin", clear_pitch)
  # Do not announce protection ending if another hit immediately renews it.
  if running and was_guarded and guard <= 0.0: sound("powerdown", 1.52, -28.0)
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0: sound("coin", 0.72, shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ # Keep the earned clear note audible without competing with the impact.
+ if clear_pitch > 0.0: sound("coin", clear_pitch, -20.0 if contact_impact else -8.0)
  # Simultaneous close calls share the note for the resulting streak.
  if running and not contact_impact and dodge_pitch > 0.0:
   sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)

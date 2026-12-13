@@ -2395,7 +2395,7 @@ func _process(dt):
    jump_scored[item.get_instance_id()] = true
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "LIMBO!", Color("9eccec"))
    # Keep the slide-clear cue lower than the jump-clear and pickup chimes.
-   sound("coin", 0.86)
+   clear_pitch = maxf(clear_pitch, 0.86)
    # W26 cycle 81: a small blue burst matches the juice of every other clear cue.
    spawn_burst(player.position + Vector3(0, 0.6, 0), Color("9eccec"), 6, 1.7, 1.6)
   if kind == "ring" and not item.get_meta("ring_judged",false) and item.position.z >= -1.1:

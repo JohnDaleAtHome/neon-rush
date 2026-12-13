@@ -1532,3 +1532,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the shadow warning and a shield pickup happen together, the equip chime makes room for the warning. A spare shield stays at its quieter level.
 - Verdict: improved. tools/w26_c414_shadow_equip.gd measured both clips at -8 dB before versus shield at -17 dB and the warning unchanged after. The same protection, hearts and warning state were measured. Solo shield, spare shield, missed-chain and magnet overlap probes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 05:54 SGT (22/22/22/22/18).
+
+## Cycle 415 - keep the protection release distinct from the magnet reminder (98aadbd)
+- What: when protection ends on the magnet countdown frame, the release cue plays without the slightly louder countdown note.
+- Verdict: improved. tools/w26_c415_magnet_reminder_guard.gd measured release and countdown before versus only release after, with the same hearts, expired guard and 0.99 seconds of magnet time. Solo countdown, shield equip and magnet expiry overlap still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:54 SGT.

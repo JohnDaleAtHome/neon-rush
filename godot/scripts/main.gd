@@ -2545,7 +2545,7 @@ func _process(dt):
  # A new shield or impact takes priority over treat and magnet audio.
  var equipped_shield: bool = running and shield and shield_pickup_gain == -8.0
  var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact
- var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact
+ var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact and not equipped_shield
  var reward_gain: float = -8.0
  if contact_impact: reward_gain = -20.0
  elif equipped_shield or warn_shadow_now or cue_magnet_expiry: reward_gain = -17.0

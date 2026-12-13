@@ -1067,3 +1067,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: crossing the 250m leg without enough treats no longer adds a second chime if the personal record already sounds on that frame.
 - Verdict: improved. tools/w26_c321_distance_overlap.gd measured 0.84x plus 1.33x before versus only 1.33x for the shared distance-record case after. Unshared 250m progress and a complete gold unlock retained their separate cues. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:23 SGT.
+
+## Cycle 322 - keep a shared treat progress beat to one chime (f4319f6)
+- What: the partial ten-treat goal no longer adds a star chime when the same frame already played a score-best chime. Standalone progress and full gold clear keep their audio.
+- Verdict: improved. tools/w26_c322_treat_progress_mix.gd measured two star clips before vs. one after on the shared score-best frame. Both unshared cases stayed at one, with the same pickup and unlock outcomes. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 at 13:24 SGT (27/27/27/25).

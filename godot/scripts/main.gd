@@ -2225,6 +2225,7 @@ func _process(dt):
    if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):update_eclipse_rings(dt)
  var jump_bonus_before_contacts: int = jump_bonus
  var hearts_before_contacts: int = hearts
+ var guard_before_contacts: float = guard
  var dodge_pitch := 0.0
  var treat_note: AudioStreamPlayer = null
  var shield_pickup_gain := 0.0
@@ -2536,8 +2537,8 @@ func _process(dt):
  # Simultaneous close calls share the note for the resulting streak.
  if running and dodge_pitch > 0.0:
   sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)
- # A collision impact takes priority over a routine touchdown.
- if landing_speed > 0.0 and running and hearts == hearts_before_contacts:
+ # A hit or shield save takes priority over a routine touchdown.
+ if landing_speed > 0.0 and running and hearts == hearts_before_contacts and guard <= guard_before_contacts:
   play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.
  if reached_jump_crest and running and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts and hearts == hearts_before_contacts:

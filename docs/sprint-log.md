@@ -1192,3 +1192,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a shield save at the top of a jump now takes priority over the routine crest chime.
 - Verdict: improved. tools/w26_c346_crest_save.gd measured absorption plus crest before and absorption alone after, with the same height, shield consumption, hearts and protection. An isolated crest, the damaging crest collision and the touchdown cases still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:29 SGT.
+
+## Cycle 347 - keep impact feedback clear when a slide ends (70b2f62)
+- What: if a slide ends on an impact frame, the hit or shield save plays without the unrelated stand-up whoosh.
+- Verdict: improved. tools/w26_c347_slide_impact.gd measured two cues before and one after for both hit and save, with the same slide time, hearts and shield state. A normal stand-up and a jump out of the slide still passed their existing checks. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:29 SGT.

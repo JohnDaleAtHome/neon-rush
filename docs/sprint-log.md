@@ -1112,3 +1112,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a final hit in Chase or Mission plays a deeper impact, while a surviving hit and the Story checkpoint bell keep their own sounds.
 - Verdict: improved. tools/w26_c330_fatal_impact.gd measured a 0.82x fatal impact after instead of 1.0x, with the same end state, surviving impact, Story bell and mute behavior. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:18 SGT.
+
+## Cycle 331 - consistent fatal impact on one-hit routes (51629c3)
+- What: the fatal impact in Daily and the three standard endless modes now matches the heavier last-heart cue in Chase and Mission.
+- Verdict: improved. tools/w26_c331_defeat_consistency.gd measured the normal-mode defeat cue at 0.82x after, matching Chase and Mission, instead of 1.0x. The correct hazard advice, stopped run and silent mute case were unchanged. Candidate standalone run emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including Daily Ritual. Last full native regression: 106/106 at 14:18 SGT.

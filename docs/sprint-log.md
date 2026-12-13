@@ -1462,3 +1462,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the last-second magnet countdown sounds on its own if it falls at the jump crest, instead of overlapping a second pitch of the same clip.
 - Verdict: improved. tools/w26_c400_reminder_crest.gd measured 1.75x and 0.93x clips before versus only the 0.93x countdown after, with unchanged crest height and 0.99 seconds remaining. Solo crest and landing, chain and impact mixes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:51 SGT.
+
+## Cycle 401 - keep the chain countdown clear at slide end (683820b)
+- What: the chain reminder plays without the stand-up whoosh when both land on the slide-end frame.
+- Verdict: improved. tools/w26_c401_chain_reminder_slide.gd measured both clips before and only the reminder after, with the same zero slide time and 0.99 seconds left on the chain. Solo release, solo countdown, magnet reminder and shield-save cases still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:51 SGT.

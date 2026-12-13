@@ -1179,7 +1179,7 @@ func hurt(side := 0.0):
    finish_run("Three hits ended the mission while %s. %s" % [phase_name, phase_advice])
   else: finish_run("Three hits ended the chase. Each hit also pulled the shadow closer." if mode == "chase" else "Three hits ended this journey. Try a new route.")
   # Play after the results card has stopped the run audio. Story keeps its bell.
-  if mode != "story": sound("hurt")
+  if mode != "story": sound("hurt", 0.82) # A run-ending hit sounds heavier than a surviving hit.
  else:
   sound("hurt")
   if hearts == 1: sound("powerdown", 0.95, -17.0) # Quiet secondary cue: one heart remains.

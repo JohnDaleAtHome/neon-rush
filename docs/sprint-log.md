@@ -1572,3 +1572,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the magnet expires as the tenth treat is collected, the milestone chime softens under the expiry cue.
 - Verdict: improved. tools/w26_c422_treat_goal_expiry.gd measured the milestone moving from -8 dB to -17 dB while expiry stayed at -8 dB. The tenth treat, reward flag and zero magnet time matched. Solo milestone, shield and shadow overlaps, and magnet renewal still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:55 SGT.
+
+## Cycle 423 - keep chain timeout audible on the tenth treat (0cfc140)
+- What: if the previous chain times out as the tenth treat is collected, the milestone chime plays more softly so the loss of the old chain still reads.
+- Verdict: improved. tools/w26_c423_treat_goal_chain_loss.gd measured the milestone changing from -8 to -24 dB with the timeout unchanged at -18 dB. Ten treats, the milestone and the fresh one-treat chain matched. Isolated milestone and magnet expiry and plain pickup mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:55 SGT.

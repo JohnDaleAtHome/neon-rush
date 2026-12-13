@@ -1307,3 +1307,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the magnet and post-hit protection expire on the same frame, the protection release sounds without a second pitch from the same sample.
 - Verdict: improved. tools/w26_c369_guard_magnet.gd measured 1.52x and 0.80x power-down cues before versus the single 1.52x protection cue after. Both timers still reached zero. Separate expiries, shadow priority and renewed protection still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:47 SGT.
+
+## Cycle 370 - prioritize a hit over the magnet expiration tone (e487bfd)
+- What: magnet expiry is still shown, but its sound no longer competes with damage or a shield save on the same frame.
+- Verdict: improved. tools/w26_c370_expiry_impact.gd measured hit and expiry before versus just the hit after, with the same heart cost and expired magnet. Solo expiry, simultaneous protection expiry, shadow danger and magnet activation mixes still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:47 SGT.

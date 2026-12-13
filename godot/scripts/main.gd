@@ -1936,7 +1936,10 @@ func _process(dt):
    dust_time = 0.0
    spawn_dust(player.position, slide_time > 0)
  else: dust_time = 0.0
+ var was_sliding: bool = slide_time > 0.0
  slide_time = maxf(0, slide_time - dt)
+ if was_sliding and slide_time == 0.0 and height < 0.05:
+  sound("whoosh", 1.32, -30.0) # A quiet rise back to running.
  if running and not unlock and banner_time > 0:
   banner_time -= dt
   if banner_time <= 0: message.text = ""

@@ -1262,3 +1262,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a new shield collected at the top of a jump sounds on its own instead of being layered with the ordinary crest chime.
 - Verdict: improved. tools/w26_c360_crest_equip.gd measured the equip and crest clips before versus the single equip clip after, at the same jump height and shield state. The standalone crest, shield save, touchdown and magnet mixes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:39 SGT.
+
+## Cycle 361 - keep the treat chime clear as a slide ends (8240078)
+- What: if the runner collects a treat as a slide ends, the pickup plays without the quieter stand-up whoosh.
+- Verdict: improved. tools/w26_c361_slide_treat.gd measured the pickup and release before versus only the pickup after, with the same collected count, hearts and slide timing. Pickup during a slide, solo release and Limbo checks still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 20:45 SGT (22/22/22/22/18).

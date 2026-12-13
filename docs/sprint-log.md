@@ -1267,3 +1267,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the runner collects a treat as a slide ends, the pickup plays without the quieter stand-up whoosh.
 - Verdict: improved. tools/w26_c361_slide_treat.gd measured the pickup and release before versus only the pickup after, with the same collected count, hearts and slide timing. Pickup during a slide, solo release and Limbo checks still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 20:45 SGT (22/22/22/22/18).
+
+## Cycle 362 - keep the shield equip sound distinct from a near miss (74a3a07)
+- What: a new shield gets the louder chime when equipping it and completing a near miss on the same frame.
+- Verdict: improved. tools/w26_c362_dodge_shield.gd measured two -8 dB clips before versus a -19 dB close-call note and an unchanged -8 dB shield note after. The +15, streak and equipped protection matched. Solo dodge, damage and treat mixes still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:45 SGT.

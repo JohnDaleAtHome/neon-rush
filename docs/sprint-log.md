@@ -1362,3 +1362,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the sound of post-hit protection expiring plays without the stand-up whoosh when a slide ends on the same frame.
 - Verdict: improved. tools/w26_c380_guard_slide.gd measured both clips before and only the protection cue after, with both timers at zero as before. Solo release, solo protection expiry, touchdown and the missed-chain overlap still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:50 SGT on Dec 13.
+
+## Cycle 381 - let protection expiry lead at the top of a jump (124dd53)
+- What: the crest chime makes room for the post-hit protection release when both occur on one frame.
+- Verdict: improved. tools/w26_c381_guard_crest.gd measured two clips before and only protection release after, with the same height and zero guard timer. A solo crest, slide release, chain expiry and shield save still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:50 SGT on Dec 13.

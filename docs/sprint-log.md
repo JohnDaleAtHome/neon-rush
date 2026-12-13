@@ -1187,3 +1187,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a shield absorbs a hit on the landing frame, the save plays without the quieter touchdown clip using the same sample.
 - Verdict: improved. tools/w26_c345_landing_save.gd measured two pitches from the same clip before and the single save after, with the same shield consumption, three hearts and 0.8 seconds of protection. Solo touchdown and the ordinary damaging hit still sounded the same. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:29 SGT.
+
+## Cycle 346 - prioritize a shield save over the jump crest chime (e07797b)
+- What: a shield save at the top of a jump now takes priority over the routine crest chime.
+- Verdict: improved. tools/w26_c346_crest_save.gd measured absorption plus crest before and absorption alone after, with the same height, shield consumption, hearts and protection. An isolated crest, the damaging crest collision and the touchdown cases still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:29 SGT.

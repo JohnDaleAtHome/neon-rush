@@ -1522,3 +1522,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a shield equips just as the magnet expires, the equip sound takes priority. The magnet still expires normally.
 - Verdict: improved. tools/w26_c412_magnet_expiry_equip.gd measured two -8 dB clips before and just the equip clip after, with unchanged hearts, new shield and zero magnet time. Solo expiry, last-second reminder, renewal and shadow warning cases passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:52 SGT.
+
+## Cycle 413 - keep a shield pickup clear when a chain expires (86bfc3d)
+- What: if a chain expires while a new shield equips, the shield sound plays on its own. The chain still times out.
+- Verdict: improved. tools/w26_c413_chain_loss_equip.gd measured shield and timeout clips before and only the shield clip after, with the same hearts, zero chain timer and equipped protection. Solo loss, chain reminder and old-protection overlap probes passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:52 SGT.

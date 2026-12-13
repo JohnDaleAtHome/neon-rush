@@ -2536,7 +2536,8 @@ func _process(dt):
  if guard_ended and not warn_shadow_now and not equipped_shield:
   sound("powerdown", 1.52, -28.0)
  # If the new shield was spent on this frame, the absorption owns the sound.
- if running and shield and shield_pickup_gain < 0.0: sound("coin", 0.72, shield_pickup_gain)
+ if running and shield and shield_pickup_gain < 0.0:
+  sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
  # Play the missed-chain note only after checking for more important feedback.

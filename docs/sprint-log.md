@@ -1087,3 +1087,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a scored hazard clear at the jump crest gets its clear sound without the overlapping crest note. A solo crest still sounds normally.
 - Verdict: improved. tools/w26_c325_crest_ring_mix.gd measured ring clear plus crest before versus only the ring clear after, with the same +20 bonus and height. The separate pickup overlap still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:24 SGT.
+
+## Cycle 326 - give the top-speed sound room to stand out (a93e98b)
+- What: early speed increases use quieter cues than the speed cap, so the highest speed has its own emphasis without raising the maximum sound level.
+- Verdict: improved. tools/w26_c326_ramp_mix.gd measured -14, -11 and -8 dB instead of -8 dB at all three steps. The pitch sequence and top-speed volume in all three modes were unchanged. Candidate standalone run emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including the difficulty matrix. Last full native regression: 106/106 at 13:24 SGT.

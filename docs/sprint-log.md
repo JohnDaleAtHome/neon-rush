@@ -1122,3 +1122,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the shadow catching you in Chase has a lower ending sound than a fatal collision. The Story checkpoint bell stays as it was.
 - Verdict: improved. tools/w26_c332_shadow_defeat.gd measured 1.0x before and 0.65x after for the Chase catch, with unchanged result text, mute behavior and Story bell. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:18 SGT.
+
+## Cycle 333 - balance the treat and breathing-room sounds (47d6192)
+- What: the relief note is softer when a treat pushes the shadow back, avoiding two full-level clips on the same pickup.
+- Verdict: improved. tools/w26_c333_relief_mix.gd measured the relief note at -15 dB instead of -8 dB, with the pickup unchanged at -8 dB, the same gap and text, and no cue when muted. Standalone probes emitted cleanup warnings.
+- Validation: full native regression 106/106 at 15:26 SGT (27/27/27/25).

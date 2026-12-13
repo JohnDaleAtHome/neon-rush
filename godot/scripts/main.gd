@@ -2148,7 +2148,7 @@ func _process(dt):
     # W26 cycle 201: the story shadow-catch rings the bell; the chase-mode
     # catch ended the run in silence. Sound the defeat like a hazard death.
     finish_run("The shadow caught up. Treats push it back.")
-    sound("hurt") # after show_beat - stop_audio inside it clears queued players
+    sound("hurt", 0.65) # The shadow reaching you sounds lower than a collision.
    return
  if playable_sea_exit():
   pass # Authored exit only: ordinary movement/contact, no random generation.

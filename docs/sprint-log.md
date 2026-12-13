@@ -1207,3 +1207,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: multiple jump rewards on one frame share a chime, with a ring clear taking priority over an ordinary block or bolt clear. Each still awards its points.
 - Verdict: improved. tools/w26_c349_double_clear.gd measured two overlaps before and one 1.42x ring note after in both entity orders, with the same +40 bonus. Single block and ring tones and ring/crest mixing still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:29 SGT.
+
+## Cycle 350 - soften the jump reward chime when a hit lands (38c00d3)
+- What: when a jump-clear reward and an impact happen together, the reward still sounds, but the impact takes priority in the mix.
+- Verdict: improved. tools/w26_c350_clear_impact.gd measured both clips at -8 dB before and impact at -8 dB with the reward at -20 dB after. The +20, heart cost and solo ring sound were unchanged. The double-clear probe still passed. Standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 18:36 SGT (22/22/22/22/18).

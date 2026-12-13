@@ -2533,11 +2533,11 @@ func _process(dt):
  if running and was_guarded and guard <= 0.0: sound("powerdown", 1.52, -28.0)
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0: sound("coin", 0.72, shield_pickup_gain)
- # Simultaneous close calls share the note for the resulting streak.
- if running and dodge_pitch > 0.0:
-  sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)
- # Hits and shield saves take priority over routine movement feedback.
+ # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ # Simultaneous close calls share the note for the resulting streak.
+ if running and not contact_impact and dodge_pitch > 0.0:
+  sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)
  if grounded_slide_end and running and not contact_impact:
   sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
  if landing_speed > 0.0 and running and not contact_impact:

@@ -2553,13 +2553,14 @@ func _process(dt):
  # Let a pickup or clear take priority over the slide release.
  if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield:
   sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
- if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield:
+ var warn_shadow_now: bool = shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0
+ if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now:
   play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.
  if reached_jump_crest and running and not contact_impact and not equipped_shield and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts:
   sound("star", 1.75, -30.0)
  # Let the approaching shadow take priority over the expiring magnet.
- if shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0:
+ if warn_shadow_now:
   sound("powerdown", 0.68)
  elif magnet_expired and running and magnet_time <= 0.0:
   sound("powerdown", 0.8)

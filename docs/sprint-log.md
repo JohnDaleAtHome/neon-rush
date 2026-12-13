@@ -1427,3 +1427,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the pickup chime plays quietly when post-hit protection ends on the same frame, making room for the release cue.
 - Verdict: improved. tools/w26_c393_treat_guard.gd measured pickup at -8 dB before and -32 dB after, under an unchanged -28 dB release, with the same treat count and expired protection. Solo pickup, impact, chain and magnet expiry, and guard renewal still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:50 SGT.
+
+## Cycle 394 - prioritize the shadow over the magnet countdown (e99c523)
+- What: if the last-second magnet reminder and the first shadow warning fall on one frame, only the warning plays. The visual magnet timer still runs normally.
+- Verdict: improved. tools/w26_c394_magnet_warning_shadow.gd measured both 0.93x and 0.68x clips before versus just the 0.68x warning after, with unchanged 0.99 seconds left and danger flag. A separate last-second reminder, chain warning and magnet expiry still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:50 SGT.

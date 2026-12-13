@@ -1182,3 +1182,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if touching down also costs a heart, the damage clip plays without the routine touchdown clip.
 - Verdict: improved. tools/w26_c344_landing_hit.gd measured landing plus impact before and impact alone after, at the same zero height and velocity and two hearts. Solo landing and both speed-based volume levels were unchanged. Standalone probes emitted cleanup warnings.
 - Validation: 106/106 full native regression at 17:29 SGT (22/22/22/22/18), including jump buffer.
+
+## Cycle 345 - let a shield save cut through on touchdown (f21c88c)
+- What: when a shield absorbs a hit on the landing frame, the save plays without the quieter touchdown clip using the same sample.
+- Verdict: improved. tools/w26_c345_landing_save.gd measured two pitches from the same clip before and the single save after, with the same shield consumption, three hearts and 0.8 seconds of protection. Solo touchdown and the ordinary damaging hit still sounded the same. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:29 SGT.

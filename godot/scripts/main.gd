@@ -2564,7 +2564,7 @@ func _process(dt):
  # Let the approaching shadow take priority over the expiring magnet.
  if warn_shadow_now:
   sound("powerdown", 0.68)
- elif magnet_expired and running and magnet_time <= 0.0 and not guard_ended:
+ elif magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact:
   sound("powerdown", 0.8)
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)

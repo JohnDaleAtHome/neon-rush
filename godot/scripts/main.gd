@@ -2415,7 +2415,8 @@ func _process(dt):
      # Let the new magnet chime replace the plain pickup sound when possible.
      var activates_magnet: bool = chains_enabled and chain == 2 and magnet_time <= 0.0
      if not activates_magnet:
-      sound("coin", 1.28 if repeat_chain else 1.16 if height > 1.0 else 1.12 if one_more else 1.0)
+      var last_mission_mochi: bool = mode == "mission" and mission_phase == 0 and mission_cores == 5
+      sound("coin", 1.34 if last_mission_mochi else 1.28 if repeat_chain else 1.16 if height > 1.0 else 1.12 if one_more else 1.0)
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fd8ff"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "+50", Color("ffe9a8"))
     spawn_collect_spark(item.position)

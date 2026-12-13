@@ -1027,3 +1027,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the scripted Meadow bridge hop now uses the same speed-based landing mix as regular jumps, rather than the lightest touchdown note after a large hop.
 - Verdict: improved. tools/w26_c271_crossing_takeoff.gd measured the same 4.34 peak and grounded finish, with touchdown -21 dB instead of -25 dB and unchanged takeoff at -15 dB. The ordinary soft vs. firm landing probe still passed. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including campaign, jump buffer and Sea hazards. Last full native regression: 106/106 at 11:21 SGT.
+
+## Cycle 314 - clear the card sound before a fresh journey (015d157)
+- What: the New Journey button clears lingering card audio before the new run, matching the clean retry handoff.
+- Verdict: improved. tools/w26_c314_fresh_audio.gd measured bell plus whoosh before and only whoosh after starting a new journey from the first chapter's retry card. The card still rang, and the new run had three hearts, restored music and a fresh checkpoint. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including campaign, checkpoint bell and session. Last full native regression: 106/106 at 11:21 SGT.

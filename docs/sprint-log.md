@@ -1297,3 +1297,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the first shadow warning rings alone if it sounds at the height of a jump.
 - Verdict: improved. tools/w26_c367_shadow_crest.gd measured crest plus warning before versus only warning after, with the same jump height and danger flag. A normal crest, shield equip, ring clear and the slide-warning mix still passed.
 - Validation: 106/106 full native regression at 21:47 SGT (22/22/22/22/18).
+
+## Cycle 368 - keep the shadow warning distinct when protection ends (555bd90)
+- What: the first shadow warning takes priority over the post-hit protection release cue when both occur on one frame.
+- Verdict: improved. tools/w26_c368_guard_shadow.gd measured 1.52x plus 0.68x cues before versus only the 0.68x warning after. The same protection expiry, danger state and standalone release were preserved. Renewed protection and the magnet and crest warning mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:47 SGT.

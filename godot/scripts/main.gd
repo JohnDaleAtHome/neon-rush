@@ -2226,6 +2226,7 @@ func _process(dt):
  var hearts_before_contacts: int = hearts
  var guard_before_contacts: float = guard
  var dodge_pitch := 0.0
+ var clear_pitch := 0.0
  var treat_note: AudioStreamPlayer = null
  var shield_pickup_gain := 0.0
  for item in entities.duplicate():
@@ -2382,7 +2383,7 @@ func _process(dt):
    score += 20
    pickup_feedback = "+20 JUMP CLEAR"
    # The brighter chime distinguishes clearing a block from collecting a treat.
-   sound("coin", 1.08 if item.get_meta("guardian_aim",false) else 1.24) # Distinguish the aimed-bolt dodge.
+   clear_pitch = maxf(clear_pitch, 1.08 if item.get_meta("guardian_aim",false) else 1.24)
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("a8ffc9"))
    # W26 cycle 81: a small mint burst matches the juice of every other clear cue.
    spawn_burst(player.position + Vector3(0, 0.9, 0), Color("a8ffc9"), 6, 1.7, 2.0)
@@ -2408,7 +2409,7 @@ func _process(dt):
    score += 20
    pickup_feedback = "+20 RING CLEAR"
    # A bright cue confirms the ring jump without sounding like a pickup.
-   sound("coin", 1.42)
+   clear_pitch = 1.42
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("d5a8ff"))
    # W26 cycle 82: ring clears get the same burst juice as jump/limbo clears (c81).
    spawn_burst(player.position + Vector3(0, 1.2, 0), Color("d5a8ff"), 6, 1.7, 2.0)
@@ -2529,6 +2530,8 @@ func _process(dt):
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+ # One clear note per jump frame, with the brighter ring cue taking priority.
+ if clear_pitch > 0.0: sound("coin", clear_pitch)
  # Do not announce protection ending if another hit immediately renews it.
  if running and was_guarded and guard <= 0.0: sound("powerdown", 1.52, -28.0)
  # If the new shield was spent on this frame, the absorption owns the sound.

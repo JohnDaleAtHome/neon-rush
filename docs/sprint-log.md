@@ -1102,3 +1102,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: simultaneous near misses play one chime pitched for the resulting streak, rather than competing notes.
 - Verdict: improved. tools/w26_c328_dodge_pair.gd measured two notes before and the single higher streak note after, with the same +30 and streak of two. The separate-frame streak still sounded each time and reset correctly. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:18 SGT.
+
+## Cycle 329 - balance the near-miss and pickup mix (045af64)
+- What: a near miss that shares the frame with a treat now plays a softer note alongside the pickup instead of two full-level notes.
+- Verdict: improved. tools/w26_c329_dodge_pickup_mix.gd measured -8/-8 dB before and -8/-17 dB after, with unchanged pitches, one treat, +30 and the resulting streak of two. The dodge-only case still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:18 SGT.

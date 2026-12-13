@@ -2531,8 +2531,9 @@ func _process(dt):
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
  # Do not announce protection ending if another hit immediately renews it.
  var warn_shadow_now: bool = shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0
+ var equipped_shield: bool = running and shield and shield_pickup_gain == -8.0
  var guard_ended: bool = running and was_guarded and guard <= 0.0
- if guard_ended and not warn_shadow_now:
+ if guard_ended and not warn_shadow_now and not equipped_shield:
   sound("powerdown", 1.52, -28.0)
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0: sound("coin", 0.72, shield_pickup_gain)
@@ -2543,7 +2544,6 @@ func _process(dt):
  if cue_chain_loss:
   sound("powerdown", 1.0, -18.0)
  # A new shield or impact takes priority over treat and magnet audio.
- var equipped_shield: bool = running and shield and shield_pickup_gain == -8.0
  var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact
  var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact and not equipped_shield
  var reward_gain: float = -8.0

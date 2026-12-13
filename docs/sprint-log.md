@@ -1317,3 +1317,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a magnet running out on touchdown plays its expiry sound without the routine landing clip.
 - Verdict: improved. tools/w26_c371_expiry_landing.gd measured two clips before versus expiry alone after, with the same grounded height and expired timer. Solo landing and expiry, shadow warning, collision and landing-weight cases still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:47 SGT.
+
+## Cycle 372 - let the magnet expiry cue lead at slide end (17c3884)
+- What: a magnet expiring as a slide ends plays the expiry sound without the routine stand-up whoosh.
+- Verdict: improved. tools/w26_c372_expiry_slide.gd measured both clips before and only expiry after, with the same zero slide and magnet timers. Solo release and expiry, landing and the shadow warning still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:47 SGT.

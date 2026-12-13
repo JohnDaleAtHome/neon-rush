@@ -1052,3 +1052,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a quiet note sounds in the magnet's final second. While the magnet owns the timer bar, it takes priority over the chain reminder, matching the visual warning.
 - Verdict: improved. tools/w26_c318_magnet_warning.gd measured the shared warning frame playing a chain coin before and one magnet note at -25 dB after. The cue did not repeat and expiry sounded unchanged. The independent chain cue still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:23 SGT.
+
+## Cycle 319 - mark the end of a grounded slide (96cb56a)
+- What: a very quiet higher whoosh marks standing up after a slide, distinct from the deeper slide entry cue.
+- Verdict: improved. tools/w26_c319_slide_release.gd measured silence before and one -30 dB cue on the slide-end frame after, with no repeat and the same timer. The baseline standalone run emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:23 SGT.

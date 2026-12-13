@@ -1095,7 +1095,7 @@ func hurt(side := 0.0):
   pickup_feedback = "SHIELD SAVED YOU"
   pickup_feedback_time = 1.2
   # Distinguish the shield absorbing a hit from a pickup or lost heart.
-  sound("shield_absorb")
+  sound("shield_absorb", 1.28 if hearts == 1 else 1.0) # A brighter cue for a last-heart save.
   # W26 cycle 25: a save reads green, not hit-red - the red burst and red
   # flash below now fire only when the hit actually costs a heart / ends a
   # run.

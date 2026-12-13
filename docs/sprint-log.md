@@ -1537,3 +1537,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when protection ends on the magnet countdown frame, the release cue plays without the slightly louder countdown note.
 - Verdict: improved. tools/w26_c415_magnet_reminder_guard.gd measured release and countdown before versus only release after, with the same hearts, expired guard and 0.99 seconds of magnet time. Solo countdown, shield equip and magnet expiry overlap still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:54 SGT.
+
+## Cycle 416 - prioritize protection expiry over the chain reminder (eb91245)
+- What: if the chain countdown sounds on the same frame that post-hit protection ends, only the protection release plays.
+- Verdict: improved. tools/w26_c416_chain_reminder_guard.gd measured both clips before and only the release after, with the same zero guard and 0.99 seconds left on the chain. Solo reminder, magnet countdown and chain-expiry overlap probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:54 SGT.

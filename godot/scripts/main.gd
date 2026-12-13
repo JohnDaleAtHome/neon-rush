@@ -2193,7 +2193,7 @@ func _process(dt):
    var opened = fmod(boss_clock, 4.8) >= 2.4
    if opened and not last_open:
     boss_hits = 0
-    sound("shield_open")
+    sound("shield_open", 1.24 if boss_hp == 1 else 1.0) # One hit left to open the finale.
    elif not opened and last_open:
     sound("powerdown", 1.35) # The firing window has ended.
    last_open = opened

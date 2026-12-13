@@ -992,3 +992,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the shield opening sounds brighter when one more hit will start the finale. Other openings still use the usual cue.
 - Verdict: improved. tools/w26_c306_last_guardian_window.gd measured a 1.24x cue in the 1-HP case instead of the standard 1.0x. Regular pitch, one cue per window, shield state and HP were unchanged.
 - Validation: 6/6 targeted native suites including Guardian aim, feedback and HUD. Last full native regression: 106/106 at 10:18 SGT.
+
+## Cycle 307 - no false loss sound on a same-frame magnet handoff (324f104)
+- What: when a chain restores the magnet on its expiry frame, only the activation sounds. A magnet that expires without a replacement still plays its lower loss cue.
+- Verdict: improved. tools/w26_c307_magnet_reactivate.gd measured powerdown + piece before vs. piece only after on same-frame reactivation, with the same 3.0-second magnet and +25 bonus. Ordinary expiry and overlapping chain expiry cues stayed intact. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:18 SGT.

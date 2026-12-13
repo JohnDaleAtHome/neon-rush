@@ -1227,3 +1227,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: an obstacle-clear chime plays more softly when it shares a frame with a treat, as the close-call chime already does.
 - Verdict: improved. tools/w26_c353_treat_clear.gd measured two -8 dB clips before, versus -8 dB for the treat and -17 dB for the clear after. The treat and +20 still counted, and the double-clear and impact mixes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:36 SGT.
+
+## Cycle 354 - give new shields priority over treat sounds (25a4bb7)
+- What: the sound of equipping a new shield stands out if a treat is collected at the same time.
+- Verdict: improved. tools/w26_c354_treat_shield.gd measured two clips at -8 dB before versus shield at -8 dB and treat at -17 dB after, with the same collected count and active shield. Impact, dual-token, spare and shield-save probes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:36 SGT.

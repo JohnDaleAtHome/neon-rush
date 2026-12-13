@@ -1272,3 +1272,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a new shield gets the louder chime when equipping it and completing a near miss on the same frame.
 - Verdict: improved. tools/w26_c362_dodge_shield.gd measured two -8 dB clips before versus a -19 dB close-call note and an unchanged -8 dB shield note after. The +15, streak and equipped protection matched. Solo dodge, damage and treat mixes still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:45 SGT.
+
+## Cycle 363 - let the new shield chime lead as a slide ends (df5522f)
+- What: equipping a new shield as the runner stands up from a slide plays the equip sound without the slide-release whoosh.
+- Verdict: improved. tools/w26_c363_slide_shield.gd measured two clips before and only the shield chime after, at the same slide time and with the same hearts and protection. Equipping mid-slide, plain release, treat, Limbo, damage and save checks passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:45 SGT.

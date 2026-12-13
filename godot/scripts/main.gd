@@ -2557,7 +2557,11 @@ func _process(dt):
   sound("coin", clear_pitch, clear_gain)
  # Simultaneous close calls share the note for the resulting streak.
  if running and not contact_impact and dodge_pitch > 0.0:
-  var dodge_gain: float = -24.0 if cue_chain_loss else -19.0 if equipped_shield or warn_shadow_now or cue_magnet_expiry else -17.0 if treats_this_frame > 0 else -8.0
+  var dodge_gain: float = -8.0
+  if equipped_shield or warn_shadow_now or cue_magnet_expiry: dodge_gain = -19.0
+  elif guard_ended: dodge_gain = -32.0
+  elif cue_chain_loss: dodge_gain = -24.0
+  elif treats_this_frame > 0: dodge_gain = -17.0
   sound("coin", dodge_pitch, dodge_gain)
  # Let a pickup or clear take priority over the slide release.
  if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended:

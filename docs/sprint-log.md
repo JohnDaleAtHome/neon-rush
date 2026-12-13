@@ -1422,3 +1422,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a treat collected just as the old chain expires still chimes, but at a lower level so the timeout remains distinct.
 - Verdict: improved. tools/w26_c392_treat_chain_loss.gd measured the treat moving from -8 to -24 dB on the shared frame, with the timeout unchanged at -18 dB. One treat and a fresh one-treat chain matched. Solo pickups and the expiry, shield and loss cases passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:50 SGT.
+
+## Cycle 393 - keep protection release audible over a treat pickup (9530734)
+- What: the pickup chime plays quietly when post-hit protection ends on the same frame, making room for the release cue.
+- Verdict: improved. tools/w26_c393_treat_guard.gd measured pickup at -8 dB before and -32 dB after, under an unchanged -28 dB release, with the same treat count and expired protection. Solo pickup, impact, chain and magnet expiry, and guard renewal still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:50 SGT.

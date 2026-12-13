@@ -1097,3 +1097,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the shadow enters danger range as the magnet expires, the shadow warning plays alone. Safe expiry still sounds normally.
 - Verdict: improved. tools/w26_c327_shadow_magnet_mix.gd measured the two simultaneous clips at 0.80x and 0.68x before versus only the 0.68x warning after, with the same timer and warning state. Neighboring recovery and magnet-reactivation probes passed. Standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 at 14:18 SGT (27/27/27/25).
+
+## Cycle 328 - avoid overlapping near-miss notes (d9c8097)
+- What: simultaneous near misses play one chime pitched for the resulting streak, rather than competing notes.
+- Verdict: improved. tools/w26_c328_dodge_pair.gd measured two notes before and the single higher streak note after, with the same +30 and streak of two. The separate-frame streak still sounded each time and reset correctly. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:18 SGT.

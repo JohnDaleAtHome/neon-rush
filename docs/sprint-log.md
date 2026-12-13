@@ -1392,3 +1392,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a near-miss note softens if it shares a frame with the quiet missed-chain signal, so the chain timeout remains audible.
 - Verdict: improved. tools/w26_c386_dodge_chain_loss.gd measured the loss note unchanged at -18 dB and the close-call note moving from -8 to -24 dB only on the shared frame. The same +15, streak and chain reset were preserved. Solo loss and dodge, magnet expiry and treat mixes passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:50 SGT.
+
+## Cycle 387 - keep the missed-chain cue distinct from a ring clear (6bea340)
+- What: if a ring clear and a missed chain share one frame, the ring chime softens so the quiet loss cue can still be heard.
+- Verdict: improved. tools/w26_c387_clear_chain_loss.gd measured the clear at -8 dB before and -24 dB after, with loss unchanged at -18 dB. The +20, zero chain, standalone clear and adjacent impact and timer cases all matched. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:50 SGT.

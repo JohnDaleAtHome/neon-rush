@@ -2553,11 +2553,11 @@ func _process(dt):
  # Separate a clear from pickups and impacts in the same frame.
  if clear_pitch > 0.0:
   sound("coin", clear_pitch, -20.0 if contact_impact else -17.0 if warn_shadow_now or equipped_shield or treats_this_frame > 0 else -8.0)
+ var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact
  # Simultaneous close calls share the note for the resulting streak.
  if running and not contact_impact and dodge_pitch > 0.0:
-  sound("coin", dodge_pitch, -19.0 if equipped_shield or warn_shadow_now else -17.0 if treats_this_frame > 0 else -8.0)
+  sound("coin", dodge_pitch, -19.0 if equipped_shield or warn_shadow_now or cue_magnet_expiry else -17.0 if treats_this_frame > 0 else -8.0)
  # Let a pickup or clear take priority over the slide release.
- var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact
  if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended:
   sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
  if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended:

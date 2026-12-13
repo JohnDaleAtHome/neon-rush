@@ -1864,6 +1864,7 @@ func _process(dt):
   if feel_allowed(): magnet_fade_t = 0.4
  # W26 cycle 73: a 2/3 chain expiring earns a soft "SO CLOSE!" - the miss was
  # silent, and the hot-bar warning (c68) needs a beat when it goes unheeded.
+ var chain_loss_due: bool = chain_time <= 0 and chain == 2 and not magnet_expired
  if chain_time <= 0:
   if chain == 2:
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.4, 0), "SO CLOSE!", Color("d8ccff"))
@@ -1871,8 +1872,6 @@ func _process(dt):
    # miss teaches the window, so name it in text too (c172-c175 parity).
    pickup_feedback = "SO CLOSE! CHAIN LOST"
    pickup_feedback_time = 1.4
-   # If both windows expire together, the magnet cue already covers this beat.
-   if not magnet_expired: sound("powerdown", 1.0, -18.0) # A soft miss, not a danger cue.
   chain = 0
  if mode in ["easy", "normal", "hard"]:
   speed = minf(23 if mode == "easy" else 38 if mode == "hard" else 32, speed + dt * (0.2 if mode == "easy" else 0.42 if mode == "hard" else 0.35))
@@ -2541,6 +2540,9 @@ func _process(dt):
  if running and shield and shield_pickup_gain < 0.0: sound("coin", 0.72, shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ # Play the missed-chain note only after checking for more important feedback.
+ if chain_loss_due and not contact_impact and not warn_shadow_now:
+  sound("powerdown", 1.0, -18.0)
  # A new shield or impact takes priority over treat and magnet audio.
  var equipped_shield: bool = running and shield and shield_pickup_gain == -8.0
  var reward_gain: float = -20.0 if contact_impact else -17.0 if equipped_shield else -8.0

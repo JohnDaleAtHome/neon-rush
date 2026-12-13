@@ -1442,3 +1442,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: an impact takes priority over the magnet's last-second reminder on the same frame. The timer still counts down as before.
 - Verdict: improved. tools/w26_c396_reminder_impact.gd measured damage plus countdown before and only damage after, with unchanged heart cost and 0.99 seconds left. Standalone countdown, shadow overlap and magnet expiry still passed. Standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 02:51 SGT (22/22/22/22/18).
+
+## Cycle 397 - let the shield save lead over the chain reminder (80de1ef)
+- What: if a shield save falls on the same frame as the last-second chain reminder, only the save plays. The countdown continues.
+- Verdict: improved. tools/w26_c397_chain_reminder_save.gd measured save and reminder before, and just the save after, with the same shield consumption, three hearts and 0.99 seconds left. Solo countdown and the shadow and magnet overlaps still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:51 SGT.

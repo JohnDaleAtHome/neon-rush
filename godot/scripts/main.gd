@@ -2524,7 +2524,8 @@ func _process(dt):
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
  # Simultaneous close calls share the note for the resulting streak.
- if running and dodge_pitch > 0.0: sound("coin", dodge_pitch)
+ if running and dodge_pitch > 0.0:
+  sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)
  # A pickup or hazard clear already confirms the jump more clearly.
  if reached_jump_crest and running and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts: sound("star", 1.75, -30.0)
  # Let the approaching shadow take priority over the expiring magnet.

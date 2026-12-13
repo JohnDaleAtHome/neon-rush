@@ -1142,3 +1142,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a hit immediately renews post-hit protection, the old guard-release sound no longer competes with the impact.
 - Verdict: improved. tools/w26_c336_guard_refresh.gd measured release plus impact before versus impact alone after, with the same 1.2-second guard and two hearts. A true release still sounds exactly once and muted play stayed silent. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:26 SGT.
+
+## Cycle 337 - distinguish standing up from jumping out of a slide (78acf30)
+- What: a slide ending on the jump's takeoff frame no longer plays the grounded stand-up cue. A slide ending on the ground still has its quiet release sound.
+- Verdict: improved. tools/w26_c337_slide_jump.gd measured one false stand-up clip before and none after the jump input; the ordinary grounded release probe still measured exactly one cue with the same timer. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including jump buffer. Last full native regression: 106/106 at 15:26 SGT.

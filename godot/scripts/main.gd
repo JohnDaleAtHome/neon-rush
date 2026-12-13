@@ -1924,8 +1924,6 @@ func _process(dt):
  var frame_start_slide: float = slide_time
  var was_guarded: bool = guard > 0.0
  guard = maxf(0, guard - dt)
- # A quiet release marks the end of the brief post-hit protection.
- if was_guarded and guard <= 0.0: sound("powerdown", 1.52, -28.0)
  # W26 cycle 45: the bunny flickers while the guard window protects it.
  if feel_allowed():
   player.visible = guard <= 0 or int(elapsed * 9.0) % 2 == 0
@@ -2525,6 +2523,8 @@ func _process(dt):
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+ # Do not announce protection ending if another hit immediately renews it.
+ if running and was_guarded and guard <= 0.0: sound("powerdown", 1.52, -28.0)
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0: sound("coin", 0.72, shield_pickup_gain)
  # Simultaneous close calls share the note for the resulting streak.

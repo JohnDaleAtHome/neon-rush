@@ -1507,3 +1507,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a shield equips on the last-second chain reminder frame, the equip sound plays without a competing pitch from the same clip.
 - Verdict: improved. tools/w26_c409_chain_reminder_equip.gd measured two notes before and just the equip note after, with the same protection, hearts and 0.99 seconds of chain time. Standalone reminder, shield save and spare pickup cases passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:52 SGT.
+
+## Cycle 410 - give a new shield priority over the magnet reminder (4d974b6)
+- What: when a new shield equips on the last-second magnet reminder frame, only the equip sound plays.
+- Verdict: improved. tools/w26_c410_magnet_reminder_equip.gd measured both clips before and just the equip clip after, with unchanged protection, hearts and 0.99 seconds remaining. Solo magnet reminder, chain reminder and shield save still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:52 SGT.

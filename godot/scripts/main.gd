@@ -2008,8 +2008,7 @@ func _process(dt):
   velocity = 0
   if jump_buffer > 0: input_action(0)
  player.position.y = height
- if slide_ended and height == 0.0 and velocity <= 0.0:
-  sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
+ var grounded_slide_end: bool = slide_ended and height == 0.0 and velocity <= 0.0
  if guard > 0 and guard_bubble == null and is_instance_valid(player):
   guard_bubble = MeshInstance3D.new()
   var gmesh = SphereMesh.new()
@@ -2537,8 +2536,10 @@ func _process(dt):
  # Simultaneous close calls share the note for the resulting streak.
  if running and dodge_pitch > 0.0:
   sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)
- # Hits and shield saves take priority over routine jump feedback.
+ # Hits and shield saves take priority over routine movement feedback.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ if grounded_slide_end and running and not contact_impact:
+  sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
  if landing_speed > 0.0 and running and not contact_impact:
   play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.

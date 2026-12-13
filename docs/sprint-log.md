@@ -932,3 +932,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: reaching Chang'e's lantern gives it a soft bell, distinct from finding the Moon Dew vial and from the checkpoint bell.
 - Verdict: improved. tools/w26_c294_lantern.gd measured the lantern cue changing from the shared 0.75x star to a 1.52x bell. The Meadow cue, choices, pending chapter advance and silence of the music on the card were unchanged. Baseline standalone probe emitted cleanup warnings.
 - Validation: 6/6 targeted native suites, including campaign and checkpoint bell. Last full native regression: 106/106 at 08:17 SGT.
+
+## Cycle 295 - brighten the firefly rescue cue (a6bd6d5)
+- What: choosing to free the firefly has a bright, soft chime instead of the standard crossing sound.
+- Verdict: improved. tools/w26_c295_firefly_release.gd measured the rescue cue at 1.50x instead of the shared 1.0x. The Silver Lantern crossing stayed at 1.0x; both cases entered their crossing with music playing. The candidate standalone probe emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:17 SGT.

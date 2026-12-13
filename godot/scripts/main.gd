@@ -3165,7 +3165,7 @@ func update_unlock(dt: float):
   footprints.clear()
   record_story_attempt("level complete")
   pieces.append(PIECES[level])
-  sound("piece")
+  sound("piece", 1.26 if pieces.size() == PIECES.size() else 1.0) # All bridge pieces found.
   spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffaa00"), 14, 3.2, 3.6)
   if feel_allowed(): shake = 0.2
   level += 1

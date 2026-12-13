@@ -1377,3 +1377,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the shadow warning arrives on the same frame as an obstacle clear, the reward chime makes room for the warning.
 - Verdict: improved. tools/w26_c383_clear_shadow.gd measured two clips at -8 dB before versus the clear at -17 dB and the warning unchanged after. The +20 and danger state matched; separate clears and the near-miss, shield and damage mixes passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:50 SGT on Dec 13.
+
+## Cycle 384 - keep magnet expiry distinct from a close call (63e3033)
+- What: the near-miss chime plays more quietly if the magnet runs out on the same frame, so the expiry cue remains clear.
+- Verdict: improved. tools/w26_c384_dodge_expiry.gd measured two clips at -8 dB before versus a -19 dB near-miss note and unchanged expiry after. The +15, streak, and zero magnet time matched. Solo dodge, treat and shadow mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 00:50 SGT (22/22/22/22/18).

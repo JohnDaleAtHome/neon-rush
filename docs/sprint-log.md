@@ -1177,3 +1177,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a hit that costs a heart on the jump-crest frame plays its damage feedback without a competing crest note.
 - Verdict: improved. tools/w26_c343_crest_damage.gd measured hit plus crest before and hit alone after with the same height and hearts. Solo crest, pickup and scored ring-clear probes passed. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:24 SGT.
+
+## Cycle 344 - give a landing collision the clearest impact sound (12027e3)
+- What: if touching down also costs a heart, the damage clip plays without the routine touchdown clip.
+- Verdict: improved. tools/w26_c344_landing_hit.gd measured landing plus impact before and impact alone after, at the same zero height and velocity and two hearts. Solo landing and both speed-based volume levels were unchanged. Standalone probes emitted cleanup warnings.
+- Validation: 106/106 full native regression at 17:29 SGT (22/22/22/22/18), including jump buffer.

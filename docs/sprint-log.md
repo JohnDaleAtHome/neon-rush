@@ -1337,3 +1337,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the post-hit protection and two-treat chain end together, the protection release plays without another pitch of the same power-down clip.
 - Verdict: improved. tools/w26_c375_guard_chain.gd measured 1.52x and 1.00x before versus the 1.52x release alone after. The chain and protection timers still cleared, and solo chain loss, impact and magnet expiry cases passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:50 SGT.
+
+## Cycle 376 - let the missed-chain cue lead on touchdown (04a4fd8)
+- What: when the two-treat chain expires on a landing frame, the quiet loss sound is no longer layered with the routine touchdown clip.
+- Verdict: improved. tools/w26_c376_chain_landing.gd measured both clips before and only the chain cue after, with grounded height and the expired chain unchanged. Solo landing and loss, the protection overlap and magnet expiry still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:50 SGT.

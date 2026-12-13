@@ -997,3 +997,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a chain restores the magnet on its expiry frame, only the activation sounds. A magnet that expires without a replacement still plays its lower loss cue.
 - Verdict: improved. tools/w26_c307_magnet_reactivate.gd measured powerdown + piece before vs. piece only after on same-frame reactivation, with the same 3.0-second magnet and +25 bonus. Ordinary expiry and overlapping chain expiry cues stayed intact. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:18 SGT.
+
+## Cycle 308 - prioritize the Guardian bolt warning in the mix (53396bd)
+- What: the shield closure is quieter so the simultaneous aimed-bolt warning has room to be heard. Both cues still play.
+- Verdict: improved. tools/w26_c308_guardian_warning_mix.gd measured two -8 dB cues at closure before, and the closure at -19 dB vs. warning at -8 dB after. The opening cue and shield state were unchanged. Both standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:18 SGT.

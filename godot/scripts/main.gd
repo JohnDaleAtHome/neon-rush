@@ -2550,8 +2550,8 @@ func _process(dt):
  # Simultaneous close calls share the note for the resulting streak.
  if running and not contact_impact and dodge_pitch > 0.0:
   sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)
- # A clear chime already confirms the slide when the arch passes.
- if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0:
+ # Let a pickup or clear take priority over the slide release.
+ if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0:
   sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
  if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield:
   play_landing_cue(landing_speed)

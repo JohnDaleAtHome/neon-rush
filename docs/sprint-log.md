@@ -1517,3 +1517,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a new shield takes over on the frame post-hit protection ends, the equip cue sounds without the old protection release.
 - Verdict: improved. tools/w26_c411_guard_release_equip.gd measured release and equip before versus equip alone after, with the same hearts, zero guard timer and new shield. Solo expiry, guard renewal and nearby ring and magnet reminder mixes passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:52 SGT.
+
+## Cycle 412 - keep the shield equip chime clear as the magnet ends (b6b50cf)
+- What: when a shield equips just as the magnet expires, the equip sound takes priority. The magnet still expires normally.
+- Verdict: improved. tools/w26_c412_magnet_expiry_equip.gd measured two -8 dB clips before and just the equip clip after, with unchanged hearts, new shield and zero magnet time. Solo expiry, last-second reminder, renewal and shadow warning cases passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:52 SGT.

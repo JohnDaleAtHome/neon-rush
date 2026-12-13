@@ -1242,3 +1242,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the magnet chain and a shield both activate on one frame, the magnet chime makes room for the equip sound.
 - Verdict: improved. tools/w26_c356_magnet_shield.gd measured two -8 dB notes before versus -17 dB for the magnet and unchanged -8 dB for the shield after. Collection, +25, protection and three seconds of magnet time matched. The solo magnet, damage overlap and plain-treat shield mix still passed. Standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 19:39 SGT (22/22/22/22/18).
+
+## Cycle 357 - let a clear chime mark a slide through the arch (1724206)
+- What: when a slide ends as its arch clear is confirmed, the Limbo chime plays without the redundant stand-up whoosh.
+- Verdict: improved. tools/w26_c357_limbo_release.gd measured the chime plus whoosh before and the chime alone after, with the same hearts and slide timing. A plain release and a clear during the slide were unchanged. Impact and standalone Limbo probes also passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:39 SGT.

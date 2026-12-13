@@ -1047,3 +1047,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a quiet bright note marks the last second to complete a two-treat chain, matching the existing bar warning without requiring the player to watch it.
 - Verdict: improved. tools/w26_c317_chain_warning.gd measured one -26 dB cue where the two-treat chain enters its last second. No repeat within that second, no cue on a single treat, and the same lost-chain sound and reset at zero. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:23 SGT.
+
+## Cycle 318 - match audible warnings to the active timer (82e27a8)
+- What: a quiet note sounds in the magnet's final second. While the magnet owns the timer bar, it takes priority over the chain reminder, matching the visual warning.
+- Verdict: improved. tools/w26_c318_magnet_warning.gd measured the shared warning frame playing a chain coin before and one magnet note at -25 dB after. The cue did not repeat and expiry sounded unchanged. The independent chain cue still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:23 SGT.

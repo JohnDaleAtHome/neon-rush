@@ -957,3 +957,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: accepting the story choice quickly clears the card's discovery sound rather than playing it over the crossing cue.
 - Verdict: improved. tools/w26_c299_crossing_overlap.gd measured both chimes after acceptance before versus only the crossing chime after. Both played the discovery cue on the card and began the crossing with music. The music probe verified resume from 12.10s to 12.29s rather than restarting. Some standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:17 SGT.
+
+## Cycle 300 - prevent stacked foot shuffles on rapid lane changes (e5b69fa)
+- What: rapidly changing lanes lets one foot-shuffle clip finish before sounding another. Input and lane movement do not wait for the clip.
+- Verdict: improved. tools/w26_c300_lane_burst.gd measured four overlapping shuffles before and one after the same four accepted moves. Final lane matched, and the next move after the clip finished sounded again. The grounded/edge/aerial/mute probe still passed. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:17 SGT.

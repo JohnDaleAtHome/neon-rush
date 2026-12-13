@@ -16,9 +16,9 @@ func run():
   g.update_unlock(1.0 / 60.0)
   highest = maxf(highest, g.height)
  var clips: Array[String] = []
- for p in g.audio_players: clips.append(p.stream.resource_path.get_file())
+ for p in g.audio_players: clips.append(p.stream.resource_path.get_file() + ":" + str(roundi(p.volume_db)))
  print("CROSSING HOP: peak=", highest, " landed=", g.height == 0, " cues=", clips)
- var passed: bool = highest > 1.0 and g.height == 0 and clips == ["jump.wav", "shield_absorb.wav"]
+ var passed: bool = highest > 1.0 and g.height == 0 and clips == ["jump.wav:-15", "shield_absorb.wav:-21"]
  g.stop_audio()
  g.queue_free()
  await process_frame

@@ -1022,3 +1022,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: faster descents sound a little firmer on contact, while light landings keep their quiet cue. An immediate buffered rebound still uses only its takeoff sound.
 - Verdict: improved. tools/w26_c312_landing_weight.gd measured both cases at -25 dB before, and -25 dB for the soft landing vs. -21 dB for the firm landing after. Both stopped at the same height and velocity; mute and rebound probes still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including jump buffer. Last full native regression: 106/106 at 11:21 SGT.
+
+## Cycle 313 - give the Meadow bridge hop a firmer touchdown (b2b5fc7)
+- What: the scripted Meadow bridge hop now uses the same speed-based landing mix as regular jumps, rather than the lightest touchdown note after a large hop.
+- Verdict: improved. tools/w26_c271_crossing_takeoff.gd measured the same 4.34 peak and grounded finish, with touchdown -21 dB instead of -25 dB and unchanged takeoff at -15 dB. The ordinary soft vs. firm landing probe still passed. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including campaign, jump buffer and Sea hazards. Last full native regression: 106/106 at 11:21 SGT.

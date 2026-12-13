@@ -3119,7 +3119,10 @@ func update_unlock(dt: float):
   velocity = 13
   sound("jump", 1.1, -15.0)
  if not playable_sea_exit():
+  var was_rising: bool = velocity > 0.0
   velocity -= 19 * dt
+  if level == 0 and was_rising and velocity <= 0.0 and height > 0.3:
+   sound("star", 1.75, -30.0) # The scripted hop shares the ordinary jump crest cue.
   var feet_were_off_track: bool = height > 0.0
   height = maxf(0, height + velocity * dt)
   if feet_were_off_track and height == 0: play_landing_cue(-velocity)

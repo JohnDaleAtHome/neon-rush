@@ -1402,3 +1402,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a near-miss chime plays more quietly when protection expires, so the release cue still tells the player they are vulnerable.
 - Verdict: improved. tools/w26_c388_dodge_guard.gd measured the close call at -8 dB before and -32 dB after under an unchanged -28 dB release. The +15, streak and expired protection matched. Solo dodges and shadow, chain, magnet and treat mixes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:50 SGT.
+
+## Cycle 389 - keep protection expiry audible during a ring clear (d4a4b8f)
+- What: a ring-clear chime plays more softly if post-hit protection ends on the same frame.
+- Verdict: improved. tools/w26_c389_clear_guard.gd measured clear gain dropping from -8 dB to -32 dB under the unchanged -28 dB release, with the same +20 and expired protection. Isolated clears and chain, shadow and impact mixes still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:50 SGT.

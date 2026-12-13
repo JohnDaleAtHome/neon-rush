@@ -1302,3 +1302,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the first shadow warning takes priority over the post-hit protection release cue when both occur on one frame.
 - Verdict: improved. tools/w26_c368_guard_shadow.gd measured 1.52x plus 0.68x cues before versus only the 0.68x warning after. The same protection expiry, danger state and standalone release were preserved. Renewed protection and the magnet and crest warning mixes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:47 SGT.
+
+## Cycle 369 - prioritize the protection release when two timers end (2bb95a3)
+- What: if the magnet and post-hit protection expire on the same frame, the protection release sounds without a second pitch from the same sample.
+- Verdict: improved. tools/w26_c369_guard_magnet.gd measured 1.52x and 0.80x power-down cues before versus the single 1.52x protection cue after. Both timers still reached zero. Separate expiries, shadow priority and renewed protection still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:47 SGT.

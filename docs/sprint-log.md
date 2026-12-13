@@ -1382,3 +1382,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the near-miss chime plays more quietly if the magnet runs out on the same frame, so the expiry cue remains clear.
 - Verdict: improved. tools/w26_c384_dodge_expiry.gd measured two clips at -8 dB before versus a -19 dB near-miss note and unchanged expiry after. The +15, streak, and zero magnet time matched. Solo dodge, treat and shadow mixes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 00:50 SGT (22/22/22/22/18).
+
+## Cycle 385 - keep magnet expiry distinct from a ring clear (83213db)
+- What: the ring-clear chime plays more quietly when the magnet runs out on the same frame.
+- Verdict: improved. tools/w26_c385_clear_expiry.gd measured two -8 dB clips before and the clear at -17 dB with expiry unchanged after. The +20 and expired magnet matched. Solo clear and the shadow, dodge and impact mixes still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:50 SGT.

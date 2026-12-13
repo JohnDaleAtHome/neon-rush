@@ -1387,3 +1387,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the ring-clear chime plays more quietly when the magnet runs out on the same frame.
 - Verdict: improved. tools/w26_c385_clear_expiry.gd measured two -8 dB clips before and the clear at -17 dB with expiry unchanged after. The +20 and expired magnet matched. Solo clear and the shadow, dodge and impact mixes still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:50 SGT.
+
+## Cycle 386 - separate the missed-chain and close-call notes (01614c1)
+- What: a near-miss note softens if it shares a frame with the quiet missed-chain signal, so the chain timeout remains audible.
+- Verdict: improved. tools/w26_c386_dodge_chain_loss.gd measured the loss note unchanged at -18 dB and the close-call note moving from -8 to -24 dB only on the shared frame. The same +15, streak and chain reset were preserved. Solo loss and dodge, magnet expiry and treat mixes passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:50 SGT.

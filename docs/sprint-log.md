@@ -1407,3 +1407,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a ring-clear chime plays more softly if post-hit protection ends on the same frame.
 - Verdict: improved. tools/w26_c389_clear_guard.gd measured clear gain dropping from -8 dB to -32 dB under the unchanged -28 dB release, with the same +20 and expired protection. Isolated clears and chain, shadow and impact mixes still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:50 SGT.
+
+## Cycle 390 - let the shadow warning stand out when a magnet starts (40a69b4)
+- What: if a pickup activates a magnet but leaves the shadow in warning range, the reward sound plays beneath the warning. A pickup that moves the shadow out of danger still plays the relief beat.
+- Verdict: improved. tools/w26_c390_magnet_shadow.gd measured both clips at -8 dB before, and the magnet at -17 dB with the warning unchanged after. The +25, treat, duration and danger flag all matched. Relief, damage and shield mixes still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 01:50 SGT (22/22/22/22/18).

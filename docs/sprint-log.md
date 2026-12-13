@@ -987,3 +987,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when crossing the personal distance tape also unlocks gold, the unlock chime plays on its own. A tape crossed separately still gets its bright cue.
 - Verdict: improved. tools/w26_c305_gold_tape.gd measured a 1.0x and 1.33x star playing together before, and one 1.0x star after, with the gold state and cleared tape unchanged. The separate tape and score-best overlap probes still passed. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:18 SGT.
+
+## Cycle 306 - mark the open window with one hit left (d0f580d)
+- What: the shield opening sounds brighter when one more hit will start the finale. Other openings still use the usual cue.
+- Verdict: improved. tools/w26_c306_last_guardian_window.gd measured a 1.24x cue in the 1-HP case instead of the standard 1.0x. Regular pitch, one cue per window, shield state and HP were unchanged.
+- Validation: 6/6 targeted native suites including Guardian aim, feedback and HUD. Last full native regression: 106/106 at 10:18 SGT.

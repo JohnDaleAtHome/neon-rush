@@ -962,3 +962,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: rapidly changing lanes lets one foot-shuffle clip finish before sounding another. Input and lane movement do not wait for the clip.
 - Verdict: improved. tools/w26_c300_lane_burst.gd measured four overlapping shuffles before and one after the same four accepted moves. Final lane matched, and the next move after the clip finished sounded again. The grounded/edge/aerial/mute probe still passed. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:17 SGT.
+
+## Cycle 301 - distinguish a last-heart shield save (00b4fee)
+- What: when a shield saves Mochi on the last heart, the absorption cue is brighter than on a routine shield save.
+- Verdict: improved. tools/w26_c301_last_heart_save.gd measured 1.28x after versus the standard 1.0x before on the last heart, with 1.0x still used for the normal save. Heart totals, shield consumption, running state and feedback were unchanged. The standalone baseline emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:17 SGT.

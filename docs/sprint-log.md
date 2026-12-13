@@ -1007,3 +1007,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: player shots during a closed shield sound quieter so attack warnings take priority. Shots fired during the open shield keep their normal cue.
 - Verdict: improved. tools/w26_c309_closed_fire.gd measured the closed-window shot at -15 dB after versus -8 dB before, open-window shots still at -8 dB, and the same pitch, two projectiles across the two shots, and 0.3-second cooldown. Both standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:18 SGT.
+
+## Cycle 310 - separate the last-heart warning from the impact (51f87cc)
+- What: the last-heart tone is quieter than the impact it accompanies, instead of two full-level clips on the same hit.
+- Verdict: improved. tools/w26_c310_last_heart_mix.gd checked -8 dB impact plus -17 dB warning, unchanged ordinary/defeat impact and mute, and the expected heart and run state. Standalone probe emitted cleanup warnings.
+- Validation: full native regression 106/106 at 11:21 SGT. The first batch was interrupted at 26 passes and resumed on the same candidate before the remaining batches.

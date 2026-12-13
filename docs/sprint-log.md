@@ -1092,3 +1092,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: early speed increases use quieter cues than the speed cap, so the highest speed has its own emphasis without raising the maximum sound level.
 - Verdict: improved. tools/w26_c326_ramp_mix.gd measured -14, -11 and -8 dB instead of -8 dB at all three steps. The pitch sequence and top-speed volume in all three modes were unchanged. Candidate standalone run emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including the difficulty matrix. Last full native regression: 106/106 at 13:24 SGT.
+
+## Cycle 327 - keep the shadow warning clear of magnet expiry (dd6d7d7)
+- What: when the shadow enters danger range as the magnet expires, the shadow warning plays alone. Safe expiry still sounds normally.
+- Verdict: improved. tools/w26_c327_shadow_magnet_mix.gd measured the two simultaneous clips at 0.80x and 0.68x before versus only the 0.68x warning after, with the same timer and warning state. Neighboring recovery and magnet-reactivation probes passed. Standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 at 14:18 SGT (27/27/27/25).

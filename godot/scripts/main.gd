@@ -2226,6 +2226,7 @@ func _process(dt):
    if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):update_eclipse_rings(dt)
  var jump_bonus_before_contacts: int = jump_bonus
  var dodge_pitch := 0.0
+ var shield_pickup_sounded := false
  for item in entities.duplicate():
   if not running: break
   var kind: String = item.get_meta("kind")
@@ -2516,7 +2517,9 @@ func _process(dt):
     var already_shielded = shield
     shield = true
     # A spare shield keeps the shield tone, but it should not sound like new protection.
-    sound("coin", 0.72, -20.0 if already_shielded else -8.0)
+    if not shield_pickup_sounded or not already_shielded:
+     sound("coin", 0.72, -20.0 if already_shielded else -8.0)
+    shield_pickup_sounded = true
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fffc8"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "SHIELD HELD" if already_shielded else "SHIELD UP", Color("b8ffd0"))
     entities.erase(item); item.queue_free()

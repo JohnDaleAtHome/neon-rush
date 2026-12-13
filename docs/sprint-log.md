@@ -1107,3 +1107,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a near miss that shares the frame with a treat now plays a softer note alongside the pickup instead of two full-level notes.
 - Verdict: improved. tools/w26_c329_dodge_pickup_mix.gd measured -8/-8 dB before and -8/-17 dB after, with unchanged pitches, one treat, +30 and the resulting streak of two. The dodge-only case still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:18 SGT.
+
+## Cycle 330 - distinguish the final hit by sound (11c199c)
+- What: a final hit in Chase or Mission plays a deeper impact, while a surviving hit and the Story checkpoint bell keep their own sounds.
+- Verdict: improved. tools/w26_c330_fatal_impact.gd measured a 0.82x fatal impact after instead of 1.0x, with the same end state, surviving impact, Story bell and mute behavior. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:18 SGT.

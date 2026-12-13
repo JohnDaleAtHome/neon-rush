@@ -1062,3 +1062,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: jumping the Guardian's aimed bolt plays a lower clear cue than jumping a standard block, and is distinct from the higher eclipse ring cue.
 - Verdict: improved. tools/w26_c320_bolt_clear.gd measured 1.08x for the aimed bolt after vs. 1.24x before, and an unchanged 1.24x block cue. Both still earned +20 once and preserved all hearts. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including jump buffering, Guardian aim and shadow bolt. Last full native regression: 106/106 at 12:23 SGT.
+
+## Cycle 321 - avoid chime overlap at the partial distance goal (3d73c25)
+- What: crossing the 250m leg without enough treats no longer adds a second chime if the personal record already sounds on that frame.
+- Verdict: improved. tools/w26_c321_distance_overlap.gd measured 0.84x plus 1.33x before versus only 1.33x for the shared distance-record case after. Unshared 250m progress and a complete gold unlock retained their separate cues. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:23 SGT.

@@ -1437,3 +1437,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the first shadow warning plays alone if it shares a frame with the last-second chain countdown. The countdown note also waits until contact handling can confirm the chain is still about to expire.
 - Verdict: improved. tools/w26_c395_chain_warning_shadow.gd measured a 1.62x chain note and 0.68x warning before versus the warning alone after, at the same remaining chain time and shadow state. Isolated chain and magnet reminders still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:50 SGT.
+
+## Cycle 396 - let impact feedback lead over the magnet reminder (61388d2)
+- What: an impact takes priority over the magnet's last-second reminder on the same frame. The timer still counts down as before.
+- Verdict: improved. tools/w26_c396_reminder_impact.gd measured damage plus countdown before and only damage after, with unchanged heart cost and 0.99 seconds left. Standalone countdown, shadow overlap and magnet expiry still passed. Standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 02:51 SGT (22/22/22/22/18).

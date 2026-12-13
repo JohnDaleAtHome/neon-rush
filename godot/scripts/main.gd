@@ -856,6 +856,7 @@ func on_action():
   toggle_pause()
   return
  if pending_advance:
+  stop_audio() # Clear the card sound without changing the saved music position.
   begin_unlock()
   return
  # An immediate retry should not carry the result cue into the new run.

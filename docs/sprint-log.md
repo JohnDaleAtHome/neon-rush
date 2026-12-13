@@ -1322,3 +1322,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a magnet expiring as a slide ends plays the expiry sound without the routine stand-up whoosh.
 - Verdict: improved. tools/w26_c372_expiry_slide.gd measured both clips before and only expiry after, with the same zero slide and magnet timers. Solo release and expiry, landing and the shadow warning still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:47 SGT.
+
+## Cycle 373 - keep magnet expiry audible at the jump crest (e25730d)
+- What: a magnet expiring at the top of a jump plays its expiry sound without the routine crest chime.
+- Verdict: improved. tools/w26_c373_expiry_crest.gd measured two clips before and only expiry after, with the same crest height and zero magnet time. A solo crest, the slide and landing cases and the shadow warning still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 22:50 SGT (22/22/22/22/18).

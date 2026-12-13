@@ -3045,6 +3045,7 @@ func begin_unlock():
   # The Tide Pearl calms the storm, so its crossing starts on a gentler note.
   if playable_sea_exit(): sound("star", 0.74, -13.0)
   elif level == 2: sound("star", 1.5, -12.0) # Freeing the firefly rings brighter.
+  elif level == 4: sound("piece", 1.07, -12.0) # The key opens the Palace route.
   else: sound("star")
   spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 16, 3.0, 3.6)
  panel.hide()

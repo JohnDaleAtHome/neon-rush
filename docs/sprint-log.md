@@ -1477,3 +1477,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the last-second chain reminder plays without the ordinary crest chime if both land on the same frame.
 - Verdict: improved. tools/w26_c403_chain_reminder_crest.gd measured two clips before and only the chain reminder after, at the same crest height and 0.99 seconds remaining. Solo crest and the landing and magnet reminder cases still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:51 SGT.
+
+## Cycle 404 - keep the magnet reminder audible over a near miss (285e596)
+- What: a close-call chime softens if it shares the frame with the magnet's last-second reminder.
+- Verdict: improved. tools/w26_c404_dodge_magnet_reminder.gd measured the near miss changing from -8 dB to -30 dB with the reminder unchanged at -25 dB. The +15, streak and 0.99 seconds left matched. Solo dodge, expiry, shadow and crest mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:51 SGT.

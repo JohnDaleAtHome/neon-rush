@@ -2539,7 +2539,8 @@ func _process(dt):
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
  # A new shield or impact takes priority over treat and magnet audio.
- var reward_gain: float = -20.0 if contact_impact else -17.0 if running and shield and shield_pickup_gain == -8.0 else -8.0
+ var equipped_shield: bool = running and shield and shield_pickup_gain == -8.0
+ var reward_gain: float = -20.0 if contact_impact else -17.0 if equipped_shield else -8.0
  if reward_gain < -8.0:
   if is_instance_valid(magnet_note): magnet_note.volume_db = reward_gain
   if is_instance_valid(treat_note): treat_note.volume_db = reward_gain
@@ -2552,10 +2553,10 @@ func _process(dt):
  # A clear chime already confirms the slide when the arch passes.
  if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0:
   sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
- if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and shield_pickup_gain != -8.0:
+ if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield:
   play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.
- if reached_jump_crest and running and not contact_impact and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts:
+ if reached_jump_crest and running and not contact_impact and not equipped_shield and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts:
   sound("star", 1.75, -30.0)
  # Let the approaching shadow take priority over the expiring magnet.
  if shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0:

@@ -2228,6 +2228,7 @@ func _process(dt):
  var dodge_pitch := 0.0
  var clear_pitch := 0.0
  var treat_note: AudioStreamPlayer = null
+ var magnet_note: AudioStreamPlayer = null
  var shield_pickup_gain := 0.0
  for item in entities.duplicate():
   if not running: break
@@ -2500,6 +2501,7 @@ func _process(dt):
        magnet_time = 3
        # Distinguish starting the magnet from an ordinary treat pickup.
        sound("piece")
+       if options.sound: magnet_note = audio_players.back()
        # W26 cycle 24: name the reward - the cyan aura ring appears with no
        # explanation otherwise.
        if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "MAGNET!", Color("9fe8ff"))
@@ -2536,6 +2538,7 @@ func _process(dt):
  if running and shield and shield_pickup_gain < 0.0: sound("coin", 0.72, shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ if contact_impact and is_instance_valid(magnet_note): magnet_note.volume_db = -20.0
  if is_instance_valid(treat_note):
   if contact_impact: treat_note.volume_db = -20.0
   elif running and shield and shield_pickup_gain == -8.0: treat_note.volume_db = -17.0

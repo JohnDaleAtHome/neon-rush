@@ -1552,3 +1552,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the tenth treat completes the treat part of the gold goal, its ordinary pickup sound plays more softly under the milestone chime.
 - Verdict: improved. tools/w26_c418_tenth_treat.gd measured pickup gain moving from -8 dB to -18 dB with the milestone unchanged at -8 dB. The same ten treats and goal flag were recorded; an ordinary treat remained at -8 dB. The standalone probe emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:54 SGT.
+
+## Cycle 419 - keep the shadow warning clear over the tenth-treat chime (0688814)
+- What: when the tenth treat still leaves the shadow in danger range, both treat notes make room for the warning.
+- Verdict: improved. tools/w26_c419_treat_goal_shadow.gd measured the milestone dropping from -8 dB to -17 dB, with warning unchanged at -8 dB and the pickup staying at -18 dB rather than being raised to -17 dB. Count and danger matched. Solo milestone and immediate shadow relief still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:54 SGT.

@@ -2575,7 +2575,7 @@ func _process(dt):
  var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact
  if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended and not cue_magnet_warning and not cue_chain_warning:
   sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
- if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended and not cue_magnet_warning:
+ if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended and not cue_magnet_warning and not cue_chain_warning:
   play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.
  if reached_jump_crest and running and not contact_impact and not equipped_shield and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended and not cue_magnet_warning:

@@ -1816,7 +1816,8 @@ func _process(dt):
   # the day's payoff was the only silent beat. Chime at every motion setting.
   var replaying_today: bool = prev_daily == daily_date()
   sound("star", 0.87 if replaying_today else 1.19 if extends_streak else 1.0, -14.0 if replaying_today else -8.0)
- if not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]:
+ var gold_just_unlocked: bool = not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]
+ if gold_just_unlocked:
   run_goal = true
   gold_unlocked = true
   options.gold = true
@@ -1950,7 +1951,7 @@ func _process(dt):
    best_tape = null
    best_tape_dist = -1
    # A solo distance record has a bright finish note; shared marks chime once.
-   if not best_just_announced and not big_distance_mark: sound("star", 1.33)
+   if not best_just_announced and not big_distance_mark and not gold_just_unlocked: sound("star", 1.33)
    # W26 cycle 175: crossing your best distance announced itself only in a
    # feel-gated pop - text parity for reduced-motion players (c172/c174).
    pickup_feedback = "BEST DISTANCE!"

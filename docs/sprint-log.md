@@ -1157,3 +1157,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the sixth Meadow dew has a bright pickup cue before the discovery card appears, so filling the vial stands apart from gathering ordinary dew.
 - Verdict: improved. tools/w26_c339_last_dew.gd measured 1.31x for the sixth drop after versus 1.0x before. The fifth stayed at 1.0x, and the dew count, advance state and discovery card cue matched. Candidate standalone run emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:24 SGT.
+
+## Cycle 340 - mark the full bridge-piece set (588c0f6)
+- What: earning the last bridge piece has a brighter reward note than the individual pieces before it.
+- Verdict: improved. tools/w26_c340_final_bridge_piece.gd measured both notes at 1.0x before and only the fifth piece changing to 1.26x after. Piece counts, the two chapter advances and music playback matched. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:24 SGT.

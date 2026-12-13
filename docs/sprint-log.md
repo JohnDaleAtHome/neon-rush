@@ -1197,3 +1197,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a slide ends on an impact frame, the hit or shield save plays without the unrelated stand-up whoosh.
 - Verdict: improved. tools/w26_c347_slide_impact.gd measured two cues before and one after for both hit and save, with the same slide time, hearts and shield state. A normal stand-up and a jump out of the slide still passed their existing checks. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:29 SGT.
+
+## Cycle 348 - keep hit feedback distinct from close-call chimes (3b8eed7)
+- What: a close call on an impact frame no longer mixes a reward chime over the hit or shield save. Points still count.
+- Verdict: improved. tools/w26_c348_dodge_hit.gd measured hit plus close-call chime before and just the hit after, with the same +15, heart cost and streak reset. Isolated close calls, double close calls and the pickup-mix case still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:29 SGT.

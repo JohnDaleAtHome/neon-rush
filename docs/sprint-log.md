@@ -937,3 +937,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: choosing to free the firefly has a bright, soft chime instead of the standard crossing sound.
 - Verdict: improved. tools/w26_c295_firefly_release.gd measured the rescue cue at 1.50x instead of the shared 1.0x. The Silver Lantern crossing stayed at 1.0x; both cases entered their crossing with music playing. The candidate standalone probe emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:17 SGT.
+
+## Cycle 296 - clear the result cue when retrying (f42170f)
+- What: pressing the main action to start a new attempt clears any lingering result audio. Pausing, resuming and starting a story crossing keep their existing paths.
+- Verdict: improved. tools/w26_c296_retry_audio.gd measured bell + whoosh on the retry before and only the whoosh after. The card still rang the bell, retry restored three hearts, and music started normally. Candidate standalone run emitted cleanup warnings.
+- Validation: 6/6 targeted native suites, including checkpoint bell, campaign, session and music. Last full native regression: 106/106 at 08:17 SGT.

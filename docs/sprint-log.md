@@ -1252,3 +1252,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a treat is collected at touchdown, the pickup chime sounds without the routine landing clip.
 - Verdict: improved. tools/w26_c358_landing_treat.gd measured a pickup plus touchdown before versus pickup alone after, with the same treat count, hearts and grounded state. Solo landings and collision and shield-save cases still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:39 SGT.
+
+## Cycle 359 - let a new shield announce itself on touchdown (7e8245e)
+- What: equipping a shield at touchdown plays the shield chime without the routine landing clip. An extra shield while already protected does not suppress the landing cue.
+- Verdict: improved. tools/w26_c359_landing_shield.gd measured two clips before and just the equip chime after, with the same hearts, active shield and grounded state. Treat, save, impact, solo landing and spare-shield probes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:39 SGT.

@@ -773,6 +773,7 @@ func on_fresh_pressed():
  pieces = []
  pending_advance = false
  save_checkpoint()
+ stop_audio() # A new journey starts without the previous card sound.
  start_level()
 
 func request_discard(destination: String):

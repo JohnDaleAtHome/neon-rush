@@ -624,7 +624,11 @@ func input_action(code: int):
   var prev = lane
   lane = clampi(lane + code, 0, 2)
   if lane != prev:
-   if height < 0.05 and slide_time <= 0.0: sound("whoosh", 1.15, -28.0)
+   if height < 0.05 and slide_time <= 0.0 and options.sound:
+    # Rapid lane taps share one foot shuffle until it finishes.
+    if not audio_players.any(func(clip): return clip.has_meta("lane_shuffle")):
+     sound("whoosh", 1.15, -28.0)
+     audio_players.back().set_meta("lane_shuffle", true)
    if feel_allowed(): lane_lean = -float(code)
  elif code == 0:
   if height <= 0.01:

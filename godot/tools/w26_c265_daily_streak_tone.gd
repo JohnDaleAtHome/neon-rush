@@ -23,7 +23,7 @@ func run():
  var continued = clear(g, g.date_days_ago(1), 1)
  var replay = clear(g, g.daily_date(), 2)
  print("DAILY CUE: first=", first, " continued=", continued, " replay=", replay)
- var passed: bool = first == [[100],1,false] and continued == [[119],2,false] and replay == [[100],2,false]
+ var passed: bool = first == [[100],1,false] and continued == [[119],2,false] and replay == [[87],2,false]
  g.stop_audio()
  g.queue_free()
  await process_frame

@@ -972,3 +972,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: an almost-complete treat chain timing out is a quiet miss rather than a full-level danger-like sound.
 - Verdict: improved. tools/w26_c302_chain_audio.gd measured the chain cue reduced from -8 dB to -18 dB, with the same reset and text. A single-treat timeout remains silent; the magnet expiry overlap probe still found a single cue. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:17 SGT.
+
+## Cycle 303 - separate Daily replay and first-clear sounds (5b05d02)
+- What: reaching the goal on a same-day replay has a softer, lower note instead of the first-clear cue. The first clear and streak extension keep their notes.
+- Verdict: improved. tools/w26_c265_daily_streak_tone.gd measured a same-day replay at 0.87x after instead of 1.0x, with first clear 1.0x and streak extension 1.19x unchanged. Streak totals and ended state matched. Both standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including Daily Ritual. Last full native regression: 106/106 at 09:17 SGT.

@@ -1998,7 +1998,7 @@ func _process(dt):
  var feet_were_off_track: bool = height > 0.0
  height = maxf(0, height + velocity * dt)
  # When a buffered jump fires on contact, let its takeoff own the sound.
- if feet_were_off_track and height == 0 and jump_buffer <= 0.0: play_landing_cue(-velocity)
+ var landing_speed: float = -velocity if feet_were_off_track and height == 0 and jump_buffer <= 0.0 else 0.0
  if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); spawn_land_ring(player.position); squash_t = 0.18; squash_amp = -0.14
  var reached_jump_crest: bool = not apex_done and velocity <= 0 and height > 0.3
  if reached_jump_crest:
@@ -2536,6 +2536,9 @@ func _process(dt):
  # Simultaneous close calls share the note for the resulting streak.
  if running and dodge_pitch > 0.0:
   sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)
+ # A collision impact takes priority over a routine touchdown.
+ if landing_speed > 0.0 and running and hearts == hearts_before_contacts:
+  play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.
  if reached_jump_crest and running and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts and hearts == hearts_before_contacts:
   sound("star", 1.75, -30.0)

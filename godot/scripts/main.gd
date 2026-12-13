@@ -2225,6 +2225,7 @@ func _process(dt):
     else:update_guardian_aim(dt)
    if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):update_eclipse_rings(dt)
  var jump_bonus_before_contacts: int = jump_bonus
+ var dodge_pitch := 0.0
  for item in entities.duplicate():
   if not running: break
   var kind: String = item.get_meta("kind")
@@ -2367,7 +2368,7 @@ func _process(dt):
      # W26 cycle 202: the +15 near-miss was the only reward beat with no
      # chime - every pickup, shield and save chimes. Sound the dodge too.
      # A deeper starting note separates a close dodge from a collected treat.
-     sound("coin", 0.76 + 0.12 * mini(near_miss_streak - 1, 3))
+     dodge_pitch = 0.76 + 0.12 * mini(near_miss_streak - 1, 3)
      pickup_feedback = "+15 NEAR MISS" if near_miss_streak < 2 else "+15 NEAR MISS x%d" % near_miss_streak
      if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+15", Color("9fd8ff")); spawn_whoosh(signf(item.position.x - player.position.x))
      pickup_feedback_time = 0.9
@@ -2522,6 +2523,8 @@ func _process(dt):
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+ # Simultaneous close calls share the note for the resulting streak.
+ if running and dodge_pitch > 0.0: sound("coin", dodge_pitch)
  # A pickup or hazard clear already confirms the jump more clearly.
  if reached_jump_crest and running and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts: sound("star", 1.75, -30.0)
  # Let the approaching shadow take priority over the expiring magnet.

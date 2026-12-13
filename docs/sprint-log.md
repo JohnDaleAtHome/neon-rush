@@ -1457,3 +1457,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the last-second magnet note falls on the landing frame, the ordinary touchdown sound makes room for it.
 - Verdict: improved. tools/w26_c399_reminder_landing.gd measured both clips before and only the countdown after, with the same landing height and 0.99 seconds of magnet time. Solo landing and warning, landing weight, slide and impact overlaps still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:51 SGT.
+
+## Cycle 400 - keep the magnet countdown distinct at the jump crest (3e943c0)
+- What: the last-second magnet countdown sounds on its own if it falls at the jump crest, instead of overlapping a second pitch of the same clip.
+- Verdict: improved. tools/w26_c400_reminder_crest.gd measured 1.75x and 0.93x clips before versus only the 0.93x countdown after, with unchanged crest height and 0.99 seconds remaining. Solo crest and landing, chain and impact mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:51 SGT.

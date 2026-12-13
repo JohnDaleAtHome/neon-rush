@@ -1167,3 +1167,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: collecting three treats on a frame brightens the existing pickup note when one is queued, instead of adding any overlapping clip.
 - Verdict: improved. tools/w26_c341_shower_note.gd measured one 1.40x cue after versus one 1.0x cue before, with the same three treats, +25 bonus and shower callout. The next pickup and the standalone magnet cues still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:24 SGT.
+
+## Cycle 342 - no ground shuffle during takeoff (a3f6740)
+- What: changing lanes right after triggering a jump no longer plays the ground shuffle while the character is already rising.
+- Verdict: improved. tools/w26_c342_lane_takeoff.gd measured takeoff plus shuffle before and only takeoff after, with the same lane and launch velocity. The grounded, edge, aerial, mute and rapid-input probes still passed. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:24 SGT.

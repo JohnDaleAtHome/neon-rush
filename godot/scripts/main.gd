@@ -875,7 +875,7 @@ func apply_music():
  var path = WORLD_MUSIC[world_index]
  if music_player.stream==null or music_player.stream.resource_path!=path:
   var was_playing=music_player.playing
-  music_player.stream=load(path)
+  music_player.stream=load_music_loop(path)
   saved_music_position = 0.0
   # A fresh world can start from a silent menu or retry card.
   music_fade_t = 1.0 if options.sound else 0.0
@@ -3548,12 +3548,17 @@ func restore_selected_mode():
 
 func setup_audio():
  music_player = AudioStreamPlayer.new()
- music_player.stream = load("res://assets/music.wav")
+ music_player.stream = load_music_loop("res://assets/music.wav")
  music_player.volume_db = -16
  add_child(music_player)
- music_player.finished.connect(func():
-  if options.sound and running and not paused: music_player.play()
- )
+
+func load_music_loop(path: String) -> AudioStreamWAV:
+ # Let the mixer wrap at the existing WAV seam instead of waiting for a frame callback.
+ var track: AudioStreamWAV = load(path)
+ track.loop_begin = 0
+ track.loop_end = roundi(track.get_length() * track.mix_rate)
+ track.loop_mode = AudioStreamWAV.LOOP_FORWARD
+ return track
 
 func toggle_sound():
  options.sound = not options.sound

@@ -1986,7 +1986,7 @@ func _process(dt):
  var feet_were_off_track: bool = height > 0.0
  height = maxf(0, height + velocity * dt)
  # When a buffered jump fires on contact, let its takeoff own the sound.
- if feet_were_off_track and height == 0 and jump_buffer <= 0.0: play_landing_cue()
+ if feet_were_off_track and height == 0 and jump_buffer <= 0.0: play_landing_cue(-velocity)
  if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); spawn_land_ring(player.position); squash_t = 0.18; squash_amp = -0.14
  if feel_allowed() and not apex_done and velocity <= 0 and height > 0.3:
   apex_done = true
@@ -3552,8 +3552,10 @@ func sound(kind: String, pitch: float = 1.0, volume_db: float = -8.0):
  p.finished.connect(func(): audio_players.erase(p); p.queue_free())
  p.play()
 
-func play_landing_cue():
- sound("shield_absorb", 1.6, -25.0)
+func play_landing_cue(downward_speed: float = 0.0):
+ # Keep a light touch quiet and give a faster landing slightly more weight.
+ var weight := clampf((downward_speed - 4.0) / 5.0, 0.0, 1.0)
+ sound("shield_absorb", 1.6, lerpf(-25.0, -21.0, weight))
 
 func stop_audio():
  if music_player: music_player.stop()

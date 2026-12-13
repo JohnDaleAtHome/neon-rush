@@ -1855,8 +1855,7 @@ func _process(dt):
  var magnet_expired: bool = magnet_was > 0 and magnet_time <= 0
  # Give the audible warning to the same timer as the bar.
  var magnet_warning_due: bool = magnet_was >= 1.0 and magnet_time < 1.0 and magnet_time > 0.0
- if not magnet_warning_due and magnet_time <= 0.0 and chain == 2 and chain_time_before >= 1.0 and chain_time < 1.0 and chain_time > 0.0:
-  sound("coin", 1.62, -26.0)
+ var chain_warning_due: bool = magnet_time <= 0.0 and chain == 2 and chain_time_before >= 1.0 and chain_time < 1.0 and chain_time > 0.0
  if magnet_expired:
   pickup_feedback = "MAGNET FADED"
   pickup_feedback_time = 0.9
@@ -2586,6 +2585,8 @@ func _process(dt):
   sound("powerdown", 0.8)
  elif running and magnet_warning_due:
   sound("star", 0.93, -25.0)
+ elif running and chain_warning_due and chain == 2 and chain_time < 1.0:
+  sound("coin", 1.62, -26.0)
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)
  update_hud()

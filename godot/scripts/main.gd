@@ -2537,11 +2537,12 @@ func _process(dt):
  # Simultaneous close calls share the note for the resulting streak.
  if running and dodge_pitch > 0.0:
   sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)
- # A hit or shield save takes priority over a routine touchdown.
- if landing_speed > 0.0 and running and hearts == hearts_before_contacts and guard <= guard_before_contacts:
+ # Hits and shield saves take priority over routine jump feedback.
+ var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ if landing_speed > 0.0 and running and not contact_impact:
   play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.
- if reached_jump_crest and running and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts and hearts == hearts_before_contacts:
+ if reached_jump_crest and running and not contact_impact and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts:
   sound("star", 1.75, -30.0)
  # Let the approaching shadow take priority over the expiring magnet.
  if shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0:

@@ -1432,3 +1432,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the last-second magnet reminder and the first shadow warning fall on one frame, only the warning plays. The visual magnet timer still runs normally.
 - Verdict: improved. tools/w26_c394_magnet_warning_shadow.gd measured both 0.93x and 0.68x clips before versus just the 0.68x warning after, with unchanged 0.99 seconds left and danger flag. A separate last-second reminder, chain warning and magnet expiry still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:50 SGT.
+
+## Cycle 395 - prioritize the shadow over the chain countdown (5938292)
+- What: the first shadow warning plays alone if it shares a frame with the last-second chain countdown. The countdown note also waits until contact handling can confirm the chain is still about to expire.
+- Verdict: improved. tools/w26_c395_chain_warning_shadow.gd measured a 1.62x chain note and 0.68x warning before versus the warning alone after, at the same remaining chain time and shadow state. Isolated chain and magnet reminders still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:50 SGT.

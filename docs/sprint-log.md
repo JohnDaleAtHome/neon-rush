@@ -912,3 +912,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the aimed bolt releases with a higher whoosh than the low eclipse ring, giving the two jump hazards more distinct sounds.
 - Verdict: improved. tools/w26_c290_bolt_release.gd measured a rise from 1.0x to 1.25x for the release only. The original warning and single bolt in the locked lane were unchanged. Both standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites, including Guardian aim and shadow bolt. Last full native regression: 106/106 at 07:17 SGT.
+
+## Cycle 291 - keep simultaneous star catches from spiking the mix (10691bc)
+- What: when several starlight catches land on one frame, the lead note plays normally and the other notes form a quieter chord. A catch on its own stays at its old level.
+- Verdict: improved. tools/w26_c291_star_chord.gd measured three simultaneous notes at -8 dB before versus -8/-17/-17 dB after. The pitches and four catches including the next solo note matched. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:17 SGT.

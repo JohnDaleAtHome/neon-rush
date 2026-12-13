@@ -1582,3 +1582,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a last-second magnet reminder coincides with the tenth treat, the milestone chime softens so the reminder stays distinct.
 - Verdict: improved. tools/w26_c424_treat_goal_magnet_reminder.gd measured the milestone moving from -8 dB to -30 dB under the unchanged -25 dB reminder, with ten treats and 0.99 seconds of magnet time unchanged. Solo milestone, chain timeout and ordinary pickup mixes passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:55 SGT.
+
+## Cycle 425 - keep protection release audible on the tenth treat (3fa25eb)
+- What: the tenth-treat milestone makes room for the release cue if post-hit protection ends on the same frame.
+- Verdict: improved. tools/w26_c425_treat_goal_guard.gd measured the milestone moving from -8 to -32 dB under an unchanged -28 dB release. Ten treats and the expired protection matched. Solo milestone, magnet reminder and ordinary pickup tests passed. Standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 07:56 SGT (22/22/22/22/18).

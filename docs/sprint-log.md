@@ -1117,3 +1117,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the fatal impact in Daily and the three standard endless modes now matches the heavier last-heart cue in Chase and Mission.
 - Verdict: improved. tools/w26_c331_defeat_consistency.gd measured the normal-mode defeat cue at 0.82x after, matching Chase and Mission, instead of 1.0x. The correct hazard advice, stopped run and silent mute case were unchanged. Candidate standalone run emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including Daily Ritual. Last full native regression: 106/106 at 14:18 SGT.
+
+## Cycle 332 - a lower defeat cue when the shadow catches up (0a9d4ca)
+- What: the shadow catching you in Chase has a lower ending sound than a fatal collision. The Story checkpoint bell stays as it was.
+- Verdict: improved. tools/w26_c332_shadow_defeat.gd measured 1.0x before and 0.65x after for the Chase catch, with unchanged result text, mute behavior and Story bell. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:18 SGT.

@@ -1057,3 +1057,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a very quiet higher whoosh marks standing up after a slide, distinct from the deeper slide entry cue.
 - Verdict: improved. tools/w26_c319_slide_release.gd measured silence before and one -30 dB cue on the slide-end frame after, with no repeat and the same timer. The baseline standalone run emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:23 SGT.
+
+## Cycle 320 - identify the aimed-bolt clear by sound (031a861)
+- What: jumping the Guardian's aimed bolt plays a lower clear cue than jumping a standard block, and is distinct from the higher eclipse ring cue.
+- Verdict: improved. tools/w26_c320_bolt_clear.gd measured 1.08x for the aimed bolt after vs. 1.24x before, and an unchanged 1.24x block cue. Both still earned +20 once and preserved all hearts. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including jump buffering, Guardian aim and shadow bolt. Last full native regression: 106/106 at 12:23 SGT.

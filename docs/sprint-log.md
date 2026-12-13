@@ -1357,3 +1357,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when post-hit protection ends as the runner lands, the protection release sounds alone.
 - Verdict: improved. tools/w26_c379_guard_landing.gd measured release plus touchdown before and release alone after, with unchanged landing and guard state. Solo cues, chain expiry, shield save and landing weight passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:50 SGT.
+
+## Cycle 380 - hear protection expire cleanly as a slide ends (b9cba3c)
+- What: the sound of post-hit protection expiring plays without the stand-up whoosh when a slide ends on the same frame.
+- Verdict: improved. tools/w26_c380_guard_slide.gd measured both clips before and only the protection cue after, with both timers at zero as before. Solo release, solo protection expiry, touchdown and the missed-chain overlap still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:50 SGT on Dec 13.

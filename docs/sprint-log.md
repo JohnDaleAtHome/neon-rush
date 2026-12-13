@@ -1042,3 +1042,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the Meadow bridge hop uses the same quiet crest note as normal jumps, in between its takeoff and touchdown.
 - Verdict: improved. tools/w26_c316_crossing_crest.gd measured two cues before versus takeoff, one -30 dB crest, and touchdown after, at the same 4.34 peak and grounded finish. Both standalone runs emitted cleanup warnings. Dropped a different candidate whose evidence required a manually staged unattached airborne state.
 - Validation: full native regression 106/106 at 12:23 SGT (27/27/27/25) on the crossing change.
+
+## Cycle 317 - audible final-second chain reminder (51473df)
+- What: a quiet bright note marks the last second to complete a two-treat chain, matching the existing bar warning without requiring the player to watch it.
+- Verdict: improved. tools/w26_c317_chain_warning.gd measured one -26 dB cue where the two-treat chain enters its last second. No repeat within that second, no cue on a single treat, and the same lost-chain sound and reset at zero. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:23 SGT.

@@ -1342,3 +1342,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the two-treat chain expires on a landing frame, the quiet loss sound is no longer layered with the routine touchdown clip.
 - Verdict: improved. tools/w26_c376_chain_landing.gd measured both clips before and only the chain cue after, with grounded height and the expired chain unchanged. Solo landing and loss, the protection overlap and magnet expiry still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:50 SGT.
+
+## Cycle 377 - keep the missed-chain cue clear as a slide ends (3e41ce2)
+- What: if the two-treat chain expires as a slide ends, the quiet loss note plays without the stand-up whoosh.
+- Verdict: improved. tools/w26_c377_chain_slide.gd measured the two clips before and just the chain note after, with unchanged chain and slide timers. Solo release and chain loss, landing and magnet expiry still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:50 SGT.

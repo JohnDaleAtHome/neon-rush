@@ -1447,3 +1447,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a shield save falls on the same frame as the last-second chain reminder, only the save plays. The countdown continues.
 - Verdict: improved. tools/w26_c397_chain_reminder_save.gd measured save and reminder before, and just the save after, with the same shield consumption, three hearts and 0.99 seconds left. Solo countdown and the shadow and magnet overlaps still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:51 SGT.
+
+## Cycle 398 - keep the magnet countdown clear at slide end (ffe4645)
+- What: the last-second magnet reminder plays without the stand-up whoosh if it falls on the slide-end frame.
+- Verdict: improved. tools/w26_c398_reminder_slide.gd measured both clips before and only the reminder after, with unchanged slide time and 0.99 seconds left on the magnet. Solo release, standalone countdown, guard release and damage overlap still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:51 SGT.

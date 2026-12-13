@@ -1172,3 +1172,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: changing lanes right after triggering a jump no longer plays the ground shuffle while the character is already rising.
 - Verdict: improved. tools/w26_c342_lane_takeoff.gd measured takeoff plus shuffle before and only takeoff after, with the same lane and launch velocity. The grounded, edge, aerial, mute and rapid-input probes still passed. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:24 SGT.
+
+## Cycle 343 - let the hit sound lead at the jump crest (1454e97)
+- What: a hit that costs a heart on the jump-crest frame plays its damage feedback without a competing crest note.
+- Verdict: improved. tools/w26_c343_crest_damage.gd measured hit plus crest before and hit alone after with the same height and hearts. Solo crest, pickup and scored ring-clear probes passed. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:24 SGT.

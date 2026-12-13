@@ -1562,3 +1562,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the tenth-treat milestone chime softens if a hit or shield save happens on the same frame, as the ordinary pickup sound already does.
 - Verdict: improved. tools/w26_c420_treat_goal_impact.gd measured the milestone falling from -8 dB to -20 dB only on the shared frame, with the hit unchanged at -8 dB. Heart cost and ten treats matched. Solo milestone, shadow warning and full gold cues continued to pass. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 06:55 SGT (22/22/22/22/18).
+
+## Cycle 421 - give new shields priority over the tenth-treat chime (5f284ea)
+- What: when the tenth treat and a new shield are collected in one frame, the milestone chime makes room for the equip note.
+- Verdict: improved. tools/w26_c421_treat_goal_shield.gd measured the milestone at -17 dB instead of -8 dB and the equip unchanged at -8 dB. The tenth treat and shield still counted. Solo milestone and the impact and shadow cases passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:55 SGT.

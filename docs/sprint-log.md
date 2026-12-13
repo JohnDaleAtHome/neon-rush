@@ -1557,3 +1557,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the tenth treat still leaves the shadow in danger range, both treat notes make room for the warning.
 - Verdict: improved. tools/w26_c419_treat_goal_shadow.gd measured the milestone dropping from -8 dB to -17 dB, with warning unchanged at -8 dB and the pickup staying at -18 dB rather than being raised to -17 dB. Count and danger matched. Solo milestone and immediate shadow relief still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:54 SGT.
+
+## Cycle 420 - keep impact feedback clear on the tenth treat (10e6918)
+- What: the tenth-treat milestone chime softens if a hit or shield save happens on the same frame, as the ordinary pickup sound already does.
+- Verdict: improved. tools/w26_c420_treat_goal_impact.gd measured the milestone falling from -8 dB to -20 dB only on the shared frame, with the hit unchanged at -8 dB. Heart cost and ten treats matched. Solo milestone, shadow warning and full gold cues continued to pass. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 06:55 SGT (22/22/22/22/18).

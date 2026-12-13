@@ -1567,3 +1567,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the tenth treat and a new shield are collected in one frame, the milestone chime makes room for the equip note.
 - Verdict: improved. tools/w26_c421_treat_goal_shield.gd measured the milestone at -17 dB instead of -8 dB and the equip unchanged at -8 dB. The tenth treat and shield still counted. Solo milestone and the impact and shadow cases passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:55 SGT.
+
+## Cycle 422 - keep magnet expiry clear over the tenth-treat chime (8c4626e)
+- What: if the magnet expires as the tenth treat is collected, the milestone chime softens under the expiry cue.
+- Verdict: improved. tools/w26_c422_treat_goal_expiry.gd measured the milestone moving from -8 dB to -17 dB while expiry stayed at -8 dB. The tenth treat, reward flag and zero magnet time matched. Solo milestone, shield and shadow overlaps, and magnet renewal still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:55 SGT.

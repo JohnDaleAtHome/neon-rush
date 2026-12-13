@@ -2225,6 +2225,7 @@ func _process(dt):
    if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):update_eclipse_rings(dt)
  var jump_bonus_before_contacts: int = jump_bonus
  var dodge_pitch := 0.0
+ var treat_note: AudioStreamPlayer = null
  var shield_pickup_gain := 0.0
  for item in entities.duplicate():
   if not running: break
@@ -2445,6 +2446,7 @@ func _process(dt):
       var last_mission_mochi: bool = mode == "mission" and mission_phase == 0 and mission_cores == 5
       var vial_filled: bool = mode == "story" and level == 0 and dew == 6
       sound("coin", 1.34 if last_mission_mochi else 1.31 if vial_filled else 1.28 if repeat_chain else 1.16 if height > 1.0 else 1.12 if one_more else 1.0)
+      if options.sound: treat_note = audio_players.back()
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fd8ff"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "+50", Color("ffe9a8"))
     spawn_collect_spark(item.position)
@@ -2452,6 +2454,7 @@ func _process(dt):
     # W26 cycle 101: a magnet-pulled burst of treats reads as separate +50
     # pops; name the shower when three land in the same frame.
     if treats_this_frame == 3:
+     if is_instance_valid(treat_note): treat_note.pitch_scale = 1.4
      pickup_feedback = "TREAT SHOWER!"
      pickup_feedback_time = 1.2
     if height > 1.0 and feel_allowed():

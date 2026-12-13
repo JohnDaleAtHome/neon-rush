@@ -1497,3 +1497,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the ring-clear sound plays more softly when the last-second chain reminder falls on the same frame.
 - Verdict: improved. tools/w26_c407_clear_chain_reminder.gd measured the clear moving from -8 dB to -30 dB, with the countdown unchanged at -26 dB. The same +20 and 0.99 seconds remaining were measured. Solo clear, magnet reminder, near miss and missed-chain overlap cases passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:51 SGT.
+
+## Cycle 408 - keep the magnet countdown audible over a pickup (89f242a)
+- What: the treat note makes room for the last-second magnet reminder when both occur on one frame.
+- Verdict: improved. tools/w26_c408_treat_magnet_reminder.gd measured the treat changing from -8 dB to -30 dB under an unchanged -25 dB reminder, with the same treat count and 0.99 seconds left. Solo treats, expiry, release and clear mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 04:52 SGT (22/22/22/22/18).

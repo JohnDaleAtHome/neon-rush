@@ -1547,3 +1547,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the last-second magnet reminder makes room if a two-treat chain times out on that frame, so the timeout and the still-active magnet are not signaled with competing sounds.
 - Verdict: improved. tools/w26_c417_magnet_reminder_chain_loss.gd measured two clips before versus just the chain loss after, with 0.99 seconds of magnet time and a zero chain count in both. Solo countdown, chain loss and simultaneous expiry still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:54 SGT.
+
+## Cycle 418 - let the tenth-treat milestone chime stand out (2489706)
+- What: when the tenth treat completes the treat part of the gold goal, its ordinary pickup sound plays more softly under the milestone chime.
+- Verdict: improved. tools/w26_c418_tenth_treat.gd measured pickup gain moving from -8 dB to -18 dB with the milestone unchanged at -8 dB. The same ten treats and goal flag were recorded; an ordinary treat remained at -8 dB. The standalone probe emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:54 SGT.

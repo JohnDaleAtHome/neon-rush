@@ -1202,3 +1202,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a close call on an impact frame no longer mixes a reward chime over the hit or shield save. Points still count.
 - Verdict: improved. tools/w26_c348_dodge_hit.gd measured hit plus close-call chime before and just the hit after, with the same +15, heart cost and streak reset. Isolated close calls, double close calls and the pickup-mix case still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:29 SGT.
+
+## Cycle 349 - play one clear chime for simultaneous jump rewards (2563a58)
+- What: multiple jump rewards on one frame share a chime, with a ring clear taking priority over an ordinary block or bolt clear. Each still awards its points.
+- Verdict: improved. tools/w26_c349_double_clear.gd measured two overlaps before and one 1.42x ring note after in both entity orders, with the same +40 bonus. Single block and ring tones and ring/crest mixing still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:29 SGT.

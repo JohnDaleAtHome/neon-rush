@@ -1352,3 +1352,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a two-treat chain expires at jump crest, the quiet loss tone plays without an overlapping crest chime.
 - Verdict: improved. tools/w26_c378_chain_crest.gd measured both clips before and only the chain loss after, with the same crest height and zero chain count. Solo crest and nearby magnet, shadow and slide overlap probes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 23:50 SGT (22/22/22/22/18).
+
+## Cycle 379 - let protection expiry sound clearly on touchdown (00e50d5)
+- What: when post-hit protection ends as the runner lands, the protection release sounds alone.
+- Verdict: improved. tools/w26_c379_guard_landing.gd measured release plus touchdown before and release alone after, with unchanged landing and guard state. Solo cues, chain expiry, shield save and landing weight passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:50 SGT.

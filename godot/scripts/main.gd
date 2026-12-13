@@ -2551,9 +2551,9 @@ func _process(dt):
  if running and not contact_impact and dodge_pitch > 0.0:
   sound("coin", dodge_pitch, -19.0 if equipped_shield else -17.0 if treats_this_frame > 0 else -8.0)
  # Let a pickup or clear take priority over the slide release.
- if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield:
-  sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
  var warn_shadow_now: bool = shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0
+ if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now:
+  sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
  if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now:
   play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.

@@ -1521,6 +1521,10 @@ func _update_camera_framing() -> void:
  base_fov = portrait_fov(vp.x / maxf(vp.y, 1.0))
  camera.fov = base_fov
 func update_feel(dt: float):
+ # Music fades should finish even when motion effects are disabled.
+ if music_fade_t > 0.0:
+  music_fade_t = maxf(0.0, music_fade_t - dt)
+  if is_instance_valid(music_player): music_player.volume_db = -16.0 - 24.0 * music_fade_t
  # W26 cycle 219: subtle speed FOV - the view widens ~5.5% from cruise to
  # top speed, selling the ramp without touching gameplay numbers. Reduced
  # motion / light mode keep the static frame.
@@ -1576,9 +1580,6 @@ func update_feel(dt: float):
   camera.position = FEEL_CAMERA_BASE + Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * shake * 0.35
  elif camera.position != FEEL_CAMERA_BASE:
   camera.position = FEEL_CAMERA_BASE
- if music_fade_t > 0.0:
-  music_fade_t = maxf(0.0, music_fade_t - dt)
-  if is_instance_valid(music_player): music_player.volume_db = -16.0 - 24.0 * music_fade_t
  if hurt_flash_t > 0.0:
   hurt_flash_t = maxf(0.0, hurt_flash_t - dt)
   if is_instance_valid(hurt_flash):

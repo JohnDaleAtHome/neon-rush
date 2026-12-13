@@ -1813,7 +1813,8 @@ func _process(dt):
   if feel_allowed(): flash_gold_beat()
   # W26 cycle 197: the flash is feel-gated and failure beats all have sound -
   # the day's payoff was the only silent beat. Chime at every motion setting.
-  sound("star", 1.19 if extends_streak else 1.0)
+  var replaying_today: bool = prev_daily == daily_date()
+  sound("star", 0.87 if replaying_today else 1.19 if extends_streak else 1.0, -14.0 if replaying_today else -8.0)
  if not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]:
   run_goal = true
   gold_unlocked = true

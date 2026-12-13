@@ -1502,3 +1502,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the treat note makes room for the last-second magnet reminder when both occur on one frame.
 - Verdict: improved. tools/w26_c408_treat_magnet_reminder.gd measured the treat changing from -8 dB to -30 dB under an unchanged -25 dB reminder, with the same treat count and 0.99 seconds left. Solo treats, expiry, release and clear mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 04:52 SGT (22/22/22/22/18).
+
+## Cycle 409 - let a new shield sound without the chain reminder (6ec57b2)
+- What: if a shield equips on the last-second chain reminder frame, the equip sound plays without a competing pitch from the same clip.
+- Verdict: improved. tools/w26_c409_chain_reminder_equip.gd measured two notes before and just the equip note after, with the same protection, hearts and 0.99 seconds of chain time. Standalone reminder, shield save and spare pickup cases passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:52 SGT.

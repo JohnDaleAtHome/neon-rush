@@ -977,3 +977,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: reaching the goal on a same-day replay has a softer, lower note instead of the first-clear cue. The first clear and streak extension keep their notes.
 - Verdict: improved. tools/w26_c265_daily_streak_tone.gd measured a same-day replay at 0.87x after instead of 1.0x, with first clear 1.0x and streak extension 1.19x unchanged. Streak totals and ended state matched. Both standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including Daily Ritual. Last full native regression: 106/106 at 09:17 SGT.
+
+## Cycle 304 - finish music fades independently from visual motion (8814802)
+- What: the music reaches normal listening level with reduced motion or light mode enabled. The audio fade no longer sits behind the visual-effects check.
+- Verdict: improved. tools/w26_c304_motion_music.gd measured both comfort modes getting stuck at -21.76 dB before, vs. advancing through -18.88 dB to -16 dB after, matching the unchanged full-effects ramp. Both standalone probes emitted cleanup warnings.
+- Validation: full native regression 106/106 at 10:18 SGT (28/28/28/22).

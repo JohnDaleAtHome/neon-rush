@@ -2556,7 +2556,7 @@ func _process(dt):
  if reward_gain < -8.0:
   if is_instance_valid(magnet_note): magnet_note.volume_db = reward_gain
   if is_instance_valid(treat_note): treat_note.volume_db = reward_gain
- var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield
+ var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield and not guard_ended
  # Separate a clear from pickups and impacts in the same frame.
  if clear_pitch > 0.0:
   var clear_gain: float = -8.0

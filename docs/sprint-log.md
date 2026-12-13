@@ -1512,3 +1512,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a new shield equips on the last-second magnet reminder frame, only the equip sound plays.
 - Verdict: improved. tools/w26_c410_magnet_reminder_equip.gd measured both clips before and just the equip clip after, with unchanged protection, hearts and 0.99 seconds remaining. Solo magnet reminder, chain reminder and shield save still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:52 SGT.
+
+## Cycle 411 - give the shield equip a clear cue as old protection ends (8c73d60)
+- What: if a new shield takes over on the frame post-hit protection ends, the equip cue sounds without the old protection release.
+- Verdict: improved. tools/w26_c411_guard_release_equip.gd measured release and equip before versus equip alone after, with the same hearts, zero guard timer and new shield. Solo expiry, guard renewal and nearby ring and magnet reminder mixes passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:52 SGT.

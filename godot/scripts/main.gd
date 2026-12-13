@@ -1902,6 +1902,7 @@ func _process(dt):
   return
  var frame_start_x: float = player.position.x
  treats_this_frame = 0
+ var stars_this_frame := 0
  var frame_start_height: float = height
  var frame_start_slide: float = slide_time
  var was_guarded: bool = guard > 0.0
@@ -2390,7 +2391,9 @@ func _process(dt):
    if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.5, 0), "+10", Color("ffb347"))
    pickup_feedback_time = 0.9
    # The finale pickups play a repeating four-note climb.
-   sound("star", [1.0, 1.122, 1.26, 1.498][(finale_stars - 1) % 4])
+   # Keep simultaneous catches musical without stacking full-volume notes.
+   sound("star", [1.0, 1.122, 1.26, 1.498][(finale_stars - 1) % 4], -8.0 if stars_this_frame == 0 else -17.0)
+   stars_this_frame += 1
    spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffb347"), 9, 2.2, 2.6)
    entities.erase(item); item.queue_free(); continue
   if item.position.z > 10 or (kind == "star" and item.position.y < 0.15): entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue

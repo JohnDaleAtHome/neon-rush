@@ -2553,7 +2553,8 @@ func _process(dt):
  var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact
  # Separate a clear from pickups and impacts in the same frame.
  if clear_pitch > 0.0:
-  sound("coin", clear_pitch, -20.0 if contact_impact else -17.0 if cue_magnet_expiry or warn_shadow_now or equipped_shield or treats_this_frame > 0 else -8.0)
+  var clear_gain: float = -20.0 if contact_impact else -24.0 if cue_chain_loss else -17.0 if cue_magnet_expiry or warn_shadow_now or equipped_shield or treats_this_frame > 0 else -8.0
+  sound("coin", clear_pitch, clear_gain)
  # Simultaneous close calls share the note for the resulting streak.
  if running and not contact_impact and dodge_pitch > 0.0:
   var dodge_gain: float = -24.0 if cue_chain_loss else -19.0 if equipped_shield or warn_shadow_now or cue_magnet_expiry else -17.0 if treats_this_frame > 0 else -8.0

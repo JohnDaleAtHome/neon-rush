@@ -1222,3 +1222,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the treat pickup still sounds if it shares a frame with an impact, but the hit or shield save takes priority in the mix.
 - Verdict: improved. tools/w26_c352_treat_impact.gd measured both clips at -8 dB before and the treat at -20 dB with the hit unchanged after. Collected count, heart cost and solo pickup level matched. Treat showers and the near-miss pickup mix still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:36 SGT.
+
+## Cycle 353 - separate the treat and obstacle-clear sounds (c64fde2)
+- What: an obstacle-clear chime plays more softly when it shares a frame with a treat, as the close-call chime already does.
+- Verdict: improved. tools/w26_c353_treat_clear.gd measured two -8 dB clips before, versus -8 dB for the treat and -17 dB for the clear after. The treat and +20 still counted, and the double-clear and impact mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:36 SGT.

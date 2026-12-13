@@ -1282,3 +1282,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a shield equips on the same frame as a clear, the clear chime plays softly under the shield sound.
 - Verdict: improved. tools/w26_c364_clear_shield.gd measured -8 dB for both clips before versus -17 dB for the clear and unchanged -8 dB for the shield after. The protection and +20 still counted, and the treat, impact and simultaneous-clear mix probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:45 SGT.
+
+## Cycle 365 - let the shadow warning lead on touchdown (17089fe)
+- What: the first shadow warning on a landing frame plays on its own instead of competing with the routine touchdown sound.
+- Verdict: improved. tools/w26_c365_shadow_landing.gd measured the landing plus warning before and the warning alone after, with the same grounded state and danger flag. Safe landing, standalone warning, relief, magnet expiry and landing weight still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:45 SGT.

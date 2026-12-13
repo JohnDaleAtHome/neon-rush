@@ -1137,3 +1137,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a newly collected shield absorbs a hit on the same frame, the save is heard without the overlapping equip cue.
 - Verdict: improved. tools/w26_c335_shield_impact_mix.gd measured pickup plus absorption before versus absorption alone after, with the same shield consumption, hearts and save text. Solo, dual-token, spare and mute checks still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:26 SGT.
+
+## Cycle 336 - avoid sounding a guard release on instant renewal (0af335b)
+- What: when a hit immediately renews post-hit protection, the old guard-release sound no longer competes with the impact.
+- Verdict: improved. tools/w26_c336_guard_refresh.gd measured release plus impact before versus impact alone after, with the same 1.2-second guard and two hearts. A true release still sounds exactly once and muted play stayed silent. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:26 SGT.

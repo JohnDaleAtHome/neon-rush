@@ -1037,3 +1037,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a soft high note marks the top of the jump, complementing takeoff and touchdown even in reduced motion. The sparkle is still gated by the visual comfort settings.
 - Verdict: improved. tools/w26_c315_apex_audio.gd measured one new crest clip after takeoff, with no clips when muted and the same measured descent in both runs. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites including jump buffer. Last full native regression: 106/106 at 11:21 SGT.
+
+## Cycle 316 - mark the crest of the scripted Meadow hop (b36d3d2)
+- What: the Meadow bridge hop uses the same quiet crest note as normal jumps, in between its takeoff and touchdown.
+- Verdict: improved. tools/w26_c316_crossing_crest.gd measured two cues before versus takeoff, one -30 dB crest, and touchdown after, at the same 4.34 peak and grounded finish. Both standalone runs emitted cleanup warnings. Dropped a different candidate whose evidence required a manually staged unattached airborne state.
+- Validation: full native regression 106/106 at 12:23 SGT (27/27/27/25) on the crossing change.

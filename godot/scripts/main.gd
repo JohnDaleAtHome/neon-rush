@@ -648,7 +648,7 @@ func input_action(code: int):
  elif code == 3 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and fire_time <= 0:
   fire_time = 0.3
   # Keep the player's shot distinct from incoming guardian attacks.
-  sound("whoosh", 1.45)
+  sound("whoosh", 1.45, -8.0 if last_open else -15.0) # Leave room for closed-window attack warnings.
   # W26 cycle 38: mint muzzle flash gives the guardian shot some punch.
   spawn_burst(player.position + Vector3(0, 1.4, -0.8), Color("aaffdd"), 5, 1.4, 1.2)
   var shot = box(Vector3(0.1, 0.1, 0.9), Vector3(player.position.x, 1.4, -1), Color("aaffdd"))

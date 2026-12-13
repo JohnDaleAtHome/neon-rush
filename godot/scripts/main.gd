@@ -2226,7 +2226,7 @@ func _process(dt):
    if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):update_eclipse_rings(dt)
  var jump_bonus_before_contacts: int = jump_bonus
  var dodge_pitch := 0.0
- var shield_pickup_sounded := false
+ var shield_pickup_gain := 0.0
  for item in entities.duplicate():
   if not running: break
   var kind: String = item.get_meta("kind")
@@ -2517,15 +2517,16 @@ func _process(dt):
     var already_shielded = shield
     shield = true
     # A spare shield keeps the shield tone, but it should not sound like new protection.
-    if not shield_pickup_sounded or not already_shielded:
-     sound("coin", 0.72, -20.0 if already_shielded else -8.0)
-    shield_pickup_sounded = true
+    if shield_pickup_gain == 0.0 or not already_shielded:
+     shield_pickup_gain = -20.0 if already_shielded else -8.0
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fffc8"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "SHIELD HELD" if already_shielded else "SHIELD UP", Color("b8ffd0"))
     entities.erase(item); item.queue_free()
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+ # If the new shield was spent on this frame, the absorption owns the sound.
+ if running and shield and shield_pickup_gain < 0.0: sound("coin", 0.72, shield_pickup_gain)
  # Simultaneous close calls share the note for the resulting streak.
  if running and dodge_pitch > 0.0:
   sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)

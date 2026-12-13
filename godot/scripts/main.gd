@@ -2467,6 +2467,7 @@ func _process(dt):
      # If this pickup finishes both halves, let the full goal chime on the next frame.
      if distance < 250.0 and not best_just_announced and not big_distance_mark and not crossed_best_tape:
       sound("star", 0.84)
+      if is_instance_valid(treat_note): treat_note.volume_db = -18.0
      if feel_allowed():
       spawn_score_pop(player.position + Vector3(0, 2.4, 0), "TREAT GOAL!", Color("ffd76a"))
       spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 9, 2.4, 2.8)

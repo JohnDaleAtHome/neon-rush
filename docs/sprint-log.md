@@ -1237,3 +1237,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the new-magnet chime still confirms the chain reward on an impact frame, but plays beneath the damage cue.
 - Verdict: improved. tools/w26_c355_magnet_impact.gd measured two -8 dB notes before versus -20 dB for the magnet and unchanged -8 dB for the hit after. The +25, treat, heart cost and three-second magnet matched. Solo magnet, active magnet, mute and plain pickup mix still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:36 SGT.
+
+## Cycle 356 - let a new shield stand out when a magnet starts (cb1f4ae)
+- What: if the magnet chain and a shield both activate on one frame, the magnet chime makes room for the equip sound.
+- Verdict: improved. tools/w26_c356_magnet_shield.gd measured two -8 dB notes before versus -17 dB for the magnet and unchanged -8 dB for the shield after. Collection, +25, protection and three seconds of magnet time matched. The solo magnet, damage overlap and plain-treat shield mix still passed. Standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 19:39 SGT (22/22/22/22/18).

@@ -1162,3 +1162,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: earning the last bridge piece has a brighter reward note than the individual pieces before it.
 - Verdict: improved. tools/w26_c340_final_bridge_piece.gd measured both notes at 1.0x before and only the fifth piece changing to 1.26x after. Piece counts, the two chapter advances and music playback matched. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:24 SGT.
+
+## Cycle 341 - distinguish a treat shower without adding a second note (6eb13b2)
+- What: collecting three treats on a frame brightens the existing pickup note when one is queued, instead of adding any overlapping clip.
+- Verdict: improved. tools/w26_c341_shower_note.gd measured one 1.40x cue after versus one 1.0x cue before, with the same three treats, +25 bonus and shower callout. The next pickup and the standalone magnet cues still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:24 SGT.

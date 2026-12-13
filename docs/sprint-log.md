@@ -917,3 +917,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when several starlight catches land on one frame, the lead note plays normally and the other notes form a quieter chord. A catch on its own stays at its old level.
 - Verdict: improved. tools/w26_c291_star_chord.gd measured three simultaneous notes at -8 dB before versus -8/-17/-17 dB after. The pitches and four catches including the next solo note matched. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:17 SGT.
+
+## Cycle 292 - mark the last mission mochi (8ea9bb2)
+- What: the sixth mochi has a brighter pickup note when it leads the frame, marking that the goal was met before the frost transition sounds.
+- Verdict: improved. tools/w26_c292_last_mochi.gd measured 1.0x before and 1.34x after for the sixth mochi. The fifth still played at 1.0x, and count, phase and frost transition chime were unchanged. Both standalone probes emitted cleanup warnings.
+- Validation: full native regression 106/106 at 08:17 SGT (28/28/28/22).

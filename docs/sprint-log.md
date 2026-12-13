@@ -1212,3 +1212,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a jump-clear reward and an impact happen together, the reward still sounds, but the impact takes priority in the mix.
 - Verdict: improved. tools/w26_c350_clear_impact.gd measured both clips at -8 dB before and impact at -8 dB with the reward at -20 dB after. The +20, heart cost and solo ring sound were unchanged. The double-clear probe still passed. Standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 18:36 SGT (22/22/22/22/18).
+
+## Cycle 351 - keep a slide-clear chime from masking an impact (dbf6238)
+- What: the Limbo slide-clear tone still sounds under a simultaneous impact, but no longer competes at the impact volume.
+- Verdict: improved. tools/w26_c351_limbo_impact.gd measured both clips at -8 dB before and the hit at -8 dB with the slide-clear at -20 dB after. Heart and bonus outcomes and the single Limbo pitch and level matched. The jump-clear mix still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:36 SGT.

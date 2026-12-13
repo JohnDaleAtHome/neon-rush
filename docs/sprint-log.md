@@ -1017,3 +1017,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a deflection after two hits in the same green window sounds lower than a closed-shield deflection, so the two reasons to wait have distinct cues.
 - Verdict: improved. tools/w26_c311_spent_window_note.gd measured 1.41x vs. the original shared 1.65x for the spent window. Closed deflection, fly-by, damage hit, mute and the HP and feedback outcomes stayed the same. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:21 SGT.
+
+## Cycle 312 - reflect downward speed in the landing cue (33184aa)
+- What: faster descents sound a little firmer on contact, while light landings keep their quiet cue. An immediate buffered rebound still uses only its takeoff sound.
+- Verdict: improved. tools/w26_c312_landing_weight.gd measured both cases at -25 dB before, and -25 dB for the soft landing vs. -21 dB for the firm landing after. Both stopped at the same height and velocity; mute and rebound probes still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites including jump buffer. Last full native regression: 106/106 at 11:21 SGT.

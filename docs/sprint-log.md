@@ -1277,3 +1277,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: equipping a new shield as the runner stands up from a slide plays the equip sound without the slide-release whoosh.
 - Verdict: improved. tools/w26_c363_slide_shield.gd measured two clips before and only the shield chime after, at the same slide time and with the same hearts and protection. Equipping mid-slide, plain release, treat, Limbo, damage and save checks passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:45 SGT.
+
+## Cycle 364 - make a new shield audible over a ring clear (d636d9e)
+- What: when a shield equips on the same frame as a clear, the clear chime plays softly under the shield sound.
+- Verdict: improved. tools/w26_c364_clear_shield.gd measured -8 dB for both clips before versus -17 dB for the clear and unchanged -8 dB for the shield after. The protection and +20 still counted, and the treat, impact and simultaneous-clear mix probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:45 SGT.

@@ -2546,7 +2546,7 @@ func _process(dt):
   if is_instance_valid(treat_note): treat_note.volume_db = reward_gain
  # Separate a clear from pickups and impacts in the same frame.
  if clear_pitch > 0.0:
-  sound("coin", clear_pitch, -20.0 if contact_impact else -17.0 if treats_this_frame > 0 else -8.0)
+  sound("coin", clear_pitch, -20.0 if contact_impact else -17.0 if equipped_shield or treats_this_frame > 0 else -8.0)
  # Simultaneous close calls share the note for the resulting streak.
  if running and not contact_impact and dodge_pitch > 0.0:
   sound("coin", dodge_pitch, -19.0 if equipped_shield else -17.0 if treats_this_frame > 0 else -8.0)

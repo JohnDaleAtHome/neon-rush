@@ -942,3 +942,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: pressing the main action to start a new attempt clears any lingering result audio. Pausing, resuming and starting a story crossing keep their existing paths.
 - Verdict: improved. tools/w26_c296_retry_audio.gd measured bell + whoosh on the retry before and only the whoosh after. The card still rang the bell, retry restored three hearts, and music started normally. Candidate standalone run emitted cleanup warnings.
 - Validation: 6/6 targeted native suites, including checkpoint bell, campaign, session and music. Last full native regression: 106/106 at 08:17 SGT.
+
+## Cycle 297 - a distinct sound-on confirmation (d15e5bf)
+- What: enabling audio gives a soft high confirmation instead of the standard full-level treat sound. Muting is still silent.
+- Verdict: improved. tools/w26_c297_unmute_tone.gd measured 1.47x/-18 dB after vs. 1.0x/-8 dB before for the toggle, with both labels and immediate silence on mute unchanged. The music probe still verified resume from about 11s and silence while paused. Some standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:17 SGT.

@@ -1577,3 +1577,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the previous chain times out as the tenth treat is collected, the milestone chime plays more softly so the loss of the old chain still reads.
 - Verdict: improved. tools/w26_c423_treat_goal_chain_loss.gd measured the milestone changing from -8 to -24 dB with the timeout unchanged at -18 dB. Ten treats, the milestone and the fresh one-treat chain matched. Isolated milestone and magnet expiry and plain pickup mixes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:55 SGT.
+
+## Cycle 424 - keep the magnet reminder audible on the tenth treat (565d90b)
+- What: if a last-second magnet reminder coincides with the tenth treat, the milestone chime softens so the reminder stays distinct.
+- Verdict: improved. tools/w26_c424_treat_goal_magnet_reminder.gd measured the milestone moving from -8 dB to -30 dB under the unchanged -25 dB reminder, with ten treats and 0.99 seconds of magnet time unchanged. Solo milestone, chain timeout and ordinary pickup mixes passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:55 SGT.

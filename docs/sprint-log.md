@@ -947,3 +947,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: enabling audio gives a soft high confirmation instead of the standard full-level treat sound. Muting is still silent.
 - Verdict: improved. tools/w26_c297_unmute_tone.gd measured 1.47x/-18 dB after vs. 1.0x/-8 dB before for the toggle, with both labels and immediate silence on mute unchanged. The music probe still verified resume from about 11s and silence while paused. Some standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:17 SGT.
+
+## Cycle 298 - a distinct cue for the Eclipse Key (9f44d3e)
+- What: accepting the Eclipse Key uses a soft reward chime rather than the ordinary crossing note as the Palace route opens.
+- Verdict: improved. tools/w26_c298_eclipse_key.gd measured the shared 1.0x star before and a 1.07x piece clip after, with the Lantern cue, crossing start and music unchanged. Baseline standalone probe emitted cleanup warnings.
+- Validation: full native regression 106/106 at 09:17 SGT (28/28/28/22).

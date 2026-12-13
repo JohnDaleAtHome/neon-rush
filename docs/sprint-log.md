@@ -1232,3 +1232,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the sound of equipping a new shield stands out if a treat is collected at the same time.
 - Verdict: improved. tools/w26_c354_treat_shield.gd measured two clips at -8 dB before versus shield at -8 dB and treat at -17 dB after, with the same collected count and active shield. Impact, dual-token, spare and shield-save probes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:36 SGT.
+
+## Cycle 355 - keep the magnet chime clear of damage feedback (65fbbac)
+- What: the new-magnet chime still confirms the chain reward on an impact frame, but plays beneath the damage cue.
+- Verdict: improved. tools/w26_c355_magnet_impact.gd measured two -8 dB notes before versus -20 dB for the magnet and unchanged -8 dB for the hit after. The +25, treat, heart cost and three-second magnet matched. Solo magnet, active magnet, mute and plain pickup mix still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:36 SGT.

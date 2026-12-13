@@ -2562,16 +2562,17 @@ func _process(dt):
   elif cue_chain_loss: clear_gain = -24.0
   elif treats_this_frame > 0: clear_gain = -17.0
   sound("coin", clear_pitch, clear_gain)
+ var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact
  # Simultaneous close calls share the note for the resulting streak.
  if running and not contact_impact and dodge_pitch > 0.0:
   var dodge_gain: float = -8.0
   if equipped_shield or warn_shadow_now or cue_magnet_expiry: dodge_gain = -19.0
   elif guard_ended: dodge_gain = -32.0
   elif cue_chain_loss: dodge_gain = -24.0
+  elif cue_magnet_warning: dodge_gain = -30.0
   elif treats_this_frame > 0: dodge_gain = -17.0
   sound("coin", dodge_pitch, dodge_gain)
  # Let a pickup or clear take priority over the slide release.
- var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact
  var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact
  if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended and not cue_magnet_warning and not cue_chain_warning:
   sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.

@@ -2577,7 +2577,7 @@ func _process(dt):
  if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended and not cue_magnet_warning:
   play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.
- if reached_jump_crest and running and not contact_impact and not equipped_shield and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended:
+ if reached_jump_crest and running and not contact_impact and not equipped_shield and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended and not cue_magnet_warning:
   sound("star", 1.75, -30.0)
  # Let the approaching shadow take priority over the expiring magnet.
  if warn_shadow_now:

@@ -1292,3 +1292,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the slide-release whoosh no longer plays over the first shadow warning.
 - Verdict: improved. tools/w26_c366_shadow_slide_end.gd measured release and warning clips before versus only the warning after, with the same zero slide time and danger flag. Safe release, solo warning, shadow landing and treat-release checks passed. Standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:45 SGT.
+
+## Cycle 367 - keep the shadow warning clear at the jump crest (837a0ae)
+- What: the first shadow warning rings alone if it sounds at the height of a jump.
+- Verdict: improved. tools/w26_c367_shadow_crest.gd measured crest plus warning before versus only warning after, with the same jump height and danger flag. A normal crest, shield equip, ring clear and the slide-warning mix still passed.
+- Validation: 106/106 full native regression at 21:47 SGT (22/22/22/22/18).

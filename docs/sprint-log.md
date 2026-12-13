@@ -1002,3 +1002,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the shield closure is quieter so the simultaneous aimed-bolt warning has room to be heard. Both cues still play.
 - Verdict: improved. tools/w26_c308_guardian_warning_mix.gd measured two -8 dB cues at closure before, and the closure at -19 dB vs. warning at -8 dB after. The opening cue and shield state were unchanged. Both standalone probes emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:18 SGT.
+
+## Cycle 309 - lower the shot cue during the defensive phase (a642868)
+- What: player shots during a closed shield sound quieter so attack warnings take priority. Shots fired during the open shield keep their normal cue.
+- Verdict: improved. tools/w26_c309_closed_fire.gd measured the closed-window shot at -15 dB after versus -8 dB before, open-window shots still at -8 dB, and the same pitch, two projectiles across the two shots, and 0.3-second cooldown. Both standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:18 SGT.

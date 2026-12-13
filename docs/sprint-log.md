@@ -1487,3 +1487,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the ring-clear chime plays more softly when it shares a frame with the magnet's last-second reminder.
 - Verdict: improved. tools/w26_c405_clear_magnet_reminder.gd measured the clear moving from -8 to -30 dB under the unchanged -25 dB reminder. The +20 and 0.99 seconds remaining matched. Solo clear, close-call, expiry and protection mixes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:51 SGT.
+
+## Cycle 406 - keep the chain reminder distinct from a close call (38b4f40)
+- What: the near-miss chime softens if it shares a frame with the last-second chain reminder.
+- Verdict: improved. tools/w26_c406_dodge_chain_reminder.gd measured near-miss gain changing from -8 dB to -30 dB while the reminder stayed at -26 dB, with the same +15, streak and 0.99 seconds left. Solo dodge and the magnet, crest and chain loss mixes still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:51 SGT.

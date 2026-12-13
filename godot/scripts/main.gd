@@ -1841,7 +1841,9 @@ func _process(dt):
   dist_goal_announced = true
   if collected < 10 and not run_goal:
    pickup_feedback = "250M DONE - %d TREATS TO GO" % [10 - collected]
-   sound("star", 0.84) # Reserve the full-pitch cue for the unlock.
+   # Leave the chime to the personal best if both land on this frame.
+   if not best_just_announced and (best_tape_dist <= 0 or distance < best_tape_dist):
+    sound("star", 0.84)
    pickup_feedback_time = 2.0
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "250M DONE!", Color("ffe9a8"))
  var chain_time_before: float = chain_time

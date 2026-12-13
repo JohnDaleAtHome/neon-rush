@@ -2224,6 +2224,7 @@ func _process(dt):
     else:update_guardian_aim(dt)
    if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):update_eclipse_rings(dt)
  var jump_bonus_before_contacts: int = jump_bonus
+ var hearts_before_contacts: int = hearts
  var dodge_pitch := 0.0
  var treat_note: AudioStreamPlayer = null
  var shield_pickup_gain := 0.0
@@ -2536,7 +2537,8 @@ func _process(dt):
  if running and dodge_pitch > 0.0:
   sound("coin", dodge_pitch, -17.0 if treats_this_frame > 0 else -8.0)
  # A pickup or hazard clear already confirms the jump more clearly.
- if reached_jump_crest and running and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts: sound("star", 1.75, -30.0)
+ if reached_jump_crest and running and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts and hearts == hearts_before_contacts:
+  sound("star", 1.75, -30.0)
  # Let the approaching shadow take priority over the expiring magnet.
  if shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0:
   sound("powerdown", 0.68)

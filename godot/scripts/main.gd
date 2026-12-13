@@ -2585,7 +2585,7 @@ func _process(dt):
   sound("powerdown", 0.8)
  elif running and magnet_warning_due and not contact_impact:
   sound("star", 0.93, -25.0)
- elif running and chain_warning_due and chain == 2 and chain_time < 1.0:
+ elif running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact:
   sound("coin", 1.62, -26.0)
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)

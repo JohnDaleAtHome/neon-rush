@@ -1012,3 +1012,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the last-heart tone is quieter than the impact it accompanies, instead of two full-level clips on the same hit.
 - Verdict: improved. tools/w26_c310_last_heart_mix.gd checked -8 dB impact plus -17 dB warning, unchanged ordinary/defeat impact and mute, and the expected heart and run state. Standalone probe emitted cleanup warnings.
 - Validation: full native regression 106/106 at 11:21 SGT. The first batch was interrupted at 26 passes and resumed on the same candidate before the remaining batches.
+
+## Cycle 311 - different deflection cue after two hits (5259eb6)
+- What: a deflection after two hits in the same green window sounds lower than a closed-shield deflection, so the two reasons to wait have distinct cues.
+- Verdict: improved. tools/w26_c311_spent_window_note.gd measured 1.41x vs. the original shared 1.65x for the spent window. Closed deflection, fly-by, damage hit, mute and the HP and feedback outcomes stayed the same. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:21 SGT.

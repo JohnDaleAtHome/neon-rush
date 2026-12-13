@@ -1152,3 +1152,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: world music wraps in the audio mixer at the existing WAV seam, instead of ending playback and waiting for a frame callback to restart it.
 - Verdict: improved. tools/w26_c338_music_seam.gd checked all six tracks around their ends, with six end signals before and zero after. Each track wrapped to its beginning and kept playing. This was a playback-state measurement, not a listening test. Both standalone probes emitted cleanup warnings.
 - Validation: full native regression 106/106 at 16:24 SGT (27/27/27/25). The first batch resumed on the same candidate after a tool timeout at 26 passes.
+
+## Cycle 339 - mark the Moon Dew vial filling (db4c99e)
+- What: the sixth Meadow dew has a bright pickup cue before the discovery card appears, so filling the vial stands apart from gathering ordinary dew.
+- Verdict: improved. tools/w26_c339_last_dew.gd measured 1.31x for the sixth drop after versus 1.0x before. The fifth stayed at 1.0x, and the dew count, advance state and discovery card cue matched. Candidate standalone run emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:24 SGT.

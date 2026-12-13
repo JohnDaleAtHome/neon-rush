@@ -1327,3 +1327,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a magnet expiring at the top of a jump plays its expiry sound without the routine crest chime.
 - Verdict: improved. tools/w26_c373_expiry_crest.gd measured two clips before and only expiry after, with the same crest height and zero magnet time. A solo crest, the slide and landing cases and the shadow warning still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 22:50 SGT (22/22/22/22/18).
+
+## Cycle 374 - keep a lost chain from competing with damage feedback (1121a18)
+- What: the missed-chain sound makes room for an impact or imminent shadow warning on the same frame. A chain ending on its own still plays its quiet loss note.
+- Verdict: improved. tools/w26_c374_chain_expiry_hit.gd measured chain loss plus impact before versus only impact after, with the same heart cost and chain reset. Solo chain loss, both-window expiry and the magnet warning probes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:50 SGT.

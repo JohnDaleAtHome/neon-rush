@@ -2002,9 +2002,9 @@ func _process(dt):
  # When a buffered jump fires on contact, let its takeoff own the sound.
  if feet_were_off_track and height == 0 and jump_buffer <= 0.0: play_landing_cue(-velocity)
  if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); spawn_land_ring(player.position); squash_t = 0.18; squash_amp = -0.14
- if not apex_done and velocity <= 0 and height > 0.3:
+ var reached_jump_crest: bool = not apex_done and velocity <= 0 and height > 0.3
+ if reached_jump_crest:
   apex_done = true
-  sound("star", 1.75, -30.0) # A quiet crest, even without the visual sparkle.
   if feel_allowed(): spawn_apex_spark(player.position + Vector3(0, 1.7, 0))
  if height == 0:
   velocity = 0
@@ -2520,6 +2520,8 @@ func _process(dt):
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+ # The pickup confirms the same action more clearly than the soft crest note.
+ if reached_jump_crest and running and treats_this_frame == 0: sound("star", 1.75, -30.0)
  # A pickup can restore the magnet this frame; sound only a loss that held.
  if magnet_expired and running and magnet_time <= 0.0: sound("powerdown", 0.8)
  # Collecting a treat this frame can resolve the threat before we sound it.

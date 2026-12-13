@@ -1846,14 +1846,16 @@ func _process(dt):
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "250M DONE!", Color("ffe9a8"))
  var chain_time_before: float = chain_time
  chain_time = maxf(0, chain_time - dt)
- # Match the final-second bar warning without requiring the player to watch it.
- if chain == 2 and chain_time_before >= 1.0 and chain_time < 1.0 and chain_time > 0.0:
-  sound("coin", 1.62, -26.0)
  # W26 cycle 99: the magnet window closing was silent - the aura ring
  # just vanished and the pull radius snapped back. Name the fade.
  var magnet_was = magnet_time
  magnet_time = maxf(0, magnet_time - dt)
  var magnet_expired: bool = magnet_was > 0 and magnet_time <= 0
+ # Give the audible warning to the same timer as the bar.
+ if magnet_was >= 1.0 and magnet_time < 1.0 and magnet_time > 0.0:
+  sound("star", 0.93, -25.0)
+ elif magnet_time <= 0.0 and chain == 2 and chain_time_before >= 1.0 and chain_time < 1.0 and chain_time > 0.0:
+  sound("coin", 1.62, -26.0)
  if magnet_expired:
   pickup_feedback = "MAGNET FADED"
   pickup_feedback_time = 0.9

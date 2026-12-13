@@ -1412,3 +1412,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a pickup activates a magnet but leaves the shadow in warning range, the reward sound plays beneath the warning. A pickup that moves the shadow out of danger still plays the relief beat.
 - Verdict: improved. tools/w26_c390_magnet_shadow.gd measured both clips at -8 dB before, and the magnet at -17 dB with the warning unchanged after. The +25, treat, duration and danger flag all matched. Relief, damage and shield mixes still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 01:50 SGT (22/22/22/22/18).
+
+## Cycle 391 - keep the magnet expiry cue audible over a treat (5e3e84a)
+- What: a treat pickup softens if the magnet ends on the same frame, so the transition back to normal pickup range still sounds clearly.
+- Verdict: improved. tools/w26_c391_treat_expiry.gd measured two -8 dB clips before and the treat at -17 dB with expiry unchanged after. The collected count, zero timer and isolated treat matched. Same-frame magnet renewal and the shadow and impact mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:50 SGT.

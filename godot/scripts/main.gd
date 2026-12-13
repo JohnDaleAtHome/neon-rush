@@ -2552,7 +2552,7 @@ func _process(dt):
  # A clear chime already confirms the slide when the arch passes.
  if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0:
   sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
- if landing_speed > 0.0 and running and not contact_impact:
+ if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0:
   play_landing_cue(landing_speed)
  # A pickup or hazard clear already confirms the jump more clearly.
  if reached_jump_crest and running and not contact_impact and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts:

@@ -1332,3 +1332,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the missed-chain sound makes room for an impact or imminent shadow warning on the same frame. A chain ending on its own still plays its quiet loss note.
 - Verdict: improved. tools/w26_c374_chain_expiry_hit.gd measured chain loss plus impact before versus only impact after, with the same heart cost and chain reset. Solo chain loss, both-window expiry and the magnet warning probes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:50 SGT.
+
+## Cycle 375 - let protection expiry stand out when a chain ends (3252eb6)
+- What: when the post-hit protection and two-treat chain end together, the protection release plays without another pitch of the same power-down clip.
+- Verdict: improved. tools/w26_c375_guard_chain.gd measured 1.52x and 1.00x before versus the 1.52x release alone after. The chain and protection timers still cleared, and solo chain loss, impact and magnet expiry cases passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:50 SGT.

@@ -2225,6 +2225,7 @@ func _process(dt):
  var dodge_pitch := 0.0
  var clear_pitch := 0.0
  var treat_note: AudioStreamPlayer = null
+ var treat_goal_note: AudioStreamPlayer = null
  var magnet_note: AudioStreamPlayer = null
  var shield_pickup_gain := 0.0
  for item in entities.duplicate():
@@ -2467,6 +2468,7 @@ func _process(dt):
      # If this pickup finishes both halves, let the full goal chime on the next frame.
      if distance < 250.0 and not best_just_announced and not big_distance_mark and not crossed_best_tape:
       sound("star", 0.84)
+      if options.sound: treat_goal_note = audio_players.back()
       if is_instance_valid(treat_note): treat_note.volume_db = -18.0
      if feel_allowed():
       spawn_score_pop(player.position + Vector3(0, 2.4, 0), "TREAT GOAL!", Color("ffd76a"))
@@ -2556,7 +2558,8 @@ func _process(dt):
  elif cue_magnet_warning: reward_gain = -30.0
  if reward_gain < -8.0:
   if is_instance_valid(magnet_note): magnet_note.volume_db = reward_gain
-  if is_instance_valid(treat_note): treat_note.volume_db = reward_gain
+  if is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, reward_gain)
+  if warn_shadow_now and is_instance_valid(treat_goal_note): treat_goal_note.volume_db = -17.0
  var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield and not guard_ended
  # Separate a clear from pickups and impacts in the same frame.
  if clear_pitch > 0.0:

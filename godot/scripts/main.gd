@@ -3039,7 +3039,9 @@ func begin_unlock():
  # choice and the crossing begins (a burst behind the beat dimmer never read).
  if mode == "story":
   if options.sound and not music_player.playing: resume_music()
-  sound("star")
+  # The Tide Pearl calms the storm, so its crossing starts on a gentler note.
+  if playable_sea_exit(): sound("star", 0.74, -13.0)
+  else: sound("star")
   spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 16, 3.0, 3.6)
  panel.hide()
  apply_options()

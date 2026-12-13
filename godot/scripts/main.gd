@@ -1989,9 +1989,10 @@ func _process(dt):
  # When a buffered jump fires on contact, let its takeoff own the sound.
  if feet_were_off_track and height == 0 and jump_buffer <= 0.0: play_landing_cue(-velocity)
  if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); spawn_land_ring(player.position); squash_t = 0.18; squash_amp = -0.14
- if feel_allowed() and not apex_done and velocity <= 0 and height > 0.3:
+ if not apex_done and velocity <= 0 and height > 0.3:
   apex_done = true
-  spawn_apex_spark(player.position + Vector3(0, 1.7, 0))
+  sound("star", 1.75, -30.0) # A quiet crest, even without the visual sparkle.
+  if feel_allowed(): spawn_apex_spark(player.position + Vector3(0, 1.7, 0))
  if height == 0:
   velocity = 0
   if jump_buffer > 0: input_action(0)

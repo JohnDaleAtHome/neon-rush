@@ -2553,6 +2553,7 @@ func _process(dt):
  if reward_gain < -8.0:
   if is_instance_valid(magnet_note): magnet_note.volume_db = reward_gain
   if is_instance_valid(treat_note): treat_note.volume_db = reward_gain
+ var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact
  # Separate a clear from pickups and impacts in the same frame.
  if clear_pitch > 0.0:
   var clear_gain: float = -8.0
@@ -2560,9 +2561,9 @@ func _process(dt):
   elif cue_magnet_expiry or warn_shadow_now or equipped_shield: clear_gain = -17.0
   elif guard_ended: clear_gain = -32.0
   elif cue_chain_loss: clear_gain = -24.0
+  elif cue_magnet_warning: clear_gain = -30.0
   elif treats_this_frame > 0: clear_gain = -17.0
   sound("coin", clear_pitch, clear_gain)
- var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact
  # Simultaneous close calls share the note for the resulting streak.
  if running and not contact_impact and dodge_pitch > 0.0:
   var dodge_gain: float = -8.0

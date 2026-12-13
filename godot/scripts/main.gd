@@ -2571,7 +2571,8 @@ func _process(dt):
   elif treats_this_frame > 0: dodge_gain = -17.0
   sound("coin", dodge_pitch, dodge_gain)
  # Let a pickup or clear take priority over the slide release.
- if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended:
+ var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact
+ if grounded_slide_end and running and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended and not cue_magnet_warning:
   sound("whoosh", 1.32, -30.0) # A quiet rise back to running, not a jump.
  if landing_speed > 0.0 and running and not contact_impact and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended:
   play_landing_cue(landing_speed)
@@ -2583,7 +2584,7 @@ func _process(dt):
   sound("powerdown", 0.68)
  elif cue_magnet_expiry:
   sound("powerdown", 0.8)
- elif running and magnet_warning_due and not contact_impact:
+ elif cue_magnet_warning:
   sound("star", 0.93, -25.0)
  elif running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact:
   sound("coin", 1.62, -26.0)

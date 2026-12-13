@@ -2534,7 +2534,8 @@ func _process(dt):
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
  # Do not announce protection ending if another hit immediately renews it.
  var warn_shadow_now: bool = shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0
- if running and was_guarded and guard <= 0.0 and not warn_shadow_now:
+ var guard_ended: bool = running and was_guarded and guard <= 0.0
+ if guard_ended and not warn_shadow_now:
   sound("powerdown", 1.52, -28.0)
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0: sound("coin", 0.72, shield_pickup_gain)
@@ -2563,7 +2564,7 @@ func _process(dt):
  # Let the approaching shadow take priority over the expiring magnet.
  if warn_shadow_now:
   sound("powerdown", 0.68)
- elif magnet_expired and running and magnet_time <= 0.0:
+ elif magnet_expired and running and magnet_time <= 0.0 and not guard_ended:
   sound("powerdown", 0.8)
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)

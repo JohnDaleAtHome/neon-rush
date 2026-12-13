@@ -1217,3 +1217,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the Limbo slide-clear tone still sounds under a simultaneous impact, but no longer competes at the impact volume.
 - Verdict: improved. tools/w26_c351_limbo_impact.gd measured both clips at -8 dB before and the hit at -8 dB with the slide-clear at -20 dB after. Heart and bonus outcomes and the single Limbo pitch and level matched. The jump-clear mix still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:36 SGT.
+
+## Cycle 352 - lower the treat pickup sound under an impact (ff8a40f)
+- What: the treat pickup still sounds if it shares a frame with an impact, but the hit or shield save takes priority in the mix.
+- Verdict: improved. tools/w26_c352_treat_impact.gd measured both clips at -8 dB before and the treat at -20 dB with the hit unchanged after. Collected count, heart cost and solo pickup level matched. Treat showers and the near-miss pickup mix still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:36 SGT.

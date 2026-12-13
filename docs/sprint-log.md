@@ -1287,3 +1287,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the first shadow warning on a landing frame plays on its own instead of competing with the routine touchdown sound.
 - Verdict: improved. tools/w26_c365_shadow_landing.gd measured the landing plus warning before and the warning alone after, with the same grounded state and danger flag. Safe landing, standalone warning, relief, magnet expiry and landing weight still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:45 SGT.
+
+## Cycle 366 - let the shadow warning cut through at slide end (18a6706)
+- What: the slide-release whoosh no longer plays over the first shadow warning.
+- Verdict: improved. tools/w26_c366_shadow_slide_end.gd measured release and warning clips before versus only the warning after, with the same zero slide time and danger flag. Safe release, solo warning, shadow landing and treat-release checks passed. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:45 SGT.

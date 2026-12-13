@@ -3519,7 +3519,7 @@ func toggle_sound():
  sound_button.text = "SOUND ON" if options.sound else "SOUND OFF"
  # W26 cycle 217: turning sound on was silent - chime so the player hears
  # the toggle take effect.
- if options.sound: sound("coin")
+ if options.sound: sound("coin", 1.47, -18.0) # A soft confirmation, not a treat pickup.
  if not options.sound:
   if music_player.playing: saved_music_position = music_player.get_playback_position()
   stop_audio()

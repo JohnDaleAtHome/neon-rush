@@ -1417,3 +1417,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a treat pickup softens if the magnet ends on the same frame, so the transition back to normal pickup range still sounds clearly.
 - Verdict: improved. tools/w26_c391_treat_expiry.gd measured two -8 dB clips before and the treat at -17 dB with expiry unchanged after. The collected count, zero timer and isolated treat matched. Same-frame magnet renewal and the shadow and impact mixes still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:50 SGT.
+
+## Cycle 392 - keep a missed-chain cue audible over a treat (72b6dc1)
+- What: a treat collected just as the old chain expires still chimes, but at a lower level so the timeout remains distinct.
+- Verdict: improved. tools/w26_c392_treat_chain_loss.gd measured the treat moving from -8 to -24 dB on the shared frame, with the timeout unchanged at -18 dB. One treat and a fresh one-treat chain matched. Solo pickups and the expiry, shield and loss cases passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:50 SGT.

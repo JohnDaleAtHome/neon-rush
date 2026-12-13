@@ -2223,6 +2223,7 @@ func _process(dt):
      guardian_aim.reset()
     else:update_guardian_aim(dt)
    if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):update_eclipse_rings(dt)
+ var jump_bonus_before_contacts: int = jump_bonus
  for item in entities.duplicate():
   if not running: break
   var kind: String = item.get_meta("kind")
@@ -2520,8 +2521,8 @@ func _process(dt):
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
- # The pickup confirms the same action more clearly than the soft crest note.
- if reached_jump_crest and running and treats_this_frame == 0: sound("star", 1.75, -30.0)
+ # A pickup or hazard clear already confirms the jump more clearly.
+ if reached_jump_crest and running and treats_this_frame == 0 and jump_bonus == jump_bonus_before_contacts: sound("star", 1.75, -30.0)
  # A pickup can restore the magnet this frame; sound only a loss that held.
  if magnet_expired and running and magnet_time <= 0.0: sound("powerdown", 0.8)
  # Collecting a treat this frame can resolve the threat before we sound it.

@@ -982,3 +982,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the music reaches normal listening level with reduced motion or light mode enabled. The audio fade no longer sits behind the visual-effects check.
 - Verdict: improved. tools/w26_c304_motion_music.gd measured both comfort modes getting stuck at -21.76 dB before, vs. advancing through -18.88 dB to -16 dB after, matching the unchanged full-effects ramp. Both standalone probes emitted cleanup warnings.
 - Validation: full native regression 106/106 at 10:18 SGT (28/28/28/22).
+
+## Cycle 305 - one chime for the gold unlock and distance tape (2ab9b56)
+- What: when crossing the personal distance tape also unlocks gold, the unlock chime plays on its own. A tape crossed separately still gets its bright cue.
+- Verdict: improved. tools/w26_c305_gold_tape.gd measured a 1.0x and 1.33x star playing together before, and one 1.0x star after, with the gold state and cleared tape unchanged. The separate tape and score-best overlap probes still passed. Standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:18 SGT.

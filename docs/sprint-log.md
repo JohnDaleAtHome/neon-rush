@@ -922,3 +922,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the sixth mochi has a brighter pickup note when it leads the frame, marking that the goal was met before the frost transition sounds.
 - Verdict: improved. tools/w26_c292_last_mochi.gd measured 1.0x before and 1.34x after for the sixth mochi. The fifth still played at 1.0x, and count, phase and frost transition chime were unchanged. Both standalone probes emitted cleanup warnings.
 - Validation: full native regression 106/106 at 08:17 SGT (28/28/28/22).
+
+## Cycle 293 - a gentler cue for the Tide Pearl crossing (b91e988)
+- What: finding the Tide Pearl and taking the calmer sea route starts with a lower, softer chime than other bridge crossings.
+- Verdict: improved. tools/w26_c293_tide_pearl.gd measured the Sea cue at 0.74x/-13 dB after versus 1.0x/-8 dB before; Meadow stayed at 1.0x/-8 dB. Music and the two playable Sea exit hazards were unchanged. Both standalone probes emitted cleanup warnings.
+- Validation: 6/6 targeted native suites, including Sea hazards and world music. Last full native regression: 106/106 at 08:17 SGT.

@@ -1082,3 +1082,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a treat is caught at the jump crest, only the pickup sound plays. The quiet crest note is unchanged without a pickup, and the visual sparkle keeps its existing gate.
 - Verdict: improved. tools/w26_c324_crest_pickup_mix.gd measured crest plus pickup before versus pickup only after, with identical crest height and collection. The unshared crest and mute probe still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:24 SGT.
+
+## Cycle 325 - one jump cue while clearing a hazard at the crest (dd6b0f8)
+- What: a scored hazard clear at the jump crest gets its clear sound without the overlapping crest note. A solo crest still sounds normally.
+- Verdict: improved. tools/w26_c325_crest_ring_mix.gd measured ring clear plus crest before versus only the ring clear after, with the same +20 bonus and height. The separate pickup overlap still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:24 SGT.

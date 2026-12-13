@@ -1312,3 +1312,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: magnet expiry is still shown, but its sound no longer competes with damage or a shield save on the same frame.
 - Verdict: improved. tools/w26_c370_expiry_impact.gd measured hit and expiry before versus just the hit after, with the same heart cost and expired magnet. Solo expiry, simultaneous protection expiry, shadow danger and magnet activation mixes still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:47 SGT.
+
+## Cycle 371 - make magnet expiry clear on touchdown (2db164d)
+- What: a magnet running out on touchdown plays its expiry sound without the routine landing clip.
+- Verdict: improved. tools/w26_c371_expiry_landing.gd measured two clips before versus expiry alone after, with the same grounded height and expired timer. Solo landing and expiry, shadow warning, collision and landing-weight cases still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:47 SGT.

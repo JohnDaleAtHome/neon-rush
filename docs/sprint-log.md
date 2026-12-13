@@ -1367,3 +1367,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the crest chime makes room for the post-hit protection release when both occur on one frame.
 - Verdict: improved. tools/w26_c381_guard_crest.gd measured two clips before and only protection release after, with the same height and zero guard timer. A solo crest, slide release, chain expiry and shield save still passed. Standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:50 SGT on Dec 13.
+
+## Cycle 382 - give the shadow warning priority over a near miss (32fca56)
+- What: when a near miss and the first shadow warning happen together, the near-miss chime plays more quietly so the warning stands out.
+- Verdict: improved. tools/w26_c382_dodge_shadow.gd measured both clips at -8 dB before versus the near miss at -19 dB and the warning unchanged after. The +15 reward, streak and danger flag matched; the shield, treat and magnet expiry mixes still passed. Standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:50 SGT on Dec 13.

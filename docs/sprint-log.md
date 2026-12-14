@@ -2017,3 +2017,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a slide ends on the top-speed frame, the speed whoosh plays without a second pitch of the same clip.
 - Verdict: improved. tools/w26_c511_top_speed_slide.gd measured two cues before versus only the -8 dB top-speed cue after, with the same cap, slide time and hearts. A separate release kept its -30 dB sound. Top speed mid-slide, the crest, gold release and ordinary speed ramps passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT.
+
+## Cycle 512 - keep close calls distinct from the top-speed cue (c702893)
+- What: if a close-call reward lands as the runner reaches top speed, it plays underneath the speed cue.
+- Verdict: improved. tools/w26_c512_top_speed_dodge.gd measured the close-call cue at -17 dB instead of -8 dB, with the speed cue steady at -8 dB. The cap, two-dodge streak and 30-point bonus matched. Solo cues, speed and slide, gold and shadow dodge and ramp probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT.

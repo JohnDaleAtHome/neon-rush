@@ -2072,3 +2072,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: an ordinary treat pickup stays audible underneath the speed whoosh when both land on the top-speed frame. Stronger existing reductions still apply.
 - Verdict: improved. tools/w26_c522_top_speed_treat.gd measured the pickup at -18 dB instead of -8 dB and the speed cue steady at -8 dB. Speed, treat count and chain matched. Solo cues, magnet activation, tenth-treat progress, chain warning and isolated speed ramps passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:17 SGT on Dec 15.
+
+## Cycle 523 - skip the shield-ahead bell when a shield is equipped (d24594d)
+- What: if a runner equips a shield on the same frame another shield appears ahead, only the equip sound plays. The shield ahead still spawns.
+- Verdict: improved. tools/w26_c523_shield_ahead_equip.gd measured bell plus equip before versus the -8 dB equip cue alone after, with the same equipped shield and one shield still ahead. Solo bell, solo equip, shield held, mute, top-speed equip and absorption passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:17 SGT on Dec 15.

@@ -1782,3 +1782,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the magnet has one second left when the runner sets a score best, the record chime plays underneath the reminder.
 - Verdict: improved. tools/w26_c464_score_best_magnet_reminder.gd measured the record cue at -30 dB instead of -8 dB and the reminder steady at -25 dB. The best flag and 0.98 seconds of magnet time matched. An active magnet before the warning did not lower the record cue. Chain timeout, expiry, shadow and solo 500m reminder probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:59 SGT.
+
+## Cycle 465 - keep the chain reminder clear over a score best (c8720dd)
+- What: the score-best chime plays more softly when the last-second treat-chain reminder sounds on the same frame.
+- Verdict: improved. tools/w26_c465_score_best_chain_reminder.gd measured the record at -30 dB instead of -8 dB, with the reminder unchanged at -26 dB. The score-best flag, two-treat chain and 0.98 seconds remaining matched. The record held at its usual level without a reminder. Magnet reminder, chain timeout, shadow and solo 500m reminder probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:59 SGT.

@@ -2102,3 +2102,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when post-hit protection ends on the frame a shield appears ahead, play the protection-end cue alone. The shield still spawns.
 - Verdict: improved. tools/w26_c528_shield_ahead_guard_release.gd measured the -28 dB release plus the -26 dB bell before versus the same release alone after. One shield spawned and protection reached zero in both cases. Standalone cues, still-active protection, chain timeout, magnet reminder, shield equip and top-speed release passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:24 SGT on Dec 15.
+
+## Cycle 529 - keep the new magnet cue clear when a shield appears (31c14c9)
+- What: the magnet activation chime plays alone if a shield spawns ahead on the same frame. The shield still spawns.
+- Verdict: improved. tools/w26_c529_shield_ahead_magnet_start.gd measured the -8 dB magnet plus -26 dB bell before versus the same magnet chime alone after. Shield count, treat count, chain reset and three-second magnet duration matched. Solo cues and overlaps with shield equip, protection ending, magnet reminder and expiry, and top speed passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:24 SGT on Dec 15.

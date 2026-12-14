@@ -1881,7 +1881,7 @@ func _process(dt):
    pickup_feedback_time = 1.4
   chain = 0
  var shield_ahead_due := false
- var reached_first_speed_cue := false
+ var reached_ramp_cue := false
  var reached_top_speed_cue := false
  var top_speed_note: AudioStreamPlayer = null
  if mode in ["easy", "normal", "hard"]:
@@ -1905,7 +1905,7 @@ func _process(dt):
   for m in [32, 26, 20]:
    if speed >= m and speed_mark < m:
     speed_mark = m
-    reached_first_speed_cue = m == 20
+    reached_ramp_cue = m != speed_cap
     # The early and middle ramps build audibly toward top speed.
     var ramp_gain := -8.0 if m == speed_cap else -11.0 if m == 26 else -14.0
     sound("whoosh", 1.28 if m == speed_cap else 1.13 if m == 26 else 1.0, ramp_gain)
@@ -2646,7 +2646,7 @@ func _process(dt):
  if reached_top_speed_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
  var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield and not guard_ended
  # Time-sensitive cues and clearer progress feedback take priority over the shield-ahead bell.
- var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_first_speed_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0
+ var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_ramp_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0
  if cue_shield_ahead:
   sound("bell", 1.72, -26.0)
  # Separate a clear from pickups and impacts in the same frame.

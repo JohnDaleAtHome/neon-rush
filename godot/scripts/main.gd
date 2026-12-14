@@ -2640,6 +2640,7 @@ func _process(dt):
   if (contact_impact or warn_shadow_now or equipped_shield or cue_magnet_expiry or cue_chain_loss or cue_magnet_warning or guard_ended) and is_instance_valid(treat_goal_note):
    treat_goal_note.volume_db = reward_gain
  if reached_top_speed_cue and is_instance_valid(treat_goal_note): treat_goal_note.volume_db = minf(treat_goal_note.volume_db, -17.0)
+ if reached_top_speed_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
  var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield and not guard_ended
  # Separate a clear from pickups and impacts in the same frame.
  if clear_pitch > 0.0:

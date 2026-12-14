@@ -1997,3 +1997,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the 250m progress chime plays underneath the top-speed cue if both land on the same frame.
 - Verdict: improved. tools/w26_c507_distance_top_speed.gd measured progress at -17 dB instead of -8 dB at the Normal and Hard caps, with the speed cue steady at -8 dB and the same speed, progress flag and status. Separate cues, other distance overlaps, speed ramps and magnet activation passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:05 SGT.
+
+## Cycle 508 - keep the top-speed cue clear on the tenth treat (54830c8)
+- What: the tenth-treat progress chime plays underneath the speed cue if both land on the frame the runner reaches top speed.
+- Verdict: improved. tools/w26_c508_treat_goal_top_speed.gd measured the progress chime at -17 dB instead of -8 dB at the Normal and Hard caps. The speed cue stayed at -8 dB, the pickup at -18 dB, and speed, treat count and progress matched. Separate cues, the 250m overlap, magnet activation, impact and speed ramp probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 22:05 SGT (22/22/22/22/18).

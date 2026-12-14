@@ -1972,3 +1972,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a ring clear lands on the gold unlock frame, its reward note plays under the unlock chime.
 - Verdict: improved. tools/w26_c502_gold_clear.gd measured the ring cue at -17 dB instead of -8 dB, with the gold chime steady at -8 dB. The unlock and 20-point bonus matched. Separate cues, gold close calls, distance ring rewards and shadow probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 21:05 SGT (22/22/22/22/18).
+
+## Cycle 503 - keep the top-speed cue clear over a score best (db02de4)
+- What: when a score best lands on the frame the runner reaches top speed, the record chime plays underneath the speed cue.
+- Verdict: improved. tools/w26_c503_score_best_top_speed.gd measured the record at -17 dB instead of -8 dB at the Normal and Hard caps, with the speed cue steady at -8 dB and no change to speed, record flag or status text. Separate record and cap, other ramps, impact and magnet activation probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:05 SGT.

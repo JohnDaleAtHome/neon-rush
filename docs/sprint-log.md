@@ -1762,3 +1762,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the Chase shadow warns on a score-best frame, the record chime plays more softly. If the shadow has already warned and no warning plays, the record stays at its usual level.
 - Verdict: improved. tools/w26_c460_score_best_shadow.gd measured the record cue at -17 dB instead of -8 dB and the warning steady at -8 dB. The best flag, distance marker and shadow state matched. Solo record, already-active warning, shield, impact and solo 500m warning probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 13:59 SGT (22/22/22/22/18).
+
+## Cycle 461 - keep magnet expiry clear over a score best (fd8cff2)
+- What: when a magnet expires on the frame of a new score best, the record chime makes room for the expiry cue.
+- Verdict: improved. tools/w26_c461_score_best_expiry.gd measured the record chime at -17 dB instead of -8 dB under an unchanged -8 dB expiry cue. The score-best flag and zero magnet time matched. An active magnet did not lower the record chime. Shadow, shield, impact and solo 500m expiry probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:59 SGT.

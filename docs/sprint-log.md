@@ -2162,3 +2162,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a near-miss cue plays on the same frame a shield appears ahead, keep the near-miss cue without the bell. The shield still spawns.
 - Verdict: improved. tools/w26_c540_shield_ahead_dodge.gd measured the -26 dB bell plus -8 dB dodge before versus the same dodge cue alone after. One shield spawned, +30 risk points were awarded and the streak reached two in both cases. Standalone cues, crest, slide release, held and muted shields, and top-speed dodge passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 at 04:50 SGT on Dec 15.
+
+## Cycle 541 - keep ring-clear feedback clear when a shield appears (9f8930b)
+- What: the ring-clear cue takes priority over the bell if a shield appears ahead on the same frame. The shield still spawns.
+- Verdict: improved. tools/w26_c541_shield_ahead_ring_clear.gd measured the -26 dB bell plus the -8 dB ring-clear cue before versus the same clear cue alone after. One shield spawned and the +20 jump bonus matched. Separate cues, dodge, crest, held and muted shields, and the top-speed clear passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:50 SGT on Dec 15.

@@ -2577,9 +2577,6 @@ func _process(dt):
  # A new shield or impact takes priority over treat and magnet audio.
  var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact and not equipped_shield
  var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact and not equipped_shield and not guard_ended and not cue_chain_loss
- # Magnet timing cues take priority over an upcoming pickup.
- if shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry:
-  sound("bell", 1.72, -26.0)
  if is_instance_valid(top_speed_note):
   if contact_impact: top_speed_note.volume_db = -20.0
   elif equipped_shield or cue_magnet_expiry: top_speed_note.volume_db = -17.0
@@ -2646,6 +2643,9 @@ func _process(dt):
  if reached_top_speed_cue and is_instance_valid(treat_goal_note): treat_goal_note.volume_db = minf(treat_goal_note.volume_db, -17.0)
  if reached_top_speed_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
  var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield and not guard_ended
+ # Time-sensitive cues take priority over the shield-ahead bell.
+ if shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning:
+  sound("bell", 1.72, -26.0)
  # Separate a clear from pickups and impacts in the same frame.
  if clear_pitch > 0.0:
   var clear_gain: float = -8.0

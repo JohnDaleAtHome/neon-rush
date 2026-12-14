@@ -2047,3 +2047,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if protection ends on the top-speed frame, the speed whoosh plays underneath the release cue.
 - Verdict: improved. tools/w26_c517_top_speed_guard.gd measured the top-speed cue at -32 dB instead of -8 dB, with release steady at -28 dB. The cap and zero protection matched. Solo speed and still-active protection retained their previous gain. Magnet expiry, equip, absorption and gold release probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:06 SGT.
+
+## Cycle 518 - keep chain timeout clear over the top-speed cue (77a88b9)
+- What: when a treat chain times out on the top-speed frame, the speed cue plays underneath the timeout sound.
+- Verdict: improved. tools/w26_c518_top_speed_chain_timeout.gd measured the speed whoosh at -24 dB instead of -8 dB while timeout held at -18 dB. The cap and expired chain matched. Solo speed, still-active chain, protection release, magnet expiry, gold timeout and the ramp probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:06 SGT.

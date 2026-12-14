@@ -1722,3 +1722,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a routine treat pickup coincides with a solo 500m milestone, the pickup note plays underneath the milestone. Magnet activation and impact retain priority.
 - Verdict: improved. tools/w26_c452_big_mark_pickup.gd measured the pickup note at -18 dB rather than -8 dB, with the chime unchanged at -8 dB. The same distance marker and treat count matched. Solo pickup and milestone, magnet activation, impact, 250m pickup and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:58 SGT.
+
+## Cycle 453 - keep the 500m chime clear on landing (80dc990)
+- What: the solo 500m chime plays by itself if the runner lands on the same frame.
+- Verdict: improved. tools/w26_c453_big_mark_landing.gd measured two clips before versus only the -8 dB chime after. Landing height, velocity and hearts matched. A solo landing kept its -21 dB cue, and 250m landing, light and firm landings, treat pickup and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:58 SGT.

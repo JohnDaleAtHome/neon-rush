@@ -1086,8 +1086,7 @@ func spawn_wave():
 func hurt(side := 0.0):
  if not running or paused or guard > 0: return
  # Keep the impact clear if a ground shuffle is still playing.
- for clip in audio_players:
-  if clip.has_meta("lane_shuffle"): clip.volume_db = minf(clip.volume_db, -34.0)
+ duck_lane_shuffle()
  if feel_allowed(): shake = 0.5
  hit_stop(0.08)
  if shield:
@@ -2577,6 +2576,7 @@ func _process(dt):
   sound("powerdown", 1.52, -28.0)
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0:
+  if equipped_shield: duck_lane_shuffle()
   sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
@@ -2656,8 +2656,7 @@ func _process(dt):
  # Time-sensitive cues and clearer progress feedback take priority over the shield-ahead bell.
  var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_ramp_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0 and treats_this_frame < 3 and not (treats_this_frame > 0 and height > 1.0) and not chain_pickup_cue and not jump_takeoff_now
  if cue_shield_ahead:
-  for clip in audio_players:
-   if clip.has_meta("lane_shuffle"): clip.volume_db = minf(clip.volume_db, -34.0)
+  duck_lane_shuffle()
   sound("bell", 1.72, -26.0)
  # Separate a clear from pickups and impacts in the same frame.
  if clear_pitch > 0.0:
@@ -3751,6 +3750,10 @@ func sound(kind: String, pitch: float = 1.0, volume_db: float = -8.0):
  audio_players.append(p)
  p.finished.connect(func(): audio_players.erase(p); p.queue_free())
  p.play()
+
+func duck_lane_shuffle():
+ for clip in audio_players:
+  if clip.has_meta("lane_shuffle"): clip.volume_db = minf(clip.volume_db, -34.0)
 
 func play_landing_cue(downward_speed: float):
  # Keep a light touch quiet and give a faster landing slightly more weight.

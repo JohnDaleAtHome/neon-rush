@@ -2027,3 +2027,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a ring clear lands as the runner reaches top speed, the ring reward plays more softly than the speed cue.
 - Verdict: improved. tools/w26_c513_top_speed_clear.gd measured the ring note at -17 dB instead of -8 dB with speed steady at -8 dB. The cap and 20-point bonus matched. Solo cues, speed and dodge, gold and shadow overlaps and the speed ramp probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT.
+
+## Cycle 514 - keep the shield-save sound clear at top speed (125aa90)
+- What: if a shield absorbs a hit on the top-speed frame, the speed whoosh makes room for the impact sound.
+- Verdict: improved. tools/w26_c514_top_speed_impact.gd measured the normal cap cue at -20 dB instead of -8 dB, with shield absorption steady at -8 dB and the same cap, spent shield and hearts. Separate speed and absorption, ring clear, tenth-treat mix and isolated ramps passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 23:06 SGT (22/22/22/22/18).

@@ -1852,3 +1852,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the treat chain times out on the distance-record frame, the tape cue makes room for the timeout sound.
 - Verdict: improved. tools/w26_c478_tape_chain_timeout.gd measured the tape chime at -24 dB instead of -8 dB, with timeout steady at -18 dB. The crossed tape and expired chain matched. A still-active chain left the tape cue unchanged. Release, expiry, shadow and score-best timeout probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 17:00 SGT (22/22/22/22/18).
+
+## Cycle 479 - keep the magnet reminder clear over a distance record (32c876c)
+- What: if the last-second magnet reminder sounds at the distance-record tape, the record chime plays underneath it.
+- Verdict: improved. tools/w26_c479_tape_magnet_reminder.gd measured the record cue at -30 dB instead of -8 dB and the reminder unchanged at -25 dB. The crossed tape and 0.98 seconds left matched. Solo tape, active magnet, timeout, expiry, shadow and score-best reminder probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:00 SGT.

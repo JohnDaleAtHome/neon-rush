@@ -2007,3 +2007,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the runner reaches top speed on touchdown, the speed cue plays without the routine landing thud.
 - Verdict: improved. tools/w26_c509_top_speed_landing.gd measured two cues before versus just the -8 dB speed cue after, with the same speed, landing and hearts. A separate landing kept its -21 dB sound. Gold landing, landing weight, tenth-treat overlap and isolated speed ramps passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT.
+
+## Cycle 510 - keep the top-speed cue clear at a jump crest (e20d652)
+- What: if the runner reaches top speed at the top of a jump, the speed cue plays by itself instead of overlapping the routine crest cue.
+- Verdict: improved. tools/w26_c510_top_speed_crest.gd measured two cues before versus only the -8 dB speed cue after, with the same cap and 1.44m crest. A separate crest kept its -30 dB sound. Top-speed landing, gold crest, treat overlap and speed ramps passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT.

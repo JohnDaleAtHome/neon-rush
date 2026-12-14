@@ -1832,3 +1832,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a new shield is collected on the distance-record frame, the tape chime makes room for the equip sound. A spare shield does not lower it.
 - Verdict: improved. tools/w26_c474_tape_shield.gd measured the tape cue at -17 dB instead of -8 dB with the equip cue steady at -8 dB. Shield state and the crossed tape matched. Spare shield, solo tape, tape impact, score-best equip and shared distance probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:02 SGT.
+
+## Cycle 475 - keep the shadow warning clear over a distance record (6ff49a0)
+- What: the distance-record tape chime softens when it shares a frame with a new shadow warning. An already-warned shadow does not affect it.
+- Verdict: improved. tools/w26_c475_tape_shadow.gd measured the chime at -17 dB instead of -8 dB with the warning unchanged at -8 dB. The tape and shadow state matched. Solo tape, already-active warning, tape shield and impact and score-best shadow probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:02 SGT.

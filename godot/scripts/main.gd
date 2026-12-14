@@ -2588,6 +2588,7 @@ func _process(dt):
   elif cue_chain_loss: distance_record_note.volume_db = -24.0
   elif cue_magnet_warning: distance_record_note.volume_db = -30.0
   elif is_instance_valid(magnet_note): distance_record_note.volume_db = -18.0
+  elif reached_top_speed_cue: distance_record_note.volume_db = -17.0
   elif is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
  if is_instance_valid(score_best_note):
   if contact_impact: score_best_note.volume_db = -20.0

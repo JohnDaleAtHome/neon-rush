@@ -2574,6 +2574,7 @@ func _process(dt):
   elif equipped_shield or warn_shadow_now or cue_magnet_expiry: gold_unlock_note.volume_db = -17.0
   elif guard_ended: gold_unlock_note.volume_db = -32.0
   elif cue_chain_loss: gold_unlock_note.volume_db = -24.0
+  elif cue_magnet_warning: gold_unlock_note.volume_db = -30.0
  if is_instance_valid(distance_record_note):
   if contact_impact: distance_record_note.volume_db = -20.0
   elif equipped_shield or warn_shadow_now or cue_magnet_expiry: distance_record_note.volume_db = -17.0

@@ -2132,3 +2132,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the distance-record tape chime plays without the shield-ahead bell when both are due on one frame. The shield still spawns.
 - Verdict: improved. tools/w26_c534_shield_ahead_distance_record.gd measured an -8 dB record chime and -26 dB bell before versus the same record chime alone after. One shield spawned and the tape was marked crossed both times. Separate cues, best-score, distance milestone, shield equip, spare shield and mute passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 at 03:38 SGT on Dec 15.
+
+## Cycle 535 - keep the gold unlock clear when a shield appears (75e46dd)
+- What: the gold unlock plays without the shield-ahead bell when both happen on the same frame. The shield still spawns.
+- Verdict: improved. tools/w26_c535_shield_ahead_gold.gd measured the -8 dB unlock and -26 dB bell before versus the same unlock alone after, with gold earned and one shield ahead in both cases. Separate cues, distance record, 250m progress, shield equip, spare shield and mute passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:38 SGT on Dec 15.

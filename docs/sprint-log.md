@@ -2147,3 +2147,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a shield appears ahead on the landing frame, the bell takes priority over the ordinary landing sound. Standalone landings keep their sound.
 - Verdict: improved. tools/w26_c537_shield_ahead_landing.gd measured the -26 dB bell and -21 dB landing before versus the same bell alone after. The runner landed with the same height, velocity and hearts, and one shield spawned. Separate bell and landing, muted and held shields, shield equip and top-speed overlaps passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:38 SGT on Dec 15.
+
+## Cycle 538 - keep the shield-ahead bell clear as a slide ends (27d1e74)
+- What: when a shield appears ahead as a grounded slide ends, the bell takes priority over the slide-release whoosh. Standalone slide releases keep their sound.
+- Verdict: improved. tools/w26_c538_shield_ahead_slide.gd measured the -26 dB bell and -30 dB whoosh before versus the same bell alone after. The slide ended and one shield spawned, with hearts unchanged. Separate cues, landing, top speed, shield equip, held and muted controls passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:38 SGT on Dec 15.

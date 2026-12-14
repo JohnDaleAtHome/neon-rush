@@ -1602,3 +1602,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a new shield is collected on the 250m progress frame, the milestone chime makes room for the equip cue. A spare shield does not lower the milestone.
 - Verdict: improved. tools/w26_c428_distance_shield.gd measured the progress chime dropping from -8 dB to -17 dB, with the equip cue unchanged at -8 dB. Distance progress and shield state matched. Solo progress, spare shield, impact and shared-record probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:56 SGT.
+
+## Cycle 429 - keep the shadow warning clear over the 250m progress cue (83b4fe9)
+- What: if the 250m chime and an approaching-shadow warning coincide in Chase, the progress chime plays more softly. A shadow that has already warned does not lower it.
+- Verdict: improved. tools/w26_c429_distance_shadow.gd measured the chime dropping from -8 dB to -17 dB, with the warning at its existing -8 dB and both flags unchanged. Solo progress, already-warned danger, shield, impact and tenth-treat shadow probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:56 SGT.

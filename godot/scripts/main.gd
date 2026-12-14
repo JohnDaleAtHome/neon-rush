@@ -1085,6 +1085,9 @@ func spawn_wave():
 
 func hurt(side := 0.0):
  if not running or paused or guard > 0: return
+ # Keep the impact clear if a ground shuffle is still playing.
+ for clip in audio_players:
+  if clip.has_meta("lane_shuffle"): clip.volume_db = minf(clip.volume_db, -34.0)
  if feel_allowed(): shake = 0.5
  hit_stop(0.08)
  if shield:

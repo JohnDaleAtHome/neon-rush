@@ -1837,6 +1837,7 @@ func _process(dt):
  # W26 cycle 86: distance milestones land at 100/200/300m, so the 250m goal
  # leg completes silently - call it out when treats are still short (when
  # both legs land together, the gold celebration above owns the moment).
+ var distance_goal_note: AudioStreamPlayer = null
  if not dist_goal_announced and distance >= 250 and mode in ["easy","normal","hard","chase"]:
   dist_goal_announced = true
   if collected < 10 and not run_goal:
@@ -1844,6 +1845,7 @@ func _process(dt):
    # Leave the chime to the personal best if both land on this frame.
    if not best_just_announced and (best_tape_dist <= 0 or distance < best_tape_dist):
     sound("star", 0.84)
+    if options.sound: distance_goal_note = audio_players.back()
    pickup_feedback_time = 2.0
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "250M DONE!", Color("ffe9a8"))
  var chain_time_before: float = chain_time
@@ -2544,6 +2546,7 @@ func _process(dt):
   sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ if contact_impact and is_instance_valid(distance_goal_note): distance_goal_note.volume_db = -20.0
  # Play the missed-chain note only after checking for more important feedback.
  var cue_chain_loss: bool = chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended and not equipped_shield
  if cue_chain_loss:

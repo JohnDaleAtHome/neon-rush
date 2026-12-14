@@ -1677,3 +1677,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a hit or shield save coincides with a solo 500m milestone chime, the milestone plays more softly. The shared score-best cue is unchanged.
 - Verdict: improved. tools/w26_c443_big_mark_impact.gd measured the 500m cue at -20 dB instead of -8 dB and the hit unchanged at -8 dB, with the same distance milestone and heart cost. Solo impact and milestone, shared score best, the 250m impact and simultaneous gold progress probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 10:57 SGT (22/22/22/22/18).
+
+## Cycle 444 - keep new shields clear over the 500m chime (3891c3b)
+- What: a new shield takes priority over a solo 500m milestone cue. A spare shield and shared score-best cue retain their prior mix.
+- Verdict: improved. tools/w26_c444_big_mark_shield.gd measured the milestone at -17 dB instead of -8 dB with the equip cue steady at -8 dB. The distance mark and shield state matched. Spare shield, impact, 250m equip and shared score-best probes also passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:57 SGT.

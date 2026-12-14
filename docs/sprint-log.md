@@ -1847,3 +1847,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the distance-record tape chime makes room for the release sound if post-hit protection ends on the same frame.
 - Verdict: improved. tools/w26_c477_tape_guard.gd measured the tape cue at -32 dB instead of -8 dB, with release steady at -28 dB and the same tape and zero protection state. Solo tape and still-active protection retained their previous mix. Expiry, shadow, impact and score-best release probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:02 SGT.
+
+## Cycle 478 - keep chain timeout clear over a distance record (1d99874)
+- What: if the treat chain times out on the distance-record frame, the tape cue makes room for the timeout sound.
+- Verdict: improved. tools/w26_c478_tape_chain_timeout.gd measured the tape chime at -24 dB instead of -8 dB, with timeout steady at -18 dB. The crossed tape and expired chain matched. A still-active chain left the tape cue unchanged. Release, expiry, shadow and score-best timeout probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 17:00 SGT (22/22/22/22/18).

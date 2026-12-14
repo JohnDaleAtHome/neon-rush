@@ -1801,6 +1801,7 @@ func _process(dt):
   if feel_allowed():
    spawn_score_pop(player.position + Vector3(0, 1.4, 0), "%dm!" % [dist_mark * 100] if big else "%dm" % [dist_mark * 100], Color("ffe9a8") if big else Color("d8ccff"))
  var best_just_announced := check_new_best()
+ var score_best_note: AudioStreamPlayer = audio_players.back() if best_just_announced and options.sound else null
  # Both milestones use the same chime. Play it only once if they coincide.
  var big_mark_note: AudioStreamPlayer = null
  if big_distance_mark and not best_just_announced:
@@ -2555,6 +2556,7 @@ func _process(dt):
   sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ if contact_impact and is_instance_valid(score_best_note): score_best_note.volume_db = -20.0
  # Play the missed-chain note only after checking for more important feedback.
  var cue_chain_loss: bool = chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended and not equipped_shield
  if cue_chain_loss:

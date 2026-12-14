@@ -1672,3 +1672,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a tenth treat on the same frame as 250m leaves the chime to the full gold unlock instead of playing the partial distance chime immediately before it.
 - Verdict: improved. tools/w26_c442_simultaneous_gold_legs.gd measured a partial chime plus the unlock chime before, and only the unlock chime after. The pickup sound, ten-treat count and unlock on the next frame matched. Distance first with nine treats, treats first below 250m, personal record and solo progress probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:56 SGT.
+
+## Cycle 443 - give impacts priority over the 500m milestone chime (73fcc99)
+- What: when a hit or shield save coincides with a solo 500m milestone chime, the milestone plays more softly. The shared score-best cue is unchanged.
+- Verdict: improved. tools/w26_c443_big_mark_impact.gd measured the 500m cue at -20 dB instead of -8 dB and the hit unchanged at -8 dB, with the same distance milestone and heart cost. Solo impact and milestone, shared score best, the 250m impact and simultaneous gold progress probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 10:57 SGT (22/22/22/22/18).

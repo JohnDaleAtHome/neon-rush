@@ -2227,3 +2227,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a lane shuffle plays more quietly under the new-shield equip cue. Picking up a spare shield leaves the shuffle unchanged.
 - Verdict: improved. tools/w26_c553_lane_shift_equip.gd measured the shuffle at -34 dB instead of -28 dB while equip stayed at -8 dB. Lane, shield state and hearts matched. Separate shift and equip, spare shields, absorption, directional shifts, the shield-ahead bell and top-speed equip passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:49 SGT on Dec 15.
+
+## Cycle 554 - keep the last-second magnet reminder clear during lane shifts (edce303)
+- What: a lane shuffle plays more quietly under the last-second magnet reminder. A lane shift while the magnet still has plenty of time is unchanged.
+- Verdict: improved. tools/w26_c554_lane_shift_magnet_reminder.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the reminder held at -25 dB. Lane, position, hearts and the 0.985-second magnet remainder matched. Isolated reminder, ordinary active magnet, shield equip, shield-ahead bell and top-speed reminder passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:49 SGT on Dec 15.

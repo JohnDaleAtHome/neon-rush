@@ -1747,3 +1747,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a ring clear lands at a solo 500m milestone, the ring reward sounds more softly beneath the chime.
 - Verdict: improved. tools/w26_c457_big_mark_clear.gd measured the ring reward at -17 dB instead of -8 dB, with the milestone steady at -8 dB. The 20-point bonus and distance mark matched. Solo cues, 250m ring clear, treat and shadow mixes, close calls and shared score best passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:59 SGT.
+
+## Cycle 458 - give impacts priority over a new score best (72f3842)
+- What: the score-best chime softens when a hit lands on the same frame, including when a distance milestone shares the score-best cue.
+- Verdict: improved. tools/w26_c458_score_best_impact.gd measured the record cue at -20 dB instead of -8 dB with the hit unchanged at -8 dB, with or without the 500m mark. The best flag and heart cost matched. An unharmed shared best retained its -8 dB cue. Separate distance impact and treat-progress probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:59 SGT.

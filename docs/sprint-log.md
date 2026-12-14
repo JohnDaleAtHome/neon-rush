@@ -1942,3 +1942,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a treat starts the magnet on the gold unlock frame, the unlock chime plays underneath the activation sound.
 - Verdict: improved. tools/w26_c496_gold_magnet_start.gd measured the gold chime at -18 dB instead of -8 dB, with activation steady at -8 dB. The unlock, treat count and three seconds of magnet time matched. Separate cues, chain reminder, magnet reminder, partial-distance activation and simultaneous goal-leg probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 20:04 SGT (22/22/22/22/18).
+
+## Cycle 497 - keep the gold unlock chime distinct from routine pickups (5150532)
+- What: if an ordinary treat pickup lands on the gold unlock frame, its sound plays underneath the unlock cue. A newly activated magnet retains priority.
+- Verdict: improved. tools/w26_c497_gold_pickup.gd measured the pickup at -18 dB instead of -8 dB, with the chime steady at -8 dB and the same unlock and treat count. Separate pickup and unlock, magnet activation, both goal legs, partial progress and impact probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:04 SGT.

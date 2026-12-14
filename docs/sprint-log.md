@@ -1827,3 +1827,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the runner hits an obstacle while crossing the personal distance record, the tape chime plays more softly than the impact.
 - Verdict: improved. tools/w26_c473_tape_impact.gd measured the tape chime at -20 dB instead of -8 dB, with the hit steady at -8 dB and the same heart cost and feedback. Solo tape and solo hit kept their usual mix. Shared-distance, score-best and 500m probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:02 SGT.
+
+## Cycle 474 - keep a new shield clear over the distance-record chime (ebc1d0c)
+- What: when a new shield is collected on the distance-record frame, the tape chime makes room for the equip sound. A spare shield does not lower it.
+- Verdict: improved. tools/w26_c474_tape_shield.gd measured the tape cue at -17 dB instead of -8 dB with the equip cue steady at -8 dB. Shield state and the crossed tape matched. Spare shield, solo tape, tape impact, score-best equip and shared distance probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:02 SGT.

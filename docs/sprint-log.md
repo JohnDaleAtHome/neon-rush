@@ -1952,3 +1952,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the runner lands on the gold unlock frame, the unlock chime plays without the routine landing sound.
 - Verdict: improved. tools/w26_c498_gold_landing.gd measured two clips before versus only the -8 dB unlock chime after, with the same landing and unlock state. A separate landing kept its -21 dB cue. Gold pickup, tape and partial-progress landing and landing-weight probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:04 SGT.
+
+## Cycle 499 - keep a gold unlock chime clear at a jump crest (e4ecaca)
+- What: when the gold unlock lands at the top of a jump, its chime plays without the second pitch of the same clip.
+- Verdict: improved. tools/w26_c499_gold_crest.gd measured two clips before versus only the -8 dB gold cue after, with the same 1.44m crest and unlock flag. A separate crest retained the -30 dB cue. Gold landing, tape and partial-distance crests and treat overlap passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:04 SGT.

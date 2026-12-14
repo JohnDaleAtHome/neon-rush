@@ -2546,15 +2546,15 @@ func _process(dt):
   sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
- if is_instance_valid(distance_goal_note):
-  if contact_impact: distance_goal_note.volume_db = -20.0
-  elif equipped_shield or warn_shadow_now: distance_goal_note.volume_db = -17.0
  # Play the missed-chain note only after checking for more important feedback.
  var cue_chain_loss: bool = chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended and not equipped_shield
  if cue_chain_loss:
   sound("powerdown", 1.0, -18.0)
  # A new shield or impact takes priority over treat and magnet audio.
  var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact and not equipped_shield
+ if is_instance_valid(distance_goal_note):
+  if contact_impact: distance_goal_note.volume_db = -20.0
+  elif equipped_shield or warn_shadow_now or cue_magnet_expiry: distance_goal_note.volume_db = -17.0
  var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact and not equipped_shield and not guard_ended and not cue_chain_loss
  var reward_gain: float = -8.0
  if contact_impact: reward_gain = -20.0

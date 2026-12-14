@@ -2559,6 +2559,7 @@ func _process(dt):
   elif guard_ended: distance_goal_note.volume_db = -32.0
   elif cue_chain_loss: distance_goal_note.volume_db = -24.0
   elif cue_magnet_warning: distance_goal_note.volume_db = -30.0
+  elif is_instance_valid(magnet_note): distance_goal_note.volume_db = -18.0
  var reward_gain: float = -8.0
  if contact_impact: reward_gain = -20.0
  elif equipped_shield or warn_shadow_now or cue_magnet_expiry: reward_gain = -17.0

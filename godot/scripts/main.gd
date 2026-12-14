@@ -2624,6 +2624,7 @@ func _process(dt):
   sound("star", 0.93, -25.0)
  elif cue_chain_warning:
   if is_instance_valid(distance_goal_note): distance_goal_note.volume_db = -30.0
+  if is_instance_valid(big_mark_note): big_mark_note.volume_db = -30.0
   sound("coin", 1.62, -26.0)
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)

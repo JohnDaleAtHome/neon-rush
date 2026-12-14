@@ -627,7 +627,7 @@ func input_action(code: int):
    if height < 0.05 and velocity <= 0.0 and slide_time <= 0.0 and options.sound:
     # Rapid lane taps share one foot shuffle until it finishes.
     if not audio_players.any(func(clip): return clip.has_meta("lane_shuffle")):
-     sound("whoosh", 1.15, -28.0)
+     sound("whoosh", 1.08 if code < 0 else 1.22, -28.0)
      audio_players.back().set_meta("lane_shuffle", true)
    if feel_allowed(): lane_lean = -float(code)
  elif code == 0:

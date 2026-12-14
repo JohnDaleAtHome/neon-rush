@@ -2107,3 +2107,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the magnet activation chime plays alone if a shield spawns ahead on the same frame. The shield still spawns.
 - Verdict: improved. tools/w26_c529_shield_ahead_magnet_start.gd measured the -8 dB magnet plus -26 dB bell before versus the same magnet chime alone after. Shield count, treat count, chain reset and three-second magnet duration matched. Solo cues and overlaps with shield equip, protection ending, magnet reminder and expiry, and top speed passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:24 SGT on Dec 15.
+
+## Cycle 530 - keep the tenth-treat milestone clear when a shield appears (19e7e77)
+- What: skip the shield-ahead bell when the tenth treat plays its progress chime. The shield still spawns, and ordinary pickups do not suppress the bell.
+- Verdict: improved. tools/w26_c530_shield_ahead_treat_goal.gd measured the -18 dB pickup, -8 dB progress chime and -26 dB bell before versus the same pickup and progress chime without the bell after. One shield, ten treats and the recorded milestone matched. Bell alone, milestone alone, ordinary pickup, and magnet, chain, equip and top-speed overlaps passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 at 02:30 SGT on Dec 15.

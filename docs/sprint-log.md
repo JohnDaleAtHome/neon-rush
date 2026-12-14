@@ -2077,3 +2077,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a runner equips a shield on the same frame another shield appears ahead, only the equip sound plays. The shield ahead still spawns.
 - Verdict: improved. tools/w26_c523_shield_ahead_equip.gd measured bell plus equip before versus the -8 dB equip cue alone after, with the same equipped shield and one shield still ahead. Solo bell, solo equip, shield held, mute, top-speed equip and absorption passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:17 SGT on Dec 15.
+
+## Cycle 524 - give the magnet reminder priority over the shield-ahead bell (3f5b0d5)
+- What: if a shield appears ahead on the same frame as the last-second magnet reminder, keep the reminder and skip the less urgent bell. The shield still spawns.
+- Verdict: improved. tools/w26_c524_shield_ahead_magnet_reminder.gd measured two overlapping clips at -26 and -25 dB before versus only the -25 dB reminder after, with one shield ahead and 0.98 seconds of magnet left in both cases. Isolated bell and reminder, an active magnet, shield equip, held and muted controls, and top-speed reminder and expiry passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:17 SGT on Dec 15.

@@ -1907,3 +1907,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a new shield is collected on the gold unlock frame, the unlock chime plays underneath the equip sound. A spare shield does not lower the chime.
 - Verdict: improved. tools/w26_c489_gold_shield.gd measured the gold chime at -17 dB instead of -8 dB, with equip steady at -8 dB and no change to unlock or shield state. Solo gold, spare shield, impact, partial-goal shield and shared goal-leg probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:01 SGT.
+
+## Cycle 490 - keep the shadow warning clear on a gold unlock (41bd18b)
+- What: a new shadow warning in Chase takes priority over a gold unlock chime. If the shadow has already warned, the unlock sounds as usual.
+- Verdict: improved. tools/w26_c490_gold_shadow.gd measured the unlock chime at -17 dB instead of -8 dB and the warning steady at -8 dB. The unlock and warning states matched. Solo unlock, already-active warning, shield, impact, partial progress and simultaneous goal-leg probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 19:01 SGT (22/22/22/22/18).

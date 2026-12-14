@@ -2653,6 +2653,8 @@ func _process(dt):
  # Time-sensitive cues and clearer progress feedback take priority over the shield-ahead bell.
  var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_ramp_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0 and treats_this_frame < 3 and not (treats_this_frame > 0 and height > 1.0) and not chain_pickup_cue and not buffered_takeoff
  if cue_shield_ahead:
+  for clip in audio_players:
+   if clip.has_meta("lane_shuffle"): clip.volume_db = minf(clip.volume_db, -34.0)
   sound("bell", 1.72, -26.0)
  # Separate a clear from pickups and impacts in the same frame.
  if clear_pitch > 0.0:

@@ -2157,3 +2157,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the shield-ahead bell takes priority over the jump crest sound when both are due on one frame. Jump crests without the bell keep their sound.
 - Verdict: improved. tools/w26_c539_shield_ahead_crest.gd measured the -26 dB bell plus -30 dB crest before versus the unchanged bell alone after. Height was 1.44m at the crest and one shield spawned in both cases. Separate cues, slide release, landing, held and muted shields, and top-speed crest passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:38 SGT on Dec 15.
+
+## Cycle 540 - keep the near-miss cue clear when a shield appears (752a4fe)
+- What: if a near-miss cue plays on the same frame a shield appears ahead, keep the near-miss cue without the bell. The shield still spawns.
+- Verdict: improved. tools/w26_c540_shield_ahead_dodge.gd measured the -26 dB bell plus -8 dB dodge before versus the same dodge cue alone after. One shield spawned, +30 risk points were awarded and the streak reached two in both cases. Standalone cues, crest, slide release, held and muted shields, and top-speed dodge passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 at 04:50 SGT on Dec 15.

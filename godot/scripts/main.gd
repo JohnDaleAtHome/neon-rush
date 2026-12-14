@@ -1881,6 +1881,7 @@ func _process(dt):
    pickup_feedback_time = 1.4
   chain = 0
  var reached_top_speed_cue := false
+ var top_speed_note: AudioStreamPlayer = null
  if mode in ["easy", "normal", "hard"]:
   speed = minf(23 if mode == "easy" else 38 if mode == "hard" else 32, speed + dt * (0.2 if mode == "easy" else 0.42 if mode == "hard" else 0.35))
   # W26 cycle 105: easy (23) and hard (38) reach their speed caps with no
@@ -1890,6 +1891,7 @@ func _process(dt):
    top_speed_announced = true
    sound("whoosh", 1.28) # A brighter cue marks the final speed.
    reached_top_speed_cue = true
+   if options.sound: top_speed_note = audio_players.back()
    if feel_allowed():
     spawn_score_pop(player.position + Vector3(0, 1.2, 0), "TOP SPEED!", Color("ffcf9f"))
     spawn_whoosh(-1)
@@ -1904,7 +1906,9 @@ func _process(dt):
     # The early and middle ramps build audibly toward top speed.
     var ramp_gain := -8.0 if m == speed_cap else -11.0 if m == 26 else -14.0
     sound("whoosh", 1.28 if m == speed_cap else 1.13 if m == 26 else 1.0, ramp_gain)
-    if m == speed_cap: reached_top_speed_cue = true
+    if m == speed_cap:
+     reached_top_speed_cue = true
+     if options.sound: top_speed_note = audio_players.back()
     # W26 cycle 35: call out speed milestones - the ramp is silent otherwise.
     if feel_allowed():
      spawn_score_pop(player.position + Vector3(0, 1.2, 0), "FASTER!", Color("ffcf9f"))
@@ -2565,6 +2569,7 @@ func _process(dt):
   sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ if contact_impact and is_instance_valid(top_speed_note): top_speed_note.volume_db = -20.0
  # Play the missed-chain note only after checking for more important feedback.
  var cue_chain_loss: bool = chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended and not equipped_shield
  if cue_chain_loss:

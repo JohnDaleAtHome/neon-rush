@@ -1807,3 +1807,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the score-best chime plays at the top of a jump, it plays by itself instead of layering two pitches of the same clip.
 - Verdict: improved. tools/w26_c469_score_best_crest.gd measured two cues before versus only the -8 dB record cue after. The 1.44m crest and best flag matched. A separate crest kept its -30 dB cue. Distance crests, treat overlap and landing on a score best passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:00 SGT.
+
+## Cycle 470 - keep a score-best chime clear as a slide ends (8674371)
+- What: when a slide ends on the score-best frame, the record chime plays without the routine release whoosh.
+- Verdict: improved. tools/w26_c470_score_best_slide.gd measured two clips before versus only the -8 dB record after. The slide state, hearts, distance mark and best flag matched. A separate release retained its -30 dB cue. Mid-slide record, distance releases and score-best crest probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:00 SGT.

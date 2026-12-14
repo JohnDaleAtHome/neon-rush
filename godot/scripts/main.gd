@@ -2691,6 +2691,7 @@ func _process(dt):
  elif cue_magnet_expiry:
   sound("powerdown", 0.8)
  elif cue_magnet_warning:
+  duck_lane_shuffle()
   sound("star", 0.93, -25.0)
  elif cue_chain_warning:
   if is_instance_valid(distance_goal_note): distance_goal_note.volume_db = -30.0

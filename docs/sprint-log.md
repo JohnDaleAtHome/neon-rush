@@ -2097,3 +2097,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the treat chain expires on the frame a shield spawns ahead, keep the timeout sound without the bell. The shield still spawns.
 - Verdict: improved. tools/w26_c527_shield_ahead_chain_timeout.gd measured the -18 dB timeout plus -26 dB bell before versus the unchanged timeout alone after. One shield spawned and the chain reached zero in both cases. Isolated bell and timeout, an active chain, the chain warning, magnet expiry, shield equip and top-speed timeout passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:24 SGT on Dec 15.
+
+## Cycle 528 - keep protection ending clear when a shield appears (ccc98ad)
+- What: when post-hit protection ends on the frame a shield appears ahead, play the protection-end cue alone. The shield still spawns.
+- Verdict: improved. tools/w26_c528_shield_ahead_guard_release.gd measured the -28 dB release plus the -26 dB bell before versus the same release alone after. One shield spawned and protection reached zero in both cases. Standalone cues, still-active protection, chain timeout, magnet reminder, shield equip and top-speed release passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:24 SGT on Dec 15.

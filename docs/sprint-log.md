@@ -2222,3 +2222,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a hit makes any playing lane shuffle quieter so the impact sound takes priority. A shift with no hit keeps its normal level.
 - Verdict: improved. tools/w26_c552_lane_shift_impact.gd measured an overlapping foot shuffle at -34 dB instead of -28 dB while shield absorption held at -8 dB. The target lane, spent shield and hearts matched. Isolated cues, directional shifts, the shield-ahead bell mix and top-speed absorption passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:49 SGT on Dec 15.
+
+## Cycle 553 - keep a new shield audible during lane shifts (85e6119)
+- What: a lane shuffle plays more quietly under the new-shield equip cue. Picking up a spare shield leaves the shuffle unchanged.
+- Verdict: improved. tools/w26_c553_lane_shift_equip.gd measured the shuffle at -34 dB instead of -28 dB while equip stayed at -8 dB. Lane, shield state and hearts matched. Separate shift and equip, spare shields, absorption, directional shifts, the shield-ahead bell and top-speed equip passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:49 SGT on Dec 15.

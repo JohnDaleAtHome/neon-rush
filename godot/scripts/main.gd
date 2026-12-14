@@ -2552,10 +2552,11 @@ func _process(dt):
   sound("powerdown", 1.0, -18.0)
  # A new shield or impact takes priority over treat and magnet audio.
  var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact and not equipped_shield
+ var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact and not equipped_shield and not guard_ended and not cue_chain_loss
  if is_instance_valid(distance_goal_note):
   if contact_impact: distance_goal_note.volume_db = -20.0
   elif equipped_shield or warn_shadow_now or cue_magnet_expiry: distance_goal_note.volume_db = -17.0
- var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact and not equipped_shield and not guard_ended and not cue_chain_loss
+  elif cue_magnet_warning: distance_goal_note.volume_db = -30.0
  var reward_gain: float = -8.0
  if contact_impact: reward_gain = -20.0
  elif equipped_shield or warn_shadow_now or cue_magnet_expiry: reward_gain = -17.0

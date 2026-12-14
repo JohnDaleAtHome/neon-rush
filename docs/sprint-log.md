@@ -2182,3 +2182,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the treat-shower chime takes priority over the bell when a shield appears ahead on the same frame. Single pickups still let the bell play.
 - Verdict: improved. tools/w26_c544_shield_ahead_shower.gd measured the 1.40x, -8 dB chime plus -26 dB bell before versus the same chime alone after. One shield spawned, three treats were counted and the shower message matched. The standalone shower, ordinary pickup, tenth treat, magnet activation, held and muted shields passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:50 SGT on Dec 15.
+
+## Cycle 545 - keep the sky-treat cue clear when a shield appears (235fd3e)
+- What: a treat pickup high in a jump plays without the shield-ahead bell when both fall on one frame. Ordinary ground pickups leave the bell unchanged.
+- Verdict: improved. tools/w26_c545_shield_ahead_sky_treat.gd measured the 1.16x, -8 dB pickup plus -26 dB bell before versus the same pickup alone after. One treat counted, one shield spawned and jump height was 1.28m in both cases. Standalone sky pickup, ordinary ground pickup, treat shower, tenth treat, held and muted shields passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:50 SGT on Dec 15.

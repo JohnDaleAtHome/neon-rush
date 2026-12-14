@@ -1,0 +1,34 @@
+extends SceneTree
+func _init(): call_deferred("run")
+func frame(g, timer_due: bool, in_air: bool) -> Array:
+ g.start_level()
+ g.stop_audio()
+ g.spawn_time = 999.0
+ g.shield_time = 0.01 if timer_due else 10.0
+ g.height = 1.3 if in_air else 0.0
+ var item = g.box(Vector3.ONE,Vector3(0,1.3 if in_air else 0.8,-0.1),Color.WHITE)
+ item.set_meta("kind","orb")
+ g.entities.append(item)
+ g._process(0.025)
+ var clips: Array = []
+ for p in g.audio_players: clips.append([p.stream.resource_path.get_file(),roundi(p.volume_db),roundi(p.pitch_scale*100)])
+ var shields := 0
+ for entity in g.entities:
+  if entity.get_meta("kind") == "shield": shields += 1
+ return [clips,shields,g.collected,roundi(g.height*100)]
+func run():
+ var g = load("res://scenes/main.tscn").instantiate()
+ root.add_child(g)
+ await process_frame
+ g.set_process(false)
+ g.mode = "normal"
+ g.options.sound = true
+ var both := frame(g,true,true)
+ var solo := frame(g,false,true)
+ var ordinary := frame(g,true,false)
+ print("SHIELD AHEAD AND SKY TREAT: both=",both," solo=",solo," ordinary=",ordinary)
+ var ok: bool = both == [[["coin.wav",-8,116]],1,1,128] and solo == [[["coin.wav",-8,116]],0,1,128] and ordinary == [[["coin.wav",-8,100],["bell.wav",-26,172]],1,1,0]
+ g.stop_audio()
+ g.queue_free()
+ await process_frame
+ quit(0 if ok else 1)

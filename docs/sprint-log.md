@@ -1772,3 +1772,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when post-hit protection ends on a score-best frame, the record chime plays underneath the release cue.
 - Verdict: improved. tools/w26_c462_score_best_guard.gd measured the record cue at -32 dB instead of -8 dB and release steady at -28 dB. The best flag and zero protection matched. A record while protection was still active kept its usual gain. Magnet expiry, shadow, impact and 500m release probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:59 SGT.
+
+## Cycle 463 - keep chain timeout clear over a score best (5f9247b)
+- What: when a treat chain times out on the frame of a score best, the record chime leaves room for the timeout cue.
+- Verdict: improved. tools/w26_c463_score_best_chain_timeout.gd measured the record chime at -24 dB instead of -8 dB and timeout steady at -18 dB, with the same best flag and expired chain. A still-active chain did not lower the record cue. Guard release, magnet expiry, impact and solo 500m timeout probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:59 SGT.

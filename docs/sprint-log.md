@@ -1912,3 +1912,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a new shadow warning in Chase takes priority over a gold unlock chime. If the shadow has already warned, the unlock sounds as usual.
 - Verdict: improved. tools/w26_c490_gold_shadow.gd measured the unlock chime at -17 dB instead of -8 dB and the warning steady at -8 dB. The unlock and warning states matched. Solo unlock, already-active warning, shield, impact, partial progress and simultaneous goal-leg probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 19:01 SGT (22/22/22/22/18).
+
+## Cycle 491 - keep magnet expiry clear on a gold unlock (975b10e)
+- What: the gold unlock chime plays beneath the expiry cue if the magnet stops pulling on the same frame.
+- Verdict: improved. tools/w26_c491_gold_expiry.gd measured the gold chime at -17 dB instead of -8 dB, with expiry steady at -8 dB and both the unlock and zero magnet time unchanged. Solo gold, active magnet, shadow, shield, impact and partial progress expiry probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:01 SGT.

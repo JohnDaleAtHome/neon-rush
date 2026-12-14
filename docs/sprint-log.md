@@ -1767,3 +1767,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a magnet expires on the frame of a new score best, the record chime makes room for the expiry cue.
 - Verdict: improved. tools/w26_c461_score_best_expiry.gd measured the record chime at -17 dB instead of -8 dB under an unchanged -8 dB expiry cue. The score-best flag and zero magnet time matched. An active magnet did not lower the record chime. Shadow, shield, impact and solo 500m expiry probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:59 SGT.
+
+## Cycle 462 - keep protection release clear over a score best (5e25366)
+- What: when post-hit protection ends on a score-best frame, the record chime plays underneath the release cue.
+- Verdict: improved. tools/w26_c462_score_best_guard.gd measured the record cue at -32 dB instead of -8 dB and release steady at -28 dB. The best flag and zero protection matched. A record while protection was still active kept its usual gain. Magnet expiry, shadow, impact and 500m release probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:59 SGT.

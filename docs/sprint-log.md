@@ -1637,3 +1637,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a treat starts the magnet at 250m, the distance progress chime makes room for the activation cue.
 - Verdict: improved. tools/w26_c435_distance_magnet_start.gd measured distance progress at -18 dB instead of -8 dB with activation unchanged at -8 dB, the same treat collected and three seconds of magnet time. Separate distance progress and activation, tenth-treat activation, magnet expiry and the chain reminder probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:56 SGT.
+
+## Cycle 436 - keep the 250m chime distinct from routine treat pickups (45104a5)
+- What: if a routine treat pickup and the 250m cue coincide, the pickup note plays underneath the milestone. A newly activated magnet keeps its higher priority.
+- Verdict: improved. tools/w26_c436_distance_pickup.gd measured pickup gain dropping from -8 dB to -18 dB with the milestone steady at -8 dB. The treat count and goal flag matched. Solo pickup and distance, magnet activation, impact and tenth-treat milestone probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:56 SGT.

@@ -1992,3 +1992,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a solo 500m marker coincides with top speed, the distance chime makes room for the speed cue.
 - Verdict: improved. tools/w26_c506_big_mark_top_speed.gd measured the milestone at -17 dB instead of -8 dB at the Normal and Hard caps, with the speed cue steady at -8 dB and the same speed, distance mark and status. Solo cues, best and gold overlaps, and milestone magnet activation passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:05 SGT.
+
+## Cycle 507 - keep the top-speed cue clear over the 250m chime (cf619e0)
+- What: the 250m progress chime plays underneath the top-speed cue if both land on the same frame.
+- Verdict: improved. tools/w26_c507_distance_top_speed.gd measured progress at -17 dB instead of -8 dB at the Normal and Hard caps, with the speed cue steady at -8 dB and the same speed, progress flag and status. Separate cues, other distance overlaps, speed ramps and magnet activation passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:05 SGT.

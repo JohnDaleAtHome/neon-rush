@@ -1717,3 +1717,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a treat starts the magnet at a solo 500m milestone, the milestone plays more softly than the activation cue.
 - Verdict: improved. tools/w26_c451_big_mark_magnet_start.gd measured the milestone at -18 dB instead of -8 dB with activation steady at -8 dB. The milestone, treat pickup and three seconds of magnet time matched. Separate activation and milestone, existing reminders, 250m activation and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:58 SGT.
+
+## Cycle 452 - keep the 500m chime distinct from routine treat pickups (b5b4b3b)
+- What: if a routine treat pickup coincides with a solo 500m milestone, the pickup note plays underneath the milestone. Magnet activation and impact retain priority.
+- Verdict: improved. tools/w26_c452_big_mark_pickup.gd measured the pickup note at -18 dB rather than -8 dB, with the chime unchanged at -8 dB. The same distance marker and treat count matched. Solo pickup and milestone, magnet activation, impact, 250m pickup and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:58 SGT.

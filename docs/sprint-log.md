@@ -1797,3 +1797,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a routine treat lands on the score-best frame, its pickup note plays underneath the record chime. Magnet activation keeps priority.
 - Verdict: improved. tools/w26_c467_score_best_pickup.gd measured the pickup dropping from -8 dB to -18 dB, with the record cue at its usual -8 dB. The best flag, distance marker and pickup count matched. Solo pickup, solo record, magnet activation, solo 500m pickup and tenth-treat progress probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:00 SGT.
+
+## Cycle 468 - keep a score best clear on landing (b9eb6e3)
+- What: if a score-best chime plays on a landing frame, it takes the place of the routine landing sound.
+- Verdict: improved. tools/w26_c468_score_best_landing.gd measured two clips before versus just the -8 dB record after, with the same landing height, velocity, hearts and record state. Solo landing kept its -21 dB cue. 250m and solo 500m landing, landing weight and record pickup probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:00 SGT.

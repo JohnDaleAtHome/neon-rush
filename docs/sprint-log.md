@@ -2142,3 +2142,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the top-speed whoosh plays without the shield-ahead bell when both are due on one frame. The shield still spawns.
 - Verdict: improved. tools/w26_c536_shield_ahead_top_speed.gd measured the -8 dB whoosh and -26 dB bell before versus the same whoosh alone after. One shield spawned at the same Normal speed cap in both cases. Standalone cues, earlier speed ramps, shield equip and spare shield, gold unlock, distance record and mute passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:38 SGT on Dec 15.
+
+## Cycle 537 - keep the shield-ahead bell clear on landing (c90fb1b)
+- What: when a shield appears ahead on the landing frame, the bell takes priority over the ordinary landing sound. Standalone landings keep their sound.
+- Verdict: improved. tools/w26_c537_shield_ahead_landing.gd measured the -26 dB bell and -21 dB landing before versus the same bell alone after. The runner landed with the same height, velocity and hearts, and one shield spawned. Separate bell and landing, muted and held shields, shield equip and top-speed overlaps passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:38 SGT on Dec 15.

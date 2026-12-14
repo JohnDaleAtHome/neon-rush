@@ -1787,3 +1787,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the score-best chime plays more softly when the last-second treat-chain reminder sounds on the same frame.
 - Verdict: improved. tools/w26_c465_score_best_chain_reminder.gd measured the record at -30 dB instead of -8 dB, with the reminder unchanged at -26 dB. The score-best flag, two-treat chain and 0.98 seconds remaining matched. The record held at its usual level without a reminder. Magnet reminder, chain timeout, shadow and solo 500m reminder probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:59 SGT.
+
+## Cycle 466 - keep magnet activation distinct on a score best (36d14df)
+- What: when a treat starts the magnet on a score-best frame, the record chime makes room for the activation cue.
+- Verdict: improved. tools/w26_c466_score_best_magnet_start.gd measured the record cue at -18 dB instead of -8 dB, with the magnet cue steady at -8 dB, both with and without the 500m mark. The best flag, treat count and three seconds of magnet time matched. Solo record, chain and magnet reminders, and solo distance and tenth-treat magnet overlaps passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 15:00 SGT (22/22/22/22/18).

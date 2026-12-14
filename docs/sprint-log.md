@@ -1927,3 +1927,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a treat chain times out on the gold unlock frame, the unlock note plays underneath the timeout cue.
 - Verdict: improved. tools/w26_c493_gold_chain_timeout.gd measured the gold chime at -24 dB instead of -8 dB with timeout steady at -18 dB. The unlock and expired chain matched. Solo gold and still-active chain kept the normal chime. Protection release, expiry, impact and partial progress timeout probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:01 SGT.
+
+## Cycle 494 - keep the last-second magnet reminder clear on a gold unlock (dfacf57)
+- What: when the last-second magnet reminder sounds on a gold unlock frame, the unlock chime plays more softly.
+- Verdict: improved. tools/w26_c494_gold_magnet_reminder.gd measured the unlock chime at -30 dB instead of -8 dB, with the reminder steady at -25 dB. The unlock and 0.98 seconds left matched. Solo gold, an active magnet before the warning, timeout, expiry, shadow and partial-distance reminder probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:01 SGT.

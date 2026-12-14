@@ -1892,3 +1892,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: close calls that coincide with the distance record sound more softly beneath the tape chime.
 - Verdict: improved. tools/w26_c486_tape_dodge.gd measured the dodge cue at -17 dB instead of -8 dB, with the record steady at -8 dB. The same two-dodge streak, 30-point bonus and tape state matched. Separate dodge and tape cues, score and 500m overlaps, shadow warning and tape slide probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:01 SGT.
+
+## Cycle 487 - keep ring rewards distinct from the distance-record chime (89c16c1)
+- What: if the runner clears a ring on the distance-record frame, the reward sounds more softly under the tape chime.
+- Verdict: improved. tools/w26_c487_tape_clear.gd measured the ring reward at -17 dB instead of -8 dB, with tape steady at -8 dB and the same crossed tape and 20-point bonus. Separate ring and tape cues, score and 500m overlaps, close calls and shadow mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:01 SGT.

@@ -1777,3 +1777,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a treat chain times out on the frame of a score best, the record chime leaves room for the timeout cue.
 - Verdict: improved. tools/w26_c463_score_best_chain_timeout.gd measured the record chime at -24 dB instead of -8 dB and timeout steady at -18 dB, with the same best flag and expired chain. A still-active chain did not lower the record cue. Guard release, magnet expiry, impact and solo 500m timeout probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:59 SGT.
+
+## Cycle 464 - keep the magnet reminder clear over a score best (9a0cd89)
+- What: if the magnet has one second left when the runner sets a score best, the record chime plays underneath the reminder.
+- Verdict: improved. tools/w26_c464_score_best_magnet_reminder.gd measured the record cue at -30 dB instead of -8 dB and the reminder steady at -25 dB. The best flag and 0.98 seconds of magnet time matched. An active magnet before the warning did not lower the record cue. Chain timeout, expiry, shadow and solo 500m reminder probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:59 SGT.

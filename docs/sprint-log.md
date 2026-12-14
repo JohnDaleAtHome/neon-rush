@@ -1662,3 +1662,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a close-call reward that lands at 250m plays more softly underneath the distance chime.
 - Verdict: improved. tools/w26_c440_distance_dodge.gd measured -17 dB instead of -8 dB for the same close-call cue while the milestone stayed at -8 dB. The two-dodge streak and 30 bonus points matched. Solo progress, solo dodge and pickup and shadow mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:56 SGT.
+
+## Cycle 441 - keep ring clears distinct from the 250m chime (05c6c71)
+- What: when a ring clear and 250m progress coincide, the ring reward sounds underneath the distance chime.
+- Verdict: improved. tools/w26_c441_distance_clear.gd measured the ring cue at -17 dB instead of -8 dB, with the progress cue unchanged at -8 dB and the same 20-point bonus. Separate ring and progress cues, close calls, treat overlaps and shadow mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:56 SGT.

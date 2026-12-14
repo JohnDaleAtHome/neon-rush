@@ -1957,3 +1957,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the gold unlock lands at the top of a jump, its chime plays without the second pitch of the same clip.
 - Verdict: improved. tools/w26_c499_gold_crest.gd measured two clips before versus only the -8 dB gold cue after, with the same 1.44m crest and unlock flag. A separate crest retained the -30 dB cue. Gold landing, tape and partial-distance crests and treat overlap passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:04 SGT.
+
+## Cycle 500 - keep the gold unlock chime clear as a slide ends (c1fe18b)
+- What: if a slide ends on a gold unlock frame, the gold chime takes the place of the routine slide-release whoosh.
+- Verdict: improved. tools/w26_c500_gold_slide.gd measured two cues before versus just the -8 dB gold chime after, with the same slide timer, hearts and unlock. A separate release still sounds at -30 dB. Mid-slide unlock, gold crest and other slide-release probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:04 SGT.

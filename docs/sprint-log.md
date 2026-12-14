@@ -1732,3 +1732,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a solo 500m milestone lands at the top of a jump, the game plays the distance chime without layering a second pitch of the same sound.
 - Verdict: improved. tools/w26_c454_big_mark_crest.gd measured two chimes before versus only the -8 dB milestone after, with the same 1.44m crest and distance mark. A solo crest kept its -30 dB cue. Landing, 250m crest, treat and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 12:59 SGT (22/22/22/22/18).
+
+## Cycle 455 - keep the 500m chime clear as a slide ends (eb79af2)
+- What: the solo 500m chime plays without the routine release whoosh if a slide ends on the same frame.
+- Verdict: improved. tools/w26_c455_big_mark_slide.gd measured two cues before versus only the -8 dB milestone after, with the same slide time, distance mark and hearts. A separate slide release still sounds at -30 dB. Mid-slide milestone, 250m release, crest and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:59 SGT.

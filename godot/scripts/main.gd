@@ -2247,6 +2247,7 @@ func _process(dt):
  var dodge_pitch := 0.0
  var clear_pitch := 0.0
  var treat_note: AudioStreamPlayer = null
+ var chain_setup_cue := false
  var treat_goal_note: AudioStreamPlayer = null
  var magnet_note: AudioStreamPlayer = null
  var shield_pickup_gain := 0.0
@@ -2463,6 +2464,7 @@ func _process(dt):
      var chains_enabled: bool = mode in ["easy", "normal", "hard", "chase"]
      var repeat_chain: bool = chains_enabled and chain == 2 and magnet_time > 0.0
      var one_more: bool = chains_enabled and chain == 1
+     chain_setup_cue = one_more
      # Let the new magnet chime replace the plain pickup sound when possible.
      var activates_magnet: bool = chains_enabled and chain == 2 and magnet_time <= 0.0
      if not activates_magnet:
@@ -2646,7 +2648,7 @@ func _process(dt):
  if reached_top_speed_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
  var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield and not guard_ended
  # Time-sensitive cues and clearer progress feedback take priority over the shield-ahead bell.
- var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_ramp_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0 and treats_this_frame < 3 and not (treats_this_frame > 0 and height > 1.0)
+ var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_ramp_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0 and treats_this_frame < 3 and not (treats_this_frame > 0 and height > 1.0) and not chain_setup_cue
  if cue_shield_ahead:
   sound("bell", 1.72, -26.0)
  # Separate a clear from pickups and impacts in the same frame.

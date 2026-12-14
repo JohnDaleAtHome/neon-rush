@@ -2062,3 +2062,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the 2x chain-break warning takes priority over the whoosh if both play on the top-speed frame, same as the other record chimes.
 - Verdict: improved. tools/w26_c520_top_speed_chain_warning.gd measured the speed cue at -30 dB instead of -8 dB with the warning steady at -26 dB. Top speed, 2x chain and 0.98 seconds remaining matched. Solo speed, magnet reminder, chain timeout, magnet expiry and speed ramps passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 at 00:17 SGT on Dec 15.
+
+## Cycle 521 - keep magnet activation clear at top speed (20614bf)
+- What: the speed whoosh makes room for the new magnet chime when a third treat activates the magnet at top speed.
+- Verdict: improved. tools/w26_c521_top_speed_magnet_start.gd measured the whoosh at -18 dB instead of -8 dB while the magnet held at -8 dB. Speed, one treat collected, chain reset and the three-second magnet duration matched. Separate cues, chain warning, magnet reminder, gold unlock and tenth-treat mix passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:17 SGT on Dec 15.

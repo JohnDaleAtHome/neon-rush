@@ -1622,3 +1622,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if post-hit protection ends as the runner reaches 250m, the progress chime makes room for the protection release.
 - Verdict: improved. tools/w26_c432_distance_guard_release.gd measured the chime dropping from -8 dB to -32 dB and release unchanged at -28 dB. Distance progress and remaining protection matched. Solo progress, still-active protection, magnet, shadow, shield and impact probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:56 SGT.
+
+## Cycle 433 - keep the chain timeout audible at 250m (1e7dad0)
+- What: if a treat chain times out on the 250m progress frame, the distance chime leaves room for the timeout.
+- Verdict: improved. tools/w26_c433_distance_chain_timeout.gd measured the distance chime dropping from -8 dB to -24 dB while the timeout held at -18 dB. Distance progress and zero remaining chain matched. Solo progress, an active chain, the tenth-treat timeout and the existing 250m overlap probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:56 SGT.

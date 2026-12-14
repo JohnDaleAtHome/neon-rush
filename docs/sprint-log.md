@@ -1687,3 +1687,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a solo 500m milestone sounds more softly if the approaching shadow warns on the same frame. A shadow that has already warned does not lower it.
 - Verdict: improved. tools/w26_c445_big_mark_shadow.gd measured the milestone at -17 dB instead of -8 dB and the warning steady at -8 dB. The distance mark and warning state matched. Solo milestone, already-active warning, shield, impact and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:57 SGT.
+
+## Cycle 446 - keep magnet expiry clear over the 500m chime (b780e5f)
+- What: when the magnet stops pulling on the same frame as a solo 500m milestone, its expiry cue takes priority over the chime.
+- Verdict: improved. tools/w26_c446_big_mark_expiry.gd measured the milestone at -17 dB instead of -8 dB and the expiry cue steady at -8 dB, with the same distance mark and zero magnet time. Solo milestone, still-active magnet, shield, impact, shadow, 250m expiry and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:57 SGT.

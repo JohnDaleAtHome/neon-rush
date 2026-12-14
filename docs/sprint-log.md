@@ -1697,3 +1697,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when post-hit protection ends at a solo 500m milestone, the distance chime makes room for the release cue.
 - Verdict: improved. tools/w26_c447_big_mark_guard.gd measured the milestone at -32 dB instead of -8 dB, while release held at -28 dB. The distance mark and zero protection matched. Solo milestone, still-active protection, magnet expiry, shadow, impact, 250m release and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:57 SGT.
+
+## Cycle 448 - keep the chain timeout clear over the 500m chime (2c70280)
+- What: if a treat chain breaks from timeout on the same frame as a solo 500m milestone, the milestone chime plays more softly than the timeout cue.
+- Verdict: improved. tools/w26_c448_big_mark_chain_timeout.gd measured the milestone at -24 dB instead of -8 dB while timeout held at -18 dB. The distance marker and expired chain matched. Solo milestone, ongoing chain, guard release, magnet expiry, 250m timeout and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:57 SGT.

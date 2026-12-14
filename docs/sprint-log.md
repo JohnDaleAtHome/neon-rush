@@ -1657,3 +1657,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the 250m chime plays by itself if a slide ends on the same frame.
 - Verdict: improved. tools/w26_c439_distance_slide.gd measured two clips before versus only the -8 dB milestone after, with the same slide and heart state. Solo release kept its -30 dB whoosh. A milestone mid-slide, treat and slide release, landing and crest probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:56 SGT.
+
+## Cycle 440 - keep close calls distinct from the 250m chime (dfda4dc)
+- What: a close-call reward that lands at 250m plays more softly underneath the distance chime.
+- Verdict: improved. tools/w26_c440_distance_dodge.gd measured -17 dB instead of -8 dB for the same close-call cue while the milestone stayed at -8 dB. The two-dodge streak and 30 bonus points matched. Solo progress, solo dodge and pickup and shadow mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:56 SGT.

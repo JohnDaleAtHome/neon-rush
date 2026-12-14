@@ -2187,3 +2187,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a treat pickup high in a jump plays without the shield-ahead bell when both fall on one frame. Ordinary ground pickups leave the bell unchanged.
 - Verdict: improved. tools/w26_c545_shield_ahead_sky_treat.gd measured the 1.16x, -8 dB pickup plus -26 dB bell before versus the same pickup alone after. One treat counted, one shield spawned and jump height was 1.28m in both cases. Standalone sky pickup, ordinary ground pickup, treat shower, tenth treat, held and muted shields passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:50 SGT on Dec 15.
+
+## Cycle 546 - keep the one-more-treat cue clear when a shield appears (ea4bc6b)
+- What: when a pickup brings the chain to two treats on the shield-spawn frame, keep the chain cue without the shield-ahead bell. An ordinary first pickup still lets the bell play.
+- Verdict: improved. tools/w26_c546_shield_ahead_chain_setup.gd measured the 1.12x, -8 dB pickup plus -26 dB bell before versus the unchanged pickup alone after. One shield and one treat were recorded and the chain reached two in both cases. Separate chain cue, ordinary pickup, sky treat, shower, magnet activation, held and muted shields passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 at 05:49 SGT on Dec 15.

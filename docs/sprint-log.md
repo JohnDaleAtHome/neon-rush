@@ -2167,3 +2167,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the ring-clear cue takes priority over the bell if a shield appears ahead on the same frame. The shield still spawns.
 - Verdict: improved. tools/w26_c541_shield_ahead_ring_clear.gd measured the -26 dB bell plus the -8 dB ring-clear cue before versus the same clear cue alone after. One shield spawned and the +20 jump bonus matched. Separate cues, dodge, crest, held and muted shields, and the top-speed clear passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:50 SGT on Dec 15.
+
+## Cycle 542 - keep the first speed ramp clear when a shield appears (7d2b517)
+- What: the first speed ramp plays without the shield-ahead bell if both are due on one frame. The shield still spawns.
+- Verdict: improved. tools/w26_c542_shield_ahead_first_ramp.gd measured the -14 dB whoosh plus -26 dB bell before versus the same whoosh alone after. Speed and the one shield ahead matched. Standalone cues, speed ramps and caps, ring clear, held and muted shields passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:50 SGT on Dec 15.

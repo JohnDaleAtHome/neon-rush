@@ -1937,3 +1937,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the last-second treat-chain reminder plays on a gold unlock frame, the unlock chime makes room for it.
 - Verdict: improved. tools/w26_c495_gold_chain_reminder.gd measured the unlock chime at -30 dB instead of -8 dB, with the reminder steady at -26 dB. Unlock, two-treat chain and 0.98 seconds remaining matched. Solo gold, still-active chain before the reminder, magnet reminder, chain timeout and distance record reminder probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:01 SGT.
+
+## Cycle 496 - keep magnet activation distinct on a gold unlock (43c8e1e)
+- What: when a treat starts the magnet on the gold unlock frame, the unlock chime plays underneath the activation sound.
+- Verdict: improved. tools/w26_c496_gold_magnet_start.gd measured the gold chime at -18 dB instead of -8 dB, with activation steady at -8 dB. The unlock, treat count and three seconds of magnet time matched. Separate cues, chain reminder, magnet reminder, partial-distance activation and simultaneous goal-leg probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 20:04 SGT (22/22/22/22/18).

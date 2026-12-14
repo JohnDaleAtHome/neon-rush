@@ -2152,3 +2152,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a shield appears ahead as a grounded slide ends, the bell takes priority over the slide-release whoosh. Standalone slide releases keep their sound.
 - Verdict: improved. tools/w26_c538_shield_ahead_slide.gd measured the -26 dB bell and -30 dB whoosh before versus the same bell alone after. The slide ended and one shield spawned, with hearts unchanged. Separate cues, landing, top speed, shield equip, held and muted controls passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:38 SGT on Dec 15.
+
+## Cycle 539 - keep the shield-ahead bell clear at the jump crest (6e0ffd7)
+- What: the shield-ahead bell takes priority over the jump crest sound when both are due on one frame. Jump crests without the bell keep their sound.
+- Verdict: improved. tools/w26_c539_shield_ahead_crest.gd measured the -26 dB bell plus -30 dB crest before versus the unchanged bell alone after. Height was 1.44m at the crest and one shield spawned in both cases. Separate cues, slide release, landing, held and muted shields, and top-speed crest passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:38 SGT on Dec 15.

@@ -2502,6 +2502,7 @@ func _process(dt):
        # Distinguish starting the magnet from an ordinary treat pickup.
        sound("piece")
        if options.sound: magnet_note = audio_players.back()
+       if is_instance_valid(treat_goal_note) and is_instance_valid(magnet_note): magnet_note.volume_db = -18.0
        # W26 cycle 24: name the reward - the cyan aura ring appears with no
        # explanation otherwise.
        if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "MAGNET!", Color("9fe8ff"))
@@ -2557,7 +2558,7 @@ func _process(dt):
  elif cue_chain_loss: reward_gain = -24.0
  elif cue_magnet_warning: reward_gain = -30.0
  if reward_gain < -8.0:
-  if is_instance_valid(magnet_note): magnet_note.volume_db = reward_gain
+  if is_instance_valid(magnet_note): magnet_note.volume_db = minf(magnet_note.volume_db, reward_gain)
   if is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, reward_gain)
   if (contact_impact or warn_shadow_now or equipped_shield or cue_magnet_expiry or cue_chain_loss or cue_magnet_warning or guard_ended) and is_instance_valid(treat_goal_note):
    treat_goal_note.volume_db = reward_gain

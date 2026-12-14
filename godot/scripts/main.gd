@@ -2658,6 +2658,7 @@ func _process(dt):
   if is_instance_valid(big_mark_note): big_mark_note.volume_db = -30.0
   if is_instance_valid(score_best_note): score_best_note.volume_db = -30.0
   if is_instance_valid(distance_record_note): distance_record_note.volume_db = -30.0
+  if is_instance_valid(gold_unlock_note): gold_unlock_note.volume_db = -30.0
   sound("coin", 1.62, -26.0)
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)

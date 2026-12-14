@@ -1922,3 +1922,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if post-hit protection ends on the gold unlock frame, the unlock chime makes room for the release cue.
 - Verdict: improved. tools/w26_c492_gold_guard.gd measured the unlock at -32 dB instead of -8 dB, with release unchanged at -28 dB. The same gold unlock and zero protection matched. Protection that was still active did not lower the chime. Expiry, shadow, impact and distance-record release probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:01 SGT.
+
+## Cycle 493 - keep chain timeout clear on a gold unlock (8440c9c)
+- What: when a treat chain times out on the gold unlock frame, the unlock note plays underneath the timeout cue.
+- Verdict: improved. tools/w26_c493_gold_chain_timeout.gd measured the gold chime at -24 dB instead of -8 dB with timeout steady at -18 dB. The unlock and expired chain matched. Solo gold and still-active chain kept the normal chime. Protection release, expiry, impact and partial progress timeout probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:01 SGT.

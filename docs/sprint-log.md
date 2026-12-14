@@ -1607,3 +1607,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the 250m chime and an approaching-shadow warning coincide in Chase, the progress chime plays more softly. A shadow that has already warned does not lower it.
 - Verdict: improved. tools/w26_c429_distance_shadow.gd measured the chime dropping from -8 dB to -17 dB, with the warning at its existing -8 dB and both flags unchanged. Solo progress, already-warned danger, shield, impact and tenth-treat shadow probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:56 SGT.
+
+## Cycle 430 - keep magnet expiry clear over the 250m progress cue (748eeac)
+- What: the partial 250m chime makes room for the cue that the magnet has stopped pulling.
+- Verdict: improved. tools/w26_c430_distance_magnet_expiry.gd measured the chime dropping from -8 dB to -17 dB under the unchanged -8 dB expiry cue. The distance flag and zero remaining magnet time matched. Solo progress, still-active magnet, shadow, shield, impact and tenth-treat expiry probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:56 SGT.

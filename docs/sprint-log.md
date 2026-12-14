@@ -1902,3 +1902,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the runner takes a hit on the gold unlock frame, the unlock chime plays underneath the impact cue.
 - Verdict: improved. tools/w26_c488_gold_impact.gd measured the unlock chime at -20 dB instead of -8 dB with the hit still at -8 dB. Unlock state, treats and heart cost matched. A gold unlock without a hit kept its -8 dB chime. Partial progress, simultaneous goal legs and score-best mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:01 SGT.
+
+## Cycle 489 - keep a new shield audible on a gold unlock (0075a3a)
+- What: when a new shield is collected on the gold unlock frame, the unlock chime plays underneath the equip sound. A spare shield does not lower the chime.
+- Verdict: improved. tools/w26_c489_gold_shield.gd measured the gold chime at -17 dB instead of -8 dB, with equip steady at -8 dB and no change to unlock or shield state. Solo gold, spare shield, impact, partial-goal shield and shared goal-leg probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:01 SGT.

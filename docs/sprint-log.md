@@ -1867,3 +1867,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a treat starts the magnet on the distance-record frame, the tape chime makes room for the activation cue.
 - Verdict: improved. tools/w26_c481_tape_magnet_start.gd measured the tape chime at -18 dB instead of -8 dB and activation unchanged at -8 dB, with the same treat, tape state and three seconds of magnet time. Solo tape, solo activation, chain and magnet reminders and score-best activation passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:00 SGT.
+
+## Cycle 482 - keep the distance-record chime distinct from routine pickups (2e29c77)
+- What: if a routine treat pickup coincides with crossing the distance-record tape, the pickup sounds more softly beneath the tape chime.
+- Verdict: improved. tools/w26_c482_tape_pickup.gd measured pickup gain at -18 dB instead of -8 dB, with the record cue steady at -8 dB. The crossed tape and pickup count matched. Solo tape and pickup, magnet activation, impact, score-best pickup and shared distance probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:00 SGT.

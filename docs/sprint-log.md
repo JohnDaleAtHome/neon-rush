@@ -2197,3 +2197,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a chain completed while the magnet is active keeps its payoff sound without the shield-ahead bell if both happen on one frame. The shield still spawns, and a normal pickup still lets the bell play.
 - Verdict: improved. tools/w26_c547_shield_ahead_repeat_chain.gd measured the 1.28x, -8 dB pickup plus -26 dB bell before versus the same pickup alone after. A shield spawned, one treat landed, the chain reset, the +25 bonus posted and the magnet had 1.975 seconds left in both cases. Separate payoff, ordinary pickup, chain setup, sky treat, shower, magnet activation, held and muted shields passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:49 SGT on Dec 15.
+
+## Cycle 548 - keep buffered takeoff clear when a shield appears (5541fa9)
+- What: when a buffered jump fires as a shield appears ahead, the takeoff sound confirms the input without the shield-ahead bell. The shield still spawns.
+- Verdict: improved. tools/w26_c548_shield_ahead_buffered_jump.gd measured the -8 dB jump plus -26 dB bell before versus the same jump alone after. Jump velocity, heights, hearts and the one shield ahead matched. Separate cues, ordinary landing, jump crest, held and muted shields passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:49 SGT on Dec 15.

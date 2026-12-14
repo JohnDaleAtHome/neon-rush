@@ -2535,6 +2535,12 @@ func _process(dt):
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+ # The full gold chime follows on the next frame if this pickup closes both legs.
+ if running and collected >= 10 and is_instance_valid(distance_goal_note):
+  distance_goal_note.stop()
+  audio_players.erase(distance_goal_note)
+  distance_goal_note.queue_free()
+  distance_goal_note = null
  # Do not announce protection ending if another hit immediately renews it.
  var warn_shadow_now: bool = shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0
  var equipped_shield: bool = running and shield and shield_pickup_gain == -8.0

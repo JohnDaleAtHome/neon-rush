@@ -2177,3 +2177,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the middle speed ramp takes priority over the bell when both land on the same frame. The shield still spawns.
 - Verdict: improved. tools/w26_c543_shield_ahead_middle_ramp.gd measured an -11 dB speed cue and -26 dB bell before versus the same speed cue alone after, with identical speed and one shield spawned. Separate cues, first ramp, top speed, all cap sounds, held and muted shields passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:50 SGT on Dec 15.
+
+## Cycle 544 - keep the treat shower cue clear when a shield appears (b6f3c37)
+- What: the treat-shower chime takes priority over the bell when a shield appears ahead on the same frame. Single pickups still let the bell play.
+- Verdict: improved. tools/w26_c544_shield_ahead_shower.gd measured the 1.40x, -8 dB chime plus -26 dB bell before versus the same chime alone after. One shield spawned, three treats were counted and the shower message matched. The standalone shower, ordinary pickup, tenth treat, magnet activation, held and muted shields passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:50 SGT on Dec 15.

@@ -1932,3 +1932,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the last-second magnet reminder sounds on a gold unlock frame, the unlock chime plays more softly.
 - Verdict: improved. tools/w26_c494_gold_magnet_reminder.gd measured the unlock chime at -30 dB instead of -8 dB, with the reminder steady at -25 dB. The unlock and 0.98 seconds left matched. Solo gold, an active magnet before the warning, timeout, expiry, shadow and partial-distance reminder probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:01 SGT.
+
+## Cycle 495 - keep the chain reminder clear on a gold unlock (93d27fc)
+- What: if the last-second treat-chain reminder plays on a gold unlock frame, the unlock chime makes room for it.
+- Verdict: improved. tools/w26_c495_gold_chain_reminder.gd measured the unlock chime at -30 dB instead of -8 dB, with the reminder steady at -26 dB. Unlock, two-treat chain and 0.98 seconds remaining matched. Solo gold, still-active chain before the reminder, magnet reminder, chain timeout and distance record reminder probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:01 SGT.

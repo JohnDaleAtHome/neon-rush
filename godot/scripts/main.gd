@@ -2627,7 +2627,7 @@ func _process(dt):
   elif guard_ended: dodge_gain = -32.0
   elif cue_chain_loss: dodge_gain = -24.0
   elif cue_magnet_warning or cue_chain_warning: dodge_gain = -30.0
-  elif treats_this_frame > 0 or is_instance_valid(distance_goal_note) or is_instance_valid(big_mark_note) or is_instance_valid(score_best_note): dodge_gain = -17.0
+  elif treats_this_frame > 0 or is_instance_valid(distance_goal_note) or is_instance_valid(big_mark_note) or is_instance_valid(score_best_note) or is_instance_valid(distance_record_note): dodge_gain = -17.0
   sound("coin", dodge_pitch, dodge_gain)
  # Let a pickup or clear take priority over the slide release.
  if grounded_slide_end and running and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not contact_impact and clear_pitch == 0.0 and treats_this_frame == 0 and not equipped_shield and not warn_shadow_now and not cue_magnet_expiry and not cue_chain_loss and not guard_ended and not cue_magnet_warning and not cue_chain_warning:

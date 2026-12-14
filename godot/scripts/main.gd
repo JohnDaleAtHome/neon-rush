@@ -2676,6 +2676,7 @@ func _process(dt):
   sound("star", 0.93, -25.0)
  elif cue_chain_warning:
   if is_instance_valid(distance_goal_note): distance_goal_note.volume_db = -30.0
+  if is_instance_valid(top_speed_note): top_speed_note.volume_db = -30.0
   if is_instance_valid(big_mark_note): big_mark_note.volume_db = -30.0
   if is_instance_valid(score_best_note): score_best_note.volume_db = -30.0
   if is_instance_valid(distance_record_note): distance_record_note.volume_db = -30.0

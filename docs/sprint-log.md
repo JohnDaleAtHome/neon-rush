@@ -1707,3 +1707,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a solo 500m milestone chime makes room for the magnet reminder when both play on the same frame.
 - Verdict: improved. tools/w26_c449_big_mark_magnet_reminder.gd measured the milestone at -30 dB instead of -8 dB and the reminder unchanged at -25 dB, with the same milestone and 0.98 seconds left. Solo milestone, active magnet, expiry, chain timeout and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 11:58 SGT (22/22/22/22/18).
+
+## Cycle 450 - keep the chain reminder clear at 500m (489e4f0)
+- What: the solo 500m chime plays more softly if the last-second treat-chain reminder sounds on the same frame.
+- Verdict: improved. tools/w26_c450_big_mark_chain_reminder.gd measured the chime at -30 dB instead of -8 dB, with the reminder unchanged at -26 dB. The same distance mark, two-treat chain and 0.98 seconds remaining matched. Solo milestone, ongoing chain, timeout, magnet reminder, 250m reminder and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:58 SGT.

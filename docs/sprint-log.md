@@ -1967,3 +1967,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a close-call reward lands on a gold unlock frame, the reward plays more softly underneath the chime.
 - Verdict: improved. tools/w26_c501_gold_dodge.gd measured the close-call cue at -17 dB instead of -8 dB, with gold steady at -8 dB and the same unlock, two-dodge streak and 30-point bonus. Solo cues, gold slide, distance dodges and shadow mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:04 SGT.
+
+## Cycle 502 - keep ring rewards distinct from the gold unlock chime (add2ecf)
+- What: when a ring clear lands on the gold unlock frame, its reward note plays under the unlock chime.
+- Verdict: improved. tools/w26_c502_gold_clear.gd measured the ring cue at -17 dB instead of -8 dB, with the gold chime steady at -8 dB. The unlock and 20-point bonus matched. Separate cues, gold close calls, distance ring rewards and shadow probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 21:05 SGT (22/22/22/22/18).

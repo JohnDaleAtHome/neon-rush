@@ -2212,3 +2212,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a jump pressed from the ground keeps its takeoff sound without the shield-ahead bell if a shield appears during takeoff. Buffered jumps keep the same priority and the shield still spawns.
 - Verdict: improved. tools/w26_c550_shield_ahead_takeoff.gd measured the -8 dB jump plus -26 dB bell before versus the same jump alone after. Launch height, velocity, hearts and one shield ahead matched. Standalone cues, buffered takeoff, lane shift, landing, and held and muted shields passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:49 SGT on Dec 15.
+
+## Cycle 551 - give left and right lane shifts distinct footstep pitches (e1d2289)
+- What: a grounded shift left sounds slightly lower than a shift right. Lane movement and volume are unchanged.
+- Verdict: improved. tools/w26_c551_lane_shift_direction.gd measured both directions at 1.15x pitch before versus 1.08x left and 1.22x right at the same -28 dB after. The same lanes were reached. Muted shifts and blocked edge taps stayed silent. The rapid-tap single shuffle and shield-bell mix passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 at 06:49 SGT on Dec 15.

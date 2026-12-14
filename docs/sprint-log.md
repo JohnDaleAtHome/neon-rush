@@ -1627,3 +1627,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a treat chain times out on the 250m progress frame, the distance chime leaves room for the timeout.
 - Verdict: improved. tools/w26_c433_distance_chain_timeout.gd measured the distance chime dropping from -8 dB to -24 dB while the timeout held at -18 dB. Distance progress and zero remaining chain matched. Solo progress, an active chain, the tenth-treat timeout and the existing 250m overlap probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:56 SGT.
+
+## Cycle 434 - keep the chain reminder audible at 250m (e233339)
+- What: the 250m progress chime makes room for the last-second chain reminder only if the reminder actually plays.
+- Verdict: improved. tools/w26_c434_distance_chain_reminder.gd measured the distance chime dropping from -8 dB to -30 dB with the reminder unchanged at -26 dB. The 250m flag, two-treat chain and 0.98 seconds remaining matched. Solo progress, a chain not yet due for reminder and the prior 250m overlap probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:56 SGT.

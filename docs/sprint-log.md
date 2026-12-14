@@ -1752,3 +1752,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the score-best chime softens when a hit lands on the same frame, including when a distance milestone shares the score-best cue.
 - Verdict: improved. tools/w26_c458_score_best_impact.gd measured the record cue at -20 dB instead of -8 dB with the hit unchanged at -8 dB, with or without the 500m mark. The best flag and heart cost matched. An unharmed shared best retained its -8 dB cue. Separate distance impact and treat-progress probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:59 SGT.
+
+## Cycle 459 - keep a new shield audible over a score best (c71a03b)
+- What: a shield equip takes priority over a score-best chime. A spare shield does not lower it.
+- Verdict: improved. tools/w26_c459_score_best_shield.gd measured the shared record chime at -17 dB instead of -8 dB, with the equip cue steady at -8 dB. The score-best flag, distance marker and shield state matched. Spare shield, impact and solo distance shield probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:59 SGT.

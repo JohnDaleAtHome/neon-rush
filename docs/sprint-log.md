@@ -1862,3 +1862,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the distance-record tape chime plays more softly if the last-second chain reminder sounds on the same frame.
 - Verdict: improved. tools/w26_c480_tape_chain_reminder.gd measured the tape cue at -30 dB instead of -8 dB with reminder steady at -26 dB. The crossed tape, two-treat chain and 0.98 seconds remaining matched. Solo tape, active chain, timeout and magnet and record reminder probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:00 SGT.
+
+## Cycle 481 - keep magnet activation distinct at a distance record (8f8334b)
+- What: if a treat starts the magnet on the distance-record frame, the tape chime makes room for the activation cue.
+- Verdict: improved. tools/w26_c481_tape_magnet_start.gd measured the tape chime at -18 dB instead of -8 dB and activation unchanged at -8 dB, with the same treat, tape state and three seconds of magnet time. Solo tape, solo activation, chain and magnet reminders and score-best activation passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:00 SGT.

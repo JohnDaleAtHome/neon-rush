@@ -1702,3 +1702,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a treat chain breaks from timeout on the same frame as a solo 500m milestone, the milestone chime plays more softly than the timeout cue.
 - Verdict: improved. tools/w26_c448_big_mark_chain_timeout.gd measured the milestone at -24 dB instead of -8 dB while timeout held at -18 dB. The distance marker and expired chain matched. Solo milestone, ongoing chain, guard release, magnet expiry, 250m timeout and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:57 SGT.
+
+## Cycle 449 - keep the last-second magnet reminder clear at 500m (792fd33)
+- What: a solo 500m milestone chime makes room for the magnet reminder when both play on the same frame.
+- Verdict: improved. tools/w26_c449_big_mark_magnet_reminder.gd measured the milestone at -30 dB instead of -8 dB and the reminder unchanged at -25 dB, with the same milestone and 0.98 seconds left. Solo milestone, active magnet, expiry, chain timeout and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 11:58 SGT (22/22/22/22/18).

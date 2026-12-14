@@ -1822,3 +1822,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a ring clear lands on a score-best frame, the ring reward plays underneath the record chime.
 - Verdict: improved. tools/w26_c472_score_best_clear.gd measured the ring cue at -17 dB instead of -8 dB, with the record steady at -8 dB. The best flag, distance mark and 20-point bonus matched. Standalone cues, close calls, distance ring clears and shadow mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 16:02 SGT (22/22/22/22/18).
+
+## Cycle 473 - give impacts priority over the distance-record chime (9b408e4)
+- What: if the runner hits an obstacle while crossing the personal distance record, the tape chime plays more softly than the impact.
+- Verdict: improved. tools/w26_c473_tape_impact.gd measured the tape chime at -20 dB instead of -8 dB, with the hit steady at -8 dB and the same heart cost and feedback. Solo tape and solo hit kept their usual mix. Shared-distance, score-best and 500m probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:02 SGT.

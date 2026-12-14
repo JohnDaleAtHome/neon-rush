@@ -2023,9 +2023,12 @@ func _process(dt):
  if reached_jump_crest:
   apex_done = true
   if feel_allowed(): spawn_apex_spark(player.position + Vector3(0, 1.7, 0))
+ var buffered_takeoff := false
  if height == 0:
   velocity = 0
-  if jump_buffer > 0: input_action(0)
+  if jump_buffer > 0:
+   input_action(0)
+   buffered_takeoff = velocity > 0.0
  player.position.y = height
  var grounded_slide_end: bool = slide_ended and height == 0.0 and velocity <= 0.0
  if guard > 0 and guard_bubble == null and is_instance_valid(player):
@@ -2648,7 +2651,7 @@ func _process(dt):
  if reached_top_speed_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
  var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield and not guard_ended
  # Time-sensitive cues and clearer progress feedback take priority over the shield-ahead bell.
- var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_ramp_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0 and treats_this_frame < 3 and not (treats_this_frame > 0 and height > 1.0) and not chain_pickup_cue
+ var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_ramp_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0 and treats_this_frame < 3 and not (treats_this_frame > 0 and height > 1.0) and not chain_pickup_cue and not buffered_takeoff
  if cue_shield_ahead:
   sound("bell", 1.72, -26.0)
  # Separate a clear from pickups and impacts in the same frame.

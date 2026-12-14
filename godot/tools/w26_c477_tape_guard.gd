@@ -1,0 +1,31 @@
+extends SceneTree
+func _init(): call_deferred("run")
+func frame(g, guard_time: float) -> Array:
+ g.start_level()
+ g.stop_audio()
+ g.spawn_time = 999.0
+ g.run_best_at_start = 0
+ g.best_tape_dist = 480.0
+ g.distance = 479.9
+ g.dist_mark = 4
+ g.dist_goal_announced = true
+ g.guard = guard_time
+ g._process(0.025)
+ var clips: Array = []
+ for p in g.audio_players: clips.append([p.stream.resource_path.get_file(),roundi(p.volume_db)])
+ return [clips,g.best_tape_dist,roundi(g.guard*1000)]
+func run():
+ var g = load("res://scenes/main.tscn").instantiate()
+ root.add_child(g)
+ await process_frame
+ g.set_process(false)
+ g.mode = "chase"
+ g.options.sound = true
+ var solo := frame(g,0.0)
+ var release := frame(g,0.005)
+ var active := frame(g,2.0)
+ print("DISTANCE RECORD AND GUARD RELEASE: solo=",solo," release=",release," active=",active)
+ g.stop_audio()
+ g.queue_free()
+ await process_frame
+ quit(0 if solo == [[ ["star.wav",-8] ],-1,0] and release == [[ ["star.wav",-32], ["powerdown.wav",-28] ],-1,0] and active == [[ ["star.wav",-8] ],-1,1975] else 1)

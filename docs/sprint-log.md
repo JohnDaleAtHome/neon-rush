@@ -1842,3 +1842,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the magnet expires as the runner crosses the distance-record tape, the record chime plays more softly than the expiry cue.
 - Verdict: improved. tools/w26_c476_tape_expiry.gd measured the record chime at -17 dB instead of -8 dB with expiry steady at -8 dB. The tape state and zero remaining magnet time matched. Solo tape, an active magnet, shadow, shield, impact and score-best expiry probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:02 SGT.
+
+## Cycle 477 - keep protection release clear over a distance record (52cb9d4)
+- What: the distance-record tape chime makes room for the release sound if post-hit protection ends on the same frame.
+- Verdict: improved. tools/w26_c477_tape_guard.gd measured the tape cue at -32 dB instead of -8 dB, with release steady at -28 dB and the same tape and zero protection state. Solo tape and still-active protection retained their previous mix. Expiry, shadow, impact and score-best release probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:02 SGT.

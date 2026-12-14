@@ -1962,3 +1962,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a slide ends on a gold unlock frame, the gold chime takes the place of the routine slide-release whoosh.
 - Verdict: improved. tools/w26_c500_gold_slide.gd measured two cues before versus just the -8 dB gold chime after, with the same slide timer, hearts and unlock. A separate release still sounds at -30 dB. Mid-slide unlock, gold crest and other slide-release probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:04 SGT.
+
+## Cycle 501 - keep close calls distinct from the gold unlock chime (61c1ad4)
+- What: when a close-call reward lands on a gold unlock frame, the reward plays more softly underneath the chime.
+- Verdict: improved. tools/w26_c501_gold_dodge.gd measured the close-call cue at -17 dB instead of -8 dB, with gold steady at -8 dB and the same unlock, two-dodge streak and 30-point bonus. Solo cues, gold slide, distance dodges and shadow mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:04 SGT.

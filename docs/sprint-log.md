@@ -1982,3 +1982,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a gold unlock lands on the frame the runner reaches top speed, the unlock chime makes room for the speed cue.
 - Verdict: improved. tools/w26_c504_gold_top_speed.gd measured the unlock at -17 dB instead of -8 dB at the Normal and Hard caps, with the speed cue steady at -8 dB and no change to cap, unlock or status text. Solo speed and gold, score best, magnet activation and impact probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:05 SGT.
+
+## Cycle 505 - keep the top-speed cue clear over a distance record (12febb7)
+- What: when the runner reaches top speed as they cross the distance-record tape, the tape chime makes room for the speed cue.
+- Verdict: improved. tools/w26_c505_tape_top_speed.gd measured the tape chime at -17 dB instead of -8 dB at the Normal and Hard caps, with the speed cue steady at -8 dB and the same cap, tape state and status text. Solo cues, score and gold overlaps, shared distance cues and magnet activation passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:05 SGT.

@@ -1617,3 +1617,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the magnet has one second left on the 250m progress frame, the distance chime makes room for the reminder.
 - Verdict: improved. tools/w26_c431_distance_magnet_reminder.gd measured the distance chime dropping from -8 dB to -30 dB, with the reminder unchanged at -25 dB. Distance progress and 0.98 seconds of magnet time matched. Solo progress, active magnet, expiry, shadow, shield, impact and tenth-treat reminder probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 08:56 SGT (22/22/22/22/18).
+
+## Cycle 432 - keep the protection release audible at 250m (6c469ea)
+- What: if post-hit protection ends as the runner reaches 250m, the progress chime makes room for the protection release.
+- Verdict: improved. tools/w26_c432_distance_guard_release.gd measured the chime dropping from -8 dB to -32 dB and release unchanged at -28 dB. Distance progress and remaining protection matched. Solo progress, still-active protection, magnet, shadow, shield and impact probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:56 SGT.

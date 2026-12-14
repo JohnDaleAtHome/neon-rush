@@ -2567,6 +2567,7 @@ func _process(dt):
   if contact_impact: score_best_note.volume_db = -20.0
   elif equipped_shield or warn_shadow_now or cue_magnet_expiry: score_best_note.volume_db = -17.0
   elif guard_ended: score_best_note.volume_db = -32.0
+  elif cue_chain_loss: score_best_note.volume_db = -24.0
  if is_instance_valid(big_mark_note):
   if contact_impact: big_mark_note.volume_db = -20.0
   elif equipped_shield or warn_shadow_now or cue_magnet_expiry: big_mark_note.volume_db = -17.0

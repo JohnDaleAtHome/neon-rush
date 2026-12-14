@@ -1597,3 +1597,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the partial 250m goal chime softens when an impact lands on the same frame.
 - Verdict: improved. tools/w26_c427_distance_contact.gd measured the partial chime declining from -8 dB to -20 dB under the unchanged -8 dB hit while 250m progress and heart cost matched. Solo progress, the shared personal record, full gold unlock and tenth-treat impact probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:56 SGT.
+
+## Cycle 428 - keep a new shield audible over the 250m progress cue (b9a377a)
+- What: if a new shield is collected on the 250m progress frame, the milestone chime makes room for the equip cue. A spare shield does not lower the milestone.
+- Verdict: improved. tools/w26_c428_distance_shield.gd measured the progress chime dropping from -8 dB to -17 dB, with the equip cue unchanged at -8 dB. Distance progress and shield state matched. Solo progress, spare shield, impact and shared-record probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:56 SGT.

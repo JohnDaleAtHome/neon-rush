@@ -1882,3 +1882,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: crossing the distance-record tape at the top of a jump plays the record chime without the second pitch of the same clip.
 - Verdict: improved. tools/w26_c484_tape_crest.gd measured two clips before versus only the -8 dB record after, with the same tape state and 1.44m crest. A separate crest retained the -30 dB cue. Score and distance crest, tape landing and treat overlap probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 18:01 SGT (22/22/22/22/18).
+
+## Cycle 485 - keep the distance-record chime clear as a slide ends (684f983)
+- What: when a slide ends as the runner crosses the distance-record tape, the record chime plays without the routine slide-release whoosh.
+- Verdict: improved. tools/w26_c485_tape_slide.gd measured two cues before versus only the -8 dB record chime after, with the same slide state, hearts and tape status. A separate slide release kept its -30 dB cue. A record mid-slide, other milestone slide cues and tape crest probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:01 SGT.

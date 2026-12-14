@@ -2002,3 +2002,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the tenth-treat progress chime plays underneath the speed cue if both land on the frame the runner reaches top speed.
 - Verdict: improved. tools/w26_c508_treat_goal_top_speed.gd measured the progress chime at -17 dB instead of -8 dB at the Normal and Hard caps. The speed cue stayed at -8 dB, the pickup at -18 dB, and speed, treat count and progress matched. Separate cues, the 250m overlap, magnet activation, impact and speed ramp probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 22:05 SGT (22/22/22/22/18).
+
+## Cycle 509 - keep the top-speed cue clear on landing (337dc20)
+- What: when the runner reaches top speed on touchdown, the speed cue plays without the routine landing thud.
+- Verdict: improved. tools/w26_c509_top_speed_landing.gd measured two cues before versus just the -8 dB speed cue after, with the same speed, landing and hearts. A separate landing kept its -21 dB sound. Gold landing, landing weight, tenth-treat overlap and isolated speed ramps passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT.

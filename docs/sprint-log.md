@@ -1802,3 +1802,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a score-best chime plays on a landing frame, it takes the place of the routine landing sound.
 - Verdict: improved. tools/w26_c468_score_best_landing.gd measured two clips before versus just the -8 dB record after, with the same landing height, velocity, hearts and record state. Solo landing kept its -21 dB cue. 250m and solo 500m landing, landing weight and record pickup probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:00 SGT.
+
+## Cycle 469 - keep a score-best chime distinct at a jump crest (57f03c2)
+- What: if the score-best chime plays at the top of a jump, it plays by itself instead of layering two pitches of the same clip.
+- Verdict: improved. tools/w26_c469_score_best_crest.gd measured two cues before versus only the -8 dB record cue after. The 1.44m crest and best flag matched. A separate crest kept its -30 dB cue. Distance crests, treat overlap and landing on a score best passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:00 SGT.

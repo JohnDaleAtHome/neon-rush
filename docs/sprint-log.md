@@ -1742,3 +1742,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a close-call reward at a solo 500m milestone sounds underneath the distance chime.
 - Verdict: improved. tools/w26_c456_big_mark_dodge.gd measured the close-call cue at -17 dB instead of -8 dB, with the milestone steady at -8 dB. The two-dodge streak, 30-point bonus and distance mark matched. Standalone cues, 250m dodge, treat and shadow mixes, and shared score best passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:59 SGT.
+
+## Cycle 457 - keep ring clears distinct from the 500m chime (968890c)
+- What: if a ring clear lands at a solo 500m milestone, the ring reward sounds more softly beneath the chime.
+- Verdict: improved. tools/w26_c457_big_mark_clear.gd measured the ring reward at -17 dB instead of -8 dB, with the milestone steady at -8 dB. The 20-point bonus and distance mark matched. Solo cues, 250m ring clear, treat and shadow mixes, close calls and shared score best passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:59 SGT.

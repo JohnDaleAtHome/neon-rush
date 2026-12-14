@@ -2569,6 +2569,7 @@ func _process(dt):
  if is_instance_valid(distance_record_note):
   if contact_impact: distance_record_note.volume_db = -20.0
   elif equipped_shield or warn_shadow_now or cue_magnet_expiry: distance_record_note.volume_db = -17.0
+  elif guard_ended: distance_record_note.volume_db = -32.0
  if is_instance_valid(score_best_note):
   if contact_impact: score_best_note.volume_db = -20.0
   elif equipped_shield or warn_shadow_now or cue_magnet_expiry: score_best_note.volume_db = -17.0

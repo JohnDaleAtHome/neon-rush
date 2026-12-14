@@ -2057,3 +2057,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the last-second magnet reminder takes priority over the whoosh if both play on the top-speed frame.
 - Verdict: improved. tools/w26_c519_top_speed_magnet_reminder.gd measured the speed cue at -30 dB instead of -8 dB with the reminder steady at -25 dB. Top speed and 0.98 seconds remaining matched. Solo speed, active magnet, chain timeout, expiry, gold reminder and speed ramps passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:06 SGT on Dec 14.
+
+## Cycle 520 - keep the chain warning clear at top speed (3f5304e)
+- What: the 2x chain-break warning takes priority over the whoosh if both play on the top-speed frame, same as the other record chimes.
+- Verdict: improved. tools/w26_c520_top_speed_chain_warning.gd measured the speed cue at -30 dB instead of -8 dB with the warning steady at -26 dB. Top speed, 2x chain and 0.98 seconds remaining matched. Solo speed, magnet reminder, chain timeout, magnet expiry and speed ramps passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 at 00:17 SGT on Dec 15.

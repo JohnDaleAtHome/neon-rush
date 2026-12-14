@@ -2082,3 +2082,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a shield appears ahead on the same frame as the last-second magnet reminder, keep the reminder and skip the less urgent bell. The shield still spawns.
 - Verdict: improved. tools/w26_c524_shield_ahead_magnet_reminder.gd measured two overlapping clips at -26 and -25 dB before versus only the -25 dB reminder after, with one shield ahead and 0.98 seconds of magnet left in both cases. Isolated bell and reminder, an active magnet, shield equip, held and muted controls, and top-speed reminder and expiry passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 00:17 SGT on Dec 15.
+
+## Cycle 525 - keep magnet expiry separate from the shield-ahead bell (d32d742)
+- What: when the magnet expires on the frame a shield appears ahead, play the expiry cue alone. The shield still spawns.
+- Verdict: improved. tools/w26_c525_shield_ahead_magnet_expiry.gd measured a -26 dB bell plus a -8 dB power-down before versus the same power-down alone after. One shield spawned and the magnet reached zero in both cases. The bell, expiry and active-magnet controls, magnet reminder and shield-equip overlaps, held and muted controls, and top-speed expiry passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 at 01:24 SGT on Dec 15.

@@ -1887,3 +1887,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a slide ends as the runner crosses the distance-record tape, the record chime plays without the routine slide-release whoosh.
 - Verdict: improved. tools/w26_c485_tape_slide.gd measured two cues before versus only the -8 dB record chime after, with the same slide state, hearts and tape status. A separate slide release kept its -30 dB cue. A record mid-slide, other milestone slide cues and tape crest probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:01 SGT.
+
+## Cycle 486 - keep close calls distinct from the distance-record chime (48d5625)
+- What: close calls that coincide with the distance record sound more softly beneath the tape chime.
+- Verdict: improved. tools/w26_c486_tape_dodge.gd measured the dodge cue at -17 dB instead of -8 dB, with the record steady at -8 dB. The same two-dodge streak, 30-point bonus and tape state matched. Separate dodge and tape cues, score and 500m overlaps, shadow warning and tape slide probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:01 SGT.

@@ -1737,3 +1737,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the solo 500m chime plays without the routine release whoosh if a slide ends on the same frame.
 - Verdict: improved. tools/w26_c455_big_mark_slide.gd measured two cues before versus only the -8 dB milestone after, with the same slide time, distance mark and hearts. A separate slide release still sounds at -30 dB. Mid-slide milestone, 250m release, crest and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:59 SGT.
+
+## Cycle 456 - keep close-call rewards distinct from the 500m chime (748bac4)
+- What: a close-call reward at a solo 500m milestone sounds underneath the distance chime.
+- Verdict: improved. tools/w26_c456_big_mark_dodge.gd measured the close-call cue at -17 dB instead of -8 dB, with the milestone steady at -8 dB. The two-dodge streak, 30-point bonus and distance mark matched. Standalone cues, 250m dodge, treat and shadow mixes, and shared score best passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:59 SGT.

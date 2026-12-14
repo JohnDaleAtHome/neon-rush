@@ -2217,3 +2217,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a grounded shift left sounds slightly lower than a shift right. Lane movement and volume are unchanged.
 - Verdict: improved. tools/w26_c551_lane_shift_direction.gd measured both directions at 1.15x pitch before versus 1.08x left and 1.22x right at the same -28 dB after. The same lanes were reached. Muted shifts and blocked edge taps stayed silent. The rapid-tap single shuffle and shield-bell mix passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 at 06:49 SGT on Dec 15.
+
+## Cycle 552 - keep impact sounds distinct from lane shuffles (0aded28)
+- What: a hit makes any playing lane shuffle quieter so the impact sound takes priority. A shift with no hit keeps its normal level.
+- Verdict: improved. tools/w26_c552_lane_shift_impact.gd measured an overlapping foot shuffle at -34 dB instead of -28 dB while shield absorption held at -8 dB. The target lane, spent shield and hearts matched. Isolated cues, directional shifts, the shield-ahead bell mix and top-speed absorption passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:49 SGT on Dec 15.

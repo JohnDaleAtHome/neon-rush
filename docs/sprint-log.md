@@ -2202,3 +2202,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a buffered jump fires as a shield appears ahead, the takeoff sound confirms the input without the shield-ahead bell. The shield still spawns.
 - Verdict: improved. tools/w26_c548_shield_ahead_buffered_jump.gd measured the -8 dB jump plus -26 dB bell before versus the same jump alone after. Jump velocity, heights, hearts and the one shield ahead matched. Separate cues, ordinary landing, jump crest, held and muted shields passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:49 SGT on Dec 15.
+
+## Cycle 549 - make room for the shield-ahead bell during lane shifts (99afcf8)
+- What: an overlapping lane shuffle plays beneath the shield-ahead bell. Lane shifts without the bell keep their usual level.
+- Verdict: improved. tools/w26_c549_shield_ahead_lane_shift.gd measured the shuffle dropping from -28 dB to -34 dB while the bell stayed at -26 dB. Lane, position, hearts and the one shield ahead matched. Separate cues, buffered takeoff, near misses, held and muted shields passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:49 SGT on Dec 15.

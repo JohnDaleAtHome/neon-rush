@@ -2232,3 +2232,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a lane shuffle plays more quietly under the last-second magnet reminder. A lane shift while the magnet still has plenty of time is unchanged.
 - Verdict: improved. tools/w26_c554_lane_shift_magnet_reminder.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the reminder held at -25 dB. Lane, position, hearts and the 0.985-second magnet remainder matched. Isolated reminder, ordinary active magnet, shield equip, shield-ahead bell and top-speed reminder passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:49 SGT on Dec 15.
+
+## Cycle 555 - keep magnet expiry clear during lane shifts (f73a4ce)
+- What: a lane shuffle plays more quietly under the magnet expiry cue. Shifts while the magnet is still active retain their level.
+- Verdict: improved. tools/w26_c555_lane_shift_magnet_expiry.gd measured the shuffle at -34 dB instead of -28 dB while expiry stayed at -8 dB. Lane, position, hearts and the expired timer matched. Standalone expiry, shifts with an active magnet, the last-second reminder, shield equip and absorption, and top-speed expiry passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:49 SGT on Dec 15.

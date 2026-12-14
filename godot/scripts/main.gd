@@ -2573,6 +2573,7 @@ func _process(dt):
  var equipped_shield: bool = running and shield and shield_pickup_gain == -8.0
  var guard_ended: bool = running and was_guarded and guard <= 0.0
  if guard_ended and not warn_shadow_now and not equipped_shield:
+  duck_lane_shuffle()
   sound("powerdown", 1.52, -28.0)
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0:

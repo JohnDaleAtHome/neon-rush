@@ -1712,3 +1712,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the solo 500m chime plays more softly if the last-second treat-chain reminder sounds on the same frame.
 - Verdict: improved. tools/w26_c450_big_mark_chain_reminder.gd measured the chime at -30 dB instead of -8 dB, with the reminder unchanged at -26 dB. The same distance mark, two-treat chain and 0.98 seconds remaining matched. Solo milestone, ongoing chain, timeout, magnet reminder, 250m reminder and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:58 SGT.
+
+## Cycle 451 - keep magnet activation distinct at 500m (3adeaf5)
+- What: when a treat starts the magnet at a solo 500m milestone, the milestone plays more softly than the activation cue.
+- Verdict: improved. tools/w26_c451_big_mark_magnet_start.gd measured the milestone at -18 dB instead of -8 dB with activation steady at -8 dB. The milestone, treat pickup and three seconds of magnet time matched. Separate activation and milestone, existing reminders, 250m activation and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:58 SGT.

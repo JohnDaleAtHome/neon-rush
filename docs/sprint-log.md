@@ -2032,3 +2032,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a shield absorbs a hit on the top-speed frame, the speed whoosh makes room for the impact sound.
 - Verdict: improved. tools/w26_c514_top_speed_impact.gd measured the normal cap cue at -20 dB instead of -8 dB, with shield absorption steady at -8 dB and the same cap, spent shield and hearts. Separate speed and absorption, ring clear, tenth-treat mix and isolated ramps passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 23:06 SGT (22/22/22/22/18).
+
+## Cycle 515 - keep a new shield audible at top speed (dc6b4d1)
+- What: a shield equip that coincides with top speed takes priority over the speed whoosh. A spare shield leaves the whoosh unchanged.
+- Verdict: improved. tools/w26_c515_top_speed_shield.gd measured the speed cue at -17 dB instead of -8 dB while the equip cue stayed at -8 dB. The cap and shield state matched. Solo speed, spare shield, shield absorption, gold overlap and ordinary speed ramps passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:06 SGT.

@@ -1682,3 +1682,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a new shield takes priority over a solo 500m milestone cue. A spare shield and shared score-best cue retain their prior mix.
 - Verdict: improved. tools/w26_c444_big_mark_shield.gd measured the milestone at -17 dB instead of -8 dB with the equip cue steady at -8 dB. The distance mark and shield state matched. Spare shield, impact, 250m equip and shared score-best probes also passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:57 SGT.
+
+## Cycle 445 - keep the Chase shadow warning clear at 500m (4012037)
+- What: a solo 500m milestone sounds more softly if the approaching shadow warns on the same frame. A shadow that has already warned does not lower it.
+- Verdict: improved. tools/w26_c445_big_mark_shadow.gd measured the milestone at -17 dB instead of -8 dB and the warning steady at -8 dB. The distance mark and warning state matched. Solo milestone, already-active warning, shield, impact and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:57 SGT.

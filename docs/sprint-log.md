@@ -2087,3 +2087,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the magnet expires on the frame a shield appears ahead, play the expiry cue alone. The shield still spawns.
 - Verdict: improved. tools/w26_c525_shield_ahead_magnet_expiry.gd measured a -26 dB bell plus a -8 dB power-down before versus the same power-down alone after. One shield spawned and the magnet reached zero in both cases. The bell, expiry and active-magnet controls, magnet reminder and shield-equip overlaps, held and muted controls, and top-speed expiry passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 at 01:24 SGT on Dec 15.
+
+## Cycle 526 - keep the chain warning clear when a shield appears (b2d2705)
+- What: the last-second chain warning plays without the shield-ahead bell if both are due on the same frame. The shield still spawns.
+- Verdict: improved. tools/w26_c526_shield_ahead_chain_warning.gd measured bell plus warning at -26 dB each before versus the same warning alone after, with one shield ahead and a 2x chain at 0.98 seconds remaining in both cases. Isolated bell and warning, an active chain, shield equip, magnet reminder and expiry, and the top-speed warning passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 01:24 SGT on Dec 15.

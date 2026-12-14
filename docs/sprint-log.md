@@ -1792,3 +1792,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a treat starts the magnet on a score-best frame, the record chime makes room for the activation cue.
 - Verdict: improved. tools/w26_c466_score_best_magnet_start.gd measured the record cue at -18 dB instead of -8 dB, with the magnet cue steady at -8 dB, both with and without the 500m mark. The best flag, treat count and three seconds of magnet time matched. Solo record, chain and magnet reminders, and solo distance and tenth-treat magnet overlaps passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 15:00 SGT (22/22/22/22/18).
+
+## Cycle 467 - keep the score-best chime distinct from routine pickups (2e12f3b)
+- What: when a routine treat lands on the score-best frame, its pickup note plays underneath the record chime. Magnet activation keeps priority.
+- Verdict: improved. tools/w26_c467_score_best_pickup.gd measured the pickup dropping from -8 dB to -18 dB, with the record cue at its usual -8 dB. The best flag, distance marker and pickup count matched. Solo pickup, solo record, magnet activation, solo 500m pickup and tenth-treat progress probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:00 SGT.

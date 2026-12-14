@@ -1647,3 +1647,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the 250m progress chime plays on a landing frame, it takes the place of the routine landing sound.
 - Verdict: improved. tools/w26_c437_distance_landing.gd measured two cues before versus just the -8 dB milestone after. Landing height, velocity and hearts matched. Solo landing kept its -21 dB thud, and weight, treat and distance-pickup probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 09:56 SGT (22/22/22/22/18).
+
+## Cycle 438 - keep the 250m chime distinct at a jump crest (89e6476)
+- What: if the runner reaches 250m at the top of a jump, the progress chime plays on its own instead of stacking two pitches of the same sound.
+- Verdict: improved. tools/w26_c438_distance_crest.gd measured two star clips before versus only the -8 dB progress clip after, with the same crest at 1.44m. A solo crest still plays at -30 dB. Landing, treat and ring cue probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:56 SGT.

@@ -2192,3 +2192,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a pickup brings the chain to two treats on the shield-spawn frame, keep the chain cue without the shield-ahead bell. An ordinary first pickup still lets the bell play.
 - Verdict: improved. tools/w26_c546_shield_ahead_chain_setup.gd measured the 1.12x, -8 dB pickup plus -26 dB bell before versus the unchanged pickup alone after. One shield and one treat were recorded and the chain reached two in both cases. Separate chain cue, ordinary pickup, sky treat, shower, magnet activation, held and muted shields passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 at 05:49 SGT on Dec 15.
+
+## Cycle 547 - keep the repeat-chain cue clear when a shield appears (8e41dbc)
+- What: a chain completed while the magnet is active keeps its payoff sound without the shield-ahead bell if both happen on one frame. The shield still spawns, and a normal pickup still lets the bell play.
+- Verdict: improved. tools/w26_c547_shield_ahead_repeat_chain.gd measured the 1.28x, -8 dB pickup plus -26 dB bell before versus the same pickup alone after. A shield spawned, one treat landed, the chain reset, the +25 bonus posted and the magnet had 1.975 seconds left in both cases. Separate payoff, ordinary pickup, chain setup, sky treat, shower, magnet activation, held and muted shields passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:49 SGT on Dec 15.

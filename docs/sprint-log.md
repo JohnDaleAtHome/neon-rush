@@ -1592,3 +1592,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the tenth treat starts a magnet at the same time, the magnet chime sounds more softly beneath the milestone.
 - Verdict: improved. tools/w26_c426_treat_goal_magnet_start.gd measured magnet activation at -18 dB instead of -8 dB, with the milestone unchanged at -8 dB. The tenth treat and three seconds of magnet time matched. Ordinary pickups, the solo milestone and shield and shadow mixes still passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:56 SGT.
+
+## Cycle 427 - give impacts priority over the 250m progress chime (0e84bfe)
+- What: the partial 250m goal chime softens when an impact lands on the same frame.
+- Verdict: improved. tools/w26_c427_distance_contact.gd measured the partial chime declining from -8 dB to -20 dB under the unchanged -8 dB hit while 250m progress and heart cost matched. Solo progress, the shared personal record, full gold unlock and tenth-treat impact probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:56 SGT.

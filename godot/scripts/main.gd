@@ -2562,7 +2562,9 @@ func _process(dt):
   sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
- if contact_impact and is_instance_valid(gold_unlock_note): gold_unlock_note.volume_db = -20.0
+ if is_instance_valid(gold_unlock_note):
+  if contact_impact: gold_unlock_note.volume_db = -20.0
+  elif equipped_shield: gold_unlock_note.volume_db = -17.0
  # Play the missed-chain note only after checking for more important feedback.
  var cue_chain_loss: bool = chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended and not equipped_shield
  if cue_chain_loss:

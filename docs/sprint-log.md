@@ -2112,3 +2112,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: skip the shield-ahead bell when the tenth treat plays its progress chime. The shield still spawns, and ordinary pickups do not suppress the bell.
 - Verdict: improved. tools/w26_c530_shield_ahead_treat_goal.gd measured the -18 dB pickup, -8 dB progress chime and -26 dB bell before versus the same pickup and progress chime without the bell after. One shield, ten treats and the recorded milestone matched. Bell alone, milestone alone, ordinary pickup, and magnet, chain, equip and top-speed overlaps passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 at 02:30 SGT on Dec 15.
+
+## Cycle 531 - keep the 250m progress cue clear when a shield appears (1325f7f)
+- What: a shield that spawns ahead on the 250m progress frame stays on the course, but its bell makes room for the progress chime.
+- Verdict: improved. tools/w26_c531_shield_ahead_distance_goal.gd measured -8 dB progress and a -26 dB bell before versus the same progress cue alone after. One shield spawned and the distance goal was recorded both times. Separate cues, shield equip, held and muted cases, tenth-treat progress and magnet activation passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:30 SGT on Dec 15.

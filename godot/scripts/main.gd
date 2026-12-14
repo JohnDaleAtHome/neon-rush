@@ -1880,6 +1880,7 @@ func _process(dt):
    pickup_feedback = "SO CLOSE! CHAIN LOST"
    pickup_feedback_time = 1.4
   chain = 0
+ var reached_top_speed_cue := false
  if mode in ["easy", "normal", "hard"]:
   speed = minf(23 if mode == "easy" else 38 if mode == "hard" else 32, speed + dt * (0.2 if mode == "easy" else 0.42 if mode == "hard" else 0.35))
   # W26 cycle 105: easy (23) and hard (38) reach their speed caps with no
@@ -1888,6 +1889,7 @@ func _process(dt):
   if not top_speed_announced and speed >= speed_cap and mode != "normal":
    top_speed_announced = true
    sound("whoosh", 1.28) # A brighter cue marks the final speed.
+   reached_top_speed_cue = true
    if feel_allowed():
     spawn_score_pop(player.position + Vector3(0, 1.2, 0), "TOP SPEED!", Color("ffcf9f"))
     spawn_whoosh(-1)
@@ -1902,6 +1904,7 @@ func _process(dt):
     # The early and middle ramps build audibly toward top speed.
     var ramp_gain := -8.0 if m == speed_cap else -11.0 if m == 26 else -14.0
     sound("whoosh", 1.28 if m == speed_cap else 1.13 if m == 26 else 1.0, ramp_gain)
+    if m == speed_cap: reached_top_speed_cue = true
     # W26 cycle 35: call out speed milestones - the ramp is silent otherwise.
     if feel_allowed():
      spawn_score_pop(player.position + Vector3(0, 1.2, 0), "FASTER!", Color("ffcf9f"))
@@ -2592,6 +2595,7 @@ func _process(dt):
   elif cue_chain_loss: score_best_note.volume_db = -24.0
   elif cue_magnet_warning: score_best_note.volume_db = -30.0
   elif is_instance_valid(magnet_note): score_best_note.volume_db = -18.0
+  elif reached_top_speed_cue: score_best_note.volume_db = -17.0
   elif is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
  if is_instance_valid(big_mark_note):
   if contact_impact: big_mark_note.volume_db = -20.0

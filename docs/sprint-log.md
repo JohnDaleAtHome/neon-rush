@@ -2042,3 +2042,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the magnet stops pulling on the top-speed frame, the whoosh makes room for the expiry cue.
 - Verdict: improved. tools/w26_c516_top_speed_expiry.gd measured the speed cue at -17 dB instead of -8 dB and expiry steady at -8 dB. The cap and expired magnet matched. A still-active magnet did not lower the cue. Shield equip and absorption, gold expiry and the isolated speed ramps passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:06 SGT.
+
+## Cycle 517 - keep protection release clear over the top-speed cue (8ce7e56)
+- What: if protection ends on the top-speed frame, the speed whoosh plays underneath the release cue.
+- Verdict: improved. tools/w26_c517_top_speed_guard.gd measured the top-speed cue at -32 dB instead of -8 dB, with release steady at -28 dB. The cap and zero protection matched. Solo speed and still-active protection retained their previous gain. Magnet expiry, equip, absorption and gold release probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:06 SGT.

@@ -1642,3 +1642,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a routine treat pickup and the 250m cue coincide, the pickup note plays underneath the milestone. A newly activated magnet keeps its higher priority.
 - Verdict: improved. tools/w26_c436_distance_pickup.gd measured pickup gain dropping from -8 dB to -18 dB with the milestone steady at -8 dB. The treat count and goal flag matched. Solo pickup and distance, magnet activation, impact and tenth-treat milestone probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:56 SGT.
+
+## Cycle 437 - keep the 250m chime clear on landing (69e9f7a)
+- What: if the 250m progress chime plays on a landing frame, it takes the place of the routine landing sound.
+- Verdict: improved. tools/w26_c437_distance_landing.gd measured two cues before versus just the -8 dB milestone after. Landing height, velocity and hearts matched. Solo landing kept its -21 dB thud, and weight, treat and distance-pickup probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 09:56 SGT (22/22/22/22/18).

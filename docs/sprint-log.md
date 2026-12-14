@@ -2137,3 +2137,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the gold unlock plays without the shield-ahead bell when both happen on the same frame. The shield still spawns.
 - Verdict: improved. tools/w26_c535_shield_ahead_gold.gd measured the -8 dB unlock and -26 dB bell before versus the same unlock alone after, with gold earned and one shield ahead in both cases. Separate cues, distance record, 250m progress, shield equip, spare shield and mute passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:38 SGT on Dec 15.
+
+## Cycle 536 - keep the top-speed cue clear when a shield appears (5edb929)
+- What: the top-speed whoosh plays without the shield-ahead bell when both are due on one frame. The shield still spawns.
+- Verdict: improved. tools/w26_c536_shield_ahead_top_speed.gd measured the -8 dB whoosh and -26 dB bell before versus the same whoosh alone after. One shield spawned at the same Normal speed cap in both cases. Standalone cues, earlier speed ramps, shield equip and spare shield, gold unlock, distance record and mute passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 03:38 SGT on Dec 15.

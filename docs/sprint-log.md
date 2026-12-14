@@ -1917,3 +1917,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the gold unlock chime plays beneath the expiry cue if the magnet stops pulling on the same frame.
 - Verdict: improved. tools/w26_c491_gold_expiry.gd measured the gold chime at -17 dB instead of -8 dB, with expiry steady at -8 dB and both the unlock and zero magnet time unchanged. Solo gold, active magnet, shadow, shield, impact and partial progress expiry probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:01 SGT.
+
+## Cycle 492 - keep protection release clear on a gold unlock (392d545)
+- What: if post-hit protection ends on the gold unlock frame, the unlock chime makes room for the release cue.
+- Verdict: improved. tools/w26_c492_gold_guard.gd measured the unlock at -32 dB instead of -8 dB, with release unchanged at -28 dB. The same gold unlock and zero protection matched. Protection that was still active did not lower the chime. Expiry, shadow, impact and distance-record release probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 19:01 SGT.

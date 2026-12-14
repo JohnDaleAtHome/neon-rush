@@ -1587,3 +1587,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the tenth-treat milestone makes room for the release cue if post-hit protection ends on the same frame.
 - Verdict: improved. tools/w26_c425_treat_goal_guard.gd measured the milestone moving from -8 to -32 dB under an unchanged -28 dB release. Ten treats and the expired protection matched. Solo milestone, magnet reminder and ordinary pickup tests passed. Standalone runs emitted cleanup warnings.
 - Validation: 106/106 full native regression at 07:56 SGT (22/22/22/22/18).
+
+## Cycle 426 - separate the tenth-treat chime from magnet activation (f6a2173)
+- What: if the tenth treat starts a magnet at the same time, the magnet chime sounds more softly beneath the milestone.
+- Verdict: improved. tools/w26_c426_treat_goal_magnet_start.gd measured magnet activation at -18 dB instead of -8 dB, with the milestone unchanged at -8 dB. The tenth treat and three seconds of magnet time matched. Ordinary pickups, the solo milestone and shield and shadow mixes still passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:56 SGT.

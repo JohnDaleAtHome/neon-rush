@@ -1727,3 +1727,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the solo 500m chime plays by itself if the runner lands on the same frame.
 - Verdict: improved. tools/w26_c453_big_mark_landing.gd measured two clips before versus only the -8 dB chime after. Landing height, velocity and hearts matched. A solo landing kept its -21 dB cue, and 250m landing, light and firm landings, treat pickup and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:58 SGT.
+
+## Cycle 454 - keep the 500m chime clear at a jump crest (4095455)
+- What: if a solo 500m milestone lands at the top of a jump, the game plays the distance chime without layering a second pitch of the same sound.
+- Verdict: improved. tools/w26_c454_big_mark_crest.gd measured two chimes before versus only the -8 dB milestone after, with the same 1.44m crest and distance mark. A solo crest kept its -30 dB cue. Landing, 250m crest, treat and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 12:59 SGT (22/22/22/22/18).

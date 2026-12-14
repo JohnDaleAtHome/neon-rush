@@ -2172,3 +2172,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the first speed ramp plays without the shield-ahead bell if both are due on one frame. The shield still spawns.
 - Verdict: improved. tools/w26_c542_shield_ahead_first_ramp.gd measured the -14 dB whoosh plus -26 dB bell before versus the same whoosh alone after. Speed and the one shield ahead matched. Standalone cues, speed ramps and caps, ring clear, held and muted shields passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:50 SGT on Dec 15.
+
+## Cycle 543 - keep the middle speed ramp clear when a shield appears (9b5b3e6)
+- What: the middle speed ramp takes priority over the bell when both land on the same frame. The shield still spawns.
+- Verdict: improved. tools/w26_c543_shield_ahead_middle_ramp.gd measured an -11 dB speed cue and -26 dB bell before versus the same speed cue alone after, with identical speed and one shield spawned. Separate cues, first ramp, top speed, all cap sounds, held and muted shields passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 04:50 SGT on Dec 15.

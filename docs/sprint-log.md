@@ -1652,3 +1652,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the runner reaches 250m at the top of a jump, the progress chime plays on its own instead of stacking two pitches of the same sound.
 - Verdict: improved. tools/w26_c438_distance_crest.gd measured two star clips before versus only the -8 dB progress clip after, with the same crest at 1.44m. A solo crest still plays at -30 dB. Landing, treat and ring cue probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:56 SGT.
+
+## Cycle 439 - keep the 250m chime clear as a slide ends (caf2694)
+- What: the 250m chime plays by itself if a slide ends on the same frame.
+- Verdict: improved. tools/w26_c439_distance_slide.gd measured two clips before versus only the -8 dB milestone after, with the same slide and heart state. Solo release kept its -30 dB whoosh. A milestone mid-slide, treat and slide release, landing and crest probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:56 SGT.

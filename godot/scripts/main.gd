@@ -1880,6 +1880,7 @@ func _process(dt):
    pickup_feedback = "SO CLOSE! CHAIN LOST"
    pickup_feedback_time = 1.4
   chain = 0
+ var shield_ahead_due := false
  var reached_top_speed_cue := false
  var top_speed_note: AudioStreamPlayer = null
  if mode in ["easy", "normal", "hard"]:
@@ -1925,7 +1926,7 @@ func _process(dt):
    var shield_pickup = box(Vector3(0.6, 0.6, 0.6), Vector3(LANES[rng.randi_range(0,2)], 1.0, -40), Color("6cffb9"))
    shield_pickup.set_meta("kind", "shield")
    entities.append(shield_pickup)
-   if not shield: sound("bell", 1.72, -26.0) # A shield is ahead, not yet equipped.
+   shield_ahead_due = not shield
    shield_time = 18
  if unlock and not playable_sea_exit():
   update_unlock(dt)
@@ -2564,6 +2565,9 @@ func _process(dt):
  var guard_ended: bool = running and was_guarded and guard <= 0.0
  if guard_ended and not warn_shadow_now and not equipped_shield:
   sound("powerdown", 1.52, -28.0)
+ # Only announce a shield ahead if the runner still needs one after pickups.
+ if shield_ahead_due and running and not shield and shield_pickup_gain == 0.0:
+  sound("bell", 1.72, -26.0)
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0:
   sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)

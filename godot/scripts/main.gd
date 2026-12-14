@@ -2689,6 +2689,7 @@ func _process(dt):
  if warn_shadow_now:
   sound("powerdown", 0.68)
  elif cue_magnet_expiry:
+  duck_lane_shuffle()
   sound("powerdown", 0.8)
  elif cue_magnet_warning:
   duck_lane_shuffle()

@@ -1954,6 +1954,7 @@ func _process(dt):
   prev_lane = lane
  # W26 cycle 66: the personal-best tape slides toward the player like track
  # geometry; crossing it pops a gold celebration.
+ var distance_record_note: AudioStreamPlayer = null
  var crossed_best_tape := false
  if best_tape_dist > 0 and running:
   var tape_left = best_tape_dist - distance
@@ -1963,7 +1964,9 @@ func _process(dt):
    best_tape_dist = -1
    crossed_best_tape = true
    # A solo distance record has a bright finish note; shared marks chime once.
-   if not best_just_announced and not big_distance_mark and not gold_just_unlocked: sound("star", 1.33)
+   if not best_just_announced and not big_distance_mark and not gold_just_unlocked:
+    sound("star", 1.33)
+    if options.sound: distance_record_note = audio_players.back()
    # W26 cycle 175: crossing your best distance announced itself only in a
    # feel-gated pop - text parity for reduced-motion players (c172/c174).
    pickup_feedback = "BEST DISTANCE!"
@@ -2556,6 +2559,7 @@ func _process(dt):
   sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ if contact_impact and is_instance_valid(distance_record_note): distance_record_note.volume_db = -20.0
  # Play the missed-chain note only after checking for more important feedback.
  var cue_chain_loss: bool = chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended and not equipped_shield
  if cue_chain_loss:

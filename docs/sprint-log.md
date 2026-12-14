@@ -2122,3 +2122,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the distance milestone plays without the shield-ahead bell when both are due on the 500m frame. The shield still spawns.
 - Verdict: improved. tools/w26_c532_shield_ahead_big_mark.gd measured the -8 dB milestone and -26 dB bell before versus the same milestone alone after. One shield spawned and the distance marker reached 5 in both cases. Separate cues, the 250m and tenth-treat overlaps, shield equip, spare shield and muted bell controls passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:30 SGT on Dec 15.
+
+## Cycle 533 - keep the best-score chime clear when a shield appears (b4443d9)
+- What: the personal-best score chime plays without the shield-ahead bell when both are due on one frame. The shield still spawns.
+- Verdict: improved. tools/w26_c533_shield_ahead_score_best.gd measured a -8 dB best-score chime and -26 dB bell before versus the same best-score chime alone after. One shield spawned and the best-score flag was set in both cases. Separate cues, 250m and 500m milestones, shield equip, spare shield and mute passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:30 SGT on Dec 15.

@@ -1692,3 +1692,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when the magnet stops pulling on the same frame as a solo 500m milestone, its expiry cue takes priority over the chime.
 - Verdict: improved. tools/w26_c446_big_mark_expiry.gd measured the milestone at -17 dB instead of -8 dB and the expiry cue steady at -8 dB, with the same distance mark and zero magnet time. Solo milestone, still-active magnet, shield, impact, shadow, 250m expiry and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:57 SGT.
+
+## Cycle 447 - keep protection release clear over the 500m chime (458b84a)
+- What: when post-hit protection ends at a solo 500m milestone, the distance chime makes room for the release cue.
+- Verdict: improved. tools/w26_c447_big_mark_guard.gd measured the milestone at -32 dB instead of -8 dB, while release held at -28 dB. The distance mark and zero protection matched. Solo milestone, still-active protection, magnet expiry, shadow, impact, 250m release and shared score-best probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:57 SGT.

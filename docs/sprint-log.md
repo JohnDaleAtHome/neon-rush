@@ -2012,3 +2012,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the runner reaches top speed at the top of a jump, the speed cue plays by itself instead of overlapping the routine crest cue.
 - Verdict: improved. tools/w26_c510_top_speed_crest.gd measured two cues before versus only the -8 dB speed cue after, with the same cap and 1.44m crest. A separate crest kept its -30 dB sound. Top-speed landing, gold crest, treat overlap and speed ramps passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT.
+
+## Cycle 511 - keep the top-speed cue clear as a slide ends (9d6b10f)
+- What: when a slide ends on the top-speed frame, the speed whoosh plays without a second pitch of the same clip.
+- Verdict: improved. tools/w26_c511_top_speed_slide.gd measured two cues before versus only the -8 dB top-speed cue after, with the same cap, slide time and hearts. A separate release kept its -30 dB sound. Top speed mid-slide, the crest, gold release and ordinary speed ramps passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT.

@@ -1872,3 +1872,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a routine treat pickup coincides with crossing the distance-record tape, the pickup sounds more softly beneath the tape chime.
 - Verdict: improved. tools/w26_c482_tape_pickup.gd measured pickup gain at -18 dB instead of -8 dB, with the record cue steady at -8 dB. The crossed tape and pickup count matched. Solo tape and pickup, magnet activation, impact, score-best pickup and shared distance probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:00 SGT.
+
+## Cycle 483 - keep the distance-record chime clear on landing (5fce89b)
+- What: when the runner lands on the frame they cross the distance-record tape, the chime takes the place of the routine landing cue.
+- Verdict: improved. tools/w26_c483_tape_landing.gd measured two cues before versus only the -8 dB record chime after. Landing, hearts and tape state matched. An ordinary landing retained its -21 dB sound. Score-best and 500m landing, landing weight and tape pickup probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:00 SGT.

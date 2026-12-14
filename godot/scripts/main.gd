@@ -1821,6 +1821,7 @@ func _process(dt):
   # the day's payoff was the only silent beat. Chime at every motion setting.
   var replaying_today: bool = prev_daily == daily_date()
   sound("star", 0.87 if replaying_today else 1.19 if extends_streak else 1.0, -14.0 if replaying_today else -8.0)
+ var gold_unlock_note: AudioStreamPlayer = null
  var gold_just_unlocked: bool = not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]
  if gold_just_unlocked:
   run_goal = true
@@ -1836,7 +1837,9 @@ func _process(dt):
    spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 14, 3.2, 3.6)
   banner_time = 3.0
   # Score best and big distance marks already use this same chime.
-  if not best_just_announced and not big_distance_mark: sound("star")
+  if not best_just_announced and not big_distance_mark:
+   sound("star")
+   if options.sound: gold_unlock_note = audio_players.back()
   spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 16, 3.0, 3.6)
  # W26 cycle 86: distance milestones land at 100/200/300m, so the 250m goal
  # leg completes silently - call it out when treats are still short (when
@@ -2559,6 +2562,7 @@ func _process(dt):
   sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)
  # Prioritize a hit or shield save over routine movement feedback and close calls.
  var contact_impact: bool = hearts != hearts_before_contacts or guard > guard_before_contacts
+ if contact_impact and is_instance_valid(gold_unlock_note): gold_unlock_note.volume_db = -20.0
  # Play the missed-chain note only after checking for more important feedback.
  var cue_chain_loss: bool = chain_loss_due and not contact_impact and not warn_shadow_now and not guard_ended and not equipped_shield
  if cue_chain_loss:

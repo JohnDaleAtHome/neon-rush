@@ -2207,3 +2207,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: an overlapping lane shuffle plays beneath the shield-ahead bell. Lane shifts without the bell keep their usual level.
 - Verdict: improved. tools/w26_c549_shield_ahead_lane_shift.gd measured the shuffle dropping from -28 dB to -34 dB while the bell stayed at -26 dB. Lane, position, hearts and the one shield ahead matched. Separate cues, buffered takeoff, near misses, held and muted shields passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:49 SGT on Dec 15.
+
+## Cycle 550 - keep direct takeoff clear when a shield appears (093b65f)
+- What: a jump pressed from the ground keeps its takeoff sound without the shield-ahead bell if a shield appears during takeoff. Buffered jumps keep the same priority and the shield still spawns.
+- Verdict: improved. tools/w26_c550_shield_ahead_takeoff.gd measured the -8 dB jump plus -26 dB bell before versus the same jump alone after. Launch height, velocity, hearts and one shield ahead matched. Standalone cues, buffered takeoff, lane shift, landing, and held and muted shields passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 05:49 SGT on Dec 15.

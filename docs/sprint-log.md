@@ -2117,3 +2117,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a shield that spawns ahead on the 250m progress frame stays on the course, but its bell makes room for the progress chime.
 - Verdict: improved. tools/w26_c531_shield_ahead_distance_goal.gd measured -8 dB progress and a -26 dB bell before versus the same progress cue alone after. One shield spawned and the distance goal was recorded both times. Separate cues, shield equip, held and muted cases, tenth-treat progress and magnet activation passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:30 SGT on Dec 15.
+
+## Cycle 532 - keep the 500m milestone clear when a shield appears (376a830)
+- What: the distance milestone plays without the shield-ahead bell when both are due on the 500m frame. The shield still spawns.
+- Verdict: improved. tools/w26_c532_shield_ahead_big_mark.gd measured the -8 dB milestone and -26 dB bell before versus the same milestone alone after. One shield spawned and the distance marker reached 5 in both cases. Separate cues, the 250m and tenth-treat overlaps, shield equip, spare shield and muted bell controls passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 02:30 SGT on Dec 15.

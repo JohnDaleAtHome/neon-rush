@@ -2242,3 +2242,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the lane shuffle plays more quietly under the last-second chain warning. Ordinary lane shifts retain their level.
 - Verdict: improved. tools/w26_c556_lane_shift_chain_warning.gd measured the overlapping shuffle at -34 dB instead of -28 dB and the warning unchanged at -26 dB. Lane, position, hearts and 0.985 seconds remaining matched. Isolated warning, active chain, magnet timing cues, top-speed chain warning and the shield-ahead mix passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:49 SGT on Dec 15.
+
+## Cycle 557 - keep the chain timeout clear during lane shifts (89981c7)
+- What: a lane shuffle plays more quietly under the chain timeout cue. Shifts while the chain is active keep their usual level.
+- Verdict: improved. tools/w26_c557_lane_shift_chain_timeout.gd measured the shuffle at -34 dB instead of -28 dB while the timeout held at -18 dB. Lane, position, hearts and the expired timer matched. Isolated timeout, active chain, the chain warning, magnet expiry, and the top-speed and shield-ahead timeout mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 completed at 07:49 SGT on Dec 15.

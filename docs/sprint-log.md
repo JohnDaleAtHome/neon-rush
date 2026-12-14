@@ -2052,3 +2052,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a treat chain times out on the top-speed frame, the speed cue plays underneath the timeout sound.
 - Verdict: improved. tools/w26_c518_top_speed_chain_timeout.gd measured the speed whoosh at -24 dB instead of -8 dB while timeout held at -18 dB. The cap and expired chain matched. Solo speed, still-active chain, protection release, magnet expiry, gold timeout and the ramp probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:06 SGT.
+
+## Cycle 519 - keep the magnet reminder clear at top speed (72283f8)
+- What: the last-second magnet reminder takes priority over the whoosh if both play on the top-speed frame.
+- Verdict: improved. tools/w26_c519_top_speed_magnet_reminder.gd measured the speed cue at -30 dB instead of -8 dB with the reminder steady at -25 dB. Top speed and 0.98 seconds remaining matched. Solo speed, active magnet, chain timeout, expiry, gold reminder and speed ramps passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 23:06 SGT on Dec 14.

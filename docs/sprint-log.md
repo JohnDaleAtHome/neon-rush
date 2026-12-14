@@ -1857,3 +1857,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the last-second magnet reminder sounds at the distance-record tape, the record chime plays underneath it.
 - Verdict: improved. tools/w26_c479_tape_magnet_reminder.gd measured the record cue at -30 dB instead of -8 dB and the reminder unchanged at -25 dB. The crossed tape and 0.98 seconds left matched. Solo tape, active magnet, timeout, expiry, shadow and score-best reminder probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:00 SGT.
+
+## Cycle 480 - keep the chain reminder clear over a distance record (be753f5)
+- What: the distance-record tape chime plays more softly if the last-second chain reminder sounds on the same frame.
+- Verdict: improved. tools/w26_c480_tape_chain_reminder.gd measured the tape cue at -30 dB instead of -8 dB with reminder steady at -26 dB. The crossed tape, two-treat chain and 0.98 seconds remaining matched. Solo tape, active chain, timeout and magnet and record reminder probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:00 SGT.

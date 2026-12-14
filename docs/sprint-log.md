@@ -2022,3 +2022,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if a close-call reward lands as the runner reaches top speed, it plays underneath the speed cue.
 - Verdict: improved. tools/w26_c512_top_speed_dodge.gd measured the close-call cue at -17 dB instead of -8 dB, with the speed cue steady at -8 dB. The cap, two-dodge streak and 30-point bonus matched. Solo cues, speed and slide, gold and shadow dodge and ramp probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT.
+
+## Cycle 513 - keep ring rewards distinct from the top-speed cue (8a670bb)
+- What: if a ring clear lands as the runner reaches top speed, the ring reward plays more softly than the speed cue.
+- Verdict: improved. tools/w26_c513_top_speed_clear.gd measured the ring note at -17 dB instead of -8 dB with speed steady at -8 dB. The cap and 20-point bonus matched. Solo cues, speed and dodge, gold and shadow overlaps and the speed ramp probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT.

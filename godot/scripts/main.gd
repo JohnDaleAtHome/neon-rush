@@ -2565,9 +2565,6 @@ func _process(dt):
  var guard_ended: bool = running and was_guarded and guard <= 0.0
  if guard_ended and not warn_shadow_now and not equipped_shield:
   sound("powerdown", 1.52, -28.0)
- # Only announce a shield ahead if the runner still needs one after pickups.
- if shield_ahead_due and running and not shield and shield_pickup_gain == 0.0:
-  sound("bell", 1.72, -26.0)
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0:
   sound("coin", 0.72, minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain)
@@ -2580,6 +2577,9 @@ func _process(dt):
  # A new shield or impact takes priority over treat and magnet audio.
  var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact and not equipped_shield
  var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact and not equipped_shield and not guard_ended and not cue_chain_loss
+ # A last-second magnet reminder takes priority over an upcoming pickup.
+ if shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning:
+  sound("bell", 1.72, -26.0)
  if is_instance_valid(top_speed_note):
   if contact_impact: top_speed_note.volume_db = -20.0
   elif equipped_shield or cue_magnet_expiry: top_speed_note.volume_db = -17.0

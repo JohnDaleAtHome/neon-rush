@@ -1612,3 +1612,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the partial 250m chime makes room for the cue that the magnet has stopped pulling.
 - Verdict: improved. tools/w26_c430_distance_magnet_expiry.gd measured the chime dropping from -8 dB to -17 dB under the unchanged -8 dB expiry cue. The distance flag and zero remaining magnet time matched. Solo progress, still-active magnet, shadow, shield, impact and tenth-treat expiry probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:56 SGT.
+
+## Cycle 431 - keep the last-second magnet reminder clear at 250m (fedf830)
+- What: if the magnet has one second left on the 250m progress frame, the distance chime makes room for the reminder.
+- Verdict: improved. tools/w26_c431_distance_magnet_reminder.gd measured the distance chime dropping from -8 dB to -30 dB, with the reminder unchanged at -25 dB. Distance progress and 0.98 seconds of magnet time matched. Solo progress, active magnet, expiry, shadow, shield, impact and tenth-treat reminder probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 106/106 full native regression at 08:56 SGT (22/22/22/22/18).

@@ -1812,3 +1812,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a slide ends on the score-best frame, the record chime plays without the routine release whoosh.
 - Verdict: improved. tools/w26_c470_score_best_slide.gd measured two clips before versus only the -8 dB record after. The slide state, hearts, distance mark and best flag matched. A separate release retained its -30 dB cue. Mid-slide record, distance releases and score-best crest probes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:00 SGT.
+
+## Cycle 471 - keep close calls distinct from the score-best chime (f6c9c9f)
+- What: a close-call reward on a score-best frame sounds underneath the record chime.
+- Verdict: improved. tools/w26_c471_score_best_dodge.gd measured the close-call cue dropping from -8 dB to -17 dB, with the record steady at -8 dB. The best flag, two-dodge streak and 30-point bonus matched. Solo cues, distance dodges, shadow and slide probes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:00 SGT.

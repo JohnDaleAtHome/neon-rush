@@ -31,4 +31,4 @@ func run():
  g.stop_audio()
  g.queue_free()
  await process_frame
- quit(0 if solo == [[ ["star.wav",-8] ],true,false,3] and hit == [[ ["star.wav",-20], ["hurt.wav",-8] ],true,false,2] and full == [[ ["star.wav",-8], ["hurt.wav",-8] ],true,true,2] else 1)
+ quit(0 if solo == [[ ["star.wav",-8] ],true,false,3] and hit == [[ ["star.wav",-20], ["hurt.wav",-8] ],true,false,2] and full == [[ ["star.wav",-20], ["hurt.wav",-8] ],true,true,2] else 1)

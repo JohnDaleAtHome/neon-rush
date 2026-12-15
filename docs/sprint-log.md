@@ -2317,3 +2317,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a playing lane shuffle gets quieter when the near-miss cue confirms a close dodge. Shifts without a close dodge keep their usual volume.
 - Verdict: improved. tools/w26_c571_lane_shift_dodge.gd measured the shuffle at -34 dB instead of -28 dB, with the dodge cue held at -8 dB. Lane, 15 risk points and one close dodge matched. Isolated shift and near misses, ring clear, shield-ahead and top-speed dodge mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:50 SGT on Dec 15.
+
+## Cycle 572 - keep the treat shower clear during lane shifts (703810b)
+- What: a lane shuffle plays more quietly under the treat shower cue when three treats arrive at once. An ordinary pickup leaves the shuffle unchanged.
+- Verdict: improved. tools/w26_c572_lane_shift_shower.gd measured the shuffle at -34 dB instead of -28 dB, with the shower steady at 1.40x and -8 dB. Lane, three treats and the TREAT SHOWER message matched. Standalone shower, ordinary pickup, tenth treat, magnet activation and shield-ahead shower passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:50 SGT on Dec 15.

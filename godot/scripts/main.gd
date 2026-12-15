@@ -2569,8 +2569,8 @@ func _process(dt):
       spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 10, 2.6, 3.0)
       if magnet_time <= 0:
        magnet_time = 3
-       # Let the existing HUD timer show the start of an unshielded magnet.
-       if not shield and pickup_feedback in ["FASTER!", "TOP SPEED!"]:
+       # A new magnet makes any still-visible fade notice obsolete.
+       if pickup_feedback == "MAGNET FADED" or (not shield and pickup_feedback in ["FASTER!", "TOP SPEED!"]):
         pickup_feedback = ""
         pickup_feedback_time = 0.0
        # Distinguish starting the magnet from an ordinary treat pickup.

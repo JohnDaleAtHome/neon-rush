@@ -76,6 +76,18 @@ func run():
    assert(not ring.get_meta("action_cue").visible)
  assert(saw_cleared_ring)
  assert(g.hearts==3 and g.jump_bonus==20 and g.eclipse_ring_event=="none")
+ # The colorblind-safe palette carries the bar's jump glow as well.
+ g.options.cbsafe=true
+ fresh(g)
+ for t in range(86):
+  g._process(1.0/60);sweep(g)
+ assert(g.eclipse_ring_event=="incoming")
+ var safe_ring=null
+ for item in g.entities:
+  if item.get_meta("eclipse_ring",false):safe_ring=item
+ assert(safe_ring!=null and safe_ring.get_node("RingInlay").material_override.emission==Color("f0e442"))
+ assert(safe_ring.get_node("RingCap").material_override.emission==Color("f0e442"))
+ g.options.cbsafe=false
  # Standing still: the ring hits exactly once, whatever the lane.
  fresh(g)
  g.lane=2;g.player.position.x=g.LANES[2]

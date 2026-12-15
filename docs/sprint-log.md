@@ -2962,3 +2962,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c180_help.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c690-390x844-before.png), [390x844 after](sprint-shots/c690-390x844-after.png), [844x390 before](sprint-shots/c690-844x390-before.png), [844x390 after](sprint-shots/c690-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 06:11 SGT on Dec 16.
+
+## Cycle 691 - carry the colorblind-safe palette on the eclipse ring jump bar (7141ff1)
+- What: with the colorblind-safe palette on, the JUMP cue turns Okabe-Ito yellow but the ring's bar kept its default amber inlay and caps, breaking the pairing the bar and cue share. The bar's jump glow now follows the palette: yellow when the safe set is on, the same amber as before when it is off. Ring geometry, timing and the purple hoop are unchanged.
+- Verdict: improved. At the identical 12.133s reduced-motion frame with the safe palette on (ring at z=-1.800, three hearts), the bar's inlay reads yellow in both inspected sizes where it read amber before. Native tests pin the yellow inlay and caps under the safe palette and keep the default amber assertions unchanged.
+- Replay: `godot/tools/w26_c691_cbsafe_ring_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c691-390x844-before.png), [390x844 after](sprint-shots/c691-390x844-after.png), [844x390 before](sprint-shots/c691-844x390-before.png), [844x390 after](sprint-shots/c691-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 06:59 SGT on Dec 16.

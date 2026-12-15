@@ -2598,6 +2598,7 @@ func _process(dt):
  # A new shield or impact takes priority over treat and magnet audio.
  var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact and not equipped_shield
  var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact and not equipped_shield and not guard_ended and not cue_chain_loss
+ var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield and not guard_ended
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0:
   if equipped_shield: duck_lane_shuffle()
@@ -2606,6 +2607,7 @@ func _process(dt):
   if not warn_shadow_now and cue_magnet_warning: equip_gain = minf(equip_gain, -32.0)
   if not warn_shadow_now and cue_magnet_expiry: equip_gain = minf(equip_gain, -28.0)
   if cue_chain_loss: equip_gain = minf(equip_gain, -28.0)
+  if not warn_shadow_now and not cue_magnet_expiry and not cue_magnet_warning and cue_chain_warning: equip_gain = minf(equip_gain, -32.0)
   sound("coin", 0.72, equip_gain)
  if cue_chain_loss:
   duck_lane_shuffle()
@@ -2676,7 +2678,6 @@ func _process(dt):
    treat_goal_note.volume_db = reward_gain
  if reached_top_speed_cue and is_instance_valid(treat_goal_note): treat_goal_note.volume_db = minf(treat_goal_note.volume_db, -17.0)
  if reached_top_speed_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
- var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield and not guard_ended
  # Time-sensitive cues and clearer progress feedback take priority over the shield-ahead bell.
  var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_ramp_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0 and treats_this_frame < 3 and not (treats_this_frame > 0 and height > 1.0) and not chain_pickup_cue and not jump_takeoff_now
  if cue_shield_ahead:

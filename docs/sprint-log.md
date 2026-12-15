@@ -2262,3 +2262,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a lane shuffle plays more quietly when a treat pushes the shadow back out of danger. A pickup outside the danger window leaves the shuffle unchanged.
 - Verdict: improved. tools/w26_c560_lane_shift_shadow_relief.gd measured the overlapping shuffle at -34 dB instead of -28 dB, with the pickup and relief steady at -8 and -15 dB. Lane, treat count, shadow gap and the BREATHING ROOM message matched. Standalone relief, safe pickup, mute, the warning mix and immediate relief passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:49 SGT on Dec 15.
+
+## Cycle 561 - keep magnet activation clear during lane shifts (9faa012)
+- What: a lane shuffle plays more quietly when the third treat activates the magnet. Shifts that do not activate a magnet retain their usual level.
+- Verdict: improved. tools/w26_c561_lane_shift_magnet_start.gd measured the shuffle at -34 dB instead of -28 dB and the magnet at the same -8 dB. Lane, treat count, chain reset and the three-second magnet duration matched. Separate cues, shadow relief, magnet expiry, and activation with the shield-ahead bell and top speed passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:49 SGT on Dec 15.

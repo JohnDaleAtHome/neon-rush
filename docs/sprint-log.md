@@ -2670,3 +2670,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: pausing a chase no longer makes the shadow gap appear to increase to 6.0m while the danger warning is active. The live HUD and pause summary now share the same display rule.
 - Verdict: improved. tools/w26_c640_shadow_threshold_pause.gd measured 5.99m displaying as 5.9m both before and after pausing, rather than switching from 5.9m to 6.0m on the pause card. The 6.01m and 5.12m controls, real gap and impact warning passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT on Dec 15.
+
+## Cycle 641 - keep the displayed shadow gap above the catch threshold until reached (b019279)
+- What: the shadow readout no longer shows the 2.5m catch threshold while the player still has a fraction of a meter left before it. The actual gap and catch point stay the same.
+- Verdict: improved. tools/w26_c641_shadow_catch_hud.gd measured an unchanged 2.51m gap displaying 2.6m with the danger warning instead of rounding down to 2.5m. The warning cutoff and intermediate rounding controls passed, as did pause and impact probes. An attempted bolt-HUD change was dropped because the ordinary bolt stays in flight until the shield opens.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT on Dec 15.

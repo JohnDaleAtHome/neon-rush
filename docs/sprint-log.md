@@ -2322,3 +2322,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a lane shuffle plays more quietly under the treat shower cue when three treats arrive at once. An ordinary pickup leaves the shuffle unchanged.
 - Verdict: improved. tools/w26_c572_lane_shift_shower.gd measured the shuffle at -34 dB instead of -28 dB, with the shower steady at 1.40x and -8 dB. Lane, three treats and the TREAT SHOWER message matched. Standalone shower, ordinary pickup, tenth treat, magnet activation and shield-ahead shower passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:50 SGT on Dec 15.
+
+## Cycle 573 - keep chain pickup cues clear during lane shifts (7e4009c)
+- What: the shuffle plays more quietly when a treat leaves one more to collect or completes another chain during an active magnet. Ordinary pickups keep the normal shuffle.
+- Verdict: improved. tools/w26_c573_lane_shift_chain_pickups.gd measured the shuffle at -34 dB instead of -28 dB. The two pickup cues stayed at 1.12x and 1.28x, both -8 dB. Lane, count, chain state and payoff matched. Isolated cues, ordinary pickup, treat shower, shield-ahead chain mixes and magnet activation passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:50 SGT on Dec 15.

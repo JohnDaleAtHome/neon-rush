@@ -2595,3 +2595,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: getting back to two treats after a lost chain shows the new countdown instead of hanging on to the old loss notice. One new treat alone does not dismiss the notice.
 - Verdict: improved. tools/w26_c625_chain_rebuild_hud.gd read the HUD with reduced motion and sound off: the second pickup now shows "CHAIN 2 / 3 - 4.0s" instead of "SO CLOSE! CHAIN LOST". The normal loss message and chain totals matched. Fixed the older c609 probe to evaluate its unchanged assertions before freeing the scene; the corrected probe exits successfully. Chain audio and speed overlaps passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:54 SGT on Dec 15.
+
+## Cycle 626 - keep the impact cue clear when a shield is replaced (133ca47)
+- What: picking up a replacement shield on an impact frame plays the equip cue underneath the impact, rather than at the same level. Equips without impacts are unchanged.
+- Verdict: improved. tools/w26_c626_shield_replace_mix.gd measured the replacement cue at -17 dB instead of -8 dB with the shield-save sound steady at -8 dB. The player kept the replacement shield and all three hearts. Standalone equip and save, pickup spent in the same frame, ramp and HUD checks passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:54 SGT on Dec 15.

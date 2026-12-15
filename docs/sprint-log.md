@@ -2730,3 +2730,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the first starlight catch on a frame lowers an active lane shuffle, so the finale pickup melody stays clear when the player changes lanes.
 - Verdict: improved. tools/w26_c652_starlight_lane_shift_mix.gd measured the shuffle at -34 dB instead of -28 dB under the unchanged -8 dB pickup. Lane, star count and score matched. Solo shuffles, catches, slide-release and treat-shower checks passed.
 - Validation: 7/7 targeted native suites. Last full native regression: 106/106 at 00:06 SGT on Dec 16.
+
+## Cycle 653 - separate jump takeoff from the starlight catch melody (08ba7ed)
+- What: on a simultaneous jump takeoff and finale catch, the melody still plays but sits below the jump cue. Catching a star without taking off preserves the full pickup note.
+- Verdict: improved. tools/w26_c653_starlight_takeoff_mix.gd measured the overlap note dropping from -8 to -14 dB while takeoff stayed at -8 dB. Height, star count and hearts matched. Standalone cues, lane shifts, multi-catch and ordinary treat takeoff passed.
+- Validation: 7/7 targeted native suites. Last full native regression: 106/106 at 00:06 SGT on Dec 16.

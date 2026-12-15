@@ -2655,3 +2655,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the magnet HUD shows 0.1s for the last fraction of a second instead of reading 0.0s while the magnet is still active. The real duration and fade are unchanged.
 - Verdict: improved. tools/w26_c637_magnet_last_tenth_hud.gd read the actual HUD at 0.04s remaining: it now shows 0.1s and then "MAGNET FADED" when the timer hits zero. Ordinary rounding, restart and ramp overlaps passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:06 SGT on Dec 15.
+
+## Cycle 638 - keep the chain countdown above zero while it is active (3a03731)
+- What: the chain HUD no longer reads 0.0s before the chain actually expires. Its last displayed tenth now matches how the magnet countdown works.
+- Verdict: improved. tools/w26_c638_chain_last_tenth_hud.gd read the status at 0.04s remaining: it shows 0.1s and then the existing loss message at expiry. Ordinary rounding, underlying duration, chain rebuild and ramp overlap checks passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:06 SGT on Dec 15.

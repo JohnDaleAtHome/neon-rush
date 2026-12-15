@@ -1188,7 +1188,8 @@ func hurt(side := 0.0):
    # actual hazards (mirrors c109's story-level advice).
    var phase_name = ["gathering mochi", "crossing the frost moon", "facing the guardian"][mission_phase]
    var phase_advice = ["Jump low blocks.", "Slide under blue arches.", "Dodge while the shield is closed; fire when it glows green."][mission_phase]
-   finish_run("Three hits ended the mission while %s. %s" % [phase_name, phase_advice])
+   var reason := "An eclipse ring ended the mission. Jump as the shadow bar reaches you." if last_hit_kind == "ring" else "Three hits ended the mission while %s. %s" % [phase_name, phase_advice]
+   finish_run(reason)
   else: finish_run("Three hits ended the chase. Each hit also pulled the shadow closer." if mode == "chase" else "Three hits ended this journey. Try a new route.")
   # Play after the results card has stopped the run audio. Story keeps its bell.
   if mode != "story": sound("hurt", 0.82) # A run-ending hit sounds heavier than a surviving hit.

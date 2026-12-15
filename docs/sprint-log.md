@@ -2570,3 +2570,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: starting an unshielded magnet clears an active speed callout so the existing countdown is visible from the start. Shield status and other active messages keep their existing behavior.
 - Verdict: improved. tools/w26_c620_ramp_magnet_hud.gd read the actual status label with reduced motion and sound off: the early and middle ramp overlaps now show "MAGNET 3.0s" instead of "FASTER!". Speed and magnet duration matched. Solo starts, normal ramps, shield status, magnet fade and the treat-goal mix passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:54 SGT on Dec 15.
+
+## Cycle 621 - show the one-treat-left timer over the speed callout (3b364cd)
+- What: getting to two of three treats clears an active speed callout so the existing chain countdown is visible for the whole window. Active power-ups and other messages keep their existing priority.
+- Verdict: improved. tools/w26_c621_ramp_chain_hud.gd read the actual status label with reduced motion and sound off: early and middle ramp overlaps show "CHAIN 2 / 3 - 4.0s" instead of "FASTER!". Speed and chain timing matched. Solo chain, magnet and shield labels, the top-speed chain mix and chain loss passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:54 SGT on Dec 15.

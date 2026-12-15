@@ -2575,3 +2575,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: getting to two of three treats clears an active speed callout so the existing chain countdown is visible for the whole window. Active power-ups and other messages keep their existing priority.
 - Verdict: improved. tools/w26_c621_ramp_chain_hud.gd read the actual status label with reduced motion and sound off: early and middle ramp overlaps show "CHAIN 2 / 3 - 4.0s" instead of "FASTER!". Speed and chain timing matched. Solo chain, magnet and shield labels, the top-speed chain mix and chain loss passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:54 SGT on Dec 15.
+
+## Cycle 622 - keep the 250m goal treat count current (eba36ba)
+- What: the 250m goal message updates as treats arrive while it is visible, without extending its display time. It disappears when the tenth treat lands instead of showing a stale count before the gold celebration.
+- Verdict: improved. tools/w26_c622_distance_goal_live_remainder.gd reproduced the stale count with sound off and reduced motion on. The HUD now shows three treats remaining after collecting the seventh on the same frame or a later frame, and drops the reminder at ten. Goal flags, pickup totals and related goal audio checks passed.
+- Validation: full native regression 106/106 at 18:54 SGT on Dec 15.

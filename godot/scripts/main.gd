@@ -2891,6 +2891,7 @@ func update_eclipse_rings(dt:float):
 
 func begin_finale():
  finale=true
+ refresh_touch_controls()
  finale_stars=0
  star_storm.reset()
  starlight_arrival_cue_pending = true

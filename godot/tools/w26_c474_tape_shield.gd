@@ -32,4 +32,4 @@ func run():
  g.stop_audio()
  g.queue_free()
  await process_frame
- quit(0 if solo == [[ ["star.wav",-8] ],4,false,-1] and equip == [[ ["star.wav",-17], ["coin.wav",-8] ],4,true,-1] and spare == [[ ["star.wav",-8], ["coin.wav",-20] ],4,true,-1] else 1)
+ quit(0 if solo == [[ ["star.wav",-8] ],4,false,-1] and equip == [[ ["star.wav",-17], ["coin.wav",-8] ],4,true,-1] and spare == [[ ["star.wav",-8], ["coin.wav",-28] ],4,true,-1] else 1)

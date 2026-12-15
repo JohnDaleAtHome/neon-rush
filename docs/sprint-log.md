@@ -2914,3 +2914,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In both reduced-motion replays, the Mission ring is 0.150s into its charge at 11.865s, with the same three hearts and no ring on track yet. The new warning gives a timing cue instead of saying only to get ready; all-lane coverage stays on the same line. Inspected both viewport sizes before and after. The native ring test checks the Mission telegraph, launch and fatal-hit retry tip.
 - Rendered evidence: [390x844 before](sprint-shots/c683-390x844-before.png), [390x844 after](sprint-shots/c683-390x844-after.png), [844x390 before](sprint-shots/c683-844x390-before.png), [844x390 after](sprint-shots/c683-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 05:18 SGT on Dec 16.
+
+## Cycle 684 - keep the all-lanes warning visible as the Story ring approaches (e9d5f83)
+- What: the Story HUD keeps the eclipse ring's all-lanes warning after launch rather than repeating the jump instruction. The next line still says when to jump, and the on-track jump label remains.
+- Verdict: improved. At 11.217s the same ring is approaching from z=-12.800 and all three hearts remain. The old HUD used both lines to say jump; the new lines tell the player both why a lane change will not help and when to jump. Both inspected sizes retain legible single-line cues. The native ring test checks the two lines at launch.
+- Rendered evidence: [390x844 before](sprint-shots/c684-390x844-before.png), [390x844 after](sprint-shots/c684-390x844-after.png), [844x390 before](sprint-shots/c684-844x390-before.png), [844x390 after](sprint-shots/c684-844x390-after.png).
+- Validation: 9/9 targeted native suites after replacing a stale exact-text assertion. Last full native regression: 106/106 at 05:18 SGT on Dec 16.

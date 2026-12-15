@@ -34,6 +34,8 @@ func run():
  for t in range(80):
   g._process(1.0/60);sweep(g)
  assert(g.eclipse_ring_event=="incoming")
+ assert(g.message.text=="ECLIPSE RING - ALL LANES")
+ assert(g.progress_label.text=="JUMP WHEN THE RING REACHES YOU")
  var ring=null
  for item in g.entities:
   if item.get_meta("eclipse_ring",false):ring=item
@@ -41,7 +43,6 @@ func run():
  assert(ring.has_node("RingBar") and ring.has_node("RingTorus") and ring.has_node("RingMoon") and ring.has_node("RingMoonGlow") and ring.has_node("RingCap"))
  assert(ring.get_node("RingTorus").material_override.emission==Color("8a3fd6"))
  assert(ring.has_meta("action_cue") and ring.get_meta("action_cue").text=="JUMP")
- assert(g.message.text=="ECLIPSE RING - JUMP THE SHADOW BAR")
  # Jump through it: clear, scored, no damage. It spans every lane by judgment.
  var guard=0
  while ring.position.z < -4.5 and guard < 300:

@@ -82,3 +82,32 @@ static func build(hazard: MeshInstance3D):
   cap.material_override=_shade(Color("7a3b18"),Color("ffbd63"),1.2)
   cap.name="RingCap"
   hazard.add_child(cap)
+
+# Dim charging silhouette for the telegraph: the runner sees where the ring
+# will appear during the warning, before the real ring launches. Static
+# geometry, no motion or flash. Purple like the closed shield, with no amber
+# inlay, so it never reads as the jump cue the real bar carries.
+static func build_ghost() -> MeshInstance3D:
+ var ghost=MeshInstance3D.new()
+ ghost.name="RingGhost"
+ var ghost_bar=MeshInstance3D.new()
+ var ghost_bar_mesh=BoxMesh.new()
+ ghost_bar_mesh.size=Vector3(6.8,0.55,0.55)
+ ghost_bar.mesh=ghost_bar_mesh
+ ghost_bar.position=Vector3(0,0.05,0)
+ ghost_bar.material_override=_shade(Color("171029"),Color("3d2a6e"),0.35)
+ ghost_bar.name="GhostBar"
+ ghost.add_child(ghost_bar)
+ var ghost_torus=MeshInstance3D.new()
+ var ghost_torus_mesh=TorusMesh.new()
+ ghost_torus_mesh.inner_radius=2.3
+ ghost_torus_mesh.outer_radius=2.75
+ ghost_torus_mesh.ring_segments=40
+ ghost_torus_mesh.rings=14
+ ghost_torus.mesh=ghost_torus_mesh
+ ghost_torus.position=Vector3(0,2.9,0)
+ ghost_torus.rotation_degrees.x=90
+ ghost_torus.material_override=_shade(Color("2a1745"),Color("8a3fd6"),0.4)
+ ghost_torus.name="GhostTorus"
+ ghost.add_child(ghost_torus)
+ return ghost

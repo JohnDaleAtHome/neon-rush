@@ -319,6 +319,7 @@ var star_storm=preload("res://scripts/star_storm.gd").new()
 var falling_star=preload("res://scripts/visuals/falling_star.gd")
 var guardian_aim_event="none"
 var eclipse_ring_event="none"
+var ring_ghost=null
 var finale=false
 var finale_stars=0
 var starlight_arrival_cue_pending := false
@@ -1017,6 +1018,7 @@ func start_level(play_start_cue: bool = true):
  eclipse_rings.reset()
  eclipse_rings.ring_every = 2 if tuning.get("l5_intense", false) else 3
  eclipse_ring_event="none"
+ clear_ring_ghost()
  star_storm.reset()
  finale=false
  finale_stars=0
@@ -2877,15 +2879,26 @@ func update_guardian_aim(dt:float):
   entities.append(hazard)
  if last_open:guardian_aim_event="none"
 
+func clear_ring_ghost():
+ if ring_ghost and is_instance_valid(ring_ghost): ring_ghost.queue_free()
+ ring_ghost=null
+
 func update_eclipse_rings(dt:float):
  var event=eclipse_rings.step(dt,not last_open,int(boss_clock/4.8))
  if event.event=="telegraph":
   eclipse_ring_event="telegraph"
+  # Show where the ring will appear while it charges: a dim silhouette at the
+  # spawn point, so the warning has a place on the track, not only text.
+  clear_ring_ghost()
+  ring_ghost=eclipse_ring_visual.build_ghost()
+  ring_ghost.position=Vector3(0,0.4,-18)
+  add_child(ring_ghost)
   guardian_feedback="ECLIPSE RING CHARGING"
   guardian_feedback_time=1.2
   sound("ring_telegraph")
  if event.event=="launch":
   eclipse_ring_event="incoming"
+  clear_ring_ghost()
   # The lower launch cue distinguishes the jump-only ring from the aimed bolt.
   sound("whoosh", 0.78)
   var hazard=box(Vector3(6.8,0.8,0.9),Vector3(0,0.4,-18),Color("171029"))
@@ -2895,7 +2908,9 @@ func update_eclipse_rings(dt:float):
   hazard.set_meta("eclipse_ring",true)
   add_cue(hazard,"low")
   entities.append(hazard)
- if last_open and eclipse_ring_event=="telegraph":eclipse_ring_event="none"
+ if last_open and eclipse_ring_event=="telegraph":
+  eclipse_ring_event="none"
+  clear_ring_ghost()
 
 func begin_finale():
  finale=true
@@ -2905,6 +2920,7 @@ func begin_finale():
  starlight_arrival_cue_pending = true
  guardian_aim_event="none"
  eclipse_ring_event="none"
+ clear_ring_ghost()
  # W14: no guardian_feedback flash here - the finale banner already shows
  # message "THE SKY CLEARS" plus the "CATCH THE STARLIGHT" progress line,
  # and a third status line read as duplicated text in review frames.

@@ -2598,6 +2598,7 @@ func _process(dt):
  var cue_magnet_expiry: bool = magnet_expired and running and magnet_time <= 0.0 and not guard_ended and not contact_impact and not equipped_shield
  var cue_magnet_warning: bool = running and magnet_warning_due and not contact_impact and not equipped_shield and not guard_ended and not cue_chain_loss
  if is_instance_valid(top_speed_note):
+  duck_lane_shuffle()
   if contact_impact: top_speed_note.volume_db = -20.0
   elif equipped_shield or cue_magnet_expiry: top_speed_note.volume_db = -17.0
   elif guard_ended: top_speed_note.volume_db = -32.0

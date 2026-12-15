@@ -2908,3 +2908,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At the same 9.900s Story frame in reduced motion, with 0.300s spent charging and three hearts, the shorter top strip now describes the attack's actual state and leaves the lower line to explain when to jump. The name, all-lanes warning and wait-then-jump instruction all remain legible at both inspected sizes. Tests check the strip in Story and Mission, and the warning still holds when a player shot arrives.
 - Rendered evidence: [390x844 before](sprint-shots/c682-390x844-before.png), [390x844 after](sprint-shots/c682-390x844-after.png), [844x390 before](sprint-shots/c682-844x390-before.png), [844x390 after](sprint-shots/c682-844x390-after.png).
 - Validation: 9/9 targeted native suites plus both the c642 and c645 overlapping-shot replays. Last full native regression: 106/106 at 05:18 SGT on Dec 16.
+
+## Cycle 683 - give Mission players the eclipse ring jump timing in the warning (ce27668)
+- What: Mission's charging warning now tells players to jump as the ring nears. It still says the attack covers all lanes, and the active ring keeps its existing timing cue.
+- Verdict: improved. In both reduced-motion replays, the Mission ring is 0.150s into its charge at 11.865s, with the same three hearts and no ring on track yet. The new warning gives a timing cue instead of saying only to get ready; all-lane coverage stays on the same line. Inspected both viewport sizes before and after. The native ring test checks the Mission telegraph, launch and fatal-hit retry tip.
+- Rendered evidence: [390x844 before](sprint-shots/c683-390x844-before.png), [390x844 after](sprint-shots/c683-390x844-after.png), [844x390 before](sprint-shots/c683-844x390-before.png), [844x390 after](sprint-shots/c683-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 05:18 SGT on Dec 16.

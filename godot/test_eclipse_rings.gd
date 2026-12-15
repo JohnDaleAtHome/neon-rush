@@ -109,7 +109,7 @@ func run():
  for t in range(6):g._process(1.0/60)
  assert(g.eclipse_ring_event=="telegraph")
  g.update_hud()
- assert(g.progress_label.text=="ALL LANES - READY TO JUMP")
+ assert(g.progress_label.text=="ALL LANES - JUMP AS IT NEARS")
  assert(g.status_label.text=="ECLIPSE RING CHARGING")
  # A ring that takes the last heart gets its own actionable Mission retry tip.
  g.hearts=1;g.shield=false;g.guard=0.0

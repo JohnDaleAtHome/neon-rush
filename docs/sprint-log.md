@@ -2520,3 +2520,8 @@ Full native regression: 106/106 at 15:54 SGT on Dec 15 (post-cycle 604).
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.
 
 Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
+
+## Cycle 611 - keep the jump cue clear over the top-speed whoosh (d651e07)
+- What: the top-speed whoosh plays more quietly on a jump-takeoff frame, matching how it already yields to pickups and the magnet. A top-speed frame without a jump keeps its full whoosh.
+- Verdict: improved. tools/w26_c611_top_speed_jump.gd measured the whoosh at -17 dB instead of sharing -8 dB with the jump cue in easy mode. Speed and jump height matched. Ramp jump, spare-shield top-speed, top-speed text and ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:55 SGT on Dec 15.

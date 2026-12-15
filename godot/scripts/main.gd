@@ -1934,8 +1934,9 @@ func _process(dt):
     # W26 cycle 174: same parity for the speed milestones - the ramp is a
     # survival fact, not just juice, so name it in the text channel too.
     # W26 cycle 601: a chain expiring on the ramp frame keeps the text slot -
-    # the miss teaches the window, while FASTER! recurs every run.
-    if not chain_loss_due:
+    # the miss teaches the window, while FASTER! recurs every run. The same
+    # holds for the magnet window closing (c602).
+    if not chain_loss_due and not magnet_expired:
      pickup_feedback = "FASTER!"
      pickup_feedback_time = 1.2
     break

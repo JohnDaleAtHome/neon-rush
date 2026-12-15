@@ -63,6 +63,16 @@ func run():
  assert(g.action.text=="RETRY CHECKPOINT" and g.pieces.size()==5)
  for t in range(30):g._process(1.0/60)
  assert("5 of 5 bridge pieces safe. Guardian bolt hit. Switch lanes when it locks on." in g.message.text.replace("\n", " "))
+ g.start_level();g.spawn_time=999.0
+ var jumped := false
+ for t in range(210):
+  for item in g.entities:
+   if not jumped and item.get_meta("guardian_aim", false) and item.position.z > -4.5:
+    g.input_action(0);jumped=true
+  g._process(1.0/60)
+  if g.jump_bonus > 0: break
+ assert(jumped and g.running and g.hearts==3 and g.jump_bonus==20)
+ assert(g.status_label.text=="+20 BOLT CLEAR")
  g.stop_audio();g.queue_free();await process_frame
  print("GUARDIAN_INFLIGHT_HUD_TEST_PASS: overlappingflight/open/fire/feedback/cap/pause/clear/reset/Mission")
  quit()

@@ -2860,3 +2860,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Both reduced-motion replays end on the same bolt at 2.417s, with zero hearts, five pieces safe and `RETRY CHECKPOINT` available. The replacement advice gives one response instead of asking the player to sort through both attacks. Both inspected layouts keep the tip on two lines with clear space above Retry. The native HUD asserts the real fatal hit, retained pieces, and retry text.
 - Rendered evidence: [390x844 before](sprint-shots/c674-390x844-before.png), [390x844 after](sprint-shots/c674-390x844-after.png), [844x390 before](sprint-shots/c674-844x390-before.png), [844x390 after](sprint-shots/c674-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 03:17 SGT on Dec 16.
+
+## Cycle 675 - confirm when a jump clears the Guardian bolt (cac619e)
+- What: a successful jump over a Guardian bolt gets a bolt-specific status cue. Ordinary jumps retain their original wording. The same jump check, point award, sound and visuals apply.
+- Verdict: improved. The same reduced-motion jump at 2.600s scores +20 with three hearts and unchanged fire advice. The new single-line cue tells the player which attack they cleared; inspected all four frames. The native HUD suite confirms the same jump award and no damage.
+- Rendered evidence: [390x844 before](sprint-shots/c675-390x844-before.png), [390x844 after](sprint-shots/c675-390x844-after.png), [844x390 before](sprint-shots/c675-844x390-before.png), [844x390 after](sprint-shots/c675-844x390-after.png).
+- Validation: full native regression 106/106, run started at 04:15 and finished at 04:18 SGT on Dec 16. All root suites matched and every log had a passing verdict.

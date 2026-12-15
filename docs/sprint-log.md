@@ -2481,3 +2481,8 @@ Full native regression: 106/106 at 14:54 SGT on Dec 15 (post-cycle 598).
 - What: in easy and hard, a chain or magnet window closing on the top-speed frame keeps the text slot ("SO CLOSE! CHAIN LOST" / "MAGNET FADED") instead of being overwritten by "TOP SPEED!". The pop, whoosh mix and solo text are unchanged.
 - Verdict: improved. tools/w26_c603_top_speed_text_chain_loss.gd measured the text slot holding both window messages while the top-speed whoosh stayed ducked at -24 and -17 dB. Ramp text, magnet fade, chain loss, spare-shield top-speed and ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:54 SGT on Dec 15.
+
+## Cycle 604 - announce big distance marks in the text channel (01c4f23)
+- What: crossing a 500m mark now names itself in the feedback text slot ("500m!"), matching its chime. Reduced-motion players, who get no pop, now read the milestone too. Small 100m marks stay quiet in text, as before.
+- Verdict: improved. tools/w26_c604_big_mark_text.gd measured the text slot empty before and holding "500m!" after, with the chime steady at -8 dB in both full and reduced motion. Small marks kept an empty slot. Spare-shield, ramp and window-message mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:54 SGT on Dec 15.

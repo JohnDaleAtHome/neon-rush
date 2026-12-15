@@ -2424,3 +2424,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:52 SGT on Dec 15.
 
 Full native regression: 106/106 at 13:44 SGT on Dec 15 (post-cycle 592).
+
+## Cycle 593 - keep the shield-save cue clear over speed ramps (1082837)
+- What: the early and middle speed-ramp whooshes play more quietly on a frame where a hit is absorbed by a shield. Ramps without an impact keep their existing levels.
+- Verdict: improved. tools/w26_c593_ramp_impact.gd measured the ramp at -20 dB instead of -14 and -11 dB while the shield-save cue held at -8 dB. Speed, shield spend and hearts matched. Ramp-chime, spare-shield ramp, lane-shift ramp and shield-impact mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:44 SGT on Dec 15.

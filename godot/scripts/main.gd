@@ -1911,8 +1911,11 @@ func _process(dt):
     spawn_whoosh(1)
    # W26 cycle 174: the pop is feel-gated - reduced-motion players got no
    # word the run hit its cap. Text parity, same as c172's phase shifts.
-   pickup_feedback = "TOP SPEED!"
-   pickup_feedback_time = 1.2
+   # W26 cycle 603: a chain or magnet window closing on the cap frame keeps
+   # the text slot, same as the ramps (c601/c602).
+   if not chain_loss_due and not magnet_expired:
+    pickup_feedback = "TOP SPEED!"
+    pickup_feedback_time = 1.2
   for m in [32, 26, 20]:
    if speed >= m and speed_mark < m:
     speed_mark = m

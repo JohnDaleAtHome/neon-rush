@@ -2460,7 +2460,7 @@ func _process(dt):
    jump_scored[item.get_instance_id()] = true
    jump_bonus += 20
    score += 20
-   pickup_feedback = "+20 JUMP CLEAR"
+   pickup_feedback = "+20 BOLT CLEAR" if item.get_meta("guardian_aim", false) else "+20 JUMP CLEAR"
    # The brighter chime distinguishes clearing a block from collecting a treat.
    clear_pitch = maxf(clear_pitch, 1.08 if item.get_meta("guardian_aim",false) else 1.24)
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("a8ffc9"))

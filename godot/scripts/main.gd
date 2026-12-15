@@ -1985,6 +1985,7 @@ func _process(dt):
    if not best_just_announced and not big_distance_mark and not gold_just_unlocked:
     sound("star", 1.33)
     if options.sound: distance_record_note = audio_players.back()
+    duck_lane_shuffle()
    # W26 cycle 175: crossing your best distance announced itself only in a
    # feel-gated pop - text parity for reduced-motion players (c172/c174).
    pickup_feedback = "BEST DISTANCE!"

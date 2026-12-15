@@ -2289,6 +2289,7 @@ func _process(dt):
  var treat_goal_note: AudioStreamPlayer = null
  var magnet_note: AudioStreamPlayer = null
  var shield_pickup_gain := 0.0
+ var shadow_relief_due := false
  for item in entities.duplicate():
   if not running: break
   var kind: String = item.get_meta("kind")
@@ -2592,8 +2593,7 @@ func _process(dt):
      if gap_before < 6.0 and shadow_gap >= 6.0:
       pickup_feedback = "BREATHING ROOM"
       pickup_feedback_time = 1.4
-      duck_lane_shuffle()
-      sound("star", 0.8, -15.0) # Layer relief beneath the treat pickup.
+      shadow_relief_due = true
       if feel_allowed(): spawn_burst(player.position + Vector3(0, 1.0, 0), Color("8affd8"), 7, 1.8, 2.2)
     entities.erase(item); item.queue_free()
    elif kind == "shield" and (swept.get("contact",false) or height < 1.8):
@@ -2630,6 +2630,10 @@ func _process(dt):
   audio_players.erase(distance_goal_note)
   distance_goal_note.queue_free()
   distance_goal_note = null
+ # Confirm the relief after all contacts, since a hit can close the gap again.
+ if shadow_relief_due and running and shadow_gap >= 6.0:
+  duck_lane_shuffle()
+  sound("star", 0.8, -15.0)
  # Do not announce protection ending if another hit immediately renews it.
  var warn_shadow_now: bool = shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0
  var equipped_shield: bool = running and shield and shield_pickup_gain == -8.0

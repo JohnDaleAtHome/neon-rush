@@ -2909,7 +2909,9 @@ func update_eclipse_rings(dt:float):
   # The lower launch cue distinguishes the jump-only ring from the aimed bolt.
   sound("whoosh", 0.78)
   var hazard=box(Vector3(6.8,0.8,0.9),Vector3(0,0.4,-18),Color("171029"))
-  eclipse_ring_visual.build(hazard)
+  # W26 cycle 691: the bar's jump amber follows the colorblind-safe palette,
+  # so the bar stays paired with the JUMP cue's color for every player.
+  eclipse_ring_visual.build(hazard, Color("f0e442") if options.get("cbsafe", false) else Color("ffbd63"))
   hazard.set_meta("kind","ring")
   hazard.set_meta("lane",1)
   hazard.set_meta("eclipse_ring",true)

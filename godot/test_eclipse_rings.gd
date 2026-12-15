@@ -61,9 +61,11 @@ func run():
  for t in range(86):
   g._process(1.0/60);sweep(g)
  assert(g.eclipse_ring_event=="incoming")
+ var saw_ring_hit := false
  for t in range(160):
   g._process(1.0/60);sweep(g)
- assert(g.hearts==2 and g.eclipse_ring_event=="none")
+  if g.status_label.text == "RING HIT: -1 HEART (2 LEFT)": saw_ring_hit = true
+ assert(saw_ring_hit and g.hearts==2 and g.eclipse_ring_event=="none")
  var still=false
  for item in g.entities:
   if item.get_meta("eclipse_ring",false):still=true

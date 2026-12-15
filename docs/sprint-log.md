@@ -2794,3 +2794,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The Mission capture reached the same first scored frame at z=-0.967 before and after: three hearts and +20 RING CLEAR in both runs. The old JUMP label remained visible alongside the reward; the new capture has only the reward. Inspected in both viewport sizes and asserted the cue stays hidden for the remainder of the passage in the native Story ring suite.
 - Rendered evidence: [390x844 before](sprint-shots/c663-390x844-before.png), [390x844 after](sprint-shots/c663-390x844-after.png), [844x390 before](sprint-shots/c663-844x390-before.png), [844x390 after](sprint-shots/c663-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 01:26 SGT on Dec 16.
+
+## Cycle 664 - name the eclipse ring when it costs a heart (82c2213)
+- What: the HUD now names the ring in its heart-loss message, after the hazard has disappeared. The same cost and number of hearts left are still shown. Ordinary hits, shield saves and fatal hits keep their messages and behavior.
+- Verdict: improved. In both Mission captures the ring hit at 14.115s, with two hearts and no jump bonus after contact. The old HUD showed `-1 HEART - 2 LEFT`; the new `RING HIT: -1 HEART (2 LEFT)` explains the source. Both viewport sizes were inspected, with the message on a single line and no overlap. The Story ring suite asserts the same feedback on an actual hit.
+- Rendered evidence: [390x844 before](sprint-shots/c664-390x844-before.png), [390x844 after](sprint-shots/c664-390x844-after.png), [844x390 before](sprint-shots/c664-844x390-before.png), [844x390 after](sprint-shots/c664-844x390-after.png).
+- Validation: full native regression 106/106 at 02:17 SGT on Dec 16, with all per-suite verdicts checked.

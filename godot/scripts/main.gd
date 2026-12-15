@@ -2649,8 +2649,8 @@ func _process(dt):
  if running and shield and shield_pickup_gain < 0.0:
   if equipped_shield:
    duck_lane_shuffle()
-   # A newly equipped shield should show SHIELD READY over routine speed text.
-   if pickup_feedback in ["FASTER!", "TOP SPEED!"]:
+   # A newly equipped shield should show SHIELD READY over older save or speed text.
+   if pickup_feedback in ["FASTER!", "TOP SPEED!"] or (not contact_impact and pickup_feedback == "SHIELD SAVED YOU"):
     pickup_feedback = ""
     pickup_feedback_time = 0.0
   var equip_gain: float = minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain

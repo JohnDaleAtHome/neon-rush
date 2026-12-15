@@ -317,6 +317,7 @@ var festival_decor=preload("res://scripts/visuals/festival_decor.gd").new()
 var blossom_gate=preload("res://scripts/visuals/blossom_gate.gd")
 var star_storm=preload("res://scripts/star_storm.gd").new()
 var falling_star=preload("res://scripts/visuals/falling_star.gd")
+var shield_pickup_visual=preload("res://scripts/visuals/shield_pickup.gd")
 var guardian_aim_event="none"
 var eclipse_ring_event="none"
 var ring_ghost=null
@@ -1973,6 +1974,8 @@ func _process(dt):
   shield_time -= dt
   if shield_time <= 0:
    var shield_pickup = box(Vector3(0.6, 0.6, 0.6), Vector3(LANES[rng.randi_range(0,2)], 1.0, -40), Color("6cffb9"))
+   # W26 cycle 689: the pickup wears the same mint bubble as the held shield.
+   shield_pickup_visual.build(shield_pickup)
    shield_pickup.set_meta("kind", "shield")
    entities.append(shield_pickup)
    shield_ahead_due = not shield

@@ -2955,3 +2955,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c689_shield_pickup_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c689-390x844-before.png), [390x844 after](sprint-shots/c689-390x844-after.png), [844x390 before](sprint-shots/c689-844x390-before.png), [844x390 after](sprint-shots/c689-844x390-after.png).
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:11 SGT on Dec 16.
+
+## Cycle 690 - explain the Guardian bolt and eclipse ring in How to Play (aec2bf5)
+- What: How to Play's READ THE TRACK covered the Guardian's shield rhythm but never its two attacks. It now says the aimed bolt targets your lane (change lanes or jump clear) and the eclipse ring covers every lane (wait, then jump as it reaches you), matching the on-track cues.
+- Verdict: improved. The popup scrolled to READ THE TRACK shows both new sentences wrapped cleanly with the close button in reach at both inspected sizes. The native help test pins the new guidance, keeps every existing required line, and re-verifies focus, resize and close behavior at five viewport sizes.
+- Replay: `godot/tools/w26_c180_help.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c690-390x844-before.png), [390x844 after](sprint-shots/c690-390x844-after.png), [844x390 before](sprint-shots/c690-844x390-before.png), [844x390 after](sprint-shots/c690-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 06:11 SGT on Dec 16.

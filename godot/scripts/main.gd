@@ -1933,8 +1933,11 @@ func _process(dt):
      spawn_whoosh(1)
     # W26 cycle 174: same parity for the speed milestones - the ramp is a
     # survival fact, not just juice, so name it in the text channel too.
-    pickup_feedback = "FASTER!"
-    pickup_feedback_time = 1.2
+    # W26 cycle 601: a chain expiring on the ramp frame keeps the text slot -
+    # the miss teaches the window, while FASTER! recurs every run.
+    if not chain_loss_due:
+     pickup_feedback = "FASTER!"
+     pickup_feedback_time = 1.2
     break
   shield_time -= dt
   if shield_time <= 0:

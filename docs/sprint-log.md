@@ -2680,3 +2680,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: after the guardian starts warning about a ring, a late shot hitting the closed shield no longer replaces the status warning with advice to wait. The usual shot feedback still appears outside the telegraph.
 - Verdict: improved. tools/w26_c642_ring_warning_shot_hud.gd fired before the shield closed and read the actual status when that shot reached it during the telegraph. It now still reads "ECLIPSE RING INBOUND - READY TO JUMP" with reduced motion and sound off. Shield and guardian health matched. Outside the ring window, the same late shot still gives the normal wait message.
 - Validation: 9/9 targeted native suites, including eclipse rings, guardian aim and the finale. Last full native regression: 106/106 at 22:05 SGT on Dec 15.
+
+## Cycle 643 - keep the ring warning audible over a blocked shot (6ad1cd1)
+- What: a shot blocked during the ring telegraph plays its thud beneath the warning rather than at the same volume. Shots blocked outside the ring telegraph keep their normal thud.
+- Verdict: improved. tools/w26_c643_ring_warning_shot_mix.gd fired from the player before closure and measured the thud moving from -8 to -17 dB when it arrived on the telegraph frame. The jump warning stayed at -8 dB and guardian health, shield state and HUD text matched. The ordinary blocked shot still played its full cue.
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 22:05 SGT on Dec 15.

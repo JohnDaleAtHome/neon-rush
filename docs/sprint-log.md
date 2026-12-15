@@ -2600,3 +2600,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: picking up a replacement shield on an impact frame plays the equip cue underneath the impact, rather than at the same level. Equips without impacts are unchanged.
 - Verdict: improved. tools/w26_c626_shield_replace_mix.gd measured the replacement cue at -17 dB instead of -8 dB with the shield-save sound steady at -8 dB. The player kept the replacement shield and all three hearts. Standalone equip and save, pickup spent in the same frame, ramp and HUD checks passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:54 SGT on Dec 15.
+
+## Cycle 627 - keep jump takeoff clear over ordinary treat pickups (881cac7)
+- What: an ordinary treat pickup plays below the jump sound when both happen on takeoff. Especially distinct chain, airborne and shower pickups keep their existing mix.
+- Verdict: improved. tools/w26_c627_jump_treat_mix.gd measured the pickup at -17 dB instead of -8 dB with the jump at -8 dB. Jump height and pickup count matched. Standalone cues, speed overlaps and special pickup checks passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:54 SGT on Dec 15.

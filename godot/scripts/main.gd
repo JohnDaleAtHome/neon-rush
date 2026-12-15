@@ -3131,7 +3131,7 @@ func update_hud():
    message.text="SHIELD CLOSED - AVOID THE BOLT"
    progress_label.text="BOLT RELEASED: %s" % ["LEFT","CENTER","RIGHT"][guardian_aim.target_lane]
   elif last_open:
-   message.text="SHIELD OPEN - BOLT STILL IN FLIGHT" if guardian_bolt_approaching() else ""
+   message.text="BOLT IN FLIGHT - DODGE" if guardian_bolt_approaching() else ""
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % maxf(0.1, magnet_time) if magnet_time > 0 else "CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
  # W26 cycle 53: typewriter reveal for story intro lines - each level opens
  # with its line writing itself in (~30 chars/sec) instead of appearing

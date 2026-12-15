@@ -2812,3 +2812,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The same Mission contact at 14.115s spent the shield and left three hearts before and after. The old `SHIELD SAVED YOU` now reads `RING BLOCKED - SHIELD USED`, which explains why the ring vanished without damage and confirms the shield is gone. Inspected both viewport sizes; each fits on one line. The native Story ring suite asserts the same feedback and state on contact.
 - Rendered evidence: [390x844 before](sprint-shots/c666-390x844-before.png), [390x844 after](sprint-shots/c666-390x844-after.png), [844x390 before](sprint-shots/c666-844x390-before.png), [844x390 after](sprint-shots/c666-844x390-after.png).
 - Validation: 9/9 targeted native suites. The older ordinary shield-save probe confirmed unchanged audible and muted results, with its resource cleanup warning at exit. Last full native regression: 106/106 at 02:17 SGT on Dec 16.
+
+## Cycle 667 - explain a fatal eclipse ring hit on the Story checkpoint (fbf9da7)
+- What: when the ring takes the last heart in Story, the checkpoint card names the ring and tells the player when to jump, instead of listing both the bolt and ring rules. The preserved bridge piece count and Retry Checkpoint action are unchanged.
+- Verdict: improved. The reduced-motion Story replay took the same ring hit at 12.200s with zero hearts and all five pieces safe before and after. Inspected both viewport sizes: the specific timing tip still fits in two lines, above the unchanged retry controls. The ring suite verifies the fatal hit, preserved pieces and retry message.
+- Rendered evidence: [390x844 before](sprint-shots/c667-390x844-before.png), [390x844 after](sprint-shots/c667-390x844-after.png), [844x390 before](sprint-shots/c667-844x390-before.png), [844x390 after](sprint-shots/c667-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 02:17 SGT on Dec 16.

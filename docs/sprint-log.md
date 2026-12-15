@@ -2715,3 +2715,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a finale star caught at the top of a jump now plays its own note without the higher-pitched jump-crest note. The usual crest cue still plays on jumps without a pickup.
 - Verdict: improved. tools/w26_c649_starlight_crest_mix.gd measured a single -8 dB star cue on the overlap instead of adding the -30 dB crest note from the same sample. Star count, jump height and hearts matched. Solo crests, starlight landings and ramp crests passed.
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 23:05 SGT on Dec 15.
+
+## Cycle 650 - let the starlight note lead at slide release (937e89e)
+- What: catching a finale star as a slide ends lets the pickup note sound on its own. The slide-release whoosh still plays when no star is collected.
+- Verdict: improved. tools/w26_c650_starlight_slide_mix.gd measured only the -8 dB star cue on the overlap instead of the extra -30 dB whoosh. Star count, slide timer and hearts matched. Crest, landing and near-miss checks passed.
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 23:05 SGT on Dec 15.

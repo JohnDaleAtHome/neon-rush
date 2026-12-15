@@ -2725,3 +2725,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: if several finale stars are caught on the same frame, the HUD shows their combined points instead of just the last star's ten points.
 - Verdict: improved. tools/w26_c651_starlight_catch_total_hud.gd staged one, two and three catches. The HUD now matches the actual +10, +20 and +30 point totals. Pickup counts and the existing layered notes are unchanged. Landing, crest and slide-release mixes passed.
 - Validation: full native regression 106/106 at 00:06 SGT on Dec 16.
+
+## Cycle 652 - keep starlight catches clear over lane shuffles (a32b715)
+- What: the first starlight catch on a frame lowers an active lane shuffle, so the finale pickup melody stays clear when the player changes lanes.
+- Verdict: improved. tools/w26_c652_starlight_lane_shift_mix.gd measured the shuffle at -34 dB instead of -28 dB under the unchanged -8 dB pickup. Lane, star count and score matched. Solo shuffles, catches, slide-release and treat-shower checks passed.
+- Validation: 7/7 targeted native suites. Last full native regression: 106/106 at 00:06 SGT on Dec 16.

@@ -2645,6 +2645,7 @@ func _process(dt):
   elif cue_chain_loss: top_speed_note.volume_db = -24.0
   elif cue_magnet_warning: top_speed_note.volume_db = -30.0
   elif is_instance_valid(magnet_note): top_speed_note.volume_db = -18.0
+  elif jump_takeoff_now: top_speed_note.volume_db = -17.0
  # A rare milestone chime outranks the recurring speed-ramp whoosh.
  if is_instance_valid(ramp_note):
   if contact_impact or is_instance_valid(big_mark_note) or is_instance_valid(score_best_note) or is_instance_valid(distance_record_note) or is_instance_valid(gold_unlock_note) or is_instance_valid(distance_goal_note): ramp_note.volume_db = minf(ramp_note.volume_db, -20.0)

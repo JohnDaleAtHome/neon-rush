@@ -2890,3 +2890,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Both reduced-motion replays reach 2.417s with three hearts, an open Guardian on the left and its bolt in that same lane, while the player is safe at center. The old lines asked the player to stay clear and to line up a shot in that very lane. The new ones agree. Inspected both viewport sizes, and the native HUD test confirms the original firing cue returns once the bolt passes and remains unchanged when the lanes differ.
 - Rendered evidence: [390x844 before](sprint-shots/c679-390x844-before.png), [390x844 after](sprint-shots/c679-390x844-after.png), [844x390 before](sprint-shots/c679-844x390-before.png), [844x390 after](sprint-shots/c679-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 04:18 SGT on Dec 16.
+
+## Cycle 680 - call out the final Guardian hit when the shield opens (f6377a3)
+- What: when the shield is open and only one hit remains, the Story and Mission combat banner calls it the final hit. It keeps the firing instruction; live hazard priorities and spent-window cues are unchanged.
+- Verdict: improved. Both reduced-motion Story replays land two hits, dodge the next bolt, and reach the same reopening at 4.710s with one Guardian hit left and three hearts. The new line immediately tells the player this shot can finish the fight. The center-lane bolt warning stays visible, and all four inspected frames show the cue fitting on one line. Native tests confirm the cue and the normal transition into the Story finale after the last shot.
+- Rendered evidence: [390x844 before](sprint-shots/c680-390x844-before.png), [390x844 after](sprint-shots/c680-390x844-after.png), [844x390 before](sprint-shots/c680-844x390-before.png), [844x390 after](sprint-shots/c680-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 04:18 SGT on Dec 16.

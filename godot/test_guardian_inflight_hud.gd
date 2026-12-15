@@ -35,6 +35,8 @@ func run():
  assert(g.progress_label.text=="WAIT FOR GREEN - 2 HITS LEFT")
  g.boss_hp=1;g.update_hud()
  assert(g.progress_label.text=="WAIT FOR GREEN - 1 HIT LEFT")
+ g.boss_hits=0;g.update_hud()
+ assert(g.progress_label.text=="FINAL HIT - ALIGN AND FIRE")
  g.mode="story";g.level=5
  for edge in [0,2]:
   g.start_level();g.lane=edge;g._process(1.0/60)

@@ -3151,7 +3151,7 @@ func update_hud():
    message.text="RING COVERS ALL LANES"
    progress_label.text="WAIT FOR THE RING, THEN JUMP"
   elif eclipse_ring_event=="incoming":
-   message.text="ECLIPSE RING - JUMP THE SHADOW BAR"
+   message.text="ECLIPSE RING - ALL LANES"
    progress_label.text="JUMP WHEN THE RING REACHES YOU"
   elif guardian_aim_event=="released" or last_open:
    var bolt_lane := approaching_guardian_bolt_lane()

@@ -2609,6 +2609,13 @@ func _process(dt):
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
     if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+ # Keep the visible distance-goal count accurate after this frame's pickups.
+ if running and treats_this_frame > 0 and pickup_feedback_time > 0.0 and pickup_feedback.begins_with("250M DONE - "):
+  if collected < 10:
+   pickup_feedback = "250M DONE - %d TREATS TO GO" % [10 - collected]
+  else:
+   pickup_feedback = ""
+   pickup_feedback_time = 0.0
  # The full gold chime follows on the next frame if this pickup closes both legs.
  if running and collected >= 10 and is_instance_valid(distance_goal_note):
   distance_goal_note.stop()

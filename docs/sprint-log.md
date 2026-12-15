@@ -2367,3 +2367,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the spare shield pickup sound drops underneath the last-second chain warning when both occur together. The existing shield and chain stay active.
 - Verdict: improved. tools/w26_c581_spare_shield_chain_warning.gd measured the spare at -32 dB instead of -20 dB while the warning held at -26 dB. The 2x chain, 0.98 seconds remaining, shield state and token consumption matched. Separate cues, shield equip, chain timeout, magnet timing and top-speed warning passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 completed at 11:51 SGT on Dec 15.
+
+## Cycle 582 - keep the shadow warning clear over spare shield pickups (4999be2)
+- What: the Chase shadow warning takes priority over the spare-shield sound. A fresh shield still uses its existing mix, and a spare outside warning range plays at its usual level.
+- Verdict: improved. tools/w26_c582_spare_shield_shadow_warning.gd measured the spare at -28 dB instead of -20 dB while the shadow warning held at -8 dB. Shadow gap, warning state, shield state and token consumption matched. Separate cues, fresh equip, chain warning, guard release and the lane shuffle warning mix passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:51 SGT on Dec 15.

@@ -2793,7 +2793,7 @@ func _process(dt):
    pickup_feedback = ""
    pickup_feedback_time = 0.0
   duck_lane_shuffle()
-  sound("powerdown", 0.68)
+  sound("powerdown", 0.68, -17.0 if contact_impact else -8.0)
  elif cue_magnet_expiry:
   duck_lane_shuffle()
   sound("powerdown", 0.8)

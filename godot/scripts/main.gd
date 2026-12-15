@@ -2637,7 +2637,7 @@ func _process(dt):
  if cue_chain_loss:
   duck_lane_shuffle()
   sound("powerdown", 1.0, -18.0)
- var featured_treat_cue: bool = is_instance_valid(treat_note) and (chain_pickup_cue or height > 1.0)
+ var featured_treat_cue: bool = is_instance_valid(treat_note) and (chain_pickup_cue or height > 1.0 or treats_this_frame >= 3)
  if is_instance_valid(top_speed_note):
   duck_lane_shuffle()
   if contact_impact: top_speed_note.volume_db = -20.0
@@ -2716,7 +2716,7 @@ func _process(dt):
   if (contact_impact or warn_shadow_now or equipped_shield or cue_magnet_expiry or cue_chain_loss or cue_magnet_warning or guard_ended) and is_instance_valid(treat_goal_note):
    treat_goal_note.volume_db = reward_gain
  if reached_top_speed_cue and is_instance_valid(treat_goal_note): treat_goal_note.volume_db = minf(treat_goal_note.volume_db, -17.0)
- # Keep the distinct chain and airborne pickups clear at the speed cap.
+ # Keep distinct chain, airborne and shower pickups clear at the speed cap.
  if reached_top_speed_cue and not featured_treat_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
  # Time-sensitive cues and clearer progress feedback take priority over the shield-ahead bell.
  var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_ramp_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0 and treats_this_frame < 3 and not (treats_this_frame > 0 and height > 1.0) and not chain_pickup_cue and not jump_takeoff_now

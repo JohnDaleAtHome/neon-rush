@@ -2471,3 +2471,8 @@ Full native regression: 106/106 at 14:54 SGT on Dec 15 (post-cycle 598).
 - What: when a 2/3 chain expires on the same frame as a speed ramp, the text slot keeps "SO CLOSE! CHAIN LOST" instead of being overwritten by "FASTER!". The ramp pop, whoosh and solo-ramp text are unchanged.
 - Verdict: improved. tools/w26_c601_ramp_text_chain_loss.gd measured the text slot holding the chain-loss message while the ramp whoosh stayed ducked at -24 dB and the chain-loss note at -18 dB. Updated only the two text expectations in the c595 probe. Clear, magnet-start, magnet, fresh-equip, chime and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:54 SGT on Dec 15.
+
+## Cycle 602 - keep the magnet-faded message over the FASTER! callout (3c46a36)
+- What: when the magnet window closes on the same frame as a speed ramp, the text slot keeps "MAGNET FADED" instead of being overwritten by "FASTER!". The ramp pop, whoosh and solo-ramp text are unchanged.
+- Verdict: improved. tools/w26_c602_ramp_text_magnet_faded.gd measured the text slot holding the magnet message while the ramp whoosh stayed ducked at -17 dB and the fade note at -8 dB. Updated only the expired-scenario text expectation in the c596 probe. Chain-loss, magnet, lane-shift and ramp text mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:54 SGT on Dec 15.

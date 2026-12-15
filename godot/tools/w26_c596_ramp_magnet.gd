@@ -31,4 +31,4 @@ func run():
  g.stop_audio()
  g.queue_free()
  await process_frame
- quit(0 if solo == [[["whoosh.wav",-14]],2001,0,"FASTER!"] and expired == [[["whoosh.wav",-17],["powerdown.wav",-8]],2001,0,"FASTER!"] and warning == [[["whoosh.wav",-30],["star.wav",-25]],2001,98,"FASTER!"] and mid_warning == [[["whoosh.wav",-30],["star.wav",-25]],2601,98,"FASTER!"] else 1)
+ quit(0 if solo == [[["whoosh.wav",-14]],2001,0,"FASTER!"] and expired == [[["whoosh.wav",-17],["powerdown.wav",-8]],2001,0,"MAGNET FADED"] and warning == [[["whoosh.wav",-30],["star.wav",-25]],2001,98,"FASTER!"] and mid_warning == [[["whoosh.wav",-30],["star.wav",-25]],2601,98,"FASTER!"] else 1)

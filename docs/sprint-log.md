@@ -2854,3 +2854,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At the same 2.417s center-lane impact in both replays, the bolt uses the shield and leaves all three hearts. The new wording states the blocked attack and what it cost instead of just saying the shield saved the player. It fits on one line at both sizes without crowding the shield-open advice. The native HUD test verifies the cue after physical contact.
 - Rendered evidence: [390x844 before](sprint-shots/c673-390x844-before.png), [390x844 after](sprint-shots/c673-390x844-after.png), [844x390 before](sprint-shots/c673-844x390-before.png), [844x390 after](sprint-shots/c673-844x390-after.png).
 - Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 03:17 SGT on Dec 16. No shield, health or collision behavior changed.
+
+## Cycle 674 - give a specific Story retry tip after a fatal Guardian bolt (a935dff)
+- What: the Story retry screen after a fatal Guardian bolt names the cause and tells the player when to change lanes. Other failures keep their existing tips, and the retry button and piece summary stay the same.
+- Verdict: improved. Both reduced-motion replays end on the same bolt at 2.417s, with zero hearts, five pieces safe and `RETRY CHECKPOINT` available. The replacement advice gives one response instead of asking the player to sort through both attacks. Both inspected layouts keep the tip on two lines with clear space above Retry. The native HUD asserts the real fatal hit, retained pieces, and retry text.
+- Rendered evidence: [390x844 before](sprint-shots/c674-390x844-before.png), [390x844 after](sprint-shots/c674-390x844-after.png), [844x390 before](sprint-shots/c674-844x390-before.png), [844x390 after](sprint-shots/c674-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 03:17 SGT on Dec 16.

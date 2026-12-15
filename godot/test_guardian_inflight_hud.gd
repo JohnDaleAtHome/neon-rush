@@ -55,6 +55,14 @@ func run():
   if not g.shield: break
  assert(g.running and g.hearts==3 and not g.shield and g.last_hit_kind=="bolt")
  assert(g.status_label.text=="BOLT BLOCKED - SHIELD USED")
+ g.start_level();g.spawn_time=999.0;g.hearts=1
+ for t in range(210):
+  g._process(1.0/60)
+  if not g.running: break
+ assert(not g.running and g.hearts==0 and g.last_hit_kind=="bolt")
+ assert(g.action.text=="RETRY CHECKPOINT" and g.pieces.size()==5)
+ for t in range(30):g._process(1.0/60)
+ assert("5 of 5 bridge pieces safe. Guardian bolt hit. Switch lanes when it locks on." in g.message.text.replace("\n", " "))
  g.stop_audio();g.queue_free();await process_frame
  print("GUARDIAN_INFLIGHT_HUD_TEST_PASS: overlappingflight/open/fire/feedback/cap/pause/clear/reset/Mission")
  quit()

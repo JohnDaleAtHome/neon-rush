@@ -1859,9 +1859,11 @@ func _process(dt):
  # leg completes silently - call it out when treats are still short (when
  # both legs land together, the gold celebration above owns the moment).
  var distance_goal_note: AudioStreamPlayer = null
+ var distance_goal_feedback_due := false
  if not dist_goal_announced and distance >= 250 and mode in ["easy","normal","hard","chase"]:
   dist_goal_announced = true
   if collected < 10 and not run_goal:
+   distance_goal_feedback_due = true
    pickup_feedback = "250M DONE - %d TREATS TO GO" % [10 - collected]
    # Leave the chime to the personal best if both land on this frame.
    if not best_just_announced and (best_tape_dist <= 0 or distance < best_tape_dist):
@@ -1923,7 +1925,7 @@ func _process(dt):
    # word the run hit its cap. Text parity, same as c172's phase shifts.
    # W26 cycle 603: a chain or magnet window closing on the cap frame keeps
    # the text slot, same as the ramps (c601/c602).
-   if not chain_loss_due and not magnet_expired and not best_just_announced:
+   if not chain_loss_due and not magnet_expired and not best_just_announced and not distance_goal_feedback_due:
     pickup_feedback = "TOP SPEED!"
     pickup_feedback_time = 1.2
   for m in [32, 26, 20]:
@@ -1951,7 +1953,7 @@ func _process(dt):
     # W26 cycle 601: a chain expiring on the ramp frame keeps the text slot -
     # the miss teaches the window, while FASTER! recurs every run. The same
     # holds for the magnet window closing (c602).
-    if not chain_loss_due and not magnet_expired and not best_just_announced:
+    if not chain_loss_due and not magnet_expired and not best_just_announced and not distance_goal_feedback_due:
      pickup_feedback = "FASTER!"
      pickup_feedback_time = 1.2
     break

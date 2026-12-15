@@ -1177,6 +1177,7 @@ func hurt(side := 0.0):
    # bridge/shadow/guardian levels - match the advice to the level.
    var level_advice = {3: "Jump the collapsing bridge.", 4: "Dodge the comet strikes. Treats push the shadow back.", 5: "Dodge the guardian's bolts. Jump the shadow rings."}.get(level, "Jump low hazards, dodge tall ones, slide under arches.")
    if last_hit_kind == "ring": level_advice = "Eclipse ring hit. Jump as the shadow bar arrives."
+   elif last_hit_kind == "bolt": level_advice = "Guardian bolt hit. Switch lanes when it locks on."
    var kept := "No bridge pieces to lose yet. " if pieces.is_empty() else "%d of 5 bridge pieces safe. " % pieces.size()
    show_beat("The silver bell rings", kept + level_advice, "RETRY CHECKPOINT")
    sound("bell")

@@ -2307,3 +2307,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a lane shuffle plays more quietly if it overlaps either early speed ramp. Lane shifts without a ramp keep their usual level.
 - Verdict: improved. tools/w26_c569_lane_shift_speed_ramps.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the early and middle ramps stayed at -14 and -11 dB. Lanes and speed matched. Separate shifts and ramps, top speed, shield-ahead ramp mixes and all three speed caps passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 completed at 09:50 SGT on Dec 15.
+
+## Cycle 570 - keep jump-clear feedback distinct from lane shuffles (355f134)
+- What: a playing lane shuffle is lowered when a jump-clear sound confirms that the runner cleared a hazard. Isolated shifts stay unchanged.
+- Verdict: improved. tools/w26_c570_lane_shift_ring_clear.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the ring clear held at -8 dB. Lane and the +20 jump bonus matched. Standalone cues, shield-ahead and top-speed ring-clear mixes and speed ramps passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:50 SGT on Dec 15.

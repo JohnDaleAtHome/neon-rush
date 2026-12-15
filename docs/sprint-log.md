@@ -2503,3 +2503,8 @@ Full native regression: 106/106 at 15:54 SGT on Dec 15 (post-cycle 604).
 - What: the quiet jump-crest spark cue stays silent on a speed-ramp frame, matching what top-speed frames already did. Crests away from ramps keep their cue.
 - Verdict: improved. tools/w26_c607_ramp_jump_crest.gd played out a full jump: on the crest frame crossing the early ramp only the -14 dB whoosh sounds instead of the -30 dB crest cue beneath it, while a ramp-free crest kept the cue. Speed and height matched. Landing, jump, clear and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.
+
+## Cycle 608 - restore the rising ramp build in hard mode (5e92678)
+- What: in hard mode the 32 speed ramp (not the cap there) played the first ramp's quiet low whoosh, so the build toward top speed sagged before the final cue. It now sits between the 26 ramp and the cap at -11 dB and 1.28 pitch. Easy and normal ramps are unchanged.
+- Verdict: improved. tools/w26_c608_hard_ramp_build.gd measured the four hard speed cues rising (-14/1.00, -11/1.13, -11/1.28, -8/1.28) instead of the third falling back to -14/1.00. Normal-mode ramp, lane-shift, spare-shield and top-speed text mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.

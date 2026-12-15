@@ -2548,6 +2548,10 @@ func _process(dt):
     if mode in ["easy", "normal", "hard", "chase"]:
      chain += 1
      chain_time = 4
+     # Show the full one-treat-left window when the HUD has no active power-up.
+     if chain == 2 and not shield and magnet_time <= 0.0 and pickup_feedback in ["FASTER!", "TOP SPEED!"]:
+      pickup_feedback = ""
+      pickup_feedback_time = 0.0
      if chain == 2 and feel_allowed():
       # W26 cycle 29: telegraph the chain payoff - one pickup left.
       spawn_score_pop(player.position + Vector3(0, 1.0, 0), "1 MORE!", Color("ffe9a8"))

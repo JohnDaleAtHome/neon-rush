@@ -2863,7 +2863,11 @@ func update_guardian_aim(dt:float):
    var wmat = StandardMaterial3D.new()
    wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
    wmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-   wmat.albedo_color = Color("ff5a4a", 0.28)
+   # W26 cycle 695: the strip's danger red joins the safe palette under
+   # cbsafe - plain red blurs into the yellow low-hazard paint for the
+   # players the option serves; Okabe-Ito vermillion keeps the warm danger
+   # read and stays separable.
+   wmat.albedo_color = Color("d55e00", 0.28) if options.get("cbsafe", false) else Color("ff5a4a", 0.28)
    bolt_warn_strip.material_override = wmat
    bolt_warn_strip.position = Vector3(LANES[event.lane], 0.05, -7.0)
    add_child(bolt_warn_strip)

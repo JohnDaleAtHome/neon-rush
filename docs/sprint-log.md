@@ -2610,3 +2610,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the quiet landing cue stays silent when a near miss earns its chime on the same frame. Landing and dodge cues still play normally on their own.
 - Verdict: improved. tools/w26_c628_dodge_landing_mix.gd measured only the -8 dB dodge chime on the overlap frame instead of layering the -23 dB landing cue under it. Risk bonus, height and hearts matched. Ramp landing and jump-takeoff pickup mixes passed.
 - Validation: full native regression 106/106 at 20:05 SGT on Dec 15.
+
+## Cycle 629 - keep slide-release audio out of the near-miss cue (b472efc)
+- What: when a slide ends as a close dodge pays out, the dodge chime plays without the quiet slide-release whoosh. Standalone slide releases and dodge cues still sound as before.
+- Verdict: improved. tools/w26_c629_dodge_slide_mix.gd measured the -8 dB near-miss chime alone in Chase instead of also playing the -30 dB whoosh. Risk bonus, slide timer and hearts matched. Landing and gold-unlock overlaps passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:05 SGT on Dec 15.

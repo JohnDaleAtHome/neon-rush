@@ -2292,3 +2292,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a lane shuffle plays more quietly when the runner crosses the personal distance record. Shifts without a record keep their usual level.
 - Verdict: improved. tools/w26_c566_lane_shift_distance_record.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the distance-record chime stayed at -8 dB. Lane and tape state matched. Separate cues, score best, shield-ahead and top-speed record mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:50 SGT on Dec 15.
+
+## Cycle 567 - keep the gold unlock chime clear during lane shifts (afd8491)
+- What: a lane shuffle plays more quietly under the gold unlock chime. Shifts without the unlock keep their usual level.
+- Verdict: improved. tools/w26_c567_lane_shift_gold.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the gold chime stayed at -8 dB. Lane and unlock state matched. Separate cues, distance-record, shield-ahead and top-speed gold mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:50 SGT on Dec 15.

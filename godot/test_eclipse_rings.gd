@@ -22,7 +22,7 @@ func run():
  for t in range(6):
   g._process(1.0/60);sweep(g)
  assert(g.eclipse_ring_event=="telegraph" and g.eclipse_rings.telegraphing)
- assert(g.message.text=="SHIELD CLOSED - ECLIPSE RING INBOUND")
+ assert(g.message.text=="RING COVERS ALL LANES")
  assert(g.progress_label.text=="RING COMING - READY TO JUMP")
  # Pause freezes the telegraph.
  var age=g.eclipse_rings.telegraph_age

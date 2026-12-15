@@ -2776,3 +2776,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In the seeded replay with the player on the right and the bolt in the center, the banner no longer tells the player to dodge again. Both before/after pairs were inspected with the spent window staged; the new advice and the separate firing prompt remain legible at both sizes. The native HUD test also moves back into the bolt lane and verifies the immediate change to "MOVE OR JUMP".
 - Rendered evidence (using the cycle 659 capture script): [390x844 before](sprint-shots/c660-390x844-before.png), [390x844 after](sprint-shots/c660-390x844-after.png), [844x390 before](sprint-shots/c660-844x390-before.png), [844x390 after](sprint-shots/c660-844x390-after.png).
 - Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 01:26 SGT on Dec 16.
+
+## Cycle 661 - warn that the eclipse ring covers all lanes (ce19067)
+- What: the Story guardian's eclipse ring telegraph replaces a repeated inbound banner with "RING COVERS ALL LANES". The jump prompt remains, and attack behavior and timing are unchanged.
+- Verdict: improved. Compared the seeded telegraph before/after in portrait and landscape with reduced motion on. The new banner fits and explains why changing lanes does not avoid this attack, unlike the preceding single-lane bolts.
+- Rendered evidence: [390x844 before](sprint-shots/c661-390x844-before.png), [390x844 after](sprint-shots/c661-390x844-after.png), [844x390 before](sprint-shots/c661-844x390-before.png), [844x390 after](sprint-shots/c661-844x390-after.png).
+- Validation: 9/9 targeted native suites, including the ring timing, all-lane hit, and jump-clear regression. Last full native regression: 106/106 at 01:26 SGT on Dec 16.

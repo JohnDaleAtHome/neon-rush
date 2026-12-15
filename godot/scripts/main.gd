@@ -2498,6 +2498,7 @@ func _process(dt):
      if distance < 250.0 and not best_just_announced and not big_distance_mark and not crossed_best_tape:
       sound("star", 0.84)
       if options.sound: treat_goal_note = audio_players.back()
+      duck_lane_shuffle()
       if is_instance_valid(treat_note): treat_note.volume_db = -18.0
      if feel_allowed():
       spawn_score_pop(player.position + Vector3(0, 2.4, 0), "TREAT GOAL!", Color("ffd76a"))

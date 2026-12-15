@@ -2625,3 +2625,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: when a near miss pays out on a jump-takeoff frame, its chime plays below the jump cue. Ordinary near misses keep the existing volume.
 - Verdict: improved. tools/w26_c631_dodge_takeoff_mix.gd measured the chime moving from -8 to -17 dB while takeoff stayed at -8 dB. Height, risk bonus and hearts matched. Standalone cues, landing and slide overlaps, top speed and shield equip passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:05 SGT on Dec 15.
+
+## Cycle 632 - show shield readiness after a later replacement (43fa798)
+- What: a replacement shield collected after a save shows the current shield status right away. If the save and replacement happen on the same frame, the HUD still confirms the impact was blocked.
+- Verdict: improved. tools/w26_c632_shield_replacement_hud.gd read "SHIELD READY" instead of the old "SHIELD SAVED YOU" message on the later pickup, with sound off and reduced motion on. Hearts, shield ownership, same-frame feedback and standalone cues matched.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:05 SGT on Dec 15.

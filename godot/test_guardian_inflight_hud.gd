@@ -6,7 +6,12 @@ func run():
  g._process(1.0/60)
  assert(g.message.text=="SHIELD CLOSED - DODGE THE AIM")
  g.lane=2
- for t in range(144):g._process(1.0/60)
+ for t in range(90):g._process(1.0/60)
+ assert(not g.last_open and g.guardian_aim_event=="released" and g.approaching_guardian_bolt_lane()==1)
+ assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD CLOSED - WAIT FOR GREEN")
+ g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - MOVE OR JUMP")
+ g.lane=2
+ for t in range(54):g._process(1.0/60)
  assert(g.last_open and g.hearts==3 and g.guardian_bolt_approaching())
  assert(g.approaching_guardian_bolt_lane()==1 and g.message.text=="BOLT IN CENTER - STAY CLEAR")
  assert(g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")

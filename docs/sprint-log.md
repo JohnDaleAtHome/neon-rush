@@ -2818,3 +2818,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The reduced-motion Story replay took the same ring hit at 12.200s with zero hearts and all five pieces safe before and after. Inspected both viewport sizes: the specific timing tip still fits in two lines, above the unchanged retry controls. The ring suite verifies the fatal hit, preserved pieces and retry message.
 - Rendered evidence: [390x844 before](sprint-shots/c667-390x844-before.png), [390x844 after](sprint-shots/c667-390x844-after.png), [844x390 before](sprint-shots/c667-844x390-before.png), [844x390 after](sprint-shots/c667-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 02:17 SGT on Dec 16.
+
+## Cycle 668 - show lane-specific bolt advice while the shield is closed (f169bb9)
+- What: extend the live bolt lane cue to the closed shield window. The cue says to stay clear if already out of the bolt lane, or to move or jump if in its lane. The separate shield line says to wait for green, rather than suggesting a move back toward the bolt.
+- Verdict: improved. The reduced-motion Story replay shows the same center bolt and three hearts at 1.517s with the runner to the right. The old banner says only to avoid the bolt and lists its launch lane separately; the new one names the danger lane and gives the right action in one line. The native HUD suite confirms both lane states, plus the existing open shield and pause behavior. Both viewport sizes were inspected; the text fits the same space.
+- Rendered evidence: [390x844 before](sprint-shots/c668-390x844-before.png), [390x844 after](sprint-shots/c668-390x844-after.png), [844x390 before](sprint-shots/c668-844x390-before.png), [844x390 after](sprint-shots/c668-844x390-after.png).
+- Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 02:17 SGT on Dec 16.

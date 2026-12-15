@@ -48,3 +48,11 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
 No deploy/release/publishing (Vic's call). No new spending. Don't contact or
 share with anyone. No messages to Vic per cycle. Balance/tuning numbers are
 Vic's taste: report findings, don't change them.
+
+## Sandbox notes (Dec 16)
+- Screenshot captures: run Godot WITHOUT --headless under xvfb-run (with
+  --headless the viewport texture is null and save_png fails). Landscape
+  captures need --resolution 844x390 as well as the xvfb screen size.
+- Background shell jobs are killed when the bash call ends: run the full
+  suite in foreground chunks (tools/run_tests.py --resume skips finished
+  tests, so re-issuing a killed batch continues where it stopped).

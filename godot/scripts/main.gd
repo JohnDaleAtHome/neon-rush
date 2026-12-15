@@ -1161,7 +1161,7 @@ func hurt(side := 0.0):
  # digit - survival information needs the text channel too (c172-c176
  # parity). Only while the run continues; the death beat owns zero hearts.
  if hearts > 0:
-  pickup_feedback = "-1 HEART - %d LEFT" % hearts
+  pickup_feedback = ("RING HIT: -1 HEART (%d LEFT)" if last_hit_kind == "ring" else "-1 HEART - %d LEFT") % hearts
   pickup_feedback_time = 1.2
  else:
   pickup_feedback = ""

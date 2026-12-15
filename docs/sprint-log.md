@@ -2412,3 +2412,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a spare shield pickup plays beneath the top-speed whoosh. A fresh shield equip keeps priority, and a spare away from the cap keeps its usual level.
 - Verdict: improved. tools/w26_c590_spare_shield_top_speed.gd measured the spare at -28 dB instead of -20 dB with top speed steady at -8 dB. Speed and protection matched. Updated only the spare assertion in the c515 probe. Standalone cues, fresh equip, lane shifts, gold, shield-ahead and chain warning mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:52 SGT on Dec 15.
+
+## Cycle 591 - keep speed ramps clear over spare shields (f0705cc)
+- What: a spare shield plays more quietly when either early speed ramp sounds. Fresh equip and spare pickups without a ramp keep their existing levels.
+- Verdict: improved. tools/w26_c591_spare_shield_speed_ramps.gd measured the spare at -28 dB instead of -20 dB while the two ramp cues stayed at -14 and -11 dB. Speed and shield state matched. Standalone pickup, fresh equip, top-speed and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:52 SGT on Dec 15.

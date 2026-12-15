@@ -2342,3 +2342,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: if the foot shuffle is still playing when the runner lands, lower it under the landing sound. Landing and shifting separately keep their usual sound.
 - Verdict: improved. tools/w26_c576_lane_shift_landing.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the landing stayed at -21 dB. Lane, grounded height, velocity and hearts matched. Solo cues, shield-ahead and top-speed landings, and buffered takeoff passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:51 SGT on Dec 15.
+
+## Cycle 577 - keep protection-end audio clear over spare shield pickups (1701dae)
+- What: collecting a spare shield as post-hit protection expires now plays its pickup under the protection-end cue. The shield is still held and the spare pickup is still consumed.
+- Verdict: improved. tools/w26_c577_spare_shield_guard_release.gd measured the spare at -34 dB instead of -20 dB when release played at -28 dB. Shield state, token consumption and the zero guard timer matched. Solo release, spare while still guarded, fresh equip, the shadow warning mix and lane shift release passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:51 SGT on Dec 15.

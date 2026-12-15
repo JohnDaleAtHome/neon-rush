@@ -2327,3 +2327,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the shuffle plays more quietly when a treat leaves one more to collect or completes another chain during an active magnet. Ordinary pickups keep the normal shuffle.
 - Verdict: improved. tools/w26_c573_lane_shift_chain_pickups.gd measured the shuffle at -34 dB instead of -28 dB. The two pickup cues stayed at 1.12x and 1.28x, both -8 dB. Lane, count, chain state and payoff matched. Isolated cues, ordinary pickup, treat shower, shield-ahead chain mixes and magnet activation passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:50 SGT on Dec 15.
+
+## Cycle 574 - keep jump takeoff clear after a lane shift (2f0bd6e)
+- What: when a grounded shift is followed by a jump, the already-playing foot shuffle drops underneath the takeoff. Moving sideways after takeoff still adds no ground sound.
+- Verdict: improved. tools/w26_c574_lane_shuffle_into_jump.gd measured the shuffle at -34 dB instead of -28 dB, with the jump at the same -8 dB and identical target lane and launch velocity. A shift alone held at -28 dB. Reverse input order, directional and muted shifts, and the direct and buffered takeoff mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:50 SGT on Dec 15.

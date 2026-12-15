@@ -3080,7 +3080,7 @@ func update_hud():
  if fire_button != null and is_instance_valid(fire_button):
   var fire_fight = (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)
   if fire_fight and running and not paused:
-   if last_open:
+   if last_open and boss_hits < 2:
     var fire_glow = 0.5 + 0.5 * sin(elapsed * 10.0) if feel_allowed() else 0.65
     fire_button.modulate = Color(1, 1, 1).lerp(Color(0.6, 1.0, 0.78), fire_glow)
    else:

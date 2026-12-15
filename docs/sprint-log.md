@@ -2630,3 +2630,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a replacement shield collected after a save shows the current shield status right away. If the save and replacement happen on the same frame, the HUD still confirms the impact was blocked.
 - Verdict: improved. tools/w26_c632_shield_replacement_hud.gd read "SHIELD READY" instead of the old "SHIELD SAVED YOU" message on the later pickup, with sound off and reduced motion on. Hearts, shield ownership, same-frame feedback and standalone cues matched.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:05 SGT on Dec 15.
+
+## Cycle 633 - clear the relief message when the shadow closes in again (39b7700)
+- What: the Chase HUD drops "BREATHING ROOM" when the shadow gets too close again, so the relief text no longer contradicts the warning. If the gap stays open, the relief message retains its usual display time.
+- Verdict: improved. tools/w26_c633_shadow_relief_hud.gd reproduced both messages at once with sound off and reduced motion on. The warning remained and the stale relief message cleared on the re-entry frame. The safe gap, pickup count and shield-warning audio checks passed.
+- Validation: full native regression 106/106 at 21:06 SGT on Dec 15.

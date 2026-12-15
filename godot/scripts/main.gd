@@ -2410,8 +2410,10 @@ func _process(dt):
       sound("shield_absorb", 1.41 if last_open else 1.65)
      elif last_open and boss_hits < 2 and is_instance_valid(boss):
       sound("whoosh", 0.58, -23.0) # A quiet fly-by when the shot misses the open shield.
-     guardian_feedback = "Shield closed - wait for green" if not last_open else "Two hits landed - wait for green" if boss_hits >= 2 else "Missed - align with guardian"
-     guardian_feedback_time = 0.9
+     # Do not overwrite the live jump warning with feedback from a late shot.
+     if eclipse_ring_event != "telegraph":
+      guardian_feedback = "Shield closed - wait for green" if not last_open else "Two hits landed - wait for green" if boss_hits >= 2 else "Missed - align with guardian"
+      guardian_feedback_time = 0.9
     entities.erase(item); item.queue_free()
    continue
   var swept: Dictionary = {}

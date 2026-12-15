@@ -2332,3 +2332,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a grounded shift is followed by a jump, the already-playing foot shuffle drops underneath the takeoff. Moving sideways after takeoff still adds no ground sound.
 - Verdict: improved. tools/w26_c574_lane_shuffle_into_jump.gd measured the shuffle at -34 dB instead of -28 dB, with the jump at the same -8 dB and identical target lane and launch velocity. A shift alone held at -28 dB. Reverse input order, directional and muted shifts, and the direct and buffered takeoff mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:50 SGT on Dec 15.
+
+## Cycle 575 - keep slide entry clear after a lane shift (9f41c11)
+- What: when a grounded shift is followed by a slide, lower the already-playing foot shuffle so the slide entry takes priority. A shift alone still plays at its usual level.
+- Verdict: improved. tools/w26_c575_lane_shuffle_into_slide.gd measured the shuffle at -34 dB instead of -28 dB while the slide entry held at -12 dB. Target lane and 0.65-second slide timing matched. Slide-first input, renewed slides, isolated shifts, jump takeoff, shield-ahead slide release and the slide-entry pitch passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 completed at 10:51 SGT on Dec 15.

@@ -1161,7 +1161,9 @@ func hurt(side := 0.0):
  # digit - survival information needs the text channel too (c172-c176
  # parity). Only while the run continues; the death beat owns zero hearts.
  if hearts > 0:
-  pickup_feedback = ("RING HIT: -1 HEART (%d LEFT)" if last_hit_kind == "ring" else "-1 HEART - %d LEFT") % hearts
+  var heart_loss := "-1 HEART - %d LEFT" % hearts
+  var hit_source := "RING" if last_hit_kind == "ring" else "BOLT" if last_hit_kind == "bolt" else ""
+  pickup_feedback = "%s HIT: -1 HEART (%d LEFT)" % [hit_source, hearts] if hit_source != "" else heart_loss
   pickup_feedback_time = 1.2
  else:
   pickup_feedback = ""
@@ -2624,7 +2626,10 @@ func _process(dt):
     entities.erase(item); item.queue_free()
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)
-    if swept.get("contact",false) or collision: last_hit_kind = kind; hurt(signf(item.position.x - player.position.x)); entities.erase(item); item.queue_free()
+    if swept.get("contact",false) or collision:
+     last_hit_kind = "bolt" if item.get_meta("guardian_aim", false) else kind
+     hurt(signf(item.position.x - player.position.x))
+     entities.erase(item); item.queue_free()
  # The treat-goal message counts down to 250m without restarting its timer.
  if running and pickup_feedback_time > 0.0 and pickup_feedback.begins_with("10 TREATS DONE - "):
   if distance < 250.0:

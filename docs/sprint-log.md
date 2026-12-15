@@ -2272,3 +2272,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a lane shuffle plays more quietly when the tenth-treat progress chime triggers. An ordinary pickup does not change shuffle volume.
 - Verdict: improved. tools/w26_c562_lane_shift_treat_goal.gd measured the shuffle dropping from -28 to -34 dB with pickup and milestone steady at -18 and -8 dB. Lane, ten treats and the progress flag matched. Separate cues, ordinary pickup, magnet activation, shield-ahead and top-speed milestone mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:49 SGT on Dec 15.
+
+## Cycle 563 - keep the 250m progress chime clear during lane shifts (7f99bc6)
+- What: a lane shuffle plays more quietly under the 250m progress chime. Shifts without the milestone keep their usual volume.
+- Verdict: improved. tools/w26_c563_lane_shift_distance_goal.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the progress chime stayed at -8 dB. Lane and milestone state matched. Isolated shift and progress, tenth-treat, shield-ahead and top-speed mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 completed at 08:50 SGT on Dec 15.

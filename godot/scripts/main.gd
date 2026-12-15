@@ -3133,13 +3133,11 @@ func update_hud():
   elif eclipse_ring_event=="incoming":
    message.text="ECLIPSE RING - JUMP THE SHADOW BAR"
    progress_label.text="JUMP WHEN THE RING REACHES YOU"
-  elif guardian_aim_event=="released":
-   message.text="SHIELD CLOSED - AVOID THE BOLT"
-   progress_label.text="BOLT RELEASED: %s" % ["LEFT","CENTER","RIGHT"][guardian_aim.target_lane]
-  elif last_open:
+  elif guardian_aim_event=="released" or last_open:
    var bolt_lane := approaching_guardian_bolt_lane()
    message.text = ""
    if bolt_lane >= 0:
+    if not last_open: progress_label.text = "SHIELD CLOSED - WAIT FOR GREEN"
     var bolt_action := "MOVE OR JUMP" if bolt_lane == lane else "STAY CLEAR"
     message.text = "BOLT IN %s - %s" % [["LEFT", "CENTER", "RIGHT"][bolt_lane], bolt_action]
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % maxf(0.1, magnet_time) if magnet_time > 0 else "CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""

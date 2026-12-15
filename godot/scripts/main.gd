@@ -2163,12 +2163,9 @@ func _process(dt):
   player.rotation.z = 0.0
  play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
- var shadow_warning_due := false
- if mode == "chase" or (mode == "story" and level == 4):
+ var shadow_mode: bool = mode == "chase" or (mode == "story" and level == 4)
+ if shadow_mode:
   shadow_gap -= dt * 1.1
-  var shadow_too_close: bool = shadow_gap < 6.0
-  shadow_warning_due = shadow_too_close and not shadow_warning_active and shadow_gap > 2.5
-  shadow_warning_active = shadow_too_close
   # W26 cycle 43: the shadow was only a HUD number - now it looms on screen.
   if feel_allowed() and shadow_creep == null:
    shadow_creep = TextureRect.new()
@@ -2586,7 +2583,6 @@ func _process(dt):
     if mode == "chase" or (mode == "story" and level == 4):
      var gap_before = shadow_gap
      shadow_gap = minf(28, shadow_gap + 1.4)
-     if shadow_gap >= 6.0: shadow_warning_active = false
      # W26 cycle 96: a treat that pushes the shadow back out of the TOO
      # CLOSE! window earns a relief beat - the escape was only inferable
      # from the HUD number before.
@@ -2635,7 +2631,9 @@ func _process(dt):
   duck_lane_shuffle()
   sound("star", 0.8, -15.0)
  # Do not announce protection ending if another hit immediately renews it.
- var warn_shadow_now: bool = shadow_warning_due and running and shadow_gap > 2.5 and shadow_gap < 6.0
+ # A hit can put the shadow into danger range on this frame, too.
+ var warn_shadow_now: bool = shadow_mode and running and not shadow_warning_active and shadow_gap > 2.5 and shadow_gap < 6.0
+ if shadow_mode: shadow_warning_active = shadow_gap < 6.0
  var equipped_shield: bool = running and shield and shield_pickup_gain == -8.0
  var guard_ended: bool = running and was_guarded and guard <= 0.0
  if guard_ended and not warn_shadow_now and not equipped_shield:

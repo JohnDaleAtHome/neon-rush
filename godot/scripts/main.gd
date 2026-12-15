@@ -1894,6 +1894,7 @@ func _process(dt):
  var reached_ramp_cue := false
  var reached_top_speed_cue := false
  var top_speed_note: AudioStreamPlayer = null
+ var ramp_note: AudioStreamPlayer = null
  if mode in ["easy", "normal", "hard"]:
   speed = minf(23 if mode == "easy" else 38 if mode == "hard" else 32, speed + dt * (0.2 if mode == "easy" else 0.42 if mode == "hard" else 0.35))
   # W26 cycle 105: easy (23) and hard (38) reach their speed caps with no
@@ -1923,6 +1924,7 @@ func _process(dt):
     if m == speed_cap:
      reached_top_speed_cue = true
      if options.sound: top_speed_note = audio_players.back()
+    elif options.sound: ramp_note = audio_players.back()
     # W26 cycle 35: call out speed milestones - the ramp is silent otherwise.
     if feel_allowed():
      spawn_score_pop(player.position + Vector3(0, 1.2, 0), "FASTER!", Color("ffcf9f"))
@@ -2624,6 +2626,8 @@ func _process(dt):
   elif cue_chain_loss: top_speed_note.volume_db = -24.0
   elif cue_magnet_warning: top_speed_note.volume_db = -30.0
   elif is_instance_valid(magnet_note): top_speed_note.volume_db = -18.0
+ # A rare milestone chime outranks the recurring speed-ramp whoosh.
+ if is_instance_valid(ramp_note) and (is_instance_valid(big_mark_note) or is_instance_valid(score_best_note) or is_instance_valid(distance_record_note) or is_instance_valid(gold_unlock_note) or is_instance_valid(distance_goal_note)): ramp_note.volume_db = minf(ramp_note.volume_db, -20.0)
  if is_instance_valid(gold_unlock_note):
   if contact_impact: gold_unlock_note.volume_db = -20.0
   elif equipped_shield or warn_shadow_now or cue_magnet_expiry: gold_unlock_note.volume_db = -17.0

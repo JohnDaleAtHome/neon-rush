@@ -3076,7 +3076,11 @@ func update_hud():
     chain_bar.color = Color("8a6a1a") if options.light else Color("e3b45e")
    elif last_open:
     var open_glow = 0.6 + 0.4 * sin(elapsed * 10.0) if feel_allowed() else 0.7
-    chain_bar.color = (Color("7e2e3a") if options.light else Color("ff6a5e")).lerp(Color("6cffb9"), open_glow)
+    # W26 cycle 694: the open window's green follows the colorblind-safe
+    # palette - red-green is the pairing that option exists to avoid.
+    # Okabe-Ito bluish green still reads as "green" in the text cues.
+    var open_green = Color("009e73") if options.get("cbsafe", false) else Color("6cffb9")
+    chain_bar.color = (Color("7e2e3a") if options.light else Color("ff6a5e")).lerp(open_green, open_glow)
   elif mode == "story":
    # W26 cycle 59: story levels fill the slot with level progress - dew
    # gathered on L0, the path timer on L1-4, the crossing on the unlock
@@ -4038,7 +4042,8 @@ func update_guardian_art(opened: bool):
  if boss.get_meta("visual_state","") == visual_state: return
  boss.set_meta("visual_state",visual_state)
  load("res://scripts/visuals/eclipse_mask.gd").state(boss,opened,boss_hits >= 2)
- var tint = Color("e3b45e") if opened and boss_hits >= 2 else Color("6fcfae") if opened else Color("a862b5")
+ var open_ring = Color("009e73") if options.get("cbsafe", false) else Color("6fcfae")
+ var tint = Color("e3b45e") if opened and boss_hits >= 2 else open_ring if opened else Color("a862b5")
  boss.get_node("EclipseRing").material_override = material(tint,true)
  boss.material_override = material(Color("30203f") if not opened else Color("526463") if boss_hits < 2 else Color("69533c"))
 

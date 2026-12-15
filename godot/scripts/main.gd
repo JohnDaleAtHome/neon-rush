@@ -3251,7 +3251,11 @@ func scale_hazard_cue(label: Label3D):
 func refresh_hazard_cues():
  for hazard in entities:
   if is_instance_valid(hazard) and hazard.has_meta("action_cue"):
-   scale_hazard_cue(hazard.get_meta("action_cue"))
+   var cue: Label3D = hazard.get_meta("action_cue")
+   if hazard.get_meta("ring_judged", false):
+    cue.hide()
+   else:
+    scale_hazard_cue(cue)
 
 func apply_world(index: int):
  visual_world_index = index

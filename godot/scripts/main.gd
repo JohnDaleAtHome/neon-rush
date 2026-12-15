@@ -3126,7 +3126,7 @@ func update_hud():
    message.text="SHIELD CLOSED - DODGE THE AIM"
    progress_label.text="BOLT AIM: %s - MOVE OR JUMP" % ["LEFT","CENTER","RIGHT"][guardian_aim.target_lane]
   elif eclipse_ring_event=="telegraph":
-   message.text="SHIELD CLOSED - ECLIPSE RING INBOUND"
+   message.text="RING COVERS ALL LANES"
    progress_label.text="RING COMING - READY TO JUMP"
   elif eclipse_ring_event=="incoming":
    message.text="ECLIPSE RING - JUMP THE SHADOW BAR"

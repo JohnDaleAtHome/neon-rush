@@ -2580,3 +2580,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the 250m goal message updates as treats arrive while it is visible, without extending its display time. It disappears when the tenth treat lands instead of showing a stale count before the gold celebration.
 - Verdict: improved. tools/w26_c622_distance_goal_live_remainder.gd reproduced the stale count with sound off and reduced motion on. The HUD now shows three treats remaining after collecting the seventh on the same frame or a later frame, and drops the reminder at ten. Goal flags, pickup totals and related goal audio checks passed.
 - Validation: full native regression 106/106 at 18:54 SGT on Dec 15.
+
+## Cycle 623 - keep the tenth-treat goal distance current (903aee0)
+- What: the tenth-treat message counts down the meters left to 250 while it is visible. It clears at 250m instead of showing an outdated distance alongside the gold unlock.
+- Verdict: improved. tools/w26_c623_treat_goal_live_distance.gd reproduced a stale 6m message at and after the finish. With reduced motion and sound off, it now reads 6m then 4m, and clears once gold unlocks. The display timer still counts down. Related goal and ramp probes passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:54 SGT on Dec 15.

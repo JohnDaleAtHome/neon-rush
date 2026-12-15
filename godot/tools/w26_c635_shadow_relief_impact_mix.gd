@@ -31,7 +31,7 @@ func run():
  var hit := frame(g,false,true)
  var both := frame(g,true,true)
  print("SHADOW RELIEF AND IMPACT: danger=",danger," hit=",hit," both=",both)
- var ok := danger == [[["coin.wav",-8],["star.wav",-15]],3,false] and hit == [[["hurt.wav",-8]],2,true] and both == [[["coin.wav",-20],["hurt.wav",-8]],2,true]
+ var ok := danger == [[["coin.wav",-8],["star.wav",-15]],3,false] and hit == [[["hurt.wav",-8],["powerdown.wav",-17]],2,true] and both == [[["coin.wav",-20],["hurt.wav",-8]],2,true]
  g.stop_audio()
  g.queue_free()
  await process_frame

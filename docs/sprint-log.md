@@ -2645,3 +2645,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the relief chime waits until contacts for the frame are settled. A collision that puts the shadow back in danger range cancels the misleading chime.
 - Verdict: improved. tools/w26_c635_shadow_relief_impact_mix.gd measured a treat and a hit on the same frame: the -15 dB relief chime no longer plays when the HUD still warns of danger. Hearts, pickup and impact audio matched. Safe relief, warning and lane-mix checks passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:06 SGT on Dec 15.
+
+## Cycle 636 - warn on the frame a hit brings the shadow too close (5cce3f1)
+- What: the shadow warning uses the gap after collisions. When a hit brings the shadow into warning range, its quieter cue sounds with the impact rather than waiting for the following frame.
+- Verdict: improved. tools/w26_c636_impact_shadow_warning.gd measured the -17 dB warning on the impact frame with no repeat on the next frame. Hearts and the danger HUD matched. Standalone danger, safe impacts, sustained danger, relief and shield mixes passed. Updated the c635 safe-gap impact comparison to reflect the warning; its interrupted relief still has no relief chime.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:06 SGT on Dec 15.

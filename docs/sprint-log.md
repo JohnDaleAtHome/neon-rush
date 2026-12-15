@@ -2456,3 +2456,8 @@ Full native regression: 106/106 at 13:44 SGT on Dec 15 (post-cycle 592).
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:44 SGT on Dec 15.
 
 Full native regression: 106/106 at 14:54 SGT on Dec 15 (post-cycle 598).
+
+## Cycle 599 - keep the magnet-start cue clear over speed ramps (ca86c59)
+- What: the early and middle speed-ramp whooshes play more quietly on the frame a chain payoff starts the magnet. Ramps without a magnet start keep their existing levels.
+- Verdict: improved. tools/w26_c599_ramp_magnet_start.gd measured the ramp at -18 dB instead of -14 and -11 dB while the magnet cue held at -8 dB. Speed, chain reset and magnet timing matched. Guard-end, chain-warning, magnet, chain-loss, fresh-equip, impact, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:54 SGT on Dec 15.

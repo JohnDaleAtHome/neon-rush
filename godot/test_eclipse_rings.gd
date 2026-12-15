@@ -25,6 +25,16 @@ func run():
  assert(g.message.text=="RING COVERS ALL LANES")
  assert(g.progress_label.text=="WAIT FOR THE RING, THEN JUMP")
  assert(g.status_label.text=="ECLIPSE RING CHARGING")
+ # The charging silhouette stands at the spawn point, dim and off the entity list.
+ assert(g.ring_ghost!=null and is_instance_valid(g.ring_ghost))
+ assert(g.ring_ghost.has_node("GhostBar") and g.ring_ghost.has_node("GhostTorus"))
+ assert(g.ring_ghost.get_node("GhostBar").material_override.emission==Color("3d2a6e"))
+ assert(g.ring_ghost.get_node("GhostTorus").material_override.emission==Color("8a3fd6"))
+ assert(g.ring_ghost.get_node("GhostTorus").material_override.emission_energy_multiplier<0.5)
+ var ghost_in_entities=false
+ for item in g.entities:
+  if item==g.ring_ghost:ghost_in_entities=true
+ assert(not ghost_in_entities)
  # Pause freezes the telegraph.
  var age=g.eclipse_rings.telegraph_age
  g.toggle_pause()
@@ -34,6 +44,7 @@ func run():
  for t in range(80):
   g._process(1.0/60);sweep(g)
  assert(g.eclipse_ring_event=="incoming")
+ assert(g.ring_ghost==null)
  assert(g.message.text=="ECLIPSE RING - ALL LANES")
  assert(g.progress_label.text=="JUMP WHEN THE RING REACHES YOU")
  var ring=null
@@ -97,6 +108,7 @@ func run():
  assert(g.eclipse_ring_event=="telegraph")
  g.boss_clock=12.1;g._process(0.02)
  assert(g.eclipse_ring_event=="none" and not g.eclipse_rings.telegraphing)
+ assert(g.ring_ghost==null)
  var canceled=true
  for item in g.entities:
   if item.get_meta("eclipse_ring",false):canceled=false
@@ -111,6 +123,7 @@ func run():
  g.boss_clock=9.62;g._process(0.02)
  for t in range(6):g._process(1.0/60)
  assert(g.eclipse_ring_event=="telegraph")
+ assert(g.ring_ghost!=null and is_instance_valid(g.ring_ghost))
  g.update_hud()
  assert(g.progress_label.text=="ALL LANES - JUMP AS IT NEARS")
  assert(g.status_label.text=="ECLIPSE RING CHARGING")

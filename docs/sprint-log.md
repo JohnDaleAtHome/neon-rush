@@ -2927,3 +2927,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c684_story_ring_coverage_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c685-390x844-before.png), [390x844 after](sprint-shots/c685-390x844-after.png), [844x390 before](sprint-shots/c685-844x390-before.png), [844x390 after](sprint-shots/c685-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 05:18 SGT on Dec 16.
+
+## Cycle 686 - show a dim ring silhouette where the eclipse ring will launch (e019b59)
+- What: during the 1.2s eclipse ring warning, a dim purple ring and low bar now stand at the far end of the track where the real ring will appear. The charging warning has a place on the course, not only text. The silhouette is static (no motion or flash), carries no amber and no JUMP cue, never joins the collision set, and is removed at launch, on an open-shield cancel, on retry and at the finale. No attack timing or geometry changed.
+- Verdict: improved. At the identical 9.900s reduced-motion Story frame (0.300s into the charge, three hearts), both inspected sizes show the spawn point marked ahead of the runner, while the HUD lines and the Guardian remain unchanged. Native tests check the silhouette's materials, that it never collides, and that it clears at launch, on cancel and in Mission.
+- Replay: `godot/tools/w26_c681_story_ring_telegraph_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c686-390x844-before.png), [390x844 after](sprint-shots/c686-390x844-after.png), [844x390 before](sprint-shots/c686-844x390-before.png), [844x390 after](sprint-shots/c686-844x390-after.png).
+- Validation: 9/9 targeted native suites, then full native regression 106/106 run started at 06:09 and finished at 06:11 SGT on Dec 16.

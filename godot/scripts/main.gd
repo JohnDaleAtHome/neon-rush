@@ -2483,6 +2483,7 @@ func _process(dt):
       var vial_filled: bool = mode == "story" and level == 0 and dew == 6
       sound("coin", 1.34 if last_mission_mochi else 1.31 if vial_filled else 1.28 if repeat_chain else 1.16 if height > 1.0 else 1.12 if one_more else 1.0)
       if options.sound: treat_note = audio_players.back()
+      if chain_pickup_cue: duck_lane_shuffle()
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fd8ff"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "+50", Color("ffe9a8"))
     spawn_collect_spark(item.position)

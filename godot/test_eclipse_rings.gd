@@ -42,6 +42,8 @@ func run():
  assert(ring!=null and ring.get_meta("kind")=="ring" and ring.mesh==null)
  assert(ring.has_node("RingBar") and ring.has_node("RingTorus") and ring.has_node("RingMoon") and ring.has_node("RingMoonGlow") and ring.has_node("RingCap"))
  assert(ring.get_node("RingTorus").material_override.emission==Color("8a3fd6"))
+ assert(ring.get_node("RingInlay").material_override.emission==Color("ffbd63"))
+ assert(ring.get_node("RingCap").material_override.emission==Color("ffbd63"))
  assert(ring.has_meta("action_cue") and ring.get_meta("action_cue").text=="JUMP")
  # Jump through it: clear, scored, no damage. It spans every lane by judgment.
  var guard=0

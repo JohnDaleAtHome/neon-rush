@@ -2920,3 +2920,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At 11.217s the same ring is approaching from z=-12.800 and all three hearts remain. The old HUD used both lines to say jump; the new lines tell the player both why a lane change will not help and when to jump. Both inspected sizes retain legible single-line cues. The native ring test checks the two lines at launch.
 - Rendered evidence: [390x844 before](sprint-shots/c684-390x844-before.png), [390x844 after](sprint-shots/c684-390x844-after.png), [844x390 before](sprint-shots/c684-844x390-before.png), [844x390 after](sprint-shots/c684-844x390-after.png).
 - Validation: 9/9 targeted native suites after replacing a stale exact-text assertion. Last full native regression: 106/106 at 05:18 SGT on Dec 16.
+
+## Cycle 685 - match the eclipse ring jump bar to the amber jump cue (3dedd9e)
+- What: amber replaces mint on the eclipse ring's low bar inlay and end caps, separating the part to jump from the purple ring above it and from the Guardian's mint open-shield cue. The shape, text label and collisions remain unchanged. No motion or flashes were added.
+- Verdict: improved. At the identical 11.217s reduced-motion Story frame, the bar at z=-12.800 has a warm edge that reads with the default amber JUMP label in both inspected layouts. The purple hoop and moon still identify the eclipse attack, and all three hearts are unchanged. Native verification checks the bar and cap materials on the spawned hazard.
+- Replay: `godot/tools/w26_c684_story_ring_coverage_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c685-390x844-before.png), [390x844 after](sprint-shots/c685-390x844-after.png), [844x390 before](sprint-shots/c685-844x390-before.png), [844x390 after](sprint-shots/c685-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 05:18 SGT on Dec 16.

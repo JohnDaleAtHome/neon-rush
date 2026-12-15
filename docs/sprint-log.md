@@ -2297,3 +2297,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a lane shuffle plays more quietly under the gold unlock chime. Shifts without the unlock keep their usual level.
 - Verdict: improved. tools/w26_c567_lane_shift_gold.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the gold chime stayed at -8 dB. Lane and unlock state matched. Separate cues, distance-record, shield-ahead and top-speed gold mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:50 SGT on Dec 15.
+
+## Cycle 568 - keep the top-speed cue clear during lane shifts (800cf1e)
+- What: a lane shuffle plays more quietly if the runner reaches top speed at the same time. Shifts away from the cap keep their usual level.
+- Verdict: improved. tools/w26_c568_lane_shift_top_speed.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the cap sound stayed at -8 dB. Lane and speed matched. Isolated shift, cap and ramp sounds, gold unlock and the shield-ahead and chain warning top-speed mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:50 SGT on Dec 15.

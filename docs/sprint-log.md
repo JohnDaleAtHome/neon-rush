@@ -2872,3 +2872,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At 2.600s in both reduced-motion replays, the bolt has just passed and the player has +20 and three hearts. The old view showed `JUMP` and `+20 BOLT CLEAR` at once. The revised view retains the confirmation without repeating a stale instruction. Inspected both sizes; native verification checks the label remains hidden on cue refresh.
 - Rendered evidence: [390x844 before](sprint-shots/c676-390x844-before.png), [390x844 after](sprint-shots/c676-390x844-after.png), [844x390 before](sprint-shots/c676-844x390-before.png), [844x390 after](sprint-shots/c676-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 04:18 SGT on Dec 16.
+
+## Cycle 677 - put the dodge direction first when a Guardian bolt targets the player (72775f9)
+- What: when the player is in the targeted lane, the top aim warning gives the exact dodge advice and the secondary line reports the closed shield. The off-lane presentation is unchanged.
+- Verdict: improved. At 0.650s the player is in the left lane with the same left-lane lock and three hearts in both replays. The first warning now contains the useful action, rather than making the player read a second instruction to find it. Inspected both sizes; neither line wraps or covers the track. Native tests cover all aim lanes and the warning remains visible when a player shot hits the closed shield.
+- Rendered evidence: [390x844 before](sprint-shots/c677-390x844-before.png), [390x844 after](sprint-shots/c677-390x844-after.png), [844x390 before](sprint-shots/c677-844x390-before.png), [844x390 after](sprint-shots/c677-844x390-after.png).
+- Validation: 8/8 targeted native suites plus the c645 warning/shot replay. Last full native regression: 106/106 at 04:18 SGT on Dec 16.

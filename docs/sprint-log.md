@@ -2337,3 +2337,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when a grounded shift is followed by a slide, lower the already-playing foot shuffle so the slide entry takes priority. A shift alone still plays at its usual level.
 - Verdict: improved. tools/w26_c575_lane_shuffle_into_slide.gd measured the shuffle at -34 dB instead of -28 dB while the slide entry held at -12 dB. Target lane and 0.65-second slide timing matched. Slide-first input, renewed slides, isolated shifts, jump takeoff, shield-ahead slide release and the slide-entry pitch passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 completed at 10:51 SGT on Dec 15.
+
+## Cycle 576 - keep landing feedback clear during lane shifts (82418db)
+- What: if the foot shuffle is still playing when the runner lands, lower it under the landing sound. Landing and shifting separately keep their usual sound.
+- Verdict: improved. tools/w26_c576_lane_shift_landing.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the landing stayed at -21 dB. Lane, grounded height, velocity and hearts matched. Solo cues, shield-ahead and top-speed landings, and buffered takeoff passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:51 SGT on Dec 15.

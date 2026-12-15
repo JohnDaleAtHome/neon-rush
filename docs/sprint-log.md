@@ -2700,3 +2700,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a shot arriving on the ring launch frame plays its blocked-shot thud below the incoming ring cue. This change is limited to the launch frame rather than the whole flight.
 - Verdict: improved. tools/w26_c646_ring_launch_shot_mix.gd followed a timed player shot into the launch frame. The thud dropped from -8 to -17 dB with the launch cue fixed at -8 dB. The ring still launched, and boss and player health matched. Telegraph audio and warning HUD probes passed.
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 23:05 SGT on Dec 15.
+
+## Cycle 647 - keep the aimed bolt launch audible over a blocked shot (d64df9c)
+- What: a shot blocked on the aimed bolt launch frame plays underneath the incoming bolt cue. The change is limited to launch, not the rest of the bolt's flight.
+- Verdict: improved. tools/w26_c647_bolt_launch_shot_mix.gd measured the thud at -17 dB instead of -8 dB on the overlap, with the bolt launch at -8 dB. Health and launch state matched. Ring launch, both warning mixes and the warning HUD passed.
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 23:05 SGT on Dec 15.

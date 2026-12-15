@@ -2352,3 +2352,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a spare shield pickup plays beneath the last-second magnet reminder when they coincide. The existing shield stays equipped and the spare is still consumed.
 - Verdict: improved. tools/w26_c578_spare_shield_magnet_reminder.gd measured the spare at -32 dB instead of -20 dB while the reminder held at -25 dB. Shield state, token consumption and 0.98 seconds remaining matched. Standalone reminder and spare with time remaining, fresh equip, guard release, chain timeout and top-speed shield mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:51 SGT on Dec 15.
+
+## Cycle 579 - keep magnet expiry clear over spare shield pickups (649949c)
+- What: a spare shield pickup plays more quietly if the magnet expires on the same frame. A spare picked up with time still on the magnet keeps its sound.
+- Verdict: improved. tools/w26_c579_spare_shield_magnet_expiry.gd measured the spare at -28 dB instead of -20 dB and expiry steady at -8 dB. The timer reached zero, the original shield stayed equipped and the spare was consumed in both cases. Separate cues, the magnet reminder, guard release, fresh equip and shadow warning mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:51 SGT on Dec 15.

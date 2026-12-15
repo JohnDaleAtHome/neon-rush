@@ -1105,7 +1105,7 @@ func hurt(side := 0.0):
   # W26 cycle 95: route the save message through pickup_feedback - a direct
   # status_label write was recomputed by update_hud within a frame, so the
   # save text never actually displayed.
-  pickup_feedback = "RING BLOCKED - SHIELD USED" if last_hit_kind == "ring" else "SHIELD SAVED YOU"
+  pickup_feedback = "RING BLOCKED - SHIELD USED" if last_hit_kind == "ring" else "BOLT BLOCKED - SHIELD USED" if last_hit_kind == "bolt" else "SHIELD SAVED YOU"
   pickup_feedback_time = 1.2
   # Distinguish the shield absorbing a hit from a pickup or lost heart.
   sound("shield_absorb", 1.28 if hearts == 1 else 1.0) # A brighter cue for a last-heart save.
@@ -2676,7 +2676,7 @@ func _process(dt):
   if equipped_shield:
    duck_lane_shuffle()
    # A newly equipped shield should show SHIELD READY over older save or speed text.
-   if pickup_feedback in ["FASTER!", "TOP SPEED!"] or (not contact_impact and pickup_feedback in ["SHIELD SAVED YOU", "RING BLOCKED - SHIELD USED"]):
+   if pickup_feedback in ["FASTER!", "TOP SPEED!"] or (not contact_impact and pickup_feedback in ["SHIELD SAVED YOU", "RING BLOCKED - SHIELD USED", "BOLT BLOCKED - SHIELD USED"]):
     pickup_feedback = ""
     pickup_feedback_time = 0.0
   var equip_gain: float = minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain

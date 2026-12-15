@@ -643,7 +643,9 @@ func input_action(code: int):
   else: jump_buffer = 0.12
  elif code == 2 and height <= 0.01 and mode in ["story", "mission", "chase"]:
   # A renewed input extends the same slide without stacking another cue.
-  if slide_time <= 0.0: sound("whoosh", 0.72, -12.0) # Grounded slide, not the run-start rush.
+  if slide_time <= 0.0:
+   duck_lane_shuffle()
+   sound("whoosh", 0.72, -12.0) # Grounded slide, not the run-start rush.
   slide_time = 0.65
   # W26 cycle 80: low whooshes sell the slide's burst of speed.
   if feel_allowed(): spawn_whoosh(-1, 0.3); spawn_whoosh(1, 0.3)

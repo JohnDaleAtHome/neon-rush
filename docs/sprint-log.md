@@ -2312,3 +2312,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a playing lane shuffle is lowered when a jump-clear sound confirms that the runner cleared a hazard. Isolated shifts stay unchanged.
 - Verdict: improved. tools/w26_c570_lane_shift_ring_clear.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the ring clear held at -8 dB. Lane and the +20 jump bonus matched. Standalone cues, shield-ahead and top-speed ring-clear mixes and speed ramps passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:50 SGT on Dec 15.
+
+## Cycle 571 - keep near-miss feedback distinct from lane shuffles (2912d8c)
+- What: a playing lane shuffle gets quieter when the near-miss cue confirms a close dodge. Shifts without a close dodge keep their usual volume.
+- Verdict: improved. tools/w26_c571_lane_shift_dodge.gd measured the shuffle at -34 dB instead of -28 dB, with the dodge cue held at -8 dB. Lane, 15 risk points and one close dodge matched. Isolated shift and near misses, ring clear, shield-ahead and top-speed dodge mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 09:50 SGT on Dec 15.

@@ -2881,7 +2881,7 @@ func update_eclipse_rings(dt:float):
  var event=eclipse_rings.step(dt,not last_open,int(boss_clock/4.8))
  if event.event=="telegraph":
   eclipse_ring_event="telegraph"
-  guardian_feedback="ECLIPSE RING INBOUND - READY TO JUMP"
+  guardian_feedback="ECLIPSE RING CHARGING"
   guardian_feedback_time=1.2
   sound("ring_telegraph")
  if event.event=="launch":

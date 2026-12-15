@@ -1806,6 +1806,11 @@ func _process(dt):
   big_distance_mark = big
   if feel_allowed():
    spawn_score_pop(player.position + Vector3(0, 1.4, 0), "%dm!" % [dist_mark * 100] if big else "%dm" % [dist_mark * 100], Color("ffe9a8") if big else Color("d8ccff"))
+  # W26 cycle 604: text parity for the big marks (c174/c175) - a feel-gated
+  # pop and a chime leave reduced-motion players no word on the milestone.
+  if big:
+   pickup_feedback = "%dm!" % [dist_mark * 100]
+   pickup_feedback_time = 1.2
  var best_just_announced := check_new_best()
  var score_best_note: AudioStreamPlayer = audio_players.back() if best_just_announced and options.sound else null
  if is_instance_valid(score_best_note): duck_lane_shuffle()

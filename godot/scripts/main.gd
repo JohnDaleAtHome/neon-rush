@@ -2624,7 +2624,12 @@ func _process(dt):
  var cue_chain_warning: bool = running and chain_warning_due and chain == 2 and chain_time < 1.0 and not contact_impact and not equipped_shield and not guard_ended
  # If the new shield was spent on this frame, the absorption owns the sound.
  if running and shield and shield_pickup_gain < 0.0:
-  if equipped_shield: duck_lane_shuffle()
+  if equipped_shield:
+   duck_lane_shuffle()
+   # A newly equipped shield should show SHIELD READY over routine speed text.
+   if pickup_feedback in ["FASTER!", "TOP SPEED!"]:
+    pickup_feedback = ""
+    pickup_feedback_time = 0.0
   var equip_gain: float = minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain
   if warn_shadow_now and not equipped_shield: equip_gain = minf(equip_gain, -28.0)
   if guard_ended and not warn_shadow_now and not equipped_shield: equip_gain = minf(equip_gain, -34.0)

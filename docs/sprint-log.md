@@ -2434,3 +2434,8 @@ Full native regression: 106/106 at 13:44 SGT on Dec 15 (post-cycle 592).
 - What: the early and middle speed-ramp whooshes play more quietly on the frame a fresh shield equips. Spare shields, impacts and ramps without an equip keep their existing mix.
 - Verdict: improved. tools/w26_c594_ramp_fresh_equip.gd measured the ramp at -17 dB instead of -14 and -11 dB while the equip tone held at -8 dB. Speed and shield state matched. Updated only the fresh-equip expectation in the c591 probe. Spare-shield, impact, chime, top-speed and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:44 SGT on Dec 15.
+
+## Cycle 595 - keep the chain-loss note clear over speed ramps (46f5b38)
+- What: the early and middle speed-ramp whooshes play more quietly when a 2/3 chain expires on the same frame. Ramps without a chain loss keep their existing levels.
+- Verdict: improved. tools/w26_c595_ramp_chain_loss.gd measured the ramp at -24 dB instead of -14 and -11 dB while the chain-loss note held at -18 dB. Speed, chain reset and feedback text matched. Fresh-equip, impact, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:44 SGT on Dec 15.

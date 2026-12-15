@@ -2675,3 +2675,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the shadow readout no longer shows the 2.5m catch threshold while the player still has a fraction of a meter left before it. The actual gap and catch point stay the same.
 - Verdict: improved. tools/w26_c641_shadow_catch_hud.gd measured an unchanged 2.51m gap displaying 2.6m with the danger warning instead of rounding down to 2.5m. The warning cutoff and intermediate rounding controls passed, as did pause and impact probes. An attempted bolt-HUD change was dropped because the ordinary bolt stays in flight until the shield opens.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT on Dec 15.
+
+## Cycle 642 - keep the ring jump warning visible over a late shot (9dc5b9f)
+- What: after the guardian starts warning about a ring, a late shot hitting the closed shield no longer replaces the status warning with advice to wait. The usual shot feedback still appears outside the telegraph.
+- Verdict: improved. tools/w26_c642_ring_warning_shot_hud.gd fired before the shield closed and read the actual status when that shot reached it during the telegraph. It now still reads "ECLIPSE RING INBOUND - READY TO JUMP" with reduced motion and sound off. Shield and guardian health matched. Outside the ring window, the same late shot still gives the normal wait message.
+- Validation: 9/9 targeted native suites, including eclipse rings, guardian aim and the finale. Last full native regression: 106/106 at 22:05 SGT on Dec 15.

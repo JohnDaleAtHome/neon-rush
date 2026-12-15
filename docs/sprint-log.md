@@ -2710,3 +2710,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: catching a finale star on the landing frame lets the pickup note sound on its own, as with pickups outside the finale. Standalone landings still play their usual sound.
 - Verdict: improved. tools/w26_c648_starlight_landing_mix.gd measured the -8 dB starlight note on its own rather than layered with a -23 dB landing cue. Star count, height and hearts matched. Near-miss and ramp landing mixes passed.
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 23:05 SGT on Dec 15.
+
+## Cycle 649 - keep the starlight pickup distinct at the top of a jump (6ff29e5)
+- What: a finale star caught at the top of a jump now plays its own note without the higher-pitched jump-crest note. The usual crest cue still plays on jumps without a pickup.
+- Verdict: improved. tools/w26_c649_starlight_crest_mix.gd measured a single -8 dB star cue on the overlap instead of adding the -30 dB crest note from the same sample. Star count, jump height and hearts matched. Solo crests, starlight landings and ramp crests passed.
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 23:05 SGT on Dec 15.

@@ -2896,3 +2896,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Both reduced-motion Story replays land two hits, dodge the next bolt, and reach the same reopening at 4.710s with one Guardian hit left and three hearts. The new line immediately tells the player this shot can finish the fight. The center-lane bolt warning stays visible, and all four inspected frames show the cue fitting on one line. Native tests confirm the cue and the normal transition into the Story finale after the last shot.
 - Rendered evidence: [390x844 before](sprint-shots/c680-390x844-before.png), [390x844 after](sprint-shots/c680-390x844-after.png), [844x390 before](sprint-shots/c680-844x390-before.png), [844x390 after](sprint-shots/c680-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 04:18 SGT on Dec 16.
+
+## Cycle 681 - tell Story players to wait for the eclipse ring before jumping (5bd9fa0)
+- What: the Story telegraph gives the order of actions: wait for the eclipse ring, then jump. It no longer repeats the status strip's ready-to-jump wording. The launched ring still tells players to jump when it reaches them.
+- Verdict: improved. At 9.900s in both reduced-motion Story replays, the ring is still charging (0.300s into the telegraph), and the player has all three hearts. The new cue makes it clear a jump during the warning would be early. The all-lanes warning stays visible and the new line fits in both inspected viewport sizes. No attack behavior changed.
+- Rendered evidence: [390x844 before](sprint-shots/c681-390x844-before.png), [390x844 after](sprint-shots/c681-390x844-after.png), [844x390 before](sprint-shots/c681-844x390-before.png), [844x390 after](sprint-shots/c681-844x390-after.png).
+- Validation: full native regression 106/106, run started at 05:15 and finished at 05:18 SGT on Dec 16. All root suites matched, and every log had a passing verdict.

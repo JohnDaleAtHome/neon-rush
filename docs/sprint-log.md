@@ -2560,3 +2560,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a big distance mark keeps its status-line callout when a speed milestone fires on the same frame. The change also applies with sound off.
 - Verdict: improved. tools/w26_c618_big_mark_hud.gd read the status label in reduced motion: the 500m callout survives both normal and hard cap overlaps, including a muted normal cap. Solo calls, cue levels, score record, 250m goal and ramp mixes passed. The c506 probe now expects the current big-mark text, including the standalone mark from c604.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:54 SGT on Dec 15.
+
+## Cycle 619 - show shield readiness over the speed callout on equip (c06ee1f)
+- What: newly equipped protection clears an active speed callout so the existing "SHIELD READY" status appears right away. Spare shields and other active messages keep their existing behavior.
+- Verdict: improved. tools/w26_c619_ramp_shield_hud.gd read the actual status label with reduced motion and sound off: early and middle ramp equip now show "SHIELD READY" instead of "FASTER!" with identical speed and shield ownership. Solo ramps, spares, shield saves, distance messages and shield cue levels passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:54 SGT on Dec 15.

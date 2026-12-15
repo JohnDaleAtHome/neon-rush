@@ -2806,3 +2806,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The same contact ends both runs at 14.115s with 395 points over 197m. The old card advises dodging and firing; the new card tells the player to jump as the shadow bar reaches them. Inspected the settled card at both sizes; the shorter tip fits in two lines and leaves the full button stack visible in landscape.
 - Rendered evidence: [390x844 before](sprint-shots/c665-390x844-before.png), [390x844 after](sprint-shots/c665-390x844-after.png), [844x390 before](sprint-shots/c665-844x390-before.png), [844x390 after](sprint-shots/c665-844x390-after.png).
 - Validation: 9/9 targeted native suites, including a Mission ring contact that takes the final heart. Last full native regression: 106/106 at 02:17 SGT on Dec 16.
+
+## Cycle 666 - confirm when a shield is spent to block an eclipse ring (7c51008)
+- What: name the ring and the spent shield in the HUD after a block. Ordinary shield feedback and shield, heart, contact, and audio rules stay the same.
+- Verdict: improved. The same Mission contact at 14.115s spent the shield and left three hearts before and after. The old `SHIELD SAVED YOU` now reads `RING BLOCKED - SHIELD USED`, which explains why the ring vanished without damage and confirms the shield is gone. Inspected both viewport sizes; each fits on one line. The native Story ring suite asserts the same feedback and state on contact.
+- Rendered evidence: [390x844 before](sprint-shots/c666-390x844-before.png), [390x844 after](sprint-shots/c666-390x844-after.png), [844x390 before](sprint-shots/c666-844x390-before.png), [844x390 after](sprint-shots/c666-844x390-after.png).
+- Validation: 9/9 targeted native suites. The older ordinary shield-save probe confirmed unchanged audible and muted results, with its resource cleanup warning at exit. Last full native regression: 106/106 at 02:17 SGT on Dec 16.

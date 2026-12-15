@@ -70,6 +70,14 @@ func run():
  for item in g.entities:
   if item.get_meta("eclipse_ring",false):still=true
  assert(not still)
+ # A carried shield names what it blocked and keeps all three hearts.
+ fresh(g)
+ g.shield=true
+ for t in range(300):
+  g._process(1.0/60);sweep(g)
+  if not g.shield: break
+ assert(not g.shield and g.hearts==3 and g.last_hit_kind=="ring")
+ assert(g.status_label.text=="RING BLOCKED - SHIELD USED")
  # An opened shield cancels a pending telegraph: no surprise ring.
  fresh(g)
  for t in range(6):

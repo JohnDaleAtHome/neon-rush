@@ -93,6 +93,13 @@ func run():
  assert(g.eclipse_ring_event=="telegraph")
  g.update_hud()
  assert(g.progress_label.text=="ALL LANES - READY TO JUMP")
+ # A ring that takes the last heart gets its own actionable Mission retry tip.
+ g.hearts=1;g.shield=false;g.guard=0.0
+ for t in range(300):
+  sweep(g);g._process(1.0/60)
+  if not g.running: break
+ assert(not g.running and g.hearts==0 and g.last_hit_kind=="ring" and g.action.text=="RETRY MISSION")
+ assert("Jump as the shadow bar reaches you." in g.message.text)
  g.stop_audio();g.queue_free();await process_frame
  print("ECLIPSE_RINGS_TEST_PASS cadence/telegraph/pause/launch/art/jumpclear/all-lane-hit/open-cancel/rearm/Mission SYNTHETIC")
  quit()

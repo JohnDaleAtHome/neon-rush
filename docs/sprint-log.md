@@ -2800,3 +2800,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In both Mission captures the ring hit at 14.115s, with two hearts and no jump bonus after contact. The old HUD showed `-1 HEART - 2 LEFT`; the new `RING HIT: -1 HEART (2 LEFT)` explains the source. Both viewport sizes were inspected, with the message on a single line and no overlap. The Story ring suite asserts the same feedback on an actual hit.
 - Rendered evidence: [390x844 before](sprint-shots/c664-390x844-before.png), [390x844 after](sprint-shots/c664-390x844-after.png), [844x390 before](sprint-shots/c664-844x390-before.png), [844x390 after](sprint-shots/c664-844x390-after.png).
 - Validation: full native regression 106/106 at 02:17 SGT on Dec 16, with all per-suite verdicts checked.
+
+## Cycle 665 - teach the eclipse ring jump on a Mission retry (16ef500)
+- What: when an eclipse ring takes the last heart in Mission, name the ring and explain when to jump. Other Mission failure tips, retry action, and results stay the same.
+- Verdict: improved. The same contact ends both runs at 14.115s with 395 points over 197m. The old card advises dodging and firing; the new card tells the player to jump as the shadow bar reaches them. Inspected the settled card at both sizes; the shorter tip fits in two lines and leaves the full button stack visible in landscape.
+- Rendered evidence: [390x844 before](sprint-shots/c665-390x844-before.png), [390x844 after](sprint-shots/c665-390x844-after.png), [844x390 before](sprint-shots/c665-844x390-before.png), [844x390 after](sprint-shots/c665-844x390-after.png).
+- Validation: 9/9 targeted native suites, including a Mission ring contact that takes the final heart. Last full native regression: 106/106 at 02:17 SGT on Dec 16.

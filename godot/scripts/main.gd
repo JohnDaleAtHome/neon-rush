@@ -2654,6 +2654,7 @@ func _process(dt):
     pickup_feedback = ""
     pickup_feedback_time = 0.0
   var equip_gain: float = minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain
+  if contact_impact: equip_gain = minf(equip_gain, -17.0)
   if warn_shadow_now and not equipped_shield: equip_gain = minf(equip_gain, -28.0)
   if guard_ended and not warn_shadow_now and not equipped_shield: equip_gain = minf(equip_gain, -34.0)
   if not warn_shadow_now and cue_magnet_warning: equip_gain = minf(equip_gain, -32.0)

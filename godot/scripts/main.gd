@@ -2689,6 +2689,7 @@ func _process(dt):
   sound("star", 1.75, -30.0)
  # Let the approaching shadow take priority over the expiring magnet.
  if warn_shadow_now:
+  duck_lane_shuffle()
   sound("powerdown", 0.68)
  elif cue_magnet_expiry:
   duck_lane_shuffle()

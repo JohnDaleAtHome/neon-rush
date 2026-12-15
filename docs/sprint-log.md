@@ -2635,3 +2635,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the Chase HUD drops "BREATHING ROOM" when the shadow gets too close again, so the relief text no longer contradicts the warning. If the gap stays open, the relief message retains its usual display time.
 - Verdict: improved. tools/w26_c633_shadow_relief_hud.gd reproduced both messages at once with sound off and reduced motion on. The warning remained and the stale relief message cleared on the re-entry frame. The safe gap, pickup count and shield-warning audio checks passed.
 - Validation: full native regression 106/106 at 21:06 SGT on Dec 15.
+
+## Cycle 634 - keep a shield save audible over the shadow warning (86fb41a)
+- What: when the shadow warning coincides with an impact, it plays beneath the impact without dropping the warning. Standalone warnings keep their usual level.
+- Verdict: improved. tools/w26_c634_shadow_impact_mix.gd measured the Chase warning dropping from -8 to -17 dB on a shield-save frame, with the save cue still at -8 dB. Hearts and the danger text matched. Standalone cues, shield equip, lane shift and the relief HUD passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:06 SGT on Dec 15.

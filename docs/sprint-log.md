@@ -2640,3 +2640,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: when the shadow warning coincides with an impact, it plays beneath the impact without dropping the warning. Standalone warnings keep their usual level.
 - Verdict: improved. tools/w26_c634_shadow_impact_mix.gd measured the Chase warning dropping from -8 to -17 dB on a shield-save frame, with the save cue still at -8 dB. Hearts and the danger text matched. Standalone cues, shield equip, lane shift and the relief HUD passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:06 SGT on Dec 15.
+
+## Cycle 635 - play the shadow relief chime only if the gap stays open (60d027a)
+- What: the relief chime waits until contacts for the frame are settled. A collision that puts the shadow back in danger range cancels the misleading chime.
+- Verdict: improved. tools/w26_c635_shadow_relief_impact_mix.gd measured a treat and a hit on the same frame: the -15 dB relief chime no longer plays when the HUD still warns of danger. Hearts, pickup and impact audio matched. Safe relief, warning and lane-mix checks passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:06 SGT on Dec 15.

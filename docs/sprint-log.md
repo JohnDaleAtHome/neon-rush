@@ -2550,3 +2550,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a new personal score record keeps its status-line message when the speed milestone lands on the same frame, so reduced-motion players still see the record. Speed cues and their audio mix are unchanged.
 - Verdict: improved. tools/w26_c616_cap_record_hud.gd read the actual status label in reduced motion: both the normal and hard cap overlap now show "NEW BEST!" instead of the speed callout. Score-record and speed state, audio levels, solo cap, solo record, and window-message checks passed. Updated the c503 probe's two superseded feedback assertions only.
 - Validation: full native regression 106/106 at 17:54 SGT on Dec 15.
+
+## Cycle 617 - keep the 250m goal message when speed ramps overlap (8b48734)
+- What: the 250m gold-goal leg still tells the player how many treats are left when a speed milestone lands on the same frame. This works with sound off.
+- Verdict: improved. tools/w26_c617_distance_goal_hud.gd read the status label in reduced motion: normal and hard cap overlaps now keep the 250m goal message, including a muted normal cap. Standalone speed and distance messages, score-record and window precedence, and cue levels matched. Updated only the two intended text assertions in c507.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:54 SGT on Dec 15.

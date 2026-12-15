@@ -31,4 +31,4 @@ func run():
  g.stop_audio()
  g.queue_free()
  await process_frame
- quit(0 if normal == [[ ["star.wav",-17], ["whoosh.wav",-8] ],true,3200,"FASTER!"] and hard == [[ ["star.wav",-17], ["whoosh.wav",-8] ],true,3800,"TOP SPEED!"] and cap == [[ ["whoosh.wav",-8] ],false,3200,"FASTER!"] and record == [[ ["star.wav",-8] ],true,3150,"250M DONE - 10 TREATS TO GO"] else 1)
+ quit(0 if normal == [[ ["star.wav",-17], ["whoosh.wav",-8] ],true,3200,"250M DONE - 10 TREATS TO GO"] and hard == [[ ["star.wav",-17], ["whoosh.wav",-8] ],true,3800,"250M DONE - 10 TREATS TO GO"] and cap == [[ ["whoosh.wav",-8] ],false,3200,"FASTER!"] and record == [[ ["star.wav",-8] ],true,3150,"250M DONE - 10 TREATS TO GO"] else 1)

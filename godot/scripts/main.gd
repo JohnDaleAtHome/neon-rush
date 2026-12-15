@@ -2964,6 +2964,9 @@ func approaching_guardian_bolt_lane() -> int:
 func guardian_bolt_approaching() -> bool:
  return approaching_guardian_bolt_lane() >= 0
 
+func guardian_spent_window_cue() -> String:
+ return "WAIT FOR GREEN - %d HIT%s LEFT" % [boss_hp, "" if boss_hp == 1 else "S"]
+
 func guardian_max_hp() -> int:
  return 3 if mode == "story" and level == 5 else 4
 
@@ -3118,14 +3121,14 @@ func update_hud():
   hud.modulate = Color(1.0, warn_p, warn_p)
  else: hud.modulate = Color(1, 1, 1)
  if mode == "story" and running and not unlock:
-  progress_label.text = "DEW %d / 6 TO LIGHT THE LAUNCH PAD" % mini(dew,6) if level == 0 else "PATH TO %s: %d%%" % [PIECES[level].to_upper(),mini(100,int(elapsed/[24,25,26,27,28][level]*100))] if level < 5 else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
+  progress_label.text = "DEW %d / 6 TO LIGHT THE LAUNCH PAD" % mini(dew,6) if level == 0 else "PATH TO %s: %d%%" % [PIECES[level].to_upper(),mini(100,int(elapsed/[24,25,26,27,28][level]*100))] if level < 5 else guardian_spent_window_cue() if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
  elif mode == "mission" and running and mission_phase < 2:
   # W26 cycle 107: the first two mission phases showed an unlabeled
   # purple bar only - name what it is filling toward. The 18s literal
   # mirrors the phase-2 trigger above; display only, not a tuning change.
   progress_label.text = "GATHER MOCHI: %d / 6" % mission_cores if mission_phase == 0 else "THE GUARDIAN WAKES IN %ds" % mission_wake_seconds()
  elif mode == "mission" and running and mission_phase == 2:
-  progress_label.text = "CATCH THE STARLIGHT: %d" % finale_stars if finale else "ALL LANES - READY TO JUMP" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
+  progress_label.text = "CATCH THE STARLIGHT: %d" % finale_stars if finale else "ALL LANES - READY TO JUMP" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else guardian_spent_window_cue() if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
  elif running and mode == "daily":
   progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
  elif running and mode in ["easy","normal","hard","chase"]:

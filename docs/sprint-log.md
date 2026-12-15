@@ -2257,3 +2257,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: in Chase, a playing lane shuffle gets quieter when the shadow enters warning range. Shifts outside warning range keep their sound.
 - Verdict: improved. tools/w26_c559_lane_shift_shadow_warning.gd measured the overlapping shuffle at -34 dB rather than -28 dB, with the warning steady at -8 dB. Shadow gap, lane, position and hearts matched. Isolated warning, safe shift, protection-end and chain warning mixes, and immediate relief passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:49 SGT on Dec 15.
+
+## Cycle 560 - keep the shadow relief cue clear during lane shifts (0425d18)
+- What: a lane shuffle plays more quietly when a treat pushes the shadow back out of danger. A pickup outside the danger window leaves the shuffle unchanged.
+- Verdict: improved. tools/w26_c560_lane_shift_shadow_relief.gd measured the overlapping shuffle at -34 dB instead of -28 dB, with the pickup and relief steady at -8 and -15 dB. Lane, treat count, shadow gap and the BREATHING ROOM message matched. Standalone relief, safe pickup, mute, the warning mix and immediate relief passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:49 SGT on Dec 15.

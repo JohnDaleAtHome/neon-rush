@@ -2357,3 +2357,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a spare shield pickup plays more quietly if the magnet expires on the same frame. A spare picked up with time still on the magnet keeps its sound.
 - Verdict: improved. tools/w26_c579_spare_shield_magnet_expiry.gd measured the spare at -28 dB instead of -20 dB and expiry steady at -8 dB. The timer reached zero, the original shield stayed equipped and the spare was consumed in both cases. Separate cues, the magnet reminder, guard release, fresh equip and shadow warning mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:51 SGT on Dec 15.
+
+## Cycle 580 - keep the chain timeout clear over spare shield pickups (7c25640)
+- What: a spare shield pickup plays beneath the chain timeout when both occur together. A pickup while the chain is still active does not change.
+- Verdict: improved. tools/w26_c580_spare_shield_chain_timeout.gd measured the spare at -28 dB instead of -20 dB, with timeout steady at -18 dB. Chain reset, timer, shield state and pickup consumption matched. Standalone timeout, active chain, fresh equip, guard release, magnet timing and top-speed timeout passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:51 SGT on Dec 15.

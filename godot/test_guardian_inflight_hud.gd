@@ -38,6 +38,11 @@ func run():
   assert(g.progress_label.text==("BOLT AIM: LEFT - RIGHT OR JUMP" if edge==0 else "BOLT AIM: RIGHT - LEFT OR JUMP"))
   g.lane=1;g.update_hud()
   assert(g.progress_label.text==("BOLT AIM: LEFT - STAY CLEAR" if edge==0 else "BOLT AIM: RIGHT - STAY CLEAR"))
+  for t in range(90):g._process(1.0/60)
+  assert(g.approaching_guardian_bolt_lane()==edge)
+  assert(g.message.text==("BOLT IN LEFT - STAY CLEAR" if edge==0 else "BOLT IN RIGHT - STAY CLEAR"))
+  g.lane=edge;g.update_hud()
+  assert(g.message.text==("BOLT IN LEFT - RIGHT OR JUMP" if edge==0 else "BOLT IN RIGHT - LEFT OR JUMP"))
  g.stop_audio();g.queue_free();await process_frame
  print("GUARDIAN_INFLIGHT_HUD_TEST_PASS: overlappingflight/open/fire/feedback/cap/pause/clear/reset/Mission")
  quit()

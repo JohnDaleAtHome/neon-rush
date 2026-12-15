@@ -2836,3 +2836,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Both reduced-motion Story renders show the same 0.650s left-lane lock and three hearts. The warning now names the direction the player can actually move and fits without wrapping in both layouts. The native HUD suite verifies both edge directions, plus center and off-lane cues.
 - Rendered evidence: [390x844 before](sprint-shots/c670-390x844-before.png), [390x844 after](sprint-shots/c670-390x844-after.png), [844x390 before](sprint-shots/c670-844x390-before.png), [844x390 after](sprint-shots/c670-844x390-after.png).
 - Validation: full native regression 106/106 at 03:17 SGT on Dec 16, matched to all root suites and verified from each test verdict.
+
+## Cycle 671 - keep edge-lane dodge directions visible while the bolt is in flight (fbf0611)
+- What: the in-flight bolt HUD uses the same dodge directions as the aim warning. The only lateral escape from the left edge is right, and the right edge mirrors it. Center and off-lane advice remain the same. No movement, timing or projectile changes.
+- Verdict: improved. At 1.517s, the released bolt and player are both left, the shield is still closed and three hearts remain. The warning retains the right-or-jump advice instead of reverting to a generic move cue at release. Visually inspected all four frames; each version fits, and the next shield cue stays visible. The HUD suite checks both edge directions in flight and verifies off-lane players still see `STAY CLEAR`.
+- Rendered evidence: [390x844 before](sprint-shots/c671-390x844-before.png), [390x844 after](sprint-shots/c671-390x844-after.png), [844x390 before](sprint-shots/c671-844x390-before.png), [844x390 after](sprint-shots/c671-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 03:17 SGT on Dec 16.

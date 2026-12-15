@@ -2382,3 +2382,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a spare shield pickup plays more quietly under the tenth-treat progress chime. A spare collected on its own keeps its usual sound.
 - Verdict: improved. tools/w26_c584_spare_shield_treat_goal.gd measured the spare at -28 dB instead of -20 dB with the treat at -18 dB and progress at -8 dB. Shield, token consumption, treat count and progress state matched. Standalone cues, magnet activation, shield-ahead and top-speed treat milestones, and fresh equip passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:51 SGT on Dec 15.
+
+## Cycle 585 - keep the 250m progress chime clear over spare shields (ea7fd90)
+- What: a spare shield pickup plays more quietly under the 250m progress chime. Fresh equips and standalone spares keep their existing mix.
+- Verdict: improved. tools/w26_c585_spare_shield_distance_goal.gd measured the spare moving from -20 dB to -28 dB while progress held at -8 dB. Shield state, token consumption and the 250m goal flag matched. Updated the c428 probe's spare expectation for the new behavior without changing its fresh-equip assertion. Separate cues, tenth treat, shield-ahead and top-speed progress passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:51 SGT on Dec 15.

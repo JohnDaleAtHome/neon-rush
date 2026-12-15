@@ -2540,3 +2540,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a magnet treat shower keeps its bright pickup sound when three or more treats arrive on the same frame as top speed. Ordinary ground pickups still yield to the top-speed whoosh.
 - Verdict: improved. tools/w26_c614_top_speed_treat_shower.gd measured the 1.40x shower note at -8 dB instead of -18 dB, with the cap whoosh dropping from -8 to -17 dB. Speed, pickup count and feedback matched. Standalone showers and ground, sky and chain pickup mixes passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:55 SGT on Dec 15.
+
+## Cycle 615 - give the treat goal the same ramp priority as other milestones (b7045a6)
+- What: when the tenth treat chimes during a speed ramp, the whoosh uses the quieter milestone mix already used for other goals. The ordinary pickup mix is unchanged.
+- Verdict: improved. tools/w26_c615_ramp_treat_goal.gd measured the early and middle whooshes at -20 dB instead of -17 dB on the goal frame, with the progress chime at -8 dB and the pickup note at -18 dB. Speed and pickup count matched. Standalone goals, ordinary treats, 500m marks and top-speed mixes passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:55 SGT on Dec 15.

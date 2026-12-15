@@ -633,7 +633,9 @@ func input_action(code: int):
  elif code == 0:
   if height <= 0.01:
    # Several inputs can arrive before the next frame moves Mochi upward.
-   if velocity <= 0.0: sound("jump")
+   if velocity <= 0.0:
+    duck_lane_shuffle()
+    sound("jump")
    velocity = 9.0
    jump_buffer = 0
    apex_done = false

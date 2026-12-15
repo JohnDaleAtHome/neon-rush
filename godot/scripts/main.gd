@@ -2849,7 +2849,10 @@ func update_guardian_aim(dt:float):
   guardian_aim_event="warning"
   sound("bolt_warning")
   # W26 cycle 41: paint the target lane for the 1s warning window.
-  if feel_allowed() and bolt_warn_strip == null:
+  # W26 cycle 687: reduced motion and light mode get the same lane paint,
+  # held steady instead of pulsing, so the aimed lane has a track position
+  # for every player, not only in full motion.
+  if bolt_warn_strip == null:
    bolt_warn_strip = MeshInstance3D.new()
    var wmesh = BoxMesh.new()
    wmesh.size = Vector3(1.8, 0.02, 16.0)
@@ -2862,7 +2865,8 @@ func update_guardian_aim(dt:float):
    bolt_warn_strip.position = Vector3(LANES[event.lane], 0.05, -7.0)
    add_child(bolt_warn_strip)
  if bolt_warn_strip != null and is_instance_valid(bolt_warn_strip):
-  bolt_warn_strip.material_override.albedo_color.a = 0.18 + 0.14 * sin(elapsed * 10.0)
+  # The pulse itself stays feel-gated; the steady strip does not flash.
+  bolt_warn_strip.material_override.albedo_color.a = 0.18 + 0.14 * sin(elapsed * 10.0) if feel_allowed() else 0.28
  if (event.event=="launch" or last_open) and bolt_warn_strip != null:
   if is_instance_valid(bolt_warn_strip): bolt_warn_strip.queue_free()
   bolt_warn_strip = null

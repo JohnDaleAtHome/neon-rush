@@ -2830,3 +2830,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At 0.650s in both reduced-motion Story replays, the Guardian remained aimed at center and the player was on the right with three hearts. The old cue still said to dodge; the new cue confirms the player is clear and to wait for green. Inspected before and after in both viewport sizes, and the native HUD suite asserts both in-lane and off-lane warning states.
 - Rendered evidence: [390x844 before](sprint-shots/c669-390x844-before.png), [390x844 after](sprint-shots/c669-390x844-after.png), [844x390 before](sprint-shots/c669-844x390-before.png), [844x390 after](sprint-shots/c669-844x390-after.png).
 - Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 02:17 SGT on Dec 16.
+
+## Cycle 670 - point the player inward when a Guardian bolt aims at an edge lane (8466f5c)
+- What: an aimed-at player in the left lane sees `RIGHT OR JUMP`; one in the right lane sees `LEFT OR JUMP`. Center still permits either direction; once out of the aim lane, the cue still says `STAY CLEAR`. No aim, movement or timing changes.
+- Verdict: improved. Both reduced-motion Story renders show the same 0.650s left-lane lock and three hearts. The warning now names the direction the player can actually move and fits without wrapping in both layouts. The native HUD suite verifies both edge directions, plus center and off-lane cues.
+- Rendered evidence: [390x844 before](sprint-shots/c670-390x844-before.png), [390x844 after](sprint-shots/c670-390x844-after.png), [844x390 before](sprint-shots/c670-844x390-before.png), [844x390 after](sprint-shots/c670-844x390-after.png).
+- Validation: full native regression 106/106 at 03:17 SGT on Dec 16, matched to all root suites and verified from each test verdict.

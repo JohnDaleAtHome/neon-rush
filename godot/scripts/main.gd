@@ -678,6 +678,8 @@ func mission_wake_seconds() -> int:
  return maxi(1, int(ceil(18.0 - mission_time)))
 
 func display_shadow_gap() -> float:
+ # An uncaught run must not display the catch threshold prematurely.
+ if shadow_gap > 2.5 and shadow_gap < 2.6: return 2.6
  # Do not round a dangerous gap up to the safe threshold.
  return minf(shadow_gap, 5.9) if shadow_gap < 6.0 else shadow_gap
 

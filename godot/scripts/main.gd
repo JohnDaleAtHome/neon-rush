@@ -2971,7 +2971,11 @@ func update_hud():
    else:
     best_line = "Goal: reach %dm" % DAILY_GOAL
   hud.text = "%s  %d pts\n%d m  %d treats  %s\n%s" % [display_mode(mode), int(score), int(distance), collected, timer, best_line]
- if mode == "chase" or (mode == "story" and level == 4): hud.text += "\nShadow %.1fm%s" % [shadow_gap, " - TOO CLOSE!" if shadow_gap < 6.0 and running else ""]
+ if mode == "chase" or (mode == "story" and level == 4):
+  var shadow_close: bool = shadow_gap < 6.0 and running
+  # Rounding must not make an active warning read like the safe threshold.
+  var shown_gap: float = minf(shadow_gap, 5.9) if shadow_close else shadow_gap
+  hud.text += "\nShadow %.1fm%s" % [shown_gap, " - TOO CLOSE!" if shadow_close else ""]
  # W26 cycle 90: chase costs hearts on hits but never showed the count - the
  # story HUD has always named them, chase now does too (display only).
  if mode == "chase": hud.text += "  -  %d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"]

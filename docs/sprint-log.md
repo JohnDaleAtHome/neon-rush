@@ -2545,3 +2545,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: when the tenth treat chimes during a speed ramp, the whoosh uses the quieter milestone mix already used for other goals. The ordinary pickup mix is unchanged.
 - Verdict: improved. tools/w26_c615_ramp_treat_goal.gd measured the early and middle whooshes at -20 dB instead of -17 dB on the goal frame, with the progress chime at -8 dB and the pickup note at -18 dB. Speed and pickup count matched. Standalone goals, ordinary treats, 500m marks and top-speed mixes passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:55 SGT on Dec 15.
+
+## Cycle 616 - keep the new-best message when a speed milestone overlaps (4463780)
+- What: a new personal score record keeps its status-line message when the speed milestone lands on the same frame, so reduced-motion players still see the record. Speed cues and their audio mix are unchanged.
+- Verdict: improved. tools/w26_c616_cap_record_hud.gd read the actual status label in reduced motion: both the normal and hard cap overlap now show "NEW BEST!" instead of the speed callout. Score-record and speed state, audio levels, solo cap, solo record, and window-message checks passed. Updated the c503 probe's two superseded feedback assertions only.
+- Validation: full native regression 106/106 at 17:54 SGT on Dec 15.

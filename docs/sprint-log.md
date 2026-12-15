@@ -2277,3 +2277,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a lane shuffle plays more quietly under the 250m progress chime. Shifts without the milestone keep their usual volume.
 - Verdict: improved. tools/w26_c563_lane_shift_distance_goal.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the progress chime stayed at -8 dB. Lane and milestone state matched. Isolated shift and progress, tenth-treat, shield-ahead and top-speed mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: full native regression 106/106 completed at 08:50 SGT on Dec 15.
+
+## Cycle 564 - keep the 500m milestone clear during lane shifts (f7feb66)
+- What: a lane shuffle plays more quietly under the 500m milestone chime. Shifts without the milestone stay unchanged.
+- Verdict: improved. tools/w26_c564_lane_shift_big_mark.gd measured the shuffle at -34 dB instead of -28 dB while the chime stayed at -8 dB. Lane and distance marker matched. Standalone cues, 250m progress, and the shield-ahead and top-speed milestone mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:50 SGT on Dec 15.

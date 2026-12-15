@@ -2631,6 +2631,7 @@ func _process(dt):
   if contact_impact or is_instance_valid(big_mark_note) or is_instance_valid(score_best_note) or is_instance_valid(distance_record_note) or is_instance_valid(gold_unlock_note) or is_instance_valid(distance_goal_note): ramp_note.volume_db = minf(ramp_note.volume_db, -20.0)
   elif equipped_shield or cue_magnet_expiry: ramp_note.volume_db = minf(ramp_note.volume_db, -17.0)
   elif cue_chain_loss: ramp_note.volume_db = minf(ramp_note.volume_db, -24.0)
+  elif cue_magnet_warning: ramp_note.volume_db = minf(ramp_note.volume_db, -30.0)
  if is_instance_valid(gold_unlock_note):
   if contact_impact: gold_unlock_note.volume_db = -20.0
   elif equipped_shield or warn_shadow_now or cue_magnet_expiry: gold_unlock_note.volume_db = -17.0

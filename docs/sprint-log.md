@@ -2417,3 +2417,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a spare shield plays more quietly when either early speed ramp sounds. Fresh equip and spare pickups without a ramp keep their existing levels.
 - Verdict: improved. tools/w26_c591_spare_shield_speed_ramps.gd measured the spare at -28 dB instead of -20 dB while the two ramp cues stayed at -14 and -11 dB. Speed and shield state matched. Standalone pickup, fresh equip, top-speed and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:52 SGT on Dec 15.
+
+## Cycle 592 - keep milestone chimes clear over speed ramps (f6cea93)
+- What: the early and middle speed-ramp whooshes play more quietly when a milestone chime (500m mark, best score, distance record, gold unlock or distance goal) sounds on the same frame. Ramps without a chime keep their existing levels.
+- Verdict: improved. tools/w26_c592_ramp_big_mark.gd measured the ramp at -20 dB instead of -14 and -11 dB while the 500m chime held at -8 dB. Speed and distance markers matched. Solo ramp, chime-only, spare-shield ramp, top-speed and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:52 SGT on Dec 15.

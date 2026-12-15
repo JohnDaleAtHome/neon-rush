@@ -29,7 +29,8 @@ func run():
  var pops_after_loss: Array = []
  for pop in g.score_pops: pops_after_loss.append(pop.node.text)
  print("CHAIN LOSS POP: pickup=",pops_after_pickup," loss=",pops_after_loss," chain=",g.chain," feedback=",g.pickup_feedback)
+ var ok: bool = pops_after_pickup == ["GO!", "+50", "1 MORE!"] and pops_after_loss == ["GO!", "+50", "SO CLOSE!"] and g.chain == 0 and g.pickup_feedback == "SO CLOSE! CHAIN LOST"
  g.stop_audio()
  g.queue_free()
  await process_frame
- quit(0 if pops_after_pickup == ["GO!", "+50", "1 MORE!"] and pops_after_loss == ["GO!", "+50", "SO CLOSE!"] and g.chain == 0 and g.pickup_feedback == "SO CLOSE! CHAIN LOST" else 1)
+ quit(0 if ok else 1)

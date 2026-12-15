@@ -2590,3 +2590,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a restarted magnet clears a lingering "MAGNET FADED" message. If no shield is held, the new magnet countdown shows right away; otherwise the shield status stays in its usual place.
 - Verdict: improved. tools/w26_c624_magnet_restart_hud.gd reproduced the stale fade text when a magnet restarted on the same frame or the next. Both now show "MAGNET 3.0s" without a shield, and a shielded restart shows "SHIELD READY". Ordinary fades and cue order are unchanged. Reduced-motion and speed-ramp magnet probes passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:54 SGT on Dec 15.
+
+## Cycle 625 - let a rebuilt chain replace the old loss message (c6c426a)
+- What: getting back to two treats after a lost chain shows the new countdown instead of hanging on to the old loss notice. One new treat alone does not dismiss the notice.
+- Verdict: improved. tools/w26_c625_chain_rebuild_hud.gd read the HUD with reduced motion and sound off: the second pickup now shows "CHAIN 2 / 3 - 4.0s" instead of "SO CLOSE! CHAIN LOST". The normal loss message and chain totals matched. Fixed the older c609 probe to evaluate its unchanged assertions before freeing the scene; the corrected probe exits successfully. Chain audio and speed overlaps passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:54 SGT on Dec 15.

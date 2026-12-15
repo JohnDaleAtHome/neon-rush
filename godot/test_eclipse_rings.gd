@@ -85,7 +85,7 @@ func run():
  for t in range(6):g._process(1.0/60)
  assert(g.eclipse_ring_event=="telegraph")
  g.update_hud()
- assert(g.progress_label.text=="RING COMING - READY TO JUMP")
+ assert(g.progress_label.text=="ALL LANES - READY TO JUMP")
  g.stop_audio();g.queue_free();await process_frame
  print("ECLIPSE_RINGS_TEST_PASS cadence/telegraph/pause/launch/art/jumpclear/all-lane-hit/open-cancel/rearm/Mission SYNTHETIC")
  quit()

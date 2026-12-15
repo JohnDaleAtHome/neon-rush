@@ -2782,3 +2782,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Compared the seeded telegraph before/after in portrait and landscape with reduced motion on. The new banner fits and explains why changing lanes does not avoid this attack, unlike the preceding single-lane bolts.
 - Rendered evidence: [390x844 before](sprint-shots/c661-390x844-before.png), [390x844 after](sprint-shots/c661-390x844-after.png), [844x390 before](sprint-shots/c661-844x390-before.png), [844x390 after](sprint-shots/c661-844x390-after.png).
 - Validation: 9/9 targeted native suites, including the ring timing, all-lane hit, and jump-clear regression. Last full native regression: 106/106 at 01:26 SGT on Dec 16.
+
+## Cycle 662 - show the all-lane eclipse warning in Mission (ace2e6a)
+- What: Mission now says "ALL LANES - READY TO JUMP" in the progress strip of its guardian fight during the eclipse ring telegraph. The ring status, launch and combat behavior are unchanged.
+- Verdict: improved. Mission has no Story banner, so the progress strip now explains why switching lanes will not help, where it previously repeated the status above. Both before/after sizes were inspected on the first ring telegraph with reduced motion on.
+- Rendered evidence: [390x844 before](sprint-shots/c662-390x844-before.png), [390x844 after](sprint-shots/c662-390x844-after.png), [844x390 before](sprint-shots/c662-844x390-before.png), [844x390 after](sprint-shots/c662-844x390-after.png).
+- Validation: 9/9 targeted native suites, including the Mission ring HUD expectation. Last full native regression: 106/106 at 01:26 SGT on Dec 16.

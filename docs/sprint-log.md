@@ -2392,3 +2392,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a spare shield pickup plays below the 500m milestone. Fresh equips and standalone spares keep their existing mix.
 - Verdict: improved. tools/w26_c586_spare_shield_big_mark.gd measured the spare at -28 dB instead of -20 dB, with the 500m chime steady at -8 dB. The distance marker, held shield and token consumption matched. Updated only the spare expectation in the c444 probe. Separate cues, fresh equip, 250m progress, shield-ahead and top-speed milestone mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:51 SGT on Dec 15.
+
+## Cycle 587 - keep the best-score chime clear over spare shields (43a215d)
+- What: a spare shield pickup plays below the personal-best score chime. A fresh shield keeps its existing priority, including on the shared 500m frame.
+- Verdict: improved. tools/w26_c587_spare_shield_score_best.gd measured the spare at -28 dB instead of -20 dB while the shared record chime stayed at -8 dB. Best-score and distance flags, shield state and token consumption matched. Updated only the spare expectation in the c459 probe. Standalone milestone, fresh equip, 500m without a record, shield-ahead and top-speed record mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 completed at 12:52 SGT on Dec 15.

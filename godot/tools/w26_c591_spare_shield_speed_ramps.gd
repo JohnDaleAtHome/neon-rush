@@ -34,4 +34,4 @@ func run():
  g.stop_audio()
  g.queue_free()
  await process_frame
- quit(0 if solo == [[["whoosh.wav",-14]],2001,false] and equip == [[["whoosh.wav",-14],["coin.wav",-8]],2001,true] and spare == [[["whoosh.wav",-14],["coin.wav",-28]],2001,true] and ordinary == [[["coin.wav",-20]],1951,true] and middle == [[["whoosh.wav",-11],["coin.wav",-28]],2601,true] else 1)
+ quit(0 if solo == [[["whoosh.wav",-14]],2001,false] and equip == [[["whoosh.wav",-17],["coin.wav",-8]],2001,true] and spare == [[["whoosh.wav",-14],["coin.wav",-28]],2001,true] and ordinary == [[["coin.wav",-20]],1951,true] and middle == [[["whoosh.wav",-11],["coin.wav",-28]],2601,true] else 1)

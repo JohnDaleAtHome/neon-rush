@@ -2976,3 +2976,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c692_mission_complete_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c692-390x844-before.png), [390x844 after](sprint-shots/c692-390x844-after.png), [844x390 before](sprint-shots/c692-844x390-before.png), [844x390 after](sprint-shots/c692-844x390-after.png).
 - Validation: 7/7 targeted native suites plus the mission resolve, finale and record replays. Last full native regression: 106/106 at 06:59 SGT on Dec 16.
+
+## Cycle 693 - name starlight points on the mission results breakdown (4fe3a01)
+- What: the mission results message names the starlight tally (c692), but the breakdown below it folded those points into "distance" - 7 catches read as "270 distance" instead of 200. Starlight now gets its own line, matching the chain/jump/near-miss bonuses: "200 distance + 200 treats / 70 starlight". Scoring, the tally and the title are unchanged.
+- Verdict: improved. The same synthetic mission resolve reads "270 distance + 200 treats" before and "200 distance + 200 treats / 70 starlight" after, with the panel and menu unchanged at both inspected sizes. The native mission-fight test pins the split and the no-catch case, and the resolve, finale and mission-record replays pass unchanged.
+- Replay: `godot/tools/w26_c693_starlight_breakdown_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c693-390x844-before.png), [390x844 after](sprint-shots/c693-390x844-after.png), [844x390 before](sprint-shots/c693-844x390-before.png), [844x390 after](sprint-shots/c693-844x390-after.png).
+- Validation: 8/8 targeted native suites plus the mission resolve, finale and record replays. Last full native regression: 106/106 at 07:30 SGT on Dec 16.

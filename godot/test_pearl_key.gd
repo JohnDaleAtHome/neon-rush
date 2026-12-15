@@ -72,4 +72,9 @@ func run():
  step(6)
  check(not g.running and "Mission complete" in g.message.text,"mission four hits completes second window")
  check("starlight caught" in g.message.text,"mission results carry the starlight tally")
+ # W26 cycle 693: starlight points read as their own breakdown line, not as distance.
+ g.finale_stars=7;g.score=470;g.collected=4;g.chain_bonus=0;g.jump_bonus=0;g.risk_bonus=0
+ check(g.score_breakdown()=="200 distance + 200 treats\n70 starlight","breakdown names starlight apart from distance")
+ g.finale_stars=0
+ check(g.score_breakdown()=="270 distance + 200 treats","no starlight line without catches")
  print("PEARL_KEY failures=",failures);quit(failures)

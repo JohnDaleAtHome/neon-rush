@@ -73,6 +73,14 @@ func run():
   if g.jump_bonus > 0: break
  assert(jumped and g.running and g.hearts==3 and g.jump_bonus==20)
  assert(g.status_label.text=="+20 BOLT CLEAR")
+ var cleared_bolt: Node3D
+ for item in g.entities:
+  if item.get_meta("guardian_aim",false): cleared_bolt=item;break
+ assert(cleared_bolt!=null and cleared_bolt.has_meta("action_cue"))
+ var cleared_cue: Label3D=cleared_bolt.get_meta("action_cue")
+ assert(not cleared_cue.visible)
+ g.refresh_hazard_cues()
+ assert(not cleared_cue.visible)
  g.stop_audio();g.queue_free();await process_frame
  print("GUARDIAN_INFLIGHT_HUD_TEST_PASS: overlappingflight/open/fire/feedback/cap/pause/clear/reset/Mission")
  quit()

@@ -2866,3 +2866,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The same reduced-motion jump at 2.600s scores +20 with three hearts and unchanged fire advice. The new single-line cue tells the player which attack they cleared; inspected all four frames. The native HUD suite confirms the same jump award and no damage.
 - Rendered evidence: [390x844 before](sprint-shots/c675-390x844-before.png), [390x844 after](sprint-shots/c675-390x844-after.png), [844x390 before](sprint-shots/c675-844x390-before.png), [844x390 after](sprint-shots/c675-844x390-after.png).
 - Validation: full native regression 106/106, run started at 04:15 and finished at 04:18 SGT on Dec 16. All root suites matched and every log had a passing verdict.
+
+## Cycle 676 - hide the on-track jump cue after clearing a Guardian bolt (8fba44c)
+- What: the bolt's on-track `JUMP` label disappears once its jump points have been awarded. The label still applies on approach; the bolt itself continues to travel and unrelated hazard cues are untouched.
+- Verdict: improved. At 2.600s in both reduced-motion replays, the bolt has just passed and the player has +20 and three hearts. The old view showed `JUMP` and `+20 BOLT CLEAR` at once. The revised view retains the confirmation without repeating a stale instruction. Inspected both sizes; native verification checks the label remains hidden on cue refresh.
+- Rendered evidence: [390x844 before](sprint-shots/c676-390x844-before.png), [390x844 after](sprint-shots/c676-390x844-after.png), [844x390 before](sprint-shots/c676-844x390-before.png), [844x390 after](sprint-shots/c676-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 04:18 SGT on Dec 16.

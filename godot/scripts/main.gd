@@ -649,7 +649,7 @@ func input_action(code: int):
   slide_time = 0.65
   # W26 cycle 80: low whooshes sell the slide's burst of speed.
   if feel_allowed(): spawn_whoosh(-1, 0.3); spawn_whoosh(1, 0.3)
- elif code == 3 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and fire_time <= 0:
+ elif code == 3 and guardian_combat() and not finale and fire_time <= 0:
   fire_time = 0.3
   # Keep the player's shot distinct from incoming guardian attacks.
   sound("whoosh", 1.45, -8.0 if last_open else -15.0) # Leave room for closed-window attack warnings.

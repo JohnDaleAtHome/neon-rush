@@ -1894,6 +1894,11 @@ func _process(dt):
    # miss teaches the window, so name it in text too (c172-c175 parity).
    pickup_feedback = "SO CLOSE! CHAIN LOST"
    pickup_feedback_time = 1.4
+   # The "1 MORE!" callout is as obsolete on a lost chain as on a paid one -
+   # clear it the same way the +25 payoff does.
+   for pop in score_pops.duplicate():
+    if is_instance_valid(pop.node) and pop.node.text == "1 MORE!":
+     pop.node.queue_free(); score_pops.erase(pop)
   chain = 0
  var shield_ahead_due := false
  var reached_ramp_cue := false

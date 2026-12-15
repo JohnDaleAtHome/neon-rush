@@ -2449,3 +2449,8 @@ Full native regression: 106/106 at 13:44 SGT on Dec 15 (post-cycle 592).
 - What: the early and middle speed-ramp whooshes play more quietly while the 2/3 chain warning sounds. Ramps without the warning keep their existing levels.
 - Verdict: improved. tools/w26_c597_ramp_chain_warning.gd measured the ramp at -30 dB instead of -14 and -11 dB while the warning held at -26 dB. Speed, chain and its window matched. Magnet, chain-loss, fresh-equip, impact, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:44 SGT on Dec 15.
+
+## Cycle 598 - keep the guard-end note clear over speed ramps (bf21b1d)
+- What: the early and middle speed-ramp whooshes play more quietly on the frame the post-hit guard window ends. Ramps without a guard end keep their existing levels.
+- Verdict: improved. tools/w26_c598_ramp_guard_end.gd measured the ramp at -32 dB instead of -14 and -11 dB while the guard-end note held at -28 dB. Speed and guard state matched. Chain-warning, magnet, chain-loss, fresh-equip, impact, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 13:44 SGT on Dec 15.

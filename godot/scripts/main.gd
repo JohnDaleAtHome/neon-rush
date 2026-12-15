@@ -2632,6 +2632,7 @@ func _process(dt):
   elif equipped_shield or cue_magnet_expiry: ramp_note.volume_db = minf(ramp_note.volume_db, -17.0)
   elif cue_chain_loss: ramp_note.volume_db = minf(ramp_note.volume_db, -24.0)
   elif cue_magnet_warning: ramp_note.volume_db = minf(ramp_note.volume_db, -30.0)
+  elif guard_ended: ramp_note.volume_db = minf(ramp_note.volume_db, -32.0)
  if is_instance_valid(gold_unlock_note):
   if contact_impact: gold_unlock_note.volume_db = -20.0
   elif equipped_shield or warn_shadow_now or cue_magnet_expiry: gold_unlock_note.volume_db = -17.0

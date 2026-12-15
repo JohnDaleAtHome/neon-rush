@@ -1927,8 +1927,10 @@ func _process(dt):
     reached_ramp_cue = m != speed_cap
     if reached_ramp_cue: duck_lane_shuffle()
     # The early and middle ramps build audibly toward top speed.
-    var ramp_gain := -8.0 if m == speed_cap else -11.0 if m == 26 else -14.0
-    sound("whoosh", 1.28 if m == speed_cap else 1.13 if m == 26 else 1.0, ramp_gain)
+    # W26 cycle 608: in hard the 32 ramp is not the cap - it played the first
+    # ramp's quiet low whoosh, breaking the build. Keep it rising.
+    var ramp_gain := -8.0 if m == speed_cap else -11.0 if m >= 26 else -14.0
+    sound("whoosh", 1.28 if m == speed_cap or m == 32 else 1.13 if m == 26 else 1.0, ramp_gain)
     if m == speed_cap:
      reached_top_speed_cue = true
      if options.sound: top_speed_note = audio_players.back()

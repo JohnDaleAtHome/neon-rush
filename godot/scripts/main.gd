@@ -2407,7 +2407,7 @@ func _process(dt):
     elif not finale:
      if is_instance_valid(boss) and (not last_open or boss_hits >= 2) and absf(item.position.x - boss.position.x) < 1.2:
       # A spent green window thuds lower than hitting the closed shield.
-      sound("shield_absorb", 1.41 if last_open else 1.65)
+      sound("shield_absorb", 1.41 if last_open else 1.65, -17.0 if eclipse_ring_event == "telegraph" else -8.0)
      elif last_open and boss_hits < 2 and is_instance_valid(boss):
       sound("whoosh", 0.58, -23.0) # A quiet fly-by when the shot misses the open shield.
      # Do not overwrite the live jump warning with feedback from a late shot.

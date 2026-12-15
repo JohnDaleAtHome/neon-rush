@@ -43,6 +43,12 @@ func run():
   assert(g.message.text==("BOLT IN LEFT - STAY CLEAR" if edge==0 else "BOLT IN RIGHT - STAY CLEAR"))
   g.lane=edge;g.update_hud()
   assert(g.message.text==("BOLT IN LEFT - RIGHT OR JUMP" if edge==0 else "BOLT IN RIGHT - LEFT OR JUMP"))
+ g.start_level();g.spawn_time=999.0
+ for t in range(210):
+  g._process(1.0/60)
+  if g.hearts < 3: break
+ assert(g.running and g.hearts==2 and g.last_hit_kind=="bolt")
+ assert(g.status_label.text=="BOLT HIT: -1 HEART (2 LEFT)")
  g.stop_audio();g.queue_free();await process_frame
  print("GUARDIAN_INFLIGHT_HUD_TEST_PASS: overlappingflight/open/fire/feedback/cap/pause/clear/reset/Mission")
  quit()

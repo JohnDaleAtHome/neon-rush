@@ -2842,3 +2842,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At 1.517s, the released bolt and player are both left, the shield is still closed and three hearts remain. The warning retains the right-or-jump advice instead of reverting to a generic move cue at release. Visually inspected all four frames; each version fits, and the next shield cue stays visible. The HUD suite checks both edge directions in flight and verifies off-lane players still see `STAY CLEAR`.
 - Rendered evidence: [390x844 before](sprint-shots/c671-390x844-before.png), [390x844 after](sprint-shots/c671-390x844-after.png), [844x390 before](sprint-shots/c671-844x390-before.png), [844x390 after](sprint-shots/c671-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 03:17 SGT on Dec 16.
+
+## Cycle 672 - name the Guardian bolt when it costs a heart (950b4b5)
+- What: the surviving-heart-loss status strip names a Guardian bolt when the bolt caused the hit. Normal low blocks keep the generic cue and eclipse rings keep their own cue. Damage, collision, cooldowns and the on-track cue are unchanged.
+- Verdict: improved. In the same reduced-motion Story replay, both versions register a center-lane impact at 2.417s and leave two hearts. `BOLT HIT: -1 HEART (2 LEFT)` explains what happened, fits both viewed layouts without overlap, and leaves the shield-open advice visible. The native HUD test asserts the cue after a real bolt contact.
+- Rendered evidence: [390x844 before](sprint-shots/c672-390x844-before.png), [390x844 after](sprint-shots/c672-390x844-after.png), [844x390 before](sprint-shots/c672-844x390-before.png), [844x390 after](sprint-shots/c672-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 03:17 SGT on Dec 16.

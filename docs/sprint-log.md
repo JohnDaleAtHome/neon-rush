@@ -2535,3 +2535,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the top-speed whoosh yields to the higher-pitched airborne treat sound, matching the priority a sky treat already has over the shield-ahead bell. Ordinary ground pickups still yield to the top-speed whoosh.
 - Verdict: improved. tools/w26_c613_top_speed_sky_treat.gd measured the 1.16x sky-treat cue at -8 dB instead of -18 dB, with the top-speed whoosh dropping from -8 to -17 dB on the overlap frame. Speed, pickup count, chain and height matched. Ground pickups, chain pickups, jumps and standalone sky-treat pitches passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:55 SGT on Dec 15.
+
+## Cycle 614 - keep the treat shower cue clear at top speed (f6d1067)
+- What: a magnet treat shower keeps its bright pickup sound when three or more treats arrive on the same frame as top speed. Ordinary ground pickups still yield to the top-speed whoosh.
+- Verdict: improved. tools/w26_c614_top_speed_treat_shower.gd measured the 1.40x shower note at -8 dB instead of -18 dB, with the cap whoosh dropping from -8 to -17 dB. Speed, pickup count and feedback matched. Standalone showers and ground, sky and chain pickup mixes passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:55 SGT on Dec 15.

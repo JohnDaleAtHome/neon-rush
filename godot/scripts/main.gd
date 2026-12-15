@@ -2747,6 +2747,8 @@ func _process(dt):
   if (contact_impact or warn_shadow_now or equipped_shield or cue_magnet_expiry or cue_chain_loss or cue_magnet_warning or guard_ended) and is_instance_valid(treat_goal_note):
    treat_goal_note.volume_db = reward_gain
  if reached_top_speed_cue and is_instance_valid(treat_goal_note): treat_goal_note.volume_db = minf(treat_goal_note.volume_db, -17.0)
+ # Let takeoff read clearly over an ordinary pickup, too.
+ if jump_takeoff_now and not featured_treat_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -17.0)
  # Keep distinct chain, airborne and shower pickups clear at the speed cap.
  if reached_top_speed_cue and not featured_treat_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
  # Time-sensitive cues and clearer progress feedback take priority over the shield-ahead bell.

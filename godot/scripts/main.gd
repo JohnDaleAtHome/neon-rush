@@ -1855,6 +1855,7 @@ func _process(dt):
    if not best_just_announced and (best_tape_dist <= 0 or distance < best_tape_dist):
     sound("star", 0.84)
     if options.sound: distance_goal_note = audio_players.back()
+    duck_lane_shuffle()
    pickup_feedback_time = 2.0
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "250M DONE!", Color("ffe9a8"))
  var chain_time_before: float = chain_time

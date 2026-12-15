@@ -2565,3 +2565,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: newly equipped protection clears an active speed callout so the existing "SHIELD READY" status appears right away. Spare shields and other active messages keep their existing behavior.
 - Verdict: improved. tools/w26_c619_ramp_shield_hud.gd read the actual status label with reduced motion and sound off: early and middle ramp equip now show "SHIELD READY" instead of "FASTER!" with identical speed and shield ownership. Solo ramps, spares, shield saves, distance messages and shield cue levels passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:54 SGT on Dec 15.
+
+## Cycle 620 - show the new magnet timer over the speed callout (5dfdfc7)
+- What: starting an unshielded magnet clears an active speed callout so the existing countdown is visible from the start. Shield status and other active messages keep their existing behavior.
+- Verdict: improved. tools/w26_c620_ramp_magnet_hud.gd read the actual status label with reduced motion and sound off: the early and middle ramp overlaps now show "MAGNET 3.0s" instead of "FASTER!". Speed and magnet duration matched. Solo starts, normal ramps, shield status, magnet fade and the treat-goal mix passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:54 SGT on Dec 15.

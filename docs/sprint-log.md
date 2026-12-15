@@ -2372,3 +2372,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: the Chase shadow warning takes priority over the spare-shield sound. A fresh shield still uses its existing mix, and a spare outside warning range plays at its usual level.
 - Verdict: improved. tools/w26_c582_spare_shield_shadow_warning.gd measured the spare at -28 dB instead of -20 dB while the shadow warning held at -8 dB. Shadow gap, warning state, shield state and token consumption matched. Separate cues, fresh equip, chain warning, guard release and the lane shuffle warning mix passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:51 SGT on Dec 15.
+
+## Cycle 583 - keep magnet activation clear over spare shield pickups (cb4e14d)
+- What: a spare shield plays more quietly if the same frame also activates the magnet. Fresh equip and standalone spare pickups keep their existing levels.
+- Verdict: improved. tools/w26_c583_spare_shield_magnet_start.gd measured the spare at -28 dB instead of -20 dB while activation stayed at -8 dB. The held shield, consumed tokens, treat count, chain reset and three-second magnet duration matched. Separate cues, shadow and chain warnings, magnet expiry, shield-ahead activation and fresh equip passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 11:51 SGT on Dec 15.

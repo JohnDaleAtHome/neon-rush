@@ -2610,6 +2610,7 @@ func _process(dt):
   if cue_chain_loss: equip_gain = minf(equip_gain, -28.0)
   if not equipped_shield and is_instance_valid(magnet_note): equip_gain = minf(equip_gain, -28.0)
   if not equipped_shield and (is_instance_valid(treat_goal_note) or is_instance_valid(distance_goal_note) or is_instance_valid(big_mark_note) or is_instance_valid(score_best_note) or is_instance_valid(distance_record_note) or is_instance_valid(gold_unlock_note)): equip_gain = minf(equip_gain, -28.0)
+  if not equipped_shield and reached_top_speed_cue: equip_gain = minf(equip_gain, -28.0)
   if not warn_shadow_now and not cue_magnet_expiry and not cue_magnet_warning and cue_chain_warning: equip_gain = minf(equip_gain, -32.0)
   sound("coin", 0.72, equip_gain)
  if cue_chain_loss:

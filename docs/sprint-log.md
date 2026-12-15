@@ -2650,3 +2650,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the shadow warning uses the gap after collisions. When a hit brings the shadow into warning range, its quieter cue sounds with the impact rather than waiting for the following frame.
 - Verdict: improved. tools/w26_c636_impact_shadow_warning.gd measured the -17 dB warning on the impact frame with no repeat on the next frame. Hearts and the danger HUD matched. Standalone danger, safe impacts, sustained danger, relief and shield mixes passed. Updated the c635 safe-gap impact comparison to reflect the warning; its interrupted relief still has no relief chime.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:06 SGT on Dec 15.
+
+## Cycle 637 - keep the magnet countdown above zero until it fades (2048ef5)
+- What: the magnet HUD shows 0.1s for the last fraction of a second instead of reading 0.0s while the magnet is still active. The real duration and fade are unchanged.
+- Verdict: improved. tools/w26_c637_magnet_last_tenth_hud.gd read the actual HUD at 0.04s remaining: it now shows 0.1s and then "MAGNET FADED" when the timer hits zero. Ordinary rounding, restart and ramp overlaps passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 21:06 SGT on Dec 15.

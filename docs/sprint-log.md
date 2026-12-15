@@ -2461,3 +2461,8 @@ Full native regression: 106/106 at 14:54 SGT on Dec 15 (post-cycle 598).
 - What: the early and middle speed-ramp whooshes play more quietly on the frame a chain payoff starts the magnet. Ramps without a magnet start keep their existing levels.
 - Verdict: improved. tools/w26_c599_ramp_magnet_start.gd measured the ramp at -18 dB instead of -14 and -11 dB while the magnet cue held at -8 dB. Speed, chain reset and magnet timing matched. Guard-end, chain-warning, magnet, chain-loss, fresh-equip, impact, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:54 SGT on Dec 15.
+
+## Cycle 600 - keep hazard-clear cues clear over speed ramps (405076e)
+- What: the early and middle speed-ramp whooshes play more quietly on a frame where a jump, limbo or ring clear (or a near-miss dodge) chimes. Ramps without a clear keep their existing levels.
+- Verdict: improved. tools/w26_c600_ramp_clear.gd measured the ramp at -17 dB instead of -14 and -11 dB while the clear chime held at -8 dB. Speed and clear feedback matched. An earlier treat-goal chain-warning candidate was reverted uncommitted: chime notes are per-frame locals, so that scenario is unreachable in the current mix architecture. Magnet-start, guard-end, chain-warning, magnet, chain-loss, fresh-equip, impact, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:54 SGT on Dec 15.

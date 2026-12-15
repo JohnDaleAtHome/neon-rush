@@ -71,4 +71,5 @@ func run():
  check(g.finale and g.running,"mission win opens the star-storm finale")
  step(6)
  check(not g.running and "Mission complete" in g.message.text,"mission four hits completes second window")
+ check("starlight caught" in g.message.text,"mission results carry the starlight tally")
  print("PEARL_KEY failures=",failures);quit(failures)

@@ -2969,3 +2969,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c691_cbsafe_ring_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c691-390x844-before.png), [390x844 after](sprint-shots/c691-390x844-after.png), [844x390 before](sprint-shots/c691-844x390-before.png), [844x390 after](sprint-shots/c691-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 06:59 SGT on Dec 16.
+
+## Cycle 692 - carry the starlight tally onto the mission results screen (5f33564)
+- What: the star-storm finale counts catches live, but the mission results screen forgot them. It now closes with the tally: "guardian calmed. 7 starlight caught." The title, scoring and history outcome are unchanged.
+- Verdict: improved. The same synthetic mission resolve shows the tally wrapped cleanly on the results panel at both inspected sizes. The native mission-fight test pins the tally in the results text, and the resolve, finale and mission-record replay probes all pass unchanged.
+- Replay: `godot/tools/w26_c692_mission_complete_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c692-390x844-before.png), [390x844 after](sprint-shots/c692-390x844-after.png), [844x390 before](sprint-shots/c692-844x390-before.png), [844x390 after](sprint-shots/c692-844x390-after.png).
+- Validation: 7/7 targeted native suites plus the mission resolve, finale and record replays. Last full native regression: 106/106 at 06:59 SGT on Dec 16.

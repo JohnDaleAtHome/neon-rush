@@ -677,8 +677,12 @@ func _unhandled_key_input(event):
 func mission_wake_seconds() -> int:
  return maxi(1, int(ceil(18.0 - mission_time)))
 
+func display_shadow_gap() -> float:
+ # Do not round a dangerous gap up to the safe threshold.
+ return minf(shadow_gap, 5.9) if shadow_gap < 6.0 else shadow_gap
+
 func pause_shadow_text() -> String:
- return "Shadow %.1fm%s" % [shadow_gap, " (too close!)" if shadow_gap < 6.0 else " behind"]
+ return "Shadow %.1fm%s" % [display_shadow_gap(), " (too close!)" if shadow_gap < 6.0 else " behind"]
 
 func pause_guardian_summary() -> String:
  if finale:
@@ -2973,9 +2977,7 @@ func update_hud():
   hud.text = "%s  %d pts\n%d m  %d treats  %s\n%s" % [display_mode(mode), int(score), int(distance), collected, timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4):
   var shadow_close: bool = shadow_gap < 6.0 and running
-  # Rounding must not make an active warning read like the safe threshold.
-  var shown_gap: float = minf(shadow_gap, 5.9) if shadow_close else shadow_gap
-  hud.text += "\nShadow %.1fm%s" % [shown_gap, " - TOO CLOSE!" if shadow_close else ""]
+  hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), " - TOO CLOSE!" if shadow_close else ""]
  # W26 cycle 90: chase costs hearts on hits but never showed the count - the
  # story HUD has always named them, chase now does too (display only).
  if mode == "chase": hud.text += "  -  %d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"]

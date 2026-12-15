@@ -2774,7 +2774,7 @@ func _process(dt):
   elif guard_ended: dodge_gain = -32.0
   elif cue_chain_loss: dodge_gain = -24.0
   elif cue_magnet_warning or cue_chain_warning: dodge_gain = -30.0
-  elif treats_this_frame > 0 or is_instance_valid(distance_goal_note) or is_instance_valid(big_mark_note) or is_instance_valid(score_best_note) or is_instance_valid(distance_record_note) or is_instance_valid(gold_unlock_note) or reached_top_speed_cue: dodge_gain = -17.0
+  elif jump_takeoff_now or treats_this_frame > 0 or is_instance_valid(distance_goal_note) or is_instance_valid(big_mark_note) or is_instance_valid(score_best_note) or is_instance_valid(distance_record_note) or is_instance_valid(gold_unlock_note) or reached_top_speed_cue: dodge_gain = -17.0
   duck_lane_shuffle()
   sound("coin", dodge_pitch, dodge_gain)
  # Let a pickup or clear take priority over the slide release.

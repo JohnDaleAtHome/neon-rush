@@ -2695,3 +2695,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a blocked shot no longer adds a separate instruction to wait when the guardian is already telling the player to move or jump to dodge a bolt.
 - Verdict: improved. tools/w26_c645_bolt_warning_shot_hud.gd fired before the shield closed and measured the live warning with sound off and reduced motion on. The lane-specific bolt instruction stayed visible without the contradictory wait message. Ring text, the warning audio and boss health matched. Updated c642's bolt-window control to reflect this change.
 - Validation: full native regression 106/106 at 23:05 SGT on Dec 15.
+
+## Cycle 646 - keep the eclipse ring launch audible over a blocked shot (2e0cff3)
+- What: a shot arriving on the ring launch frame plays its blocked-shot thud below the incoming ring cue. This change is limited to the launch frame rather than the whole flight.
+- Verdict: improved. tools/w26_c646_ring_launch_shot_mix.gd followed a timed player shot into the launch frame. The thud dropped from -8 to -17 dB with the launch cue fixed at -8 dB. The ring still launched, and boss and player health matched. Telegraph audio and warning HUD probes passed.
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 23:05 SGT on Dec 15.

@@ -30,7 +30,7 @@ func run():
  var shot := frame(g,false,true)
  var both := frame(g,true,true)
  print("RING WARNING AND SHOT MIX: ring=",ring," shot=",shot," both=",both)
- var ok := ring == ["telegraph",[["powerdown.wav",-19],["ring_telegraph.wav",-8]],3,false] and shot == ["none",[["powerdown.wav",-19],["bolt_warning.wav",-8],["shield_absorb.wav",-8]],3,false] and both == ["telegraph",[["powerdown.wav",-19],["ring_telegraph.wav",-8],["shield_absorb.wav",-17]],3,false]
+ var ok := ring == ["telegraph",[["powerdown.wav",-19],["ring_telegraph.wav",-8]],3,false] and shot == ["none",[["powerdown.wav",-19],["bolt_warning.wav",-8],["shield_absorb.wav",-17]],3,false] and both == ["telegraph",[["powerdown.wav",-19],["ring_telegraph.wav",-8],["shield_absorb.wav",-17]],3,false]
  g.stop_audio()
  g.queue_free()
  await process_frame

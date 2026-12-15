@@ -2685,3 +2685,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a shot blocked during the ring telegraph plays its thud beneath the warning rather than at the same volume. Shots blocked outside the ring telegraph keep their normal thud.
 - Verdict: improved. tools/w26_c643_ring_warning_shot_mix.gd fired from the player before closure and measured the thud moving from -8 to -17 dB when it arrived on the telegraph frame. The jump warning stayed at -8 dB and guardian health, shield state and HUD text matched. The ordinary blocked shot still played its full cue.
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 22:05 SGT on Dec 15.
+
+## Cycle 644 - keep the aimed bolt warning audible over a blocked shot (9da8315)
+- What: a blocked shot also plays below the aimed bolt warning, matching the ring warning mix. The thud keeps its usual level outside the attack warnings.
+- Verdict: improved. The aimed-bolt case in tools/w26_c643_ring_warning_shot_mix.gd measured the thud dropping from -8 to -17 dB while the bolt warning stayed at -8 dB. The ring mix, shield state, boss health and status text matched.
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 22:05 SGT on Dec 15.

@@ -2209,6 +2209,7 @@ func _process(dt):
     sound("hurt", 0.65) # The shadow reaching you sounds lower than a collision.
    return
  var ring_launched_now := false
+ var bolt_launched_now := false
  if playable_sea_exit():
   pass # Authored exit only: ordinary movement/contact, no random generation.
  elif not ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)):
@@ -2281,7 +2282,10 @@ func _process(dt):
     if eclipse_rings.is_ring_window(int(boss_clock/4.8)):
      guardian_aim_event="none"
      guardian_aim.reset()
-    else:update_guardian_aim(dt)
+    else:
+     var bolt_was_released: bool = guardian_aim_event == "released"
+     update_guardian_aim(dt)
+     bolt_launched_now = not bolt_was_released and guardian_aim_event == "released"
    if (mode=="story" and level==5) or (mode=="mission" and mission_phase==2):
     var ring_was_incoming: bool = eclipse_ring_event == "incoming"
     update_eclipse_rings(dt)
@@ -2411,7 +2415,7 @@ func _process(dt):
     elif not finale:
      if is_instance_valid(boss) and (not last_open or boss_hits >= 2) and absf(item.position.x - boss.position.x) < 1.2:
       # A spent green window thuds lower than hitting the closed shield.
-      sound("shield_absorb", 1.41 if last_open else 1.65, -17.0 if ring_launched_now or eclipse_ring_event == "telegraph" or guardian_aim_event == "warning" else -8.0)
+      sound("shield_absorb", 1.41 if last_open else 1.65, -17.0 if bolt_launched_now or ring_launched_now or eclipse_ring_event == "telegraph" or guardian_aim_event == "warning" else -8.0)
      elif last_open and boss_hits < 2 and is_instance_valid(boss):
       sound("whoosh", 0.58, -23.0) # A quiet fly-by when the shot misses the open shield.
      # Do not compete with live attack warnings with feedback from a late shot.

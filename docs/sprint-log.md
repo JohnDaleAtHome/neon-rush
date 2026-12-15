@@ -2878,3 +2878,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At 0.650s the player is in the left lane with the same left-lane lock and three hearts in both replays. The first warning now contains the useful action, rather than making the player read a second instruction to find it. Inspected both sizes; neither line wraps or covers the track. Native tests cover all aim lanes and the warning remains visible when a player shot hits the closed shield.
 - Rendered evidence: [390x844 before](sprint-shots/c677-390x844-before.png), [390x844 after](sprint-shots/c677-390x844-after.png), [844x390 before](sprint-shots/c677-844x390-before.png), [844x390 after](sprint-shots/c677-844x390-after.png).
 - Validation: 8/8 targeted native suites plus the c645 warning/shot replay. Last full native regression: 106/106 at 04:18 SGT on Dec 16.
+
+## Cycle 678 - show hits remaining when a Guardian firing window is spent (fca9718)
+- What: while waiting for the next green window after landing two hits, the Guardian banner counts the hits still needed. Both Story and Mission read the existing health value. Fire, damage and window behavior are unchanged.
+- Verdict: improved. At the same 1.610s reduced-motion Story frame, after two real hits and with the hit feedback gone, the Guardian has one hit left and the runner has three hearts. The old banner says `TWO HITS`, which can be read as shots still needed; the new one says `WAIT FOR GREEN - 1 HIT LEFT`. Both inspected layouts keep the cue on one line. Native assertions cover the real Story window and Mission's singular and plural cue.
+- Rendered evidence: [390x844 before](sprint-shots/c678-390x844-before.png), [390x844 after](sprint-shots/c678-390x844-after.png), [844x390 before](sprint-shots/c678-844x390-before.png), [844x390 after](sprint-shots/c678-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 04:18 SGT on Dec 16.

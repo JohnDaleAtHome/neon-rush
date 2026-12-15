@@ -35,7 +35,7 @@ func run():
  assert(g.boss_hp == 1)
  assert(g.boss_hits == 2)
  assert("wait for green" in g.guardian_feedback)
- assert("WAIT FOR NEXT GREEN" in g.progress_label.text)
+ assert(g.progress_label.text == "WAIT FOR GREEN - 1 HIT LEFT")
  g.boss_clock = 4.79
  g._process(0.02)
  assert(not g.last_open)

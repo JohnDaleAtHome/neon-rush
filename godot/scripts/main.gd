@@ -3138,9 +3138,9 @@ func update_hud():
    progress_label.text="CATCH THE STARLIGHT: %d" % finale_stars
   elif guardian_aim_event=="warning":
    var in_aim_lane: bool = lane == guardian_aim.target_lane
-   message.text = "SHIELD CLOSED - DODGE THE AIM" if in_aim_lane else "SHIELD CLOSED - WAIT FOR GREEN"
-   var aim_action := guardian_bolt_dodge_hint(guardian_aim.target_lane)
-   progress_label.text = "BOLT AIM: %s - %s" % [["LEFT","CENTER","RIGHT"][guardian_aim.target_lane], aim_action]
+   var aim_cue := "BOLT AIM: %s - %s" % [["LEFT","CENTER","RIGHT"][guardian_aim.target_lane], guardian_bolt_dodge_hint(guardian_aim.target_lane)]
+   message.text = aim_cue if in_aim_lane else "SHIELD CLOSED - WAIT FOR GREEN"
+   progress_label.text = "SHIELD CLOSED" if in_aim_lane else aim_cue
   elif eclipse_ring_event=="telegraph":
    message.text="RING COVERS ALL LANES"
    progress_label.text="RING COMING - READY TO JUMP"

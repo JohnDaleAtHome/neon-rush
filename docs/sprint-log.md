@@ -2705,3 +2705,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a shot blocked on the aimed bolt launch frame plays underneath the incoming bolt cue. The change is limited to launch, not the rest of the bolt's flight.
 - Verdict: improved. tools/w26_c647_bolt_launch_shot_mix.gd measured the thud at -17 dB instead of -8 dB on the overlap, with the bolt launch at -8 dB. Health and launch state matched. Ring launch, both warning mixes and the warning HUD passed.
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 23:05 SGT on Dec 15.
+
+## Cycle 648 - let the starlight note play cleanly on landing (a86bbf0)
+- What: catching a finale star on the landing frame lets the pickup note sound on its own, as with pickups outside the finale. Standalone landings still play their usual sound.
+- Verdict: improved. tools/w26_c648_starlight_landing_mix.gd measured the -8 dB starlight note on its own rather than layered with a -23 dB landing cue. Star count, height and hearts matched. Near-miss and ramp landing mixes passed.
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 23:05 SGT on Dec 15.

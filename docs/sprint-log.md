@@ -2555,3 +2555,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the 250m gold-goal leg still tells the player how many treats are left when a speed milestone lands on the same frame. This works with sound off.
 - Verdict: improved. tools/w26_c617_distance_goal_hud.gd read the status label in reduced motion: normal and hard cap overlaps now keep the 250m goal message, including a muted normal cap. Standalone speed and distance messages, score-record and window precedence, and cue levels matched. Updated only the two intended text assertions in c507.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:54 SGT on Dec 15.
+
+## Cycle 618 - keep big distance marks visible over speed milestone text (cce791e)
+- What: a big distance mark keeps its status-line callout when a speed milestone fires on the same frame. The change also applies with sound off.
+- Verdict: improved. tools/w26_c618_big_mark_hud.gd read the status label in reduced motion: the 500m callout survives both normal and hard cap overlaps, including a muted normal cap. Solo calls, cue levels, score record, 250m goal and ramp mixes passed. The c506 probe now expects the current big-mark text, including the standalone mark from c604.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 17:54 SGT on Dec 15.

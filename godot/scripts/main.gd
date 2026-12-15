@@ -3111,7 +3111,7 @@ func update_hud():
   # mirrors the phase-2 trigger above; display only, not a tuning change.
   progress_label.text = "GATHER MOCHI: %d / 6" % mission_cores if mission_phase == 0 else "THE GUARDIAN WAKES IN %ds" % mission_wake_seconds()
  elif mode == "mission" and running and mission_phase == 2:
-  progress_label.text = "CATCH THE STARLIGHT: %d" % finale_stars if finale else "RING COMING - READY TO JUMP" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
+  progress_label.text = "CATCH THE STARLIGHT: %d" % finale_stars if finale else "ALL LANES - READY TO JUMP" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else "TWO HITS - WAIT FOR NEXT GREEN" if boss_hits >= 2 and last_open else "SHIELD OPEN - ALIGN AND FIRE" if last_open else "SHIELD CLOSED - ALIGN AND WAIT"
  elif running and mode == "daily":
   progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
  elif running and mode in ["easy","normal","hard","chase"]:

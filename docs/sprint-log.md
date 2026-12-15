@@ -2735,3 +2735,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: on a simultaneous jump takeoff and finale catch, the melody still plays but sits below the jump cue. Catching a star without taking off preserves the full pickup note.
 - Verdict: improved. tools/w26_c653_starlight_takeoff_mix.gd measured the overlap note dropping from -8 to -14 dB while takeoff stayed at -8 dB. Height, star count and hearts matched. Standalone cues, lane shifts, multi-catch and ordinary treat takeoff passed.
 - Validation: 7/7 targeted native suites. Last full native regression: 106/106 at 00:06 SGT on Dec 16.
+
+## Cycle 654 - disable fire input during the starlight celebration (3721403)
+- What: after the guardian is calmed, the fire key no longer creates an inert shot or plays the firing sound. The finale is still playable with the movement and jump controls.
+- Verdict: improved. tools/w26_c654_finale_ignore_fire.gd measured that fight input still creates one shot, plays its whoosh and starts its cooldown. The same input in the finale now creates no shot and no cue or cooldown. Lane changes and jumps behaved the same in both phases.
+- Validation: full native regression 106/106 at 00:36 SGT on Dec 16.

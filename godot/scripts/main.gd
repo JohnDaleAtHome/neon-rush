@@ -3266,7 +3266,8 @@ func refresh_hazard_cues():
  for hazard in entities:
   if is_instance_valid(hazard) and hazard.has_meta("action_cue"):
    var cue: Label3D = hazard.get_meta("action_cue")
-   if hazard.get_meta("ring_judged", false):
+   var bolt_cleared: bool = hazard.get_meta("guardian_aim", false) and jump_scored.has(hazard.get_instance_id())
+   if hazard.get_meta("ring_judged", false) or bolt_cleared:
     cue.hide()
    else:
     scale_hazard_cue(cue)

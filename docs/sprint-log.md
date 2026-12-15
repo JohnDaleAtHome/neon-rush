@@ -2788,3 +2788,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Mission has no Story banner, so the progress strip now explains why switching lanes will not help, where it previously repeated the status above. Both before/after sizes were inspected on the first ring telegraph with reduced motion on.
 - Rendered evidence: [390x844 before](sprint-shots/c662-390x844-before.png), [390x844 after](sprint-shots/c662-390x844-after.png), [844x390 before](sprint-shots/c662-844x390-before.png), [844x390 after](sprint-shots/c662-844x390-after.png).
 - Validation: 9/9 targeted native suites, including the Mission ring HUD expectation. Last full native regression: 106/106 at 01:26 SGT on Dec 16.
+
+## Cycle 663 - clear the eclipse ring jump cue when the jump is scored (4fd9694)
+- What: the on-track JUMP label hides once the eclipse ring has been cleared, rather than asking for another jump as the scored ring passes the player. The ring art, points, collision and timing are unchanged.
+- Verdict: improved. The Mission capture reached the same first scored frame at z=-0.967 before and after: three hearts and +20 RING CLEAR in both runs. The old JUMP label remained visible alongside the reward; the new capture has only the reward. Inspected in both viewport sizes and asserted the cue stays hidden for the remainder of the passage in the native Story ring suite.
+- Rendered evidence: [390x844 before](sprint-shots/c663-390x844-before.png), [390x844 after](sprint-shots/c663-390x844-after.png), [844x390 before](sprint-shots/c663-844x390-before.png), [844x390 after](sprint-shots/c663-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 01:26 SGT on Dec 16.

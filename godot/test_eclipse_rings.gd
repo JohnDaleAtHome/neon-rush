@@ -47,8 +47,13 @@ func run():
   g._process(1.0/60);sweep(g);guard+=1
  assert(guard < 300)
  g.input_action(0)
+ var saw_cleared_ring := false
  for t in range(60):
   g._process(1.0/60);sweep(g)
+  if is_instance_valid(ring) and ring.get_meta("ring_judged", false):
+   saw_cleared_ring = true
+   assert(not ring.get_meta("action_cue").visible)
+ assert(saw_cleared_ring)
  assert(g.hearts==3 and g.jump_bonus==20 and g.eclipse_ring_event=="none")
  # Standing still: the ring hits exactly once, whatever the lane.
  fresh(g)

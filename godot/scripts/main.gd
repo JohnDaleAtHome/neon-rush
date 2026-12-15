@@ -2495,6 +2495,7 @@ func _process(dt):
    if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.5, 0), "+10", Color("ffb347"))
    pickup_feedback_time = 0.9
    # The finale pickups play a repeating four-note climb.
+   if stars_this_frame == 0: duck_lane_shuffle()
    # Keep simultaneous catches musical without stacking full-volume notes.
    sound("star", [1.0, 1.122, 1.26, 1.498][(finale_stars - 1) % 4], -8.0 if stars_this_frame == 0 else -17.0)
    stars_this_frame += 1

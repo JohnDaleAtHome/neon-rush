@@ -2493,3 +2493,8 @@ Full native regression: 106/106 at 15:54 SGT on Dec 15 (post-cycle 604).
 - What: the early and middle speed-ramp whooshes play more quietly on a jump-takeoff frame. Ramps without a jump keep their existing levels.
 - Verdict: improved. tools/w26_c605_ramp_jump.gd measured the ramp at -17 dB instead of -14 and -11 dB while the jump cue held at -8 dB. Speed and jump height matched. Clear, magnet-start, guard-end, chain-warning, magnet, chain-loss, fresh-equip, impact, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.
+
+## Cycle 606 - let speed ramps own the frame over the landing cue (fd0510f)
+- What: the quiet landing cue stays silent on a speed-ramp frame, matching what top-speed frames already did. Landings away from ramps keep their cue.
+- Verdict: improved. tools/w26_c606_ramp_landing.gd measured only the ramp whoosh at -14 and -11 dB on ramp frames instead of the landing cue playing at -23 dB beneath it; landings without a ramp kept the -23 dB cue. Speed and height matched. Jump, clear, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.

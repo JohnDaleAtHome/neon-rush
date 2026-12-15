@@ -2983,3 +2983,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c693_starlight_breakdown_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c693-390x844-before.png), [390x844 after](sprint-shots/c693-390x844-after.png), [844x390 before](sprint-shots/c693-844x390-before.png), [844x390 after](sprint-shots/c693-844x390-after.png).
 - Validation: 8/8 targeted native suites plus the mission resolve, finale and record replays. Last full native regression: 106/106 at 07:30 SGT on Dec 16.
+
+## Cycle 694 - carry the colorblind-safe palette on the guardian open window (d0108ae)
+- What: the colorblind-safe option recolors hazards and the eclipse ring's jump bar, but the guardian fight still signaled its fire-now window with the one pairing the option exists to avoid: the HP bar pulsing red-to-green and the guardian's ring turning mint. Under the safe palette the open window now reads Okabe-Ito bluish green (009e73) on both, which still matches the "wait for green" text cues. Window timing, the amber spent-window state, the closed purple and all default colors are unchanged; a mid-fight toggle applies on the next window change, same as hazards on respawn.
+- Verdict: improved. At the identical reduced-motion open-window frame with the safe palette on, the bar moved from light mint (0.597, 0.825, 0.618) to (0.300, 0.558, 0.426) and the ring to 009e73 in both inspected sizes, with the SHIELD OPEN - ALIGN AND FIRE cue and HUD unchanged. Native tests pin the safe-palette ring and bar colors and the unchanged defaults.
+- Replay: `godot/tools/w26_c694_cbsafe_guardian_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c694-390x844-before.png), [390x844 after](sprint-shots/c694-390x844-after.png), [844x390 before](sprint-shots/c694-844x390-before.png), [844x390 after](sprint-shots/c694-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 07:30 SGT on Dec 16.

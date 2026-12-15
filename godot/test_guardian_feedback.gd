@@ -23,6 +23,24 @@ func run():
  assert(g.boss.get_node("EclipseRing").material_override == ring_material)
  assert(g.boss.material_override == core_material)
  assert(closed != opened)
+ # W26 cycle 694: the colorblind-safe palette carries the open window too.
+ g.options.cbsafe = true
+ g.update_guardian_art(false)
+ g.update_guardian_art(true)
+ assert(g.boss.get_node("EclipseRing").material_override.albedo_color == Color("009e73"))
+ g.options.motion_system = false
+ g.options.motion = true
+ g.last_open = true
+ g.boss_hits = 0
+ g.update_hud()
+ assert(g.chain_bar.color.is_equal_approx(Color("ff6a5e").lerp(Color("009e73"), 0.7)))
+ g.options.cbsafe = false
+ g.options.motion_system = true
+ g.options.motion = false
+ g.update_guardian_art(false)
+ g.update_guardian_art(true)
+ assert(g.boss.get_node("EclipseRing").material_override.albedo_color == Color("6fcfae"))
+ g.last_open = false
  g.spawn_time = 999
  g.boss_clock = 2.5
  g._process(0.01)

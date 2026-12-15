@@ -1912,6 +1912,7 @@ func _process(dt):
    if speed >= m and speed_mark < m:
     speed_mark = m
     reached_ramp_cue = m != speed_cap
+    if reached_ramp_cue: duck_lane_shuffle()
     # The early and middle ramps build audibly toward top speed.
     var ramp_gain := -8.0 if m == speed_cap else -11.0 if m == 26 else -14.0
     sound("whoosh", 1.28 if m == speed_cap else 1.13 if m == 26 else 1.0, ramp_gain)

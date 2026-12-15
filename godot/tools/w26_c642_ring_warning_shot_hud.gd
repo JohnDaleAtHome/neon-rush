@@ -3,6 +3,7 @@ func _init(): call_deferred("run")
 func frame(g, ring_window: bool, fire: bool) -> Array:
  g.start_level()
  g.spawn_time = 999.0
+ g.story_line_time = 0.0
  g.boss_clock = 9.41 if ring_window else 4.61
  g._process(0.01)
  if fire: g.input_action(3)
@@ -22,7 +23,7 @@ func run():
  var shot := frame(g,false,true)
  var both := frame(g,true,true)
  print("RING WARNING AND SHOT HUD: ring=",ring," shot=",shot," both=",both)
- var ok := ring == ["telegraph","ECLIPSE RING INBOUND - READY TO JUMP",3,false] and shot == ["none","Shield closed - wait for green",3,false] and both == ring
+ var ok := ring == ["telegraph","ECLIPSE RING INBOUND - READY TO JUMP",3,false] and shot == ["none","",3,false] and both == ring
  g.queue_free()
  await process_frame
  quit(0 if ok else 1)

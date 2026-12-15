@@ -2585,3 +2585,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the tenth-treat message counts down the meters left to 250 while it is visible. It clears at 250m instead of showing an outdated distance alongside the gold unlock.
 - Verdict: improved. tools/w26_c623_treat_goal_live_distance.gd reproduced a stale 6m message at and after the finish. With reduced motion and sound off, it now reads 6m then 4m, and clears once gold unlocks. The display timer still counts down. Related goal and ramp probes passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:54 SGT on Dec 15.
+
+## Cycle 624 - clear the fade notice when the magnet restarts (3138314)
+- What: a restarted magnet clears a lingering "MAGNET FADED" message. If no shield is held, the new magnet countdown shows right away; otherwise the shield status stays in its usual place.
+- Verdict: improved. tools/w26_c624_magnet_restart_hud.gd reproduced the stale fade text when a magnet restarted on the same frame or the next. Both now show "MAGNET 3.0s" without a shield, and a shielded restart shows "SHIELD READY". Ordinary fades and cue order are unchanged. Reduced-motion and speed-ramp magnet probes passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:54 SGT on Dec 15.

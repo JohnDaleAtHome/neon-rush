@@ -2646,6 +2646,7 @@ func _process(dt):
   elif cue_magnet_warning: top_speed_note.volume_db = -30.0
   elif is_instance_valid(magnet_note): top_speed_note.volume_db = -18.0
   elif jump_takeoff_now: top_speed_note.volume_db = -17.0
+  elif chain_pickup_cue and is_instance_valid(treat_note): top_speed_note.volume_db = -17.0
  # A rare milestone chime outranks the recurring speed-ramp whoosh.
  if is_instance_valid(ramp_note):
   if contact_impact or is_instance_valid(big_mark_note) or is_instance_valid(score_best_note) or is_instance_valid(distance_record_note) or is_instance_valid(gold_unlock_note) or is_instance_valid(distance_goal_note): ramp_note.volume_db = minf(ramp_note.volume_db, -20.0)
@@ -2714,7 +2715,8 @@ func _process(dt):
   if (contact_impact or warn_shadow_now or equipped_shield or cue_magnet_expiry or cue_chain_loss or cue_magnet_warning or guard_ended) and is_instance_valid(treat_goal_note):
    treat_goal_note.volume_db = reward_gain
  if reached_top_speed_cue and is_instance_valid(treat_goal_note): treat_goal_note.volume_db = minf(treat_goal_note.volume_db, -17.0)
- if reached_top_speed_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
+ # Let the chain cue tell the player one treat remains, even at the speed cap.
+ if reached_top_speed_cue and not chain_pickup_cue and is_instance_valid(treat_note): treat_note.volume_db = minf(treat_note.volume_db, -18.0)
  # Time-sensitive cues and clearer progress feedback take priority over the shield-ahead bell.
  var cue_shield_ahead: bool = shield_ahead_due and running and not shield and shield_pickup_gain == 0.0 and not cue_magnet_warning and not cue_magnet_expiry and not cue_chain_warning and not cue_chain_loss and not guard_ended and not is_instance_valid(magnet_note) and not is_instance_valid(treat_goal_note) and not is_instance_valid(distance_goal_note) and not is_instance_valid(big_mark_note) and not is_instance_valid(score_best_note) and not is_instance_valid(distance_record_note) and not is_instance_valid(gold_unlock_note) and not reached_top_speed_cue and not reached_ramp_cue and (dodge_pitch <= 0.0 or contact_impact) and clear_pitch <= 0.0 and treats_this_frame < 3 and not (treats_this_frame > 0 and height > 1.0) and not chain_pickup_cue and not jump_takeoff_now
  if cue_shield_ahead:

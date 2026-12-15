@@ -2518,3 +2518,5 @@ Full native regression: 106/106 at 15:54 SGT on Dec 15 (post-cycle 604).
 - What: the early and middle speed-ramp whooshes play more quietly on a frame with a treat pickup, the same yield the ramps already give clears, dodges and jumps. Ramps without a pickup keep their existing levels.
 - Verdict: improved. tools/w26_c610_ramp_treat.gd measured the ramp at -17 dB instead of -14 and -11 dB while the pickup coin held at -8 dB. Speed and collection matched. Jump, clear, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.
+
+Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).

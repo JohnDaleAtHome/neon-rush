@@ -2620,3 +2620,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a shield equipped on takeoff keeps its pickup cue below the jump sound. Shield equips without takeoff keep their existing mix.
 - Verdict: improved. tools/w26_c630_jump_shield_mix.gd measured the equip at -17 dB rather than sharing -8 dB with the jump cue. Jump height and shield ownership matched. Standalone cues, shield replacement and ordinary pickup overlaps passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:05 SGT on Dec 15.
+
+## Cycle 631 - keep jump takeoff audible over the near-miss chime (cc264aa)
+- What: when a near miss pays out on a jump-takeoff frame, its chime plays below the jump cue. Ordinary near misses keep the existing volume.
+- Verdict: improved. tools/w26_c631_dodge_takeoff_mix.gd measured the chime moving from -8 to -17 dB while takeoff stayed at -8 dB. Height, risk bonus and hearts matched. Standalone cues, landing and slide overlaps, top speed and shield equip passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 20:05 SGT on Dec 15.

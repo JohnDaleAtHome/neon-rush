@@ -26,11 +26,22 @@ func run():
  assert(g.bolt_warn_strip!=null and is_instance_valid(g.bolt_warn_strip))
  var steady=g.bolt_warn_strip.material_override.albedo_color.a
  assert(abs(steady-0.28)<0.001)
+ # W26 cycle 695: default red keeps its launch color.
+ var dc=g.bolt_warn_strip.material_override.albedo_color
+ assert(abs(dc.r-1.0)<0.001 and abs(dc.g-Color("ff5a4a").g)<0.001 and abs(dc.b-Color("ff5a4a").b)<0.001)
  for t in range(20):g._process(1.0/60)
  assert(g.bolt_warn_strip!=null and abs(g.bolt_warn_strip.material_override.albedo_color.a-steady)<0.001)
  g.options.motion_system=true
  for t in range(70):g._process(1.0/60)
  assert(g.bolt_warn_strip==null)
+ # W26 cycle 695: the colorblind-safe palette paints the warning vermillion.
+ g.options.cbsafe=true
+ g.start_level();g.options.sound=false;g.stop_audio()
+ for t in range(30):g._process(1.0/60)
+ assert(g.guardian_aim_event=="warning" and g.bolt_warn_strip!=null)
+ var cc=g.bolt_warn_strip.material_override.albedo_color
+ assert(abs(cc.r-Color("d55e00").r)<0.001 and abs(cc.g-Color("d55e00").g)<0.001 and abs(cc.b-Color("d55e00").b)<0.001)
+ g.options.cbsafe=false
  # Existing two-hit cap and next-window win, with new loop active.
  g.boss_clock=2.5;g._process(.01);g.lane=g.boss_lane;g.player.position.x=g.LANES[g.lane]
  for n in range(3):

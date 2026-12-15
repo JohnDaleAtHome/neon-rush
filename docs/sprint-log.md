@@ -2990,3 +2990,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c694_cbsafe_guardian_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c694-390x844-before.png), [390x844 after](sprint-shots/c694-390x844-after.png), [844x390 before](sprint-shots/c694-844x390-before.png), [844x390 after](sprint-shots/c694-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 106/106 at 07:30 SGT on Dec 16.
+
+## Cycle 695 - carry the colorblind-safe palette on the aimed-bolt lane paint (ce984d7)
+- What: the Guardian's aimed-bolt warning painted the target lane plain red even with the colorblind-safe palette on, where red blurs into the yellow the same palette paints low hazards - and the bolt lands as one. Under the safe palette the strip now reads Okabe-Ito vermillion, keeping the warm danger meaning while staying separable from the yellow hazard paint. Warning timing, the pulse gating, the steady reduced-motion alpha and the default red are unchanged.
+- Verdict: improved. At the identical 0.650s reduced-motion Story warning frame (bolt aimed left, three hearts), the left lane's paint moved from ff5a4a to d55e00 in both inspected sizes, with the BOLT AIM: LEFT - RIGHT OR JUMP lines and the HUD unchanged. Native tests pin the vermillion strip under the safe palette and the unchanged default red.
+- Replay: `godot/tools/w26_c695_cbsafe_bolt_warn_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c695-390x844-before.png), [390x844 after](sprint-shots/c695-390x844-after.png), [844x390 before](sprint-shots/c695-844x390-before.png), [844x390 after](sprint-shots/c695-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 07:30 SGT on Dec 16.

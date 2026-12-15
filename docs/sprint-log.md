@@ -2740,3 +2740,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: after the guardian is calmed, the fire key no longer creates an inert shot or plays the firing sound. The finale is still playable with the movement and jump controls.
 - Verdict: improved. tools/w26_c654_finale_ignore_fire.gd measured that fight input still creates one shot, plays its whoosh and starts its cooldown. The same input in the finale now creates no shot and no cue or cooldown. Lane changes and jumps behaved the same in both phases.
 - Validation: full native regression 106/106 at 00:36 SGT on Dec 16.
+
+## Cycle 655 - hide the fire button as soon as the starlight finale starts (6f463fb)
+- What: touch controls refresh at the start of the starlight finale, so the inactive fire button no longer remains on-screen. Left, jump, slide and right remain available.
+- Verdict: improved. Inspected rendered before/after captures at both sizes. The fire button disappears and the remaining controls stay readable and within the viewport. The capture also checked that the movement control remains visible.
+- Rendered evidence: [390x844 before](sprint-shots/c655-390x844-before.png), [390x844 after](sprint-shots/c655-390x844-after.png), [844x390 before](sprint-shots/c655-844x390-before.png), [844x390 after](sprint-shots/c655-844x390-after.png).
+- Validation: 10/10 targeted native suites, including touch cancellation and control options. Last full native regression: 106/106 at 00:36 SGT on Dec 16.

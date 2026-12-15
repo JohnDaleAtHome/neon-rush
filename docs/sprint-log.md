@@ -2466,3 +2466,8 @@ Full native regression: 106/106 at 14:54 SGT on Dec 15 (post-cycle 598).
 - What: the early and middle speed-ramp whooshes play more quietly on a frame where a jump, limbo or ring clear (or a near-miss dodge) chimes. Ramps without a clear keep their existing levels.
 - Verdict: improved. tools/w26_c600_ramp_clear.gd measured the ramp at -17 dB instead of -14 and -11 dB while the clear chime held at -8 dB. Speed and clear feedback matched. An earlier treat-goal chain-warning candidate was reverted uncommitted: chime notes are per-frame locals, so that scenario is unreachable in the current mix architecture. Magnet-start, guard-end, chain-warning, magnet, chain-loss, fresh-equip, impact, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:54 SGT on Dec 15.
+
+## Cycle 601 - keep the chain-loss message over the FASTER! callout (210b674)
+- What: when a 2/3 chain expires on the same frame as a speed ramp, the text slot keeps "SO CLOSE! CHAIN LOST" instead of being overwritten by "FASTER!". The ramp pop, whoosh and solo-ramp text are unchanged.
+- Verdict: improved. tools/w26_c601_ramp_text_chain_loss.gd measured the text slot holding the chain-loss message while the ramp whoosh stayed ducked at -24 dB and the chain-loss note at -18 dB. Updated only the two text expectations in the c595 probe. Clear, magnet-start, magnet, fresh-equip, chime and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:54 SGT on Dec 15.

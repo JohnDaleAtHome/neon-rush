@@ -33,4 +33,4 @@ func run():
  g.stop_audio()
  g.queue_free()
  await process_frame
- quit(0 if solo == [[["whoosh.wav",-14]],2001,0,"FASTER!"] and early == [[["whoosh.wav",-24],["powerdown.wav",-18]],2001,0,"FASTER!"] and middle == [[["whoosh.wav",-24],["powerdown.wav",-18]],2601,0,"FASTER!"] and loss == [[["powerdown.wav",-18]],1951,0,"SO CLOSE! CHAIN LOST"] else 1)
+ quit(0 if solo == [[["whoosh.wav",-14]],2001,0,"FASTER!"] and early == [[["whoosh.wav",-24],["powerdown.wav",-18]],2001,0,"SO CLOSE! CHAIN LOST"] and middle == [[["whoosh.wav",-24],["powerdown.wav",-18]],2601,0,"SO CLOSE! CHAIN LOST"] and loss == [[["powerdown.wav",-18]],1951,0,"SO CLOSE! CHAIN LOST"] else 1)

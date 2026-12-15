@@ -2758,3 +2758,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Inspected portrait and landscape renders after two actual hits. The bar no longer stays mint under the instruction to wait, and its width and the health count remain the same. The capture confirmed the green bar returns on reopening.
 - Rendered evidence: [390x844 before](sprint-shots/c657-390x844-before.png), [390x844 after](sprint-shots/c657-390x844-after.png), [844x390 before](sprint-shots/c657-844x390-before.png), [844x390 after](sprint-shots/c657-844x390-after.png).
 - Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 00:36 SGT on Dec 16.
+
+## Cycle 658 - make the lingering guardian bolt warning actionable (5ec05e9)
+- What: when the Story guardian's bolt is still approaching during an open window, the banner now says "BOLT IN FLIGHT - DODGE". The progress line still describes when to fire. Hazard timing and hit rules are unchanged.
+- Verdict: improved. The open-window banner no longer repeats the shield state while firing is available or implies another shot is useful once both hits are spent. Inspected both viewport sizes at a real overlapping bolt with the hit count staged to show the spent HUD; neither line wraps or overlaps. The HUD test independently covers both hit states, pause, and clearing the warning when the bolt passes.
+- Rendered evidence: [390x844 before](sprint-shots/c658-390x844-before.png), [390x844 after](sprint-shots/c658-390x844-after.png), [844x390 before](sprint-shots/c658-844x390-before.png), [844x390 after](sprint-shots/c658-844x390-after.png).
+- Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 00:36 SGT on Dec 16.

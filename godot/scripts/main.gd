@@ -1925,7 +1925,7 @@ func _process(dt):
    # word the run hit its cap. Text parity, same as c172's phase shifts.
    # W26 cycle 603: a chain or magnet window closing on the cap frame keeps
    # the text slot, same as the ramps (c601/c602).
-   if not chain_loss_due and not magnet_expired and not best_just_announced and not distance_goal_feedback_due:
+   if not chain_loss_due and not magnet_expired and not best_just_announced and not distance_goal_feedback_due and not big_distance_mark:
     pickup_feedback = "TOP SPEED!"
     pickup_feedback_time = 1.2
   for m in [32, 26, 20]:
@@ -1953,7 +1953,7 @@ func _process(dt):
     # W26 cycle 601: a chain expiring on the ramp frame keeps the text slot -
     # the miss teaches the window, while FASTER! recurs every run. The same
     # holds for the magnet window closing (c602).
-    if not chain_loss_due and not magnet_expired and not best_just_announced and not distance_goal_feedback_due:
+    if not chain_loss_due and not magnet_expired and not best_just_announced and not distance_goal_feedback_due and not big_distance_mark:
      pickup_feedback = "FASTER!"
      pickup_feedback_time = 1.2
     break

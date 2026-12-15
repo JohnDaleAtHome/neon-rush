@@ -2302,3 +2302,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a lane shuffle plays more quietly if the runner reaches top speed at the same time. Shifts away from the cap keep their usual level.
 - Verdict: improved. tools/w26_c568_lane_shift_top_speed.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the cap sound stayed at -8 dB. Lane and speed matched. Isolated shift, cap and ramp sounds, gold unlock and the shield-ahead and chain warning top-speed mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 08:50 SGT on Dec 15.
+
+## Cycle 569 - keep speed ramps clear during lane shifts (78353de)
+- What: a lane shuffle plays more quietly if it overlaps either early speed ramp. Lane shifts without a ramp keep their usual level.
+- Verdict: improved. tools/w26_c569_lane_shift_speed_ramps.gd measured the overlapping shuffle at -34 dB instead of -28 dB while the early and middle ramps stayed at -14 and -11 dB. Lanes and speed matched. Separate shifts and ramps, top speed, shield-ahead ramp mixes and all three speed caps passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 completed at 09:50 SGT on Dec 15.

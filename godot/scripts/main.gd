@@ -2603,6 +2603,7 @@ func _process(dt):
  if running and shield and shield_pickup_gain < 0.0:
   if equipped_shield: duck_lane_shuffle()
   var equip_gain: float = minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain
+  if warn_shadow_now and not equipped_shield: equip_gain = minf(equip_gain, -28.0)
   if guard_ended and not warn_shadow_now and not equipped_shield: equip_gain = minf(equip_gain, -34.0)
   if not warn_shadow_now and cue_magnet_warning: equip_gain = minf(equip_gain, -32.0)
   if not warn_shadow_now and cue_magnet_expiry: equip_gain = minf(equip_gain, -28.0)

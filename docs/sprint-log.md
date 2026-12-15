@@ -2848,3 +2848,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In the same reduced-motion Story replay, both versions register a center-lane impact at 2.417s and leave two hearts. `BOLT HIT: -1 HEART (2 LEFT)` explains what happened, fits both viewed layouts without overlap, and leaves the shield-open advice visible. The native HUD test asserts the cue after a real bolt contact.
 - Rendered evidence: [390x844 before](sprint-shots/c672-390x844-before.png), [390x844 after](sprint-shots/c672-390x844-after.png), [844x390 before](sprint-shots/c672-844x390-before.png), [844x390 after](sprint-shots/c672-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 03:17 SGT on Dec 16.
+
+## Cycle 673 - name the blocked bolt and the shield spent (8515f91)
+- What: the shield-block status strip names the Guardian bolt and confirms the shield was used. Other hazards keep their previous text; a later replacement shield clears the spent-shield cue as before.
+- Verdict: improved. At the same 2.417s center-lane impact in both replays, the bolt uses the shield and leaves all three hearts. The new wording states the blocked attack and what it cost instead of just saying the shield saved the player. It fits on one line at both sizes without crowding the shield-open advice. The native HUD test verifies the cue after physical contact.
+- Rendered evidence: [390x844 before](sprint-shots/c673-390x844-before.png), [390x844 after](sprint-shots/c673-390x844-after.png), [844x390 before](sprint-shots/c673-844x390-before.png), [844x390 after](sprint-shots/c673-844x390-after.png).
+- Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 03:17 SGT on Dec 16. No shield, health or collision behavior changed.

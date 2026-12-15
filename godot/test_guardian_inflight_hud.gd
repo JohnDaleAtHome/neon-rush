@@ -49,6 +49,12 @@ func run():
   if g.hearts < 3: break
  assert(g.running and g.hearts==2 and g.last_hit_kind=="bolt")
  assert(g.status_label.text=="BOLT HIT: -1 HEART (2 LEFT)")
+ g.start_level();g.spawn_time=999.0;g.shield=true
+ for t in range(210):
+  g._process(1.0/60)
+  if not g.shield: break
+ assert(g.running and g.hearts==3 and not g.shield and g.last_hit_kind=="bolt")
+ assert(g.status_label.text=="BOLT BLOCKED - SHIELD USED")
  g.stop_audio();g.queue_free();await process_frame
  print("GUARDIAN_INFLIGHT_HUD_TEST_PASS: overlappingflight/open/fire/feedback/cap/pause/clear/reset/Mission")
  quit()

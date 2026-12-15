@@ -1804,6 +1804,7 @@ func _process(dt):
    spawn_score_pop(player.position + Vector3(0, 1.4, 0), "%dm!" % [dist_mark * 100] if big else "%dm" % [dist_mark * 100], Color("ffe9a8") if big else Color("d8ccff"))
  var best_just_announced := check_new_best()
  var score_best_note: AudioStreamPlayer = audio_players.back() if best_just_announced and options.sound else null
+ if is_instance_valid(score_best_note): duck_lane_shuffle()
  # Both milestones use the same chime. Play it only once if they coincide.
  var big_mark_note: AudioStreamPlayer = null
  if big_distance_mark and not best_just_announced:

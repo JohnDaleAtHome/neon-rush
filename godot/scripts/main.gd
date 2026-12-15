@@ -3015,7 +3015,9 @@ func update_hud():
    chain_bar.color = Color("7e2e3a") if options.light else Color("ff6a5e")
    # W26 cycle 74: the HP bar goes green while the shield is open - "fire
    # now" reads from the bar itself, not only the progress text.
-   if last_open:
+   if last_open and boss_hits >= 2:
+    chain_bar.color = Color("8a6a1a") if options.light else Color("e3b45e")
+   elif last_open:
     var open_glow = 0.6 + 0.4 * sin(elapsed * 10.0) if feel_allowed() else 0.7
     chain_bar.color = (Color("7e2e3a") if options.light else Color("ff6a5e")).lerp(Color("6cffb9"), open_glow)
   elif mode == "story":

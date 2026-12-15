@@ -2752,3 +2752,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Inspected rendered before/after captures of two actual hits. The old button stayed green while the status said to wait; the updated button is dim in both orientations and still reads FIRE. The capture script also verified that the button lights up again when the hit count resets on the next opening.
 - Rendered evidence: [390x844 before](sprint-shots/c656-390x844-before.png), [390x844 after](sprint-shots/c656-390x844-after.png), [844x390 before](sprint-shots/c656-844x390-before.png), [844x390 after](sprint-shots/c656-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 00:36 SGT on Dec 16.
+
+## Cycle 657 - match the guardian health bar to its spent shield window (94fd68a)
+- What: the guardian health bar uses amber after the two hits allowed in a green window, matching the guardian itself. Green returns on the next opening. Health, hit limits and timing are unchanged.
+- Verdict: improved. Inspected portrait and landscape renders after two actual hits. The bar no longer stays mint under the instruction to wait, and its width and the health count remain the same. The capture confirmed the green bar returns on reopening.
+- Rendered evidence: [390x844 before](sprint-shots/c657-390x844-before.png), [390x844 after](sprint-shots/c657-390x844-after.png), [844x390 before](sprint-shots/c657-844x390-before.png), [844x390 after](sprint-shots/c657-844x390-after.png).
+- Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 00:36 SGT on Dec 16.

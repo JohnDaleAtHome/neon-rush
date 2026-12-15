@@ -2746,3 +2746,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Inspected rendered before/after captures at both sizes. The fire button disappears and the remaining controls stay readable and within the viewport. The capture also checked that the movement control remains visible.
 - Rendered evidence: [390x844 before](sprint-shots/c655-390x844-before.png), [390x844 after](sprint-shots/c655-390x844-after.png), [844x390 before](sprint-shots/c655-844x390-before.png), [844x390 after](sprint-shots/c655-844x390-after.png).
 - Validation: 10/10 targeted native suites, including touch cancellation and control options. Last full native regression: 106/106 at 00:36 SGT on Dec 16.
+
+## Cycle 656 - dim fire when the guardian window has no hits left (a9b4a0a)
+- What: the fire button stops glowing after the second successful shot in a green window. It lights up again in the next open window. The shot rules and two-hit limit are unchanged.
+- Verdict: improved. Inspected rendered before/after captures of two actual hits. The old button stayed green while the status said to wait; the updated button is dim in both orientations and still reads FIRE. The capture script also verified that the button lights up again when the hit count resets on the next opening.
+- Rendered evidence: [390x844 before](sprint-shots/c656-390x844-before.png), [390x844 after](sprint-shots/c656-390x844-after.png), [844x390 before](sprint-shots/c656-844x390-before.png), [844x390 after](sprint-shots/c656-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 00:36 SGT on Dec 16.

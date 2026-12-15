@@ -2548,8 +2548,9 @@ func _process(dt):
     if mode in ["easy", "normal", "hard", "chase"]:
      chain += 1
      chain_time = 4
-     # Show the full one-treat-left window when the HUD has no active power-up.
-     if chain == 2 and not shield and magnet_time <= 0.0 and pickup_feedback in ["FASTER!", "TOP SPEED!"]:
+     # A rebuilt chain supersedes the old loss notice; otherwise let the
+     # one-treat-left window take over routine speed text without a power-up.
+     if chain == 2 and (pickup_feedback == "SO CLOSE! CHAIN LOST" or (not shield and magnet_time <= 0.0 and pickup_feedback in ["FASTER!", "TOP SPEED!"])):
       pickup_feedback = ""
       pickup_feedback_time = 0.0
      if chain == 2 and feel_allowed():

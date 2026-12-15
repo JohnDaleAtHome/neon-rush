@@ -2362,3 +2362,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a spare shield pickup plays beneath the chain timeout when both occur together. A pickup while the chain is still active does not change.
 - Verdict: improved. tools/w26_c580_spare_shield_chain_timeout.gd measured the spare at -28 dB instead of -20 dB, with timeout steady at -18 dB. Chain reset, timer, shield state and pickup consumption matched. Standalone timeout, active chain, fresh equip, guard release, magnet timing and top-speed timeout passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:51 SGT on Dec 15.
+
+## Cycle 581 - keep the last-second chain warning clear over spare shields (e93d551)
+- What: the spare shield pickup sound drops underneath the last-second chain warning when both occur together. The existing shield and chain stay active.
+- Verdict: improved. tools/w26_c581_spare_shield_chain_warning.gd measured the spare at -32 dB instead of -20 dB while the warning held at -26 dB. The 2x chain, 0.98 seconds remaining, shield state and token consumption matched. Separate cues, shield equip, chain timeout, magnet timing and top-speed warning passed. Some standalone runs emitted cleanup warnings.
+- Validation: full native regression 106/106 completed at 11:51 SGT on Dec 15.

@@ -2605,3 +2605,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: an ordinary treat pickup plays below the jump sound when both happen on takeoff. Especially distinct chain, airborne and shower pickups keep their existing mix.
 - Verdict: improved. tools/w26_c627_jump_treat_mix.gd measured the pickup at -17 dB instead of -8 dB with the jump at -8 dB. Jump height and pickup count matched. Standalone cues, speed overlaps and special pickup checks passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 18:54 SGT on Dec 15.
+
+## Cycle 628 - let the near-miss cue lead when a jump lands (c3a9a9f)
+- What: the quiet landing cue stays silent when a near miss earns its chime on the same frame. Landing and dodge cues still play normally on their own.
+- Verdict: improved. tools/w26_c628_dodge_landing_mix.gd measured only the -8 dB dodge chime on the overlap frame instead of layering the -23 dB landing cue under it. Risk bonus, height and hearts matched. Ramp landing and jump-takeoff pickup mixes passed.
+- Validation: full native regression 106/106 at 20:05 SGT on Dec 15.

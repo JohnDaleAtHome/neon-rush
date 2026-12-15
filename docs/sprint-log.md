@@ -2948,3 +2948,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c688_ring_charge_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c688-390x844-before.png), [390x844 after](sprint-shots/c688-390x844-after.png), [844x390 before](sprint-shots/c688-844x390-before.png), [844x390 after](sprint-shots/c688-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 06:11 SGT on Dec 16.
+
+## Cycle 689 - give the shield pickup a mint bubble charm (e43b23c)
+- What: the shield pickup was a plain mint box. It now wears a soft translucent bubble with a bright charm and rim inside, the same green as the bubble that wraps Mochi while the shield is held, so the pickup reads as the protection it grants. Spawn timing, collection envelope and the 18s cadence are unchanged; the visual is static, so reduced motion and light mode see the same shape.
+- Verdict: improved. At the identical 2.500s reduced-motion frame (pickup at z=-3.899, three hearts), the approaching pickup is a rounded charm instead of a flat square in both inspected sizes, distinct from the track's hazard blocks. Native tests check the pickup's bubble, charm and rim nodes and the mint emission, and the campaign suite still collects shields through the full story run.
+- Replay: `godot/tools/w26_c689_shield_pickup_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c689-390x844-before.png), [390x844 after](sprint-shots/c689-390x844-after.png), [844x390 before](sprint-shots/c689-844x390-before.png), [844x390 after](sprint-shots/c689-844x390-after.png).
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 06:11 SGT on Dec 16.

@@ -20,6 +20,15 @@ func run():
   g.entities.append(orb)
   g._process(0.01)
  assert(g.collected == 3 and g.chain_bonus == 25 and g.magnet_time > 0)
+ # The shield pickup wears its authored bubble-and-charm visual.
+ g.shield_time = 0.01
+ g._process(0.02)
+ var shield_pickup = null
+ for item in g.entities:
+  if item.get_meta("kind") == "shield": shield_pickup = item
+ assert(shield_pickup != null and shield_pickup.mesh == null)
+ assert(shield_pickup.has_node("ShieldPickupBubble") and shield_pickup.has_node("ShieldPickupCore") and shield_pickup.has_node("ShieldPickupRim"))
+ assert(shield_pickup.get_node("ShieldPickupCore").material_override.emission == Color("6cffb9"))
  g.toggle_pause()
  var score = g.score
  g._process(2)

@@ -2941,3 +2941,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c677_bolt_warning_priority_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c687-390x844-before.png), [390x844 after](sprint-shots/c687-390x844-after.png), [844x390 before](sprint-shots/c687-844x390-before.png), [844x390 after](sprint-shots/c687-844x390-after.png).
 - Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 06:11 SGT on Dec 16.
+
+## Cycle 688 - brighten the charging ring silhouette as launch nears (cd67106)
+- What: in full motion, the eclipse ring's charging silhouette brightens as the 1.2s warning runs down, so the track itself counts down to the launch. Reduced motion holds the silhouette at its steady dim charge. Warning length, launch timing and the HUD lines are unchanged. (An earlier draft of this cycle added Mission aim-warning text; Mission never runs the aimed bolt, so it was reverted and the cycle reworked.)
+- Verdict: improved. At the identical 10.500s Story frame (0.900s into the charge, three hearts), the silhouette at the spawn point reads distinctly brighter in both inspected sizes, while the HUD and the Guardian are unchanged. Native tests check the energy rises through the charge in full motion and stays steady in reduced motion.
+- Replay: `godot/tools/w26_c688_ring_charge_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c688-390x844-before.png), [390x844 after](sprint-shots/c688-390x844-after.png), [844x390 before](sprint-shots/c688-844x390-before.png), [844x390 after](sprint-shots/c688-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 06:11 SGT on Dec 16.

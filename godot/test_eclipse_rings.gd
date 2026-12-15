@@ -35,6 +35,12 @@ func run():
  for item in g.entities:
   if item==g.ring_ghost:ghost_in_entities=true
  assert(not ghost_in_entities)
+ # Full motion: the silhouette brightens as the charge completes.
+ var ghost_e1=g.ring_ghost.get_node("GhostTorus").material_override.emission_energy_multiplier
+ for t in range(30):g._process(1.0/60);sweep(g)
+ assert(g.eclipse_ring_event=="telegraph" and g.ring_ghost!=null)
+ var ghost_e2=g.ring_ghost.get_node("GhostTorus").material_override.emission_energy_multiplier
+ assert(ghost_e2>ghost_e1)
  # Pause freezes the telegraph.
  var age=g.eclipse_rings.telegraph_age
  g.toggle_pause()
@@ -103,9 +109,15 @@ func run():
  assert(g.pieces.size()==5 and "5 of 5 bridge pieces safe." in g.message.text and "Eclipse ring hit." in g.message.text)
  # An opened shield cancels a pending telegraph: no surprise ring.
  fresh(g)
+ g.options.motion_system=false;g.options.motion=true
  for t in range(6):
   g._process(1.0/60);sweep(g)
  assert(g.eclipse_ring_event=="telegraph")
+ # Reduced motion: the silhouette holds its steady dim charge instead.
+ var ghost_rm=g.ring_ghost.get_node("GhostTorus").material_override.emission_energy_multiplier
+ for t in range(12):g._process(1.0/60);sweep(g)
+ assert(g.ring_ghost!=null and abs(g.ring_ghost.get_node("GhostTorus").material_override.emission_energy_multiplier-ghost_rm)<0.001)
+ g.options.motion_system=true
  g.boss_clock=12.1;g._process(0.02)
  assert(g.eclipse_ring_event=="none" and not g.eclipse_rings.telegraphing)
  assert(g.ring_ghost==null)

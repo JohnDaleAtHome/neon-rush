@@ -23,7 +23,7 @@ func run():
  var shot := frame(g,false,true)
  var both := frame(g,true,true)
  print("GUARDIAN WARNING AND SHOT HUD: ring=",ring," shot=",shot," both=",both)
- var ok := ring == ["telegraph","ECLIPSE RING INBOUND - READY TO JUMP",3,false,"RING COMING - READY TO JUMP","RING COVERS ALL LANES"] and shot == ["none","",3,false,"SHIELD CLOSED","BOLT AIM: CENTER - MOVE OR JUMP"] and both == ring
+ var ok := ring == ["telegraph","ECLIPSE RING CHARGING",3,false,"WAIT FOR THE RING, THEN JUMP","RING COVERS ALL LANES"] and shot == ["none","",3,false,"SHIELD CLOSED","BOLT AIM: CENTER - MOVE OR JUMP"] and both == ring
  g.queue_free()
  await process_frame
  quit(0 if ok else 1)

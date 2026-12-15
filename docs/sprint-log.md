@@ -2902,3 +2902,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At 9.900s in both reduced-motion Story replays, the ring is still charging (0.300s into the telegraph), and the player has all three hearts. The new cue makes it clear a jump during the warning would be early. The all-lanes warning stays visible and the new line fits in both inspected viewport sizes. No attack behavior changed.
 - Rendered evidence: [390x844 before](sprint-shots/c681-390x844-before.png), [390x844 after](sprint-shots/c681-390x844-after.png), [844x390 before](sprint-shots/c681-844x390-before.png), [844x390 after](sprint-shots/c681-844x390-after.png).
 - Validation: full native regression 106/106, run started at 05:15 and finished at 05:18 SGT on Dec 16. All root suites matched, and every log had a passing verdict.
+
+## Cycle 682 - label the eclipse ring as charging before it launches (6fe4d90)
+- What: the eclipse ring status strip says `ECLIPSE RING CHARGING` during the pre-launch warning, instead of calling it inbound before it exists on the track. The separate jump instructions are unchanged.
+- Verdict: improved. At the same 9.900s Story frame in reduced motion, with 0.300s spent charging and three hearts, the shorter top strip now describes the attack's actual state and leaves the lower line to explain when to jump. The name, all-lanes warning and wait-then-jump instruction all remain legible at both inspected sizes. Tests check the strip in Story and Mission, and the warning still holds when a player shot arrives.
+- Rendered evidence: [390x844 before](sprint-shots/c682-390x844-before.png), [390x844 after](sprint-shots/c682-390x844-after.png), [844x390 before](sprint-shots/c682-844x390-before.png), [844x390 after](sprint-shots/c682-844x390-after.png).
+- Validation: 9/9 targeted native suites plus both the c642 and c645 overlapping-shot replays. Last full native regression: 106/106 at 05:18 SGT on Dec 16.

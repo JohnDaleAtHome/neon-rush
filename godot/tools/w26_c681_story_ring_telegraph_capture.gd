@@ -23,6 +23,6 @@ func run():
  if not g.running or g.last_open or g.hearts != 3 or g.eclipse_ring_event != "telegraph": quit(1); return
  for t in range(18): g._process(1.0/60.0)
  if g.eclipse_ring_event != "telegraph": quit(1); return
- print("RING WARNING: frame=",g.elapsed," age=",g.eclipse_rings.telegraph_age," hearts=",g.hearts," | ",g.message.text," | ",g.progress_label.text)
+ print("RING WARNING: frame=",g.elapsed," age=",g.eclipse_rings.telegraph_age," hearts=",g.hearts," | ",g.status_label.text," | ",g.message.text," | ",g.progress_label.text)
  await process_frame
  quit(0 if root.get_viewport().get_texture().get_image().save_png(OS.get_cmdline_user_args()[0]) == OK else 1)

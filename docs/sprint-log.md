@@ -2252,3 +2252,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: when post-hit protection ends, the lane shuffle plays beneath the release sound. Shifts during still-active protection do not change.
 - Verdict: improved. tools/w26_c558_lane_shift_guard_release.gd measured the overlapping shuffle at -34 dB rather than -28 dB while release held at -28 dB. Lane, position, hearts and the zero protection timer matched. Isolated release, still-active protection, chain timeout, top-speed release and the shield-ahead release mix passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:49 SGT on Dec 15.
+
+## Cycle 559 - keep the shadow warning clear during lane shifts (3d00985)
+- What: in Chase, a playing lane shuffle gets quieter when the shadow enters warning range. Shifts outside warning range keep their sound.
+- Verdict: improved. tools/w26_c559_lane_shift_shadow_warning.gd measured the overlapping shuffle at -34 dB rather than -28 dB, with the warning steady at -8 dB. Shadow gap, lane, position and hearts matched. Isolated warning, safe shift, protection-end and chain warning mixes, and immediate relief passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 07:49 SGT on Dec 15.

@@ -2497,7 +2497,7 @@ func _process(dt):
    # The finale pickups play a repeating four-note climb.
    if stars_this_frame == 0: duck_lane_shuffle()
    # Keep simultaneous catches musical without stacking full-volume notes.
-   sound("star", [1.0, 1.122, 1.26, 1.498][(finale_stars - 1) % 4], -8.0 if stars_this_frame == 0 else -17.0)
+   sound("star", [1.0, 1.122, 1.26, 1.498][(finale_stars - 1) % 4], -17.0 if stars_this_frame > 0 else -14.0 if jump_takeoff_now else -8.0)
    stars_this_frame += 1
    spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffb347"), 9, 2.2, 2.6)
    entities.erase(item); item.queue_free(); continue

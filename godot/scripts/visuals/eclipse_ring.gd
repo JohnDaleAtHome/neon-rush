@@ -27,13 +27,13 @@ static func build(hazard: MeshInstance3D):
  bar.material_override=_shade(Color("171029"),Color("3d2a6e"),0.9)
  bar.name="RingBar"
  hazard.add_child(bar)
- # Jade inlay along the bar's top edge: a crafted fitting, not a flat slab.
+ # Amber inlay along the bar's top edge: a crafted fitting, not a flat slab.
  var inlay=MeshInstance3D.new()
  var inlay_mesh=BoxMesh.new()
  inlay_mesh.size=Vector3(6.8,0.09,0.6)
  inlay.mesh=inlay_mesh
  inlay.position=Vector3(0,0.36,0)
- inlay.material_override=_shade(Color("1d6e57"),Color("6cffb9"),1.1)
+ inlay.material_override=_shade(Color("7a3b18"),Color("ffbd63"),1.1)
  inlay.name="RingInlay"
  hazard.add_child(inlay)
  # Great upright eclipse ring rising from the bar, purple like the closed shield.
@@ -70,7 +70,7 @@ static func build(hazard: MeshInstance3D):
  moon.material_override=_shade(Color("120c22"),Color("241444"),0.5)
  moon.name="RingMoon"
  hazard.add_child(moon)
- # Jade end-caps marking the bar's edges across the track.
+ # Amber end-caps marking the bar's edges across the track.
  for side in [-1,1]:
   var cap=MeshInstance3D.new()
   var cap_mesh=SphereMesh.new()
@@ -79,6 +79,6 @@ static func build(hazard: MeshInstance3D):
   cap.mesh=cap_mesh
   cap.scale=Vector3.ONE*0.22
   cap.position=Vector3(side*3.3,0.12,0)
-  cap.material_override=_shade(Color("1d6e57"),Color("6cffb9"),1.2)
+  cap.material_override=_shade(Color("7a3b18"),Color("ffbd63"),1.2)
   cap.name="RingCap"
   hazard.add_child(cap)

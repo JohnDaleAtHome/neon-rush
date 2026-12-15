@@ -2347,3 +2347,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: collecting a spare shield as post-hit protection expires now plays its pickup under the protection-end cue. The shield is still held and the spare pickup is still consumed.
 - Verdict: improved. tools/w26_c577_spare_shield_guard_release.gd measured the spare at -34 dB instead of -20 dB when release played at -28 dB. Shield state, token consumption and the zero guard timer matched. Solo release, spare while still guarded, fresh equip, the shadow warning mix and lane shift release passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:51 SGT on Dec 15.
+
+## Cycle 578 - keep the magnet reminder clear over spare shield pickups (cfac347)
+- What: a spare shield pickup plays beneath the last-second magnet reminder when they coincide. The existing shield stays equipped and the spare is still consumed.
+- Verdict: improved. tools/w26_c578_spare_shield_magnet_reminder.gd measured the spare at -32 dB instead of -20 dB while the reminder held at -25 dB. Shield state, token consumption and 0.98 seconds remaining matched. Standalone reminder and spare with time remaining, fresh equip, guard release, chain timeout and top-speed shield mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 10:51 SGT on Dec 15.

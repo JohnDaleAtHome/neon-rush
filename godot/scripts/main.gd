@@ -2529,6 +2529,7 @@ func _process(dt):
       if magnet_time <= 0:
        magnet_time = 3
        # Distinguish starting the magnet from an ordinary treat pickup.
+       duck_lane_shuffle()
        sound("piece")
        if options.sound: magnet_note = audio_players.back()
        if is_instance_valid(treat_goal_note) and is_instance_valid(magnet_note): magnet_note.volume_db = -18.0

@@ -2402,3 +2402,8 @@ Dec 11 2026 - Jan 19 2027. '[sprint]' commits are scaffolding, not counted.
 - What: a spare shield pickup plays below the personal distance record chime. Fresh equip and spares without a record keep their usual mix.
 - Verdict: improved. tools/w26_c588_spare_shield_distance_record.gd measured the spare at -28 dB instead of -20 dB while the record held at -8 dB. Tape crossing, distance marker, held shield and token consumption matched. Updated only the spare-level assertion in the c474 probe. Separate cues, fresh equip, best score, shield-ahead and top-speed record mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:52 SGT on Dec 15.
+
+## Cycle 589 - keep the gold unlock chime clear over spare shields (199837a)
+- What: a spare shield pickup plays beneath the gold unlock chime. Standalone spares and fresh equips keep their usual mix.
+- Verdict: improved. tools/w26_c589_spare_shield_gold.gd measured the spare at -28 dB instead of -20 dB while gold stayed at -8 dB. Unlock and shield state and token consumption matched. Updated only the spare expectation in the c489 probe. Separate cues, new equip, distance record, shield-ahead and top-speed gold mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 12:52 SGT on Dec 15.

@@ -3675,12 +3675,17 @@ func import_legacy_totals(data: Dictionary):
  totals_scope = "Legacy totals + new engine attempts"
 
 func score_breakdown() -> String:
- var travel = maxi(0,int(score)-collected*50-chain_bonus-jump_bonus-risk_bonus)
+ # W26 cycle 693: starlight catches were tallied on the mission results
+ # message (c692) but their points hid inside "distance" here. Name them
+ # like the chain/jump/near-miss bonuses so the breakdown adds up.
+ var starlight: int = finale_stars * 10
+ var travel = maxi(0,int(score)-collected*50-chain_bonus-jump_bonus-risk_bonus-starlight)
  var base := "%d distance + %d treats" % [travel, collected * 50]
  var bonuses := PackedStringArray()
  if chain_bonus > 0: bonuses.append("%d chain" % chain_bonus)
  if jump_bonus > 0: bonuses.append("%d jump" % jump_bonus)
  if risk_bonus > 0: bonuses.append("%d near miss" % risk_bonus)
+ if starlight > 0: bonuses.append("%d starlight" % starlight)
  return base if bonuses.is_empty() else base + "\n" + " + ".join(bonuses)
 
 func show_stats():

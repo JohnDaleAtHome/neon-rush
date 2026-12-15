@@ -2513,3 +2513,8 @@ Full native regression: 106/106 at 15:54 SGT on Dec 15 (post-cycle 604).
 - What: a lingering "1 MORE!" pop is removed when the 2/3 chain expires, the same cleanup the +25 payoff already did. The "SO CLOSE!" pop and chain-loss text are unchanged.
 - Verdict: improved. tools/w26_c609_chain_loss_pop.gd measured the pop list going from ["GO!", "+50", "1 MORE!", "SO CLOSE!"] to ["GO!", "+50", "SO CLOSE!"] on the loss frame, with the chain reset and feedback text matched. Chain-loss, chain-warning, ramp-text and chain-audio mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.
+
+## Cycle 610 - keep treat pickups clear over speed ramps (94ef8b3)
+- What: the early and middle speed-ramp whooshes play more quietly on a frame with a treat pickup, the same yield the ramps already give clears, dodges and jumps. Ramps without a pickup keep their existing levels.
+- Verdict: improved. tools/w26_c610_ramp_treat.gd measured the ramp at -17 dB instead of -14 and -11 dB while the pickup coin held at -8 dB. Speed and collection matched. Jump, clear, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.

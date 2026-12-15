@@ -2824,3 +2824,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The reduced-motion Story replay shows the same center bolt and three hearts at 1.517s with the runner to the right. The old banner says only to avoid the bolt and lists its launch lane separately; the new one names the danger lane and gives the right action in one line. The native HUD suite confirms both lane states, plus the existing open shield and pause behavior. Both viewport sizes were inspected; the text fits the same space.
 - Rendered evidence: [390x844 before](sprint-shots/c668-390x844-before.png), [390x844 after](sprint-shots/c668-390x844-after.png), [844x390 before](sprint-shots/c668-844x390-before.png), [844x390 after](sprint-shots/c668-844x390-after.png).
 - Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 02:17 SGT on Dec 16.
+
+## Cycle 669 - say to stay clear after leaving the Guardian aim lane (9a8fd69)
+- What: once the player leaves the targeted lane during the aim warning, show `STAY CLEAR` rather than telling them to move or jump again. If they are in the aim lane, the original escape prompts still apply. The target lock, timing and release are unchanged.
+- Verdict: improved. At 0.650s in both reduced-motion Story replays, the Guardian remained aimed at center and the player was on the right with three hearts. The old cue still said to dodge; the new cue confirms the player is clear and to wait for green. Inspected before and after in both viewport sizes, and the native HUD suite asserts both in-lane and off-lane warning states.
+- Rendered evidence: [390x844 before](sprint-shots/c669-390x844-before.png), [390x844 after](sprint-shots/c669-390x844-after.png), [844x390 before](sprint-shots/c669-844x390-before.png), [844x390 after](sprint-shots/c669-844x390-after.png).
+- Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 02:17 SGT on Dec 16.

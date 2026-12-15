@@ -2934,3 +2934,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c681_story_ring_telegraph_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c686-390x844-before.png), [390x844 after](sprint-shots/c686-390x844-after.png), [844x390 before](sprint-shots/c686-844x390-before.png), [844x390 after](sprint-shots/c686-844x390-after.png).
 - Validation: 9/9 targeted native suites, then full native regression 106/106 run started at 06:09 and finished at 06:11 SGT on Dec 16.
+
+## Cycle 687 - paint the aimed lane in reduced motion and light mode (f1b10c8)
+- What: the Guardian's aim warning painted the target lane only in full motion, because the strip pulses. Reduced-motion and light-mode players got a text-only warning. The lane paint now always appears during the warning; only the pulse stays feel-gated, so the strip holds a steady 0.28 alpha where flashing is disabled. Warning timing, bolt behavior and the HUD lines are unchanged.
+- Verdict: improved. At the identical 0.650s reduced-motion Story frame (bolt aimed left, three hearts), the left lane is visibly painted from the runner to the Guardian in both inspected sizes, matching the BOLT AIM: LEFT line. Native tests check the strip exists in reduced motion, holds a steady alpha across frames and clears at launch.
+- Replay: `godot/tools/w26_c677_bolt_warning_priority_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c687-390x844-before.png), [390x844 after](sprint-shots/c687-390x844-after.png), [844x390 before](sprint-shots/c687-844x390-before.png), [844x390 after](sprint-shots/c687-844x390-after.png).
+- Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 06:11 SGT on Dec 16.

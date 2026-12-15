@@ -18,6 +18,19 @@ func run():
  assert(g.last_open and g.guardian_aim_event=="none")
  assert("ALIGN AND FIRE" in g.progress_label.text)
  g.start_level();assert(not g.guardian_aim.launched and g.guardian_aim.target_lane==-1)
+ # Reduced motion keeps the lane paint, held steady instead of pulsing.
+ g.options.motion_system=false;g.options.motion=true
+ g.start_level();g.options.sound=false;g.stop_audio()
+ for t in range(30):g._process(1.0/60)
+ assert(g.guardian_aim_event=="warning")
+ assert(g.bolt_warn_strip!=null and is_instance_valid(g.bolt_warn_strip))
+ var steady=g.bolt_warn_strip.material_override.albedo_color.a
+ assert(abs(steady-0.28)<0.001)
+ for t in range(20):g._process(1.0/60)
+ assert(g.bolt_warn_strip!=null and abs(g.bolt_warn_strip.material_override.albedo_color.a-steady)<0.001)
+ g.options.motion_system=true
+ for t in range(70):g._process(1.0/60)
+ assert(g.bolt_warn_strip==null)
  # Existing two-hit cap and next-window win, with new loop active.
  g.boss_clock=2.5;g._process(.01);g.lane=g.boss_lane;g.player.position.x=g.LANES[g.lane]
  for n in range(3):

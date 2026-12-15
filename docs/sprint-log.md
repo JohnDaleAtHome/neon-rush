@@ -2498,3 +2498,8 @@ Full native regression: 106/106 at 15:54 SGT on Dec 15 (post-cycle 604).
 - What: the quiet landing cue stays silent on a speed-ramp frame, matching what top-speed frames already did. Landings away from ramps keep their cue.
 - Verdict: improved. tools/w26_c606_ramp_landing.gd measured only the ramp whoosh at -14 and -11 dB on ramp frames instead of the landing cue playing at -23 dB beneath it; landings without a ramp kept the -23 dB cue. Speed and height matched. Jump, clear, chime, spare-shield and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.
+
+## Cycle 607 - let speed ramps own the frame over the jump-crest cue (5b4e3b9)
+- What: the quiet jump-crest spark cue stays silent on a speed-ramp frame, matching what top-speed frames already did. Crests away from ramps keep their cue.
+- Verdict: improved. tools/w26_c607_ramp_jump_crest.gd played out a full jump: on the crest frame crossing the early ramp only the -14 dB whoosh sounds instead of the -30 dB crest cue beneath it, while a ramp-free crest kept the cue. Speed and height matched. Landing, jump, clear and lane-shift ramp mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.

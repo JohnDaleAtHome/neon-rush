@@ -2720,3 +2720,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: catching a finale star as a slide ends lets the pickup note sound on its own. The slide-release whoosh still plays when no star is collected.
 - Verdict: improved. tools/w26_c650_starlight_slide_mix.gd measured only the -8 dB star cue on the overlap instead of the extra -30 dB whoosh. Star count, slide timer and hearts matched. Crest, landing and near-miss checks passed.
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 23:05 SGT on Dec 15.
+
+## Cycle 651 - show the full starlight score for catches on the same frame (e0d1c0d)
+- What: if several finale stars are caught on the same frame, the HUD shows their combined points instead of just the last star's ten points.
+- Verdict: improved. tools/w26_c651_starlight_catch_total_hud.gd staged one, two and three catches. The HUD now matches the actual +10, +20 and +30 point totals. Pickup counts and the existing layered notes are unchanged. Landing, crest and slide-release mixes passed.
+- Validation: full native regression 106/106 at 00:06 SGT on Dec 16.

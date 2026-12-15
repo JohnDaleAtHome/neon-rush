@@ -2486,3 +2486,5 @@ Full native regression: 106/106 at 14:54 SGT on Dec 15 (post-cycle 598).
 - What: crossing a 500m mark now names itself in the feedback text slot ("500m!"), matching its chime. Reduced-motion players, who get no pop, now read the milestone too. Small 100m marks stay quiet in text, as before.
 - Verdict: improved. tools/w26_c604_big_mark_text.gd measured the text slot empty before and holding "500m!" after, with the chime steady at -8 dB in both full and reduced motion. Small marks kept an empty slot. Spare-shield, ramp and window-message mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 14:54 SGT on Dec 15.
+
+Full native regression: 106/106 at 15:54 SGT on Dec 15 (post-cycle 604).

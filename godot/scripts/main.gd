@@ -1809,6 +1809,7 @@ func _process(dt):
  if big_distance_mark and not best_just_announced:
   sound("star")
   if options.sound: big_mark_note = audio_players.back()
+  duck_lane_shuffle()
  if mode == "daily" and running and distance >= DAILY_GOAL:
   var prev_daily = str(stats.get("daily_last_date", ""))
   var extends_streak: bool = prev_daily == date_days_ago(1)

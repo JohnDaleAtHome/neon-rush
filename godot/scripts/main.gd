@@ -2943,6 +2943,12 @@ func end_finale():
   # same gold beat-screen flash a new best (c58) or daily clear (c92) earns.
   if feel_allowed(): flash_gold_beat()
 
+func guardian_bolt_dodge_hint(target_lane: int) -> String:
+ if lane != target_lane: return "STAY CLEAR"
+ if lane == 0: return "RIGHT OR JUMP"
+ if lane == 2: return "LEFT OR JUMP"
+ return "MOVE OR JUMP"
+
 func approaching_guardian_bolt_lane() -> int:
  for item in entities:
   if item.get_meta("guardian_aim",false) and item.position.z <= 1.1:
@@ -3127,9 +3133,7 @@ func update_hud():
   elif guardian_aim_event=="warning":
    var in_aim_lane: bool = lane == guardian_aim.target_lane
    message.text = "SHIELD CLOSED - DODGE THE AIM" if in_aim_lane else "SHIELD CLOSED - WAIT FOR GREEN"
-   var aim_action := "STAY CLEAR"
-   if in_aim_lane:
-    aim_action = "RIGHT OR JUMP" if lane == 0 else "LEFT OR JUMP" if lane == 2 else "MOVE OR JUMP"
+   var aim_action := guardian_bolt_dodge_hint(guardian_aim.target_lane)
    progress_label.text = "BOLT AIM: %s - %s" % [["LEFT","CENTER","RIGHT"][guardian_aim.target_lane], aim_action]
   elif eclipse_ring_event=="telegraph":
    message.text="RING COVERS ALL LANES"
@@ -3142,7 +3146,7 @@ func update_hud():
    message.text = ""
    if bolt_lane >= 0:
     if not last_open: progress_label.text = "SHIELD CLOSED - WAIT FOR GREEN"
-    var bolt_action := "MOVE OR JUMP" if bolt_lane == lane else "STAY CLEAR"
+    var bolt_action := guardian_bolt_dodge_hint(bolt_lane)
     message.text = "BOLT IN %s - %s" % [["LEFT", "CENTER", "RIGHT"][bolt_lane], bolt_action]
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % maxf(0.1, magnet_time) if magnet_time > 0 else "CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
  # W26 cycle 53: typewriter reveal for story intro lines - each level opens

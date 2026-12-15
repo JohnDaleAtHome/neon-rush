@@ -2605,6 +2605,7 @@ func _process(dt):
   if guard_ended and not warn_shadow_now and not equipped_shield: equip_gain = minf(equip_gain, -34.0)
   if not warn_shadow_now and cue_magnet_warning: equip_gain = minf(equip_gain, -32.0)
   if not warn_shadow_now and cue_magnet_expiry: equip_gain = minf(equip_gain, -28.0)
+  if cue_chain_loss: equip_gain = minf(equip_gain, -28.0)
   sound("coin", 0.72, equip_gain)
  if cue_chain_loss:
   duck_lane_shuffle()

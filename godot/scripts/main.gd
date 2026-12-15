@@ -2915,6 +2915,12 @@ func update_eclipse_rings(dt:float):
  if last_open and eclipse_ring_event=="telegraph":
   eclipse_ring_event="none"
   clear_ring_ghost()
+ # W26 cycle 688: in full motion the charging silhouette brightens as launch
+ # nears, a spatial countdown on the track. Reduced motion holds it steady.
+ if eclipse_ring_event=="telegraph" and ring_ghost and is_instance_valid(ring_ghost) and feel_allowed():
+  var charge = clampf(eclipse_rings.telegraph_age / eclipse_rings.TELEGRAPH_SECONDS, 0.0, 1.0)
+  ring_ghost.get_node("GhostTorus").material_override.emission_energy_multiplier = 0.4 + 0.9 * charge
+  ring_ghost.get_node("GhostBar").material_override.emission_energy_multiplier = 0.35 + 0.55 * charge
 
 func begin_finale():
  finale=true

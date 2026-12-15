@@ -49,6 +49,17 @@ func run():
   g.lane=edge;g.update_hud()
   assert(g.message.text==("BOLT IN LEFT - RIGHT OR JUMP" if edge==0 else "BOLT IN RIGHT - LEFT OR JUMP"))
  g.start_level();g.spawn_time=999.0
+ g.input_action(-1)
+ for t in range(39):g._process(1.0/60)
+ assert(g.guardian_aim.target_lane==0)
+ g.input_action(1)
+ for t in range(106):g._process(1.0/60)
+ assert(g.last_open and g.boss_hits==0 and g.boss_lane==0 and g.approaching_guardian_bolt_lane()==0 and g.lane==1)
+ assert(g.message.text=="BOLT IN LEFT - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN - LET BOLT PASS")
+ for t in range(40):g._process(1.0/60)
+ assert(g.last_open and not g.guardian_bolt_approaching() and g.hearts==3)
+ assert(g.message.text=="" and g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
+ g.start_level();g.spawn_time=999.0
  for t in range(210):
   g._process(1.0/60)
   if g.hearts < 3: break

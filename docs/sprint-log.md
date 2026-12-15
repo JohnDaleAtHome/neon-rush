@@ -2665,3 +2665,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the live shadow HUD no longer rounds an unsafe gap up to the 6.0m safe threshold while showing "TOO CLOSE!". The actual gap and warning threshold are unchanged.
 - Verdict: improved. tools/w26_c639_shadow_threshold_hud.gd reads 6.0m without a warning at an actual 6.01m, and 5.9m with the warning at 5.99m. The 5.12m control still reads 5.1m. Impact and relief probes passed.
 - Validation: full native regression 106/106 at 22:05 SGT on Dec 15.
+
+## Cycle 640 - match shadow distance rounding on the pause card (8d94035)
+- What: pausing a chase no longer makes the shadow gap appear to increase to 6.0m while the danger warning is active. The live HUD and pause summary now share the same display rule.
+- Verdict: improved. tools/w26_c640_shadow_threshold_pause.gd measured 5.99m displaying as 5.9m both before and after pausing, rather than switching from 5.9m to 6.0m on the pause card. The 6.01m and 5.12m controls, real gap and impact warning passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 22:05 SGT on Dec 15.

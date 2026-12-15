@@ -2525,3 +2525,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the top-speed whoosh plays more quietly on a jump-takeoff frame, matching how it already yields to pickups and the magnet. A top-speed frame without a jump keeps its full whoosh.
 - Verdict: improved. tools/w26_c611_top_speed_jump.gd measured the whoosh at -17 dB instead of sharing -8 dB with the jump cue in easy mode. Speed and jump height matched. Ramp jump, spare-shield top-speed, top-speed text and ramp mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:55 SGT on Dec 15.
+
+## Cycle 612 - keep chain pickup cues clear at top speed (68849ff)
+- What: the top-speed whoosh yields to the distinct chain pickup cue. Ordinary treats still yield to the top-speed whoosh. More urgent feedback keeps its existing priority.
+- Verdict: improved. tools/w26_c612_top_speed_chain_pickup.gd measured the 1.12x chain note rising from -18 to -8 dB while the top-speed whoosh dropped from -8 to -17 dB on the same frame. Speed, collection and chain state matched. Solo and ordinary pickups, jump overlap, window messages and tenth-treat mixes passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:55 SGT on Dec 15.

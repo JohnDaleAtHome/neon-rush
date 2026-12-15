@@ -2490,7 +2490,9 @@ func _process(dt):
     # W26 cycle 101: a magnet-pulled burst of treats reads as separate +50
     # pops; name the shower when three land in the same frame.
     if treats_this_frame == 3:
-     if is_instance_valid(treat_note): treat_note.pitch_scale = 1.4
+     if is_instance_valid(treat_note):
+      treat_note.pitch_scale = 1.4
+      duck_lane_shuffle()
      pickup_feedback = "TREAT SHOWER!"
      pickup_feedback_time = 1.2
     if height > 1.0 and feel_allowed():

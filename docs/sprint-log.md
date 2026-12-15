@@ -2530,3 +2530,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the top-speed whoosh yields to the distinct chain pickup cue. Ordinary treats still yield to the top-speed whoosh. More urgent feedback keeps its existing priority.
 - Verdict: improved. tools/w26_c612_top_speed_chain_pickup.gd measured the 1.12x chain note rising from -18 to -8 dB while the top-speed whoosh dropped from -8 to -17 dB on the same frame. Speed, collection and chain state matched. Solo and ordinary pickups, jump overlap, window messages and tenth-treat mixes passed.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:55 SGT on Dec 15.
+
+## Cycle 613 - keep airborne treat cues clear at top speed (6330d51)
+- What: the top-speed whoosh yields to the higher-pitched airborne treat sound, matching the priority a sky treat already has over the shield-ahead bell. Ordinary ground pickups still yield to the top-speed whoosh.
+- Verdict: improved. tools/w26_c613_top_speed_sky_treat.gd measured the 1.16x sky-treat cue at -8 dB instead of -18 dB, with the top-speed whoosh dropping from -8 to -17 dB on the overlap frame. Speed, pickup count, chain and height matched. Ground pickups, chain pickups, jumps and standalone sky-treat pitches passed.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 16:55 SGT on Dec 15.

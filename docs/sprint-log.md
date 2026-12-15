@@ -2764,3 +2764,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The open-window banner no longer repeats the shield state while firing is available or implies another shot is useful once both hits are spent. Inspected both viewport sizes at a real overlapping bolt with the hit count staged to show the spent HUD; neither line wraps or overlaps. The HUD test independently covers both hit states, pause, and clearing the warning when the bolt passes.
 - Rendered evidence: [390x844 before](sprint-shots/c658-390x844-before.png), [390x844 after](sprint-shots/c658-390x844-after.png), [844x390 before](sprint-shots/c658-844x390-before.png), [844x390 after](sprint-shots/c658-844x390-after.png).
 - Validation: 10/10 targeted native suites. Last full native regression: 106/106 at 00:36 SGT on Dec 16.
+
+## Cycle 659 - name the live guardian bolt lane after the shield opens (3706e4e)
+- What: the Story guardian warning retains the lane name when a launched bolt outlasts the closed shield. It reads the bolt itself, so switching lanes after the aim does not change the warning. Combat and dodge timing are unchanged.
+- Verdict: improved. In the seeded center attack, the player shifted right but the banner still identified the center bolt. The previous generic warning lacked the lane. Inspected the staged spent-window HUD in portrait and landscape; the lane fits the existing strip and the separate prompt to wait remains legible. The native HUD test asserts the center lane and checks that the banner disappears once the bolt passes.
+- Rendered evidence: [390x844 before](sprint-shots/c659-390x844-before.png), [390x844 after](sprint-shots/c659-390x844-after.png), [844x390 before](sprint-shots/c659-844x390-before.png), [844x390 after](sprint-shots/c659-844x390-after.png).
+- Validation: full 106/106 native regression on unchanged source at 01:26 SGT on Dec 16, resumed from recorded passing verdicts after a runner time limit.

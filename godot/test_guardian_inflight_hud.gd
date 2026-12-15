@@ -8,12 +8,12 @@ func run():
  g.lane=2
  for t in range(144):g._process(1.0/60)
  assert(g.last_open and g.hearts==3 and g.guardian_bolt_approaching())
- assert(g.message.text=="BOLT IN FLIGHT - DODGE")
+ assert(g.approaching_guardian_bolt_lane()==1 and g.message.text=="BOLT IN CENTER - DODGE")
  assert(g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
  g.guardian_feedback="HIT! Guardian 2 / 3";g.guardian_feedback_time=.9;g.boss_hits=2;g.update_hud()
  assert(g.status_label.text==g.guardian_feedback)
  assert(g.progress_label.text=="TWO HITS - WAIT FOR NEXT GREEN")
- assert(g.message.text=="BOLT IN FLIGHT - DODGE")
+ assert(g.message.text=="BOLT IN CENTER - DODGE")
  g.paused=true;g.message.text="PAUSED";g.update_hud();assert(g.message.text=="PAUSED")
  g.paused=false
  for t in range(40):g._process(1.0/60)

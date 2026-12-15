@@ -2508,3 +2508,8 @@ Full native regression: 106/106 at 15:54 SGT on Dec 15 (post-cycle 604).
 - What: in hard mode the 32 speed ramp (not the cap there) played the first ramp's quiet low whoosh, so the build toward top speed sagged before the final cue. It now sits between the 26 ramp and the cap at -11 dB and 1.28 pitch. Easy and normal ramps are unchanged.
 - Verdict: improved. tools/w26_c608_hard_ramp_build.gd measured the four hard speed cues rising (-14/1.00, -11/1.13, -11/1.28, -8/1.28) instead of the third falling back to -14/1.00. Normal-mode ramp, lane-shift, spare-shield and top-speed text mixes passed. Some standalone runs emitted cleanup warnings.
 - Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.
+
+## Cycle 609 - clear the 1 MORE! callout when the chain expires (38e16b4)
+- What: a lingering "1 MORE!" pop is removed when the 2/3 chain expires, the same cleanup the +25 payoff already did. The "SO CLOSE!" pop and chain-loss text are unchanged.
+- Verdict: improved. tools/w26_c609_chain_loss_pop.gd measured the pop list going from ["GO!", "+50", "1 MORE!", "SO CLOSE!"] to ["GO!", "+50", "SO CLOSE!"] on the loss frame, with the chain reset and feedback text matched. Chain-loss, chain-warning, ramp-text and chain-audio mixes passed. Some standalone runs emitted cleanup warnings.
+- Validation: 6/6 targeted native suites. Last full native regression: 106/106 at 15:54 SGT on Dec 15.

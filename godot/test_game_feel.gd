@@ -294,7 +294,7 @@ func run():
  # numbers during the count-up instead of sitting at its final value.
  var tick_f: float = clampf(g.beat_countup_t, 0.0, 1.0)
  var tick_e: float = 1.0 - (1.0 - tick_f) * (1.0 - tick_f)
- var expected_time: String = g.fmt_playtime(int(round(47 * tick_e)))
+ var expected_time: String = g.format_hud_elapsed(int(round(47 * tick_e)))
  assert(g.message.text.split("\n")[3].ends_with("/ " + expected_time), "the run time ticks with the count-up")
  var mid_lines: PackedStringArray = g.message.text.split("\n")
  var shown_pts: int = int(mid_lines[3].split(" ")[0].replace(",", ""))

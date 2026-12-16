@@ -2423,6 +2423,11 @@ func _process(dt):
    if tuning.get("l4_ease", false) and mode == "story" and level == 4: spawn_time = 2.2
   if mode == "mission":
    mission_time += dt
+   # The frost crossing is timed like a Story chapter; name its midpoint once.
+   if mission_phase == 1 and not path_half_announced and mission_time >= 9.0:
+    path_half_announced = true
+    pickup_feedback = "HALFWAY TO THE GUARDIAN"
+    pickup_feedback_time = 1.8
    if mission_phase == 0 and mission_cores >= 6:
     mission_phase = 1
     mission_time = 0

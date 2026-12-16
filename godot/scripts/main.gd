@@ -3216,6 +3216,10 @@ func update_hud():
   # cover the one-shot moments, this is the persistent readout.
   if best_pts > 0 and int(score) > best_pts and running:
    best_line = "NEW BEST: %d - %dm" % [int(score), int(distance)]
+   # A points record can come from a shorter run. Keep the actual
+   # distance record in view instead of promoting the shorter distance.
+   if int(distance) < best_m:
+    best_line = "Score record / Best %dm" % best_m
   if mode == "daily":
    # W26 cycle 188: a same-day replay's HUD said only "Cleared today" -
    # name today's distance mark so the replay has a target.

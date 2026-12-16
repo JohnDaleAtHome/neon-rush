@@ -3483,3 +3483,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In both rendered Normal runs, 1,000 points at 283m with 9 treats now explains "Gold: 1 treat short". The result backing grows to fit the note and the full controls remain visible. Replay: `godot/tools/w26_c767_gold_miss_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c767-390x844-before.png), [portrait after](sprint-shots/c767-390x844-after.png), [landscape before](sprint-shots/c767-844x390-before.png), [landscape after](sprint-shots/c767-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites. Stats-in-play checks one treat, multiple treats, 1m remaining and neither leg complete, and preserves the score record. Last full native 107/107 at 19:54 SGT.
+
+### Cycle 768 (Dec 16) - credit a Daily score record without implying a clear (7d86c6a)
+- What: an attempt short of the first clear now shows the new Daily best score when earned, separate from the goal outcome. No change to scoring, saving, clear credit or streaks.
+- Verdict: improved. The staged run beats 900 with 1,000 points while ending at 283m. Both inspected sizes make both outcomes legible: 17m short and a new score record. Retry still fits and reads RETRY DAILY, not Replay. Replay the capture with `godot/tools/w26_c768_daily_miss_pb_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c768-390x844-before.png), [portrait after](sprint-shots/c768-390x844-after.png), [landscape before](sprint-shots/c768-844x390-before.png), [landscape after](sprint-shots/c768-844x390-after.png). Inspected all four.
+- Validation: full native 107/107 by 20:45 SGT (20/20, 26/26, 31/31, 30/30, lists matched current suite inventory). Stats-in-play asserts the record and shortfall coexist after an actual hit before the first clear and Retry remains available.

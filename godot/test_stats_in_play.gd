@@ -67,8 +67,11 @@ func run():
  g.start_level()
  g.guard = 0.0
  g.distance = 280.2
+ g.score = g.run_best_at_start + 150
  g.last_hit_kind = "tall"
  g.hurt()
+ assert("New Daily best score!" in g.message.text and "20m short of the ritual goal" in g.message.text)
+ assert(g.message.text.begins_with("DAILY NOT CLEARED") and g.action.text == "RETRY DAILY")
  assert("Tall block: switch lanes, don't jump." in g.message.text, "Daily explains how to dodge an unjumpable block")
  g.start_level()
  g.stats["daily_last_date"] = g.daily_date()

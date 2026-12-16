@@ -2444,6 +2444,9 @@ func _process(dt):
     # W26 cycle 172: same gap at the guardian wake - text parity with the pop.
     pickup_feedback = "THE GUARDIAN WAKES"
     pickup_feedback_time = 1.8
+    # Teach the fight the way the Palace does: where to stand and when to fire.
+    message.text = "Match its lane. Fire when the shield opens."
+    banner_time = 5.0
     # Mark the start of the fight while the Palace music fades in.
     sound("bell", 0.8)
   if mode == "story" and ((level == 0 and dew >= 6) or (level > 0 and elapsed >= [24,25,26,27,28][level])):

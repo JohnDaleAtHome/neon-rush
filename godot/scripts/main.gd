@@ -3851,8 +3851,8 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
    if str(stats.get("daily_last_date", "")) == daily_date():
     # W26 cycle 196: a same-day replay is a run against your own mark -
     # say when it beats the day's best score.
-    result_note = "Ritual already cleared today - replay reached %dm" % int(distance)
-    if is_new_best: result_note += " - new best!"
+    beat_title = "DAILY REPLAY ENDED"
+    result_note = "Clear still counts · New Daily best!" if is_new_best else "Today's clear still counts."
    else:
     result_note = "%dm short of the ritual goal" % remaining if remaining > 0 else "Ritual not cleared"
  var duration := fmt_playtime(int(elapsed))

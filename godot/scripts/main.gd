@@ -3838,6 +3838,13 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # the same results note as any other - the mid-run unlock message is long
  # gone by then. Name the achievement on the results screen too.
  if run_goal: result_note = "Gold goal met! " + result_note
+ elif mode in ["easy", "normal", "hard", "chase"]:
+  # If one leg is done, name the remaining requirement without hiding the best.
+  if distance >= 250.0 and collected < 10:
+   var missing := 10 - int(collected)
+   result_note += "\nGold: %d %s short" % [missing, "treat" if missing == 1 else "treats"]
+  elif collected >= 10 and distance < 250.0:
+   result_note += "\nGold: %dm short" % (250 - int(distance))
  if mode == "daily":
   var remaining := DAILY_GOAL - int(distance)
   if not title_override.is_empty():

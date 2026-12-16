@@ -3231,13 +3231,13 @@ func update_hud():
     best_line = "Cleared today" + (" - best %dm" % best_m if best_m > 0 else "")
    else:
     best_line = "Goal: reach %dm" % DAILY_GOAL
-  hud.text = "%s  %d pts\n%d m  %d treats  %s\n%s" % [display_mode(mode), int(score), int(distance), collected, timer, best_line]
+  # Keep Chase health alongside the score so the danger row is only about the shadow.
+  var top_line := "%s  %d pts" % [display_mode(mode), int(score)]
+  if mode == "chase": top_line += "  /  %d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"]
+  hud.text = "%s\n%d m  %d treats  %s\n%s" % [top_line, int(distance), collected, timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4):
   var shadow_close: bool = shadow_gap < 6.0 and running
   hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), " - TOO CLOSE!" if shadow_close else ""]
- # W26 cycle 90: chase costs hearts on hits but never showed the count - the
- # story HUD has always named them, chase now does too (display only).
- if mode == "chase": hud.text += "  -  %d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"]
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).
  # W26 cycle 186: the fight is won once the finale starts - stop printing

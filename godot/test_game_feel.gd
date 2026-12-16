@@ -29,6 +29,21 @@ func run():
  assert(absf(g.hurt_edge.anchor_left-0.62)<0.001 and absf(g.hurt_edge.anchor_right-1.0)<0.001,"a right-side hit paints the right band")
  assert(g.hurt_edge_t<0.35 and g.hurt_edge_t>0.0,"the band fades under light quality")
  assert(g.hurt_flash==null,"light quality keeps the full-screen flash gated")
+ # W26 cycle 702: the magnet aura dims out over 0.4s for everyone; it used
+ # to pop out of existence on the expiry frame outside full motion.
+ g.magnet_time=1.0
+ await process_frame
+ assert(g.magnet_ring!=null,"magnet aura ring exists while the magnet is active")
+ await process_frame
+ g.magnet_time=0.0;g.magnet_fade_t=0.2
+ await process_frame
+ assert(g.magnet_ring.visible,"light quality keeps the aura through its fade")
+ var ring_alpha: float = g.magnet_ring.material_override.albedo_color.a
+ assert(ring_alpha<0.54 and ring_alpha>0.05,"the aura dims partway through the fade")
+ g.magnet_fade_t=0.001
+ await process_frame
+ await process_frame
+ assert(not g.magnet_ring.visible and absf(g.magnet_ring.material_override.albedo_color.a-0.55)<0.001,"the aura hides and re-arms after the fade")
  g.queue_free();await process_frame
  # Effects on: hurt triggers burst, shake and a brief hit-stop that restores.
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
@@ -60,6 +75,13 @@ func run():
  await process_frame
  assert(g.hurt_edge.visible and g.hurt_edge.anchor_left<0.001 and absf(g.hurt_edge.anchor_right-0.38)<0.001,"full motion paints the left band on a left-side hit")
  assert(g.hurt_flash.visible,"full motion keeps the full-screen flash")
+ # W26 cycle 702: full motion keeps the same aura fade, with its motion.
+ g.magnet_time=1.0
+ await process_frame
+ await process_frame
+ g.magnet_time=0.0;g.magnet_fade_t=0.2
+ await process_frame
+ assert(g.magnet_ring.visible and g.magnet_ring.material_override.albedo_color.a<0.55,"full motion keeps the aura fade")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

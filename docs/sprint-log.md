@@ -3023,3 +3023,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: no player-facing change. The hourly full regression caught test_story_voice pinning the pre-c699 status strip: it asserted the story intro line at the exact frame where c699 now shows the GO! beat in light mode, and its later level and outro checks needed to step past the beat. The test now pins the new intended behavior: GO! names the start, the intro line follows on its own, and line selection is unchanged for every level and the outro.
 - Verdict: suite repaired, no game code touched. The failing frame was the behavior c699 shipped and evidenced, not a defect.
 - Validation: full native regression 107/107 at 09:20 SGT on Dec 16 (logs /tmp/c701-full), including the repaired test_story_voice.
+
+## Cycle 702 - fade the magnet aura out in reduced motion and light mode (06eb35a)
+- What: when the magnet expired, its cyan aura ring vanished on that exact frame for reduced-motion and light-mode players, while full motion got a 0.4s dim-and-shrink. The fade timer now runs for everyone: outside full motion the ring keeps its steady pose and dims out over the same 0.4s (rotation, pulse and shrink stay gated). The MAGNET FADED text, the pull radius and the timing are unchanged.
+- Verdict: improved. At the identical reduced-motion frame 0.2s after expiry, the aura was gone before and reads as a half-dimmed ring around Mochi after, at both inspected sizes, with the MAGNET FADED line and HUD unchanged. The native feel test pins the mid-fade dim and the re-armed alpha under light quality, and the unchanged full-motion fade.
+- Replay: `godot/tools/w26_c702_magnet_fade_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c702-390x844-before.png), [390x844 after](sprint-shots/c702-390x844-after.png), [844x390 before](sprint-shots/c702-844x390-before.png), [844x390 after](sprint-shots/c702-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 09:20 SGT on Dec 16.

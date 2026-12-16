@@ -3221,3 +3221,21 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   Before: docs/sprint-shots/c725-390x844-before.png docs/sprint-shots/c725-844x390-before.png
   After: docs/sprint-shots/c725-390x844-after.png docs/sprint-shots/c725-844x390-after.png
 - Validation: 8/8 targeted suites pass; last full 107/107 at 13:01 SGT.
+
+### Cycle 726 (Dec 16) - IMPROVED: shield + magnet names both
+- What: with a shield held, the status line pinned "SHIELD READY" and the
+  time-critical magnet countdown never showed in text (only the draining
+  cyan bar). The line now reads "SHIELD + MAGNET 2.4s" while both are up;
+  shield-only and magnet-only lines are unchanged.
+- Two reverted candidates this cycle, per the never-commit-a-non-improvement
+  rule: (1) hiding the magnet aura when the run ends - the ring freezes but
+  the player is out of frame on the results card, so nothing player-visible
+  changed (rendered pair confirmed no difference); (2) a "NEW BEST" line for
+  daily replays past the day's mark - unreachable: the daily run ends at the
+  300m ritual goal and the record updates at that moment.
+- Verdict: improved (probe godot/tools/w26_c726_status_probe.gd: BOTH
+  "SHIELD + MAGNET 2.4s", SHIELD-ONLY "SHIELD READY", MAGNET-ONLY
+  "MAGNET 2.4s"; captures godot/tools/w26_c726_status_capture.gd).
+  Before: docs/sprint-shots/c726-390x844-before.png docs/sprint-shots/c726-844x390-before.png
+  After: docs/sprint-shots/c726-390x844-after.png docs/sprint-shots/c726-844x390-after.png
+- Validation: 8/8 targeted suites pass; last full 107/107 at 13:01 SGT.

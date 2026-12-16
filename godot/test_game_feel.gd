@@ -336,5 +336,17 @@ func run():
  await process_frame
  assert(not g.shield and not shield_ring.visible,"the ring goes when the shield is spent")
  g.queue_free();await process_frame
+ # W26 cycle 726: shield held + magnet running names both on the status
+ # line - the time-critical magnet countdown was masked by SHIELD READY.
+ g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
+ g.options.motion_system=false;g.options.motion=false;g.options.light=false
+ g.rng.seed=104729
+ g.mode="normal";g.pieces=[];g.options.sound=false;g.start_level();g.stop_audio()
+ await process_frame
+ g.shield=true;g.magnet_time=2.4;g.update_hud()
+ assert(g.status_label.text.begins_with("SHIELD + MAGNET"),"shield plus magnet names both")
+ g.magnet_time=0.0;g.update_hud()
+ assert(g.status_label.text=="SHIELD READY","shield alone keeps its line")
+ g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

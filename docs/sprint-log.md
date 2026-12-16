@@ -3650,3 +3650,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Each instruction has its own complete line in both orientations, replacing the mid-sentence wrap. The gathering counter, backing and controls remain in the same places. Capture: `godot/tools/w26_c795_mission_opening_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c795-390x844-before.png), [portrait after](sprint-shots/c795-390x844-after.png), [landscape before](sprint-shots/c795-844x390-before.png), [landscape after](sprint-shots/c795-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites, including Mission launch and the gathering-to-survival transition. Last full native 107/107 at 01:17 SGT.
+
+### Cycle 796 (Dec 17) - explain how to keep the shadow back in Shadow Comet (908fa25)
+- What: the Shadow Comet chapter opens by explicitly linking light pickups to pushing the shadow back and hits to bringing it closer. No gameplay changes.
+- Verdict: improved. Two short lines make the two effects distinct. The story quote, Eclipse Key progress and controls remain readable in both orientations. Capture: `godot/tools/w26_c796_story_chase_opening_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c796-390x844-before.png), [portrait after](sprint-shots/c796-390x844-after.png), [landscape before](sprint-shots/c796-844x390-before.png), [landscape after](sprint-shots/c796-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites including a new Shadow Comet opening assertion and the full campaign simulation. Last full native 107/107 at 01:17 SGT.

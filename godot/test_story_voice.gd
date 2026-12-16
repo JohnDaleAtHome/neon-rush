@@ -39,6 +39,8 @@ func run():
  # Every story level carries its approved storyline intro line.
  for lvl in range(6):
   g.level=lvl;g.pieces=['a','a','a','a','a'] if lvl==5 else [];g.start_level()
+  if lvl==4:
+   assert(g.message.text=="Grab light to push the shadow back.\nHits bring it closer.","story chase explains how light and hits affect the shadow")
   g._process(1./60)
   assert(g.story_line==g.STORY_INTRO_LINES[lvl],'intro line level %d' % lvl)
   g.pickup_feedback_time=0;g.update_hud() # past the c699 GO! beat: this checks line selection, not timing

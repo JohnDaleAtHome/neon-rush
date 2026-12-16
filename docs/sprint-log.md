@@ -3308,3 +3308,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Captures at the same 4.29 height show the ground shadow scale changing from 1.00 to 0.50 and fading with height. Inspected both formats; replay: `godot/tools/w26_c736_crossing_shadow_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c736-390x844-before.png), [portrait after](sprint-shots/c736-390x844-after.png), [landscape before](sprint-shots/c736-844x390-before.png), [landscape after](sprint-shots/c736-844x390-after.png).
 - Validation: 8/8 targeted suites, including crossing ascent and touchdown shadow checks. Last full 107/107 at 14:51 SGT.
+
+### Cycle 737 (Dec 16) - restore locomotion after the crossing card (d254636)
+- What: if a story card cut off a surviving hit, the scripted crossing inherited a reaction timer that never ticked down and the animation could stay in Idle. The crossing now drops the superseded reaction when it starts. No change to crossing movement, hit effects during runs, or the playable Sea exit.
+- Verdict: improved. The probe reached the actual Lantern card 0.12 seconds after a surviving hit and accepted it. At 1.00 seconds into the crossing, before was `Idle` with 0.43 seconds left on the reaction timer; after was `Run` with zero. Replay: `godot/tools/w26_c737_crossing_pose_probe.gd`.
+- Validation: targeted before/after animation-state probe and 8/8 targeted native suites. Last full 107/107 at 14:51 SGT.

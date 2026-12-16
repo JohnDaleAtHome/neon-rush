@@ -91,6 +91,36 @@ func run():
  g.last_hit_kind = "low"
  g.hurt()
  assert("Slide under branches." in g.message.text and "dodge tall ones" not in g.message.text, "chapter 2 retry names its own hazards")
+ g.level = 1
+ g.pieces = g.PIECES.slice(0,1)
+ g.start_level()
+ g.running = true
+ g.guard = 0.0
+ g.hearts = 3
+ g.last_hit_kind = "tall"
+ g.hurt()
+ g.update_hud()
+ assert(g.status_label.text == "TALL BLOCK HIT: -1 HEART (2 LEFT)", "a surviving tall hit names the hazard")
+ g.level = 1
+ g.pieces = g.PIECES.slice(0,1)
+ g.start_level()
+ g.running = true
+ g.guard = 0.0
+ g.hearts = 3
+ g.last_hit_kind = "low"
+ g.hurt()
+ g.update_hud()
+ assert(g.status_label.text == "LOW BLOCK HIT: -1 HEART (2 LEFT)", "a surviving low hit names the hazard")
+ g.level = 1
+ g.pieces = g.PIECES.slice(0,1)
+ g.start_level()
+ g.running = true
+ g.guard = 0.0
+ g.hearts = 3
+ g.last_hit_kind = "beam"
+ g.hurt()
+ g.update_hud()
+ assert(g.status_label.text == "ARCH HIT: -1 HEART (2 LEFT)", "a surviving beam hit names the hazard")
  g.level = 5
  g.pieces = g.PIECES.duplicate()
  g.start_level()

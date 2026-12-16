@@ -3741,3 +3741,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Two complete lines replace a wrapped sentence at the same banner height in both orientations, with the Daily progress line and controls unchanged. Capture: `godot/tools/w26_c810_daily_replay_capture.gd`. The visual check was delayed about nine minutes because the image reader was briefly unavailable; nothing was committed until all four renders were inspected.
 - Evidence: [portrait before](sprint-shots/c810-390x844-before.png), [portrait after](sprint-shots/c810-390x844-after.png), [landscape before](sprint-shots/c810-844x390-before.png), [landscape after](sprint-shots/c810-844x390-after.png). Inspected the composite of all four.
 - Validation: 2/2 focused native suites (stats in play with a new replay assertion, Daily ritual). Last full native 107/107 at 04:08 SGT.
+
+### Cycle 811 (Dec 17) - name the hazard on every surviving hit notice (2f281d9)
+- What: a hit that costs a heart but not the run named only rings and bolts ("RING HIT: -1 HEART (2 LEFT)"). Every other hazard just said "-1 HEART - 2 LEFT". The notice now names tall blocks, low blocks, arches and the bridge too, so players learn what hit them before the next one. Text only.
+- Verdict: improved. "TALL BLOCK HIT: -1 HEART (2 LEFT)" fits the status strip in both orientations and replaces the unnamed text. Capture: `godot/tools/w26_c811_hit_name_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c811-390x844-before.png), [portrait after](sprint-shots/c811-390x844-after.png), [landscape before](sprint-shots/c811-844x390-before.png), [landscape after](sprint-shots/c811-844x390-after.png). Inspected the composite of all four.
+- Validation: 4/4 focused native suites (stats in play with new tall, low and arch assertions, Eclipse rings, Guardian in-flight HUD with its unchanged ring and bolt text, HUD telemetry). Last full native 107/107 at 04:08 SGT; next due by 05:08.

@@ -306,5 +306,19 @@ func run():
   if is_instance_valid(hazard) and hazard.has_meta("action_cue") and hazard.get_meta("action_cue").visible: visible_cues+=1
  assert(visible_cues==0,"no hazard action cue stays visible over the results menu")
  g.queue_free();await process_frame
+ # W26 cycle 723: once the run passes the stored best, the HUD names the
+ # live record instead of the stale pinned one.
+ g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
+ g.options.motion_system=false;g.options.motion=false;g.options.light=false
+ g.rng.seed=104729
+ g.mode="normal";g.pieces=[];g.options.sound=false
+ g.stats["normal"]={"best":1234,"distance":312}
+ g.start_level();g.stop_audio()
+ await process_frame
+ g.update_hud()
+ assert(g.hud.text.contains("Best 1234 - 312m"),"below the best the HUD keeps the stored record")
+ g.score=4129.0;g.distance=839.0;g.update_hud()
+ assert(g.hud.text.contains("NEW BEST: 4129 - 839m"),"past the best the HUD names the live record")
+ g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

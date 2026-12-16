@@ -3175,3 +3175,18 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   results menu (probe still 0 visible cues after death).
 - Validation: test_cue_scale + 8/8 fast suites re-run green; full 107/107
   at 12:58 SGT.
+
+### Cycle 723 (Dec 16) - IMPROVED: HUD names the live record
+- What: the endless HUD pins the stored best ("Best 1234 - 312m") for the
+  whole run, so a run that has already passed it keeps reading the stale old
+  record to the end - the c2134 pop and the c58 results tag cover one-shot
+  moments, but the persistent readout contradicted the live numbers beside
+  it. Once the live score passes the stored best, the line now reads
+  "NEW BEST: 4129 - 839m" and grows with the run. Display only; below the
+  best the line is unchanged, and daily/story/mission HUDs are untouched.
+- Verdict: improved (probe godot/tools/w26_c723_live_best_probe.gd: below
+  best "Best 1234 - 312m", past best "NEW BEST: 4129 - 839m"; captures
+  godot/tools/w26_c723_live_best_capture.gd).
+  Before: docs/sprint-shots/c723-390x844-before.png docs/sprint-shots/c723-844x390-before.png
+  After: docs/sprint-shots/c723-390x844-after.png docs/sprint-shots/c723-844x390-after.png
+- Validation: 8/8 targeted suites pass; last full 107/107 at 13:01 SGT.

@@ -60,7 +60,7 @@ static func mode_hint(mode: String) -> String:
 	match mode:
 		# W26 cycle 166: the chase banner never named the shadow - the mode's
 		# defining threat read as an unexplained HUD number to new players.
-		"chase": return "The shadow closes in - collect light, avoid hits. Slide under blue arches."
+		"chase": return "Grab treats to push the shadow back.\nSlide under overhead arches."
 		"mission": return "Gather six mochi, cross the frost moon, face the guardian."
 		_: return "Jump low blocks, dodge tall blocks. Three treats build a magnet chain."
 

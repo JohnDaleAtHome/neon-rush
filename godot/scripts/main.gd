@@ -3854,6 +3854,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     beat_title = "DAILY REPLAY ENDED"
     result_note = "Clear still counts · New Daily best!" if is_new_best else "Today's clear still counts."
    else:
+    beat_title = "DAILY NOT CLEARED"
     result_note = "%dm short of the ritual goal" % remaining if remaining > 0 else "Ritual not cleared"
  var duration := fmt_playtime(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]

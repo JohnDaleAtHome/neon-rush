@@ -3444,6 +3444,16 @@ func scale_hazard_cue(label: Label3D):
  label.visible = not camera.is_position_behind(label.global_position) and screen_top>=banner_bottom+14.0
 
 func refresh_hazard_cues():
+ # W26 cycle 721: hazard action cues (JUMP / SLIDE / DODGE) are act-now
+ # instructions. The death frame re-runs this refresh after finish_run, and
+ # the results menu keeps the last frame's words hanging over the card -
+ # hide them whenever nobody can act on them. A retry rebuilds hazards and
+ # re-cues them once the run loop refreshes again.
+ if not running:
+  for hazard in entities:
+   if is_instance_valid(hazard) and hazard.has_meta("action_cue"):
+    hazard.get_meta("action_cue").hide()
+  return
  for hazard in entities:
   if is_instance_valid(hazard) and hazard.has_meta("action_cue"):
    var cue: Label3D = hazard.get_meta("action_cue")

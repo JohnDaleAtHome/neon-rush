@@ -148,6 +148,15 @@ func run():
  var run_frames=0
  while g.current_action=="Jump_Land" and run_frames<600: await process_frame; run_frames+=1
  assert(g.current_action=="Run" and g.land_t==0.0,"Run resumes after the landing clip")
+ # W26 cycle 714: a slide entry squashes like takeoff and landing do, then
+ # the scale settles while the Duck clip holds.
+ g.input_action(2)
+ await process_frame
+ assert(g.current_action=="Duck" and g.squash_t>0.0 and g.squash_amp<0.0,"a slide entry squashes")
+ var squash_frames=0
+ while g.squash_t>0.0 and squash_frames<600: await process_frame; squash_frames+=1
+ assert(g.player.scale==Vector3.ONE,"the slide squash settles")
+ g.slide_time=0.0;await process_frame # hand back to Run before the crossing hop
  # W26 cycle 713: the launch-pad crossing hop opens with the takeoff clip
  # and meets the ground with the landing clip, like an ordinary jump.
  g.options.sound=false;g.stop_audio()
@@ -212,6 +221,9 @@ func run():
  pop_frames=0
  while g.entities.any(func(e): return e.get_meta("kind","")=="shot") and pop_frames<600: g.boss_clock=10.0; await process_frame; pop_frames+=1
  assert(g.boss_ring_pop_t==0.0 and g.boss.get_node("EclipseRing").scale.x==1.0,"light quality skips the ring pop")
+ g.input_action(2)
+ await process_frame
+ assert(g.squash_t==0.0 and g.player.scale==Vector3.ONE,"light quality skips the slide squash")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

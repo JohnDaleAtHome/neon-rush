@@ -3086,3 +3086,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c713_crossing_hop_probe.gd` (timeline), `godot/tools/w26_c713_crossing_hop_capture.gd` (shots).
 - Rendered evidence: [390x844 before](sprint-shots/c713-390x844-before.png), [390x844 after](sprint-shots/c713-390x844-after.png), [844x390 before](sprint-shots/c713-844x390-before.png), [844x390 after](sprint-shots/c713-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.
+
+## Cycle 714 - squash into the slide entry (964648c)
+- What: takeoff and landing already had a squash-and-stretch beat (c7), but the slide - the third core verb - dropped into the Duck clip with no weight. A slide entry now squashes briefly (scale_y to 0.90, gentler than the landing's 0.86, then settling over 0.17s) while the Duck clip holds. Feel-gated; light and reduced-motion keep the plain pose. Slide duration, speed and hit rules are unchanged.
+- Verdict: improved. The probe shows scale_y dipping to 0.901 and recovering by 0.17s while Duck holds, and the rendered shots show the squash clearly at the drop-in frame with no layout regression at either size. The native feel test pins the squash, the settle and the light-quality skip.
+- Replay: `godot/tools/w26_c714_slide_squash_probe.gd` (timeline), `godot/tools/w26_c714_slide_squash_capture.gd` (shots).
+- Rendered evidence: [390x844 before](sprint-shots/c714-390x844-before.png), [390x844 after](sprint-shots/c714-390x844-after.png), [844x390 before](sprint-shots/c714-844x390-before.png), [844x390 after](sprint-shots/c714-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.

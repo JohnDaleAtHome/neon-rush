@@ -3830,6 +3830,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # W26 cycle 159: a mission that ends with the Guardian alive still read
  # "RUN COMPLETE" - name the failure as plainly as the success. Display only.
  var beat_title = "RUN COMPLETE"
+ if mode in ["easy", "normal", "hard", "chase"]: beat_title = "%s RUN COMPLETE" % display_mode(mode)
  if mode == "mission": beat_title = "MISSION COMPLETE" if boss_hp <= 0 else "MISSION FAILED"
  if not title_override.is_empty(): beat_title = title_override
  # Name the distance record after the live HUD disappears, without

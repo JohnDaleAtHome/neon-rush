@@ -3409,7 +3409,8 @@ func update_hud():
   progress_label.position.y = base_progress_y
  # Keep objective meters below their captions, not in the status strip.
  var distance_meter: bool = mode == "daily" or (mode in ["easy", "normal", "hard", "chase"] and not pickup_meter and not run_goal)
- var objective_meter: bool = chain_bar.visible and (distance_meter or (mode == "story" and level < 5))
+ var mission_meter: bool = mode == "mission" and mission_phase < 2
+ var objective_meter: bool = chain_bar.visible and (distance_meter or mission_meter or (mode == "story" and level < 5))
  if objective_meter:
   var progress_line_h := progress_label.get_theme_default_font().get_height(progress_label.get_theme_default_font_size())
   # Leave room for the dew label's existing pickup pulse without moving the bar.

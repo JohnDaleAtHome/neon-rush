@@ -3656,7 +3656,7 @@ func begin_unlock():
   MoonDewLight.attach(gate)
   MoonDewLight.update(gate,0.0,reduced_motion())
  if level == 2: blossom_gate.build(gate)
- message.text = ["MOON DEW lights the launch pad. Hop toward the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "TIDE PEARL found. The storm slows. Cross the calm water.", "ECLIPSE KEY opens the palace and weakens the Guardian."][level]
+ message.text = ["The MOON DEW launch pad sends Mochi to the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "TIDE PEARL found. The storm slows. Cross the calm water.", "ECLIPSE KEY opens the palace and weakens the Guardian."][level]
  speed = 7 if level == 3 else 12
  if level == 3:
   # Two existing hazard forms, separate lanes; center stays continuously clear.

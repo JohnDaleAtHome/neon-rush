@@ -3037,3 +3037,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c703_shield_pop_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c703-390x844-before.png), [390x844 after](sprint-shots/c703-390x844-after.png), [844x390 before](sprint-shots/c703-844x390-before.png), [844x390 after](sprint-shots/c703-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 09:20 SGT on Dec 16.
+
+## Cycle 706 - play the HitReact flinch on a surviving hit (b729eb7)
+- What: the model ships a HitReact clip that was never played - a hit cost a heart while Mochi kept running unchanged. A surviving hit now plays the flinch for about half a second in full motion, then Run resumes. The flinch is feel-gated like every other motion cue (reduced motion and light mode keep the text, band and tint cues), a jump or slide takes over cleanly instead of waiting out the lockout, and run-ending hits still hand straight off to the beat screen.
+- Verdict: improved. The probe timeline shows Run -> HitReact within a frame of the hit, holding ~0.55s, then Run resumes at T+0.60. Rendered shots at both sizes show the full-motion hit moment (shake, -1 HEART pop, red chips) with the HUD and story line unchanged; the still pose difference is subtle, so the animation-state probe is the decisive evidence. The native feel test pins the flinch, the resume and the still-gated light mode.
+- Replay: `godot/tools/w26_c706_hitreact_probe.gd` (timeline), `godot/tools/w26_c706_hitreact_capture.gd` (shots).
+- Rendered evidence: [390x844 before](sprint-shots/c706-390x844-before.png), [390x844 after](sprint-shots/c706-390x844-after.png), [844x390 before](sprint-shots/c706-844x390-before.png), [844x390 after](sprint-shots/c706-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 09:20 SGT on Dec 16.

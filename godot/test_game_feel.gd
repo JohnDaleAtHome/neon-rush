@@ -63,6 +63,10 @@ func run():
  await process_frame
  await process_frame
  assert(not g.shield_bubble.visible and g.shield_bubble.scale==Vector3.ONE,"the bubble hides after the save fade")
+ # W26 cycle 706: the flinch is feel-gated - light quality keeps Run.
+ g.hearts=2;g.guard=0;g.hurt()
+ await process_frame
+ assert(g.current_action!="HitReact" and g.react_t==0.0,"light quality skips the HitReact flinch")
  g.queue_free();await process_frame
  # Effects on: hurt triggers burst, shake and a brief hit-stop that restores.
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
@@ -107,6 +111,14 @@ func run():
  g.hurt()
  await process_frame
  assert(g.shield_bubble.visible and g.shield_pop_t>0.0,"full motion keeps the bubble save fade")
+ # W26 cycle 706: a surviving hit plays the shipped HitReact flinch, then
+ # Run resumes once the lockout ends.
+ g.hearts=3;g.guard=0;g.hurt()
+ await process_frame
+ assert(g.current_action=="HitReact" and g.react_t>0.0,"a surviving hit plays the HitReact flinch")
+ assert(g.find_children("FeelBurst","Node3D",true,false).size()>=1,"the hit burst still fires")
+ await create_timer(0.7,true,false,true).timeout
+ assert(g.current_action=="Run" and g.react_t==0.0,"Run resumes after the flinch")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

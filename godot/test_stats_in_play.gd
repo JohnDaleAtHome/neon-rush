@@ -96,7 +96,10 @@ func run():
   g.last_hit_kind = "tall"
   g.hurt()
   assert("Tall block: switch lanes, don't jump." in g.message.text, "%s explains the lane change" % classic_mode)
-  assert(g.action.text == "RETRY RUN", "%s keeps the classic retry" % classic_mode)
+  var expected_retry: String = {"easy": "RETRY CHILL", "normal": "RETRY CLASSIC", "hard": "RETRY RUSH"}[classic_mode]
+  assert(g.action.text == expected_retry, "%s names the selected mode" % classic_mode)
+  g.on_action()
+  assert(g.running and g.mode == classic_mode, "%s retries the same mode" % classic_mode)
 
  # The arch remedy is recognizable without relying on a hazard color.
  for arch_mode in ["normal", "daily"]:

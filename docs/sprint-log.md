@@ -3501,3 +3501,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The same Normal run ties 1,000 points at 249m. The new "Best 1000 - matched!" fits on the record line in both sizes, without shifting the Gold shortfall, breakdown or Retry. Replay with `godot/tools/w26_c770_tied_score_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c770-390x844-before.png), [portrait after](sprint-shots/c770-390x844-after.png), [landscape before](sprint-shots/c770-844x390-before.png), [landscape after](sprint-shots/c770-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites. Stats-in-play verifies a positive tie is acknowledged without a false record and a zero-score first run does not count as a tie. Last full native 107/107 at 20:45 SGT.
+
+### Cycle 771 (Dec 16) - name the selected Classic difficulty in Retry (8893cbb)
+- What: the button reads RETRY CHILL, RETRY CLASSIC or RETRY RUSH, matching the selected mode and the existing convention for Chase, Mission and Daily. The action still starts a fresh run of the same mode.
+- Verdict: improved. The 1,000-point Rush result now makes its destination clear on the primary button itself. Both sizes retain the same card, control placement and full label. Replay with `godot/tools/w26_c771_rush_retry_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c771-390x844-before.png), [portrait after](sprint-shots/c771-390x844-after.png), [landscape before](sprint-shots/c771-844x390-before.png), [landscape after](sprint-shots/c771-844x390-after.png). Inspected all four.
+- Validation: 5/5 focused native suites. The stats-in-play test activates all three buttons and checks the mode resumes correctly. Daily and session proxies still pass. Last full native 107/107 at 20:45 SGT.

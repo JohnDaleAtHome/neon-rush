@@ -1121,7 +1121,9 @@ func hurt(side := 0.0):
   # flash below now fire only when the hit actually costs a heart / ends a
   # run.
   spawn_burst(player.position + Vector3(0, 0.8, 0), Color("6cffb9"), 12, 3.0, 3.4)
-  if feel_allowed(): shield_pop_t = 0.35
+  # W26 cycle 703: the save fade runs for everyone - a one-shot alpha fade,
+  # no motion. The expanding pop scale stays feel-gated below.
+  shield_pop_t = 0.35
   return
  spawn_burst(player.position + Vector3(0, 0.8, 0), Color("ff0028"), 12, 3.0, 3.4)
  if feel_allowed():
@@ -2182,7 +2184,9 @@ func _process(dt):
    shield_bubble.scale = Vector3.ONE
   elif shield_pop_t > 0.0:
    var pk = shield_pop_t / 0.35
-   shield_bubble.scale = Vector3.ONE * (1.45 - 0.45 * pk)
+   # W26 cycle 703: reduced motion and light mode get the same dim-out
+   # without the expanding pop, so a save never vanishes mid-frame.
+   if feel_allowed(): shield_bubble.scale = Vector3.ONE * (1.45 - 0.45 * pk)
    shield_bubble.material_override.albedo_color.a = 0.30 * pk
  if squash_t > 0.0 and feel_allowed():
   squash_t = maxf(0.0, squash_t - dt)

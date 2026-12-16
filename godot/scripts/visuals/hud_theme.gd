@@ -52,7 +52,7 @@ const LEVEL_HINTS := [
 	"Silver Moon: long hops over the crater lips.",
 	"Cinnamon Moon: slide under branches. Help the firefly.",
 	"Storm Moon: jump waves. Slide under lightning arches.",
-	"Gather light. Hits let the shadow closer.",
+	"Grab light to push the shadow back.\nHits bring it closer.",
 	"Five lights open the palace. FIRE when the shield falls.",
 ]
 

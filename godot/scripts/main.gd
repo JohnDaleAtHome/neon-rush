@@ -2398,6 +2398,8 @@ func _process(dt):
    if mission_phase == 0 and mission_cores >= 6:
     mission_phase = 1
     mission_time = 0
+    # The countdown takes over as soon as the gather objective is done.
+    if message.text == NeonHudTheme.mode_hint("mission"): message.text = ""
     apply_world(1)
     apply_music()
     # W26 cycle 32: announce the phase shift - the world palette changes silently otherwise.

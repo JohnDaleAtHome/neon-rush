@@ -1853,13 +1853,18 @@ func _process(dt):
   # ticked up, so the lines contradicted each other mid-count. Tick each
   # part and derive travel from the shown points so it always adds up.
   if beat_countup_parts.size() == 6:
-   var treats_pts := int(round(beat_countup_parts[1] * count_ease))
-   var chain_pts := int(round(beat_countup_parts[2] * count_ease))
-   var jump_pts := int(round(beat_countup_parts[3] * count_ease))
-   var risk_pts := int(round(beat_countup_parts[4] * count_ease))
-   var starlight_pts := int(round(beat_countup_parts[5] * count_ease))
-   var travel_pts := maxi(0, beat_countup_args[1] - treats_pts - chain_pts - jump_pts - risk_pts - starlight_pts)
-   beat_countup_args[6] = format_breakdown_parts([travel_pts, treats_pts, chain_pts, jump_pts, risk_pts, starlight_pts])
+   # Round the cumulative bonus total instead of rounding every source up
+   # independently. That keeps the visible parts inside the headline total.
+   var final_subtotal := 0
+   var shown_subtotal := 0
+   var shown_parts := [0]
+   for i in range(1, beat_countup_parts.size()):
+    final_subtotal += int(beat_countup_parts[i])
+    var next_subtotal := mini(int(beat_countup_args[1]), roundi(final_subtotal * count_ease))
+    shown_parts.append(next_subtotal - shown_subtotal)
+    shown_subtotal = next_subtotal
+   shown_parts[0] = int(beat_countup_args[1]) - shown_subtotal
+   beat_countup_args[6] = format_breakdown_parts(shown_parts)
   var prior_lines := message.get_line_count()
   message.text = beat_countup_title + "\n\n" + format_run_result(beat_countup_args)
   # The zeroed first frame can be shorter than the final breakdown.

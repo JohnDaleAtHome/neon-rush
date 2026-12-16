@@ -4,7 +4,7 @@ extends TextureRect
 func _init():
  mouse_filter=Control.MOUSE_FILTER_IGNORE
  expand_mode=TextureRect.EXPAND_IGNORE_SIZE
- stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
  var image=Image.new()
  if image.load_webp_from_buffer(Marshalls.base64_to_raw(ART_DATA))!=OK:
   push_error("Opening illustration could not decode")

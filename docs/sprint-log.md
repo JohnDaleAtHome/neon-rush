@@ -3395,3 +3395,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At the same 14.0m gap, the 90-logical-pixel fill stays the same but is now clearly attached to SHADOW GAP in both layouts. The gold completion cue remains. Replay: `godot/tools/w26_c752_shadow_meter_capture.gd`.
 - Evidence: [320x568 before](sprint-shots/c752-320x568-before.png), [320x568 after](sprint-shots/c752-320x568-after.png), [844x390 before](sprint-shots/c752-844x390-before.png), [844x390 after](sprint-shots/c752-844x390-after.png). Inspected all four.
 - Validation: 12/12 targeted suites. Tested the shadow fill, position, and temporary magnet override; normal goal completion remains unchanged. Last full 107/107 at 17:53 SGT.
+
+### Cycle 753 (Dec 16) - keep chosen accents on repeat gold clears (ba6f16b)
+- What: enable gold accents on the first unlock as before. Once unlocked, repeat goal clears leave the player's accents setting alone and announce GOLD EARNED rather than announcing another unlock. The qualification and celebration are unchanged.
+- Verdict: improved. The same 251m / 10-treat repeat completion used to enable gold and display another unlock. Now the goal still completes, the banner says GOLD EARNED, and the staged off setting stays off, preserving Mochi's chosen accent. Replay: `godot/tools/w26_c753_repeat_gold_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c753-390x844-before.png), [portrait after](sprint-shots/c753-390x844-after.png), [landscape before](sprint-shots/c753-844x390-before.png), [landscape after](sprint-shots/c753-844x390-after.png). Inspected all four.
+- Validation: 13/13 targeted suites, then reran the two goal/material tests on the final banner wording (2/2). The goal test checks first unlock, repeat goal, and the persisted off setting. Last full 107/107 at 17:53 SGT.

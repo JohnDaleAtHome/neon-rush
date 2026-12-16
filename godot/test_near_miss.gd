@@ -39,5 +39,17 @@ func run():
  g.distance = 250
  g._process(0.01)
  assert(g.run_goal and g.progress_label.text == "GOAL COMPLETE")
+ assert(g.gold_unlocked and g.options.gold and g.message.text.begins_with("GOLD ACCENTS UNLOCKED"))
+ # An earned cosmetic stays unlocked but off when the player has turned it off.
+ g.options.gold = false
+ g.save_options()
+ g.start_level()
+ g.distance = 250.0
+ g.collected = 10
+ g._process(0.01)
+ assert(g.run_goal and g.gold_unlocked and not g.options.gold)
+ assert(g.message.text.begins_with("GOLD EARNED"))
+ var stored: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("user://options.json"))
+ assert(stored.gold_unlocked and not stored.gold)
  print("PASS close dodge only, once-per-hazard near miss, score breakdown and visible run goal")
  quit()

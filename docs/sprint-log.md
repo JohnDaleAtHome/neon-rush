@@ -3417,3 +3417,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 ### Cycle 756 (Dec 16) - hourly full native regression
 - At 18:52 SGT, 107/107 native suites passed on `e7b7cab` through cycle 755. Four foreground batches: 20/20, 26/26, 31/31 and 30/30. Logs in /tmp/c756-full; suite log filenames checked against the current root suite inventory.
 - Regression only; no [improve] counted. Dec 16 remains at 93 validated changes.
+
+### Cycle 757 (Dec 16) - fit portrait result buttons inside the screen (58678e0)
+- What: constrain the portrait button column even when a mode record label needs more space. The closed picker shortens overflow with an ellipsis and keeps its arrow. The full saved label, result text and landscape sizing are unchanged.
+- Verdict: improved. At 390x844 every button border and the picker arrow are visible where the right edges were cut off. At 844x390 the matching replay retains its full picker label and button layout. Both show the same 1,000 points and five-day streak. Replay: `godot/tools/w26_c754_daily_replay_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c756-390x844-before.png), [portrait after](sprint-shots/c756-390x844-after.png), [landscape before](sprint-shots/c756-844x390-before.png), [landscape after](sprint-shots/c756-844x390-after.png). Inspected all four.
+- Validation: 8/8 focused suites covering portrait, compact and encounter layout, the Daily, pause, settings, story and systems. Last full 107/107 in cycle 756 before this layout change.

@@ -3668,3 +3668,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Two complete lines replace an awkward mid-phrase wrap in both orientations, with the dew counter and controls unchanged. Capture: `godot/tools/w26_c798_story_dew_opening_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c798-390x844-before.png), [portrait after](sprint-shots/c798-390x844-after.png), [landscape before](sprint-shots/c798-844x390-before.png), [landscape after](sprint-shots/c798-844x390-after.png). Inspected all four.
 - Validation: full native 107/107 at 02:17 SGT (20 + 26 + 31 + 30), including a new first-chapter hint assertion.
+
+### Cycle 799 (Dec 17) - teach lane changes for tall blocks in Silver Dunes (c1cc93a)
+- What: the Silver Dunes hint now also says to switch lanes around tall blocks, which this chapter spawns but never explained. No gameplay changes.
+- Verdict: improved. A second complete line fits in both orientations with the path meter and controls unchanged. Capture: `godot/tools/w26_c799_story_silver_opening_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c799-390x844-before.png), [portrait after](sprint-shots/c799-390x844-after.png), [landscape before](sprint-shots/c799-844x390-before.png), [landscape after](sprint-shots/c799-844x390-after.png). Inspected all four.
+- Validation: 3/3 focused native suites with a new Silver Dunes hint assertion. Last full native 107/107 at 02:17 SGT.

@@ -1857,7 +1857,11 @@ func _process(dt):
    var starlight_pts := int(round(beat_countup_parts[5] * count_ease))
    var travel_pts := maxi(0, beat_countup_args[1] - treats_pts - chain_pts - jump_pts - risk_pts - starlight_pts)
    beat_countup_args[6] = format_breakdown_parts([travel_pts, treats_pts, chain_pts, jump_pts, risk_pts, starlight_pts])
+  var prior_lines := message.get_line_count()
   message.text = beat_countup_title + "\n\n" + format_run_result(beat_countup_args)
+  # The zeroed first frame can be shorter than the final breakdown.
+  # Keep the backing and Retry button clear of newly visible bonus lines.
+  if message.get_line_count() != prior_lines: adapt_layout()
   if count_frac >= 1.0:
    beat_countup_target = -1
    # W26 cycle 724: the count-up lands silently. Close it with a single

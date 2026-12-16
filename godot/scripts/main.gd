@@ -1855,7 +1855,7 @@ func _process(dt):
   beat_countup_args[3] = int(round(beat_countup_treats_target * count_ease))
   # W26 cycle 720: the run time sat at its final value while the other
   # numbers ticked up - tick it with the same ease so the row climbs together.
-  beat_countup_args[4] = fmt_playtime(int(round(beat_countup_time_target * count_ease)))
+  beat_countup_args[4] = format_hud_elapsed(int(round(beat_countup_time_target * count_ease)))
   # W26 cycle 719: the breakdown sat at its final values while the points
   # ticked up, so the lines contradicted each other mid-count. Tick each
   # part and derive travel from the shown points so it always adds up.
@@ -3897,7 +3897,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     beat_title = "DAILY NOT CLEARED"
     result_note = "%dm short of the ritual goal" % remaining if remaining > 0 else "Ritual not cleared"
     if is_new_best: result_note += "\nNew Daily best score!"
- var duration := fmt_playtime(int(elapsed))
+ var duration := format_hud_elapsed(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat
  # screen (set up after show_beat, which cancels any older count).
@@ -3905,7 +3905,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  if count_up:
   # The first paint must match the start of the count, not mix zero
   # points with the final distance, time and score breakdown.
-  beat_args = [reason, 0, 0, 0, fmt_playtime(0), result_note, format_breakdown_parts([0, 0, 0, 0, 0, 0])]
+  beat_args = [reason, 0, 0, 0, format_hud_elapsed(0), result_note, format_breakdown_parts([0, 0, 0, 0, 0, 0])]
  # W26 cycle 160: the results retry button names its mode, matching RETRY
  # CHECKPOINT / RETRY DAILY - mission and chase no longer read as a generic run.
  var retry_label := "RETRY %s" % display_mode(mode) if mode in ["easy", "normal", "hard", "mission", "chase"] else "RETRY RUN"

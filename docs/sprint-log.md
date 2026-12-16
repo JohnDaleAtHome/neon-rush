@@ -3093,3 +3093,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c714_slide_squash_probe.gd` (timeline), `godot/tools/w26_c714_slide_squash_capture.gd` (shots).
 - Rendered evidence: [390x844 before](sprint-shots/c714-390x844-before.png), [390x844 after](sprint-shots/c714-390x844-after.png), [844x390 before](sprint-shots/c714-844x390-before.png), [844x390 after](sprint-shots/c714-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.
+
+## Cycle 715 - spring back out of the slide release (2f98733)
+- What: the slide entry got a squash beat (c714), but the release handed the Duck clip back to Run with no spring. The release now stretches briefly (scale_y to 1.08, then settling over 0.17s) as Run resumes - the down-up pair matches the takeoff-stretch / landing-squash language. Feel-gated; light and reduced-motion keep the plain handoff. Slide duration, speed and hit rules are unchanged.
+- Verdict: improved. The probe shows the full verb: Duck with the entry squash, then Run with scale_y rising to 1.079 at the release and settling by 0.17s. Rendered shots show the stretch clearly at the release frame with no layout regression at either size. The native feel test pins the entry squash, the release stretch, the settle and both light-quality skips.
+- Replay: `godot/tools/w26_c715_slide_release_probe.gd` (timeline), `godot/tools/w26_c715_slide_release_capture.gd` (shots).
+- Rendered evidence: [390x844 before](sprint-shots/c715-390x844-before.png), [390x844 after](sprint-shots/c715-390x844-after.png), [844x390 before](sprint-shots/c715-844x390-before.png), [844x390 after](sprint-shots/c715-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.

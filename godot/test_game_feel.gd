@@ -156,7 +156,14 @@ func run():
  var squash_frames=0
  while g.squash_t>0.0 and squash_frames<600: await process_frame; squash_frames+=1
  assert(g.player.scale==Vector3.ONE,"the slide squash settles")
- g.slide_time=0.0;await process_frame # hand back to Run before the crossing hop
+ # W26 cycle 715: the release springs back with a small stretch, then
+ # settles into Run.
+ var release_frames=0
+ while g.slide_time>0.0 and release_frames<900: await process_frame; release_frames+=1
+ assert(g.squash_t>0.0 and g.squash_amp>0.0,"the slide release stretches")
+ release_frames=0
+ while g.squash_t>0.0 and release_frames<600: await process_frame; release_frames+=1
+ assert(g.player.scale==Vector3.ONE and g.current_action=="Run","the slide release settles into Run")
  # W26 cycle 713: the launch-pad crossing hop opens with the takeoff clip
  # and meets the ground with the landing clip, like an ordinary jump.
  g.options.sound=false;g.stop_audio()
@@ -224,6 +231,9 @@ func run():
  g.input_action(2)
  await process_frame
  assert(g.squash_t==0.0 and g.player.scale==Vector3.ONE,"light quality skips the slide squash")
+ var light_slide_frames=0
+ while g.slide_time>0.0 and light_slide_frames<900: await process_frame; light_slide_frames+=1
+ assert(g.squash_t==0.0 and g.player.scale==Vector3.ONE,"light quality skips the slide release")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

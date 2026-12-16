@@ -3951,11 +3951,11 @@ func score_breakdown_parts() -> Array:
 func format_breakdown_parts(parts: Array) -> String:
  var base := "Distance: %d pts · Treats: %d pts" % [parts[0], parts[1]]
  var bonuses := PackedStringArray()
- if parts[2] > 0: bonuses.append("%d chain" % parts[2])
- if parts[3] > 0: bonuses.append("%d jump" % parts[3])
- if parts[4] > 0: bonuses.append("%d near miss" % parts[4])
- if parts[5] > 0: bonuses.append("%d starlight" % parts[5])
- return base if bonuses.is_empty() else base + "\n" + " + ".join(bonuses)
+ if parts[2] > 0: bonuses.append("+%d chain" % parts[2])
+ if parts[3] > 0: bonuses.append("+%d jump" % parts[3])
+ if parts[4] > 0: bonuses.append("+%d near miss" % parts[4])
+ if parts[5] > 0: bonuses.append("+%d starlight" % parts[5])
+ return base if bonuses.is_empty() else base + "\n" + " · ".join(bonuses)
 
 func score_breakdown() -> String:
  # W26 cycle 693: starlight catches were tallied on the mission results

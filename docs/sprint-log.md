@@ -3322,3 +3322,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Cycle 739 (Dec 16) - hourly validation
 - Fresh full native regression on `811f0f1` (through c738): 107/107 passed at 15:52 SGT in four batches (20, 26, 31, 30). No [improve] commit for the validation wake.
+
+### Cycle 740 (Dec 16) - describe the automatic Meadow hop (8062d79)
+- What: the Meadow crossing told players to "Hop toward the Silver Moon" during the automatic hop, when Jump was unavailable. The hint now says the Moon Dew launch pad sends Mochi to the Silver Moon. No change to timing, controls, or other crossings.
+- Verdict: improved. The same crossing frame reads as narration instead of an instruction. Inspected the matched compact landscape and portrait renders and checked the text fits at 320px. Replay: `godot/tools/w26_c738_crossing_controls_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c738-390x844-after.png), [portrait after](sprint-shots/c740-390x844-after.png), [landscape before](sprint-shots/c738-844x390-after.png), [landscape after](sprint-shots/c740-844x390-after.png), [320px check](sprint-shots/c740-320x568-after.png).
+- Validation: 9/9 targeted native suites including the bridge payoff hint; last full 107/107 at 15:52 SGT.

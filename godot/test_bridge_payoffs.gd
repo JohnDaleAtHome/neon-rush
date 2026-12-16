@@ -31,6 +31,7 @@ func run():
  # Other levels carry no blossom gate.
  g.level=0;g.pieces=[];g.start_level();g.begin_unlock()
  assert(g.gate.get_node_or_null('BlossomGate')==null,'no blossom gate outside the grove')
+ assert("launch pad sends Mochi" in g.message.text,"the automatic hop is described rather than framed as a control")
  # L3: the tide pearl calms the storm - crossing slows and storm hazards calm.
  g.level=3;g.pieces=['a','a','a'];g.start_level();g.begin_unlock()
  assert(g.speed==7,'calm crossing speed')

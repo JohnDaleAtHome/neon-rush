@@ -3723,3 +3723,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The card gains one line and the backing, Retry button and menu move down with it in both orientations, with no overlap. Capture: `godot/tools/w26_c807_chase_result_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c807-390x844-before.png), [portrait after](sprint-shots/c807-390x844-after.png), [landscape before](sprint-shots/c807-844x390-before.png), [landscape after](sprint-shots/c807-844x390-after.png). Inspected all four.
 - Validation: 2/2 focused native suites (stats in play with a Chase hazard assertion and the unchanged history outcome check, campaign). Last full native 107/107 at 03:09 SGT; the next is due by 04:09.
+
+### Cycle 808 (Dec 17) - name low blocks in the Mission Frost Moon failure advice (466dbf1)
+- What: the Frost Moon spawns arches and low blocks, but the failure card and its summary named only arches. Both now include jumping low blocks. Text only; the opening banner from cycle 802 already said both.
+- Verdict: improved. The card matches the hazards and the banner. In portrait the last word wraps to its own line, which is a cosmetic orphan, but the card, Retry and menu stay aligned; landscape stays on one line. Capture: `godot/tools/w26_c808_frost_fail_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c808-390x844-before.png), [portrait after](sprint-shots/c808-390x844-after.png), [landscape before](sprint-shots/c808-844x390-before.png), [landscape after](sprint-shots/c808-844x390-after.png). Inspected all four.
+- Validation: full native 107/107 at 04:09 SGT (20 + 26 + 31 + 30), including the updated Mission failure assertion in stats in play.

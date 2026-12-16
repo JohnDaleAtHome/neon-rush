@@ -3756,3 +3756,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The sentence sits in its own line in the track section at 390x844 and 844x390, the popup still scrolls to its Close button and nothing is clipped. Capture: `godot/tools/w26_c812_help_track_capture.gd` (scrolled to the end of the popup).
 - Evidence: [portrait before](sprint-shots/c812-390x844-before.png), [portrait after](sprint-shots/c812-390x844-after.png), [landscape before](sprint-shots/c812-844x390-before.png), [landscape after](sprint-shots/c812-844x390-after.png). Inspected the composite of all four. The first capture run did not scroll the popup, so it was re-run and the first renders were discarded.
 - Validation: native How to Play suite (all section, key, fit and focus checks) passes. Last full native 107/107 at 05:08 SGT.
+
+### Cycle 813 (Dec 17) - announce the last mochi in Mission (0242046)
+- What: collecting the fifth of six mochi now shows "ONE MORE MOCHI!" in the status strip for 1.6 seconds, the same kind of nudge Classic gives for the third treat of a chain. It is text only, so it also reaches reduced-motion players. It does not replace the treat-shower notice. No counts or phase timing change.
+- Verdict: improved. The strip reads "ONE MORE MOCHI!" in place of a stale "GO!" in both orientations, with the counter, meter and backing unchanged. Capture: `godot/tools/w26_c813_last_mochi_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c813-390x844-before.png), [portrait after](sprint-shots/c813-390x844-after.png), [landscape before](sprint-shots/c813-844x390-before.png), [landscape after](sprint-shots/c813-844x390-after.png). Inspected the composite of all four.
+- Validation: 3/3 focused native suites (systems with a new fifth-mochi assertion, HUD telemetry, game feel). Last full native 107/107 at 05:08 SGT.

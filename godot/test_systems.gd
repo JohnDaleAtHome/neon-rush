@@ -45,6 +45,14 @@ func run():
  assert(g.message.text == NeonHudTheme.mode_hint("mission"), "Mission intro names the objectives at launch")
  assert("Collect six mochi to reach the Frost Moon." in g.message.text and "Stay alive until the guardian wakes." in g.message.text, "Mission explains how to reach each phase")
  g.mission_cores = 4
+ var fifth = g.box(Vector3.ONE,Vector3(0,1,0),Color.WHITE)
+ fifth.set_meta("kind","orb")
+ g.entities.append(fifth)
+ g._process(0.01)
+ assert(g.mission_cores == 5 and g.pickup_feedback == "ONE MORE MOCHI!", "the fifth mochi names the last one")
+ g.pickup_feedback = ""
+ g.pickup_feedback_time = 0.0
+ g.mission_cores = 4
  g.update_hud()
  assert(g.progress_label.text == "GATHER MOCHI: 4 / 6" and is_equal_approx(g.chain_bar.size.x, 120.0))
  assert(g.chain_bar.position.y > g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()), "gathering meter is under its caption")

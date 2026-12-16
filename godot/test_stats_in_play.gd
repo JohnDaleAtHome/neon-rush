@@ -65,6 +65,12 @@ func run():
  assert(g.message.text.begins_with("DAILY NOT CLEARED"), "a first Daily crash cannot read as a clear")
  assert(g.action.text == "RETRY DAILY", "an unfinished ritual offers retry")
  g.start_level()
+ g.guard = 0.0
+ g.distance = 280.2
+ g.last_hit_kind = "tall"
+ g.hurt()
+ assert("Tall block: switch lanes, don't jump." in g.message.text, "Daily explains how to dodge an unjumpable block")
+ g.start_level()
  g.stats["daily_last_date"] = g.daily_date()
  g.distance = 300.2
  g.finish_run("A new seeded run arrives tomorrow", "DAILY RITUAL CLEARED")

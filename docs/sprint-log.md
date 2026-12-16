@@ -3453,3 +3453,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. A low-block hit at 283m no longer announces RUN COMPLETE when nothing was cleared. Both sizes keep the 17m shortfall and Retry Daily visible, with the same score and no clear credited. Replay: `godot/tools/w26_c762_daily_retry_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c762-390x844-before.png), [portrait after](sprint-shots/c762-390x844-after.png), [landscape before](sprint-shots/c762-844x390-before.png), [landscape after](sprint-shots/c762-844x390-after.png). Inspected all four.
 - Validation: 5/5 focused suites including Daily date, result and retry checks. Last full 107/107 at 18:52 SGT.
+
+### Cycle 763 (Dec 16) - teach the lane-change response to tall blocks (41a00dc)
+- What: on a Daily run ended by a tall block, replace "Dodge tall blocks" with "Tall block: switch lanes, don't jump." No changes to collision, score, other hazards or advice in other modes.
+- Verdict: improved. The tip now identifies the action to try and the one that cannot work. Both sizes show the same 283m outcome and 17m shortfall; the specific tip fits on the original line above the result and Retry. Replay: `godot/tools/w26_c763_daily_tall_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c763-390x844-before.png), [portrait after](sprint-shots/c763-390x844-after.png), [landscape before](sprint-shots/c763-844x390-before.png), [landscape after](sprint-shots/c763-844x390-after.png). Inspected all four.
+- Validation: full native 107/107 at 19:54 SGT (batches 20/20, 26/26, 31/31, 30/30; checked the lists against the current suite inventory). The stats-in-play test drives a tall-block hit and asserts the specific tip. This is the 100th validated improvement on Dec 16.

@@ -1837,7 +1837,12 @@ func _process(dt):
    var travel_pts := maxi(0, beat_countup_args[1] - treats_pts - chain_pts - jump_pts - risk_pts - starlight_pts)
    beat_countup_args[6] = format_breakdown_parts([travel_pts, treats_pts, chain_pts, jump_pts, risk_pts, starlight_pts])
   message.text = beat_countup_title + "\n\n" + format_run_result(beat_countup_args)
-  if count_frac >= 1.0: beat_countup_target = -1
+  if count_frac >= 1.0:
+   beat_countup_target = -1
+   # W26 cycle 724: the count-up lands silently. Close it with a single
+   # soft settle note - the same star family that pays off the milestones,
+   # quieter than the pickup cues so it reads as a period, not a reward.
+   sound("star", 1.5, -20.0)
  if not running or paused: return
  elapsed += dt
  if story_line_time > 0: story_line_time -= dt

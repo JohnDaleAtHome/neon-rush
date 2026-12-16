@@ -155,6 +155,19 @@ func run():
    assert("NEW BEST" not in g.message.text)
    assert(("matched!" in g.message.text) == (near_case[0] > 0))
 
+ # Mission result advice stays tied to the failed phase without changing its saved outcome.
+ for retry in [[0, "low", "Gathering mochi: jump low blocks.", "gathering mochi"], [1, "beam", "Frost crossing: slide under arches.", "crossing the frost moon"], [2, "bolt", "Guardian: dodge bolts. Fire on green.", "facing the guardian"], [2, "ring", "Eclipse ring: jump as it reaches you.", "An eclipse ring ended the mission"]]:
+  g.mode = "mission"
+  g.start_level()
+  g.mission_phase = retry[0]
+  g.last_hit_kind = retry[1]
+  g.hearts = 1
+  g.guard = 0.0
+  g.hurt()
+  assert(g.message.text.begins_with("MISSION FAILED") and retry[2] in g.message.text)
+  assert(g.action.text == "RETRY MISSION" and retry[3] in g.history[0].outcome)
+ g.mode = "easy"
+
  # The deepest compact result leaves the stats button fully on screen.
  root.content_scale_size = Vector2i.ZERO
  root.size = Vector2i(1082, 500)

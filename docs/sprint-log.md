@@ -3548,3 +3548,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The 1,070-point, seven-starlight example fits on one summary line. In portrait, the starlight bonus no longer runs under Retry. In landscape the Stats button bottom ends at 490 instead of 512 in a 500-unit logical viewport. Capture: `godot/tools/w26_c778_mission_summary_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c778-390x844-before.png), [portrait after](sprint-shots/c778-390x844-after.png), [landscape before](sprint-shots/c778-844x390-before.png), [landscape after](sprint-shots/c778-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused suites, including the full Mission combat-to-finale flow and unchanged stored outcome in Pearl Key. Last full native 107/107 at 22:16 SGT.
+
+### Cycle 779 (Dec 16) - fit the Mission retry advice on one line (c2511ac)
+- What: remove the repeated failure description beneath MISSION FAILED. Keep phase-specific advice for the mochi field, frost crossing and Guardian, and keep the separate eclipse-ring jump cue. Stored outcomes, completion and scoring are unchanged.
+- Verdict: improved. The staged 1,000-point eclipse-ring result now puts the timed jump advice on one line instead of two. Portrait gains space above Retry; in landscape the Stats button ends at 483 rather than 490 of 500 logical units, and the standard button gaps fit. Capture: `godot/tools/w26_c779_mission_retry_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c779-390x844-before.png), [portrait after](sprint-shots/c779-390x844-after.png), [landscape before](sprint-shots/c779-844x390-before.png), [landscape after](sprint-shots/c779-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites. Stats-in-play drives a fatal hit for each of the three phases and the eclipse ring, and checks Retry and the preserved outcome. Last full native 107/107 at 22:16 SGT.

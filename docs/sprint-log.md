@@ -3136,3 +3136,18 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   Before: docs/sprint-shots/c719-390x844-before.png docs/sprint-shots/c719-844x390-before.png
   After: docs/sprint-shots/c719-390x844-after.png docs/sprint-shots/c719-844x390-after.png
 - Validation: 8/8 targeted suites pass; last full 107/107 at 12:11 SGT.
+
+### Cycle 720 (Dec 16) - IMPROVED: run time ticks with the count-up
+- What: c84/c98/c719 tick the results points, distance, treats and breakdown
+  up with an ease, but the run time stayed at its final value, so mid-count
+  the row read "178 points / 135m / 2 treats / 47s" - three climbing numbers
+  next to a finished one on every full-motion results screen. The time now
+  ticks with the same eased value through fmt_playtime; settled state
+  unchanged.
+- Verdict: improved (mid-count "178 points / 135m / 2 treats / 35s" where
+  35s matches the eased expectation, settled "47s"; probe
+  godot/tools/w26_c720_time_tick_probe.gd, captures
+  godot/tools/w26_c720_time_tick_capture.gd).
+  Before: docs/sprint-shots/c720-390x844-before.png docs/sprint-shots/c720-844x390-before.png
+  After: docs/sprint-shots/c720-390x844-after.png docs/sprint-shots/c720-844x390-after.png
+- Validation: 8/8 targeted suites pass; last full 107/107 at 12:11 SGT.

@@ -271,8 +271,15 @@ func run():
  g.mode="normal";g.pieces=[];g.options.sound=false;g.start_level();g.stop_audio()
  await process_frame
  g.score=237;g.distance=180;g.collected=2;g.chain_bonus=20;g.jump_bonus=15;g.risk_bonus=10
+ g.elapsed=47.0
  g.hearts=1;g.guard=0.0;g.hurt()
  for i in range(30): await process_frame
+ # W26 cycle 720: the run time ticks with the same ease as the other
+ # numbers during the count-up instead of sitting at its final value.
+ var tick_f: float = clampf(g.beat_countup_t, 0.0, 1.0)
+ var tick_e: float = 1.0 - (1.0 - tick_f) * (1.0 - tick_f)
+ var expected_time: String = g.fmt_playtime(int(round(47 * tick_e)))
+ assert(g.message.text.split("\n")[3].ends_with("/ " + expected_time), "the run time ticks with the count-up")
  var mid_lines: PackedStringArray = g.message.text.split("\n")
  var shown_pts: int = int(mid_lines[3].split(" ")[0])
  var parts_sum := 0
@@ -283,6 +290,7 @@ func run():
  var cu_frames=0
  while g.beat_countup_target>=0 and cu_frames<3000: await process_frame; cu_frames+=1
  assert(g.message.text.contains(g.score_breakdown()),"the settled breakdown matches")
+ assert(g.message.text.contains("/ 47s"),"the settled run time is the final value")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

@@ -6,7 +6,13 @@ func _init():call_deferred('run')
 func run():
  var g=load('res://scenes/main.tscn').instantiate();root.add_child(g);await process_frame;g.set_process(false)
  # L1: lantern footprints are authored paw prints along the walk path.
- g.mode='story';g.level=1;g.pieces=['a'];g.start_level();g.begin_unlock()
+ g.options.buttons=true
+ g.mode='story';g.level=1;g.pieces=['a'];g.start_level()
+ assert(g.controls.visible,'ordinary story movement buttons are available')
+ g.begin_unlock()
+ assert(not g.controls.visible and g.pause_button.visible,'scripted crossing hides inert buttons but can still pause')
+ g.toggle_pause();g.toggle_pause()
+ assert(not g.controls.visible,'resuming does not restore inert buttons')
  assert(g.footprints.size()==14,'fourteen footprints')
  var f0=g.footprints[0]
  assert(f0.get_node_or_null('Pad')!=null and f0.get_node_or_null('Toe0')!=null and f0.get_node_or_null('Toe1')!=null and f0.get_node_or_null('Toe2')!=null,'paw print pad and toes')
@@ -29,6 +35,7 @@ func run():
  g.level=3;g.pieces=['a','a','a'];g.start_level();g.begin_unlock()
  assert(g.speed==7,'calm crossing speed')
  assert(g.playable_sea_exit(),'playable sea exit kept')
+ assert(g.controls.visible,'the playable Sea exit keeps movement buttons')
  var calmed=0
  for hazard in g.entities:
   if hazard.get_meta('kind') in ['low','beam']:

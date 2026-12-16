@@ -4480,7 +4480,11 @@ func show_story_encounter(which: int):
 func layout_encounter(size: Vector2):
  if story_props.is_empty(): return
  if level==4:load("res://scripts/visuals/shadow_offer.gd").arrange(story_props[0],size)
- var center = camera.project_position(Vector2(size.x/2,size.y*0.50),8.0)
+ # W26 cycle 826: on wide screens the beat panel hid the firefly/turtle
+ # vignette and its 3D caption - frame them above the panel, the same idea
+ # as the Shadow Comet's landscape arrangement below.
+ var center_y := size.y * (0.37 if level == 2 else 0.30) if level in [2,3] and size.x / size.y > 1.4 else size.y * 0.50
+ var center = camera.project_position(Vector2(size.x/2,center_y),8.0)
  var origin = Vector3(0,1,-3 if level == 4 else -2)
  var offset = center-origin
  # Store original positions so resize never accumulates translation.

@@ -3630,6 +3630,9 @@ func begin_unlock():
  running = true
  unlock = true
  unlock_time = 0
+ # The beat card already replaced the hit reaction with Idle. Scripted
+ # crossings bypass the timer that would let locomotion take over.
+ if not playable_sea_exit(): react_t = 0.0
  if mode == "story": story_line = STORY_OUTRO_LINES[level]; story_line_time = 5.0
  # W26 cycle 44: golden burst + chime as the player accepts the level-complete
  # choice and the crossing begins (a burst behind the beat dimmer never read).

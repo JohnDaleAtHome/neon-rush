@@ -3750,3 +3750,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Hourly regression (Dec 17, 05:09 SGT)
 - Full native 107/107 at 05:09 SGT (20 + 26 + 31 + 30) on `300d798`, covering cycles 809 to 811. No improvement this wake: the shield-save and shield-ready notices were considered for hazard names, but several suites and probes assert their exact text, so the change was dropped rather than forced. Dec 17 count stays at 25, ahead of the 21 expected by 05:09.
+
+### Cycle 812 (Dec 17) - explain the hit notices in How to Play (8239d52)
+- What: cycle 811 made surviving-hit notices name the hazard ("TALL BLOCK HIT: -1 HEART (2 LEFT)"). READ THE TRACK now says so: "A hit notice names what hit you." Help text only.
+- Verdict: improved. The sentence sits in its own line in the track section at 390x844 and 844x390, the popup still scrolls to its Close button and nothing is clipped. Capture: `godot/tools/w26_c812_help_track_capture.gd` (scrolled to the end of the popup).
+- Evidence: [portrait before](sprint-shots/c812-390x844-before.png), [portrait after](sprint-shots/c812-390x844-after.png), [landscape before](sprint-shots/c812-844x390-before.png), [landscape after](sprint-shots/c812-844x390-after.png). Inspected the composite of all four. The first capture run did not scroll the popup, so it was re-run and the first renders were discarded.
+- Validation: native How to Play suite (all section, key, fit and focus checks) passes. Last full native 107/107 at 05:08 SGT.

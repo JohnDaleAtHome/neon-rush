@@ -157,7 +157,7 @@ func run():
   sweep(g);g._process(1.0/60)
   if not g.running: break
  assert(not g.running and g.hearts==0 and g.last_hit_kind=="ring" and g.action.text=="RETRY MISSION")
- assert("Jump as the shadow bar reaches you." in g.message.text)
+ assert("Eclipse ring: jump as it reaches you." in g.message.text)
  g.stop_audio();g.queue_free();await process_frame
  print("ECLIPSE_RINGS_TEST_PASS cadence/telegraph/pause/launch/art/jumpclear/all-lane-hit/open-cancel/rearm/Mission SYNTHETIC")
  quit()

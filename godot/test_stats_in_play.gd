@@ -226,6 +226,27 @@ func run():
  assert(g.panel.position.y > 365, "a wrapped portrait result moves Retry out of the way")
  assert(g.story_back.get_global_rect().end.y <= g.action.get_global_rect().position.y - 8.0)
  assert(g.stats_button.get_global_rect().end.y < root.get_visible_rect().size.y)
+ root.size = Vector2i(1082, 500)
+ await process_frame
+ g.mode = "mission"
+ g.start_level()
+ g.score = 1070.0
+ g.distance = 315.0
+ g.elapsed = 74.0
+ g.collected = 6
+ g.chain_bonus = 25
+ g.jump_bonus = 20
+ g.risk_bonus = 15
+ g.finale_stars = 7
+ g.boss_hp = 0
+ g.end_finale()
+ for frame in range(3): await process_frame
+ assert(g.message.size.x > 354.0 and g.message.size.x <= 470.0)
+ assert(g.stats_button.get_global_rect().end.y <= root.get_visible_rect().size.y - 8.0)
+ root.size = Vector2i(390, 844)
+ await process_frame
+ g.adapt_layout()
+ assert(g.message.size.x == 354.0)
 
  print("PASS test_stats_in_play")
  quit()

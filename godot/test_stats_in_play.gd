@@ -58,6 +58,18 @@ func run():
  g.stats["daily_last_date"] = g.daily_date()
  g.update_hud()
  assert(g.hud.text.contains("Cleared today"), "today's clear remains visible on replay")
+ g.mode = "story"
+ g.level = 4
+ g.pieces = g.PIECES.slice(0,4)
+ g.start_level()
+ g.guard = 0.0
+ g.hearts = 1
+ g.last_hit_kind = "low"
+ g.hurt()
+ assert("switch lanes for tall ones, slide under arches" in g.message.text and "comet strikes" not in g.message.text, "Shadow Comet retry names the real hazards")
+ g.pieces = []
+ g.level = 0
+ g.mode = "daily"
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.start_level()
  assert("Reach 300m to clear it." in g.message.text and "Switch lanes for tall ones." in g.message.text, "fresh Daily names the goal and the dodge controls")

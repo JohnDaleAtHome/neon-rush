@@ -3828,3 +3828,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe: mission_cores=2 plus one orb pickup sets cores=3; before, the strip stayed "GO!"; after, it reads "HALFWAY TO THE FROST MOON" (capture prints `HALF cores=3 status=...`). The rendered strip fits at 390x844 and 844x390. Capture: `godot/tools/w26_c824_mochi_half_capture.gd` (derived from c813's last-mochi capture).
 - Evidence: [portrait before](sprint-shots/c824-390x844-before.png), [portrait after](sprint-shots/c824-390x844-after.png), [landscape before](sprint-shots/c824-844x390-before.png), [landscape after](sprint-shots/c824-844x390-after.png). Inspected the composite of all four.
 - Validation: 9/9 focused native suites (daily ritual, game feel, near miss, ring exposure, shadow creep, star storm, stats in play, story voice, systems). Last full native 107/107 at 07:18 SGT; next due by 08:18.
+
+### Cycle 825 (Dec 17) - mention the Mission halfway notices in How to Play (5b5cb75)
+- What: Mission gained two halfway notices (frost crossing c819, mochi gathering c824) but the How to Play Mission line only listed the phases. It now ends "Notices mark both halfway points.", mirroring the Daily help line (c822). Text-only, one line.
+- Verdict: improved. The line renders inside the help panel in portrait and landscape with no wrap or overflow problems (panel scroll grew 985 to 999 px and still fits the scroll view). Capture: `godot/tools/w26_c817_help_modes_capture.gd` (existing help-modes capture, reused).
+- Evidence: [portrait before](sprint-shots/c825-390x844-before.png), [portrait after](sprint-shots/c825-390x844-after.png), [landscape before](sprint-shots/c825-844x390-before.png), [landscape after](sprint-shots/c825-844x390-after.png). Inspected the composite of all four.
+- Validation: 5/5 focused native suites (how-to-play, moon names, stats in play, systems, story voice). Last full native 107/107 at 07:18 SGT; next due by 08:18.

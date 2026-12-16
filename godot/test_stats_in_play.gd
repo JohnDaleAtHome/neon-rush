@@ -98,8 +98,17 @@ func run():
   assert("Tall block: switch lanes, don't jump." in g.message.text, "%s explains the lane change" % classic_mode)
   var expected_retry: String = {"easy": "RETRY CHILL", "normal": "RETRY CLASSIC", "hard": "RETRY RUSH"}[classic_mode]
   assert(g.action.text == expected_retry, "%s names the selected mode" % classic_mode)
+  assert(g.message.text.begins_with(expected_retry.trim_prefix("RETRY ") + " RUN COMPLETE"))
   g.on_action()
   assert(g.running and g.mode == classic_mode, "%s retries the same mode" % classic_mode)
+
+ # Picking the next mode does not rename the result from the finished mode.
+ g.mode = "hard"
+ g.start_level()
+ g.finish_run("test")
+ g.mode_select.select(1)
+ g.mode_select.item_selected.emit(1)
+ assert(g.action.text == "START CHILL" and g.message.text.begins_with("RUSH RUN COMPLETE"))
 
  # The arch remedy is recognizable without relying on a hazard color.
  for arch_mode in ["normal", "daily"]:

@@ -3507,3 +3507,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The 1,000-point Rush result now makes its destination clear on the primary button itself. Both sizes retain the same card, control placement and full label. Replay with `godot/tools/w26_c771_rush_retry_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c771-390x844-before.png), [portrait after](sprint-shots/c771-390x844-after.png), [landscape before](sprint-shots/c771-844x390-before.png), [landscape after](sprint-shots/c771-844x390-after.png). Inspected all four.
 - Validation: 5/5 focused native suites. The stats-in-play test activates all three buttons and checks the mode resumes correctly. Daily and session proxies still pass. Last full native 107/107 at 20:45 SGT.
+
+### Cycle 772 (Dec 16) - distinguish the finished mode from the next one (9c48e97)
+- What: standard Chill, Classic, Rush and Chase results name the mode that actually finished. The result title stays with that run even if the player selects another mode for the next run. Existing distance-record titles and other modes keep their behavior.
+- Verdict: improved. Selecting Chill after the same 1,000-point Rush run now shows RUSH RUN COMPLETE above START CHILL, so the past result cannot be mistaken for the pending mode. Both inspected sizes keep the entire card and controls in place. Capture: `godot/tools/w26_c772_result_mode_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c772-390x844-before.png), [portrait after](sprint-shots/c772-390x844-after.png), [landscape before](sprint-shots/c772-844x390-before.png), [landscape after](sprint-shots/c772-844x390-after.png). Inspected all four.
+- Validation: full native 107/107 by 21:25 SGT (20/20, 26/26, 31/31, 30/30, exact current inventory). A stale string assertion for c769's near-best wording was updated without weakening its check. Stats-in-play checks the Rush-to-Chill selection and ordinary Classic-family titles.

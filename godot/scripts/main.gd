@@ -2305,9 +2305,7 @@ func _process(dt):
   player.scale = Vector3(1.0 - 0.5 * d, 1.0 + d, 1.0 - 0.5 * d)
  elif player.scale != Vector3.ONE:
   player.scale = Vector3.ONE
- if is_instance_valid(player_shadow):
-  player_shadow.position = Vector3(player.position.x, 0.015, player.position.z)
-  player_shadow.visible = player.visible
+ update_landing_shadow()
  if is_instance_valid(player_shield_ring):
   player_shield_ring.position = Vector3(player.position.x, 0.02, player.position.z)
   player_shield_ring.visible = player.visible and shield
@@ -2316,9 +2314,6 @@ func _process(dt):
    player_shield_ring.scale = Vector3(ring_pulse, 1.0, ring_pulse)
   elif player_shield_ring.scale != Vector3.ONE:
    player_shield_ring.scale = Vector3.ONE
-  var shadow_spread: float = clampf(1.0 - height * 0.22, 0.5, 1.0)
-  player_shadow.scale = Vector3(shadow_spread, 1.0, shadow_spread)
-  player_shadow.material_override.albedo_color.a = 0.3 * clampf(1.0 - height * 0.3, 0.35, 1.0)
  if feel_allowed():
   lane_lean = move_toward(lane_lean, 0.0, dt * 5.0)
   player.rotation.z = lane_lean * 0.28
@@ -3693,6 +3688,14 @@ func build_crossing_bridge() -> Node3D:
  var rails=MeshInstance3D.new();rails.mesh=st.commit();rails.material_override=material(Color("8bc7c7"),true);bridge.add_child(rails)
  return bridge
 
+func update_landing_shadow():
+ if is_instance_valid(player_shadow):
+  player_shadow.position = Vector3(player.position.x, 0.015, player.position.z)
+  player_shadow.visible = player.visible
+  var shadow_spread: float = clampf(1.0 - height * 0.22, 0.5, 1.0)
+  player_shadow.scale = Vector3(shadow_spread, 1.0, shadow_spread)
+  player_shadow.material_override.albedo_color.a = 0.3 * clampf(1.0 - height * 0.3, 0.35, 1.0)
+
 func update_unlock(dt: float):
  if not unlock or not running or paused: return
  unlock_time += dt
@@ -3724,6 +3727,7 @@ func update_unlock(dt: float):
   # clip like an ordinary jump (c710).
   if feet_were_off_track and height == 0: play_landing_cue(-velocity); if feel_allowed(): land_t = 0.2; play_animation("Jump_Land")
   player.position.y = height
+  update_landing_shadow()
   if react_t <= 0.0 and takeoff_t <= 0.0 and land_t <= 0.0: play_animation("Jump_Idle" if height > 0.1 else "Run")
  for foot in footprints:
   foot.position.z += speed * dt

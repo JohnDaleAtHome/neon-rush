@@ -3398,8 +3398,9 @@ func update_hud():
  var compact = get_viewport().get_visible_rect().size.y < 650
  var base_message_y = 15.0 if compact and not running else 100.0 if compact else 145.0
  var base_progress_y = 155.0 if compact else 200.0
+ var pickup_meter: bool = chain_bar.visible and mode in ["easy", "normal", "hard", "chase"] and (chain > 0 or magnet_time > 0.0)
  if strip_h > 0.0:
-  message.position.y = maxf(base_message_y, status_label.position.y + strip_h + 6.0)
+  message.position.y = maxf(base_message_y, status_label.position.y + strip_h + (18.0 if pickup_meter else 6.0))
   var msg_h = message.get_theme_default_font().get_multiline_string_size(message.text, HORIZONTAL_ALIGNMENT_LEFT, message.size.x, message.get_theme_font_size("font_size")).y
   progress_label.position.y = maxf(base_progress_y, message.position.y + msg_h + 10.0)
  else:
@@ -3411,6 +3412,8 @@ func update_hud():
   var progress_line_h := progress_label.get_theme_default_font().get_height(progress_label.get_theme_default_font_size())
   # Leave room for the dew label's existing pickup pulse without moving the bar.
   chain_bar.position = progress_label.position + Vector2((progress_label.size.x - 180.0) * 0.5, ceilf(progress_line_h * 1.15) + 5.0)
+ elif pickup_meter:
+  chain_bar.position = status_label.position + Vector2((status_label.size.x - 180.0) * 0.5, strip_h + 4.0)
  else:
   chain_bar.position = Vector2(101, 140)
  # Story text gets a quiet backing so it stays readable over busy scenery.
@@ -3420,7 +3423,7 @@ func update_hud():
  status_back.visible = strip_h > 0.0
  if strip_h > 0.0:
   status_back.position = Vector2(status_label.position.x - 4.0, status_label.position.y - 4.0)
-  status_back.size = Vector2(status_label.size.x + 8.0, maxf(strip_h, strip_font.get_height(strip_fs)) + 8.0)
+  status_back.size = Vector2(status_label.size.x + 8.0, maxf(strip_h, strip_font.get_height(strip_fs)) + (16.0 if pickup_meter else 8.0))
  var back_top = 0.0
  var back_bottom = 0.0
  var back_any = false

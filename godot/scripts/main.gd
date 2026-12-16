@@ -555,6 +555,7 @@ func _ready():
  action.pressed.connect(on_action)
  panel.add_child(action)
  mode_select = OptionButton.new()
+ mode_select.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
  for label in ["STORY - Moon Bridge", "CHILL", "CLASSIC", "RUSH", "CHASE", "MISSION", "DAILY"]: mode_select.add_item(label)
  mode_select.item_selected.connect(func(i):
   if running: return
@@ -5208,7 +5209,14 @@ func adapt_layout():
  # On a short screen the live HUD can sit under the centered pause summary.
  if running: hud.visible = not (compact and paused)
  layout_moons(size)
- panel.position = Vector2((size.x-340)/2,size.y-90 if pending_advance else 155 if compact else 365)
+ # Long record labels may size the landscape menu, but must not push the
+ # portrait buttons offscreen. The popup item text itself is unchanged.
+ var narrow: bool = size.x < 480.0
+ mode_select.fit_to_longest_item = not narrow
+ mode_select.clip_text = narrow
+ var panel_width: float = minf(374.0, size.x - 16.0) if narrow else 340.0
+ panel.size.x = panel_width
+ panel.position = Vector2((size.x-panel_width)/2,size.y-90 if pending_advance else 155 if compact else 365)
  layout_encounter(size)
  if is_instance_valid(reunion_card) and reunion_card.visible: reunion_card.arrange()
  message.position.y = 15 if compact and (not running or paused) else 100 if compact else 145

@@ -3302,3 +3302,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. A staged 950-point, 425m finish against prior marks of 1,000 points and 400m changed from "RUN COMPLETE" to "DISTANCE PERSONAL BEST" while keeping "only 50 pts short!". Using the title rather than appending text keeps the compact result within its existing line count, including the gold-goal case. Inspected both sizes and the combined gold case in landscape. Replay: `godot/tools/w26_c735_distance_result_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c735-390x844-before.png), [portrait after](sprint-shots/c735-390x844-after.png), [landscape before](sprint-shots/c735-844x390-before.png), [landscape after](sprint-shots/c735-844x390-after.png).
 - Validation: 8/8 targeted suites; last full 107/107 at 14:51 SGT.
+
+### Cycle 736 (Dec 16) - track the landing shadow during the crossing (db1a615)
+- What: the scripted crossing bypassed the run loop that updated the shadow, leaving a full-size ground shadow at the top of the launch-pad hop. The crossing now uses the same landing-shadow update as ordinary jumps, independently of the shield ring. Jump timing and controls are unchanged.
+- Verdict: improved. Captures at the same 4.29 height show the ground shadow scale changing from 1.00 to 0.50 and fading with height. Inspected both formats; replay: `godot/tools/w26_c736_crossing_shadow_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c736-390x844-before.png), [portrait after](sprint-shots/c736-390x844-after.png), [landscape before](sprint-shots/c736-844x390-before.png), [landscape after](sprint-shots/c736-844x390-after.png).
+- Validation: 8/8 targeted suites, including crossing ascent and touchdown shadow checks. Last full 107/107 at 14:51 SGT.

@@ -176,9 +176,13 @@ func run():
  var hop_frames=0
  while g.takeoff_t==0.0 and hop_frames<900: await process_frame; hop_frames+=1
  assert(g.current_action=="Jump","the crossing hop opens with the takeoff clip")
+ var shadow_frames=0
+ while g.height<1.0 and shadow_frames<600: await process_frame; shadow_frames+=1
+ assert(g.player_shadow.scale.x<0.85 and g.player_shadow.material_override.albedo_color.a<0.24,"the launch-pad hop updates the shadow in the air")
  hop_frames=0
  while g.land_t==0.0 and hop_frames<900: await process_frame; hop_frames+=1
  assert(g.current_action=="Jump_Land","the crossing hop lands with the landing clip")
+ assert(is_equal_approx(g.player_shadow.scale.x,1.0),"the launch-pad shadow restores at touchdown")
  g.queue_free();await process_frame
  # W26 cycle 708: a moonlight shot throws the shipped Punch clip in full
  # motion, hands back to Run, and stays a plain shot under light quality.

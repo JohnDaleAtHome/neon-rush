@@ -3367,3 +3367,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. A quarter-second into the same staged Meadow crossing, the strip now shows all 52 characters instead of 37. Inspected both sizes: the whole quote and progress fit without overlap. Replay: `godot/tools/w26_c747_crossing_outro_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c747-390x844-before.png), [portrait after](sprint-shots/c747-390x844-after.png), [landscape before](sprint-shots/c747-844x390-before.png), [landscape after](sprint-shots/c747-844x390-after.png).
 - Validation: 9/9 targeted suites, including separate intro typewriter and immediate crossing-quote assertions. Last full 107/107 at 16:52 SGT.
+
+### Cycle 748 (Dec 16) - pair Mission meters with their captions (a42d21d)
+- What: move the purple gathering and survival meters from the fixed left-hand slot to just below their current objective text and extend the backing to fit. Keep the guardian HP meter in its existing slot.
+- Verdict: improved. In portrait the meter no longer sits above the Mission intro, and on landscape it no longer floats to the left of the countdown. The bar widths are unchanged at 120 px for 4 of 6 mochi and 90 px with 9 seconds left (viewport logical units). Replay: `godot/tools/w26_c748_mission_meter_capture.gd`.
+- Evidence: [gathering before](sprint-shots/c748-390x844-p0-before.png), [gathering after](sprint-shots/c748-390x844-p0-after.png), [survival before](sprint-shots/c748-844x390-p1-before.png), [survival after](sprint-shots/c748-844x390-p1-after.png). Inspected all four.
+- Validation: 9/9 targeted suites, including meter placement, fills, and the unchanged guardian slot. Last full 107/107 at 16:52 SGT.

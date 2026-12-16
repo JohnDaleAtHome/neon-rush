@@ -41,11 +41,20 @@ func run():
  g.export_stats("CSV")
  g.mode = "mission"
  g.start_level()
+ g.mission_cores = 4
+ g.update_hud()
+ assert(g.progress_label.text == "GATHER MOCHI: 4 / 6" and is_equal_approx(g.chain_bar.size.x, 120.0))
+ assert(g.chain_bar.position.y > g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()), "gathering meter is under its caption")
  g.mission_cores = 6
  g._process(0.016)
  assert(g.mission_phase == 1)
+ g.mission_time = 9.0
+ g.update_hud()
+ assert(g.progress_label.text == "THE GUARDIAN WAKES IN 9s" and is_equal_approx(g.chain_bar.size.x, 90.0))
+ assert(g.chain_bar.position.y > g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()), "survival meter is under its caption")
  g._process(18.1)
  assert(g.mission_phase == 2 and g.boss != null)
+ assert(g.chain_bar.visible and g.chain_bar.position == Vector2(101, 140), "the guardian keeps its existing HP slot")
  g.options.motion = true
  g.apply_options()
  assert(g.animator.speed_scale == 0)

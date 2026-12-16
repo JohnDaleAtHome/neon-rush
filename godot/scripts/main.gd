@@ -3864,6 +3864,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
    else:
     beat_title = "DAILY NOT CLEARED"
     result_note = "%dm short of the ritual goal" % remaining if remaining > 0 else "Ritual not cleared"
+    if is_new_best: result_note += "\nNew Daily best score!"
  var duration := fmt_playtime(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat

@@ -3352,3 +3352,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Rendered at the same 3.9s chain window in both orientations and the same 2.9s magnet window in landscape; the landscape track starts beneath the relevant countdown instead of at the far left. Replay: `godot/tools/w26_c744_pickup_meter_capture.gd` (optional `magnet` argument).
 - Evidence: [portrait chain before](sprint-shots/c741-390x844-after.png), [portrait chain after](sprint-shots/c744-390x844-chain-after.png), [landscape chain before](sprint-shots/c741-844x390-after.png), [landscape chain after](sprint-shots/c744-844x390-chain-after.png), [landscape magnet before](sprint-shots/c744-844x390-magnet-before.png), [landscape magnet after](sprint-shots/c744-844x390-magnet-after.png).
 - Validation: 9/9 targeted suites, including chain spacing, magnet backing and pause. Last full 107/107 at 15:52 SGT.
+
+### Cycle 745 (Dec 16) - hourly validation
+- Fresh full native regression on `0014f91` (through c744): 107/107 passed at 16:52 SGT in four batches (20, 26, 31, 30). No [improve] commit for the validation wake.

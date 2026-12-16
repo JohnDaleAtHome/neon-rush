@@ -5226,6 +5226,12 @@ func adapt_layout():
  message.position.x = (size.x-354)/2
  var art_card := (is_instance_valid(opening_card) and opening_card.visible) or (is_instance_valid(reunion_card) and reunion_card.visible)
  var text_result := not running and panel.visible and not pending_advance and mode_select.visible and not art_card
+ if text_result and not narrow:
+  # The mode picker's longest record can widen the result buttons. Center
+  # their actual width under the result instead of the 340px default.
+  var result_width := maxf(panel_width, panel.get_combined_minimum_size().x)
+  panel.size.x = result_width
+  panel.position.x = (size.x - result_width) * 0.5
  if compact and text_result:
   message.add_theme_constant_override("line_spacing", 0)
  else:

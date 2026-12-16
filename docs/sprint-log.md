@@ -3051,3 +3051,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c708_punch_probe.gd` (timeline), `godot/tools/w26_c708_punch_capture.gd` (shots).
 - Rendered evidence: [390x844 before](sprint-shots/c708-390x844-before.png), [390x844 after](sprint-shots/c708-390x844-after.png), [844x390 before](sprint-shots/c708-844x390-before.png), [844x390 after](sprint-shots/c708-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 107/107 at 10:15 SGT on Dec 16.
+
+## Cycle 709 - open each jump with the takeoff clip (1de4cd0)
+- What: jumps went straight to the held air pose - the shipped Jump takeoff clip was never played, so a hop read as instantly floating. A jump now opens with the takeoff clip for its 0.3s beat, then the air pose holds and Run resumes on landing, as before. Feel-gated like the other motion cues; a cut-short hop hands locomotion straight back. Jump velocity, height, timing and the squash-and-stretch are unchanged.
+- Verdict: improved. The probe timeline shows Run -> Jump for the takeoff beat (T+0.00-0.20), Jump_Idle through the air, and Run from touchdown, at the same jump arc as before. Rendered shots at both sizes show no visual regression at the identical airborne frame (the clip difference is motion, so the timeline is the decisive evidence). The native feel test pins the takeoff, the air pose, the landing handoff and the still-gated light mode.
+- Replay: `godot/tools/w26_c709_takeoff_probe.gd` (timeline), `godot/tools/w26_c709_takeoff_capture.gd` (shots).
+- Rendered evidence: [390x844 before](sprint-shots/c709-390x844-before.png), [390x844 after](sprint-shots/c709-390x844-after.png), [844x390 before](sprint-shots/c709-844x390-before.png), [844x390 after](sprint-shots/c709-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 10:15 SGT on Dec 16.

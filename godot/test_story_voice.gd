@@ -76,6 +76,14 @@ func run():
  assert(g.chain_bar.position.y>=g.progress_label.position.y+progress_h,'story meter sits below its progress text')
  assert(is_equal_approx(g.chain_bar.position.x+90.0,g.progress_label.position.x+g.progress_label.size.x/2.0),'the full meter track is centered under the progress text')
  assert(g.story_back.get_rect().end.y>=g.chain_bar.get_rect().end.y+4.0,'objective backing covers the meter')
+ # Timed chapters name their halfway point once.
+ g.options.light=true;g.mode='story';g.level=1;g.pieces=g.PIECES.slice(0,1);g.start_level()
+ g.elapsed=12.4;g._process(1./60)
+ assert(g.pickup_feedback!='HALFWAY TO THE SILVER LANTERN','no halfway notice before the midpoint')
+ g.elapsed=12.6;g._process(1./60)
+ assert(g.pickup_feedback=='HALFWAY TO THE SILVER LANTERN' and g.path_half_announced,'halfway notice at the midpoint')
+ g.pickup_feedback='';g.pickup_feedback_time=0.0;g._process(1./60)
+ assert(g.pickup_feedback!='HALFWAY TO THE SILVER LANTERN','halfway notice fires once')
  # Non-story modes carry no story line.
  g.mode='easy';g.start_level();g._process(1./60)
  assert(g.story_line=='' and g.story_line_time==0,'non-story modes carry no story line')

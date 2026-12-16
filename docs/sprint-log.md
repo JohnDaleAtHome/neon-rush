@@ -3768,3 +3768,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The strip reads "ONE MORE DEW!" in place of a stale "GO!" in both orientations, with the dew counter, meter and backing unchanged. Capture: `godot/tools/w26_c814_last_dew_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c814-390x844-before.png), [portrait after](sprint-shots/c814-390x844-after.png), [landscape before](sprint-shots/c814-844x390-before.png), [landscape after](sprint-shots/c814-844x390-after.png). Inspected the composite of all four.
 - Validation: 4/4 focused native suites (systems with a new fifth-dew assertion, story voice, campaign, HUD telemetry). Last full native 107/107 at 05:08 SGT; next due by 06:08.
+
+### Cycle 815 (Dec 17) - announce the halfway point of timed Story chapters (ef09153)
+- What: chapters 2 to 5 end when a timer reaches the piece, with only a percentage on screen. Each now shows "HALFWAY TO THE <PIECE>" once, 1.8 seconds, at half the existing chapter time. It is text only, fires once per attempt and uses no random numbers or timing changes.
+- Verdict: improved. The status strip reads "HALFWAY TO THE CINNAMON BLOSSOM" in place of a stale "GO!" in both orientations, with the path meter and backing unchanged. Capture: `godot/tools/w26_c815_path_half_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c815-390x844-before.png), [portrait after](sprint-shots/c815-390x844-after.png), [landscape before](sprint-shots/c815-844x390-before.png), [landscape after](sprint-shots/c815-844x390-after.png). Inspected the composite of all four.
+- Validation: full native 107/107 at 05:51 SGT (20 + 26 + 31 + 30), run because the change sits in the main loop. Story voice has new assertions for before, at and after the midpoint.

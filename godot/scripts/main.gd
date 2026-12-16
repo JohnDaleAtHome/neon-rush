@@ -3231,31 +3231,31 @@ func update_hud():
   # best line. Display only.
   var best_pts = int(stats.get(mode, {}).get("best", 0))
   var best_m = int(stats.get(mode, {}).get("distance", 0))
-  var best_line = "Best %d - %dm" % [best_pts, best_m] if best_pts > 0 or best_m > 0 else "First run - set a record!"
+  var best_line = "Best %s - %sm" % [format_result_number(best_pts), format_result_number(best_m)] if best_pts > 0 or best_m > 0 else "First run - set a record!"
   # W26 cycle 723: once the live run passes the stored best, the pinned old
   # record reads stale for the rest of the run - the HUD keeps saying
   # "Best 1234" while the player is at 4129. Name the live record as it
   # grows. Display only; the c2134 pop and the c58 results tag already
   # cover the one-shot moments, this is the persistent readout.
   if best_pts > 0 and int(score) > best_pts and running:
-   best_line = "NEW BEST: %d - %dm" % [int(score), int(distance)]
+   best_line = "NEW BEST: %s - %sm" % [format_result_number(int(score)), format_result_number(int(distance))]
    # A points record can come from a shorter run. Keep the actual
    # distance record in view instead of promoting the shorter distance.
    if int(distance) < best_m:
-    best_line = "Score record / Best %dm" % best_m
+    best_line = "Score record / Best %sm" % format_result_number(best_m)
   elif running and best_m > 0 and int(distance) > best_m:
-   best_line = "Distance PB / Best %d pts" % best_pts if best_pts > 0 else "Distance record"
+   best_line = "Distance PB / Best %s pts" % format_result_number(best_pts) if best_pts > 0 else "Distance record"
   if mode == "daily":
    # W26 cycle 188: a same-day replay's HUD said only "Cleared today" -
    # name today's distance mark so the replay has a target.
    if str(stats.get("daily_last_date", "")) == daily_date():
-    best_line = "Cleared today" + (" - best %dm" % best_m if best_m > 0 else "")
+    best_line = "Cleared today" + (" - best %sm" % format_result_number(best_m) if best_m > 0 else "")
    else:
     best_line = "Goal: reach %dm" % DAILY_GOAL
   # Keep Chase health alongside the score so the danger row is only about the shadow.
-  var top_line := "%s  %d pts" % [display_mode(mode), int(score)]
+  var top_line := "%s  %s pts" % [display_mode(mode), format_result_number(int(score))]
   if mode == "chase": top_line += "  /  %d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"]
-  hud.text = "%s\n%d m  %d treats  %s\n%s" % [top_line, int(distance), collected, timer, best_line]
+  hud.text = "%s\n%s m  %s treats  %s\n%s" % [top_line, format_result_number(int(distance)), format_result_number(int(collected)), timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4):
   var shadow_close: bool = shadow_gap < 6.0 and running
   hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), " - TOO CLOSE!" if shadow_close else ""]

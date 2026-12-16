@@ -675,6 +675,9 @@ func input_action(code: int):
    sound("whoosh", 0.72, -12.0) # Grounded slide, not the run-start rush.
   land_t = 0.0 # a slide takes over from the landing clip cleanly
   slide_time = 0.65
+  # W26 cycle 714: takeoff and landing already squashed (c7) - give the
+  # slide entry the same weight beat, a quick flatten as Mochi drops low.
+  if feel_allowed(): squash_t = 0.18; squash_amp = -0.10
   # W26 cycle 80: low whooshes sell the slide's burst of speed.
   if feel_allowed(): spawn_whoosh(-1, 0.3); spawn_whoosh(1, 0.3)
  elif code == 3 and guardian_combat() and not finale and fire_time <= 0:

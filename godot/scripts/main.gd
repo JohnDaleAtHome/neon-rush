@@ -340,6 +340,10 @@ var starlight_arrival_cue_pending := false
 var boss_lane = 1
 var boss: MeshInstance3D
 var boss_hits = 0
+# W26 cycle 711: the guardian's body flashes on a landed hit - the burst,
+# shake and text fired, but the guardian itself never reacted. Feel-gated;
+# the state art is restored when the flash ends.
+var boss_flash_t = 0.0
 # W26 cycle 41: red lane strip marks the guardian bolt's target lane.
 var bolt_warn_strip: MeshInstance3D = null
 var last_open = false
@@ -2240,6 +2244,9 @@ func _process(dt):
  if land_t > 0.0:
   land_t = maxf(0.0, land_t - dt)
   if height > 0.05 or slide_time > 0: land_t = 0.0 # airborne or sliding hands locomotion back
+ if boss_flash_t > 0.0:
+  boss_flash_t = maxf(0.0, boss_flash_t - dt)
+  if boss_flash_t == 0.0 and is_instance_valid(boss): boss.set_meta("visual_state","") # the per-frame art pass repaints the right state
  if react_t <= 0.0 and takeoff_t <= 0.0 and land_t <= 0.0: play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
  var shadow_mode: bool = mode == "chase" or (mode == "story" and level == 4)
@@ -2482,6 +2489,7 @@ func _process(dt):
      if boss_hp > 0: sound("guardian_hit", 0.74 if wavering else 1.0)
      # W26 cycle 39: the impact burst belongs on the guardian, not the bunny.
      spawn_burst(boss.position + Vector3(0, 1.2, 0), Color("ffaa00"), 12, 3.2, 3.4)
+     if feel_allowed(): boss_flash_t = 0.18; boss.material_override = material(Color("ffd9a0"),true)
      if feel_allowed(): shake = 0.35
      hit_stop(0.06)
      if boss_hp <= 0:

@@ -2059,7 +2059,11 @@ func _process(dt):
    spawn_dust(player.position, slide_time > 0)
  else: dust_time = 0.0
  var was_sliding: bool = slide_time > 0.0
+ var slide_was: float = slide_time
  slide_time = maxf(0, slide_time - dt)
+ # W26 cycle 715: the slide entry squashes (c714) - the release springs
+ # back with a small stretch as the Duck clip hands back to Run.
+ if slide_was > 0.0 and slide_time == 0.0 and feel_allowed(): squash_t = 0.18; squash_amp = 0.08
  var slide_ended: bool = was_sliding and slide_time == 0.0
  if running and not unlock and banner_time > 0:
   banner_time -= dt

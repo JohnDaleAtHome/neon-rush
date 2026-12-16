@@ -238,8 +238,9 @@ var progress_pulse_dew = 0
 # W26 cycle 7: squash-and-stretch on jump takeoff and landing (feel-gated).
 var squash_t = 0.0
 var squash_amp = 0.0
-# W26 cycle 706: brief HitReact flinch on a surviving hit (feel-gated).
-# The lockout keeps the per-frame locomotion line from stomping the clip.
+# W26 cycle 706: brief HitReact flinch on a surviving hit; cycle 708 reuses
+# the same one-shot lockout for the guardian Punch. The lockout keeps the
+# per-frame locomotion line from stomping either clip (both feel-gated).
 var react_t = 0.0
 # W26 cycle 16: landing ripple - a flat ring that blooms outward on the road
 # where Mochi touches down (feel-gated like the dust it complements).
@@ -660,6 +661,10 @@ func input_action(code: int):
   sound("whoosh", 1.45, -8.0 if last_open else -15.0) # Leave room for closed-window attack warnings.
   # W26 cycle 38: mint muzzle flash gives the guardian shot some punch.
   spawn_burst(player.position + Vector3(0, 1.4, -0.8), Color("aaffdd"), 5, 1.4, 1.2)
+  # W26 cycle 708: the shipped Punch clip throws each moonlight shot - the
+  # fire moment animated nothing on Mochi before. Feel-gated one-shot; the
+  # shared lockout hands back to Run, or to a jump or slide, after 0.3s.
+  if feel_allowed(): react_t = maxf(react_t, 0.3); play_animation("Punch")
   var shot = box(Vector3(0.1, 0.1, 0.9), Vector3(player.position.x, 1.4, -1), Color("aaffdd"))
   shot.set_meta("kind", "shot")
   entities.append(shot)

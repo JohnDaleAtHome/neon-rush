@@ -3792,3 +3792,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The added clause wraps inside the popup at 390x844 and 844x390 with nothing clipped and the popup still scrolls to Close. Capture: `godot/tools/w26_c818_help_story_capture.gd` (scrolled to the story section).
 - Evidence: [portrait before](sprint-shots/c818-390x844-before.png), [portrait after](sprint-shots/c818-390x844-after.png), [landscape before](sprint-shots/c818-844x390-before.png), [landscape after](sprint-shots/c818-844x390-after.png). Inspected the composite of all four.
 - Validation: native How to Play suite passes. Last full native 107/107 at 05:51 SGT; next due by 06:51.
+
+### Cycle 819 (Dec 17) - announce the halfway point of the Mission frost crossing (9463282)
+- What: the Mission frost crossing is an 18-second timer with only a countdown number. It now shows "HALFWAY TO THE GUARDIAN" once, for 1.8 seconds, at 9 seconds, matching the Story and Daily halfway notices. Text only, no timing change.
+- Verdict: improved. The strip reads "HALFWAY TO THE GUARDIAN" in place of a stale "GO!" in both orientations, with the countdown and meter unchanged. The capture freezes the opening banner on screen, which in real play has already cleared (the frost banner lasts 4 seconds). Capture: `godot/tools/w26_c819_frost_half_capture.gd` (first run did not reach the frost phase and was discarded).
+- Evidence: [portrait before](sprint-shots/c819-390x844-before.png), [portrait after](sprint-shots/c819-390x844-after.png), [landscape before](sprint-shots/c819-844x390-before.png), [landscape after](sprint-shots/c819-844x390-after.png). Inspected the composite of all four.
+- Validation: full native 107/107 at 06:30 SGT (20 + 26 + 31 + 30), run because the change sits in the Mission loop. Systems has new assertions for before, at and once-only.

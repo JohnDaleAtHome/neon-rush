@@ -75,6 +75,18 @@ func run():
  g._process(0.02)
  assert(g.message.text.is_empty(), "the frost hint leaves after its banner")
  assert(g.status_label.text == "THE SKY SHIFTS", "the live phase-shift notice is kept")
+ g.pickup_feedback = ""
+ g.pickup_feedback_time = 0.0
+ g.mission_time = 8.9
+ g._process(0.01)
+ assert(g.pickup_feedback != "HALFWAY TO THE GUARDIAN", "no frost midpoint notice before 9s")
+ g.mission_time = 9.0
+ g._process(0.01)
+ assert(g.pickup_feedback == "HALFWAY TO THE GUARDIAN", "the frost crossing names its midpoint")
+ g.pickup_feedback = ""
+ g.pickup_feedback_time = 0.0
+ g._process(0.01)
+ assert(g.pickup_feedback != "HALFWAY TO THE GUARDIAN", "the frost midpoint notice fires once")
  g.mission_time = 9.0
  g.update_hud()
  assert(g.progress_label.text == "THE GUARDIAN WAKES IN 9s" and is_equal_approx(g.chain_bar.size.x, 90.0))

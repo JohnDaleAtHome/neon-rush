@@ -1660,7 +1660,9 @@ func update_feel(dt: float):
   hud.scale = Vector2.ONE * (1.0 + 0.12 * pulse_k)
   hud.self_modulate = Color(1, 1, 1).lerp(Color(1.0, 0.9, 0.6), pulse_k)
  else:
+  hud_pulse = 0.0
   hud.scale = Vector2.ONE
+  hud.self_modulate = Color.WHITE
  # W26 cycle 67: sparks ease toward the HUD score chip and fade out on arrival.
  var spark_target = Vector2(60, 38)
  for spark in collect_sparks.duplicate():
@@ -1673,7 +1675,6 @@ func update_feel(dt: float):
   if spark.t >= 1.0:
    spark.node.queue_free()
    collect_sparks.erase(spark)
-  hud.self_modulate = Color(1, 1, 1)
  # W26 cycle 63: the DEW n / 6 progress line flashes mint and scales when a
  # dew drop lands, so gathering reads on the HUD, not only in the world.
  if dew > progress_pulse_dew: progress_pulse = 0.3

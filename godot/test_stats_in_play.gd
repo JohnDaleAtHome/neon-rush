@@ -67,6 +67,22 @@ func run():
  g.last_hit_kind = "low"
  g.hurt()
  assert("switch lanes for tall ones, slide under arches" in g.message.text and "comet strikes" not in g.message.text, "Shadow Comet retry names the real hazards")
+ g.level = 3
+ g.pieces = g.PIECES.slice(0,3)
+ g.start_level()
+ g.guard = 0.0
+ g.hearts = 1
+ g.last_hit_kind = "low"
+ g.hurt()
+ assert("Slide under lightning arches." in g.message.text and "collapsing" not in g.message.text, "Storm Sea retry names its own hazards")
+ g.level = 4
+ g.pieces = g.PIECES.slice(0,4)
+ g.start_level()
+ g.guard = 0.0
+ g.hearts = 1
+ g.last_hit_kind = "bridge"
+ g.hurt()
+ assert("Jump the collapsing bridge." in g.message.text, "a bridge hit keeps the bridge advice")
  g.pieces = []
  g.level = 0
  g.mode = "daily"

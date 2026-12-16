@@ -3705,3 +3705,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The card grows by one line in portrait and stays two lines in landscape. The Retry button and menu stay in place and nothing overlaps. Capture: `godot/tools/w26_c804_comet_retry_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c804-390x844-before.png), [portrait after](sprint-shots/c804-390x844-after.png), [landscape before](sprint-shots/c804-844x390-before.png), [landscape after](sprint-shots/c804-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites (stats in play with a new retry assertion, campaign, story voice, moon names). Last full native 107/107 at 03:09 SGT.
+
+### Cycle 805 (Dec 17) - give Storm Sea its own retry advice (9b63369)
+- What: losing all hearts in Storm Sea told players to "jump the collapsing bridge", but that level spawns waves and lightning arches. The card now says "Jump the waves. Slide under lightning arches." A bridge hit still gets the bridge advice on any level. Text only.
+- Verdict: improved. The advice matches the chapter's hint and hazards; the card wraps to two lines in both orientations with Retry and the menu unmoved. Capture: `godot/tools/w26_c805_storm_retry_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c805-390x844-before.png), [portrait after](sprint-shots/c805-390x844-after.png), [landscape before](sprint-shots/c805-844x390-before.png), [landscape after](sprint-shots/c805-844x390-after.png). Inspected all four.
+- Validation: 6 focused native suites passed (stats in play with new Storm Sea and bridge assertions, systems, Eclipse Key, campaign, story voice, moon names). One first run of the new Storm Sea assertion failed because it banned the word "bridge", which the card legitimately contains in "bridge pieces safe"; the assertion now bans "collapsing". Last full native 107/107 at 03:09 SGT.

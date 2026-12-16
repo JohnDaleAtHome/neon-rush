@@ -4483,7 +4483,11 @@ func layout_encounter(size: Vector2):
  # W26 cycle 826: on wide screens the beat panel hid the firefly/turtle
  # vignette and its 3D caption - frame them above the panel, the same idea
  # as the Shadow Comet's landscape arrangement below.
- var center_y := size.y * (0.37 if level == 2 else 0.30) if level in [2,3] and size.x / size.y > 1.4 else size.y * 0.50
+ # W26 cycle 827: the Comet's own arrangement only ran on tall desktop
+ # windows - phone-landscape heights hid "A SHADOW, ALONE" the same way.
+ var wide := size.x / size.y > 1.4
+ var raised: bool = wide and (level in [2,3] or (level == 4 and size.y < 600))
+ var center_y := size.y * (0.37 if level == 2 else 0.40 if level == 4 else 0.30) if raised else size.y * 0.50
  var center = camera.project_position(Vector2(size.x/2,center_y),8.0)
  var origin = Vector3(0,1,-3 if level == 4 else -2)
  var offset = center-origin

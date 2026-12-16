@@ -3239,3 +3239,15 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   Before: docs/sprint-shots/c726-390x844-before.png docs/sprint-shots/c726-844x390-before.png
   After: docs/sprint-shots/c726-390x844-after.png docs/sprint-shots/c726-844x390-after.png
 - Validation: 8/8 targeted suites pass; last full 107/107 at 13:01 SGT.
+
+### Cycle 727 (Dec 16) - IMPROVED: shield + chain names both
+- What: same masking class as c726 - with a shield held, "SHIELD READY"
+  also hid the time-critical chain window. The line now reads
+  "SHIELD + CHAIN 2 / 3 - 2.4s" while both are up; chain-only and
+  shield-only lines unchanged (magnet and chain never co-occur, c52).
+- Verdict: improved (probe godot/tools/w26_c727_status_probe.gd: BOTH
+  "SHIELD + CHAIN 2 / 3 - 3.1s", CHAIN-ONLY "CHAIN 2 / 3 - 3.1s"; captures
+  godot/tools/w26_c727_status_capture.gd).
+  Before: docs/sprint-shots/c727-390x844-before.png docs/sprint-shots/c727-844x390-before.png
+  After: docs/sprint-shots/c727-390x844-after.png docs/sprint-shots/c727-844x390-after.png
+- Validation: 8/8 targeted suites pass; last full 107/107 at 13:01 SGT.

@@ -347,6 +347,8 @@ func run():
  assert(g.status_label.text.begins_with("SHIELD + MAGNET"),"shield plus magnet names both")
  g.magnet_time=0.0;g.update_hud()
  assert(g.status_label.text=="SHIELD READY","shield alone keeps its line")
+ g.chain=2;g.chain_time=3.1;g.update_hud()
+ assert(g.status_label.text.begins_with("SHIELD + CHAIN"),"shield plus chain names both")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

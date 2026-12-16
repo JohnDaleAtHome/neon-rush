@@ -23,7 +23,7 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
    - Feel/logic: a targeted probe under godot/tools/ with measured values.
    Verdict must be 'improved' with the evidence, else rework or revert.
    Never commit a non-improvement.
-5. Regression: full 103-suite (4 batches, tools/run_tests.py, fresh logs dir)
+5. Regression: full 107-suite (4 batches, tools/run_tests.py, fresh logs dir)
    at least once per hour and after any gameplay-logic change; otherwise the
    fast subset. Suite must stay green before pushing.
 6. Commit as '[improve] <what changed>' and push

@@ -3489,3 +3489,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The staged run beats 900 with 1,000 points while ending at 283m. Both inspected sizes make both outcomes legible: 17m short and a new score record. Retry still fits and reads RETRY DAILY, not Replay. Replay the capture with `godot/tools/w26_c768_daily_miss_pb_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c768-390x844-before.png), [portrait after](sprint-shots/c768-390x844-after.png), [landscape before](sprint-shots/c768-844x390-before.png), [landscape after](sprint-shots/c768-844x390-after.png). Inspected all four.
 - Validation: full native 107/107 by 20:45 SGT (20/20, 26/26, 31/31, 30/30, lists matched current suite inventory). Stats-in-play asserts the record and shortfall coexist after an actual hit before the first clear and Retry remains available.
+
+### Cycle 769 (Dec 16) - make near-best point margins accurate (387f9cd)
+- What: use "1 point short" (or plural "points") on the results card. Limit the near-best note to actual margins within 10%; rounding down the old cutoff could call wider misses close. No scoring, rewards or PB conditions changed.
+- Verdict: improved. In both inspected Normal layouts, 1,000 versus 1,001 now reads "1 point short" rather than "only 1 pts short". Retry and the separate 1m Gold shortfall are still visible. Replay with `godot/tools/w26_c769_one_point_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c769-390x844-before.png), [portrait after](sprint-shots/c769-390x844-after.png), [landscape before](sprint-shots/c769-844x390-before.png), [landscape after](sprint-shots/c769-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites. Stats-in-play checks one point, an exact 10% miss and a miss previously misclassified by rounding. Last full native 107/107 at 20:45 SGT.

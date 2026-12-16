@@ -5352,6 +5352,11 @@ func adapt_layout():
   story_back.position = message.position - Vector2(4, 4)
   story_back.size = Vector2(message.size.x + 8.0, minf(text_height + spacing + 8.0, panel.position.y - story_back.position.y - 8.0))
   story_back.show()
+ elif paused and story_back.visible and message.text.begins_with("PAUSED"):
+  # A short pause summary should not sit on a backing sized for a longer card.
+  var pause_font := message.get_theme_font_size("font_size")
+  var pause_text_h: float = message.get_theme_default_font().get_height(pause_font) * message.get_line_count() + message.get_theme_constant("line_spacing") * maxi(0, message.get_line_count() - 1)
+  story_back.size.y = minf(story_back.size.y, pause_text_h + 12.0)
  if is_instance_valid(opening_card): opening_card.arrange(self)
  pause_button.position.x = size.x-104
  status_label.position.x = (size.x-350)/2

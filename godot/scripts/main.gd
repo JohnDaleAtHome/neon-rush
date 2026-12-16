@@ -238,6 +238,8 @@ var progress_pulse_dew = 0
 # W26 cycle 7: squash-and-stretch on jump takeoff and landing (feel-gated).
 var squash_t = 0.0
 var squash_amp = 0.0
+# W26 cycle 717: the landing-spot shadow under Mochi.
+var player_shadow: MeshInstance3D = null
 # W26 cycle 706: brief HitReact flinch on a surviving hit; cycle 708 reuses
 # the same one-shot lockout for the guardian Punch. The lockout keeps the
 # per-frame locomotion line from stomping either clip (both feel-gated).
@@ -447,6 +449,23 @@ func _ready():
  runner_variant = MeshInstance3D.new()
  runner_variant.position.y = 0.6
  player.add_child(runner_variant)
+ # W26 cycle 717: a soft landing-spot shadow under Mochi - it spreads and
+ # fades as she rises, so a jump's landing point reads on the road. It is
+ # positional information, not juice: it tracks in every motion mode.
+ player_shadow = MeshInstance3D.new()
+ var shadow_disc = CylinderMesh.new()
+ shadow_disc.top_radius = 0.55
+ shadow_disc.bottom_radius = 0.55
+ shadow_disc.height = 0.01
+ shadow_disc.radial_segments = 20
+ player_shadow.mesh = shadow_disc
+ var shadow_mat = StandardMaterial3D.new()
+ shadow_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+ shadow_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+ shadow_mat.albedo_color = Color(0.02, 0.02, 0.05, 0.3)
+ player_shadow.material_override = shadow_mat
+ player_shadow.position = Vector3(0, 0.015, 0)
+ add_child(player_shadow)
  build_scenery()
  build_stars()
  meadow_visual = load("res://scripts/visuals/meadow_visual.gd").new()
@@ -2239,6 +2258,12 @@ func _process(dt):
   player.scale = Vector3(1.0 - 0.5 * d, 1.0 + d, 1.0 - 0.5 * d)
  elif player.scale != Vector3.ONE:
   player.scale = Vector3.ONE
+ if is_instance_valid(player_shadow):
+  player_shadow.position = Vector3(player.position.x, 0.015, player.position.z)
+  player_shadow.visible = player.visible
+  var shadow_spread: float = clampf(1.0 - height * 0.22, 0.5, 1.0)
+  player_shadow.scale = Vector3(shadow_spread, 1.0, shadow_spread)
+  player_shadow.material_override.albedo_color.a = 0.3 * clampf(1.0 - height * 0.3, 0.35, 1.0)
  if feel_allowed():
   lane_lean = move_toward(lane_lean, 0.0, dt * 5.0)
   player.rotation.z = lane_lean * 0.28

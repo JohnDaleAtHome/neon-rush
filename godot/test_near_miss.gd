@@ -26,10 +26,10 @@ func run():
  g.chain_bonus = 25
  g.jump_bonus = 20
  g.score = 200
- assert(g.score_breakdown() == "Distance: 40 pts · Treats: 100 pts\n25 chain + 20 jump + 15 near miss")
+ assert(g.score_breakdown() == "Distance: 40 pts · Treats: 100 pts\n+25 chain · +20 jump · +15 near miss")
  g.chain_bonus = 0
  g.jump_bonus = 0
- assert(g.score_breakdown() == "Distance: 85 pts · Treats: 100 pts\n15 near miss")
+ assert(g.score_breakdown() == "Distance: 85 pts · Treats: 100 pts\n+15 near miss")
  g.risk_bonus = 0
  assert(g.score_breakdown() == "Distance: 100 pts · Treats: 100 pts")
  g.distance = 249

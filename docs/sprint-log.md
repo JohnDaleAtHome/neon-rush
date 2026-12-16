@@ -3525,3 +3525,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. On the 249m Rush result, "Treats: 500 pts" can no longer be confused with 500 pickups when the main row shows 10 actual treats. Both new labels fit on one line in both sizes, with Retry in the same place. Capture: `godot/tools/w26_c774_score_sources_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c774-390x844-before.png), [portrait after](sprint-shots/c774-390x844-after.png), [landscape before](sprint-shots/c774-844x390-before.png), [landscape after](sprint-shots/c774-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused suites. The count-up still adds up at first paint, mid-flight and at rest; near-miss and starlight breakdowns retain their exact bonus values. Last full native 107/107 at 21:25 SGT.
+
+### Cycle 775 (Dec 16) - mark the points earned from each bonus (6f21453)
+- What: the bonus breakdown uses a positive amount for each source, like the live feedback, with the same separators as the points row above. Zero bonus sources stay hidden. No reward or scoring changes.
+- Verdict: improved. Both inspected sizes show +45 chain, +40 jump and +30 near miss as additions without changing the 1,000-point total. The bonus line fits, and Retry stays in place. Both landscape versions already clip the lower edge of the Browser Stats button on this dense result; the bonus line does not change the clip. Capture: `godot/tools/w26_c775_bonus_sources_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c775-390x844-before.png), [portrait after](sprint-shots/c775-390x844-after.png), [landscape before](sprint-shots/c775-844x390-before.png), [landscape after](sprint-shots/c775-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites. The count-up totals still add up; separate tests pin near-miss, chain, jump and starlight breakdowns. Last full 107/107 at 21:25 SGT.

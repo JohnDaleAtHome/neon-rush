@@ -3065,3 +3065,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c710_land_probe.gd` (stepped timeline), `godot/tools/w26_c710_real_probe.gd` (real frames), `godot/tools/w26_c710_land_capture.gd` (shots).
 - Rendered evidence: [390x844 before](sprint-shots/c710-390x844-before.png), [390x844 after](sprint-shots/c710-390x844-after.png), [844x390 before](sprint-shots/c710-844x390-before.png), [844x390 after](sprint-shots/c710-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 10:15 SGT on Dec 16.
+
+## Cycle 711 - flash the guardian body on a landed hit (2f9b2cf)
+- What: a landed moonlight shot already burst, shook the camera, stopped the clock a beat and named the hit in text - but the guardian's body itself never reacted. A landed hit now flashes the body warm for 0.18s, then the per-frame art pass repaints the shield state. Feel-gated like the other flashes; light quality keeps the plain hit. Shield windows, hit rules and guardian HP are unchanged.
+- Verdict: improved. The probe lands a pinned shot: open-window green body -> warm flash at the impact frame -> state art restored 0.18s later, hp 3 -> 2. Rendered shots at both sizes confirm the hit frame with no layout regression (the flash is a brief material pulse at range, so the probe timeline is the decisive evidence). The native feel test pins the flash, the restore, the hp drop and the light-quality skip.
+- Replay: `godot/tools/w26_c711_guardian_flash_probe.gd` (hit timeline), `godot/tools/w26_c711_guardian_flash_capture.gd` (shots).
+- Rendered evidence: [390x844 before](sprint-shots/c711-390x844-before.png), [390x844 after](sprint-shots/c711-390x844-after.png), [844x390 before](sprint-shots/c711-844x390-before.png), [844x390 after](sprint-shots/c711-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.

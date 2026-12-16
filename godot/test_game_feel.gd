@@ -160,9 +160,30 @@ func run():
  assert(g.current_action=="Punch" and g.react_t>0.0,"a guardian shot throws a punch")
  await create_timer(0.5,true,false,true).timeout
  assert(g.current_action=="Run","Run resumes after the punch")
+ # W26 cycle 711: a landed hit flashes the guardian's body in full motion,
+ # then the state art returns. The boss clock and lane are pinned mid-window
+ # so the shot connects deterministically.
+ g.boss_clock=3.0;g.boss_lane=1;g.boss.position.x=0.0
+ while g.fire_time>0.0: await process_frame
+ g.input_action(3)
+ var hp_before: int = g.boss_hp
+ var flash_frames=0
+ while g.boss_flash_t==0.0 and flash_frames<600: g.boss_clock=3.0;g.boss_lane=1; await process_frame; flash_frames+=1
+ assert(g.boss_flash_t>0.0 and g.boss.material_override.albedo_color==Color("ffd9a0"),"a landed hit flashes the guardian")
+ assert(g.boss_hp==hp_before-1,"the hit still lands")
+ while g.boss_flash_t>0.0: g.boss_clock=3.0; await process_frame
+ await process_frame
+ var restored: Color = Color("69533c") if g.boss_hits>=2 else Color("526463")
+ assert(g.boss.material_override.albedo_color==restored,"the state art returns after the flash")
  g.options.light=true;g.apply_options()
+ while g.fire_time>0.0: await process_frame
  g.input_action(3)
  assert(g.current_action=="Run","light quality skips the punch")
+ hp_before=g.boss_hp
+ flash_frames=0
+ while g.boss_hp==hp_before and flash_frames<600: g.boss_clock=3.0;g.boss_lane=1; await process_frame; flash_frames+=1
+ assert(g.boss_hp==hp_before-1 and g.boss_flash_t==0.0,"light quality skips the guardian flash")
+ g.options.light=false;g.apply_options()
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

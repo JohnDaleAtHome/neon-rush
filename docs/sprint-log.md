@@ -3638,3 +3638,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Each instruction fits on one line at 390x844 and 844x390, with Gold progress and the touch controls in their original places. Capture: `godot/tools/w26_c793_chase_opening_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c793-390x844-before.png), [portrait after](sprint-shots/c793-390x844-after.png), [landscape before](sprint-shots/c793-844x390-before.png), [landscape after](sprint-shots/c793-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites, including the new Chase intro check and shadow HUD behavior. Last full native 107/107 at 00:19 SGT.
+
+### Cycle 794 (Dec 17) - teach lane changes and quick magnet pickups at Classic start (6980982)
+- What: the three Classic modes now tell players to switch lanes for tall blocks and to grab three treats quickly to trigger a magnet. The mechanics are unchanged.
+- Verdict: improved. Both instructions fit at 390x844 and 844x390, with Gold progress and the touch controls in their original places. Capture: `godot/tools/w26_c794_classic_opening_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c794-390x844-before.png), [portrait after](sprint-shots/c794-390x844-after.png), [landscape before](sprint-shots/c794-844x390-before.png), [landscape after](sprint-shots/c794-844x390-after.png). Inspected all four.
+- Validation: full native 107/107 at 01:17 SGT (20 + 26 + 31 + 30). Includes a new launch-hint check across all three Classic modes.

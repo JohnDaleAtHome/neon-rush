@@ -93,6 +93,7 @@ func run():
  for classic_mode in ["easy", "normal", "hard"]:
   g.mode = classic_mode
   g.start_level()
+  assert("Switch lanes for tall ones." in g.message.text and "Three quick treats trigger a magnet." in g.message.text)
   g.guard = 0.0
   g.last_hit_kind = "tall"
   g.hurt()

@@ -273,6 +273,8 @@ func run():
  g.score=237;g.distance=180;g.collected=2;g.chain_bonus=20;g.jump_bonus=15;g.risk_bonus=10
  g.elapsed=47.0
  g.hearts=1;g.guard=0.0;g.hurt()
+ assert(g.message.text.contains("0 points / 0m / 0 treats / 0s"),"the results first paint starts all counters together")
+ assert(g.message.text.contains("0 distance + 0 treats"),"the first breakdown matches zero points")
  for i in range(30): await process_frame
  # W26 cycle 720: the run time ticks with the same ease as the other
  # numbers during the count-up instead of sitting at its final value.

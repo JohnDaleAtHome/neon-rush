@@ -3269,3 +3269,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   / dur 2.0 / settles "9000 points"). Feel/logic change; the probe is the
   evidence, no rendered pair.
 - Validation: 8/8 targeted suites pass; last full 107/107 at 13:51 SGT.
+
+### Cycle 730 (Dec 16) - make the first results frame consistent (f405378)
+- What: before the first count-up tick, the results card showed zero points alongside the final distance, treats, time and breakdown. Those numbers jumped backward when the animation started. The first frame now starts them at zero together. The count-up duration and final totals are unchanged. Reduced motion still skips the count-up.
+- Verdict: improved. With a 237-point result staged, the opening frame went from "0 points / 180m / 2 treats / 47s" with a 237-point breakdown to "0 points / 0m / 0 treats / 0s" with a zero breakdown. Inspected both sizes; replay: `godot/tools/w26_c730_results_open_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c730-390x844-before.png), [portrait after](sprint-shots/c730-390x844-after.png), [landscape before](sprint-shots/c730-844x390-before.png), [landscape after](sprint-shots/c730-844x390-after.png).
+- Validation: 8/8 targeted native suites, including first-frame and settled assertions. Last full 107/107 at 13:51 SGT.

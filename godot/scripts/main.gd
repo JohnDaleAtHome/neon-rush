@@ -1264,7 +1264,7 @@ func hurt(side := 0.0):
  # parity). Only while the run continues; the death beat owns zero hearts.
  if hearts > 0:
   var heart_loss := "-1 HEART - %d LEFT" % hearts
-  var hit_source := "RING" if last_hit_kind == "ring" else "BOLT" if last_hit_kind == "bolt" else ""
+  var hit_source: String = {"ring": "RING", "bolt": "BOLT", "tall": "TALL BLOCK", "low": "LOW BLOCK", "beam": "ARCH", "bridge": "BRIDGE"}.get(last_hit_kind, "")
   pickup_feedback = "%s HIT: -1 HEART (%d LEFT)" % [hit_source, hearts] if hit_source != "" else heart_loss
   pickup_feedback_time = 1.2
  else:

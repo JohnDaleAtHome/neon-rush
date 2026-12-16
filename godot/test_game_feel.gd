@@ -44,6 +44,25 @@ func run():
  await process_frame
  await process_frame
  assert(not g.magnet_ring.visible and absf(g.magnet_ring.material_override.albedo_color.a-0.55)<0.001,"the aura hides and re-arms after the fade")
+ # W26 cycle 703: a shield save fades the bubble out for everyone; outside
+ # full motion there is no expanding pop, but the dim-out still plays.
+ g.guard=0;g.shield=true
+ await process_frame
+ assert(g.shield_bubble!=null and g.shield_bubble.visible,"shield bubble shows while held")
+ g.hurt()
+ await process_frame
+ assert(not g.shield and g.pickup_feedback=="SHIELD SAVED YOU","the save consumes the shield")
+ assert(g.shield_pop_t>0.0,"the save fade runs under light quality")
+ g.shield_pop_t=0.175
+ await process_frame
+ assert(g.shield_bubble.visible,"light quality keeps the bubble through its save fade")
+ assert(g.shield_bubble.scale==Vector3.ONE,"light quality skips the expanding pop")
+ var pop_alpha: float = g.shield_bubble.material_override.albedo_color.a
+ assert(pop_alpha<=0.30 and pop_alpha>0.05,"the bubble dims partway through the save fade")
+ g.shield_pop_t=0.001
+ await process_frame
+ await process_frame
+ assert(not g.shield_bubble.visible and g.shield_bubble.scale==Vector3.ONE,"the bubble hides after the save fade")
  g.queue_free();await process_frame
  # Effects on: hurt triggers burst, shake and a brief hit-stop that restores.
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
@@ -82,6 +101,12 @@ func run():
  g.magnet_time=0.0;g.magnet_fade_t=0.2
  await process_frame
  assert(g.magnet_ring.visible and g.magnet_ring.material_override.albedo_color.a<0.55,"full motion keeps the aura fade")
+ # W26 cycle 703: full motion keeps the bubble save fade.
+ g.guard=0;g.shield=true
+ await process_frame
+ g.hurt()
+ await process_frame
+ assert(g.shield_bubble.visible and g.shield_pop_t>0.0,"full motion keeps the bubble save fade")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

@@ -3030,3 +3030,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c702_magnet_fade_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c702-390x844-before.png), [390x844 after](sprint-shots/c702-390x844-after.png), [844x390 before](sprint-shots/c702-844x390-before.png), [844x390 after](sprint-shots/c702-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 09:20 SGT on Dec 16.
+
+## Cycle 703 - fade the shield bubble out on a save in reduced motion and light mode (e79c7be)
+- What: when a shield absorbed a hit, its mint bubble vanished on that exact frame for reduced-motion and light-mode players, while full motion got a 0.35s expand-and-fade. The save fade now runs for everyone: outside full motion the bubble keeps its steady size and dims out over the same 0.35s (the expanding pop stays gated). The SHIELD SAVED YOU text, the absorb sound and the guard window are unchanged.
+- Verdict: improved. At the identical reduced-motion frame 0.15s after a shield save, the bubble was gone before and reads as a fading remnant around Mochi after, at both inspected sizes, with the SHIELD SAVED YOU line and HUD unchanged. The native feel test pins the fade, the dim and the still-gated pop scale under light quality, and the unchanged full-motion fade.
+- Replay: `godot/tools/w26_c703_shield_pop_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c703-390x844-before.png), [390x844 after](sprint-shots/c703-390x844-after.png), [844x390 before](sprint-shots/c703-844x390-before.png), [844x390 after](sprint-shots/c703-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 09:20 SGT on Dec 16.

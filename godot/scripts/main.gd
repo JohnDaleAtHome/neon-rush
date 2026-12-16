@@ -3967,6 +3967,8 @@ func format_breakdown_parts(parts: Array) -> String:
  if parts[3] > 0: bonuses.append("+%d jump" % parts[3])
  if parts[4] > 0: bonuses.append("+%d near miss" % parts[4])
  if parts[5] > 0: bonuses.append("+%d starlight" % parts[5])
+ # Each amount stays with its source, including multiword sources.
+ for i in range(bonuses.size()): bonuses[i] = bonuses[i].replace(" ", "\u00a0")
  return base if bonuses.is_empty() else base + "\n" + " · ".join(bonuses)
 
 func score_breakdown() -> String:

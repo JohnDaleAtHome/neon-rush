@@ -3114,3 +3114,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c717_shadow_probe.gd` (timeline), `godot/tools/w26_c717_shadow_capture.gd` (airborne shots), `godot/tools/w26_c717_ground_capture.gd` (grounded shot).
 - Rendered evidence: [390x844 before](sprint-shots/c717-390x844-before.png), [390x844 after](sprint-shots/c717-390x844-after.png), [844x390 before](sprint-shots/c717-844x390-before.png), [844x390 after](sprint-shots/c717-844x390-after.png), [390x844 grounded after](sprint-shots/c717-390x844-ground-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.
+
+## Cycle 718 - hide the landing-spot shadow on the kindness encounters (b9f71bf)
+- What: defect from c717 - the shadow syncs its visibility in the run loop, but the beat card stops that loop, so on the kindness encounters (firefly, turtle, shadow offer) Mochi stepped out of the scene while her shadow stayed sitting in the middle of the road. The shadow now hides with her at the encounter and returns with her when the crossing begins. No gameplay change.
+- Verdict: improved. The encounter scout showed the orphaned shadow ellipse on the road before the fix and a clean scene after, at both sizes, with the Wu Gang figure, firefly and choice card unchanged. The native feel test pins the encounter hiding Mochi and the shadow following her.
+- Replay: `godot/tools/w26_c718_encounter_scout.gd` (encounter capture).
+- Rendered evidence: [390x844 before](sprint-shots/c718-390x844-before.png), [390x844 after](sprint-shots/c718-390x844-after.png), [844x390 before](sprint-shots/c718-844x390-before.png), [844x390 after](sprint-shots/c718-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 12:11 SGT on Dec 16.

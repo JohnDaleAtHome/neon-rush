@@ -253,5 +253,16 @@ func run():
  while g.boss_flash_t>0.0 and fin_frames<600: await process_frame; fin_frames+=1
  assert(g.boss_flash_t==0.0 and g.boss.material_override.albedo_color!=Color("ffd9a0"),"the flash restores inside the finale")
  g.queue_free();await process_frame
+ # W26 cycle 718: the landing-spot shadow hides with Mochi on the kindness
+ # encounters (the run loop's visibility sync stops under the beat card).
+ g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
+ g.options.motion_system=false;g.options.motion=false;g.options.light=false
+ g.mode="story";g.level=2;g.pieces=["dew","lantern"];g.options.sound=false;g.start_level();g.stop_audio()
+ g.elapsed=26.0-1.0/60.0
+ var enc_frames=0
+ while not g.pending_advance and enc_frames<600: await process_frame; enc_frames+=1
+ assert(g.pending_advance and not g.player.visible,"the kindness encounter hides Mochi")
+ assert(not g.player_shadow.visible,"the shadow hides with Mochi on the encounter")
+ g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

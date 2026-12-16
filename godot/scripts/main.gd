@@ -4211,6 +4211,9 @@ func show_story_encounter(which: int):
  for item in entities:item.hide()
  if which not in [2,3,4]: return
  player.hide()
+ # W26 cycle 718: the c717 landing-spot shadow syncs its visibility in the
+ # run loop, which the beat card stops - hide it with Mochi here.
+ if is_instance_valid(player_shadow): player_shadow.hide()
  dimmer.color.a = 0.35
  var actor = Node3D.new()
  actor.name = "KindnessActor"

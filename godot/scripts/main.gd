@@ -1948,6 +1948,11 @@ func _process(dt):
     if p.position.z > 10: p.position.z -= 85
  distance += speed * dt
  score += speed * dt * 2
+ # The Daily ritual ends at a fixed distance; say so at the halfway point.
+ if mode == "daily" and not path_half_announced and distance >= DAILY_GOAL / 2.0 and distance < DAILY_GOAL:
+  path_half_announced = true
+  pickup_feedback = "HALFWAY TO %dm" % DAILY_GOAL
+  pickup_feedback_time = 1.8
  var big_distance_mark := false
  if mode in ["easy","normal","hard","chase","daily"] and int(distance) / 100 > dist_mark:
   dist_mark = int(distance) / 100

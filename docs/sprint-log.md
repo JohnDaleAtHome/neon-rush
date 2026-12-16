@@ -3590,3 +3590,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The staged Chase headline now reads 254,123 points / 54,321m / 1,432 treats in both orientations. It gains no lines and moves no controls compared with the same rendering without separators. Capture: `godot/tools/w26_c783_duration_wrap_capture.gd` (reused).
 - Evidence: [portrait before](sprint-shots/c785-390x844-before.png), [portrait after](sprint-shots/c785-390x844-after.png), [landscape before](sprint-shots/c785-844x390-before.png), [landscape after](sprint-shots/c785-844x390-after.png). Inspected all four.
 - Validation: 3/3 focused native suites, including the large headline, multiple separator groups and count-up settling on 9,000 points. Last full 107/107 at 23:21 SGT.
+
+### Cycle 786 (Dec 16) - make large score comparisons easy to read (72abfe2)
+- What: the results card now formats the personal best and near-best point margin with the same digit grouping as the headline. Scoring, stored results and the close-miss cutoff are unchanged.
+- Verdict: improved. Both Chase renders match the headline's 254,123 with "Best 254,123" beneath it instead of switching formats. No wrapping or control placement changes. Capture: `godot/tools/w26_c783_duration_wrap_capture.gd` (reused).
+- Evidence: [portrait before](sprint-shots/c786-390x844-before.png), [portrait after](sprint-shots/c786-390x844-after.png), [landscape before](sprint-shots/c786-844x390-before.png), [landscape after](sprint-shots/c786-844x390-after.png). Inspected all four.
+- Validation: 3/3 focused native suites. Stats-in-play also checks a 25,000-point target with a 1,100-point shortfall, a tie and the singular one-point case. Last full native 107/107 at 23:21 SGT.

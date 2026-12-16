@@ -145,7 +145,7 @@ func run():
   assert((gold_case[2] in g.message.text) if gold_case[2] != "" else ("Gold:" not in g.message.text))
 
  # Read out the near-best margin with the right unit and cutoff.
- for near_case in [[1001, 1000, "1 point short!"], [100, 90, "10 points short!"], [99, 89, ""], [1000, 1000, "Best 1000 - matched!"], [0, 0, ""]]:
+ for near_case in [[1001, 1000, "1 point short!"], [100, 90, "10 points short!"], [99, 89, ""], [1000, 1000, "Best 1,000 - matched!"], [25000, 23900, "Best 25,000 - 1,100 points short!"], [0, 0, ""]]:
   g.stats["easy"] = {"best": near_case[0], "distance": 0, "treats": 0, "seconds": 0, "runs": 1}
   g.start_level()
   g.score = near_case[1]
@@ -226,6 +226,7 @@ func run():
  assert(g.panel.position.y > 365, "a wrapped portrait result moves Retry out of the way")
  assert("4h\u00a011m" in g.message.text, "the duration is an unbroken unit in the result row")
  assert("254,123 points / 54,321m / 1,432 treats" in g.message.text)
+ assert("Best 254,123" in g.message.text)
  assert(g.format_result_number(12345678) == "12,345,678")
  assert(g.story_back.get_global_rect().end.y <= g.action.get_global_rect().position.y - 8.0)
  assert(g.stats_button.get_global_rect().end.y < root.get_visible_rect().size.y)

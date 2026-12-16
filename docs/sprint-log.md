@@ -3786,3 +3786,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The longer line wraps inside the popup at 390x844 and 844x390 with nothing clipped, and the popup still scrolls to its Close button. Capture: `godot/tools/w26_c817_help_modes_capture.gd` (scrolled to the modes section).
 - Evidence: [portrait before](sprint-shots/c817-390x844-before.png), [portrait after](sprint-shots/c817-390x844-after.png), [landscape before](sprint-shots/c817-844x390-before.png), [landscape after](sprint-shots/c817-844x390-after.png). Inspected the composite of all four.
 - Validation: native How to Play suite passes (sections, keys, fit and focus checks). Last full native 107/107 at 05:51 SGT.
+
+### Cycle 818 (Dec 17) - mention the halfway callout in the Story help (4dc14d1)
+- What: the Story help line about path progress now also says the chapters call out the halfway point, matching cycle 815. Help text only.
+- Verdict: improved. The added clause wraps inside the popup at 390x844 and 844x390 with nothing clipped and the popup still scrolls to Close. Capture: `godot/tools/w26_c818_help_story_capture.gd` (scrolled to the story section).
+- Evidence: [portrait before](sprint-shots/c818-390x844-before.png), [portrait after](sprint-shots/c818-390x844-after.png), [landscape before](sprint-shots/c818-844x390-before.png), [landscape after](sprint-shots/c818-844x390-after.png). Inspected the composite of all four.
+- Validation: native How to Play suite passes. Last full native 107/107 at 05:51 SGT; next due by 06:51.

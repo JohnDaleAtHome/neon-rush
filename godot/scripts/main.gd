@@ -3385,8 +3385,9 @@ func update_hud():
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD + MAGNET %.1fs" % maxf(0.1, magnet_time) if shield and magnet_time > 0 else "SHIELD + CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if shield and chain > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % maxf(0.1, magnet_time) if magnet_time > 0 else "CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
  # W26 cycle 53: typewriter reveal for story intro lines - each level opens
  # with its line writing itself in (~30 chars/sec) instead of appearing
- # fully formed. Reduced motion / light mode shows the full line at once.
- if feel_allowed() and story_line_time > 0 and story_line != "" and status_label.text == story_line:
+ # fully formed. Crossing lines are complete when they appear so the short
+ # handoff leaves time to read them. Reduced motion / light mode skip typing.
+ if not unlock and feel_allowed() and story_line_time > 0 and story_line != "" and status_label.text == story_line:
   var shown_chars = int((6.0 - story_line_time) * 30.0)
   status_label.text = story_line.substr(0, mini(shown_chars, story_line.length()))
  # A visible story strip pushes the message and progress labels down so nothing overlaps,

@@ -3776,6 +3776,7 @@ func format_run_result(args: Array) -> String:
  return "%s\n%d %s / %dm / %d %s / %s\n%s\n%s" % [args[0], points, "point" if points == 1 else "points", args[2], treats, "treat" if treats == 1 else "treats", args[4], args[5], args[6]]
 
 func finish_run(reason: String, title_override: String = "", history_outcome: String = ""):
+ var previous_distance := int(stats.get(mode, {}).get("distance", 0))
  record_endless_attempt(reason if history_outcome.is_empty() else history_outcome)
  var record: Dictionary = stats.get(mode,{"best":0})
  var is_new_best = run_best_at_start > 0 and int(score) > run_best_at_start
@@ -3793,6 +3794,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  var beat_title = "RUN COMPLETE"
  if mode == "mission": beat_title = "MISSION COMPLETE" if boss_hp <= 0 else "MISSION FAILED"
  if not title_override.is_empty(): beat_title = title_override
+ # Name the distance record after the live HUD disappears, without
+ # adding a line to the compact results card.
+ if title_override.is_empty() and mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) > previous_distance:
+  beat_title = "DISTANCE PERSONAL BEST"
  var result_note := "Best %d%s" % [int(record.best), best_suffix]
  # W26 cycle 182: a run that met the 250m + 10 treats gold goal ended with
  # the same results note as any other - the mid-run unlock message is long

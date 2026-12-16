@@ -3190,3 +3190,19 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   Before: docs/sprint-shots/c723-390x844-before.png docs/sprint-shots/c723-844x390-before.png
   After: docs/sprint-shots/c723-390x844-after.png docs/sprint-shots/c723-844x390-after.png
 - Validation: 8/8 targeted suites pass; last full 107/107 at 13:01 SGT.
+
+### Cycle 724 (Dec 16) - IMPROVED: a settle note closes the results count-up
+- What: the c84 count-up sweeps the results numbers up over ~1s and then
+  simply stops - the landing moment was silent, unlike every other payoff in
+  the mix. The count now closes with a single soft star-family note
+  (pitch 1.5, -20 dB, quieter than the pickup cues so it reads as a period,
+  not a reward). Reduced motion has no count-up and stays silent; sound off
+  stays silent.
+- Verdict: improved (probe godot/tools/w26_c724_settle_probe.gd: one star
+  note at pitch 1.5 / -20 dB appears exactly at the frame the count lands
+  (frame 59 of 60), none mid-count, none in reduced motion). Audio-only
+  change, so the probe is the evidence; no rendered pair.
+- Validation: 8/8 targeted suites pass; last full 107/107 at 13:01 SGT.
+  Note: a feel-test audio pin was tried and pulled - a playing
+  AudioStreamPlayer trips the harness leak check at exit; the standalone
+  probe carries the pin instead.

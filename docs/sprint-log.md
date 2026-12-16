@@ -3389,3 +3389,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At the same 5.9m gap and three hearts, the chip is 203 instead of 286 logical pixels wide. The alert is the final phrase on its own row, while all four rows retain their height and the same information. Replay: `godot/tools/w26_c751_chase_hud_capture.gd`.
 - Evidence: [320x568 before](sprint-shots/c751-320x568-before.png), [320x568 after](sprint-shots/c751-320x568-after.png), [844x390 before](sprint-shots/c751-844x390-before.png), [844x390 after](sprint-shots/c751-844x390-after.png). Inspected all four.
 - Validation: 11/11 targeted suites. Shadow creep test confirms the distinct rows, singular/plural hearts, and the warning on the near side of 6m only. Last full 107/107 at 17:53 SGT.
+
+### Cycle 752 (Dec 16) - label the post-gold shadow meter (770b637)
+- What: after gold, the same meter switches from progress toward gold to shadow distance. Put it below a caption that names the switch rather than leaving it unlabeled in the old fixed slot. Chain and magnet still take priority.
+- Verdict: improved. At the same 14.0m gap, the 90-logical-pixel fill stays the same but is now clearly attached to SHADOW GAP in both layouts. The gold completion cue remains. Replay: `godot/tools/w26_c752_shadow_meter_capture.gd`.
+- Evidence: [320x568 before](sprint-shots/c752-320x568-before.png), [320x568 after](sprint-shots/c752-320x568-after.png), [844x390 before](sprint-shots/c752-844x390-before.png), [844x390 after](sprint-shots/c752-844x390-after.png). Inspected all four.
+- Validation: 12/12 targeted suites. Tested the shadow fill, position, and temporary magnet override; normal goal completion remains unchanged. Last full 107/107 at 17:53 SGT.

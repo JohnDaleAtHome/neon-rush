@@ -3319,3 +3319,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Inspected both sizes at 39% into the Meadow crossing: the four inert buttons are gone, Pause and progress remain visible, and the bottom of the bridge is clear. Replay: `godot/tools/w26_c738_crossing_controls_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c738-390x844-before.png), [portrait after](sprint-shots/c738-390x844-after.png), [landscape before](sprint-shots/c738-844x390-before.png), [landscape after](sprint-shots/c738-844x390-after.png).
 - Validation: 10/10 targeted native suites, including ordinary movement, scripted crossing before and after Pause, and the playable Sea exit. Last full 107/107 at 14:51 SGT.
+
+### Cycle 739 (Dec 16) - hourly validation
+- Fresh full native regression on `811f0f1` (through c738): 107/107 passed at 15:52 SGT in four batches (20, 26, 31, 30). No [improve] commit for the validation wake.

@@ -4002,7 +4002,7 @@ func refresh_mode_bests():
  for i in range(base.size()):
   var rec = stats.get(mode_names[i], {})
   var best = int(rec.get("best", 0)) if rec is Dictionary else 0
-  var label = base[i] if best <= 0 else "%s - best %d" % [base[i], best]
+  var label = base[i] if best <= 0 else "%s - best %s" % [base[i], format_result_number(best)]
   # W26 cycle 158: a journey in progress resumes at its checkpoint - name
   # that moon on the picker instead of a story best score. Display only.
   if mode_names[i] == "story" and level > 0 and level <= 5:
@@ -4014,13 +4014,13 @@ func refresh_mode_bests():
   # since c173); an in-progress journey still names its checkpoint.
   if mode_names[i] == "story" and level == 0:
    var reunions = int(rec.get("reunions", 0)) if rec is Dictionary else 0
-   if reunions > 0: label = "STORY - reunited" + ("" if best <= 0 else " - best %d" % best)
+   if reunions > 0: label = "STORY - reunited" + ("" if best <= 0 else " - best %s" % format_result_number(best))
   # W26 cycle 195: the endless gold goal is the run objective, but the
   # picker only showed the best score - add the gold-run count (c179).
   if mode_names[i] in ["easy", "normal", "hard", "chase"]:
    var golds = int(rec.get("golds", 0)) if rec is Dictionary else 0
    if golds > 0:
-    label = "%s - best %d - gold x%d" % [base[i], best, golds] if best > 0 else "%s - gold x%d" % [base[i], golds]
+    label = "%s - best %s - gold x%d" % [base[i], format_result_number(best), golds] if best > 0 else "%s - gold x%d" % [base[i], golds]
   # W26 cycle 193: a calmed guardian only showed as a score - name mission
   # completions on the picker (completions counted since c178).
   if mode_names[i] == "mission":
@@ -4032,11 +4032,11 @@ func refresh_mode_bests():
    var last_clear := str(stats.get("daily_last_date", ""))
    var cleared_today := last_clear == daily_date()
    if cleared_today:
-    label = "DAILY - done today" + ("" if best <= 0 else " (best %d)" % best)
+    label = "DAILY - done today" + ("" if best <= 0 else " (best %s)" % format_result_number(best))
    var streak = int(stats.get("daily_streak", 0))
    if cleared_today and best > 0 and streak >= 2:
     # Keep today's state, score and streak visible together on a phone.
-    label = "DAILY done today · PB %d · %d-day streak" % [best, streak]
+    label = "DAILY done today · PB %s · %d-day streak" % [format_result_number(best), streak]
    elif streak >= 2 and (cleared_today or last_clear == date_days_ago(1)):
     label += " - %d day streak" % streak
   mode_select.set_item_text(i, label)

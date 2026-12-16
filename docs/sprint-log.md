@@ -3441,3 +3441,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In portrait the five-day streak no longer ends in an ellipsis beside a 1,000-point best and today's clear. The arrow remains visible and the replay shows the same result at both sizes. Replay: `godot/tools/w26_c759_daily_best_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c760-390x844-before.png), [portrait after](sprint-shots/c760-390x844-after.png), [landscape before](sprint-shots/c760-844x390-before.png), [landscape after](sprint-shots/c760-844x390-after.png). Inspected all four.
 - Validation: 5/5 focused suites including browser save, Daily, stats labels and portrait layout. Last full 107/107 at 18:52 SGT.
+
+### Cycle 761 (Dec 16) - distinguish a Daily replay ending early (ea0ffe3)
+- What: if a replay ends on a hit, label it DAILY REPLAY ENDED. Say the earlier clear still counts, and keep the score record message when earned. The score row already shows the replay distance, so the note does not repeat it.
+- Verdict: improved. Both rendered versions take a low-block hit at 283m with 1,000 points and a five-day streak. The new title distinguishes it from a full replay clear, the record note fits on one line instead of two, and the hazard tip and replay button remain visible. Replay: `godot/tools/w26_c761_daily_replay_hit_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c761-390x844-before.png), [portrait after](sprint-shots/c761-390x844-after.png), [landscape before](sprint-shots/c761-844x390-before.png), [landscape after](sprint-shots/c761-844x390-after.png). Inspected all four.
+- Validation: 5/5 focused suites, covering a replay without a new record, a successful replay, a first clear and a failed first attempt. Last full 107/107 at 18:52 SGT.

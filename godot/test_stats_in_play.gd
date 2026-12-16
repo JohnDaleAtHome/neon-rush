@@ -69,6 +69,12 @@ func run():
  g.finish_run("A new seeded run arrives tomorrow", "DAILY RITUAL CLEARED")
  assert(g.message.text.contains("Ritual goal reached: 300m"), "Daily clear result confirms the goal")
  assert(g.action.text == "REPLAY DAILY", "a finished ritual offers replay")
+ g.start_level()
+ g.distance = 283.0
+ g.score = g.run_best_at_start
+ g.finish_run("Jump low blocks.")
+ assert("DAILY REPLAY ENDED" in g.message.text and "Today's clear still counts." in g.message.text)
+ assert("Jump low blocks." in g.message.text and g.action.text == "REPLAY DAILY")
 
  # 3. completion beat marks a new record only when the run set it
  g.stats["easy"] = {"best": 100, "distance": 0, "treats": 0, "seconds": 0, "runs": 1}

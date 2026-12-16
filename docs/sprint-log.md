@@ -3206,3 +3206,18 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   Note: a feel-test audio pin was tried and pulled - a playing
   AudioStreamPlayer trips the harness leak check at exit; the standalone
   probe carries the pin instead.
+
+### Cycle 725 (Dec 16) - IMPROVED: a held shield reads on Mochi, not only the HUD
+- What: a held shield's only in-run marker was the "SHIELD READY" status
+  text. A soft unshaded green ring now sits on the ground under Mochi while
+  the shield is up (torus, alpha 0.4, gentle 6% pulse feel-gated; static in
+  reduced motion and light). It follows the shield state live: gone the
+  frame the shield is spent, and it hides with her on the kindness
+  encounters (verified with the shield held into the firefly beat).
+- Verdict: improved (probe godot/tools/w26_c725_ring_probe.gd: hidden
+  without shield, visible at the player while held, pulse 0.993-1.06 in
+  full motion, static 1.0 in reduced, hidden once spent; captures
+  godot/tools/w26_c725_ring_capture.gd).
+  Before: docs/sprint-shots/c725-390x844-before.png docs/sprint-shots/c725-844x390-before.png
+  After: docs/sprint-shots/c725-390x844-after.png docs/sprint-shots/c725-844x390-after.png
+- Validation: 8/8 targeted suites pass; last full 107/107 at 13:01 SGT.

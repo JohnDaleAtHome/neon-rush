@@ -320,5 +320,21 @@ func run():
  g.score=4129.0;g.distance=839.0;g.update_hud()
  assert(g.hud.text.contains("NEW BEST: 4129 - 839m"),"past the best the HUD names the live record")
  g.queue_free();await process_frame
+ # W26 cycle 725: a held shield shows a soft ground ring on Mochi; it
+ # follows the shield state live.
+ g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
+ g.options.motion_system=false;g.options.motion=false;g.options.light=false
+ g.rng.seed=104729
+ g.mode="normal";g.pieces=[];g.options.sound=false;g.start_level();g.stop_audio()
+ await process_frame
+ var shield_ring=g.get("player_shield_ring")
+ assert(not shield_ring.visible,"no ring without a shield")
+ g.shield=true
+ await process_frame
+ assert(shield_ring.visible,"a held shield shows the ring")
+ g.guard=0.0;g.hearts=3;g.hurt()
+ await process_frame
+ assert(not g.shield and not shield_ring.visible,"the ring goes when the shield is spent")
+ g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

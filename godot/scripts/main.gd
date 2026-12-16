@@ -4505,7 +4505,8 @@ func guardian_combat() -> bool:
 func refresh_touch_controls():
  if not is_instance_valid(controls): return
  # Gestures cover movement, but have no FIRE equivalent. Keep that action reachable.
- controls.visible = running and not paused and (options.buttons or guardian_combat())
+ # Scripted crossings do not accept movement; the Sea exit still does.
+ controls.visible = running and not paused and (not unlock or playable_sea_exit()) and (options.buttons or guardian_combat())
  for i in [0,1,3]: controls.get_child(i).visible = options.buttons
  controls.get_child(2).visible = options.buttons and mode in ["story","mission","chase"]
  # W26 cycle 192: FIRE glowed on through the starlight finale though shots

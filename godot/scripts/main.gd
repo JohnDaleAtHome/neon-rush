@@ -3822,8 +3822,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # tag intentionally skips first runs (c20), so name the first record.
  if not is_new_best and run_best_at_start <= 0 and int(score) > 0:
   best_suffix = " - first record!"
- if not is_new_best and run_best_at_start > 0 and int(score) < run_best_at_start and int(score) >= int(run_best_at_start * 0.9):
-  best_suffix = " - only %d pts short!" % [run_best_at_start - int(score)]
+ var score_shortfall := int(run_best_at_start) - int(score)
+ if score_shortfall > 0 and score_shortfall * 10 <= int(run_best_at_start):
+  best_suffix = " - %d %s short!" % [score_shortfall, "point" if score_shortfall == 1 else "points"]
  # W26 cycle 159: a mission that ends with the Guardian alive still read
  # "RUN COMPLETE" - name the failure as plainly as the success. Display only.
  var beat_title = "RUN COMPLETE"

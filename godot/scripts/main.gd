@@ -3243,6 +3243,7 @@ func update_hud():
  # W26 cycle 186: the fight is won once the finale starts - stop printing
  # the defeated guardian's 0 HP under the starlight catch.
  if ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and not finale: hud.text += "\nGuardian %d / %d" % [boss_hp,guardian_max_hp()]
+ var chase_shadow_meter: bool = mode == "chase" and run_goal and magnet_time <= 0.0 and chain <= 0
  # W26 cycle 51: drain the chain bar with the 4s window (UI only).
  # W26 cycle 52: the same bar turns cyan for the 3s magnet window - chain and
  # magnet never co-occur (magnet starts as the chain pays off), and this
@@ -3307,7 +3308,7 @@ func update_hud():
    if chain == 2 and chain_time < 1.0:
     var hot = 0.5 + 0.5 * sin(elapsed * 14.0) if feel_allowed() else 0.6
     chain_bar.color = (Color("8a6a1a") if options.light else Color("ffe9a8")).lerp(Color("ff5a3c"), hot)
-  elif mode == "chase" and run_goal:
+  elif chase_shadow_meter:
    # W26 cycle 208: once the gold goal is met the c62 bar hides and the
    # slot sits empty - show the shadow gap, chase's survival meter, which
    # was HUD-numerals only. Flashes hot inside the TOO CLOSE! window.
@@ -3359,6 +3360,7 @@ func update_hud():
   progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
  elif running and mode in ["easy","normal","hard","chase"]:
   progress_label.text = "GOAL COMPLETE" if run_goal else "EARN GOLD: %d / 250m + %d / 10 TREATS" % [mini(250,int(distance)),mini(10,collected)]
+  if chase_shadow_meter: progress_label.text = "GOAL COMPLETE / SHADOW GAP"
  elif unlock: progress_label.text = ("TIDE PEARL FOUND - CROSSING %d%%" if playable_sea_exit() else "BRIDGE CROSSING %d%%") % mini(100,int(unlock_time/5*100))
  else: progress_label.text = ""
  if ((mode=="story" and level==5) or finale) and running and not paused:
@@ -3412,7 +3414,7 @@ func update_hud():
  # Keep objective meters below their captions, not in the status strip.
  var distance_meter: bool = mode == "daily" or (mode in ["easy", "normal", "hard", "chase"] and not pickup_meter and not run_goal)
  var mission_meter: bool = mode == "mission" and mission_phase < 2
- var objective_meter: bool = chain_bar.visible and (distance_meter or mission_meter or (mode == "story" and level < 5))
+ var objective_meter: bool = chain_bar.visible and (distance_meter or mission_meter or chase_shadow_meter or (mode == "story" and level < 5))
  if objective_meter:
   var progress_line_h := progress_label.get_theme_default_font().get_height(progress_label.get_theme_default_font_size())
   # Leave room for the dew label's existing pickup pulse without moving the bar.

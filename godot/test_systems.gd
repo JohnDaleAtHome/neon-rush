@@ -67,6 +67,13 @@ func run():
  g.load_checkpoint()
  assert(g.level == 0 and g.pieces.is_empty())
  g.save_checkpoint()
+ for distance_mode in ["normal", "daily"]:
+  g.mode=distance_mode;g.start_level()
+  g.distance=150.0 if distance_mode=="daily" else 125.0
+  g.collected=5
+  g.update_hud()
+  assert(g.chain_bar.visible and is_equal_approx(g.chain_bar.size.x,90.0),"distance objective still fills halfway")
+  assert(g.chain_bar.position.y>g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()),"distance objective meter sits under its caption")
  print("PASS shields, one-hit endless, chains, magnet, pause score, settings/stats/exports, mission phases, reduced motion, checkpoint, corrupt save")
  g.queue_free()
  await process_frame

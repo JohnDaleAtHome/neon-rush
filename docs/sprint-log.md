@@ -3355,3 +3355,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Cycle 745 (Dec 16) - hourly validation
 - Fresh full native regression on `0014f91` (through c744): 107/107 passed at 16:52 SGT in four batches (20, 26, 31, 30). No [improve] commit for the validation wake.
+
+### Cycle 746 (Dec 16) - align distance meters with their goals (3e98b2b)
+- What: the Daily and gold meters floated beside the HUD in landscape or above the run hint in portrait. While they are active, put them beneath their own goal captions and keep them inside the backing. Pickup timers, Chase's post-goal gap meter and scoring are unchanged.
+- Verdict: improved. Daily (161/300m, 97/180 units filled) and Classic (136/250m, 5/10 treats, 90/180 units filled) retain their fill while moving immediately below their captions. Inspected both Classic orientations and Daily landscape. Replay: `godot/tools/w26_c746_distance_meter_capture.gd`.
+- Evidence: [Daily landscape before](sprint-shots/c746-844x390-daily-before.png), [after](sprint-shots/c746-844x390-daily-after.png); [Classic portrait before](sprint-shots/c746-390x844-normal-before.png), [after](sprint-shots/c746-390x844-normal-after.png); [Classic landscape before](sprint-shots/c746-844x390-normal-before.png), [after](sprint-shots/c746-844x390-normal-after.png).
+- Validation: 9/9 targeted suites, including half-fill and backing assertions in Daily and Classic. Last full 107/107 at 16:52 SGT.

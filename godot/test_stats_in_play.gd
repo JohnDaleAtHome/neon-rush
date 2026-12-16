@@ -199,10 +199,33 @@ func run():
  for frame in range(3): await process_frame
  assert(g.stats_button.get_global_rect().end.y <= root.get_visible_rect().size.y - 8.0)
  assert(g.stats_button.size.y >= 44 and g.action.size.y >= 56)
+ root.size = Vector2i(390, 660)
+ await process_frame
+ g.adapt_layout()
+ for frame in range(3): await process_frame
+ assert(g.stats_button.get_global_rect().end.y <= root.get_visible_rect().size.y - 8.0)
+ assert(g.story_back.get_global_rect().end.y <= g.action.get_global_rect().position.y - 8.0)
+ assert(not g.panel.has_theme_constant_override("separation"))
  root.size = Vector2i(390, 844)
  await process_frame
  g.adapt_layout()
- assert(not g.panel.has_theme_constant_override("separation"))
+ assert(g.panel.position.y == 365 and g.message.position.y == 145)
+ g.mode = "chase"
+ g.start_level()
+ g.score = 254123.0
+ g.distance = 54321.0
+ g.elapsed = 15100.0
+ g.collected = 1432
+ g.chain_bonus = 25525
+ g.jump_bonus = 25520
+ g.risk_bonus = 15735
+ g.hearts = 1
+ g.guard = 0.0
+ g.hurt()
+ for frame in range(3): await process_frame
+ assert(g.panel.position.y > 365, "a wrapped portrait result moves Retry out of the way")
+ assert(g.story_back.get_global_rect().end.y <= g.action.get_global_rect().position.y - 8.0)
+ assert(g.stats_button.get_global_rect().end.y < root.get_visible_rect().size.y)
 
  print("PASS test_stats_in_play")
  quit()

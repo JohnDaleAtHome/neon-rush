@@ -3584,3 +3584,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Portrait previously left the word "miss" on a separate line of the staged long Chase result. Now "+15735 near miss" wraps together, without moving Retry. Landscape still fits all three groups on one line. Capture: `godot/tools/w26_c783_duration_wrap_capture.gd` (reused unchanged).
 - Evidence: [portrait before](sprint-shots/c784-390x844-before.png), [portrait after](sprint-shots/c784-390x844-after.png), [landscape before](sprint-shots/c784-844x390-before.png), [landscape after](sprint-shots/c784-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites, plus the count-up probe still found zero mismatches across 3,123 sampled ticks after accounting for nonbreaking spaces. Last full native 107/107 at 23:21 SGT.
+
+### Cycle 785 (Dec 16) - group large numbers on the results headline (ae1be29)
+- What: add thousands separators to headline points, meters and treats on results, including count-up frames. The underlying numbers and saved records are unchanged; values under 1,000 and the separate breakdown retain their prior format.
+- Verdict: improved. The staged Chase headline now reads 254,123 points / 54,321m / 1,432 treats in both orientations. It gains no lines and moves no controls compared with the same rendering without separators. Capture: `godot/tools/w26_c783_duration_wrap_capture.gd` (reused).
+- Evidence: [portrait before](sprint-shots/c785-390x844-before.png), [portrait after](sprint-shots/c785-390x844-after.png), [landscape before](sprint-shots/c785-844x390-before.png), [landscape after](sprint-shots/c785-844x390-after.png). Inspected all four.
+- Validation: 3/3 focused native suites, including the large headline, multiple separator groups and count-up settling on 9,000 points. Last full 107/107 at 23:21 SGT.

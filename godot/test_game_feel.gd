@@ -392,7 +392,7 @@ func run():
  assert(absf(g.get("beat_countup_dur")-2.0)<0.001,"a big score counts over 2s")
  var big_frames=0
  while g.beat_countup_target>=0 and big_frames<3000: await process_frame; big_frames+=1
- assert(g.message.text.contains("9000 points"),"the long count settles on the final score")
+ assert(g.message.text.contains("9,000 points"),"the long count settles on the final score")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

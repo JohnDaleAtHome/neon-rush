@@ -1294,9 +1294,9 @@ func hurt(side := 0.0):
    # phase - name how far the run got and match the advice to the phase's
    # actual hazards (mirrors c109's story-level advice).
    var phase_name = ["gathering mochi", "crossing the frost moon", "facing the guardian"][mission_phase]
-   var phase_advice = ["Jump low blocks.", "Slide under blue arches.", "Dodge while the shield is closed; fire when it glows green."][mission_phase]
+   var phase_advice = ["Jump low blocks.", "Slide under blue arches. Jump low blocks.", "Dodge while the shield is closed; fire when it glows green."][mission_phase]
    var reason := "An eclipse ring ended the mission. Jump as the shadow bar reaches you." if last_hit_kind == "ring" else "Three hits ended the mission while %s. %s" % [phase_name, phase_advice]
-   var retry_advice: String = ["Gathering mochi: jump low blocks.", "Frost crossing: slide under arches.", "Guardian: dodge bolts. Fire on green."][mission_phase]
+   var retry_advice: String = ["Gathering mochi: jump low blocks.", "Frost crossing: slide under arches, jump low blocks.", "Guardian: dodge bolts. Fire on green."][mission_phase]
    if last_hit_kind == "ring": retry_advice = "Eclipse ring: jump as it reaches you."
    finish_run(retry_advice, "", reason)
   elif mode == "chase":

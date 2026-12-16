@@ -3836,7 +3836,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # Name the distance record after the live HUD disappears, without
  # adding a line to the compact results card.
  if title_override.is_empty() and mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) > previous_distance:
-  beat_title = "DISTANCE PERSONAL BEST"
+  beat_title = "%s DISTANCE RECORD" % display_mode(mode)
  var result_note := "Best %d%s" % [int(record.best), best_suffix]
  # W26 cycle 182: a run that met the 250m + 10 treats gold goal ended with
  # the same results note as any other - the mid-run unlock message is long

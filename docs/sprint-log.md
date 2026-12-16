@@ -3717,3 +3717,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The Cinnamon Grove card is shorter and matches its hint, with Retry and the menu unmoved in both orientations. Capture: `godot/tools/w26_c806_grove_retry_capture.gd` (the Grove is the rendered example; chapters 1 and 2 are asserted in the test).
 - Evidence: [portrait before](sprint-shots/c806-390x844-before.png), [portrait after](sprint-shots/c806-390x844-after.png), [landscape before](sprint-shots/c806-844x390-before.png), [landscape after](sprint-shots/c806-844x390-after.png). Inspected all four.
 - Validation: 2/2 focused native suites (stats in play with new assertions for chapters 1 to 3, campaign). Last full native 107/107 at 03:09 SGT.
+
+### Cycle 807 (Dec 17) - name the fix for the hazard that ended a Chase run (5a01a0d)
+- What: the Chase result only said hits draw the shadow closer. Classic and Daily already name the fix for the hazard that ended the run. Chase now adds the same line for arches, low blocks, tall blocks and the collapsing bridge. Result text only; saved history outcome text is unchanged.
+- Verdict: improved. The card gains one line and the backing, Retry button and menu move down with it in both orientations, with no overlap. Capture: `godot/tools/w26_c807_chase_result_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c807-390x844-before.png), [portrait after](sprint-shots/c807-390x844-after.png), [landscape before](sprint-shots/c807-844x390-before.png), [landscape after](sprint-shots/c807-844x390-after.png). Inspected all four.
+- Validation: 2/2 focused native suites (stats in play with a Chase hazard assertion and the unchanged history outcome check, campaign). Last full native 107/107 at 03:09 SGT; the next is due by 04:09.

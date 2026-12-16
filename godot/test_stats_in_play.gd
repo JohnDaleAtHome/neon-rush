@@ -228,9 +228,11 @@ func run():
  g.start_level()
  g.guard = 0.0
  g.hearts = 1
+ g.last_hit_kind = "low"
  g.hurt()
  assert("Out of hearts. Hits draw the shadow closer." in g.message.text and g.action.text == "RETRY CHASE")
  assert(g.history[0].outcome.begins_with("Three hits ended the chase."))
+ assert("Low block: jump as it gets close." in g.message.text, "chase result names the fix for the hazard that ended it")
  g.start_level()
  g.finish_run("The shadow caught up. Treats push it back.")
  assert("The shadow caught up." in g.message.text and "Out of hearts" not in g.message.text)

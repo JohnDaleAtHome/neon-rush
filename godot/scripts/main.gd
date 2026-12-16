@@ -3269,7 +3269,7 @@ func update_hud():
    # W26 cycle 59: story levels fill the slot with level progress - dew
    # gathered on L0, the path timer on L1-4, the crossing on the unlock
    # walk - mirroring the progress line that was numeric-only.
-   var story_frac = dew / 6.0 if level == 0 else clampf(unlock_time / 5.0, 0.0, 1.0) if unlock else clampf(elapsed / [24,25,26,27,28][level], 0.0, 1.0)
+   var story_frac = unlock_time / 5.0 if unlock else dew / 6.0 if level == 0 else elapsed / [24,25,26,27,28][level]
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(story_frac, 0.0, 1.0)
    chain_bar.color = Color("2e7e4a") if options.light else Color("9fffc8")

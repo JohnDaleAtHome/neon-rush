@@ -264,5 +264,25 @@ func run():
  assert(g.pending_advance and not g.player.visible,"the kindness encounter hides Mochi")
  assert(not g.player_shadow.visible,"the shadow hides with Mochi on the encounter")
  g.queue_free();await process_frame
+ # W26 cycle 719: the results count-up ticks the breakdown alongside the
+ # points - the lines add up mid-count and settle on the final breakdown.
+ g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
+ g.options.motion_system=false;g.options.motion=false;g.options.light=false
+ g.mode="normal";g.pieces=[];g.options.sound=false;g.start_level();g.stop_audio()
+ await process_frame
+ g.score=237;g.distance=180;g.collected=2;g.chain_bonus=20;g.jump_bonus=15;g.risk_bonus=10
+ g.hearts=1;g.guard=0.0;g.hurt()
+ for i in range(30): await process_frame
+ var mid_lines: PackedStringArray = g.message.text.split("\n")
+ var shown_pts: int = int(mid_lines[3].split(" ")[0])
+ var parts_sum := 0
+ for ln in [mid_lines[5], mid_lines[6]]:
+  for tok in ln.replace(" + ", " ").split(" "):
+   if tok.is_valid_int(): parts_sum += int(tok)
+ assert(parts_sum==shown_pts,"the count-up breakdown adds up mid-count")
+ var cu_frames=0
+ while g.beat_countup_target>=0 and cu_frames<3000: await process_frame; cu_frames+=1
+ assert(g.message.text.contains(g.score_breakdown()),"the settled breakdown matches")
+ g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

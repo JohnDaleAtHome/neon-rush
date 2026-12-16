@@ -3121,3 +3121,18 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c718_encounter_scout.gd` (encounter capture).
 - Rendered evidence: [390x844 before](sprint-shots/c718-390x844-before.png), [390x844 after](sprint-shots/c718-390x844-after.png), [844x390 before](sprint-shots/c718-844x390-before.png), [844x390 after](sprint-shots/c718-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 12:11 SGT on Dec 16.
+
+### Cycle 719 (Dec 16) - IMPROVED: breakdown ticks with the count-up
+- What: c84/c98 tick the results header points/distance/treats up with an
+  ease, but the c693 breakdown line ("92 distance + 100 treats / 20 chain +
+  15 jump + 10 near miss") was baked at its final values, so for the ~1s of
+  counting the lines contradicted each other ("178 points" over a breakdown
+  that added to 237) on every full-motion results screen. The breakdown
+  parts now tick with the same eased value (travel derived from the shown
+  points so the rows always add up); settled state unchanged.
+- Verdict: improved (mid-count 69+75+15+11+8 = 178 = shown points, settled
+  237 = 237; probe godot/tools/w26_c719_countup_probe.gd, captures
+  godot/tools/w26_c719_countup_capture.gd).
+  Before: docs/sprint-shots/c719-390x844-before.png docs/sprint-shots/c719-844x390-before.png
+  After: docs/sprint-shots/c719-390x844-after.png docs/sprint-shots/c719-844x390-after.png
+- Validation: 8/8 targeted suites pass; last full 107/107 at 12:11 SGT.

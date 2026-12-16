@@ -5250,6 +5250,7 @@ func adapt_layout():
  message.size.y = 120 if compact else 170
  message.add_theme_font_size_override("font_size",15 if compact else 16)
  progress_label.position.y = 155 if compact else 200
+ message.size.x = 354.0
  message.position.x = (size.x-354)/2
  var art_card := (is_instance_valid(opening_card) and opening_card.visible) or (is_instance_valid(reunion_card) and reunion_card.visible)
  var text_result := not running and panel.visible and not pending_advance and mode_select.visible and not art_card
@@ -5262,6 +5263,16 @@ func adapt_layout():
  panel.remove_theme_constant_override("separation")
  if compact and text_result:
   message.add_theme_constant_override("line_spacing", 0)
+  if size.x >= 640.0:
+   # Use the spare horizontal space first, rather than letting long result
+   # lines wrap and push the last button below a short landscape viewport.
+   var result_font := message.get_theme_default_font()
+   var result_font_size := message.get_theme_font_size("font_size")
+   var line_width := 354.0
+   for line in message.text.split("\n"):
+    line_width = maxf(line_width, ceilf(result_font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, result_font_size).x) + 4.0)
+   message.size.x = minf(line_width, 470.0)
+   message.position.x = (size.x - message.size.x) * 0.5
  else:
   message.remove_theme_constant_override("line_spacing")
  if text_result or (compact and paused):

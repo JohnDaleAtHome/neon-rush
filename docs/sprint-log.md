@@ -3258,3 +3258,14 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Scout note: the Meadow rendered bright at 13:05 and dark at 13:51 on the
   same script/seed - traced to persisted user:// options drift between
   sandbox runs (light quality), not a game change. No action.
+
+### Cycle 729 (Dec 16) - IMPROVED: big scores earn a longer count-up
+- What: the results count-up always ran 1.0s, so a 9000-point run spun
+  0-to-final too fast to read while a 200-point run counted gently. The
+  count now stays 1.0s up to 500 points and stretches to 2.0s at 5000+.
+  Ordinary runs are unchanged; reduced motion still settles instantly.
+- Verdict: improved (probe godot/tools/w26_c729_countdur_probe.gd: 237
+  points -> 60 frames / dur 1.0 / settles "237 points"; 9000 -> 121 frames
+  / dur 2.0 / settles "9000 points"). Feel/logic change; the probe is the
+  evidence, no rendered pair.
+- Validation: 8/8 targeted suites pass; last full 107/107 at 13:51 SGT.

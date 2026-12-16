@@ -291,6 +291,7 @@ func run():
  while g.beat_countup_target>=0 and cu_frames<3000: await process_frame; cu_frames+=1
  assert(g.message.text.contains(g.score_breakdown()),"the settled breakdown matches")
  assert(g.message.text.contains("/ 47s"),"the settled run time is the final value")
+ assert(absf(g.get("beat_countup_dur")-1.0)<0.001,"an ordinary score counts in 1s")
  g.queue_free();await process_frame
  # W26 cycle 721: hazard action cues hide when the run ends - no stale
  # JUMP / SLIDE / DODGE words hang over the results menu.
@@ -349,6 +350,19 @@ func run():
  assert(g.status_label.text=="SHIELD READY","shield alone keeps its line")
  g.chain=2;g.chain_time=3.1;g.update_hud()
  assert(g.status_label.text.begins_with("SHIELD + CHAIN"),"shield plus chain names both")
+ g.queue_free();await process_frame
+ # W26 cycle 729: a big score stretches the count-up toward 2s.
+ g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
+ g.options.motion_system=false;g.options.motion=false;g.options.light=false
+ g.rng.seed=104729
+ g.mode="normal";g.pieces=[];g.options.sound=false;g.start_level();g.stop_audio()
+ await process_frame
+ g.score=9000;g.distance=180;g.collected=2;g.elapsed=47.0
+ g.hearts=1;g.guard=0.0;g.hurt()
+ assert(absf(g.get("beat_countup_dur")-2.0)<0.001,"a big score counts over 2s")
+ var big_frames=0
+ while g.beat_countup_target>=0 and big_frames<3000: await process_frame; big_frames+=1
+ assert(g.message.text.contains("9000 points"),"the long count settles on the final score")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

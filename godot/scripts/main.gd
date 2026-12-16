@@ -3811,7 +3811,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # W26 cycle 84: the points number counts up to the final score on the beat
  # screen (set up after show_beat, which cancels any older count).
  var count_up = feel_allowed() and int(score) > 0
- if count_up: beat_args[1] = 0
+ if count_up:
+  # The first paint must match the start of the count, not mix zero
+  # points with the final distance, time and score breakdown.
+  beat_args = [reason, 0, 0, 0, fmt_playtime(0), result_note, format_breakdown_parts([0, 0, 0, 0, 0, 0])]
  # W26 cycle 160: the results retry button names its mode, matching RETRY
  # CHECKPOINT / RETRY DAILY - mission and chase no longer read as a generic run.
  var retry_label := "RETRY MISSION" if mode == "mission" else "RETRY CHASE" if mode == "chase" else "RETRY RUN"
@@ -3823,7 +3826,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   beat_countup_dist_target = int(distance)
   beat_countup_treats_target = collected
   beat_countup_title = beat_title
-  beat_countup_args = [reason, 0, int(distance), collected, duration, result_note, score_breakdown()]
+  beat_countup_args = beat_args
   beat_countup_parts = score_breakdown_parts()
   beat_countup_time_target = int(elapsed)
   # W26 cycle 729: a 9000-point run counted 0-to-final in the same 1s as a

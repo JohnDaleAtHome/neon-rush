@@ -1972,11 +1972,13 @@ func _process(dt):
  var gold_just_unlocked: bool = not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]
  if gold_just_unlocked:
   run_goal = true
-  gold_unlocked = true
-  options.gold = true
-  save_options()
-  apply_options()
-  message.text = "GOLD ACCENTS UNLOCKED - 250m + 10 treats"
+  var first_gold: bool = not gold_unlocked
+  if first_gold:
+   gold_unlocked = true
+   options.gold = true
+   save_options()
+   apply_options()
+  message.text = "GOLD ACCENTS UNLOCKED - 250m + 10 treats" if first_gold else "GOLD EARNED - 250m + 10 treats"
   # W26 cycle 50: the gold unlock is the run's payoff moment - celebrate it
   # with a gold burst and pop, not just a message line (feel-gated).
   if feel_allowed():

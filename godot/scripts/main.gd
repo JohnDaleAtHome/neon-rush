@@ -243,6 +243,7 @@ var squash_t = 0.0
 var squash_amp = 0.0
 # W26 cycle 717: the landing-spot shadow under Mochi.
 var player_shadow: MeshInstance3D = null
+var player_shield_ring: MeshInstance3D = null
 # W26 cycle 706: brief HitReact flinch on a surviving hit; cycle 708 reuses
 # the same one-shot lockout for the guardian Punch. The lockout keeps the
 # per-frame locomotion line from stomping either clip (both feel-gated).
@@ -469,6 +470,25 @@ func _ready():
  player_shadow.material_override = shadow_mat
  player_shadow.position = Vector3(0, 0.015, 0)
  add_child(player_shadow)
+ # W26 cycle 725: a held shield read only in the HUD text - give Mochi a
+ # soft ground ring while the shield is up, so the protection reads on the
+ # runner herself. State information, not juice: it shows in every motion
+ # mode; the gentle pulse stays feel-gated.
+ player_shield_ring = MeshInstance3D.new()
+ var ring_torus = TorusMesh.new()
+ ring_torus.inner_radius = 0.55
+ ring_torus.outer_radius = 0.72
+ ring_torus.rings = 24
+ ring_torus.ring_segments = 10
+ player_shield_ring.mesh = ring_torus
+ var ring_mat = StandardMaterial3D.new()
+ ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+ ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+ ring_mat.albedo_color = Color(0.45, 1.0, 0.72, 0.4)
+ player_shield_ring.material_override = ring_mat
+ player_shield_ring.position = Vector3(0, 0.02, 0)
+ player_shield_ring.visible = false
+ add_child(player_shield_ring)
  build_scenery()
  build_stars()
  meadow_visual = load("res://scripts/visuals/meadow_visual.gd").new()
@@ -2283,6 +2303,14 @@ func _process(dt):
  if is_instance_valid(player_shadow):
   player_shadow.position = Vector3(player.position.x, 0.015, player.position.z)
   player_shadow.visible = player.visible
+ if is_instance_valid(player_shield_ring):
+  player_shield_ring.position = Vector3(player.position.x, 0.02, player.position.z)
+  player_shield_ring.visible = player.visible and shield
+  if feel_allowed():
+   var ring_pulse: float = 1.0 + 0.06 * sin(elapsed * 4.0)
+   player_shield_ring.scale = Vector3(ring_pulse, 1.0, ring_pulse)
+  elif player_shield_ring.scale != Vector3.ONE:
+   player_shield_ring.scale = Vector3.ONE
   var shadow_spread: float = clampf(1.0 - height * 0.22, 0.5, 1.0)
   player_shadow.scale = Vector3(shadow_spread, 1.0, shadow_spread)
   player_shadow.material_override.albedo_color.a = 0.3 * clampf(1.0 - height * 0.3, 0.35, 1.0)
@@ -4257,6 +4285,7 @@ func show_story_encounter(which: int):
  # W26 cycle 718: the c717 landing-spot shadow syncs its visibility in the
  # run loop, which the beat card stops - hide it with Mochi here.
  if is_instance_valid(player_shadow): player_shadow.hide()
+ if is_instance_valid(player_shield_ring): player_shield_ring.hide()
  dimmer.color.a = 0.35
  var actor = Node3D.new()
  actor.name = "KindnessActor"

@@ -3614,3 +3614,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In both staged Chase renders, the pause card shows 254,123 points, 54,321m and 1,432 treats on the same line, with shadow gap, hearts and Resume still in place. Capture: `godot/tools/w26_c789_pause_metrics_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c789-390x844-before.png), [portrait after](sprint-shots/c789-390x844-after.png), [landscape before](sprint-shots/c789-844x390-before.png), [landscape after](sprint-shots/c789-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites. Stats-in-play opens the Chase pause card, checks all three values, then resumes and checks the unchanged result data. Last full 107/107 at 00:19 SGT.
+
+### Cycle 790 (Dec 17) - group large values on the live HUD (ca66ce9)
+- What: the Classic, Daily and Chase live counters group digits for score, distance, treat count and applicable record values. Timer units, record comparisons and gameplay data are unchanged.
+- Verdict: improved. Both inspected Chase HUDs show 254,123 points and 54,321m, matching the results and pause display. With 1,432 treats and one heart the chip stays above the progress strip and clear of Pause. Capture: `godot/tools/w26_c790_live_metrics_capture.gd` (staged high counters, not a playthrough).
+- Evidence: [portrait before](sprint-shots/c790-390x844-before.png), [portrait after](sprint-shots/c790-390x844-after.png), [landscape before](sprint-shots/c790-844x390-before.png), [landscape after](sprint-shots/c790-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites. HUD telemetry checks grouping and clearance across four window sizes and both compact settings. Game Feel checks score-only, distance-only, joint and tied record cases. Last full 107/107 at 00:19 SGT.

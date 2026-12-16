@@ -48,7 +48,7 @@ func run():
  g.stats["easy"] = {"best": 1240, "distance": 380, "treats": 0, "seconds": 0, "runs": 3}
  g.mode = "easy"
  g.update_hud()
- assert(g.hud.text.contains("Best 1240 - 380m"), "HUD shows score and distance best: %s" % g.hud.text.replace("\n", " | "))
+ assert(g.hud.text.contains("Best 1,240 - 380m"), "HUD shows score and distance best: %s" % g.hud.text.replace("\n", " | "))
  # Daily uses today's goal, never an all-time best from a different seed.
  g.mode = "daily"
  g.stats["daily_last_date"] = g.date_days_ago(1)

@@ -3203,10 +3203,14 @@ func guardian_max_hp() -> int:
 func playable_sea_exit() -> bool:
  return unlock and mode == "story" and level == 3
 
+func format_hud_elapsed(seconds: int) -> String:
+ if seconds < 60: return "%ds" % seconds
+ if seconds < 3600: return "%dm %02ds" % [seconds / 60, seconds % 60]
+ # Keep seconds visible without forcing players to convert hundreds of minutes.
+ return "%dh %02dm %02ds" % [seconds / 3600, (seconds % 3600) / 60, seconds % 60]
+
 func update_hud():
- var seconds := int(elapsed)
- # Always keep seconds visible on the live timer, even on hour-long runs.
- var timer := "%ds" % seconds if seconds < 60 else "%dm %02ds" % [seconds / 60, seconds % 60]
+ var timer := format_hud_elapsed(int(elapsed))
  if running and not paused and mode == "story" and level == 5 and guardian_feedback_time > 0: message.text = ""
  var extra_metric=mode=="chase" or (mode=="story" and level in [4,5]) or (mode=="mission" and mission_phase==2)
  hud.add_theme_font_size_override("font_size",14 if options.compact or extra_metric else 17)

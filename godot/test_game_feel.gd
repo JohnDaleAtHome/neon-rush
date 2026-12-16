@@ -120,5 +120,20 @@ func run():
  await create_timer(0.7,true,false,true).timeout
  assert(g.current_action=="Run" and g.react_t==0.0,"Run resumes after the flinch")
  g.queue_free();await process_frame
+ # W26 cycle 708: a moonlight shot throws the shipped Punch clip in full
+ # motion, hands back to Run, and stays a plain shot under light quality.
+ g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
+ g.options.motion_system=false;g.options.motion=false;g.options.light=false
+ g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.start_level()
+ g.options.sound=false;g.stop_audio()
+ await process_frame
+ g.input_action(3)
+ assert(g.current_action=="Punch" and g.react_t>0.0,"a guardian shot throws a punch")
+ await create_timer(0.5,true,false,true).timeout
+ assert(g.current_action=="Run","Run resumes after the punch")
+ g.options.light=true;g.apply_options()
+ g.input_action(3)
+ assert(g.current_action=="Run","light quality skips the punch")
+ g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

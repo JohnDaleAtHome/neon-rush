@@ -3044,3 +3044,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c706_hitreact_probe.gd` (timeline), `godot/tools/w26_c706_hitreact_capture.gd` (shots).
 - Rendered evidence: [390x844 before](sprint-shots/c706-390x844-before.png), [390x844 after](sprint-shots/c706-390x844-after.png), [844x390 before](sprint-shots/c706-844x390-before.png), [844x390 after](sprint-shots/c706-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 09:20 SGT on Dec 16.
+
+## Cycle 708 - throw a punch with each guardian moonlight shot (8121cf1)
+- What: firing at the guardian spawned the mint muzzle burst and the shot, but Mochi never moved - the shipped Punch clip was never played. Each shot now throws the punch in full motion, handing back to Run (or a jump or slide) after 0.3s through the same one-shot lockout the c706 flinch uses. The fire cooldown, the shot itself and every fight cue are unchanged; reduced motion and light mode keep the plain shot.
+- Verdict: improved. The probe timeline shows Run -> Punch within a frame of the shot, holding the 0.3s fire cooldown, then Run resumes. Rendered shots at both sizes show the raised-arm throw at the identical fight frame (probe-decisive; the pose difference is subtle in stills). The native feel test pins the punch, the resume and the still-gated light mode.
+- Replay: `godot/tools/w26_c708_punch_probe.gd` (timeline), `godot/tools/w26_c708_punch_capture.gd` (shots).
+- Rendered evidence: [390x844 before](sprint-shots/c708-390x844-before.png), [390x844 after](sprint-shots/c708-390x844-after.png), [844x390 before](sprint-shots/c708-844x390-before.png), [844x390 after](sprint-shots/c708-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 107/107 at 10:15 SGT on Dec 16.

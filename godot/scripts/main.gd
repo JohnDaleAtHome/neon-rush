@@ -194,6 +194,7 @@ var beat_countup_args = []
 var beat_countup_parts = []
 var beat_countup_dist_target = 0
 var beat_countup_treats_target = 0
+var beat_countup_time_target = 0
 # W26 cycle 88: run-start fade - the world fades in over ~0.35s instead of
 # popping in (feel-gated; dedicated overlay so the shared dimmer is untouched).
 var run_fade: ColorRect = null
@@ -1821,6 +1822,9 @@ func _process(dt):
   # instead of sitting at their final values during the count.
   beat_countup_args[2] = int(round(beat_countup_dist_target * count_ease))
   beat_countup_args[3] = int(round(beat_countup_treats_target * count_ease))
+  # W26 cycle 720: the run time sat at its final value while the other
+  # numbers ticked up - tick it with the same ease so the row climbs together.
+  beat_countup_args[4] = fmt_playtime(int(round(beat_countup_time_target * count_ease)))
   # W26 cycle 719: the breakdown sat at its final values while the points
   # ticked up, so the lines contradicted each other mid-count. Tick each
   # part and derive travel from the shown points so it always adds up.
@@ -3774,6 +3778,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   beat_countup_title = beat_title
   beat_countup_args = [reason, 0, int(distance), collected, duration, result_note, score_breakdown()]
   beat_countup_parts = score_breakdown_parts()
+  beat_countup_time_target = int(elapsed)
  # W26 cycle 58: a run that ends on a new best gets a gold flash over the
  # beat screen (overlay reads through the dimmer, unlike world bursts).
  if is_new_best and feel_allowed(): flash_gold_beat()

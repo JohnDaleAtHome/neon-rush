@@ -1118,7 +1118,7 @@ func start_level(play_start_cue: bool = true):
  # ("Three treats build a magnet chain") - name the actual ritual instead.
  if mode == "daily":
   # A replay uses the same seed and still ends at the ritual goal.
-  message.text = "Already cleared today. Replay the same %dm route." % DAILY_GOAL if str(stats.get("daily_last_date", "")) == daily_date() else "Same layout all day - reach %dm to clear today's ritual." % DAILY_GOAL
+  message.text = "Already cleared today. Replay the same %dm route." % DAILY_GOAL if str(stats.get("daily_last_date", "")) == daily_date() else "Same route all day. Reach %dm to clear it.\nJump low blocks. Switch lanes for tall ones." % DAILY_GOAL
  elif mode != "story": message.text = NeonHudTheme.mode_hint(mode)
  banner_time = 7.0 if options.banners else 0.1
  story_line = STORY_INTRO_LINES[level] if mode == "story" else ""

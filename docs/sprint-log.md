@@ -3774,3 +3774,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The status strip reads "HALFWAY TO THE CINNAMON BLOSSOM" in place of a stale "GO!" in both orientations, with the path meter and backing unchanged. Capture: `godot/tools/w26_c815_path_half_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c815-390x844-before.png), [portrait after](sprint-shots/c815-390x844-after.png), [landscape before](sprint-shots/c815-844x390-before.png), [landscape after](sprint-shots/c815-844x390-after.png). Inspected the composite of all four.
 - Validation: full native 107/107 at 05:51 SGT (20 + 26 + 31 + 30), run because the change sits in the main loop. Story voice has new assertions for before, at and after the midpoint.
+
+### Cycle 816 (Dec 17) - announce the halfway point of the Daily ritual (ee57aa9)
+- What: the Daily run now shows "HALFWAY TO 300m" once, for 1.8 seconds, at 150m, the same notice Story chapters got in cycle 815. Text only, no timing or spawn changes.
+- Verdict: improved. The strip reads "HALFWAY TO 300m" in place of a stale "GO!" in both orientations, with the progress line and meter in place. The capture freezes the opening banner on screen, which in real play has cleared by 150m, so the landscape frame looks tighter than play will. Capture: `godot/tools/w26_c816_daily_half_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c816-390x844-before.png), [portrait after](sprint-shots/c816-390x844-after.png), [landscape before](sprint-shots/c816-844x390-before.png), [landscape after](sprint-shots/c816-844x390-after.png). Inspected the composite of all four.
+- Validation: 6 focused native suites passed (stats in play with new before, at and once-only assertions, Daily ritual, HUD telemetry, game feel, systems, session proxies). Last full native 107/107 at 05:51 SGT.

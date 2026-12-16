@@ -58,6 +58,19 @@ func run():
  g.stats["daily_last_date"] = g.daily_date()
  g.update_hud()
  assert(g.hud.text.contains("Cleared today"), "today's clear remains visible on replay")
+ g.mode = "daily"
+ g.start_level()
+ g.running = true
+ g.distance = float(g.DAILY_GOAL) / 2.0 - 1.0
+ g._process(0.016)
+ assert(g.pickup_feedback != "HALFWAY TO 300m", "no halfway notice before the midpoint")
+ g.distance = float(g.DAILY_GOAL) / 2.0 + 1.0
+ g._process(0.016)
+ assert(g.pickup_feedback == "HALFWAY TO 300m" and g.path_half_announced, "Daily names its halfway point")
+ g.pickup_feedback = ""
+ g.pickup_feedback_time = 0.0
+ g._process(0.016)
+ assert(g.pickup_feedback != "HALFWAY TO 300m", "Daily halfway notice fires once")
  g.mode = "story"
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)

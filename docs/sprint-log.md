@@ -3328,3 +3328,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The same crossing frame reads as narration instead of an instruction. Inspected the matched compact landscape and portrait renders and checked the text fits at 320px. Replay: `godot/tools/w26_c738_crossing_controls_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c738-390x844-after.png), [portrait after](sprint-shots/c740-390x844-after.png), [landscape before](sprint-shots/c738-844x390-after.png), [landscape after](sprint-shots/c740-844x390-after.png), [320px check](sprint-shots/c740-320x568-after.png).
 - Validation: 9/9 targeted native suites including the bridge payoff hint; last full 107/107 at 15:52 SGT.
+
+### Cycle 741 (Dec 16) - restore the pickup score tint (575d10e)
+- What: the collect-spark loop reset the HUD to white on the same frame that the score pulse painted it gold. Let the score pulse own its tint and reset it when the pulse ends or motion effects are disabled. Points, pulse duration and low-heart coloring are unchanged.
+- Verdict: improved. Five frames after the same +50 pickup, HUD text went from white to gold (blue channel 1.00 to 0.71, same scale 1.087) in both inspected layouts. Reduced motion stayed neutral white and at scale 1.0. Replay: `godot/tools/w26_c741_hud_tint_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c741-390x844-before.png), [portrait after](sprint-shots/c741-390x844-after.png), [landscape before](sprint-shots/c741-844x390-before.png), [landscape after](sprint-shots/c741-844x390-after.png), [reduced motion](sprint-shots/c741-390x844-reduced.png).
+- Validation: 8/8 targeted native suites including an active-spark and reduced-motion reset check. Last full 107/107 at 15:52 SGT.

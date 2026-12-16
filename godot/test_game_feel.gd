@@ -86,6 +86,15 @@ func run():
  g.options.motion_system=false;g.options.motion=false;g.options.light=false
  g.mode="story";g.level=0;g.start_level();g.apply_options()
  assert(g.pickup_feedback!="GO!","full motion keeps the pop, not the text")
+ # W26 cycle 741: the collect-spark pass must not erase the HUD tint.
+ g.spawn_collect_spark(g.player.position)
+ g.hud_pulse_score=g.score-12.0
+ g.update_feel(1.0/60.0)
+ assert(g.collect_sparks.size()==1 and g.hud.self_modulate.b<0.8 and g.hud.scale.x>1.0,"a score jump paints and scales the HUD while a spark is active")
+ g.options.motion=true
+ g.update_feel(1.0/60.0)
+ assert(g.hud.self_modulate==Color.WHITE and g.hud.scale==Vector2.ONE and g.hud_pulse==0.0,"reduced motion clears the active pulse")
+ g.options.motion=false
  await avg_process_frames(40) # warm-up: world build spikes settle
  var baseline=await avg_process_frames(60)
  # Clear the W26 cycle 48 run-start GO! burst so the hurt check counts only

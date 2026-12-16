@@ -51,7 +51,10 @@ func run():
  g.mission_cores = 6
  g._process(0.016)
  assert(g.mission_phase == 1)
- assert(g.message.text.is_empty(), "the completed gathering hint leaves on the transition frame")
+ assert(g.message.text == "Frost Moon: slide under arches.\nJump low blocks." and g.banner_time == 4.0, "the frost phase names its two hazards for four seconds")
+ g.banner_time = 0.01
+ g._process(0.02)
+ assert(g.message.text.is_empty(), "the frost hint leaves after its banner")
  assert(g.status_label.text == "THE SKY SHIFTS", "the live phase-shift notice is kept")
  g.mission_time = 9.0
  g.update_hud()

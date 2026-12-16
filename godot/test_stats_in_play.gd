@@ -168,6 +168,19 @@ func run():
   assert(g.action.text == "RETRY MISSION" and retry[3] in g.history[0].outcome)
  g.mode = "easy"
 
+ # A fatal hit states why Chase ended and is distinct from being caught.
+ g.mode = "chase"
+ g.start_level()
+ g.guard = 0.0
+ g.hearts = 1
+ g.hurt()
+ assert("Out of hearts. Hits draw the shadow closer." in g.message.text and g.action.text == "RETRY CHASE")
+ assert(g.history[0].outcome.begins_with("Three hits ended the chase."))
+ g.start_level()
+ g.finish_run("The shadow caught up. Treats push it back.")
+ assert("The shadow caught up." in g.message.text and "Out of hearts" not in g.message.text)
+ g.mode = "easy"
+
  # The deepest compact result leaves the stats button fully on screen.
  root.content_scale_size = Vector2i.ZERO
  root.size = Vector2i(1082, 500)

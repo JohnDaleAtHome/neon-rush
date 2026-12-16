@@ -3554,3 +3554,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The staged 1,000-point eclipse-ring result now puts the timed jump advice on one line instead of two. Portrait gains space above Retry; in landscape the Stats button ends at 483 rather than 490 of 500 logical units, and the standard button gaps fit. Capture: `godot/tools/w26_c779_mission_retry_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c779-390x844-before.png), [portrait after](sprint-shots/c779-390x844-after.png), [landscape before](sprint-shots/c779-844x390-before.png), [landscape after](sprint-shots/c779-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites. Stats-in-play drives a fatal hit for each of the three phases and the eclipse ring, and checks Retry and the preserved outcome. Last full native 107/107 at 22:16 SGT.
+
+### Cycle 780 (Dec 16) - fit the Chase last-heart explanation (df73233)
+- What: a Chase run that ends on the last heart says "Out of hearts. Hits draw the shadow closer." Being caught by the shadow still has its separate tip. The stored outcome, score and shadow behavior are unchanged.
+- Verdict: improved. With 1,000 points and a Gold shortfall, the one-line tip leaves the portrait bonus line unobstructed. In landscape it brings the Stats button bottom from 512 to 490 in a 500-unit logical viewport, keeping all controls visible. Capture: `godot/tools/w26_c780_chase_retry_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c780-390x844-before.png), [portrait after](sprint-shots/c780-390x844-after.png), [landscape before](sprint-shots/c780-844x390-before.png), [landscape after](sprint-shots/c780-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites. Stats-in-play exercises a last-heart Chase hit and the distinct caught-by-shadow result. Last full native 107/107 at 22:16 SGT.

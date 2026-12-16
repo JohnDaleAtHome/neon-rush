@@ -3251,3 +3251,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   Before: docs/sprint-shots/c727-390x844-before.png docs/sprint-shots/c727-844x390-before.png
   After: docs/sprint-shots/c727-390x844-after.png docs/sprint-shots/c727-844x390-after.png
 - Validation: 8/8 targeted suites pass; last full 107/107 at 13:01 SGT.
+
+### Cycle 728 (Dec 16) - validation wake, no [improve] commit
+- Full native regression run fresh on HEAD a4e866a: 107/107 at 13:51 SGT
+  (covers c723-c727). Next full due ~14:51 SGT.
+- Scout note: the Meadow rendered bright at 13:05 and dark at 13:51 on the
+  same script/seed - traced to persisted user:// options drift between
+  sandbox runs (light quality), not a game change. No action.

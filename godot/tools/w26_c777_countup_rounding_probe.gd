@@ -29,7 +29,7 @@ func run():
    var shown: int = g.beat_countup_args[1]
    var row: String = g.beat_countup_args[6]
    var total := 0
-   for token in row.replace("\n", " ").split(" "):
+   for token in row.replace("\n", " ").replace("\u00a0", " ").split(" "):
     if token.is_valid_int(): total += int(token)
    if total != shown:
     if mismatches == 0: print("FIRST frame=", frame + 1, " headline=", shown, " sources=", total)

@@ -3578,3 +3578,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In a staged long Chase result, portrait used to show "4h" at the end of one line with "11m" stranded on the next. Now "4h 11m" wraps together, with no extra line or moved button. The landscape value stays on the same line as the other stats. Capture: `godot/tools/w26_c783_duration_wrap_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c783-390x844-before.png), [portrait after](sprint-shots/c783-390x844-after.png), [landscape before](sprint-shots/c783-844x390-before.png), [landscape after](sprint-shots/c783-844x390-after.png). Inspected all four.
 - Validation: 3/3 focused suites covering the long portrait fixture, the animated time counter and portrait framing. Last full native 107/107 at 23:21 SGT.
+
+### Cycle 784 (Dec 16) - keep each bonus amount and its label together (7853f59)
+- What: each score bonus is one unbroken group on the results card. The breakdown can still wrap between groups; the score and underlying bonus values are unchanged.
+- Verdict: improved. Portrait previously left the word "miss" on a separate line of the staged long Chase result. Now "+15735 near miss" wraps together, without moving Retry. Landscape still fits all three groups on one line. Capture: `godot/tools/w26_c783_duration_wrap_capture.gd` (reused unchanged).
+- Evidence: [portrait before](sprint-shots/c784-390x844-before.png), [portrait after](sprint-shots/c784-390x844-after.png), [landscape before](sprint-shots/c784-844x390-before.png), [landscape after](sprint-shots/c784-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites, plus the count-up probe still found zero mismatches across 3,123 sampled ticks after accounting for nonbreaking spaces. Last full native 107/107 at 23:21 SGT.

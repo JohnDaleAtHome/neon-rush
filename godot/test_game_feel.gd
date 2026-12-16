@@ -300,7 +300,7 @@ func run():
  var shown_pts: int = int(mid_lines[3].split(" ")[0])
  var parts_sum := 0
  for ln in [mid_lines[5], mid_lines[6]]:
-  for tok in ln.replace(" + ", " ").split(" "):
+  for tok in ln.replace("\u00a0", " ").split(" "):
    if tok.is_valid_int(): parts_sum += int(tok)
  assert(parts_sum==shown_pts,"the count-up breakdown adds up mid-count")
  var cu_frames=0

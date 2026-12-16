@@ -62,6 +62,7 @@ func run():
  g.distance = 280.2
  g.finish_run("OUT OF HEARTS")
  assert(g.message.text.contains("20m short of the ritual goal"), "Daily result shows the remaining distance")
+ assert(g.message.text.begins_with("DAILY NOT CLEARED"), "a first Daily crash cannot read as a clear")
  assert(g.action.text == "RETRY DAILY", "an unfinished ritual offers retry")
  g.start_level()
  g.stats["daily_last_date"] = g.daily_date()

@@ -155,5 +155,28 @@ func run():
    assert("NEW BEST" not in g.message.text)
    assert(("matched!" in g.message.text) == (near_case[0] > 0))
 
+ # The deepest compact result leaves the stats button fully on screen.
+ root.content_scale_size = Vector2i.ZERO
+ root.size = Vector2i(1082, 500)
+ await process_frame
+ g.set_process(false)
+ g.options.motion_system = false
+ g.options.motion = true
+ g.start_level()
+ g.distance = 249.0
+ g.collected = 10
+ g.score = 1000.0
+ g.chain_bonus = 45
+ g.jump_bonus = 40
+ g.risk_bonus = 30
+ g.finish_run("Low block: jump as it gets close.")
+ for frame in range(3): await process_frame
+ assert(g.stats_button.get_global_rect().end.y <= root.get_visible_rect().size.y - 8.0)
+ assert(g.stats_button.size.y >= 44 and g.action.size.y >= 56)
+ root.size = Vector2i(390, 844)
+ await process_frame
+ g.adapt_layout()
+ assert(not g.panel.has_theme_constant_override("separation"))
+
  print("PASS test_stats_in_play")
  quit()

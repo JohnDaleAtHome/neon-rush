@@ -184,6 +184,24 @@ func run():
  while g.boss_hp==hp_before and flash_frames<600: g.boss_clock=3.0;g.boss_lane=1; await process_frame; flash_frames+=1
  assert(g.boss_hp==hp_before-1 and g.boss_flash_t==0.0,"light quality skips the guardian flash")
  g.options.light=false;g.apply_options()
+ # W26 cycle 712: a shot into the closed shield pops the eclipse ring in
+ # full motion; light quality keeps the ring steady. Clock pinned at 10.0s:
+ # closed window, center lane.
+ g.boss_clock=10.0;g.boss.position.x=0.0
+ while g.fire_time>0.0: await process_frame
+ g.input_action(3)
+ var pop_frames=0
+ while g.boss_ring_pop_t==0.0 and pop_frames<600: g.boss_clock=10.0; await process_frame; pop_frames+=1
+ g.boss_clock=10.0; await process_frame # the absorb sets the timer; the scale pass reads it next frame
+ assert(g.boss_ring_pop_t>0.0 and g.boss.get_node("EclipseRing").scale.x>1.02,"a blocked shot pops the shield ring")
+ while g.boss_ring_pop_t>0.0: g.boss_clock=10.0; await process_frame
+ assert(g.boss.get_node("EclipseRing").scale.x==1.0,"the ring settles after the pop")
+ g.options.light=true;g.apply_options()
+ while g.fire_time>0.0: await process_frame
+ g.input_action(3)
+ pop_frames=0
+ while g.entities.any(func(e): return e.get_meta("kind","")=="shot") and pop_frames<600: g.boss_clock=10.0; await process_frame; pop_frames+=1
+ assert(g.boss_ring_pop_t==0.0 and g.boss.get_node("EclipseRing").scale.x==1.0,"light quality skips the ring pop")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

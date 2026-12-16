@@ -3072,3 +3072,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c711_guardian_flash_probe.gd` (hit timeline), `godot/tools/w26_c711_guardian_flash_capture.gd` (shots).
 - Rendered evidence: [390x844 before](sprint-shots/c711-390x844-before.png), [390x844 after](sprint-shots/c711-390x844-after.png), [844x390 before](sprint-shots/c711-844x390-before.png), [844x390 after](sprint-shots/c711-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.
+
+## Cycle 712 - pop the eclipse ring when the shield absorbs a shot (d27cf1d)
+- What: a shot into the closed shield (or a spent green window) already played the absorb thud and named the block in text, but the shield itself never reacted. The eclipse ring now pops outward to 1.15x and settles over 0.18s on an absorb, so a connected block reads on the guardian, not only in the HUD. Feel-gated; light quality keeps the ring steady. Shield windows, hit rules and guardian HP are unchanged.
+- Verdict: improved. The probe fires into a pinned closed window: ring scale 1.000 -> 1.136 at the absorb frame -> settles to 1.000 over 0.18s, hp untouched. Rendered shots at both sizes confirm the absorb frame with no layout regression (the pop is brief and at range, so the probe timeline is the decisive evidence). The native feel test pins the pop, the settle and the light-quality skip.
+- Replay: `godot/tools/w26_c712_ring_pop_probe.gd` (absorb timeline), `godot/tools/w26_c712_ring_pop_capture.gd` (shots).
+- Rendered evidence: [390x844 before](sprint-shots/c712-390x844-before.png), [390x844 after](sprint-shots/c712-390x844-after.png), [844x390 before](sprint-shots/c712-844x390-before.png), [844x390 after](sprint-shots/c712-844x390-after.png).
+- Validation: 10/10 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.

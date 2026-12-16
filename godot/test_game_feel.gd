@@ -292,5 +292,19 @@ func run():
  assert(g.message.text.contains(g.score_breakdown()),"the settled breakdown matches")
  assert(g.message.text.contains("/ 47s"),"the settled run time is the final value")
  g.queue_free();await process_frame
+ # W26 cycle 721: hazard action cues hide when the run ends - no stale
+ # JUMP / SLIDE / DODGE words hang over the results menu.
+ g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
+ g.options.motion_system=false;g.options.motion=false;g.options.light=false
+ g.rng.seed=104729
+ g.mode="normal";g.pieces=[];g.options.sound=false;g.start_level();g.stop_audio()
+ var cue_run_frames=0
+ while g.running and cue_run_frames<6000: await process_frame; cue_run_frames+=1
+ assert(not g.running,"the seeded run ends")
+ var visible_cues=0
+ for hazard in g.entities:
+  if is_instance_valid(hazard) and hazard.has_meta("action_cue") and hazard.get_meta("action_cue").visible: visible_cues+=1
+ assert(visible_cues==0,"no hazard action cue stays visible over the results menu")
+ g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

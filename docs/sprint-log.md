@@ -3151,3 +3151,17 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   Before: docs/sprint-shots/c720-390x844-before.png docs/sprint-shots/c720-844x390-before.png
   After: docs/sprint-shots/c720-390x844-after.png docs/sprint-shots/c720-844x390-after.png
 - Validation: 8/8 targeted suites pass; last full 107/107 at 12:11 SGT.
+
+### Cycle 721 (Dec 16) - IMPROVED: no stale action words over the results menu
+- What: hazard action cues (JUMP / SLIDE / DODGE) are act-now instructions,
+  but when a run ended the last frame's words kept hanging over the results
+  menu - a red DODGE floated above RETRY RUN on the death card. The death
+  frame re-runs refresh_hazard_cues after finish_run, so hiding them in
+  finish_run was not enough; refresh_hazard_cues now hides every cue
+  whenever the run is not running. Cues re-show on retry via the run loop's
+  per-frame refresh.
+- Verdict: improved (probe godot/tools/w26_c721_cue_probe.gd: 2 cues, 0
+  visible after death; captures godot/tools/w26_c721_cue_capture.gd).
+  Before: docs/sprint-shots/c721-390x844-before.png docs/sprint-shots/c721-844x390-before.png
+  After: docs/sprint-shots/c721-390x844-after.png docs/sprint-shots/c721-844x390-after.png
+- Validation: 8/8 targeted suites pass; last full 107/107 at 12:11 SGT.

@@ -3175,6 +3175,13 @@ func update_hud():
   var best_pts = int(stats.get(mode, {}).get("best", 0))
   var best_m = int(stats.get(mode, {}).get("distance", 0))
   var best_line = "Best %d - %dm" % [best_pts, best_m] if best_pts > 0 or best_m > 0 else "First run - set a record!"
+  # W26 cycle 723: once the live run passes the stored best, the pinned old
+  # record reads stale for the rest of the run - the HUD keeps saying
+  # "Best 1234" while the player is at 4129. Name the live record as it
+  # grows. Display only; the c2134 pop and the c58 results tag already
+  # cover the one-shot moments, this is the persistent readout.
+  if best_pts > 0 and int(score) > best_pts and running:
+   best_line = "NEW BEST: %d - %dm" % [int(score), int(distance)]
   if mode == "daily":
    # W26 cycle 188: a same-day replay's HUD said only "Cleared today" -
    # name today's distance mark so the replay has a target.

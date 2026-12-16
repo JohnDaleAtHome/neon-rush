@@ -76,11 +76,15 @@ func run():
  for e in g.entities: e.queue_free()
  g.entities.clear()
  g.distance = g.DAILY_GOAL - 0.05
+ g.pickup_feedback = "LIVE PICKUP ONLY"
+ g.pickup_feedback_time = 10.0
  for i in range(10):
   g.guard = 99.0
   await process_frame
   if not g.running: break
  assert(not g.running, "daily run ends at the goal distance")
+ assert(g.status_label.text.is_empty() and not g.status_back.visible, "live feedback must not reappear on the result card")
+ assert(g.message.position.y < g.panel.position.y, "result message starts above the retry button")
  assert(g.stats.get("daily_last_date") == g.daily_date(), "daily completion recorded for today")
  var rec = g.stats.get("daily", {})
  assert(int(rec.get("runs", 0)) >= 1, "daily attempt recorded in stats")

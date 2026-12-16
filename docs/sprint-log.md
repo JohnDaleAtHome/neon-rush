@@ -3401,3 +3401,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The same 251m / 10-treat repeat completion used to enable gold and display another unlock. Now the goal still completes, the banner says GOLD EARNED, and the staged off setting stays off, preserving Mochi's chosen accent. Replay: `godot/tools/w26_c753_repeat_gold_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c753-390x844-before.png), [portrait after](sprint-shots/c753-390x844-after.png), [landscape before](sprint-shots/c753-844x390-before.png), [landscape after](sprint-shots/c753-844x390-after.png). Inspected all four.
 - Validation: 13/13 targeted suites, then reran the two goal/material tests on the final banner wording (2/2). The goal test checks first unlock, repeat goal, and the persisted off setting. Last full 107/107 at 17:53 SGT.
+
+### Cycle 754 (Dec 16) - let the result card own the finishing frame (8b19cc1)
+- What: the final live update could run after the result opened, restore the pickup strip, and move the results down under Retry. Skip that live HUD refresh once the run ends. No gameplay or result copy changed.
+- Verdict: improved. A reduced-motion Daily replay finishes on the same frame as a score record. Before, stray NEW BEST text returned above the result and the landscape buttons covered the result body. Now all result lines fit above Replay in landscape, and in portrait the fitted backing stays behind the result. Replay: `godot/tools/w26_c754_daily_replay_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c754-390x844-before.png), [portrait after](sprint-shots/c754-390x844-after.png), [landscape before](sprint-shots/c754-844x390-before.png), [landscape after](sprint-shots/c754-844x390-after.png). Inspected all four.
+- Validation: 14/14 targeted suites. The Daily test carries a live cue across the real finish line and checks it cannot reappear on the result. Last full 107/107 at 17:53 SGT.

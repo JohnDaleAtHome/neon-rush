@@ -5281,6 +5281,13 @@ func adapt_layout():
      var gap: int = panel.get_theme_constant("separation")
      if visible_buttons > 1:
       panel.add_theme_constant_override("separation", maxi(1, gap - ceili(overflow / float(visible_buttons - 1))))
+  elif text_result:
+   # A portrait screen can be tall enough for the regular layout but still
+   # too short for a dense result and its six controls at their usual anchors.
+   var latest_panel_y: float = size.y - panel.get_combined_minimum_size().y - 8.0
+   var text_room: float = text_height + spacing + 10.0
+   message.position.y = minf(message.position.y, maxf(15.0, latest_panel_y - text_room))
+   panel.position.y = maxf(message.position.y + text_room, minf(panel.position.y, latest_panel_y))
   story_back.position = message.position - Vector2(4, 4)
   story_back.size = Vector2(message.size.x + 8.0, minf(text_height + spacing + 8.0, panel.position.y - story_back.position.y - 8.0))
   story_back.show()

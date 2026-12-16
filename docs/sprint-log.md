@@ -3377,3 +3377,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 ### Cycle 749 (Dec 16) - hourly full native regression
 - At 17:53 SGT, 107/107 native suites passed on `99f20da` through cycle 748. Four foreground batches: 20/20, 26/26, 31/31 and 30/30. Checked the suite log filenames against the current root suite inventory.
 - Regression only; no [improve] counted. Dec 16 remains at 87 validated changes.
+
+### Cycle 750 (Dec 16) - retire stale gathering text at the Mission handoff (4620385)
+- What: when the sixth mochi ends gathering, remove the introductory banner if it is still on screen. Keep the existing phase-shift notice, countdown, meter and timings.
+- Verdict: improved. The phase-two HUD no longer asks for six mochi after they have been collected. Both rendered layouts show the same countdown and meter without the two stale lines or their backing. Replay: `godot/tools/w26_c748_mission_meter_capture.gd` with argument `1`.
+- Evidence: [portrait before](sprint-shots/c750-390x844-before.png), [portrait after](sprint-shots/c750-390x844-after.png), [landscape before](sprint-shots/c750-844x390-before.png), [landscape after](sprint-shots/c750-844x390-after.png). Inspected all four.
+- Validation: 9/9 targeted suites. The systems test checks the intro at launch, removal on the transition frame, and the retained phase-shift notice. Last full 107/107 at 17:53 SGT, before this text-only change.

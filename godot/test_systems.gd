@@ -40,7 +40,9 @@ func run():
  g.export_stats("JSON")
  g.export_stats("CSV")
  g.mode = "mission"
+ g.options.banners = true
  g.start_level()
+ assert(g.message.text == NeonHudTheme.mode_hint("mission"), "Mission intro names the objectives at launch")
  g.mission_cores = 4
  g.update_hud()
  assert(g.progress_label.text == "GATHER MOCHI: 4 / 6" and is_equal_approx(g.chain_bar.size.x, 120.0))
@@ -48,6 +50,8 @@ func run():
  g.mission_cores = 6
  g._process(0.016)
  assert(g.mission_phase == 1)
+ assert(g.message.text.is_empty(), "the completed gathering hint leaves on the transition frame")
+ assert(g.status_label.text == "THE SKY SHIFTS", "the live phase-shift notice is kept")
  g.mission_time = 9.0
  g.update_hud()
  assert(g.progress_label.text == "THE GUARDIAN WAKES IN 9s" and is_equal_approx(g.chain_bar.size.x, 90.0))

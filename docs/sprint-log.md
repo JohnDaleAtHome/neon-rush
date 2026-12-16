@@ -3519,3 +3519,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. A 249m Rush record still reads RUSH DISTANCE RECORD after selecting Chill for the next game, instead of asking players to infer which mode the prior result belongs to. The title and controls fit in both inspected sizes. Capture: `godot/tools/w26_c773_distance_mode_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c773-390x844-before.png), [portrait after](sprint-shots/c773-390x844-after.png), [landscape before](sprint-shots/c773-844x390-before.png), [landscape after](sprint-shots/c773-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites, including game feel's Classic distance record with a separate close miss on score. Last full 107/107 at 21:25 SGT.
+
+### Cycle 774 (Dec 16) - distinguish points from collected treats (31d0f0e)
+- What: the score breakdown labels the base sources as distance points and treat points. The separate result row still shows the pickup count, and bonus breakdown and scoring are unchanged.
+- Verdict: improved. On the 249m Rush result, "Treats: 500 pts" can no longer be confused with 500 pickups when the main row shows 10 actual treats. Both new labels fit on one line in both sizes, with Retry in the same place. Capture: `godot/tools/w26_c774_score_sources_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c774-390x844-before.png), [portrait after](sprint-shots/c774-390x844-after.png), [landscape before](sprint-shots/c774-844x390-before.png), [landscape after](sprint-shots/c774-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused suites. The count-up still adds up at first paint, mid-flight and at rest; near-miss and starlight breakdowns retain their exact bonus values. Last full native 107/107 at 21:25 SGT.

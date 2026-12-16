@@ -287,7 +287,7 @@ func run():
  g.elapsed=47.0
  g.hearts=1;g.guard=0.0;g.hurt()
  assert(g.message.text.contains("0 points / 0m / 0 treats / 0s"),"the results first paint starts all counters together")
- assert(g.message.text.contains("0 distance + 0 treats"),"the first breakdown matches zero points")
+ assert(g.message.text.contains("Distance: 0 pts · Treats: 0 pts"),"the first breakdown matches zero points")
  var opening_back_y: float = g.story_back.size.y
  for i in range(30): await process_frame
  # W26 cycle 720: the run time ticks with the same ease as the other

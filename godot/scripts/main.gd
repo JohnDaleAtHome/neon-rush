@@ -3823,6 +3823,8 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  if not is_new_best and run_best_at_start <= 0 and int(score) > 0:
   best_suffix = " - first record!"
  var score_shortfall := int(run_best_at_start) - int(score)
+ if score_shortfall == 0 and int(run_best_at_start) > 0:
+  best_suffix = " - matched!"
  if score_shortfall > 0 and score_shortfall * 10 <= int(run_best_at_start):
   best_suffix = " - %d %s short!" % [score_shortfall, "point" if score_shortfall == 1 else "points"]
  # W26 cycle 159: a mission that ends with the Guardian alive still read

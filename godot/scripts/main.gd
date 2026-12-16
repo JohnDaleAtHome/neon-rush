@@ -157,6 +157,7 @@ var hearts = 3
 var near_miss_streak = 0
 var near_miss_last = -99.0
 var dew = 0
+var path_half_announced = false
 var level = 0
 var pieces: Array = []
 var entities: Array[Node3D] = []
@@ -1057,6 +1058,7 @@ func start_level(play_start_cue: bool = true):
  last_hit_kind = ""
  dew_prompt_shown = false
  early_bee_done = false
+ path_half_announced = false
  l4_first_wave_done = false
  run_best_at_start = int(stats.get(mode, {}).get("best", 0))
  new_best_announced = false
@@ -2451,6 +2453,11 @@ func _process(dt):
     banner_time = 5.0
     # Mark the start of the fight while the Palace music fades in.
     sound("bell", 0.8)
+  # Story chapters 2 to 5 end on a timer; say so at the halfway point.
+  if mode == "story" and level in [1, 2, 3, 4] and not path_half_announced and elapsed >= [24,25,26,27,28][level] / 2.0:
+   path_half_announced = true
+   pickup_feedback = "HALFWAY TO THE %s" % PIECES[level].to_upper()
+   pickup_feedback_time = 1.8
   if mode == "story" and ((level == 0 and dew >= 6) or (level > 0 and elapsed >= [24,25,26,27,28][level])):
    pending_advance = true
    var choice = ["TAKE MOON DEW VIAL", "LIFT SILVER LANTERN", "HELP THE FIREFLY", "SPEAK KINDLY TO THE TURTLE", "OFFER A MOCHI"][level]

@@ -3375,7 +3375,7 @@ func update_hud():
     elif boss_hits < 2 and bolt_lane == boss_lane: progress_label.text = "SHIELD OPEN - LET BOLT PASS"
     var bolt_action := guardian_bolt_dodge_hint(bolt_lane)
     message.text = "BOLT IN %s - %s" % [["LEFT", "CENTER", "RIGHT"][bolt_lane], bolt_action]
- status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD + MAGNET %.1fs" % maxf(0.1, magnet_time) if shield and magnet_time > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % maxf(0.1, magnet_time) if magnet_time > 0 else "CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
+ status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD + MAGNET %.1fs" % maxf(0.1, magnet_time) if shield and magnet_time > 0 else "SHIELD + CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if shield and chain > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % maxf(0.1, magnet_time) if magnet_time > 0 else "CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
  # W26 cycle 53: typewriter reveal for story intro lines - each level opens
  # with its line writing itself in (~30 chars/sec) instead of appearing
  # fully formed. Reduced motion / light mode shows the full line at once.

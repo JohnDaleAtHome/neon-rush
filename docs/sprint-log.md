@@ -3656,3 +3656,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Two short lines make the two effects distinct. The story quote, Eclipse Key progress and controls remain readable in both orientations. Capture: `godot/tools/w26_c796_story_chase_opening_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c796-390x844-before.png), [portrait after](sprint-shots/c796-390x844-after.png), [landscape before](sprint-shots/c796-844x390-before.png), [landscape after](sprint-shots/c796-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites including a new Shadow Comet opening assertion and the full campaign simulation. Last full native 107/107 at 01:17 SGT.
+
+### Cycle 797 (Dec 17) - teach lane alignment and shield timing at the Palace (d91f490)
+- What: the Palace opening keeps the Eclipse Key explanation and now tells the player to match the Guardian's lane and fire only when its shield opens. No gameplay changes.
+- Verdict: improved. The two complete lines replace a wrapped explanation without growing the banner in either orientation. The story quote, shield status and FIRE button remain visible. Capture: `godot/tools/w26_c797_palace_opening_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c797-390x844-before.png), [portrait after](sprint-shots/c797-390x844-after.png), [landscape before](sprint-shots/c797-844x390-before.png), [landscape after](sprint-shots/c797-844x390-after.png). Inspected all four.
+- Validation: 5/5 focused native suites, including the new Palace hint assertion, the simulated campaign, and unchanged Story and Mission Guardian HP. Last full native 107/107 at 01:17 SGT.

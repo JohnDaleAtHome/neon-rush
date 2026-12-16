@@ -3293,3 +3293,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Inspected the settled before/after pairs. The bonus row now fits inside the backing in both sizes, Retry no longer covers the row in landscape, and all six buttons remain visible. No changes to points, timing or menu actions. Replay: `godot/tools/w26_c733_result_layout_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c733-390x844-before.png), [portrait after](sprint-shots/c733-390x844-after.png), [landscape before](sprint-shots/c733-844x390-before.png), [landscape after](sprint-shots/c733-844x390-after.png).
 - Validation: 8/8 targeted native suites, including a check that the backing grows to fit the settled bonus row. Last full 107/107 at 13:51 SGT.
+
+### Cycle 734 (Dec 16) - hourly validation
+- Fresh full native run on `29e103b` (through c733): 107/107 passed at 14:51 SGT. The first batch reached its wall-clock cap and resumed on the same unchanged head. No [improve] commit for the validation wake.

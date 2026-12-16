@@ -3011,3 +3011,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c699_go_text_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c699-390x844-before.png), [390x844 after](sprint-shots/c699-390x844-after.png), [844x390 before](sprint-shots/c699-844x390-before.png), [844x390 after](sprint-shots/c699-844x390-after.png).
 - Validation: 6/6 targeted native suites. Last full native regression: 107/107 at 08:32 SGT on Dec 16.
+
+## Cycle 700 - show the hit direction band in reduced motion and light mode (ae6a352)
+- What: a hazard hit from the side paints a red band over that edge of the screen, but the band was created only under full motion - reduced-motion and light-mode players got the -1 HEART text and never learned which side the hit came from. The band now fades in for everyone: one 0.35s one-shot fade on the hit side, no pulse, no shake. The full-screen red flash, the bursts and hit-stop stay feel-gated, and full motion is unchanged.
+- Verdict: improved. At the identical reduced-motion Meadow frame right after a right-side hit, the right 38% of the screen showed nothing before and a red band after, at both inspected sizes, with the -1 HEART - 2 LEFT line, story text and HUD unchanged. The native feel test pins the band and its fade under light quality, the correct side for left and right hits, and the still-gated full-screen flash.
+- Replay: `godot/tools/w26_c700_hurt_edge_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c700-390x844-before.png), [390x844 after](sprint-shots/c700-390x844-after.png), [844x390 before](sprint-shots/c700-844x390-before.png), [844x390 after](sprint-shots/c700-844x390-after.png).
+- Validation: 6/6 targeted native suites. Last full native regression: 107/107 at 08:32 SGT on Dec 16.

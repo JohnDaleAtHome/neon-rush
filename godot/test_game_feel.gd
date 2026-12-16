@@ -21,6 +21,14 @@ func run():
  await process_frame
  assert(g.find_children("FeelBurst","Node3D",true,false).is_empty(),"light quality skips bursts")
  assert(g.shake==0.0 and Engine.time_scale==1.0,"light quality skips shake and hit-stop")
+ # W26 cycle 700: the hit-direction band is information, not juice - light
+ # mode gets the one-shot side fade while the full-screen flash stays gated.
+ g.guard=0;g.hurt(1.0)
+ await process_frame
+ assert(g.hurt_edge!=null and g.hurt_edge.visible,"light quality still shows the hit direction band")
+ assert(absf(g.hurt_edge.anchor_left-0.62)<0.001 and absf(g.hurt_edge.anchor_right-1.0)<0.001,"a right-side hit paints the right band")
+ assert(g.hurt_edge_t<0.35 and g.hurt_edge_t>0.0,"the band fades under light quality")
+ assert(g.hurt_flash==null,"light quality keeps the full-screen flash gated")
  g.queue_free();await process_frame
  # Effects on: hurt triggers burst, shake and a brief hit-stop that restores.
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
@@ -47,6 +55,11 @@ func run():
  await create_timer(0.8,true,false,true).timeout
  assert(g.find_children("FeelBurst","Node3D",true,false).is_empty(),"bursts retire after their life")
  assert(g.camera.position==g.FEEL_CAMERA_BASE,"camera settles back")
+ # W26 cycle 700: full motion paints the band on the hit side too.
+ g.guard=0;g.hurt(-1.0)
+ await process_frame
+ assert(g.hurt_edge.visible and g.hurt_edge.anchor_left<0.001 and absf(g.hurt_edge.anchor_right-0.38)<0.001,"full motion paints the left band on a left-side hit")
+ assert(g.hurt_flash.visible,"full motion keeps the full-screen flash")
  g.queue_free();await process_frame
- print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
+ print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

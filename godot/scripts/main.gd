@@ -2418,7 +2418,9 @@ func _process(dt):
     mission_phase = 1
     mission_time = 0
     # The countdown takes over as soon as the gather objective is done.
-    if message.text == NeonHudTheme.mode_hint("mission"): message.text = ""
+    # The frost route brings overhead arches and low blocks: say what to do, briefly.
+    message.text = "Frost Moon: slide under arches.\nJump low blocks."
+    banner_time = 4.0
     apply_world(1)
     apply_music()
     # W26 cycle 32: announce the phase shift - the world palette changes silently otherwise.

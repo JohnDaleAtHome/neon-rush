@@ -67,6 +67,30 @@ func run():
  g.last_hit_kind = "low"
  g.hurt()
  assert("switch lanes for tall ones, slide under arches" in g.message.text and "comet strikes" not in g.message.text, "Shadow Comet retry names the real hazards")
+ g.level = 0
+ g.pieces = g.PIECES.slice(0,0)
+ g.start_level()
+ g.guard = 0.0
+ g.hearts = 1
+ g.last_hit_kind = "low"
+ g.hurt()
+ assert("dodge the bees" in g.message.text and "dodge tall ones" not in g.message.text, "chapter 0 retry names its own hazards")
+ g.level = 1
+ g.pieces = g.PIECES.slice(0,1)
+ g.start_level()
+ g.guard = 0.0
+ g.hearts = 1
+ g.last_hit_kind = "low"
+ g.hurt()
+ assert("Switch lanes for tall ones." in g.message.text and "dodge tall ones" not in g.message.text, "chapter 1 retry names its own hazards")
+ g.level = 2
+ g.pieces = g.PIECES.slice(0,2)
+ g.start_level()
+ g.guard = 0.0
+ g.hearts = 1
+ g.last_hit_kind = "low"
+ g.hurt()
+ assert("Slide under branches." in g.message.text and "dodge tall ones" not in g.message.text, "chapter 2 retry names its own hazards")
  g.level = 3
  g.pieces = g.PIECES.slice(0,3)
  g.start_level()

@@ -297,10 +297,10 @@ func run():
  var expected_time: String = g.fmt_playtime(int(round(47 * tick_e)))
  assert(g.message.text.split("\n")[3].ends_with("/ " + expected_time), "the run time ticks with the count-up")
  var mid_lines: PackedStringArray = g.message.text.split("\n")
- var shown_pts: int = int(mid_lines[3].split(" ")[0])
+ var shown_pts: int = int(mid_lines[3].split(" ")[0].replace(",", ""))
  var parts_sum := 0
  for ln in [mid_lines[5], mid_lines[6]]:
-  for tok in ln.replace("\u00a0", " ").split(" "):
+  for tok in ln.replace("\u00a0", " ").replace(",", "").split(" "):
    if tok.is_valid_int(): parts_sum += int(tok)
  assert(parts_sum==shown_pts,"the count-up breakdown adds up mid-count")
  var cu_frames=0

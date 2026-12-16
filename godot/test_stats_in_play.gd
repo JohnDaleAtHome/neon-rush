@@ -227,6 +227,8 @@ func run():
  assert("4h\u00a011m" in g.message.text, "the duration is an unbroken unit in the result row")
  assert("254,123 points / 54,321m / 1,432 treats" in g.message.text)
  assert("Best 254,123" in g.message.text)
+ assert("Distance: 115,743 pts · Treats: 71,600 pts" in g.message.text)
+ assert("+15,735\u00a0near\u00a0miss" in g.message.text)
  assert(g.format_result_number(12345678) == "12,345,678")
  assert(g.story_back.get_global_rect().end.y <= g.action.get_global_rect().position.y - 8.0)
  assert(g.stats_button.get_global_rect().end.y < root.get_visible_rect().size.y)

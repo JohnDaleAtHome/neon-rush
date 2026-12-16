@@ -3598,16 +3598,25 @@ func update_unlock(dt: float):
  if level == 0 and unlock_time > 1.4 and unlock_time - dt <= 1.4:
   velocity = 13
   sound("jump", 1.1, -15.0)
+  # W26 cycle 713: the launch-pad hop went straight to the air pose - open
+  # it with the takeoff clip like an ordinary jump (c709).
+  if feel_allowed(): takeoff_t = 0.3; play_animation("Jump")
  if not playable_sea_exit():
+  # The crossing returns from _process early, so the one-shot clip timers
+  # decay here while the scripted hop runs.
+  if takeoff_t > 0.0: takeoff_t = maxf(0.0, takeoff_t - dt)
+  if land_t > 0.0: land_t = maxf(0.0, land_t - dt)
   var was_rising: bool = velocity > 0.0
   velocity -= 19 * dt
   if level == 0 and was_rising and velocity <= 0.0 and height > 0.3:
    sound("star", 1.75, -30.0) # The scripted hop shares the ordinary jump crest cue.
   var feet_were_off_track: bool = height > 0.0
   height = maxf(0, height + velocity * dt)
-  if feet_were_off_track and height == 0: play_landing_cue(-velocity)
+  # W26 cycle 713: the scripted touchdown meets the ground with the landing
+  # clip like an ordinary jump (c710).
+  if feet_were_off_track and height == 0: play_landing_cue(-velocity); if feel_allowed(): land_t = 0.2; play_animation("Jump_Land")
   player.position.y = height
-  if react_t <= 0.0: play_animation("Jump_Idle" if height > 0.1 else "Run")
+  if react_t <= 0.0 and takeoff_t <= 0.0 and land_t <= 0.0: play_animation("Jump_Idle" if height > 0.1 else "Run")
  for foot in footprints:
   foot.position.z += speed * dt
  update_hud()

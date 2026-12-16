@@ -3161,7 +3161,8 @@ func end_finale():
  else:
   # W26 cycle 692: the finale counts the catches - carry the tally onto the
   # results screen so the celebration closes its own loop.
-  finish_run("Mission complete! Mochi gathered, frost crossed, guardian calmed. %d starlight caught." % finale_stars)
+  var mission_outcome := "Mission complete! Mochi gathered, frost crossed, guardian calmed. %d starlight caught." % finale_stars
+  finish_run("Guardian calmed. %d starlight caught." % finale_stars, "", mission_outcome)
   # The mission resolves with a reward chime distinct from individual stars.
   sound("piece", 0.89)
   # W26 cycle 93: calming the guardian is the mission's payoff - give it the

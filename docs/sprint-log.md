@@ -3435,3 +3435,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. A same-day replay with 1,000 points against a saved 900 now announces the record on the result, with the same five-day streak and no extra line. Both sizes keep Replay clear. Ordinary replays and a first run without a prior record do not announce a record. Replay: `godot/tools/w26_c759_daily_best_capture.gd`.
 - Evidence: [landscape before](sprint-shots/c759-844x390-before.png), [landscape after](sprint-shots/c759-844x390-after.png), [portrait before](sprint-shots/c759-390x844-before.png), [portrait after](sprint-shots/c759-390x844-after.png). Inspected all four.
 - Validation: 7/7 focused suites, including an ordinary replay and a record replay through the actual finish branch. Last full 107/107 at 18:52 SGT.
+
+### Cycle 760 (Dec 16) - keep all three Daily picker details legible (a740f94)
+- What: compact the combined Daily mode label when it includes today's clear, a best score and an active streak. No change to records, date rules, other labels or the result above it.
+- Verdict: improved. In portrait the five-day streak no longer ends in an ellipsis beside a 1,000-point best and today's clear. The arrow remains visible and the replay shows the same result at both sizes. Replay: `godot/tools/w26_c759_daily_best_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c760-390x844-before.png), [portrait after](sprint-shots/c760-390x844-after.png), [landscape before](sprint-shots/c760-844x390-before.png), [landscape after](sprint-shots/c760-844x390-after.png). Inspected all four.
+- Validation: 5/5 focused suites including browser save, Daily, stats labels and portrait layout. Last full 107/107 at 18:52 SGT.

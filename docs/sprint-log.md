@@ -3810,3 +3810,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The illustration meets the gold border on all four sides at 390x844 and 844x390. The bridge, moon, hut and Mochi stay fully in view and the MOON FESTIVAL ribbon sits on the same spot. Capture: `godot/tools/w26_c821_menu_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c821-390x844-before.png), [portrait after](sprint-shots/c821-390x844-after.png), [landscape before](sprint-shots/c821-844x390-before.png), [landscape after](sprint-shots/c821-844x390-after.png). Inspected the composite of all four.
 - Validation: 5/5 focused native suites (opening card, festival dressing, port, portrait framing, compact moon layout). Last full native 107/107 at 06:40 SGT; next due by 07:40.
+
+### Cycle 822 (Dec 17) - mention the halfway notice in Daily help (a448355)
+- What: the Daily ritual fires a "HALFWAY TO THE OFFERING" notice at 150m, but the How to Play Daily line only said "Reach 300m to clear the ritual and grow a day streak." It now adds "A notice marks the halfway point." so first-time Daily players know the encouragement is coming. Text-only, one line.
+- Verdict: improved. The line renders inside the help panel in portrait and landscape with no wrap or overflow problems (panel scroll grew 971 to 985 px and still fits the scroll view). Capture: `godot/tools/w26_c817_help_modes_capture.gd` (existing help-modes capture, reused).
+- Evidence: [portrait before](sprint-shots/c822-390x844-before.png), [portrait after](sprint-shots/c822-390x844-after.png), [landscape before](sprint-shots/c822-844x390-before.png), [landscape after](sprint-shots/c822-844x390-after.png). Inspected the composite of all four.
+- Validation: 4/4 focused native suites (how-to-play, moon names, stats in play, systems). Last full native 107/107 at 06:40 SGT; next due by 07:40.

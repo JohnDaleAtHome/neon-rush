@@ -93,6 +93,15 @@ func run():
   assert("Tall block: switch lanes, don't jump." in g.message.text, "%s explains the lane change" % classic_mode)
   assert(g.action.text == "RETRY RUN", "%s keeps the classic retry" % classic_mode)
 
+ # The arch remedy is recognizable without relying on a hazard color.
+ for arch_mode in ["normal", "daily"]:
+  g.mode = arch_mode
+  g.start_level()
+  g.guard = 0.0
+  g.last_hit_kind = "beam"
+  g.hurt()
+  assert("Overhead arch: stay low and slide." in g.message.text, "%s describes the arch by shape" % arch_mode)
+
  # 3. completion beat marks a new record only when the run set it
  g.stats["easy"] = {"best": 100, "distance": 0, "treats": 0, "seconds": 0, "runs": 1}
  g.mode = "easy"

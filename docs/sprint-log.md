@@ -3465,3 +3465,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In both rendered Normal runs, the more useful instruction fits in the same single line and Retry stays in place. The recorded outcome remains 1,000 points at 283m. Reproduce with `godot/tools/w26_c764_classic_tall_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c764-390x844-before.png), [portrait after](sprint-shots/c764-390x844-after.png), [landscape before](sprint-shots/c764-844x390-before.png), [landscape after](sprint-shots/c764-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites. The stats-in-play suite drives a tall hit in all three Classic difficulties and checks advice and Retry, plus existing Daily coverage. Last full suite: 107/107 at 19:54 SGT.
+
+### Cycle 765 (Dec 16) - name the overhead arch without relying on color (31ce741)
+- What: after an overhead-arch hit in Classic or Daily, identify the obstacle by shape and explain to stay low and slide. No gameplay logic, collision, color or other advice changed.
+- Verdict: improved. The instruction is usable without distinguishing colors. Both rendered Normal runs retain a single line of advice, the 1,000-point 283m result and the original Retry placement. Replay: `godot/tools/w26_c765_classic_arch_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c765-390x844-before.png), [portrait after](sprint-shots/c765-390x844-after.png), [landscape before](sprint-shots/c765-844x390-before.png), [landscape after](sprint-shots/c765-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused suites. Stats-in-play exercises an arch hit and checks the new instruction in Normal and Daily. Last full native 107/107 at 19:54 SGT.

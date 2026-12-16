@@ -224,6 +224,7 @@ func run():
  g.hurt()
  for frame in range(3): await process_frame
  assert(g.panel.position.y > 365, "a wrapped portrait result moves Retry out of the way")
+ assert("4h\u00a011m" in g.message.text, "the duration is an unbroken unit in the result row")
  assert(g.story_back.get_global_rect().end.y <= g.action.get_global_rect().position.y - 8.0)
  assert(g.stats_button.get_global_rect().end.y < root.get_visible_rect().size.y)
  root.size = Vector2i(1082, 500)

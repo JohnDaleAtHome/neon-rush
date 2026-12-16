@@ -3572,3 +3572,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The previously rendered 1,070-point Mission result (c778) wraps the word "starlight" onto its own line at 844x390. The new 366-unit card fits all four bonus amounts and labels on one line; Stats finishes at 483 instead of 490 in the 500-unit logical viewport. Capture: `godot/tools/w26_c782_landscape_result_capture.gd`.
 - Evidence: [landscape before](sprint-shots/c782-844x390-before.png), [landscape after](sprint-shots/c782-844x390-after.png). Both inspected. Stats-in-play checks the width cap, bottom margin and restoration on portrait resize.
 - Validation: full native 107/107 at 23:21 SGT, after resuming two interrupted batches and updating the Eclipse Rings suite's stale c779 advice-text assertion. Inventory matched exactly. This completed five minutes after the 23:16 hourly checkpoint; no new change pushed until all suites passed.
+
+### Cycle 783 (Dec 16) - keep results duration together at a wrap (7bbcbd1)
+- What: the duration in the results row is one unbroken value, including during the count-up. Time units, saved seconds and other screens are unchanged.
+- Verdict: improved. In a staged long Chase result, portrait used to show "4h" at the end of one line with "11m" stranded on the next. Now "4h 11m" wraps together, with no extra line or moved button. The landscape value stays on the same line as the other stats. Capture: `godot/tools/w26_c783_duration_wrap_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c783-390x844-before.png), [portrait after](sprint-shots/c783-390x844-after.png), [landscape before](sprint-shots/c783-844x390-before.png), [landscape after](sprint-shots/c783-844x390-after.png). Inspected all four.
+- Validation: 3/3 focused suites covering the long portrait fixture, the animated time counter and portrait framing. Last full native 107/107 at 23:21 SGT.

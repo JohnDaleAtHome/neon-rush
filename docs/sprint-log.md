@@ -3477,3 +3477,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Both before/after Daily results show 283m and 1,000 points, 17m short. The note adds when to act while fitting on the same line, with Retry in the same place. Replay: `godot/tools/w26_c766_daily_low_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c766-390x844-before.png), [portrait after](sprint-shots/c766-390x844-after.png), [landscape before](sprint-shots/c766-844x390-before.png), [landscape after](sprint-shots/c766-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused suites. Stats-in-play now checks the advice from a low-block hit on a same-day replay, keeping today's clear and Replay Daily. Last full native 107/107 at 19:54 SGT.
+
+### Cycle 767 (Dec 16) - show the missing Gold requirement on results (852e47d)
+- What: when a Classic or Chase run completes either Gold requirement but not the other, results show the outstanding treats or meters beside the existing record and score breakdown. Both-missed and Gold-earned results keep their prior wording. No changes to eligibility, scoring or unlocks.
+- Verdict: improved. In both rendered Normal runs, 1,000 points at 283m with 9 treats now explains "Gold: 1 treat short". The result backing grows to fit the note and the full controls remain visible. Replay: `godot/tools/w26_c767_gold_miss_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c767-390x844-before.png), [portrait after](sprint-shots/c767-390x844-after.png), [landscape before](sprint-shots/c767-844x390-before.png), [landscape after](sprint-shots/c767-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites. Stats-in-play checks one treat, multiple treats, 1m remaining and neither leg complete, and preserves the score record. Last full native 107/107 at 19:54 SGT.

@@ -120,5 +120,14 @@ func run():
  g.finish_run("test")
  assert(not g.message.text.contains("(NEW BEST)"), "no marker when the record stands")
 
+ # A one-leg Gold miss says which requirement was left, alongside the PB.
+ for gold_case in [[283.0, 9, "Gold: 1 treat short"], [249.1, 10, "Gold: 1m short"], [283.0, 8, "Gold: 2 treats short"], [200.0, 5, ""]]:
+  g.start_level()
+  g.distance = gold_case[0]
+  g.collected = gold_case[1]
+  g.finish_run("test")
+  assert("Best 150" in g.message.text)
+  assert((gold_case[2] in g.message.text) if gold_case[2] != "" else ("Gold:" not in g.message.text))
+
  print("PASS test_stats_in_play")
  quit()

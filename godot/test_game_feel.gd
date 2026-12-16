@@ -72,6 +72,13 @@ func run():
  g.input_action(0)
  await process_frame
  assert(g.takeoff_t==0.0 and g.current_action=="Jump_Idle","light quality skips the takeoff clip")
+ # W26 cycle 710: the landing clip is feel-gated too - light quality hands
+ # straight back to Run on touchdown. Frame-based wait: a real-time wait
+ # leaves later instances' frame budget at the mercy of machine load.
+ var land_frames=0
+ while g.height>0.05 and land_frames<600: await process_frame; land_frames+=1
+ await process_frame
+ assert(g.land_t==0.0 and g.current_action=="Run","light quality skips the landing clip")
  g.queue_free();await process_frame
  # Effects on: hurt triggers burst, shake and a brief hit-stop that restores.
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
@@ -125,14 +132,22 @@ func run():
  await create_timer(0.7,true,false,true).timeout
  assert(g.current_action=="Run" and g.react_t==0.0,"Run resumes after the flinch")
  # W26 cycle 709: a jump opens with the shipped takeoff clip, holds the air
- # pose, and lands back into Run.
+ # pose, and lands back into Run. All waits are frame-based: headless FPS is
+ # uncapped, so real-time waits drift against game time.
  g.input_action(0)
  await process_frame
  assert(g.current_action=="Jump" and g.takeoff_t>0.0,"a jump opens with the takeoff clip")
- await create_timer(0.5,true,false,true).timeout
- assert(g.current_action=="Jump_Idle","the air pose holds after takeoff")
- await create_timer(0.9,true,false,true).timeout
- assert(g.current_action=="Run" and g.height==0.0,"Run resumes on landing")
+ var air_frames=0
+ while g.takeoff_t>0.0 and air_frames<600: await process_frame; air_frames+=1
+ assert(g.current_action=="Jump_Idle" and g.height>0.05,"the air pose holds after takeoff")
+ # W26 cycle 710: touchdown plays the shipped landing clip briefly, then Run.
+ var touch_frames=0
+ while g.height>0.05 and touch_frames<600: await process_frame; touch_frames+=1
+ await process_frame
+ assert(g.current_action=="Jump_Land" and g.land_t>0.0,"touchdown plays the landing clip")
+ var run_frames=0
+ while g.current_action=="Jump_Land" and run_frames<600: await process_frame; run_frames+=1
+ assert(g.current_action=="Run" and g.land_t==0.0,"Run resumes after the landing clip")
  g.queue_free();await process_frame
  # W26 cycle 708: a moonlight shot throws the shipped Punch clip in full
  # motion, hands back to Run, and stays a plain shot under light quality.

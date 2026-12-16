@@ -15,6 +15,8 @@ func run():
  # Production order: options are applied before the run starts, so a light-mode
  # player never gets the W26 cycle 48 run-start GO! burst either.
  g.mode="story";g.level=0;g.options.light=true;g.apply_options();g.start_level()
+ # W26 cycle 699: light mode still names the start moment in the text channel.
+ assert(g.pickup_feedback=="GO!" and g.pickup_feedback_time>0.0,"light quality gets the GO! text")
  g.hurt()
  await process_frame
  assert(g.find_children("FeelBurst","Node3D",true,false).is_empty(),"light quality skips bursts")
@@ -22,7 +24,9 @@ func run():
  g.queue_free();await process_frame
  # Effects on: hurt triggers burst, shake and a brief hit-stop that restores.
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
- g.mode="story";g.level=0;g.start_level();g.options.light=false;g.apply_options()
+ g.options.motion_system=false;g.options.motion=false;g.options.light=false
+ g.mode="story";g.level=0;g.start_level();g.apply_options()
+ assert(g.pickup_feedback!="GO!","full motion keeps the pop, not the text")
  await avg_process_frames(40) # warm-up: world build spikes settle
  var baseline=await avg_process_frames(60)
  # Clear the W26 cycle 48 run-start GO! burst so the hurt check counts only

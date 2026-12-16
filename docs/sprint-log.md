@@ -3004,3 +3004,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c696_shadow_creep_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c696-390x844-before.png), [390x844 after](sprint-shots/c696-390x844-after.png), [844x390 before](sprint-shots/c696-844x390-before.png), [844x390 after](sprint-shots/c696-844x390-after.png).
 - Validation: new test_shadow_creep suite plus 5/5 related suites, and the new 14-suite regression bucket (the suite count grows to 107 with this test). Last full native regression: 106/106 at 08:19 SGT on Dec 16.
+
+## Cycle 699 - name the run start in reduced motion and light mode (a30bdc5)
+- What: full motion marks the run coming alive with a gold GO! pop and burst (c48); reduced motion and light mode got a world that silently starts scrolling. The status line now names the moment for them - "GO!" for the first beat, then the usual story line or status. The pop, burst and whoosh are unchanged, and full motion never sees the text.
+- Verdict: improved. At the identical reduced-motion Meadow start frame (t=0.3s), the status slot read the story intro before and reads GO! after, at both inspected sizes, with the HUD, banner and dew line unchanged. The native feel test pins the text under light quality and its absence in full motion.
+- Replay: `godot/tools/w26_c699_go_text_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c699-390x844-before.png), [390x844 after](sprint-shots/c699-390x844-after.png), [844x390 before](sprint-shots/c699-844x390-before.png), [844x390 after](sprint-shots/c699-844x390-after.png).
+- Validation: 6/6 targeted native suites. Last full native regression: 107/107 at 08:32 SGT on Dec 16.

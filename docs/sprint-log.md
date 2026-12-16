@@ -3762,3 +3762,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The strip reads "ONE MORE MOCHI!" in place of a stale "GO!" in both orientations, with the counter, meter and backing unchanged. Capture: `godot/tools/w26_c813_last_mochi_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c813-390x844-before.png), [portrait after](sprint-shots/c813-390x844-after.png), [landscape before](sprint-shots/c813-844x390-before.png), [landscape after](sprint-shots/c813-844x390-after.png). Inspected the composite of all four.
 - Validation: 3/3 focused native suites (systems with a new fifth-mochi assertion, HUD telemetry, game feel). Last full native 107/107 at 05:08 SGT.
+
+### Cycle 814 (Dec 17) - announce the last dew drop in the first Story chapter (d7a5ea3)
+- What: collecting the fifth of six dew drops shows "ONE MORE DEW!" in the status strip for 1.6 seconds, matching the Mission mochi notice from cycle 813. Text only, so reduced-motion players get it. No counts or story timing change.
+- Verdict: improved. The strip reads "ONE MORE DEW!" in place of a stale "GO!" in both orientations, with the dew counter, meter and backing unchanged. Capture: `godot/tools/w26_c814_last_dew_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c814-390x844-before.png), [portrait after](sprint-shots/c814-390x844-after.png), [landscape before](sprint-shots/c814-844x390-before.png), [landscape after](sprint-shots/c814-844x390-after.png). Inspected the composite of all four.
+- Validation: 4/4 focused native suites (systems with a new fifth-dew assertion, story voice, campaign, HUD telemetry). Last full native 107/107 at 05:08 SGT; next due by 06:08.

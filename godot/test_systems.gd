@@ -39,6 +39,17 @@ func run():
  g.open_stats()
  g.export_stats("JSON")
  g.export_stats("CSV")
+ g.mode = "story"
+ g.level = 0
+ g.pieces = []
+ g.start_level()
+ g.running = true
+ g.dew = 4
+ var fifth_dew = g.box(Vector3.ONE,Vector3(0,1,0),Color.WHITE)
+ fifth_dew.set_meta("kind","orb")
+ g.entities.append(fifth_dew)
+ g._process(0.01)
+ assert(g.dew == 5 and g.pickup_feedback == "ONE MORE DEW!", "the fifth dew drop names the last one")
  g.mode = "mission"
  g.options.banners = true
  g.start_level()

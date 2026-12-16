@@ -3644,3 +3644,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Both instructions fit at 390x844 and 844x390, with Gold progress and the touch controls in their original places. Capture: `godot/tools/w26_c794_classic_opening_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c794-390x844-before.png), [portrait after](sprint-shots/c794-390x844-after.png), [landscape before](sprint-shots/c794-844x390-before.png), [landscape after](sprint-shots/c794-844x390-after.png). Inspected all four.
 - Validation: full native 107/107 at 01:17 SGT (20 + 26 + 31 + 30). Includes a new launch-hint check across all three Classic modes.
+
+### Cycle 795 (Dec 17) - explain how to reach the next Mission phases (c03876c)
+- What: the Mission opening now explains that collecting six mochi gets the player to the Frost Moon and staying alive brings out the guardian. The mechanics are unchanged.
+- Verdict: improved. Each instruction has its own complete line in both orientations, replacing the mid-sentence wrap. The gathering counter, backing and controls remain in the same places. Capture: `godot/tools/w26_c795_mission_opening_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c795-390x844-before.png), [portrait after](sprint-shots/c795-390x844-after.png), [landscape before](sprint-shots/c795-844x390-before.png), [landscape after](sprint-shots/c795-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites, including Mission launch and the gathering-to-survival transition. Last full native 107/107 at 01:17 SGT.

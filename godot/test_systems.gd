@@ -43,6 +43,7 @@ func run():
  g.options.banners = true
  g.start_level()
  assert(g.message.text == NeonHudTheme.mode_hint("mission"), "Mission intro names the objectives at launch")
+ assert("Collect six mochi to reach the Frost Moon." in g.message.text and "Stay alive until the guardian wakes." in g.message.text, "Mission explains how to reach each phase")
  g.mission_cores = 4
  g.update_hud()
  assert(g.progress_label.text == "GATHER MOCHI: 4 / 6" and is_equal_approx(g.chain_bar.size.x, 120.0))

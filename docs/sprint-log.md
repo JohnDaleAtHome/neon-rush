@@ -3018,3 +3018,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c700_hurt_edge_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c700-390x844-before.png), [390x844 after](sprint-shots/c700-390x844-after.png), [844x390 before](sprint-shots/c700-844x390-before.png), [844x390 after](sprint-shots/c700-844x390-after.png).
 - Validation: 6/6 targeted native suites. Last full native regression: 107/107 at 08:32 SGT on Dec 16.
+
+## Cycle 701 - full regression and a c699 test repair (73cb017)
+- What: no player-facing change. The hourly full regression caught test_story_voice pinning the pre-c699 status strip: it asserted the story intro line at the exact frame where c699 now shows the GO! beat in light mode, and its later level and outro checks needed to step past the beat. The test now pins the new intended behavior: GO! names the start, the intro line follows on its own, and line selection is unchanged for every level and the outro.
+- Verdict: suite repaired, no game code touched. The failing frame was the behavior c699 shipped and evidenced, not a defect.
+- Validation: full native regression 107/107 at 09:20 SGT on Dec 16 (logs /tmp/c701-full), including the repaired test_story_voice.

@@ -29,7 +29,11 @@ func run():
  assert(y1>y0+0.3,'lintel lifts as the gate opens')
  assert(gate.get_node('BlossomGate/Bloom0').material_override.emission_energy_multiplier>1.5,'blossoms brighten')
  # Other levels carry no blossom gate.
- g.level=0;g.pieces=[];g.start_level();g.begin_unlock()
+ g.level=0;g.pieces=[];g.start_level()
+ g.dew=3;g.update_hud()
+ assert(is_equal_approx(g.chain_bar.size.x,90.0),"the meadow meter still counts dew before crossing")
+ g.dew=6;g.begin_unlock();g.update_unlock(2.5)
+ assert(g.progress_label.text=="BRIDGE CROSSING 50%" and is_equal_approx(g.chain_bar.size.x,90.0),"the meadow bar and crossing percentage agree")
  assert(g.gate.get_node_or_null('BlossomGate')==null,'no blossom gate outside the grove')
  assert("launch pad sends Mochi" in g.message.text,"the automatic hop is described rather than framed as a control")
  # L3: the tide pearl calms the storm - crossing slows and storm hazards calm.

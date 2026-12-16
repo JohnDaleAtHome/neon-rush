@@ -3334,3 +3334,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Five frames after the same +50 pickup, HUD text went from white to gold (blue channel 1.00 to 0.71, same scale 1.087) in both inspected layouts. Reduced motion stayed neutral white and at scale 1.0. Replay: `godot/tools/w26_c741_hud_tint_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c741-390x844-before.png), [portrait after](sprint-shots/c741-390x844-after.png), [landscape before](sprint-shots/c741-844x390-before.png), [landscape after](sprint-shots/c741-844x390-after.png), [reduced motion](sprint-shots/c741-390x844-reduced.png).
 - Validation: 8/8 targeted native suites including an active-spark and reduced-motion reset check. Last full 107/107 at 15:52 SGT.
+
+### Cycle 742 (Dec 16) - show Meadow crossing progress in its meter (ef2c969)
+- What: Meadow kept showing the full six-dew bar while the percentage described the crossing. Check for a crossing before selecting the area's normal progress measure. Dew collection and other levels are unchanged.
+- Verdict: improved. At roughly two seconds into the same five-second crossing, with all six dew collected, the bar was full before and 72/180 units after, alongside the unchanged 39% label (truncated display). Inspected both layouts. Replay: `godot/tools/w26_c742_meadow_meter_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c742-390x844-before.png), [portrait after](sprint-shots/c742-390x844-after.png), [landscape before](sprint-shots/c742-844x390-before.png), [landscape after](sprint-shots/c742-844x390-after.png).
+- Validation: 9/9 targeted native suites, including half-full checks at three dew and 50% crossing. Last full 107/107 at 15:52 SGT.

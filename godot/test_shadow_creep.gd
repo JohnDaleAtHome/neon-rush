@@ -40,5 +40,12 @@ func run():
  assert(g.shadow_creep.modulate.r==1.0 and g.shadow_creep.modulate.g<1.0)
  var ck4=clampf((14.0-g.shadow_gap)/11.5,0.0,1.0)
  assert(abs(g.shadow_creep.modulate.a-ck4*(0.85+0.15*0.6))<0.02)
- print("PASS shadow creep steady in reduced motion, pulse in full, red flush both")
+ # Health stays on the score row and the warning stays on the gap row.
+ g.hearts=3;g.shadow_gap=6.01;g.update_hud()
+ var rows: PackedStringArray=g.hud.text.split("\n")
+ assert(rows.size()==4 and rows[0].ends_with("3 HEARTS") and rows[3]=="Shadow 6.0m")
+ g.hearts=1;g.shadow_gap=5.99;g.update_hud()
+ rows=g.hud.text.split("\n")
+ assert(rows.size()==4 and rows[0].ends_with("1 HEART") and rows[3]=="Shadow 5.9m - TOO CLOSE!")
+ print("PASS shadow motion settings, warning threshold, separate Chase health and danger rows")
  quit()

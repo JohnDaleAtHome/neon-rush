@@ -3383,3 +3383,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The phase-two HUD no longer asks for six mochi after they have been collected. Both rendered layouts show the same countdown and meter without the two stale lines or their backing. Replay: `godot/tools/w26_c748_mission_meter_capture.gd` with argument `1`.
 - Evidence: [portrait before](sprint-shots/c750-390x844-before.png), [portrait after](sprint-shots/c750-390x844-after.png), [landscape before](sprint-shots/c750-844x390-before.png), [landscape after](sprint-shots/c750-844x390-after.png). Inspected all four.
 - Validation: 9/9 targeted suites. The systems test checks the intro at launch, removal on the transition frame, and the retained phase-shift notice. Last full 107/107 at 17:53 SGT, before this text-only change.
+
+### Cycle 751 (Dec 16) - separate health from the Chase danger cue (5671850)
+- What: show Chase hearts alongside the score, leaving the last row for shadow distance and its warning. No changes to hearts, gap, warning threshold or modes outside Chase.
+- Verdict: improved. At the same 5.9m gap and three hearts, the chip is 203 instead of 286 logical pixels wide. The alert is the final phrase on its own row, while all four rows retain their height and the same information. Replay: `godot/tools/w26_c751_chase_hud_capture.gd`.
+- Evidence: [320x568 before](sprint-shots/c751-320x568-before.png), [320x568 after](sprint-shots/c751-320x568-after.png), [844x390 before](sprint-shots/c751-844x390-before.png), [844x390 after](sprint-shots/c751-844x390-after.png). Inspected all four.
+- Validation: 11/11 targeted suites. Shadow creep test confirms the distinct rows, singular/plural hearts, and the warning on the near side of 6m only. Last full 107/107 at 17:53 SGT.

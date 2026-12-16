@@ -3346,3 +3346,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The same 72-unit fill now sits in the objective backing below "BRIDGE CROSSING 39%" rather than through the quote or beside the HUD. Inspected portrait, landscape and 320px. Replay: `godot/tools/w26_c742_meadow_meter_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c742-390x844-after.png), [portrait after](sprint-shots/c743-390x844-after.png), [landscape before](sprint-shots/c742-844x390-after.png), [landscape after](sprint-shots/c743-844x390-after.png), [320px check](sprint-shots/c743-320x568-after.png).
 - Validation: 10/10 targeted native suites, including wrapped story text, backed meter placement and pause. Last full 107/107 at 15:52 SGT.
+
+### Cycle 744 (Dec 16) - put pickup meters beneath their countdowns (84f3e6f)
+- What: the chain and magnet meter stayed at a fixed x position on wider screens, detached from the centered countdown. Anchor the full track to the status strip and allow enough space between the backed meter and the objective. Timers, warning colors and other meter types are unchanged.
+- Verdict: improved. Rendered at the same 3.9s chain window in both orientations and the same 2.9s magnet window in landscape; the landscape track starts beneath the relevant countdown instead of at the far left. Replay: `godot/tools/w26_c744_pickup_meter_capture.gd` (optional `magnet` argument).
+- Evidence: [portrait chain before](sprint-shots/c741-390x844-after.png), [portrait chain after](sprint-shots/c744-390x844-chain-after.png), [landscape chain before](sprint-shots/c741-844x390-after.png), [landscape chain after](sprint-shots/c744-844x390-chain-after.png), [landscape magnet before](sprint-shots/c744-844x390-magnet-before.png), [landscape magnet after](sprint-shots/c744-844x390-magnet-after.png).
+- Validation: 9/9 targeted suites, including chain spacing, magnet backing and pause. Last full 107/107 at 15:52 SGT.

@@ -372,10 +372,14 @@ func run():
  await process_frame
  g.shield=true;g.magnet_time=2.4;g.update_hud()
  assert(g.status_label.text.begins_with("SHIELD + MAGNET"),"shield plus magnet names both")
+ assert(g.status_back.get_rect().encloses(g.chain_bar.get_rect()),"the magnet meter is backed beneath its status")
  g.magnet_time=0.0;g.update_hud()
  assert(g.status_label.text=="SHIELD READY","shield alone keeps its line")
  g.chain=2;g.chain_time=3.1;g.update_hud()
  assert(g.status_label.text.begins_with("SHIELD + CHAIN"),"shield plus chain names both")
+ var chain_extent=g.status_label.get_theme_default_font().get_height(g.status_label.get_theme_default_font_size())
+ assert(g.status_label.position.y+chain_extent<g.chain_bar.position.y and g.chain_bar.get_rect().end.y<g.message.position.y,"the chain meter fits between status and objective")
+ assert(is_equal_approx(g.chain_bar.position.x+90.0,g.status_label.position.x+g.status_label.size.x/2.0),"the timer track aligns with the centered status")
  g.queue_free();await process_frame
  # W26 cycle 729: a big score stretches the count-up toward 2s.
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame

@@ -3296,3 +3296,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Cycle 734 (Dec 16) - hourly validation
 - Fresh full native run on `29e103b` (through c733): 107/107 passed at 14:51 SGT. The first batch reached its wall-clock cap and resumed on the same unchanged head. No [improve] commit for the validation wake.
+
+### Cycle 735 (Dec 16) - name a distance personal best at the finish (34bfeaa)
+- What: the results card dropped the live distance record and could mention only a near miss on points. The standard endless results title now names a distance personal best when the run beats a prior distance. Score comparisons and other results details remain unchanged.
+- Verdict: improved. A staged 950-point, 425m finish against prior marks of 1,000 points and 400m changed from "RUN COMPLETE" to "DISTANCE PERSONAL BEST" while keeping "only 50 pts short!". Using the title rather than appending text keeps the compact result within its existing line count, including the gold-goal case. Inspected both sizes and the combined gold case in landscape. Replay: `godot/tools/w26_c735_distance_result_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c735-390x844-before.png), [portrait after](sprint-shots/c735-390x844-after.png), [landscape before](sprint-shots/c735-844x390-before.png), [landscape after](sprint-shots/c735-844x390-after.png).
+- Validation: 8/8 targeted suites; last full 107/107 at 14:51 SGT.

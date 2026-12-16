@@ -275,6 +275,7 @@ func run():
  g.hearts=1;g.guard=0.0;g.hurt()
  assert(g.message.text.contains("0 points / 0m / 0 treats / 0s"),"the results first paint starts all counters together")
  assert(g.message.text.contains("0 distance + 0 treats"),"the first breakdown matches zero points")
+ var opening_back_y: float = g.story_back.size.y
  for i in range(30): await process_frame
  # W26 cycle 720: the run time ticks with the same ease as the other
  # numbers during the count-up instead of sitting at its final value.
@@ -292,6 +293,7 @@ func run():
  var cu_frames=0
  while g.beat_countup_target>=0 and cu_frames<3000: await process_frame; cu_frames+=1
  assert(g.message.text.contains(g.score_breakdown()),"the settled breakdown matches")
+ assert(g.story_back.size.y > opening_back_y,"results backing grows to fit the settled bonus row")
  assert(g.message.text.contains("/ 47s"),"the settled run time is the final value")
  assert(absf(g.get("beat_countup_dur")-1.0)<0.001,"an ordinary score counts in 1s")
  g.queue_free();await process_frame

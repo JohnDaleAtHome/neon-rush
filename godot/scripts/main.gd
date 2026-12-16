@@ -344,6 +344,10 @@ var boss_hits = 0
 # shake and text fired, but the guardian itself never reacted. Feel-gated;
 # the state art is restored when the flash ends.
 var boss_flash_t = 0.0
+# W26 cycle 712: the eclipse ring pops when the closed shield absorbs a
+# shot - the absorb was sound and text only, with no read on the shield
+# itself. Feel-gated.
+var boss_ring_pop_t = 0.0
 # W26 cycle 41: red lane strip marks the guardian bolt's target lane.
 var bolt_warn_strip: MeshInstance3D = null
 var last_open = false
@@ -2247,6 +2251,9 @@ func _process(dt):
  if boss_flash_t > 0.0:
   boss_flash_t = maxf(0.0, boss_flash_t - dt)
   if boss_flash_t == 0.0 and is_instance_valid(boss): boss.set_meta("visual_state","") # the per-frame art pass repaints the right state
+ if boss_ring_pop_t > 0.0:
+  boss_ring_pop_t = maxf(0.0, boss_ring_pop_t - dt)
+  if is_instance_valid(boss): boss.get_node("EclipseRing").scale = Vector3.ONE * (1.0 + 0.15 * boss_ring_pop_t / 0.18)
  if react_t <= 0.0 and takeoff_t <= 0.0 and land_t <= 0.0: play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
  var shadow_mode: bool = mode == "chase" or (mode == "story" and level == 4)
@@ -2500,6 +2507,7 @@ func _process(dt):
      if is_instance_valid(boss) and (not last_open or boss_hits >= 2) and absf(item.position.x - boss.position.x) < 1.2:
       # A spent green window thuds lower than hitting the closed shield.
       sound("shield_absorb", 1.41 if last_open else 1.65, -17.0 if bolt_launched_now or ring_launched_now or eclipse_ring_event == "telegraph" or guardian_aim_event == "warning" else -8.0)
+      if feel_allowed(): boss_ring_pop_t = 0.18
      elif last_open and boss_hits < 2 and is_instance_valid(boss):
       sound("whoosh", 0.58, -23.0) # A quiet fly-by when the shot misses the open shield.
      # Do not compete with live attack warnings with feedback from a late shot.

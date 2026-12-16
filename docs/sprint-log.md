@@ -3413,3 +3413,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The same 300m replay with a five-day streak now distinguishes the success from a fresh Daily clear. The streak remains five, all score lines remain visible, and both layouts leave the Replay button clear. Replay: `godot/tools/w26_c754_daily_replay_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c755-390x844-before.png), [portrait after](sprint-shots/c755-390x844-after.png), [landscape before](sprint-shots/c755-844x390-before.png), [landscape after](sprint-shots/c755-844x390-after.png). Inspected all four.
 - Validation: 14/14 targeted suites. Daily tests verify the first clear earns a day and a same-day replay does not; the Daily cue probe confirms unchanged first-clear, continued-streak and replay audio. Last full 107/107 at 17:53 SGT.
+
+### Cycle 756 (Dec 16) - hourly full native regression
+- At 18:52 SGT, 107/107 native suites passed on `e7b7cab` through cycle 755. Four foreground batches: 20/20, 26/26, 31/31 and 30/30. Logs in /tmp/c756-full; suite log filenames checked against the current root suite inventory.
+- Regression only; no [improve] counted. Dec 16 remains at 93 validated changes.

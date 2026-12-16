@@ -3015,7 +3015,8 @@ func _process(dt):
   sound("coin", 1.62, -26.0)
  refresh_hazard_cues()
  if playable_sea_exit() and running: update_unlock(dt)
- update_hud()
+ # A run can finish inside this frame. Let its result card own the HUD layout.
+ if running: update_hud()
 
 func update_guardian_aim(dt:float):
  var event=guardian_aim.step(dt,not last_open,int(boss_clock/4.8),lane)

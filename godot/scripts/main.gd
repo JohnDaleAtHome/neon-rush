@@ -190,6 +190,8 @@ var beat_countup_target = -1
 var beat_countup_t = 0.0
 var beat_countup_title = ""
 var beat_countup_args = []
+# W26 cycle 719: the breakdown parts, so the count-up can tick them too.
+var beat_countup_parts = []
 var beat_countup_dist_target = 0
 var beat_countup_treats_target = 0
 # W26 cycle 88: run-start fade - the world fades in over ~0.35s instead of
@@ -1819,6 +1821,17 @@ func _process(dt):
   # instead of sitting at their final values during the count.
   beat_countup_args[2] = int(round(beat_countup_dist_target * count_ease))
   beat_countup_args[3] = int(round(beat_countup_treats_target * count_ease))
+  # W26 cycle 719: the breakdown sat at its final values while the points
+  # ticked up, so the lines contradicted each other mid-count. Tick each
+  # part and derive travel from the shown points so it always adds up.
+  if beat_countup_parts.size() == 6:
+   var treats_pts := int(round(beat_countup_parts[1] * count_ease))
+   var chain_pts := int(round(beat_countup_parts[2] * count_ease))
+   var jump_pts := int(round(beat_countup_parts[3] * count_ease))
+   var risk_pts := int(round(beat_countup_parts[4] * count_ease))
+   var starlight_pts := int(round(beat_countup_parts[5] * count_ease))
+   var travel_pts := maxi(0, beat_countup_args[1] - treats_pts - chain_pts - jump_pts - risk_pts - starlight_pts)
+   beat_countup_args[6] = format_breakdown_parts([travel_pts, treats_pts, chain_pts, jump_pts, risk_pts, starlight_pts])
   message.text = beat_countup_title + "\n\n" + format_run_result(beat_countup_args)
   if count_frac >= 1.0: beat_countup_target = -1
  if not running or paused: return
@@ -3760,6 +3773,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   beat_countup_treats_target = collected
   beat_countup_title = beat_title
   beat_countup_args = [reason, 0, int(distance), collected, duration, result_note, score_breakdown()]
+  beat_countup_parts = score_breakdown_parts()
  # W26 cycle 58: a run that ends on a new best gets a gold flash over the
  # beat screen (overlay reads through the dimmer, unlike world bursts).
  if is_new_best and feel_allowed(): flash_gold_beat()
@@ -3807,19 +3821,25 @@ func import_legacy_totals(data: Dictionary):
   if (n is float or n is int) and n >= 0 and n < 1e14: totals[pair[1]] = int(n)
  totals_scope = "Legacy totals + new engine attempts"
 
+func score_breakdown_parts() -> Array:
+ var starlight: int = finale_stars * 10
+ var travel = maxi(0,int(score)-collected*50-chain_bonus-jump_bonus-risk_bonus-starlight)
+ return [travel, collected * 50, chain_bonus, jump_bonus, risk_bonus, starlight]
+
+func format_breakdown_parts(parts: Array) -> String:
+ var base := "%d distance + %d treats" % [parts[0], parts[1]]
+ var bonuses := PackedStringArray()
+ if parts[2] > 0: bonuses.append("%d chain" % parts[2])
+ if parts[3] > 0: bonuses.append("%d jump" % parts[3])
+ if parts[4] > 0: bonuses.append("%d near miss" % parts[4])
+ if parts[5] > 0: bonuses.append("%d starlight" % parts[5])
+ return base if bonuses.is_empty() else base + "\n" + " + ".join(bonuses)
+
 func score_breakdown() -> String:
  # W26 cycle 693: starlight catches were tallied on the mission results
  # message (c692) but their points hid inside "distance" here. Name them
  # like the chain/jump/near-miss bonuses so the breakdown adds up.
- var starlight: int = finale_stars * 10
- var travel = maxi(0,int(score)-collected*50-chain_bonus-jump_bonus-risk_bonus-starlight)
- var base := "%d distance + %d treats" % [travel, collected * 50]
- var bonuses := PackedStringArray()
- if chain_bonus > 0: bonuses.append("%d chain" % chain_bonus)
- if jump_bonus > 0: bonuses.append("%d jump" % jump_bonus)
- if risk_bonus > 0: bonuses.append("%d near miss" % risk_bonus)
- if starlight > 0: bonuses.append("%d starlight" % starlight)
- return base if bonuses.is_empty() else base + "\n" + " + ".join(bonuses)
+ return format_breakdown_parts(score_breakdown_parts())
 
 func show_stats():
  open_stats()

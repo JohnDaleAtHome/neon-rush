@@ -238,6 +238,9 @@ var progress_pulse_dew = 0
 # W26 cycle 7: squash-and-stretch on jump takeoff and landing (feel-gated).
 var squash_t = 0.0
 var squash_amp = 0.0
+# W26 cycle 706: brief HitReact flinch on a surviving hit (feel-gated).
+# The lockout keeps the per-frame locomotion line from stomping the clip.
+var react_t = 0.0
 # W26 cycle 16: landing ripple - a flat ring that blooms outward on the road
 # where Mochi touches down (feel-gated like the dust it complements).
 var land_rings = []
@@ -1169,6 +1172,12 @@ func hurt(side := 0.0):
  near_miss_streak = 0
  near_miss_last = -99.0
  guard = 1.2
+ # W26 cycle 706: Mochi flinches on a surviving hit - the shipped HitReact
+ # clip was never played. Run-ending hits hand off to the beat screen, so
+ # the flinch only plays while the run continues.
+ if feel_allowed() and hearts > 0:
+  react_t = 0.55
+  play_animation("HitReact")
  # W26 cycle 56: name the cost - a heart lost reads as a red pop, not only a
  # quieter HUD number three lines up.
  if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.6, 0), "-1 HEART", Color("ff6a5e"))
@@ -2199,7 +2208,12 @@ func _process(dt):
   player.rotation.z = lane_lean * 0.28
  elif player.rotation.z != 0.0:
   player.rotation.z = 0.0
- play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
+ # W26 cycle 706: the hit flinch owns the character briefly; a jump or
+ # slide takes over cleanly instead of waiting out the lockout.
+ if react_t > 0.0:
+  react_t = maxf(0.0, react_t - dt)
+  if height > 0.05 or slide_time > 0: react_t = 0.0
+ if react_t <= 0.0: play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
  var shadow_mode: bool = mode == "chase" or (mode == "story" and level == 4)
  if shadow_mode:
@@ -3550,7 +3564,7 @@ func update_unlock(dt: float):
   height = maxf(0, height + velocity * dt)
   if feet_were_off_track and height == 0: play_landing_cue(-velocity)
   player.position.y = height
-  play_animation("Jump_Idle" if height > 0.1 else "Run")
+  if react_t <= 0.0: play_animation("Jump_Idle" if height > 0.1 else "Run")
  for foot in footprints:
   foot.position.z += speed * dt
  update_hud()

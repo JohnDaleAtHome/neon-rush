@@ -3735,3 +3735,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The card gains one line in portrait and wraps to the same two text lines in landscape, with Retry and the menu unmoved and the backing covering the text. Capture: `godot/tools/w26_c809_palace_retry_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c809-390x844-before.png), [portrait after](sprint-shots/c809-390x844-after.png), [landscape before](sprint-shots/c809-844x390-before.png), [landscape after](sprint-shots/c809-844x390-after.png). Inspected all four.
 - Validation: 3/3 focused native suites (stats in play with a new Palace assertion, Eclipse Key, campaign). Last full native 107/107 at 04:08 SGT.
+
+### Cycle 810 (Dec 17) - keep the dodge reminder on the Daily replay opening (dd5c758)
+- What: the Daily replay opening ("Already cleared today. Replay the same 300m route.") wrapped mid-sentence and dropped the dodge reminder the fresh Daily opening got in cycle 801. It now reads "Cleared today. Replay the same 300m route." plus the jump and lane-switch reminder. Text only.
+- Verdict: improved. Two complete lines replace a wrapped sentence at the same banner height in both orientations, with the Daily progress line and controls unchanged. Capture: `godot/tools/w26_c810_daily_replay_capture.gd`. The visual check was delayed about nine minutes because the image reader was briefly unavailable; nothing was committed until all four renders were inspected.
+- Evidence: [portrait before](sprint-shots/c810-390x844-before.png), [portrait after](sprint-shots/c810-390x844-after.png), [landscape before](sprint-shots/c810-844x390-before.png), [landscape after](sprint-shots/c810-844x390-after.png). Inspected the composite of all four.
+- Validation: 2/2 focused native suites (stats in play with a new replay assertion, Daily ritual). Last full native 107/107 at 04:08 SGT.

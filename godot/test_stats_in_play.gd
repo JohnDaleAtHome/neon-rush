@@ -118,6 +118,9 @@ func run():
  g.pieces = []
  g.level = 0
  g.mode = "daily"
+ g.stats["daily_last_date"] = g.daily_date()
+ g.start_level()
+ assert("Cleared today. Replay the same 300m route." in g.message.text and "Switch lanes for tall ones." in g.message.text, "Daily replay keeps the dodge reminder")
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.start_level()
  assert("Reach 300m to clear it." in g.message.text and "Switch lanes for tall ones." in g.message.text, "fresh Daily names the goal and the dodge controls")

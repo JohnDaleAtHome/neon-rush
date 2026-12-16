@@ -3373,3 +3373,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In portrait the meter no longer sits above the Mission intro, and on landscape it no longer floats to the left of the countdown. The bar widths are unchanged at 120 px for 4 of 6 mochi and 90 px with 9 seconds left (viewport logical units). Replay: `godot/tools/w26_c748_mission_meter_capture.gd`.
 - Evidence: [gathering before](sprint-shots/c748-390x844-p0-before.png), [gathering after](sprint-shots/c748-390x844-p0-after.png), [survival before](sprint-shots/c748-844x390-p1-before.png), [survival after](sprint-shots/c748-844x390-p1-after.png). Inspected all four.
 - Validation: 9/9 targeted suites, including meter placement, fills, and the unchanged guardian slot. Last full 107/107 at 16:52 SGT.
+
+### Cycle 749 (Dec 16) - hourly full native regression
+- At 17:53 SGT, 107/107 native suites passed on `99f20da` through cycle 748. Four foreground batches: 20/20, 26/26, 31/31 and 30/30. Checked the suite log filenames against the current root suite inventory.
+- Regression only; no [improve] counted. Dec 16 remains at 87 validated changes.

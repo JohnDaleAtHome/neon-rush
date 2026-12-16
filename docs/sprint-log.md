@@ -3165,3 +3165,13 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   Before: docs/sprint-shots/c721-390x844-before.png docs/sprint-shots/c721-844x390-before.png
   After: docs/sprint-shots/c721-390x844-after.png docs/sprint-shots/c721-844x390-after.png
 - Validation: 8/8 targeted suites pass; last full 107/107 at 12:11 SGT.
+
+### Cycle 721 rework (Dec 16) - gate cue visibility, not the refresh
+- The first c721 fix returned early from refresh_hazard_cues when not
+  running; test_cue_scale caught it (the suite drives refresh in synthetic
+  not-running states and needs the scale math). The scale math now refreshes
+  in every state; only the cue word's visibility is gated on a live run.
+  Player-facing result is unchanged: no stale JUMP / SLIDE / DODGE over the
+  results menu (probe still 0 visible cues after death).
+- Validation: test_cue_scale + 8/8 fast suites re-run green; full 107/107
+  at 12:58 SGT.

@@ -3340,3 +3340,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At roughly two seconds into the same five-second crossing, with all six dew collected, the bar was full before and 72/180 units after, alongside the unchanged 39% label (truncated display). Inspected both layouts. Replay: `godot/tools/w26_c742_meadow_meter_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c742-390x844-before.png), [portrait after](sprint-shots/c742-390x844-after.png), [landscape before](sprint-shots/c742-844x390-before.png), [landscape after](sprint-shots/c742-844x390-after.png).
 - Validation: 9/9 targeted native suites, including half-full checks at three dew and 50% crossing. Last full 107/107 at 15:52 SGT.
+
+### Cycle 743 (Dec 16) - anchor the story meter below its objective (9274668)
+- What: the fixed story-meter position split wrapped dialogue in portrait and floated well left of the objective in landscape. Place the meter beneath the story objective for the five bridge-piece chapters, with room for the existing dew text pulse. Other meter types keep their positions.
+- Verdict: improved. The same 72-unit fill now sits in the objective backing below "BRIDGE CROSSING 39%" rather than through the quote or beside the HUD. Inspected portrait, landscape and 320px. Replay: `godot/tools/w26_c742_meadow_meter_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c742-390x844-after.png), [portrait after](sprint-shots/c743-390x844-after.png), [landscape before](sprint-shots/c742-844x390-after.png), [landscape after](sprint-shots/c743-844x390-after.png), [320px check](sprint-shots/c743-320x568-after.png).
+- Validation: 10/10 targeted native suites, including wrapped story text, backed meter placement and pause. Last full 107/107 at 15:52 SGT.

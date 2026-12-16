@@ -64,6 +64,10 @@ func run():
  assert(g.message.position.y>=strip_bottom,'message label below the wrapped strip')
  var msg_h=g.message.get_theme_default_font().get_multiline_string_size(g.message.text,HORIZONTAL_ALIGNMENT_LEFT,g.message.size.x,g.message.get_theme_font_size('font_size')).y
  assert(g.progress_label.position.y>=g.message.position.y+msg_h,'progress label below the message text')
+ var progress_h=g.progress_label.get_theme_default_font().get_height(g.progress_label.get_theme_default_font_size())
+ assert(g.chain_bar.position.y>=g.progress_label.position.y+progress_h,'story meter sits below its progress text')
+ assert(is_equal_approx(g.chain_bar.position.x+90.0,g.progress_label.position.x+g.progress_label.size.x/2.0),'the full meter track is centered under the progress text')
+ assert(g.story_back.get_rect().end.y>=g.chain_bar.get_rect().end.y+4.0,'objective backing covers the meter')
  # Non-story modes carry no story line.
  g.mode='easy';g.start_level();g._process(1./60)
  assert(g.story_line=='' and g.story_line_time==0,'non-story modes carry no story line')

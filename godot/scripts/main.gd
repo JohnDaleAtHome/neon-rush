@@ -1239,7 +1239,9 @@ func hurt(side := 0.0):
   hurt_edge.visible = true
  if mode in ["easy", "normal", "hard", "daily"]:
   # W26 cycle 94: name the remedy for the hazard that ended the run.
-  finish_run({"beam": "Slide under blue arches.", "low": "Jump low blocks.", "tall": "Dodge tall blocks.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks."))
+  var advice: String = {"beam": "Slide under blue arches.", "low": "Jump low blocks.", "tall": "Dodge tall blocks.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks.")
+  if mode == "daily" and last_hit_kind == "tall": advice = "Tall block: switch lanes, don't jump."
+  finish_run(advice)
   sound("hurt", 0.82) # Match the deeper run-ending impact in other modes.
   return
  hearts -= 1

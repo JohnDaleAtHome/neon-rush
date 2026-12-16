@@ -3220,6 +3220,8 @@ func update_hud():
    # distance record in view instead of promoting the shorter distance.
    if int(distance) < best_m:
     best_line = "Score record / Best %dm" % best_m
+  elif running and best_m > 0 and int(distance) > best_m:
+   best_line = "Distance PB / Best %d pts" % best_pts if best_pts > 0 else "Distance record"
   if mode == "daily":
    # W26 cycle 188: a same-day replay's HUD said only "Cleared today" -
    # name today's distance mark so the replay has a target.

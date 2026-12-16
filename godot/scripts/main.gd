@@ -2750,6 +2750,9 @@ func _process(dt):
     if mode == "mission" and mission_phase == 0 and mission_cores == 5 and treats_this_frame < 3:
      pickup_feedback = "ONE MORE MOCHI!"
      pickup_feedback_time = 1.6
+    if mode == "story" and level == 0 and dew == 5 and treats_this_frame < 3:
+     pickup_feedback = "ONE MORE DEW!"
+     pickup_feedback_time = 1.6
     # W26 cycle 71: name the treat leg of the gold goal when it lands.
     if not treat_goal_announced and collected >= 10 and mode in ["easy", "normal", "hard", "chase"]:
      treat_goal_announced = true

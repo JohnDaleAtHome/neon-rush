@@ -49,7 +49,7 @@ const TOGGLE_OFF_PNG := "iVBORw0KGgoAAAANSUhEUgAAADgAAAAgCAYAAABHA7voAAAGRUlEQVR
 const INTRO_WORDS := "The eclipse shattered the Moon Bridge. Gather the five pieces and guide Mochi home."
 const LEVEL_HINTS := [
 	"Gather six dew drops. Jump the bales.\nSwitch lanes to dodge the bees.",
-	"Silver Moon: long hops over the crater lips.",
+	"Silver Moon: long hops over crater lips.\nSwitch lanes around tall blocks.",
 	"Cinnamon Moon: slide under branches. Help the firefly.",
 	"Storm Moon: jump waves. Slide under lightning arches.",
 	"Grab light to push the shadow back.\nHits bring it closer.",

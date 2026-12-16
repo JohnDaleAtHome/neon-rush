@@ -3729,3 +3729,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The card matches the hazards and the banner. In portrait the last word wraps to its own line, which is a cosmetic orphan, but the card, Retry and menu stay aligned; landscape stays on one line. Capture: `godot/tools/w26_c808_frost_fail_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c808-390x844-before.png), [portrait after](sprint-shots/c808-390x844-after.png), [landscape before](sprint-shots/c808-844x390-before.png), [landscape after](sprint-shots/c808-844x390-after.png). Inspected all four.
 - Validation: full native 107/107 at 04:09 SGT (20 + 26 + 31 + 30), including the updated Mission failure assertion in stats in play.
+
+### Cycle 809 (Dec 17) - remind players to fire on the Palace retry card (66c40f8)
+- What: the Palace retry card covered dodging bolts and rings but never said how to hurt the Guardian. It now ends with "Fire when the shield opens." Text only.
+- Verdict: improved. The card gains one line in portrait and wraps to the same two text lines in landscape, with Retry and the menu unmoved and the backing covering the text. Capture: `godot/tools/w26_c809_palace_retry_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c809-390x844-before.png), [portrait after](sprint-shots/c809-390x844-after.png), [landscape before](sprint-shots/c809-844x390-before.png), [landscape after](sprint-shots/c809-844x390-after.png). Inspected all four.
+- Validation: 3/3 focused native suites (stats in play with a new Palace assertion, Eclipse Key, campaign). Last full native 107/107 at 04:08 SGT.

@@ -91,6 +91,14 @@ func run():
  g.last_hit_kind = "low"
  g.hurt()
  assert("Slide under branches." in g.message.text and "dodge tall ones" not in g.message.text, "chapter 2 retry names its own hazards")
+ g.level = 5
+ g.pieces = g.PIECES.duplicate()
+ g.start_level()
+ g.guard = 0.0
+ g.hearts = 1
+ g.last_hit_kind = "low"
+ g.hurt()
+ assert("Fire when the shield opens." in g.message.text, "Palace retry reminds players how to damage the guardian")
  g.level = 3
  g.pieces = g.PIECES.slice(0,3)
  g.start_level()

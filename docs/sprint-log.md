@@ -3602,3 +3602,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The same staged Chase result now reads 115,743 distance points, 71,600 treat points and grouped bonus amounts. Both portrait and landscape keep their existing line counts and control placement. Capture: `godot/tools/w26_c783_duration_wrap_capture.gd` (reused).
 - Evidence: [portrait before](sprint-shots/c787-390x844-before.png), [portrait after](sprint-shots/c787-390x844-after.png), [landscape before](sprint-shots/c787-844x390-before.png), [landscape after](sprint-shots/c787-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites covering grouped values, numeric count-up totals, near misses and starlight. Last full native 107/107 at 23:21 SGT on Dec 16.
+
+### Cycle 788 (Dec 17) - format mode-picker records like the results card (ca3712c)
+- What: where the picker shows a best score, group its digits the same way as on the results card. Existing streak, Gold, Mission and Story status labels retain their meaning; saved values are unchanged.
+- Verdict: improved. In the staged Chase result, the picker now says "CHASE - best 254,123", matching the card above. Both inspected layouts fit the whole label, without shifting the buttons. Capture: `godot/tools/w26_c783_duration_wrap_capture.gd` (reused).
+- Evidence: [portrait before](sprint-shots/c788-390x844-before.png), [portrait after](sprint-shots/c788-390x844-after.png), [landscape before](sprint-shots/c788-844x390-before.png), [landscape after](sprint-shots/c788-844x390-after.png). Inspected all four.
+- Validation: full native 107/107 at 00:19 SGT (20/20, 26/26, 31/31, 30/30; exact inventory). Stats-in-play asserts the grouped Chase label and the Daily and browser-save suites cover restored picker status.

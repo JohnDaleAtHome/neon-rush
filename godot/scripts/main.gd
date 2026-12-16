@@ -5249,6 +5249,7 @@ func adapt_layout():
   var result_width := maxf(panel_width, panel.get_combined_minimum_size().x)
   panel.size.x = result_width
   panel.position.x = (size.x - result_width) * 0.5
+ panel.remove_theme_constant_override("separation")
  if compact and text_result:
   message.add_theme_constant_override("line_spacing", 0)
  else:
@@ -5260,6 +5261,16 @@ func adapt_layout():
   var spacing := message.get_theme_constant("line_spacing") * maxi(0, message.get_line_count() - 1)
   if compact:
    panel.position.y = maxf(panel.position.y, message.position.y + text_height + spacing + 10.0)
+   if text_result:
+    # Prefer reducing gaps over reducing touch targets or clipping the last button.
+    var overflow: float = panel.position.y + panel.get_combined_minimum_size().y + 8.0 - size.y
+    if overflow > 0.0:
+     var visible_buttons := 0
+     for button in panel.get_children():
+      if button is Control and button.visible: visible_buttons += 1
+     var gap: int = panel.get_theme_constant("separation")
+     if visible_buttons > 1:
+      panel.add_theme_constant_override("separation", maxi(1, gap - ceili(overflow / float(visible_buttons - 1))))
   story_back.position = message.position - Vector2(4, 4)
   story_back.size = Vector2(message.size.x + 8.0, minf(text_height + spacing + 8.0, panel.position.y - story_back.position.y - 8.0))
   story_back.show()

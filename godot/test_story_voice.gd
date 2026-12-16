@@ -72,5 +72,12 @@ func run():
  g.mode='easy';g.start_level();g._process(1./60)
  assert(g.story_line=='' and g.story_line_time==0,'non-story modes carry no story line')
  assert(g.status_label.text!=g.STORY_INTRO_LINES[0],'no story line in non-story status strip')
+ # Full motion still types the six-second intro but shows the crossing quote whole.
+ g.options.light=false;g.options.motion_system=false;g.options.motion=false
+ g.mode='story';g.level=0;g.pieces=[];g.start_level()
+ for i in 15:g._process(1./60)
+ assert(g.status_label.text.length()>0 and g.status_label.text.length()<g.story_line.length(),'full-motion intro still types in')
+ g.dew=6;g.begin_unlock();g._process(1./60)
+ assert(g.status_label.text==g.STORY_OUTRO_LINES[0],'full-motion crossing shows the whole quote immediately')
  print('OK')
  quit()

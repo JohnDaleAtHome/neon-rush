@@ -23,4 +23,8 @@ func run():
   check(not g.hud.get_global_rect().intersects(g.pause_button.get_global_rect()),"storyguardian clear pause")
   g.level=0;g.options.compact=false;g.update_hud()
   check(g.hud.get_theme_font_size("font_size")==17,"ordinaryfont restored")
+ g.mode="chase";g.start_level();g.elapsed=15100;g.update_hud()
+ check("4h 11m 40s" in g.hud.text,"live timer rolls into hours and still shows seconds")
+ for time_case in [[59,"59s"],[60,"1m 00s"],[3599,"59m 59s"],[3600,"1h 00m 00s"],[3601,"1h 00m 01s"]]:
+  check(g.format_hud_elapsed(time_case[0])==time_case[1],"exact timer boundary %d" % time_case[0])
  print("HUD_TELEMETRY failures=",failures);quit(failures)

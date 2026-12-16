@@ -60,6 +60,7 @@ func run():
  assert(g.hud.text.contains("Cleared today"), "today's clear remains visible on replay")
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.start_level()
+ assert("Reach 300m to clear it." in g.message.text and "Switch lanes for tall ones." in g.message.text, "fresh Daily names the goal and the dodge controls")
  g.distance = 280.2
  g.finish_run("OUT OF HEARTS")
  assert(g.message.text.contains("20m short of the ritual goal"), "Daily result shows the remaining distance")

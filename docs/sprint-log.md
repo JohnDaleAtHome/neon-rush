@@ -3680,3 +3680,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved after one rework. The first wording wrapped to three lines and pushed the path meter past its backing, so it was dropped. The final text keeps the same height in both orientations, with the backing, path meter and controls in place. Capture: `godot/tools/w26_c800_story_cinnamon_opening_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c800-390x844-before.png), [portrait after](sprint-shots/c800-390x844-after.png), [landscape before](sprint-shots/c800-844x390-before.png), [landscape after](sprint-shots/c800-844x390-after.png). Inspected all four, plus the rejected first wording.
 - Validation: 3/3 focused native suites with a new Cinnamon Grove hint assertion. Last full native 107/107 at 02:17 SGT.
+
+### Cycle 801 (Dec 17) - teach dodge controls in the fresh Daily opening (b8c42bc)
+- What: the first Daily opening of the day names the 300m goal and tells players to jump low blocks and switch lanes for tall ones, matching Classic. Text only, no gameplay changes.
+- Verdict: improved. Two complete lines replace a wrapped sentence at the same banner height in both orientations, with the Daily progress line and controls unchanged. Capture: `godot/tools/w26_c801_daily_opening_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c801-390x844-before.png), [portrait after](sprint-shots/c801-390x844-after.png), [landscape before](sprint-shots/c801-844x390-before.png), [landscape after](sprint-shots/c801-844x390-after.png). Inspected all four.
+- Validation: 3/3 focused native suites (Daily ritual, stats in play with a new opening assertion, HUD telemetry). Last full native 107/107 at 02:17 SGT.

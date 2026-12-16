@@ -2997,3 +2997,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c695_cbsafe_bolt_warn_capture.gd`.
 - Rendered evidence: [390x844 before](sprint-shots/c695-390x844-before.png), [390x844 after](sprint-shots/c695-390x844-after.png), [844x390 before](sprint-shots/c695-844x390-before.png), [844x390 after](sprint-shots/c695-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 106/106 at 07:30 SGT on Dec 16.
+
+## Cycle 696 - show the shadow creep in reduced motion (eb88fdd)
+- What: the shadow's looming vignette (c43) was created only under full motion, so reduced-motion chase and Shadow Comet players had no on-screen sense of the shadow closing in until the bare TOO CLOSE! text - the steady red-flush path written for them in c83 could never run. The vignette now exists for every player: full motion keeps its pulse, reduced motion holds it steady at 0.85 of the proximity ramp, and the red TOO CLOSE flush now reaches reduced motion too. Shadow speed, the gap numbers and the text cues are unchanged.
+- Verdict: improved. At the identical reduced-motion chase frame (shadow 7.9m, three hearts), the track showed nothing before and a steady dark rise from the bottom edge after, at both inspected sizes. A new native suite pins the pulse in full motion, the steady alpha and color in reduced motion, and the red flush inside the danger window; the shadow, feel and systems suites pass unchanged.
+- Replay: `godot/tools/w26_c696_shadow_creep_capture.gd`.
+- Rendered evidence: [390x844 before](sprint-shots/c696-390x844-before.png), [390x844 after](sprint-shots/c696-390x844-after.png), [844x390 before](sprint-shots/c696-844x390-before.png), [844x390 after](sprint-shots/c696-844x390-after.png).
+- Validation: new test_shadow_creep suite plus 5/5 related suites, and the new 14-suite regression bucket (the suite count grows to 107 with this test). Last full native regression: 106/106 at 08:19 SGT on Dec 16.

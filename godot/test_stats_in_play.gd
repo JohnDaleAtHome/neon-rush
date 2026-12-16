@@ -133,12 +133,15 @@ func run():
   assert((gold_case[2] in g.message.text) if gold_case[2] != "" else ("Gold:" not in g.message.text))
 
  # Read out the near-best margin with the right unit and cutoff.
- for near_case in [[1001, 1000, "1 point short!"], [100, 90, "10 points short!"], [99, 89, ""]]:
+ for near_case in [[1001, 1000, "1 point short!"], [100, 90, "10 points short!"], [99, 89, ""], [1000, 1000, "Best 1000 - matched!"], [0, 0, ""]]:
   g.stats["easy"] = {"best": near_case[0], "distance": 0, "treats": 0, "seconds": 0, "runs": 1}
   g.start_level()
   g.score = near_case[1]
   g.finish_run("test")
   assert((near_case[2] in g.message.text) if near_case[2] != "" else ("short!" not in g.message.text))
+  if near_case[0] == near_case[1]:
+   assert("NEW BEST" not in g.message.text)
+   assert(("matched!" in g.message.text) == (near_case[0] > 0))
 
  print("PASS test_stats_in_play")
  quit()

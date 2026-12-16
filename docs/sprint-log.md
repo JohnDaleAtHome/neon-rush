@@ -3495,3 +3495,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In both inspected Normal layouts, 1,000 versus 1,001 now reads "1 point short" rather than "only 1 pts short". Retry and the separate 1m Gold shortfall are still visible. Replay with `godot/tools/w26_c769_one_point_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c769-390x844-before.png), [portrait after](sprint-shots/c769-390x844-after.png), [landscape before](sprint-shots/c769-844x390-before.png), [landscape after](sprint-shots/c769-844x390-after.png). Inspected all four.
 - Validation: 4/4 focused native suites. Stats-in-play checks one point, an exact 10% miss and a miss previously misclassified by rounding. Last full native 107/107 at 20:45 SGT.
+
+### Cycle 770 (Dec 16) - acknowledge a tied score record (d30b4bb)
+- What: the shared best-score line says when a run matches a positive prior record. A tie still does not count as a new personal best or trigger its flash. Daily's dedicated notes remain unchanged.
+- Verdict: improved. The same Normal run ties 1,000 points at 249m. The new "Best 1000 - matched!" fits on the record line in both sizes, without shifting the Gold shortfall, breakdown or Retry. Replay with `godot/tools/w26_c770_tied_score_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c770-390x844-before.png), [portrait after](sprint-shots/c770-390x844-after.png), [landscape before](sprint-shots/c770-844x390-before.png), [landscape after](sprint-shots/c770-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites. Stats-in-play verifies a positive tie is acknowledged without a false record and a zero-score first run does not count as a tie. Last full native 107/107 at 20:45 SGT.

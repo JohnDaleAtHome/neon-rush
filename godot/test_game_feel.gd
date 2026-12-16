@@ -148,6 +148,16 @@ func run():
  var run_frames=0
  while g.current_action=="Jump_Land" and run_frames<600: await process_frame; run_frames+=1
  assert(g.current_action=="Run" and g.land_t==0.0,"Run resumes after the landing clip")
+ # W26 cycle 713: the launch-pad crossing hop opens with the takeoff clip
+ # and meets the ground with the landing clip, like an ordinary jump.
+ g.options.sound=false;g.stop_audio()
+ g.begin_unlock()
+ var hop_frames=0
+ while g.takeoff_t==0.0 and hop_frames<900: await process_frame; hop_frames+=1
+ assert(g.current_action=="Jump","the crossing hop opens with the takeoff clip")
+ hop_frames=0
+ while g.land_t==0.0 and hop_frames<900: await process_frame; hop_frames+=1
+ assert(g.current_action=="Jump_Land","the crossing hop lands with the landing clip")
  g.queue_free();await process_frame
  # W26 cycle 708: a moonlight shot throws the shipped Punch clip in full
  # motion, hands back to Run, and stays a plain shot under light quality.

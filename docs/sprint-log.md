@@ -3079,3 +3079,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c712_ring_pop_probe.gd` (absorb timeline), `godot/tools/w26_c712_ring_pop_capture.gd` (shots).
 - Rendered evidence: [390x844 before](sprint-shots/c712-390x844-before.png), [390x844 after](sprint-shots/c712-390x844-after.png), [844x390 before](sprint-shots/c712-844x390-before.png), [844x390 after](sprint-shots/c712-844x390-after.png).
 - Validation: 10/10 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.
+
+## Cycle 713 - play the takeoff and landing clips on the launch-pad hop (09eb184)
+- What: the story level 1 crossing's scripted launch-pad hop - the literal "hop toward the Silver Moon" beat - went straight to the held air pose and snapped back to Run, because the crossing runs its own physics outside the ordinary jump path. The hop now opens with the takeoff clip and meets the ground with the landing clip, matching ordinary jumps (c709/c710). Feel-gated; the one-shot timers decay inside the crossing update since _process returns early there. Hop velocity, height and timing are unchanged.
+- Verdict: improved. The probe timeline shows Run -> Jump at the 1.4s launch, Jump_Idle through the 4.3m arc, Jump_Land at touchdown, Run after 0.2s - the same arc as before. Rendered shots at both sizes show no regression at the identical airborne frame (the clip difference is motion, so the timeline is the decisive evidence). The native feel test pins the takeoff and landing clips on the crossing.
+- Replay: `godot/tools/w26_c713_crossing_hop_probe.gd` (timeline), `godot/tools/w26_c713_crossing_hop_capture.gd` (shots).
+- Rendered evidence: [390x844 before](sprint-shots/c713-390x844-before.png), [390x844 after](sprint-shots/c713-390x844-after.png), [844x390 before](sprint-shots/c713-844x390-before.png), [844x390 after](sprint-shots/c713-844x390-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.

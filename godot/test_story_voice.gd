@@ -14,7 +14,11 @@ func run():
  g._process(1./60)
  assert(g.story_line==g.STORY_INTRO_LINES[0],'intro line set at level start')
  assert(g.story_line_time>0,'intro line timed')
- assert(g.status_label.text==g.STORY_INTRO_LINES[0],'status strip shows the intro line')
+ # W26 cycle 699: light mode names the run start with a GO! beat first; the
+ # intro line follows once the beat ends on its own.
+ assert(g.status_label.text=='GO!','status strip names the run start in light mode')
+ for i in 60: g._process(1./60)
+ assert(g.status_label.text==g.STORY_INTRO_LINES[0],'status strip shows the intro line after the GO beat')
  # Gameplay feedback takes priority over the story line.
  g.pickup_feedback='+50';g.pickup_feedback_time=0.9;g.update_hud()
  assert(g.status_label.text=='+50','feedback takes priority over the story line')
@@ -23,10 +27,13 @@ func run():
  # The line clears after its window.
  for i in 400: g._process(1./60)
  assert(g.status_label.text!=g.STORY_INTRO_LINES[0],'intro line clears after its window')
- # The outro line shows during the bridge crossing.
+ # The outro line shows during the bridge crossing. Clear any pickup
+ # feedback the simulated play above left active - this checks line
+ # selection, not feedback priority (pinned three asserts up).
  g.story_line_time=0
  g.begin_unlock()
  g._process(1./60)
+ g.pickup_feedback_time=0;g.update_hud()
  assert(g.story_line==g.STORY_OUTRO_LINES[0],'outro line set at unlock')
  assert(g.status_label.text==g.STORY_OUTRO_LINES[0],'status strip shows the outro line')
  # Every story level carries its approved storyline intro line.
@@ -34,6 +41,7 @@ func run():
   g.level=lvl;g.pieces=['a','a','a','a','a'] if lvl==5 else [];g.start_level()
   g._process(1./60)
   assert(g.story_line==g.STORY_INTRO_LINES[lvl],'intro line level %d' % lvl)
+  g.pickup_feedback_time=0;g.update_hud() # past the c699 GO! beat: this checks line selection, not timing
   assert(g.status_label.text==g.STORY_INTRO_LINES[lvl],'status strip intro level %d' % lvl)
  # Story quotes wrap inside the status strip instead of clipping at the screen edge.
  assert(g.status_label.autowrap_mode==TextServer.AUTOWRAP_WORD_SMART,'status strip wraps story lines')
@@ -47,6 +55,7 @@ func run():
  assert(g.status_label.get_global_rect().end.x<=root.get_visible_rect().size.x,'status strip on screen')
  # With the longest outro line on screen, the strip, message and progress labels do not overlap.
  g.level=2;g.pieces=['a','a'];g.start_level();g.begin_unlock();g._process(1./60)
+ g.pickup_feedback_time=0;g.update_hud() # past the c699 GO! beat so the strip holds the outro line
  var font2=g.status_label.get_theme_default_font()
  var fs2=g.status_label.get_theme_default_font_size()
  var strip_h2=font2.get_multiline_string_size(g.status_label.text,HORIZONTAL_ALIGNMENT_LEFT,g.status_label.size.x,fs2).y

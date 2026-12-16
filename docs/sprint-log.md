@@ -3407,3 +3407,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. A reduced-motion Daily replay finishes on the same frame as a score record. Before, stray NEW BEST text returned above the result and the landscape buttons covered the result body. Now all result lines fit above Replay in landscape, and in portrait the fitted backing stays behind the result. Replay: `godot/tools/w26_c754_daily_replay_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c754-390x844-before.png), [portrait after](sprint-shots/c754-390x844-after.png), [landscape before](sprint-shots/c754-844x390-before.png), [landscape after](sprint-shots/c754-844x390-after.png). Inspected all four.
 - Validation: 14/14 targeted suites. The Daily test carries a live cue across the real finish line and checks it cannot reappear on the result. Last full 107/107 at 17:53 SGT.
+
+### Cycle 755 (Dec 16) - explain a successful same-day replay (d7d9b90)
+- What: a successful replay now says DAILY REPLAY COMPLETE and explains that today's clear already counted. The first clear keeps its existing title and next-day note. No changes to scoring, streak credit, or stored outcomes.
+- Verdict: improved. The same 300m replay with a five-day streak now distinguishes the success from a fresh Daily clear. The streak remains five, all score lines remain visible, and both layouts leave the Replay button clear. Replay: `godot/tools/w26_c754_daily_replay_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c755-390x844-before.png), [portrait after](sprint-shots/c755-390x844-after.png), [landscape before](sprint-shots/c755-844x390-before.png), [landscape after](sprint-shots/c755-844x390-after.png). Inspected all four.
+- Validation: 14/14 targeted suites. Daily tests verify the first clear earns a day and a same-day replay does not; the Daily cue probe confirms unchanged first-clear, continued-streak and replay audio. Last full 107/107 at 17:53 SGT.

@@ -90,5 +90,15 @@ func run():
  assert(int(rec.get("runs", 0)) >= 1, "daily attempt recorded in stats")
  assert(g.stats.get("story", null) == null, "daily run leaves story progress untouched")
 
- print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, date + stats recorded")
+ assert("DAILY RITUAL CLEARED" in g.message.text and g.stats.get("daily_streak") == 1)
+ # Another successful run today is a replay, not a second streak day.
+ g.set_process(false)
+ g.start_level()
+ g.spawn_time = 999.0
+ g.distance = g.DAILY_GOAL - 0.05
+ g._process(0.025)
+ assert(not g.running and g.stats.get("daily_streak") == 1)
+ assert("DAILY REPLAY COMPLETE" in g.message.text and "Today's clear already counted." in g.message.text)
+ assert(g.action.text == "REPLAY DAILY")
+ print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear and same-day replay")
  quit()

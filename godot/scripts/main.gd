@@ -1956,17 +1956,20 @@ func _process(dt):
   duck_lane_shuffle()
  if mode == "daily" and running and distance >= DAILY_GOAL:
   var prev_daily = str(stats.get("daily_last_date", ""))
+  var today := daily_date()
   var extends_streak: bool = prev_daily == date_days_ago(1)
-  if prev_daily != daily_date():
+  var replaying_today: bool = prev_daily == today
+  if not replaying_today:
    stats["daily_streak"] = int(stats.get("daily_streak", 0)) + 1 if extends_streak else 1
-  stats["daily_last_date"] = daily_date()
-  finish_run("A new seeded run arrives tomorrow", "DAILY RITUAL CLEARED", "Daily ritual cleared - a new seeded run arrives tomorrow")
+  stats["daily_last_date"] = today
+  var daily_title := "DAILY REPLAY COMPLETE" if replaying_today else "DAILY RITUAL CLEARED"
+  var daily_note := "Today's clear already counted." if replaying_today else "A new seeded run arrives tomorrow"
+  finish_run(daily_note, daily_title, "Daily ritual cleared - a new seeded run arrives tomorrow")
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).
   if feel_allowed(): flash_gold_beat()
   # W26 cycle 197: the flash is feel-gated and failure beats all have sound -
   # the day's payoff was the only silent beat. Chime at every motion setting.
-  var replaying_today: bool = prev_daily == daily_date()
   sound("star", 0.87 if replaying_today else 1.19 if extends_streak else 1.0, -14.0 if replaying_today else -8.0)
  var gold_unlock_note: AudioStreamPlayer = null
  var gold_just_unlocked: bool = not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]

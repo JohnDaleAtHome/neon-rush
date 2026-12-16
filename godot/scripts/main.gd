@@ -1053,6 +1053,11 @@ func start_level(play_start_cue: bool = true):
  if feel_allowed():
   spawn_score_pop(player.position + Vector3(0, 2.0, -1.0), "GO!", Color("ffe9a8"))
   spawn_burst(player.position + Vector3(0, 0.5, 0), Color("ffe9a8"), 8, 2.0, 2.4)
+ else:
+  # W26 cycle 699: text parity for the start moment (c172's rule) - reduced
+  # motion and light mode got a silent scroll where full motion reads GO!.
+  pickup_feedback = "GO!"
+  pickup_feedback_time = 0.9
  # W26 cycle 215: the GO! moment had pop and burst (c48) but no sound -
  # a short whoosh sells the run coming alive.
  if play_start_cue: sound("whoosh")

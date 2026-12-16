@@ -1295,7 +1295,9 @@ func hurt(side := 0.0):
    var retry_advice: String = ["Gathering mochi: jump low blocks.", "Frost crossing: slide under arches.", "Guardian: dodge bolts. Fire on green."][mission_phase]
    if last_hit_kind == "ring": retry_advice = "Eclipse ring: jump as it reaches you."
    finish_run(retry_advice, "", reason)
-  else: finish_run("Three hits ended the chase. Each hit also pulled the shadow closer." if mode == "chase" else "Three hits ended this journey. Try a new route.")
+  elif mode == "chase":
+   finish_run("Out of hearts. Hits draw the shadow closer.", "", "Three hits ended the chase. Each hit also pulled the shadow closer.")
+  else: finish_run("Three hits ended this journey. Try a new route.")
   # Play after the results card has stopped the run audio. Story keeps its bell.
   if mode != "story": sound("hurt", 0.82) # A run-ending hit sounds heavier than a surviving hit.
  else:

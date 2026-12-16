@@ -72,6 +72,7 @@ func run():
  g.input_action(0)
  await process_frame
  assert(g.takeoff_t==0.0 and g.current_action=="Jump_Idle","light quality skips the takeoff clip")
+ assert(g.player_shadow.scale.x<1.0,"light quality keeps the landing-spot shadow")
  # W26 cycle 710: the landing clip is feel-gated too - light quality hands
  # straight back to Run on touchdown. Frame-based wait: a real-time wait
  # leaves later instances' frame budget at the mercy of machine load.
@@ -140,6 +141,9 @@ func run():
  var air_frames=0
  while g.takeoff_t>0.0 and air_frames<600: await process_frame; air_frames+=1
  assert(g.current_action=="Jump_Idle" and g.height>0.05,"the air pose holds after takeoff")
+ # W26 cycle 717: the landing-spot shadow spreads and fades with height,
+ # then hugs the road again on touchdown - in every motion mode.
+ assert(g.player_shadow.scale.x<0.95 and g.player_shadow.material_override.albedo_color.a<0.28,"the shadow spreads mid-jump")
  # W26 cycle 710: touchdown plays the shipped landing clip briefly, then Run.
  var touch_frames=0
  while g.height>0.05 and touch_frames<600: await process_frame; touch_frames+=1
@@ -148,6 +152,7 @@ func run():
  var run_frames=0
  while g.current_action=="Jump_Land" and run_frames<600: await process_frame; run_frames+=1
  assert(g.current_action=="Run" and g.land_t==0.0,"Run resumes after the landing clip")
+ assert(g.player_shadow.scale.x==1.0 and absf(g.player_shadow.material_override.albedo_color.a-0.3)<0.001,"the shadow hugs the road on the ground")
  # W26 cycle 714: a slide entry squashes like takeoff and landing do, then
  # the scale settles while the Duck clip holds.
  g.input_action(2)

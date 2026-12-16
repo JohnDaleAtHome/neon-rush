@@ -3107,3 +3107,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c716_finale_scout.gd` (finale capture + albedo).
 - Rendered evidence: [390x844 before](sprint-shots/c716-390x844-before.png), [390x844 after](sprint-shots/c716-390x844-after.png), [844x390 before](sprint-shots/c716-844x390-before.png), [844x390 after](sprint-shots/c716-844x390-after.png).
 - Validation: 9/9 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.
+
+## Cycle 717 - mark the landing spot with a soft shadow under Mochi (f69a2a5)
+- What: nothing marked where a jump would set down - the sun casts no shadows and Mochi floated free of the road once airborne. A soft unshaded shadow now hugs the road under her: full strength on the ground, spreading (to 0.5x) and fading (to 0.35 alpha) with height, then tightening again as she lands. It is positional information, not juice, so it tracks in every motion mode including light and reduced. It hides with her on the kindness encounters.
+- Verdict: improved. The probe shows spread 1.00 / alpha 0.30 on the ground, 0.67 / 0.17 at the apex, restored at touchdown, pinned to the road at y 0.015. The grounded rendered shot shows the shadow clearly under her; the airborne pair shows it faded mid-jump as designed. The native feel test pins the mid-jump spread, the grounded restore and the light-quality tracking.
+- Replay: `godot/tools/w26_c717_shadow_probe.gd` (timeline), `godot/tools/w26_c717_shadow_capture.gd` (airborne shots), `godot/tools/w26_c717_ground_capture.gd` (grounded shot).
+- Rendered evidence: [390x844 before](sprint-shots/c717-390x844-before.png), [390x844 after](sprint-shots/c717-390x844-after.png), [844x390 before](sprint-shots/c717-844x390-before.png), [844x390 after](sprint-shots/c717-844x390-after.png), [390x844 grounded after](sprint-shots/c717-390x844-ground-after.png).
+- Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.

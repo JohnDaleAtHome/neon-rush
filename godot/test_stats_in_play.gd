@@ -79,9 +79,11 @@ func run():
  g.start_level()
  g.distance = 283.0
  g.score = g.run_best_at_start
- g.finish_run("Jump low blocks.")
+ g.guard = 0.0
+ g.last_hit_kind = "low"
+ g.hurt()
  assert("DAILY REPLAY ENDED" in g.message.text and "Today's clear still counts." in g.message.text)
- assert("Jump low blocks." in g.message.text and g.action.text == "REPLAY DAILY")
+ assert("Low block: jump as it gets close." in g.message.text and g.action.text == "REPLAY DAILY")
 
  # Classic modes teach the same tall-block response as Daily.
  for classic_mode in ["easy", "normal", "hard"]:

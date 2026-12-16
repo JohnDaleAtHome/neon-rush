@@ -1133,26 +1133,31 @@ func hurt(side := 0.0):
    overlay_root.add_child(hurt_flash)
   hurt_flash_t = 0.3
   hurt_flash.visible = true
-  if side != 0.0:
-   if hurt_edge == null:
-    hurt_edge = ColorRect.new()
-    hurt_edge.color = Color(1.0, 0.1, 0.15, 0.0)
-    hurt_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    overlay_root.add_child(hurt_edge)
-   if side < 0:
-    hurt_edge.anchor_left = 0.0
-    hurt_edge.anchor_right = 0.38
-   else:
-    hurt_edge.anchor_left = 0.62
-    hurt_edge.anchor_right = 1.0
-   hurt_edge.anchor_top = 0.0
-   hurt_edge.anchor_bottom = 1.0
-   hurt_edge.offset_left = 0
-   hurt_edge.offset_right = 0
-   hurt_edge.offset_top = 0
-   hurt_edge.offset_bottom = 0
-   hurt_edge_t = 0.35
-   hurt_edge.visible = true
+ # W26 cycle 700: the side band that points at the hazard that landed was
+ # full-motion only - reduced motion and light mode got the -1 HEART text
+ # but not the direction. Give everyone the same one-shot side band: a
+ # single 0.35s fade, no pulse, no shake. The full-screen red hurt_flash
+ # stays feel-gated.
+ if side != 0.0:
+  if hurt_edge == null:
+   hurt_edge = ColorRect.new()
+   hurt_edge.color = Color(1.0, 0.1, 0.15, 0.0)
+   hurt_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+   overlay_root.add_child(hurt_edge)
+  if side < 0:
+   hurt_edge.anchor_left = 0.0
+   hurt_edge.anchor_right = 0.38
+  else:
+   hurt_edge.anchor_left = 0.62
+   hurt_edge.anchor_right = 1.0
+  hurt_edge.anchor_top = 0.0
+  hurt_edge.anchor_bottom = 1.0
+  hurt_edge.offset_left = 0
+  hurt_edge.offset_right = 0
+  hurt_edge.offset_top = 0
+  hurt_edge.offset_bottom = 0
+  hurt_edge_t = 0.35
+  hurt_edge.visible = true
  if mode in ["easy", "normal", "hard", "daily"]:
   # W26 cycle 94: name the remedy for the hazard that ended the run.
   finish_run({"beam": "Slide under blue arches.", "low": "Jump low blocks.", "tall": "Dodge tall blocks.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks."))
@@ -1597,6 +1602,13 @@ func update_feel(dt: float):
  else:
   progress_label.scale = Vector2.ONE
   progress_label.self_modulate = Color(1, 1, 1)
+ # W26 cycle 700: the hit-direction band fades for everyone, so its decay
+ # runs above the reduced-motion early return below.
+ if hurt_edge_t > 0.0:
+  hurt_edge_t = maxf(0.0, hurt_edge_t - dt)
+  if is_instance_valid(hurt_edge):
+   hurt_edge.color.a = 0.3 * (hurt_edge_t / 0.35)
+   if hurt_edge_t <= 0.0: hurt_edge.visible = false
  if not feel_allowed():
   shake = 0.0
   if camera.position != FEEL_CAMERA_BASE: camera.position = FEEL_CAMERA_BASE
@@ -1616,11 +1628,6 @@ func update_feel(dt: float):
   if is_instance_valid(phase_flash):
    phase_flash.color.a = 0.34 * (phase_flash_t / 0.5)
    if phase_flash_t <= 0.0: phase_flash.visible = false
- if hurt_edge_t > 0.0:
-  hurt_edge_t = maxf(0.0, hurt_edge_t - dt)
-  if is_instance_valid(hurt_edge):
-   hurt_edge.color.a = 0.3 * (hurt_edge_t / 0.35)
-   if hurt_edge_t <= 0.0: hurt_edge.visible = false
  if gold_flash_t > 0.0:
   gold_flash_t = maxf(0.0, gold_flash_t - dt)
   if is_instance_valid(gold_flash):

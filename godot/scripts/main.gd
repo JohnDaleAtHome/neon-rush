@@ -2257,7 +2257,9 @@ func _process(dt):
   if height > 0.05 or slide_time > 0: land_t = 0.0 # airborne or sliding hands locomotion back
  if boss_flash_t > 0.0:
   boss_flash_t = maxf(0.0, boss_flash_t - dt)
-  if boss_flash_t == 0.0 and is_instance_valid(boss): boss.set_meta("visual_state","") # the per-frame art pass repaints the right state
+  # W26 cycle 716: repaint directly - the fight loop's art pass does not
+  # run once the finale starts, which used to leave the flash stuck on.
+  if boss_flash_t == 0.0 and is_instance_valid(boss): boss.set_meta("visual_state",""); update_guardian_art(last_open)
  if boss_ring_pop_t > 0.0:
   boss_ring_pop_t = maxf(0.0, boss_ring_pop_t - dt)
   if is_instance_valid(boss): boss.get_node("EclipseRing").scale = Vector3.ONE * (1.0 + 0.15 * boss_ring_pop_t / 0.18)

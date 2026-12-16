@@ -39,6 +39,8 @@ func run():
  # Every story level carries its approved storyline intro line.
  for lvl in range(6):
   g.level=lvl;g.pieces=['a','a','a','a','a'] if lvl==5 else [];g.start_level()
+  if lvl==0:
+   assert("Switch lanes to dodge the bees." in g.message.text,"first chapter teaches lane changes for bees")
   if lvl==4:
    assert(g.message.text=="Grab light to push the shadow back.\nHits bring it closer.","story chase explains how light and hits affect the shadow")
   g._process(1./60)

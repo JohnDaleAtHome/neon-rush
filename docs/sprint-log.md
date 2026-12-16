@@ -3662,3 +3662,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The two complete lines replace a wrapped explanation without growing the banner in either orientation. The story quote, shield status and FIRE button remain visible. Capture: `godot/tools/w26_c797_palace_opening_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c797-390x844-before.png), [portrait after](sprint-shots/c797-390x844-after.png), [landscape before](sprint-shots/c797-844x390-before.png), [landscape after](sprint-shots/c797-844x390-after.png). Inspected all four.
 - Validation: 5/5 focused native suites, including the new Palace hint assertion, the simulated campaign, and unchanged Story and Mission Guardian HP. Last full native 107/107 at 01:17 SGT.
+
+### Cycle 798 (Dec 17) - teach lane changes for bees in the first Story chapter (d4be91b)
+- What: the first Story chapter hint now says to jump the bales and switch lanes to dodge the bees, instead of the vague "dodge". No gameplay changes.
+- Verdict: improved. Two complete lines replace an awkward mid-phrase wrap in both orientations, with the dew counter and controls unchanged. Capture: `godot/tools/w26_c798_story_dew_opening_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c798-390x844-before.png), [portrait after](sprint-shots/c798-390x844-after.png), [landscape before](sprint-shots/c798-844x390-before.png), [landscape after](sprint-shots/c798-844x390-after.png). Inspected all four.
+- Validation: full native 107/107 at 02:17 SGT (20 + 26 + 31 + 30), including a new first-chapter hint assertion.

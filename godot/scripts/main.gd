@@ -3840,7 +3840,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  if mode == "daily":
   var remaining := DAILY_GOAL - int(distance)
   if not title_override.is_empty():
-   result_note = "Ritual goal reached: %dm" % DAILY_GOAL
+   result_note = "New Daily best score!" if is_new_best else "Ritual goal reached: %dm" % DAILY_GOAL
    # W26 cycle 164: the clear beat never named the streak it just grew -
    # the picker is the only place streaks show. Two or more days earns a line.
    var streak := int(stats.get("daily_streak", 0))

@@ -3459,3 +3459,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The tip now identifies the action to try and the one that cannot work. Both sizes show the same 283m outcome and 17m shortfall; the specific tip fits on the original line above the result and Retry. Replay: `godot/tools/w26_c763_daily_tall_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c763-390x844-before.png), [portrait after](sprint-shots/c763-390x844-after.png), [landscape before](sprint-shots/c763-844x390-before.png), [landscape after](sprint-shots/c763-844x390-after.png). Inspected all four.
 - Validation: full native 107/107 at 19:54 SGT (batches 20/20, 26/26, 31/31, 30/30; checked the lists against the current suite inventory). The stats-in-play test drives a tall-block hit and asserts the specific tip. This is the 100th validated improvement on Dec 16.
+
+### Cycle 764 (Dec 16) - extend tall-block advice to Classic (55ae2f4)
+- What: on a tall-block hit, Easy, Normal and Hard now explain to switch lanes and not jump, matching Daily. No gameplay logic, scoring or other hazard advice changed.
+- Verdict: improved. In both rendered Normal runs, the more useful instruction fits in the same single line and Retry stays in place. The recorded outcome remains 1,000 points at 283m. Reproduce with `godot/tools/w26_c764_classic_tall_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c764-390x844-before.png), [portrait after](sprint-shots/c764-390x844-after.png), [landscape before](sprint-shots/c764-844x390-before.png), [landscape after](sprint-shots/c764-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites. The stats-in-play suite drives a tall hit in all three Classic difficulties and checks advice and Retry, plus existing Daily coverage. Last full suite: 107/107 at 19:54 SGT.

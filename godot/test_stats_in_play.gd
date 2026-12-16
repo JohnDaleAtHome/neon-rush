@@ -83,6 +83,16 @@ func run():
  assert("DAILY REPLAY ENDED" in g.message.text and "Today's clear still counts." in g.message.text)
  assert("Jump low blocks." in g.message.text and g.action.text == "REPLAY DAILY")
 
+ # Classic modes teach the same tall-block response as Daily.
+ for classic_mode in ["easy", "normal", "hard"]:
+  g.mode = classic_mode
+  g.start_level()
+  g.guard = 0.0
+  g.last_hit_kind = "tall"
+  g.hurt()
+  assert("Tall block: switch lanes, don't jump." in g.message.text, "%s explains the lane change" % classic_mode)
+  assert(g.action.text == "RETRY RUN", "%s keeps the classic retry" % classic_mode)
+
  # 3. completion beat marks a new record only when the run set it
  g.stats["easy"] = {"best": 100, "distance": 0, "treats": 0, "seconds": 0, "runs": 1}
  g.mode = "easy"

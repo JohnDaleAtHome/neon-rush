@@ -3780,3 +3780,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The strip reads "HALFWAY TO 300m" in place of a stale "GO!" in both orientations, with the progress line and meter in place. The capture freezes the opening banner on screen, which in real play has cleared by 150m, so the landscape frame looks tighter than play will. Capture: `godot/tools/w26_c816_daily_half_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c816-390x844-before.png), [portrait after](sprint-shots/c816-390x844-after.png), [landscape before](sprint-shots/c816-844x390-before.png), [landscape after](sprint-shots/c816-844x390-after.png). Inspected the composite of all four.
 - Validation: 6 focused native suites passed (stats in play with new before, at and once-only assertions, Daily ritual, HUD telemetry, game feel, systems, session proxies). Last full native 107/107 at 05:51 SGT.
+
+### Cycle 817 (Dec 17) - name the Mission hazards in How to Play (ec0e72a)
+- What: the Mission line in How to Play named only the three phases. It now says what each phase asks for: jump low blocks while gathering, slide under arches and jump low blocks on the frost moon, matching the in-run banners and retry cards. Help text only.
+- Verdict: improved. The longer line wraps inside the popup at 390x844 and 844x390 with nothing clipped, and the popup still scrolls to its Close button. Capture: `godot/tools/w26_c817_help_modes_capture.gd` (scrolled to the modes section).
+- Evidence: [portrait before](sprint-shots/c817-390x844-before.png), [portrait after](sprint-shots/c817-390x844-after.png), [landscape before](sprint-shots/c817-844x390-before.png), [landscape after](sprint-shots/c817-844x390-after.png). Inspected the composite of all four.
+- Validation: native How to Play suite passes (sections, keys, fit and focus checks). Last full native 107/107 at 05:51 SGT.

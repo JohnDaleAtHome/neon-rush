@@ -1911,7 +1911,9 @@ func _process(dt):
  if magnet_expired:
   pickup_feedback = "MAGNET FADED"
   pickup_feedback_time = 0.9
-  if feel_allowed(): magnet_fade_t = 0.4
+  # W26 cycle 702: the aura's fade-out runs for everyone - a one-shot alpha
+  # dim, no motion. Rotation, pulse and shrink stay feel-gated below.
+  magnet_fade_t = 0.4
  # W26 cycle 73: a 2/3 chain expiring earns a soft "SO CLOSE!" - the miss was
  # silent, and the hot-bar warning (c68) needs a beat when it goes unheeded.
  var chain_loss_due: bool = chain_time <= 0 and chain == 2 and not magnet_expired
@@ -2149,6 +2151,10 @@ func _process(dt):
     ma *= k
    magnet_ring.scale = Vector3(mr, 1.0, mr)
    magnet_ring.material_override.albedo_color.a = ma
+  elif magnet_ring.visible and magnet_fade_t > 0.0:
+   # W26 cycle 702: reduced motion and light mode see the same 0.4s dim-out
+   # instead of the ring popping away on the expiry frame.
+   magnet_ring.material_override.albedo_color.a = 0.55 * (magnet_fade_t / 0.4)
  if shield and shield_bubble == null and is_instance_valid(player):
   shield_bubble = MeshInstance3D.new()
   var bmesh = SphereMesh.new()

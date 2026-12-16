@@ -773,6 +773,9 @@ func pause_guardian_summary() -> String:
   shield_text = "Wait for the next green window" if boss_hits >= 2 else "Shield open: align and fire"
  return "Guardian %d / %d - Hearts %d\n%s" % [boss_hp, guardian_max_hp(), hearts, shield_text]
 
+func pause_run_totals() -> String:
+ return "%s pts - %sm - %s treats" % [format_result_number(int(score)), format_result_number(int(distance)), format_result_number(int(collected))]
+
 func toggle_pause():
  if not running: return
  paused = not paused
@@ -821,12 +824,12 @@ func toggle_pause():
    # W26 cycle 168: chase runs the same 250m + 10 treats gold goal as the
    # other endless modes - the pause card never showed its progress.
    var chase_goal := "Gold goal met!" if run_goal else "Gold: %d / 250m - %d / 10 treats" % [mini(250, int(distance)), mini(10, collected)]
-   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%d pts - %dm - %d treats\n%s" % [pause_shadow_text(), hearts, int(score), int(distance), collected, chase_goal]
+   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), chase_goal]
   else:
    # W26 cycle 167: the endless pause card showed raw stats but not the
    # gold-goal progress - the run's objective (mirrors the live goal strip).
    var goal_line := "Gold goal met!" if run_goal else "Gold: %d / 250m - %d / 10 treats" % [mini(250, int(distance)), mini(10, collected)]
-   message.text = "PAUSED - your run is frozen.\n%d pts - %dm - %d treats\n%s" % [int(score), int(distance), collected, goal_line]
+   message.text = "PAUSED - your run is frozen.\n%s\n%s" % [pause_run_totals(), goal_line]
  else:
   progress_label.show()
   status_label.show()

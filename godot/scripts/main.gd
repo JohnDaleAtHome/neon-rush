@@ -3406,9 +3406,10 @@ func update_hud():
  else:
   message.position.y = base_message_y
   progress_label.position.y = base_progress_y
- # Keep the story meter with the objective it measures, below all wrapped text.
- var story_meter: bool = mode == "story" and level < 5 and chain_bar.visible
- if story_meter:
+ # Keep objective meters below their captions, not in the status strip.
+ var distance_meter: bool = mode == "daily" or (mode in ["easy", "normal", "hard", "chase"] and not pickup_meter and not run_goal)
+ var objective_meter: bool = chain_bar.visible and (distance_meter or (mode == "story" and level < 5))
+ if objective_meter:
   var progress_line_h := progress_label.get_theme_default_font().get_height(progress_label.get_theme_default_font_size())
   # Leave room for the dew label's existing pickup pulse without moving the bar.
   chain_bar.position = progress_label.position + Vector2((progress_label.size.x - 180.0) * 0.5, ceilf(progress_line_h * 1.15) + 5.0)
@@ -3435,7 +3436,7 @@ func update_hud():
  if progress_label.text != "" and running:
   back_top = minf(back_top, progress_label.position.y - 4.0) if back_any else progress_label.position.y - 4.0
   back_bottom = maxf(back_bottom, progress_label.position.y + 30.0) if back_any else progress_label.position.y + 30.0
-  if story_meter: back_bottom = maxf(back_bottom, chain_bar.position.y + chain_bar.size.y + 4.0)
+  if objective_meter: back_bottom = maxf(back_bottom, chain_bar.position.y + chain_bar.size.y + 4.0)
   back_any = true
  story_back.visible = back_any
  if back_any:

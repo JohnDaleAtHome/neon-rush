@@ -3674,3 +3674,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. A second complete line fits in both orientations with the path meter and controls unchanged. Capture: `godot/tools/w26_c799_story_silver_opening_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c799-390x844-before.png), [portrait after](sprint-shots/c799-390x844-after.png), [landscape before](sprint-shots/c799-844x390-before.png), [landscape after](sprint-shots/c799-844x390-after.png). Inspected all four.
 - Validation: 3/3 focused native suites with a new Silver Dunes hint assertion. Last full native 107/107 at 02:17 SGT.
+
+### Cycle 800 (Dec 17) - teach low-block jumps in Cinnamon Grove (b3864fb)
+- What: the Cinnamon Grove hint now also says to jump low blocks, alongside sliding under branches. No gameplay changes.
+- Verdict: improved after one rework. The first wording wrapped to three lines and pushed the path meter past its backing, so it was dropped. The final text keeps the same height in both orientations, with the backing, path meter and controls in place. Capture: `godot/tools/w26_c800_story_cinnamon_opening_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c800-390x844-before.png), [portrait after](sprint-shots/c800-390x844-after.png), [landscape before](sprint-shots/c800-844x390-before.png), [landscape after](sprint-shots/c800-844x390-after.png). Inspected all four, plus the rejected first wording.
+- Validation: 3/3 focused native suites with a new Cinnamon Grove hint assertion. Last full native 107/107 at 02:17 SGT.

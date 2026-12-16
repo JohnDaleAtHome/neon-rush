@@ -245,6 +245,12 @@ var react_t = 0.0
 # W26 cycle 709: the takeoff clip on jump start (feel-gated). The lockout
 # holds the clip for its beat, then the air pose takes over as before.
 var takeoff_t = 0.0
+# W26 cycle 710: the shipped landing clip was never played - a hop snapped
+# straight from the air pose back to Run. Hold it briefly on touchdown.
+var land_t = 0.0
+# W26 cycle 710: sticky airborne latch - a small-dt frame can dip height
+# below 0.05 before touchdown, which used to skip the landing cluster.
+var air_latch = false
 # W26 cycle 16: landing ripple - a flat ring that blooms outward on the road
 # where Mochi touches down (feel-gated like the dust it complements).
 var land_rings = []
@@ -651,6 +657,7 @@ func input_action(code: int):
    if feel_allowed(): squash_t = 0.18; squash_amp = 0.16; spawn_takeoff_dust(player.position)
    # W26 cycle 709: the shipped takeoff clip was never played - jumps went
    # straight to the air pose. Launch with it; the air pose follows.
+   land_t = 0.0 # a fresh jump takes over from the landing clip cleanly
    if feel_allowed(): takeoff_t = 0.3; play_animation("Jump")
   else: jump_buffer = 0.12
  elif code == 2 and height <= 0.01 and mode in ["story", "mission", "chase"]:
@@ -658,6 +665,7 @@ func input_action(code: int):
   if slide_time <= 0.0:
    duck_lane_shuffle()
    sound("whoosh", 0.72, -12.0) # Grounded slide, not the run-start rush.
+  land_t = 0.0 # a slide takes over from the landing clip cleanly
   slide_time = 0.65
   # W26 cycle 80: low whooshes sell the slide's burst of speed.
   if feel_allowed(): spawn_whoosh(-1, 0.3); spawn_whoosh(1, 0.3)
@@ -2101,12 +2109,14 @@ func _process(dt):
  jump_buffer = maxf(0, jump_buffer - dt)
  var jump_takeoff_now: bool = height <= 0.01 and velocity > 0.0
  velocity -= (19 if mode == "story" and level == 1 else 26) * dt
- var was_air = height > 0.05
+ if height > 0.05: air_latch = true
+ var was_air = air_latch
  var feet_were_off_track: bool = height > 0.0
  height = maxf(0, height + velocity * dt)
  # When a buffered jump fires on contact, let its takeoff own the sound.
  var landing_speed: float = -velocity if feet_were_off_track and height == 0 and jump_buffer <= 0.0 else 0.0
- if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); spawn_land_ring(player.position); squash_t = 0.18; squash_amp = -0.14
+ if was_air and height == 0 and feel_allowed(): spawn_land_dust(player.position); spawn_land_ring(player.position); squash_t = 0.18; squash_amp = -0.14; land_t = 0.2; play_animation("Jump_Land")
+ if height == 0: air_latch = false
  var reached_jump_crest: bool = not apex_done and velocity <= 0 and height > 0.3
  if reached_jump_crest:
   apex_done = true
@@ -2227,7 +2237,10 @@ func _process(dt):
  if takeoff_t > 0.0:
   takeoff_t = maxf(0.0, takeoff_t - dt)
   if height <= 0.05: takeoff_t = 0.0 # a cut-short hop hands locomotion back
- if react_t <= 0.0 and takeoff_t <= 0.0: play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
+ if land_t > 0.0:
+  land_t = maxf(0.0, land_t - dt)
+  if height > 0.05 or slide_time > 0: land_t = 0.0 # airborne or sliding hands locomotion back
+ if react_t <= 0.0 and takeoff_t <= 0.0 and land_t <= 0.0: play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
  var shadow_mode: bool = mode == "chase" or (mode == "story" and level == 4)
  if shadow_mode:

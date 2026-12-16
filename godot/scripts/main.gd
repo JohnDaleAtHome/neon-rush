@@ -2767,6 +2767,11 @@ func _process(dt):
     if mode == "mission" and mission_phase == 0 and mission_cores == 5 and treats_this_frame < 3:
      pickup_feedback = "ONE MORE MOCHI!"
      pickup_feedback_time = 1.6
+    # W26 cycle 823: the timed chapters, Daily and the frost crossing all
+    # call out their halfway point - name the third of six dew drops too.
+    if mode == "story" and level == 0 and dew == 3 and treats_this_frame < 3:
+     pickup_feedback = "HALFWAY TO THE MOON DEW VIAL"
+     pickup_feedback_time = 1.8
     if mode == "story" and level == 0 and dew == 5 and treats_this_frame < 3:
      pickup_feedback = "ONE MORE DEW!"
      pickup_feedback_time = 1.6

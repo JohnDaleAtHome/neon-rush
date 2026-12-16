@@ -14,6 +14,6 @@ TZ=Asia/Singapore git log --since='YYYY-MM-DD 00:00 +0800' --until='YYYY-MM-DD+1
 | Dec 13 | 136 | final; target met |
 | Dec 14 | 139 | final; target met at 17:08 SGT |
 | Dec 15 | 132 | final; target met at 18:11 SGT |
-| Dec 16 | 73 | in progress as of 14:20 SGT |
+| Dec 16 | 74 | in progress as of 14:29 SGT |
 
-Updated at each day's end and at report time; last update Dec 16 14:20 SGT.
+Updated at each day's end and at report time; last update Dec 16 14:29 SGT.

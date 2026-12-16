@@ -3281,3 +3281,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. A staged 1,010-point run at 350m with prior marks of 1,000 points and 400m now reads "Score record / Best 400m" instead of "NEW BEST: 1010 - 350m". Inspected the final label at three sizes; it stays clear of Pause. Replay: `godot/tools/w26_c731_score_record_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c731-390x844-before.png), [portrait after](sprint-shots/c731-390x844-after.png), [landscape before](sprint-shots/c731-844x390-before.png), [landscape after](sprint-shots/c731-844x390-after.png), [320px check](sprint-shots/c731-320x568-after.png).
 - Validation: 8/8 targeted native suites, including score-only and both-record HUD cases. Last full 107/107 at 13:51 SGT.
+
+### Cycle 732 (Dec 16) - show distance-only records on the HUD (edbf0af)
+- What: beating the distance record without beating the score record left the old distance pinned on the HUD. The line now shows a distance PB and retains the prior best score as the next target. Ties are unchanged; no changes to records, rules or cues.
+- Verdict: improved. With a 400m previous best and a 1,000-point score target, a 950-point run at 425m now reads "Distance PB / Best 1000 pts" instead of "Best 1000 - 400m". Inspected portrait and landscape pairs and checked spacing on a 320px screen. Replay: `godot/tools/w26_c732_distance_record_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c732-390x844-before.png), [portrait after](sprint-shots/c732-390x844-after.png), [landscape before](sprint-shots/c732-844x390-before.png), [landscape after](sprint-shots/c732-844x390-after.png), [320px check](sprint-shots/c732-320x568-after.png).
+- Validation: 8/8 targeted native suites, including distance-record and tie assertions. Last full 107/107 at 13:51 SGT.

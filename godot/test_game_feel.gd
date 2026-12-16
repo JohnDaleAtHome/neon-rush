@@ -324,6 +324,10 @@ func run():
  assert(g.hud.text.contains("NEW BEST: 4129 - 839m"),"past the best the HUD names the live record")
  g.distance=300.0;g.update_hud()
  assert(g.hud.text.contains("Score record / Best 312m"),"a score record keeps the higher stored distance")
+ g.score=1200.0;g.distance=350.0;g.update_hud()
+ assert(g.hud.text.contains("Distance PB / Best 1234 pts"),"a distance record keeps the higher stored score")
+ g.distance=312.0;g.update_hud()
+ assert(g.hud.text.contains("Best 1234 - 312m"),"tying distance does not claim a new record")
  g.queue_free();await process_frame
  # W26 cycle 725: a held shield shows a soft ground ring on Mochi; it
  # follows the shield state live.

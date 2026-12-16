@@ -242,6 +242,9 @@ var squash_amp = 0.0
 # the same one-shot lockout for the guardian Punch. The lockout keeps the
 # per-frame locomotion line from stomping either clip (both feel-gated).
 var react_t = 0.0
+# W26 cycle 709: the takeoff clip on jump start (feel-gated). The lockout
+# holds the clip for its beat, then the air pose takes over as before.
+var takeoff_t = 0.0
 # W26 cycle 16: landing ripple - a flat ring that blooms outward on the road
 # where Mochi touches down (feel-gated like the dust it complements).
 var land_rings = []
@@ -646,6 +649,9 @@ func input_action(code: int):
    jump_buffer = 0
    apex_done = false
    if feel_allowed(): squash_t = 0.18; squash_amp = 0.16; spawn_takeoff_dust(player.position)
+   # W26 cycle 709: the shipped takeoff clip was never played - jumps went
+   # straight to the air pose. Launch with it; the air pose follows.
+   if feel_allowed(): takeoff_t = 0.3; play_animation("Jump")
   else: jump_buffer = 0.12
  elif code == 2 and height <= 0.01 and mode in ["story", "mission", "chase"]:
   # A renewed input extends the same slide without stacking another cue.
@@ -2218,7 +2224,10 @@ func _process(dt):
  if react_t > 0.0:
   react_t = maxf(0.0, react_t - dt)
   if height > 0.05 or slide_time > 0: react_t = 0.0
- if react_t <= 0.0: play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
+ if takeoff_t > 0.0:
+  takeoff_t = maxf(0.0, takeoff_t - dt)
+  if height <= 0.05: takeoff_t = 0.0 # a cut-short hop hands locomotion back
+ if react_t <= 0.0 and takeoff_t <= 0.0: play_animation("Duck" if slide_time > 0 else "Jump_Idle" if height > 0.05 else "Run")
  if animator and current_action == "Run" and not animator.is_playing(): current_action = ""; play_animation("Run")
  var shadow_mode: bool = mode == "chase" or (mode == "story" and level == 4)
  if shadow_mode:

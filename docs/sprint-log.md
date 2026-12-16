@@ -3275,3 +3275,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. With a 237-point result staged, the opening frame went from "0 points / 180m / 2 treats / 47s" with a 237-point breakdown to "0 points / 0m / 0 treats / 0s" with a zero breakdown. Inspected both sizes; replay: `godot/tools/w26_c730_results_open_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c730-390x844-before.png), [portrait after](sprint-shots/c730-390x844-after.png), [landscape before](sprint-shots/c730-844x390-before.png), [landscape after](sprint-shots/c730-844x390-after.png).
 - Validation: 8/8 targeted native suites, including first-frame and settled assertions. Last full 107/107 at 13:51 SGT.
+
+### Cycle 731 (Dec 16) - distinguish a score record from a distance record (60780b2)
+- What: the live best line called both numbers new bests even when a high-scoring run was shorter than the distance record. In that case the HUD now labels the live score (displayed above) as a score record and keeps the stored distance target. No change to how records are set or saved.
+- Verdict: improved. A staged 1,010-point run at 350m with prior marks of 1,000 points and 400m now reads "Score record / Best 400m" instead of "NEW BEST: 1010 - 350m". Inspected the final label at three sizes; it stays clear of Pause. Replay: `godot/tools/w26_c731_score_record_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c731-390x844-before.png), [portrait after](sprint-shots/c731-390x844-after.png), [landscape before](sprint-shots/c731-844x390-before.png), [landscape after](sprint-shots/c731-844x390-after.png), [320px check](sprint-shots/c731-320x568-after.png).
+- Validation: 8/8 targeted native suites, including score-only and both-record HUD cases. Last full 107/107 at 13:51 SGT.

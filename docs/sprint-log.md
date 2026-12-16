@@ -3429,3 +3429,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In the 844x390 Daily replay the column midpoint moves from about x446 to x422, in line with the center of the score card. Button widths, captions and the result match. The 390x844 view retains the narrow layout. Replay: `godot/tools/w26_c754_daily_replay_capture.gd`.
 - Evidence: [landscape before](sprint-shots/c758-844x390-before.png), [landscape after](sprint-shots/c758-844x390-after.png), [portrait before](sprint-shots/c758-390x844-before.png), [portrait after](sprint-shots/c758-390x844-after.png). Inspected all four.
 - Validation: 8/8 focused suites. Last full 107/107 at 18:52 SGT.
+
+### Cycle 759 (Dec 16) - name a new best on the Daily clear card (feb24b8)
+- What: when a successful Daily clears the existing best score, name the score record in place of the duplicate goal distance. Keep the streak text and replay note. No scoring or record logic changed.
+- Verdict: improved. A same-day replay with 1,000 points against a saved 900 now announces the record on the result, with the same five-day streak and no extra line. Both sizes keep Replay clear. Ordinary replays and a first run without a prior record do not announce a record. Replay: `godot/tools/w26_c759_daily_best_capture.gd`.
+- Evidence: [landscape before](sprint-shots/c759-844x390-before.png), [landscape after](sprint-shots/c759-844x390-after.png), [portrait before](sprint-shots/c759-390x844-before.png), [portrait after](sprint-shots/c759-390x844-after.png). Inspected all four.
+- Validation: 7/7 focused suites, including an ordinary replay and a record replay through the actual finish branch. Last full 107/107 at 18:52 SGT.

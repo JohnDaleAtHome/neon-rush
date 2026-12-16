@@ -100,5 +100,15 @@ func run():
  assert(not g.running and g.stats.get("daily_streak") == 1)
  assert("DAILY REPLAY COMPLETE" in g.message.text and "Today's clear already counted." in g.message.text)
  assert(g.action.text == "REPLAY DAILY")
+ assert("New Daily best score!" not in g.message.text, "an ordinary replay does not announce a record")
+ var prior_best: int = g.stats["daily"]["best"]
+ g.start_level()
+ g.spawn_time = 999.0
+ g.distance = g.DAILY_GOAL - 0.05
+ g.score = prior_best + 100
+ g._process(0.025)
+ assert(not g.running and g.stats.get("daily_streak") == 1)
+ assert("DAILY REPLAY COMPLETE" in g.message.text and "New Daily best score!" in g.message.text)
+ assert(g.stats["daily"]["best"] >= prior_best + 100)
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear and same-day replay")
  quit()

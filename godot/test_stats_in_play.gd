@@ -38,6 +38,7 @@ func run():
  g.mode = "chase"
  g.stats.erase("chase")
  g.start_level()
+ assert("Grab treats to push the shadow back." in g.message.text and "Slide under overhead arches." in g.message.text)
  g.running = true
  assert(g.run_best_at_start == 0, "no prior best reads as 0")
  g.score = 500

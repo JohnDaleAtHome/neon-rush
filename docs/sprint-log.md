@@ -3423,3 +3423,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. At 390x844 every button border and the picker arrow are visible where the right edges were cut off. At 844x390 the matching replay retains its full picker label and button layout. Both show the same 1,000 points and five-day streak. Replay: `godot/tools/w26_c754_daily_replay_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c756-390x844-before.png), [portrait after](sprint-shots/c756-390x844-after.png), [landscape before](sprint-shots/c756-844x390-before.png), [landscape after](sprint-shots/c756-844x390-after.png). Inspected all four.
 - Validation: 8/8 focused suites covering portrait, compact and encounter layout, the Daily, pause, settings, story and systems. Last full 107/107 in cycle 756 before this layout change.
+
+### Cycle 758 (Dec 16) - center the landscape result button column (16f0594)
+- What: center the wider landscape result buttons under their score card using the actual minimum width. Keep the portrait width cap, illustrated cards and pause layout unchanged.
+- Verdict: improved. In the 844x390 Daily replay the column midpoint moves from about x446 to x422, in line with the center of the score card. Button widths, captions and the result match. The 390x844 view retains the narrow layout. Replay: `godot/tools/w26_c754_daily_replay_capture.gd`.
+- Evidence: [landscape before](sprint-shots/c758-844x390-before.png), [landscape after](sprint-shots/c758-844x390-after.png), [portrait before](sprint-shots/c758-390x844-before.png), [portrait after](sprint-shots/c758-390x844-after.png). Inspected all four.
+- Validation: 8/8 focused suites. Last full 107/107 at 18:52 SGT.

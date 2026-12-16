@@ -234,6 +234,19 @@ func run():
  var light_slide_frames=0
  while g.slide_time>0.0 and light_slide_frames<900: await process_frame; light_slide_frames+=1
  assert(g.squash_t==0.0 and g.player.scale==Vector3.ONE,"light quality skips the slide release")
+ # W26 cycle 716: the killing blow's flash restores even after the fight
+ # loop hands off to the finale (the art pass no longer runs there).
+ g.options.light=false;g.apply_options()
+ g.boss_hp=1
+ g.boss_clock=3.0;g.boss_lane=1;g.boss.position.x=0.0
+ while g.fire_time>0.0: await process_frame
+ g.input_action(3)
+ var fin_frames=0
+ while not g.finale and fin_frames<600: g.boss_clock=3.0;g.boss_lane=1; await process_frame; fin_frames+=1
+ assert(g.finale,"the killing blow starts the finale")
+ fin_frames=0
+ while g.boss_flash_t>0.0 and fin_frames<600: await process_frame; fin_frames+=1
+ assert(g.boss_flash_t==0.0 and g.boss.material_override.albedo_color!=Color("ffd9a0"),"the flash restores inside the finale")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

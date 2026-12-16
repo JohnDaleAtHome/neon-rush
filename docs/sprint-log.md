@@ -3100,3 +3100,10 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Replay: `godot/tools/w26_c715_slide_release_probe.gd` (timeline), `godot/tools/w26_c715_slide_release_capture.gd` (shots).
 - Rendered evidence: [390x844 before](sprint-shots/c715-390x844-before.png), [390x844 after](sprint-shots/c715-390x844-after.png), [844x390 before](sprint-shots/c715-844x390-before.png), [844x390 after](sprint-shots/c715-844x390-after.png).
 - Validation: 8/8 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.
+
+## Cycle 716 - restore the guardian art when a hit flash ends inside the finale (76384b0)
+- What: defect from c711 - the hit flash's restore cleared the art-pass cache and relied on the fight loop to repaint, but that loop stops the moment the finale begins, so a killing blow left the guardian stuck in the warm flash color through the whole star-storm celebration. The flash now repaints the shield-state art directly when it ends, in and out of the fight. Scout capture before the fix showed the stuck flash at finale+0.75s; after, the guardian wears its state art. Hit rules and flash timing are unchanged.
+- Verdict: improved. The finale scout shows body albedo stuck at the flash color before the fix and restored to the open-state green after, with the reunion diorama unchanged. Rendered shots at both sizes show no regression (the difference is a material restore at range, so the albedo timeline is the decisive evidence). The native feel test pins the finale start on the killing blow and the flash restore inside the finale.
+- Replay: `godot/tools/w26_c716_finale_scout.gd` (finale capture + albedo).
+- Rendered evidence: [390x844 before](sprint-shots/c716-390x844-before.png), [390x844 after](sprint-shots/c716-390x844-after.png), [844x390 before](sprint-shots/c716-844x390-before.png), [844x390 after](sprint-shots/c716-844x390-after.png).
+- Validation: 9/9 targeted native suites. Last full native regression: 107/107 at 11:06 SGT on Dec 16.

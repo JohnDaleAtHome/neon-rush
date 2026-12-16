@@ -2183,7 +2183,10 @@ func _process(dt):
  if shadow_mode:
   shadow_gap -= dt * 1.1
   # W26 cycle 43: the shadow was only a HUD number - now it looms on screen.
-  if feel_allowed() and shadow_creep == null:
+  # W26 cycle 696: reduced motion gets the same looming vignette, held
+  # steady instead of pulsing (c687's lane-paint rule) - the creation gate
+  # used to hide it from exactly the players who need the extra channel.
+  if shadow_creep == null:
    shadow_creep = TextureRect.new()
    var grad = Gradient.new()
    grad.set_color(0, Color(0.02, 0.0, 0.05, 0.0))
@@ -2199,7 +2202,7 @@ func _process(dt):
    overlay_root.add_child(shadow_creep)
   if shadow_creep != null and is_instance_valid(shadow_creep):
    var ck = clampf((14.0 - shadow_gap) / 11.5, 0.0, 1.0)
-   shadow_creep.modulate.a = ck * (0.85 + 0.15 * sin(elapsed * 5.0)) if feel_allowed() else 0.0
+   shadow_creep.modulate.a = ck * (0.85 + 0.15 * sin(elapsed * 5.0)) if feel_allowed() else ck * 0.85
    # W26 cycle 83: inside the TOO CLOSE! window the creep flushes red and
    # pulses harder - the danger escalation reads before the text is parsed.
    if shadow_gap < 6.0 and running:

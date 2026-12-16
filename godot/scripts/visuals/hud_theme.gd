@@ -50,7 +50,7 @@ const INTRO_WORDS := "The eclipse shattered the Moon Bridge. Gather the five pie
 const LEVEL_HINTS := [
 	"Gather six dew drops. Jump the bales.\nSwitch lanes to dodge the bees.",
 	"Silver Moon: long hops over crater lips.\nSwitch lanes around tall blocks.",
-	"Slide under branches. Jump low blocks.\nHelp the firefly.",
+	"Cinnamon Moon: slide under branches.\nJump low blocks. Help the firefly.",
 	"Storm Moon: jump waves. Slide under lightning arches.",
 	"Grab light to push the shadow back.\nHits bring it closer.",
 	"Five lights open the palace. FIRE when the shield falls.",

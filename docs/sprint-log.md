@@ -3747,3 +3747,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. "TALL BLOCK HIT: -1 HEART (2 LEFT)" fits the status strip in both orientations and replaces the unnamed text. Capture: `godot/tools/w26_c811_hit_name_capture.gd`.
 - Evidence: [portrait before](sprint-shots/c811-390x844-before.png), [portrait after](sprint-shots/c811-390x844-after.png), [landscape before](sprint-shots/c811-844x390-before.png), [landscape after](sprint-shots/c811-844x390-after.png). Inspected the composite of all four.
 - Validation: 4/4 focused native suites (stats in play with new tall, low and arch assertions, Eclipse rings, Guardian in-flight HUD with its unchanged ring and bolt text, HUD telemetry). Last full native 107/107 at 04:08 SGT; next due by 05:08.
+
+### Hourly regression (Dec 17, 05:09 SGT)
+- Full native 107/107 at 05:09 SGT (20 + 26 + 31 + 30) on `300d798`, covering cycles 809 to 811. No improvement this wake: the shield-save and shield-ready notices were considered for hazard names, but several suites and probes assert their exact text, so the change was dropped rather than forced. Dec 17 count stays at 25, ahead of the 21 expected by 05:09.

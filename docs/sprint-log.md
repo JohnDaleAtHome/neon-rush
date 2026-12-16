@@ -3608,3 +3608,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. In the staged Chase result, the picker now says "CHASE - best 254,123", matching the card above. Both inspected layouts fit the whole label, without shifting the buttons. Capture: `godot/tools/w26_c783_duration_wrap_capture.gd` (reused).
 - Evidence: [portrait before](sprint-shots/c788-390x844-before.png), [portrait after](sprint-shots/c788-390x844-after.png), [landscape before](sprint-shots/c788-844x390-before.png), [landscape after](sprint-shots/c788-844x390-after.png). Inspected all four.
 - Validation: full native 107/107 at 00:19 SGT (20/20, 26/26, 31/31, 30/30; exact inventory). Stats-in-play asserts the grouped Chase label and the Daily and browser-save suites cover restored picker status.
+
+### Cycle 789 (Dec 17) - group the totals on Classic and Chase pause cards (9694683)
+- What: group the digits in the pause summary's score, meters and treats for Classic difficulties and Chase. The live HUD, Gold progress, other modes and actual totals are unchanged.
+- Verdict: improved. In both staged Chase renders, the pause card shows 254,123 points, 54,321m and 1,432 treats on the same line, with shadow gap, hearts and Resume still in place. Capture: `godot/tools/w26_c789_pause_metrics_capture.gd`.
+- Evidence: [portrait before](sprint-shots/c789-390x844-before.png), [portrait after](sprint-shots/c789-390x844-after.png), [landscape before](sprint-shots/c789-844x390-before.png), [landscape after](sprint-shots/c789-844x390-after.png). Inspected all four.
+- Validation: 4/4 focused native suites. Stats-in-play opens the Chase pause card, checks all three values, then resumes and checks the unchanged result data. Last full 107/107 at 00:19 SGT.

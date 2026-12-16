@@ -219,6 +219,9 @@ func run():
  g.chain_bonus = 25525
  g.jump_bonus = 25520
  g.risk_bonus = 15735
+ g.toggle_pause()
+ assert("254,123 pts - 54,321m - 1,432 treats" in g.message.text)
+ g.toggle_pause()
  g.hearts = 1
  g.guard = 0.0
  g.hurt()

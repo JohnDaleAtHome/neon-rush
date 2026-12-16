@@ -1113,7 +1113,7 @@ func start_level(play_start_cue: bool = true):
  if mode == "story" and level == 5:
   assert(pieces.size() == 5)
   boss = create_guardian()
-  message.text = "ECLIPSE KEY weakens the Guardian: one light breaks."
+  message.text = "The Eclipse Key breaks one Guardian light.\nMatch its lane. Fire when the shield opens."
  # W26 cycle 112: the daily ritual opened with the generic endless hint
  # ("Three treats build a magnet chain") - name the actual ritual instead.
  if mode == "daily":

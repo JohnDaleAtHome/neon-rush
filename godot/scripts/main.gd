@@ -32,6 +32,7 @@ var chain = 0
 var dist_mark = 0
 var chain_time = 0.0
 var chain_bonus = 0
+var chain_reward_time := 0.0
 var jump_bonus = 0
 var jump_buffer = 0.0
 var risk_bonus = 0
@@ -1051,6 +1052,7 @@ func start_level(play_start_cue: bool = true):
  dist_mark = 0
  chain_time = 0
  chain_bonus = 0
+ chain_reward_time = 0.0
  jump_bonus = 0
  risk_bonus = 0
  pickup_feedback_time = 0
@@ -2175,6 +2177,7 @@ func _process(dt):
  fire_time = maxf(0, fire_time - dt)
  guardian_feedback_time = maxf(0, guardian_feedback_time - dt)
  pickup_feedback_time = maxf(0, pickup_feedback_time - dt)
+ chain_reward_time = maxf(0, chain_reward_time - dt)
  if lane != prev_lane:
   if feel_allowed() and height < 0.05: spawn_lane_dust(lane - prev_lane)
   prev_lane = lane
@@ -2822,6 +2825,7 @@ func _process(dt):
       chain = 0
       score += 25
       chain_bonus += 25
+      chain_reward_time = 1.2
       # The "1 MORE!" callout is obsolete the instant the payoff fires - clear
       # it so it never fights "+25 CHAIN" for the same anchor at fast pickups.
       for pop in score_pops.duplicate():
@@ -3466,6 +3470,10 @@ func update_hud():
     var bolt_action := guardian_bolt_dodge_hint(bolt_lane)
     message.text = "BOLT IN %s - %s" % [["LEFT", "CENTER", "RIGHT"][bolt_lane], bolt_action]
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD + MAGNET %.1fs" % maxf(0.1, magnet_time) if shield and magnet_time > 0 else "SHIELD + CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if shield and chain > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % maxf(0.1, magnet_time) if magnet_time > 0 else "CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
+ # W26 cycle 835: name the chain bonus when the animated pop is disabled.
+ # Keep the power-up timer visible and leave transient feedback in charge.
+ if chain_reward_time > 0 and not feel_allowed() and pickup_feedback_time <= 0 and (shield or magnet_time > 0 or chain > 0):
+  status_label.text += " | +25 CHAIN"
  # W26 cycle 53: typewriter reveal for story intro lines - each level opens
  # with its line writing itself in (~30 chars/sec) instead of appearing
  # fully formed. Crossing lines are complete when they appear so the short

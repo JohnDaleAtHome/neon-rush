@@ -1,7 +1,7 @@
 extends SceneTree
 func _init():call_deferred('run')
-func touch(g,pressed:bool,canceled:bool=false):
- var e=InputEventScreenTouch.new();e.position=Vector2(195,400);e.pressed=pressed;e.canceled=canceled;g._input(e)
+func touch(g,pressed:bool,canceled:bool=false,index:int=0):
+ var e=InputEventScreenTouch.new();e.index=index;e.position=Vector2(195,400);e.pressed=pressed;e.canceled=canceled;g._input(e)
 func run():
  var g=load('res://scenes/main.tscn').instantiate();root.add_child(g);await process_frame;g.set_process(false);g.mode='story';g.level=0;g.pieces=[];g.options.tap=true
  for moved in [false,true]:
@@ -22,5 +22,17 @@ func run():
   assert(not g.touch_active and not g.touch_moved and g.touch_origin==Vector2.ZERO and g.velocity==0)
   g.running=true;g.paused=false;touch(g,false);assert(g.velocity==0)
   touch(g,true);touch(g,false);assert(g.velocity==9)
+ # Secondary fingers must not reset the first finger's swipe or release it as a tap.
+ g.start_level();touch(g,true);touch(g,true,false,1)
+ var drag=InputEventScreenDrag.new();drag.index=1;drag.position=Vector2(280,400);g._input(drag)
+ assert(g.lane==1 and not g.touch_moved)
+ touch(g,false,true,1);assert(g.touch_active and g.touch_index==0)
+ drag.index=0;g._input(drag);assert(g.lane==2 and g.touch_moved)
+ touch(g,false);assert(g.velocity==0 and not g.touch_active and g.touch_index==-1)
+ g.start_level();touch(g,true);touch(g,true,false,1);touch(g,false,false,1)
+ assert(g.velocity==0 and g.touch_active)
+ touch(g,false);assert(g.velocity==9 and not g.touch_active)
+ g.start_level();touch(g,true);g.paused=true;touch(g,false)
+ assert(g.velocity==0 and not g.touch_active and g.touch_index==-1)
  g.queue_free();await process_frame
  print('TOUCH_CANCEL_PASS canceled tap/drag/idle/stale release no action, new normal tap works, existing jump/slide preserved');quit()

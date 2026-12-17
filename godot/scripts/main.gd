@@ -86,6 +86,7 @@ var mission_cores = 0
 var mission_time = 0.0
 var touch_origin = Vector2.ZERO
 var touch_active = false
+var touch_index = -1
 var touch_moved = false
 var scenery: Node3D
 var side_planes: Array[MeshInstance3D] = []
@@ -1083,9 +1084,7 @@ func start_level(play_start_cue: bool = true):
  jump_buffer = 0
  slide_time = 0
  fire_time = 0
- touch_active = false
- touch_moved = false
- touch_origin = Vector2.ZERO
+ reset_touch_gesture()
  lane = 1
  prev_lane = lane
  speed = 16 if mode == "story" and level == 4 else 10 if mode == "easy" else 19 if mode == "hard" else 14 if mode != "story" else 12
@@ -4349,24 +4348,29 @@ func stop_audio():
 func _exit_tree():
  preload("res://scripts/web_touch_cancel.gd").dispose()
 
+func reset_touch_gesture():
+ touch_active = false
+ touch_index = -1
+ touch_moved = false
+ touch_origin = Vector2.ZERO
+
 func _input(event):
  # Consume releases even in menus/pause so canceled IDs cannot leak into a later tap.
  var web_canceled = event is InputEventScreenTouch and not event.pressed and preload("res://scripts/web_touch_cancel.gd").consume(event.index)
- if event is InputEventScreenTouch and (event.canceled or web_canceled):
-  touch_active = false
-  touch_moved = false
-  touch_origin = Vector2.ZERO
-  return
- if not running or paused: return
  if event is InputEventScreenTouch:
-  if event.pressed:
+  if event.canceled or web_canceled:
+   if event.index == touch_index: reset_touch_gesture()
+  elif event.pressed:
+   # The first held finger owns the gesture until its own release or cancel.
+   if not running or paused or touch_active: return
    touch_origin = event.position
+   touch_index = event.index
    touch_active = true
    touch_moved = false
-  elif touch_active:
-   if options.tap and not touch_moved and tap_in_play_area(event.position): input_action(0)
-   touch_active = false
- elif event is InputEventScreenDrag and touch_active:
+  elif touch_active and event.index == touch_index:
+   if running and not paused and options.tap and not touch_moved and tap_in_play_area(event.position): input_action(0)
+   reset_touch_gesture()
+ elif event is InputEventScreenDrag and running and not paused and touch_active and event.index == touch_index:
   var delta = event.position - touch_origin
   if absf(delta.x) > int(options.swipe) and absf(delta.x) > absf(delta.y):
    input_action(1 if delta.x > 0 else -1)

@@ -8,6 +8,8 @@ func run():
  g.toggle_pause();await process_frame
  assert(g.popup_stack.size()==1 and g.storage_notice_shown)
  var notice=g.popup_stack[0]
+ assert(g.storage_warning.begins_with("Some data could not be saved."))
+ assert(g.storage_warning.contains("This Browser Stats"))
  assert(g.storage_warning.contains("not journey progress"))
  notice.queue_free();await process_frame;await process_frame
  g.set_storage_warning();await process_frame

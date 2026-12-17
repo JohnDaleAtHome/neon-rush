@@ -65,6 +65,7 @@ func run():
  g._process(1.0/60)
  assert(g.finale_stars==1 and g.score>=score_before+10 and g.score<=score_before+12)
  assert(g.pickup_feedback=="+10 STARLIGHT")
+ assert(g.pause_guardian_summary() == "Guardian calmed. Enjoy the starlight!\n1 star caught")
  # Miss: a star in another lane lands and vanishes without contact.
  var hearts_before=g.hearts
  var missed=null
@@ -80,9 +81,12 @@ func run():
  g.hearts=1
  # Pause freezes the storm clock.
  g.toggle_pause()
+ var stars_at_pause: int = g.finale_stars
+ var expected_tally := "%d %s caught" % [stars_at_pause, "star" if stars_at_pause == 1 else "stars"]
+ assert("Guardian calmed. Enjoy the starlight!" in g.message.text and expected_tally in g.message.text)
  var age=g.star_storm.age
  for t in range(120):g._process(1.0/60)
- assert(g.star_storm.age==age and g.finale)
+ assert(g.star_storm.age==age and g.finale and g.finale_stars==stars_at_pause)
  g.toggle_pause()
  # Storm completes into the reunion card.
  for t in range(400):g._process(1.0/60)
@@ -103,6 +107,9 @@ func run():
  next_open_window(g)
  land_hits(g,2)
  assert(g.finale and g.running)
+ g.toggle_pause()
+ assert("Guardian calmed. Enjoy the starlight!" in g.message.text and "0 stars caught" in g.message.text)
+ g.toggle_pause()
  for t in range(400):g._process(1.0/60)
  assert(not g.finale and not g.running)
  assert(g.action.text=="RETRY MISSION")

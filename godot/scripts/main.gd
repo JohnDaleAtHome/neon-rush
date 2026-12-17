@@ -770,7 +770,7 @@ func pause_shadow_text() -> String:
 
 func pause_guardian_summary() -> String:
  if finale:
-  return "Catch the starlight: %d" % finale_stars
+  return "Guardian calmed. Enjoy the starlight!\n%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
  var shield_text := "Shield closed: wait"
  if last_open:
   shield_text = "Wait for the next opening" if boss_hits >= 2 else "Shield open: align and fire"

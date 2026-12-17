@@ -4932,6 +4932,11 @@ func open_settings():
   gold_hint.text = "In one CHILL, CLASSIC, RUSH or CHASE run, reach 250m and collect 10 treats."
   gold_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
   list.add_child(gold_hint)
+ else:
+  var gold_note = Label.new()
+  gold_note.text = "Gold tints the rabbit's eyes or the whole Sphere or Diamond."
+  gold_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+  list.add_child(gold_note)
  var footer = Button.new()
  footer.text = "DONE - CLOSE SETTINGS"
  footer.custom_minimum_size.y = 44

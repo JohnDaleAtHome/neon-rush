@@ -5065,8 +5065,10 @@ func open_stats():
   button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
   button.pressed.connect(func():
    var filename = "neon-rush-stats." + kind.to_lower()
+   export_status.add_theme_color_override("font_color", NeonHudTheme.TEXT_MAIN)
    if not export_stats(kind):
-    export_status.text = "Export failed - storage unavailable"
+    export_status.add_theme_color_override("font_color", NeonHudTheme.ACCENT)
+    export_status.text = "%s export failed. No file saved." % kind
    elif OS.has_feature("web"):
     export_status.text = "Download requested: " + filename
    else:

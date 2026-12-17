@@ -4049,3 +4049,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: help now says that switching away pauses a live run and that the player resumes on return. The game already does this when it loses focus; no input or pause behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c866-390x844-before.png) / [after](sprint-shots/c866-390x844-after.png) and [landscape before](sprint-shots/c866-844x390-before.png) / [after](sprint-shots/c866-844x390-after.png). The new guidance sits below the pause controls and is fully visible above Touch at both sizes.
 - Regression: 5/5 targeted suites. The Help test directly exercises the native focus-out and focus-in notifications on an active run and verifies that it does not auto-resume. Last full native 107/107 at 14:44 SGT.
+
+### Cycle 867 (Dec 17) - explain what reduced motion removes (a814daa)
+- What: a note under the Motion dropdown names two concrete effects it disables: camera shake and the results score count-up. These both already use the reduced-motion gate; settings and effects are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c867-390x844-before.png) / [after](sprint-shots/c867-390x844-after.png) and [landscape before](sprint-shots/c867-844x390-before.png) / [after](sprint-shots/c867-844x390-after.png). The note fits below the dropdown in two lines with no horizontal overflow; touch settings are still next in the scroll order.
+- Regression: 6/6 targeted native motion, comfort, Settings footer, popup focus, stats and Help suites. Last full native 107/107 at 14:44 SGT.

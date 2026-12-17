@@ -4895,7 +4895,7 @@ func open_settings():
  )
  list.add_child(motion_choice)
  var hand = OptionButton.new()
- for title in ["Controls: center","Controls: left","Controls: right"]: hand.add_item(title)
+ for title in ["Touch buttons: centered","Touch buttons: left","Touch buttons: right"]: hand.add_item(title)
  hand.selected = ["center","left","right"].find(options.hand)
  hand.item_selected.connect(func(i): options.hand = ["center","left","right"][i]; save_options(); apply_options())
  list.add_child(hand)

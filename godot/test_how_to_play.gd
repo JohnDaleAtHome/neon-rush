@@ -3,10 +3,15 @@ func _init():call_deferred("run")
 func run():
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
  var help=load("res://scripts/visuals/how_to_play.gd")
- assert(help.SECTIONS.size()==5)
+ assert(help.SECTIONS.size()==6)
+ assert(help.SECTIONS[-1][0] == "GUARDIAN FIGHTS")
+ var guardian_steps: PackedStringArray = help.SECTIONS[-1][1].split("\n")
+ assert(guardian_steps.size() == 4)
+ for i in range(4):
+  assert(guardian_steps[i].begins_with(["SHIELD:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:"][i]))
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
- for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","day streak","not bridge pieces","current level again","not a restorable journey save","two hits","aimed bolt targets your lane","eclipse ring covers every lane","DODGE: change lanes"]:assert(required in text)
+ for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","day streak","not bridge pieces","current level again","not a restorable journey save","two hits per opening","it targets your lane","it covers every lane","DODGE: change lanes"]:assert(required in text)
  for paused in [false,true]:
   if paused:g.start_level();g.toggle_pause()
   var state=[g.level,g.pieces.duplicate(),g.options.duplicate(true),g.stats.duplicate(true),g.elapsed,g.running,g.paused]

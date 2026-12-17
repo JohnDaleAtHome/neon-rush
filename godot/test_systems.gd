@@ -108,7 +108,7 @@ func run():
  assert(g.chain_bar.position.y > g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()), "survival meter is under its caption")
  g._process(18.1)
  assert(g.mission_phase == 2 and g.boss != null)
- assert(g.message.text == "Match its lane. Fire when the shield opens." and g.banner_time == 5.0, "the Mission guardian wake teaches where and when to fire")
+ assert(g.message.text == "Match its lane. Fire when open.\nTwo hits per opening." and g.banner_time == 5.0, "the Mission guardian wake teaches alignment, timing and the hit cap")
  assert(g.chain_bar.visible and g.chain_bar.position == Vector2(101, 140), "the guardian keeps its existing HP slot")
  g.options.motion = true
  g.apply_options()

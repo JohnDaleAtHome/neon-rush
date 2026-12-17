@@ -885,7 +885,10 @@ func request_discard(destination: String):
   if destination == "restart":
    prompt = "Restart Level %d: %s?" % [level + 1, LEVEL_NAMES[level]] if mode == "story" else "Restart from the beginning?"
    if mode == "daily": prompt = "Restart the Daily run?\nThe course stays the same all day."
+  var daily_replay: bool = mode == "daily" and str(stats.get("daily_last_date", "")) == daily_date()
+  if daily_replay and destination == "restart": prompt = "Restart the Daily replay?"
   message.text = prompt + "\nYour current attempt will end."
+  if daily_replay: message.text += "\nToday's clear and streak are kept."
   if destination == "menu" and mode == "story": message.text += "\nYour Story checkpoint is kept."
   if destination == "restart" and mode == "story" and not pieces.is_empty():
    message.text += "\nEarlier bridge pieces are kept."

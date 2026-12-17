@@ -62,7 +62,19 @@ func run():
  g.stats["daily_last_date"] = g.daily_date()
  g.toggle_pause()
  assert("Daily replay:" in g.message.text and "· Hearts 1" in g.message.text)
- g.on_action()
+ g.stats["daily_streak"] = 4
+ g.on_fresh_pressed()
+ assert(g.message.text == "Restart the Daily replay?\nYour current attempt will end.\nToday's clear and streak are kept.")
+ assert_pause_back(g)
+ g.on_fresh_pressed()
+ assert(not g.paused and g.elapsed == 0 and g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == 4)
+ g._process(1)
+ g.toggle_pause()
+ g.request_discard("menu")
+ assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nToday's clear and streak are kept.")
+ assert_pause_back(g)
+ g.request_discard("menu")
+ assert(not g.running and g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == 4)
  g.mode = "mission"
  g.start_level()
  g.mission_phase = 1

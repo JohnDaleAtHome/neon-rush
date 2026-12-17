@@ -4873,7 +4873,7 @@ func open_settings():
  help.pressed.connect(func(): load("res://scripts/visuals/how_to_play.gd").open(self))
  list.add_child(help)
  storage_warning_label(list)
- for entry in [["light","Fewer visual effects"],["buttons","Movement buttons"],["large","Larger touch buttons"],["contrast","Yellow run stats text"],["tap","Tap to jump"],["stars","Show moons and sky stars"],["guides","Show lane dividers"],["compact","Smaller run stats text"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly palette"]]:
+ for entry in [["light","Fewer visual effects"],["buttons","Movement buttons"],["large","Larger touch buttons"],["contrast","Yellow run stats text"],["tap","Tap to jump"],["stars","Show moons and sky stars"],["guides","Show lane dividers"],["compact","Smaller run stats text"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly hazard colors"]]:
   var key: String = entry[0]
   var button = CheckButton.new()
   button.text = entry[1]

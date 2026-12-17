@@ -783,7 +783,12 @@ func pause_guardian_summary() -> String:
   if lane != bolt_lane and last_open and boss_hits < 2 and boss_lane == bolt_lane: dodge = "let it pass"
   shield_text = "%s %s: %s" % ["Bolt aims" if bolt_warning else "Bolt in", ["left", "center", "right"][bolt_lane], dodge]
  elif last_open:
-  shield_text = "Wait for the next opening" if boss_hits >= 2 else "Shield open: align and fire"
+  if boss_hits >= 2:
+   shield_text = "Wait for the next opening"
+  elif lane == boss_lane:
+   shield_text = "Shield open: you're lined up. Fire!"
+  else:
+   shield_text = "Shield open: move %s, then fire" % ["left", "to center", "right"][boss_lane]
  return "Guardian %d / %d - Hearts %d\n%s" % [boss_hp, guardian_max_hp(), hearts, shield_text]
 
 func pause_run_totals() -> String:

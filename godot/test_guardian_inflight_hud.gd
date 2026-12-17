@@ -70,6 +70,17 @@ func run():
  for t in range(40):g._process(1.0/60)
  assert(g.last_open and not g.guardian_bolt_approaching() and g.hearts==3)
  assert(g.message.text=="" and g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Shield open: move left, then fire"))
+ g.toggle_pause()
+ g.input_action(-1)
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Shield open: you're lined up. Fire!"))
+ g.toggle_pause()
+ g.boss_hits=2
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Wait for the next opening"))
+ g.toggle_pause()
  g.start_level();g.spawn_time=999.0
  for t in range(210):
   g._process(1.0/60)

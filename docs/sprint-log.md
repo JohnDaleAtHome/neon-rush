@@ -3929,3 +3929,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the Swipe setting sounded like it governed every direction, but it only changes the horizontal detection threshold for lane changes. All three choices now say Lane swipe. Input thresholds and saved preferences are unchanged.
 - Verdict: improved. Inspected the open selector in [portrait before](sprint-shots/c842-390x844-before.png) / [after](sprint-shots/c842-390x844-after.png) and [landscape before](sprint-shots/c842-844x390-before.png) / [after](sprint-shots/c842-844x390-after.png). Each choice and the selected value fit, and the popup stays in view.
 - Regression: 4/4 focused native suites (control and comfort options, touch cancellation, How to Play). Last full native 107/107 at 10:43 SGT.
+
+### Cycle 843 (Dec 17) - explain which runs unlock gold accents (dd1383f)
+- What: the locked Settings switch listed the two goals in dim text without saying where or whether they had to happen together. The switch now explicitly says locked, and a readable note names CHILL, CLASSIC, RUSH and CHASE and says both goals are needed in one run. The note is only shown while locked; unlock and selection behavior is unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c843-390x844-before.png) / [after](sprint-shots/c843-390x844-after.png) and [landscape before](sprint-shots/c843-844x390-before.png) / [after](sprint-shots/c843-844x390-after.png). The full note and the close control are readable at the bottom of Settings in both sizes.
+- Regression: 5/5 focused suites (gold unlock, control and comfort options, runner materials and How to Play). Last full native 107/107 at 10:43 SGT.

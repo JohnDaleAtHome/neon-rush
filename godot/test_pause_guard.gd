@@ -73,8 +73,10 @@ func run():
  g.shadow_gap = 4.2
  g.hearts = 1
  g.toggle_pause()
- assert(g.message.text.ends_with("Path to Eclipse Key: 50%\nShadow 4.2m (too close!)  /  Hearts 1\nCollect treats to push it back."), g.message.text)
+ assert(g.message.text.ends_with("Path to Eclipse Key: 50% · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\nCollect treats to push it back."), g.message.text)
  assert_pause_back(g)
+ g._process(2)
+ assert(g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2))
  g.on_action()
  assert(not g.paused and g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2) and g.hearts == 1)
  g.mode = "daily"

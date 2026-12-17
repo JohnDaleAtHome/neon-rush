@@ -13,7 +13,10 @@ func run():
  assert("Longest distance: 23,456m" in large_record)
  assert("Most treats: 1,234" in large_record)
  assert("Recorded level attempts: 5,432" in large_record)
- assert("Best score: 0 pts" in g.mode_records_text("mission",{}))
+ assert(g.mode_records_text("mission", {}) == "MISSION: No records yet")
+ assert(g.mode_records_text("story", {"best": 0, "runs": 0}) == "STORY: No records yet")
+ assert("Recorded attempts: 1" in g.mode_records_text("normal", {"runs": 1}))
+ assert("Best score: 25 pts" in g.mode_records_text("normal", {"best": 25}))
  for age in [0, 1, 3]:
   g.stats["daily_last_date"] = g.date_days_ago(age)
   g.stats["daily_streak"] = 4
@@ -38,6 +41,7 @@ func run():
  assert("Story counts level attempts, not full journeys." in rendered)
  assert("Best score: 1,028 pts" in rendered)
  assert("Longest distance: 364m" in rendered)
+ assert("MISSION: No records yet" in rendered)
  assert(g.totals == {"runs":1234,"distance":98765,"treats":12345,"seconds":100} and g.stats.story == snapshot)
  g.popup_stack.back().free()
  g.stats.clear()

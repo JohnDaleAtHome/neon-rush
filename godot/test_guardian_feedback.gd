@@ -62,6 +62,14 @@ func run():
  assert(g.last_open and g.boss_hits == 0)
  assert(g.progress_label.text == "FINAL HIT - ALIGN AND FIRE")
  g.lane = g.boss_lane
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Final hit: you're lined up. Fire!"))
+ g.toggle_pause()
+ g.lane = (g.boss_lane + 1) % 3
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Final hit: move %s, then fire" % ["left", "to center", "right"][g.boss_lane]))
+ g.toggle_pause()
+ g.lane = g.boss_lane
  g.player.position.x = g.LANES[g.lane]
  g.boss.position.x = g.player.position.x
  for n in range(2):

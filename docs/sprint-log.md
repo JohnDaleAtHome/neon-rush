@@ -3989,3 +3989,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Settings now calls the switch Run-start hints. The former label, Story guidance, implied it was Story-only, but it controls how long the opening hint stays visible in all modes. Story narration, hint timing, and saved setting values are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c854-390x844-before.png) / [after](sprint-shots/c854-390x844-after.png) and [landscape before](sprint-shots/c854-844x390-before.png) / [after](sprint-shots/c854-844x390-after.png). The replacement fits on one line beside the switch at both sizes, without shifting other controls.
 - Regression: 5/5 focused native suites (Settings footer, comfort options, legacy migration, systems and Help). Last full 107/107 at 12:42 SGT.
+
+### Cycle 855 (Dec 17) - identify the sky stars on their visibility switch (4bc88fb)
+- What: Settings now says Show moons and sky stars, rather than Show moons. The setting already controls the decorative starfield where available as well as the moons, and does not affect collectible stars. Sky behavior and saved setting values are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c855-390x844-before.png) / [after](sprint-shots/c855-390x844-after.png) and [landscape before](sprint-shots/c855-844x390-before.png) / [after](sprint-shots/c855-844x390-after.png). The whole label fits on one line, with the switch and surrounding rows in place in both orientations.
+- Regression: 5/5 focused native suites (Settings footer, comfort options, legacy migration, scene art and moon names). Last full 107/107 at 12:42 SGT.

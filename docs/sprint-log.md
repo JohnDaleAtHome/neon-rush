@@ -4009,3 +4009,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Replaces Compact HUD with Smaller run stats text. The switch changes the main in-run stats text size rather than hiding stats or shrinking the controls. Font sizing rules and saved values are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c858-390x844-before.png) / [after](sprint-shots/c858-390x844-after.png) and [landscape before](sprint-shots/c858-844x390-before.png) / [after](sprint-shots/c858-844x390-after.png). The whole label is readable on one line beside its switch in both layouts.
 - Regression: 5/5 focused native suites (Settings footer, comfort options, HUD telemetry, in-play stats and legacy migration). Last full 107/107 at 12:42 SGT.
+
+### Cycle 859 (Dec 17) - describe the run stats text color switch (716951c)
+- What: Replaces High contrast HUD with Yellow run stats text. The switch changes the main stats text from white to pale yellow, not the contrast of the entire HUD. Colors and saved values are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c859-390x844-before.png) / [after](sprint-shots/c859-390x844-after.png) and [landscape before](sprint-shots/c859-844x390-before.png) / [after](sprint-shots/c859-844x390-after.png). The new label fits beside its switch without moving the adjacent controls in either layout.
+- Regression: full native 107/107 by 13:42 SGT, including Settings, comfort options, UI layout and HUD telemetry.

@@ -4019,3 +4019,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Show lane dividers replaces Lane guides, naming the two lines between the road's three lanes. The switch still shows or hides only those lines; the road edges and saved setting are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c860-390x844-before.png) / [after](sprint-shots/c860-390x844-after.png) and [landscape before](sprint-shots/c860-844x390-before.png) / [after](sprint-shots/c860-844x390-after.png). The clear action fits on one line beside the switch, with adjacent rows unchanged in both layouts.
 - Regression: 6/6 targeted native suites, including the on/off divider test. Last full native 107/107 at 13:42 SGT.
+
+### Cycle 861 (Dec 17) - group large best scores in the mode records (59d2164)
+- What: apply the results screen's thousand separators to each Best score line in the stats records. No change to ranking, stored scores, history, or export.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c861-390x844-before.png) / [after](sprint-shots/c861-390x844-after.png) and [landscape before](sprint-shots/c861-844x390-before.png) / [after](sprint-shots/c861-844x390-after.png). The staged 12345 score reads 12,345 in both layouts, still on one line. Zero scores and the other record lines are unchanged.
+- Regression: 6/6 targeted native stats, records, save, CSV and run history suites. Last full native 107/107 at 13:42 SGT.

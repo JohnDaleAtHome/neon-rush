@@ -16,5 +16,21 @@ func run():
  assert(g.history == original)
  g.history = []
  assert(g.stats_csv().split("\n").size() == 2)
+ g.open_stats()
+ await process_frame
+ var sc = g.popup_stack.back().get_child(0) as ScrollContainer
+ var row: HBoxContainer
+ for child in sc.get_child(0).get_children():
+  if child is HBoxContainer and child.get_child(0) is Button and child.get_child(0).text == "EXPORT JSON":
+   row = child
+ assert(row != null and row.get_child(1).text == "EXPORT CSV")
+ for size in [Vector2i(320,568), Vector2i(844,390)]:
+  root.size = size
+  await process_frame
+  await process_frame
+  var left: Button = row.get_child(0)
+  var right: Button = row.get_child(1)
+  assert(absf(left.size.x - right.size.x) <= 1 and left.size.y >= 44 and right.size.y >= 44)
+  assert(absf(right.get_rect().end.x - row.size.x) <= 1 and not sc.get_h_scroll_bar().visible)
  print("PASS CSV story level/outcome, additive columns, numeric/empty cells, comma/quote/newline escaping and no mutation")
  quit()

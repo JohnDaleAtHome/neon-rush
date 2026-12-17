@@ -5061,7 +5061,8 @@ func open_stats():
  for kind in ["JSON","CSV"]:
   var button = Button.new()
   button.text = "EXPORT " + kind
-  button.custom_minimum_size = Vector2(145,44)
+  button.custom_minimum_size.y = 44
+  button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
   button.pressed.connect(func():
    var filename = "neon-rush-stats." + kind.to_lower()
    if not export_stats(kind):

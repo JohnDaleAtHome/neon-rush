@@ -4971,7 +4971,7 @@ func open_stats():
  storage_warning_label(list)
  var totals_label = Label.new()
  totals_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
- totals_label.text = "%s\n%d recorded attempts / %dm / %d treats\n%s of play tracked by engine" % [totals_scope,totals.runs,totals.distance,totals.treats,fmt_playtime(totals.seconds)]
+ totals_label.text = "%s\n%s recorded attempts / %sm / %s treats\n%s of play tracked by engine" % [totals_scope,format_result_number(totals.runs),format_result_number(totals.distance),format_result_number(totals.treats),fmt_playtime(totals.seconds)]
  list.add_child(totals_label)
  # W26 cycle 85: recent-run history - the last 5 recorded attempts up top,
  # so the popup shows how runs are trending, not only lifetime records.

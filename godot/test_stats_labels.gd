@@ -12,17 +12,17 @@ func run():
  assert("Best score: 0 pts" in g.mode_records_text("mission",{}))
  assert(record == snapshot)
  g.stats.story = record
- g.totals = {"runs":4,"distance":1213,"treats":15,"seconds":100}
+ g.totals = {"runs":1234,"distance":98765,"treats":12345,"seconds":100}
  g.open_stats()
  var texts = []
  collect_labels(g, texts)
  var rendered = "\n".join(texts)
- assert("4 recorded attempts / 1213m / 15 treats" in rendered)
+ assert("1,234 recorded attempts / 98,765m / 12,345 treats" in rendered)
  assert("Independent records, not one attempt." in rendered)
  assert("Story counts level attempts, not full journeys." in rendered)
  assert("Best score: 1,028 pts" in rendered)
  assert("Longest distance: 364m" in rendered)
- assert(g.totals.distance == 1213 and g.stats.story == snapshot)
+ assert(g.totals == {"runs":1234,"distance":98765,"treats":12345,"seconds":100} and g.stats.story == snapshot)
  print("PASS independent record labels, Story level attempts, cumulative totals and no data mutation")
  quit()
 func collect_labels(node: Node, texts: Array):

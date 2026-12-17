@@ -772,10 +772,16 @@ func pause_guardian_summary() -> String:
  if finale:
   return "Guardian calmed. Enjoy the starlight!\n%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
  var shield_text := "Shield closed: wait"
+ var bolt_warning: bool = guardian_aim_event == "warning"
+ var bolt_lane: int = guardian_aim.target_lane if bolt_warning else approaching_guardian_bolt_lane()
  if eclipse_ring_event == "incoming":
   shield_text = "Eclipse ring: jump as it reaches you"
  elif eclipse_ring_event == "telegraph":
   shield_text = "Ring charging: wait, then jump"
+ elif bolt_lane >= 0:
+  var dodge := guardian_bolt_dodge_hint(bolt_lane).to_lower()
+  if lane != bolt_lane and last_open and boss_hits < 2 and boss_lane == bolt_lane: dodge = "let it pass"
+  shield_text = "%s %s: %s" % ["Bolt aims" if bolt_warning else "Bolt in", ["left", "center", "right"][bolt_lane], dodge]
  elif last_open:
   shield_text = "Wait for the next opening" if boss_hits >= 2 else "Shield open: align and fire"
  return "Guardian %d / %d - Hearts %d\n%s" % [boss_hp, guardian_max_hp(), hearts, shield_text]

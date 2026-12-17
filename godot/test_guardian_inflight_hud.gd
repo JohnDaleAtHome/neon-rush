@@ -5,6 +5,12 @@ func run():
  g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.start_level();g.options.sound=false;g.stop_audio()
  g._process(1.0/60)
  assert(g.message.text=="BOLT AIM: CENTER - MOVE OR JUMP" and g.progress_label.text=="SHIELD CLOSED")
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Bolt aims center: move or jump"))
+ var aim_at_pause: float = g.boss_clock
+ g._process(0.5)
+ assert(g.boss_clock == aim_at_pause and g.guardian_aim_event == "warning")
+ g.toggle_pause()
  g.lane=2
  for t in range(38):g._process(1.0/60)
  assert(g.guardian_aim_event=="warning" and g.guardian_aim.target_lane==1)
@@ -58,6 +64,9 @@ func run():
  for t in range(106):g._process(1.0/60)
  assert(g.last_open and g.boss_hits==0 and g.boss_lane==0 and g.approaching_guardian_bolt_lane()==0 and g.lane==1)
  assert(g.message.text=="BOLT IN LEFT - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN - LET BOLT PASS")
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Bolt in left: let it pass"))
+ g.toggle_pause()
  for t in range(40):g._process(1.0/60)
  assert(g.last_open and not g.guardian_bolt_approaching() and g.hearts==3)
  assert(g.message.text=="" and g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")

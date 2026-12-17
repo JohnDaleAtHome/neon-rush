@@ -5039,7 +5039,7 @@ func open_stats():
  records.add_theme_font_size_override("font_size",15)
  list.add_child(records)
  var export_note = Label.new()
- export_note.text = "JSON: Recent runs, records and totals.\nCSV: Recent runs for a spreadsheet."
+ export_note.text = "JSON: Recent runs, records and totals.\nCSV: Recent runs for a spreadsheet.\nNeither restores your Story save."
  export_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(export_note)
  var exports = HBoxContainer.new()

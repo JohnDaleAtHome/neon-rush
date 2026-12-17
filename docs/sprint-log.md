@@ -4079,3 +4079,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: show the Mission best score and clear count together in the mode picker. Previously the first clear replaced the best score there. Recording, saves and mode selection are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c872-390x844-before.png) / [after](sprint-shots/c872-390x844-after.png) and [landscape before](sprint-shots/c872-844x390-before.png) / [after](sprint-shots/c872-844x390-after.png). The staged 12,345 best and 12 clears fit on one line in the selection and dropdown without moving the controls in either layout.
 - Regression: 6/6 native stats in play, save, remembered mode, stats labels, difficulty data and run totals suites. Last full native 107/107 at 15:32 SGT.
+
+### Cycle 873 (Dec 17) - name the hazard colors in the accessibility toggle (bb81551)
+- What: replace the generic palette label with one that names hazard colors. The color choices, action cues and toggle behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c873-390x844-before.png) / [after](sprint-shots/c873-390x844-after.png) and [landscape before](sprint-shots/c873-844x390-before.png) / [after](sprint-shots/c873-844x390-after.png). Both show the complete new label on one line with space before the switch and no change in row height.
+- Regression: 6/6 native comfort, Settings footer, popup focus, hazard cues, Guardian feedback and Help suites. Last full native 107/107 at 15:32 SGT.

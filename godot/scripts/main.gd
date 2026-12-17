@@ -827,7 +827,11 @@ func toggle_pause():
   # story/mission/chase now name their own run state (display only).
   # W26 cycle 116: pausing mid-guardian-fight showed dew/mochi - irrelevant
   # during the boss; the fight's state is guardian HP and hearts.
-  if mode == "story" and level == 4:
+  if mode == "story" and unlock:
+   var crossing := "Calm-water crossing" if playable_sea_exit() else "Bridge crossing"
+   var hearts_note: String = " · Hearts %d" % hearts if playable_sea_exit() else ""
+   message.text = "PAUSED - your run is frozen.\n%s: %d%%\nNext: %s%s" % [crossing, mini(100, int(unlock_time / 5 * 100)), LEVEL_NAMES[level + 1], hearts_note]
+  elif mode == "story" and level == 4:
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), pause_shadow_text(), hearts]
   elif mode == "story" and level == 5:
    message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()

@@ -22,6 +22,8 @@ func run():
    check(g.entities.size()==2 and g.entities[0].position.z < -3.9 and g.pieces.size()==3,"no random spawns or early reward")
    var z=g.entities[0].position.z;var t=g.unlock_time;var elapsed=g.elapsed
    g.toggle_pause();g._process(2)
+   check("Calm-water crossing:" in g.message.text and "Next: Shadow Comet · Hearts 3" in g.message.text,"pause names the active crossing, destination and hearts")
+   check("Path to Tide Pearl" not in g.message.text,"pause does not show the finished chapter objective")
    g.input_action(-1)
    check(g.entities[0].position.z==z and g.unlock_time==t and g.elapsed==elapsed and g.lane==1,"paused exit freezes input time hazards")
    root.size=Vector2i(844,390);await process_frame

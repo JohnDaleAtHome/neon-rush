@@ -4069,3 +4069,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: use the existing score formatter for large distances, treat counts and attempt counts in each mode's stats block. This changes display only, not recording, saves or exports.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c870-390x844-before.png) / [after](sprint-shots/c870-390x844-after.png) and [landscape before](sprint-shots/c870-844x390-before.png) / [after](sprint-shots/c870-844x390-after.png). The staged Story records now read 23,456m, 1,234 treats and 5,432 attempts, matching the score format without a change in wrapping. Small numbers are unchanged.
 - Regression: full native 107/107 at 15:32 SGT (20/20, 26/26, 31/31, 30/30; exact suite inventory). The added stats test checks all three large values and the existing small and empty records. Fixed a test-only type declaration and reran its suite before push.
+
+### Cycle 871 (Dec 17) - spell out counts of gold runs (39aaed4)
+- What: write the mode picker's gold-goal counts as gold runs rather than gold xN. Counts and the mode picker behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c871-390x844-before.png) / [after](sprint-shots/c871-390x844-after.png) and [landscape before](sprint-shots/c871-844x390-before.png) / [after](sprint-shots/c871-844x390-after.png). The staged Classic and Chase records say 1 gold run and 12 gold runs. Both fit alongside the scores, and the full picker stays in view in each layout.
+- Regression: 6/6 native stats in play, save, remembered mode, stats labels, difficulty data and run totals suites. Last full native 107/107 at 15:32 SGT.

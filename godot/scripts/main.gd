@@ -4095,7 +4095,9 @@ func refresh_mode_bests():
   # completions on the picker (completions counted since c178).
   if mode_names[i] == "mission":
    var clears = int(rec.get("completions", 0)) if rec is Dictionary else 0
-   if clears > 0: label = "MISSION - cleared x%d" % clears
+   if clears > 0:
+    var clear_count := "%s %s" % [format_result_number(clears), "clear" if clears == 1 else "clears"]
+    label = "MISSION · best %s · %s" % [format_result_number(best), clear_count] if best > 0 else "MISSION · %s" % clear_count
   # W26 cycle 89: name today's state - the picker says when the daily ritual
   # is already done, not only the mode's record.
   if mode_names[i] == "daily":

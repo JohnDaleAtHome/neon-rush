@@ -5,6 +5,7 @@ func run():
  var help=load("res://scripts/visuals/how_to_play.gd")
  assert(help.SECTIONS.size()==7)
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")
+ assert("STORM SEA EXIT: after the Tide Pearl, jump waves and slide under arches to cross." in help.SECTIONS[2][1])
  var save_steps: PackedStringArray = help.SECTIONS[3][1].split("\n")
  assert(save_steps.size() == 3 and "same browser profile" in save_steps[0])
  assert(save_steps[1].begins_with("RETRY:") and save_steps[2].begins_with("BACKUPS:"))

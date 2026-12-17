@@ -3909,3 +3909,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Story and Mission still rendered long points as bare digits while endless runs and results already used thousands separators. Both live readouts now use the existing formatter, without changing the underlying score or the Dew and Mochi displays.
 - Verdict: improved. In both modes the same staged score reads 10,325 rather than 10325. Inspected [portrait](sprint-shots/c838-review-390x844.png) and [landscape](sprint-shots/c838-review-844x390.png) before/after HUD crops, Story top and Mission below. The other counters still fit. Full frames from the same capture are in sprint-shots/c838-*.
 - Regression: 6/6 focused suites (in-play stats, campaign, systems, game feel, story voice, portrait framing). Last full native 107/107 at 09:52 SGT.
+
+### Cycle 839 (Dec 17) - describe Guardian shield timing without relying on color (9867563)
+- What: live Guardian cues, pause status, shot feedback and Help now say to wait for the shield opening rather than wait for green. The visual color and the actual shield window stay unchanged. The hit counter and bolt dodge directions are preserved.
+- Verdict: improved. Reused the real two-hit capture from c678: at 1.610s the runner has 3 hearts and the Guardian has 1 hit remaining. Inspected [portrait before](sprint-shots/c839-390x844-before.png) / [after](sprint-shots/c839-390x844-after.png) and [landscape before](sprint-shots/c839-844x390-before.png) / [after](sprint-shots/c839-844x390-after.png). WAIT FOR OPENING - 1 HIT LEFT fits on one line at both sizes.
+- Regression: 6/6 focused suites (Guardian feedback and incoming-bolt HUD, How to Play, systems, campaign, story voice). Last full native 107/107 at 09:52 SGT.

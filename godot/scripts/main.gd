@@ -882,7 +882,7 @@ func toggle_pause():
    if retry and best_pts > 0:
     message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
   elif mode == "chase":
-   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), pause_gold_goal()]
+   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\nTime %s · %s" % [pause_shadow_text(), hearts, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
    var power_ups := PackedStringArray()
    if shield: power_ups.append(pause_shield_status())
    if magnet_time > 0.0: power_ups.append(pause_magnet_status())

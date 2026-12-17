@@ -4029,3 +4029,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: add thousand separators to saved attempt, distance and treat totals shown at the top of This Browser Stats. No changes to tracked numbers, playtime, records or export.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c862-390x844-before.png) / [after](sprint-shots/c862-390x844-after.png) and [landscape before](sprint-shots/c862-844x390-before.png) / [after](sprint-shots/c862-844x390-after.png). 1,234 attempts, 98,765m and 12,345 treats scan as separate values. Both tested layouts now wrap before the treat count rather than leaving its unit alone, without adding a line.
 - Regression: 6/6 targeted native stats, records, CSV, persistence and history suites. Last full native 107/107 at 13:42 SGT.
+
+### Cycle 863 (Dec 17) - give empty stats a first-run message (2801ef5)
+- What: replace the all-zero totals paragraph with a short explanation that the first finished run will populate it. Once an attempt exists the totals display normally and a single attempt reads in the singular. No change to recording, migrated totals or exports.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c863-390x844-before.png) / [after](sprint-shots/c863-390x844-after.png) and [landscape before](sprint-shots/c863-844x390-before.png) / [after](sprint-shots/c863-844x390-after.png). The first-run message wraps within the panel in two lines instead of showing three lines of totals and tracking labels. Records stay accessible below it.
+- Regression: 6/6 targeted native suites, including checks for first launch, one attempt, large totals without mutation, persistence and legacy migration. Last full native 107/107 at 13:42 SGT.

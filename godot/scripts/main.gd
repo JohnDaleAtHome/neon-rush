@@ -810,6 +810,9 @@ func pause_shield_status() -> String:
 func pause_magnet_status() -> String:
  return "Magnet %.1fs" % maxf(0.1, magnet_time)
 
+func pause_chain_status() -> String:
+ return "Chain %d/3 (%.1fs)" % [chain, maxf(0.1, chain_time)]
+
 func pause_gold_goal() -> String:
  var meters_left := maxi(0, 250 - int(distance))
  var treats_left := maxi(0, 10 - collected)
@@ -877,12 +880,13 @@ func toggle_pause():
    var power_ups := PackedStringArray()
    if shield: power_ups.append(pause_shield_status())
    if magnet_time > 0.0: power_ups.append(pause_magnet_status())
+   elif chain > 0 and chain_time > 0.0: power_ups.append(pause_chain_status())
    if not power_ups.is_empty(): message.text += "\n" + " · ".join(power_ups)
    message.text += pause_shadow_advice()
   else:
    var power_ups := pause_shield_status()
    if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()
-   elif chain > 0 and chain_time > 0.0: power_ups += " · Chain %d/3 (%.1fs)" % [chain, maxf(0.1, chain_time)]
+   elif chain > 0 and chain_time > 0.0: power_ups += " · " + pause_chain_status()
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\n%s" % [display_mode(mode), power_ups, pause_run_totals(), pause_gold_goal()]
  else:
   progress_label.show()

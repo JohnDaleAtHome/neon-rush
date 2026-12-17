@@ -4486,7 +4486,8 @@ func layout_encounter(size: Vector2):
  # W26 cycle 827: the Comet's own arrangement only ran on tall desktop
  # windows - phone-landscape heights hid "A SHADOW, ALONE" the same way.
  var wide := size.x / size.y > 1.4
- var raised: bool = wide and (level in [2,3] or (level == 4 and size.y < 600))
+ # Phone-landscape heights: raise the whole vignette above the panel.
+ var raised: bool = wide and size.y < 600 and level in [2,3,4]
  var center_y := size.y * (0.37 if level == 2 else 0.40 if level == 4 else 0.30) if raised else size.y * 0.50
  var center = camera.project_position(Vector2(size.x/2,center_y),8.0)
  var origin = Vector3(0,1,-3 if level == 4 else -2)
@@ -4495,7 +4496,13 @@ func layout_encounter(size: Vector2):
  for prop in story_props:
   if not prop.has_meta("encounter_origin"): prop.set_meta("encounter_origin",prop.position)
   prop.position = prop.get_meta("encounter_origin") + offset
- if level==4 and size.x/size.y>1.4 and size.y>=600:
+ # W26 cycle 828: on desktop the raised caption landed dimmed inside the
+ # beat text box - keep the vignette centered and lift only the caption
+ # into the clear band under the text, like the Comet's caption move below.
+ if level in [2,3] and wide and size.y>=600:
+  for prop in story_props:
+   if prop is Label3D: prop.position=camera.project_position(Vector2(size.x/2,size.y*0.43),8.0)
+ if level==4 and wide and size.y>=600:
   story_props[1].position=camera.project_position(Vector2(size.x/2,size.y*.37),8.0)
 
 func decorate_hazard(hazard: MeshInstance3D, kind: String):

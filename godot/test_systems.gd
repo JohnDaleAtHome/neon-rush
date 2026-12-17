@@ -88,7 +88,7 @@ func run():
  assert(g.message.text == "Frost Moon: slide under arches.\nJump low blocks." and g.banner_time == 4.0, "the frost phase names its two hazards for four seconds")
  g.banner_time = 0.01
  g._process(0.02)
- assert(g.message.text.is_empty(), "the frost hint leaves after its banner")
+ assert(g.message.text == "Slide under arches. Jump low blocks.", "the shorter frost hint stays after its banner")
  assert(g.status_label.text == "THE SKY SHIFTS", "the live phase-shift notice is kept")
  g.pickup_feedback = ""
  g.pickup_feedback_time = 0.0

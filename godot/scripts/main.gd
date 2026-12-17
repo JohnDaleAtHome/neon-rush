@@ -883,10 +883,12 @@ func request_discard(destination: String):
   menu_button.text = "DISCARD & EXIT TO MENU?" if destination == "menu" else "DISCARD RUN / MAIN MENU"
   var prompt := "Return to the main menu?"
   if destination == "restart":
-   prompt = "Restart this level from its checkpoint?" if mode == "story" else "Restart from the beginning?"
+   prompt = "Restart Level %d: %s?" % [level + 1, LEVEL_NAMES[level]] if mode == "story" else "Restart from the beginning?"
    if mode == "daily": prompt = "Restart the Daily run?\nThe course stays the same all day."
   message.text = prompt + "\nYour current attempt will end."
   if destination == "menu" and mode == "story": message.text += "\nYour Story checkpoint is kept."
+  if destination == "restart" and mode == "story" and not pieces.is_empty():
+   message.text += "\nEarlier bridge pieces are kept."
   adapt_layout()
   return
  if destination == "restart":

@@ -34,6 +34,8 @@ func run():
  g.toggle_pause()
  g.on_fresh_pressed()
  assert(g.running and g.paused and g.fresh_button.text == "DISCARD & RESTART?")
+ assert(g.message.text == "Restart Level 3: Cinnamon Grove?\nYour current attempt will end.\nEarlier bridge pieces are kept.")
+ assert_pause_back(g)
  g.on_fresh_pressed()
  assert(g.running and not g.paused and g.elapsed == 0 and g.level == 2 and g.pieces.size() == 2)
  assert(g.stats.story.runs == before+1)

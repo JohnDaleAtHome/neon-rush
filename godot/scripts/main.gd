@@ -3355,6 +3355,10 @@ func guardian_shield_cue() -> String:
    return "SHIELD CLOSED - LINE UP %s" % ["LEFT", "CENTER", "RIGHT"][boss_lane]
   return "SHIELD CLOSED - ALIGN AND WAIT"
  if boss_hits >= 2: return "WAIT FOR OPENING - %d HIT%s LEFT" % [boss_hp, "" if boss_hp == 1 else "S"]
+ if mode == "mission" and boss_clock > 0.0:
+  var opening := "FINAL HIT" if boss_hp == 1 else "SHIELD OPEN"
+  if lane == boss_lane: return "%s - FIRE NOW" % opening
+  return "%s - MOVE %s, FIRE" % [opening, ["LEFT", "TO CENTER", "RIGHT"][boss_lane]]
  if boss_hp == 1: return "FINAL HIT - ALIGN AND FIRE"
  return "SHIELD OPEN - ALIGN AND FIRE"
 

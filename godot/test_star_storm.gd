@@ -65,7 +65,7 @@ func run():
  g._process(1.0/60)
  assert(g.finale_stars==1 and g.score>=score_before+10 and g.score<=score_before+12)
  assert(g.pickup_feedback=="+10 STARLIGHT")
- assert(g.pause_guardian_summary() == "Guardian calmed. Enjoy the starlight!\n1 star caught")
+ assert(g.pause_guardian_summary() == "Guardian calmed. Enjoy the starlight!\n1 star caught\nBonus only. Missing stars is safe.")
  # Miss: a star in another lane lands and vanishes without contact.
  var hearts_before=g.hearts
  var missed=null

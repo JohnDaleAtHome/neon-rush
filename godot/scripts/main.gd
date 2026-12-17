@@ -773,7 +773,7 @@ func pause_shadow_advice() -> String:
 
 func pause_guardian_summary() -> String:
  if finale:
-  return "Guardian calmed. Enjoy the starlight!\n%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
+  return "Guardian calmed. Enjoy the starlight!\n%d %s caught\nBonus only. Missing stars is safe." % [finale_stars, "star" if finale_stars == 1 else "stars"]
  var shield_text := "Shield closed: wait"
  var bolt_warning: bool = guardian_aim_event == "warning"
  var bolt_lane: int = guardian_aim.target_lane if bolt_warning else approaching_guardian_bolt_lane()

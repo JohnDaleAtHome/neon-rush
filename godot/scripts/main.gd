@@ -2663,9 +2663,10 @@ func _process(dt):
     item.position.x = lerpf(item.position.x, player.position.x, minf(1.0, dt * 3.0))
   if kind == "star":
    item.position.y -= 4.0 * dt
-   # W26 cycle 36: a gold landing disc tracks the ground under the falling star.
-   if feel_allowed():
-    var mk = item.get_meta("marker") if item.has_meta("marker") else null
+   # Keep ground position readable in reduced motion without the pulse.
+   var mk = item.get_meta("marker") if item.has_meta("marker") else null
+   if mk != null: mk.visible = not options.light
+   if not options.light:
     if mk == null:
      mk = MeshInstance3D.new()
      var cyl = CylinderMesh.new()
@@ -2681,7 +2682,8 @@ func _process(dt):
      item.add_child(mk)
      item.set_meta("marker", mk)
     mk.position = Vector3(0, 0.06 - item.position.y, 0)
-    mk.material_override.albedo_color.a = 0.35 + 0.2 * sin(elapsed * 4.0)
+    mk.material_override.albedo_color.a = 0.35 + 0.2 * sin(elapsed * 4.0) if feel_allowed() else 0.5
+   if feel_allowed():
     # W26 cycle 55: a short light streak above the falling star sells the
     # drop instead of a cube hovering down the sky.
     var tr = item.get_meta("trail") if item.has_meta("trail") else null

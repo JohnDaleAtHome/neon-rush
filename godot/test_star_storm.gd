@@ -55,11 +55,21 @@ func run():
  assert(g.message.text=="THE SKY CLEARS" and g.progress_label.text=="BONUS: CATCH THE STARLIGHT")
  assert(g.entities.is_empty())
  assert("0 stars caught\nBonus only" in g.pause_guardian_summary())
- # Stars spawn during the storm and carry the authored star visual.
+ # Stars spawn during the storm with a steady position cue in reduced motion.
+ g.options.light=false;g.options.motion_system=false;g.options.motion=true
  for t in range(40):g._process(1.0/60)
  var star=first_star(g)
  assert(star != null)
  assert(star.get_node("StarCore") != null and star.get_node("StarPoint") != null and star.get_node("StarTail") != null)
+ var marker = star.get_meta("marker")
+ assert(marker.visible and is_equal_approx(marker.material_override.albedo_color.a, 0.5))
+ assert(not star.has_meta("trail") and is_equal_approx(marker.global_position.y, 0.06))
+ var previous_z: float = marker.global_position.z
+ g._process(1.0/60.0)
+ assert(marker.global_position.z > previous_z and is_equal_approx(marker.material_override.albedo_color.a, 0.5))
+ g.options.light=true;g._process(1.0/60.0)
+ assert(not marker.visible)
+ g.options.light=false
  # Catch: pull a star into the runner's reach; +10 and counted.
  var score_before=int(g.score)
  star.position=Vector3(g.player.position.x,1.0,-0.5)

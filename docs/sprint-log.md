@@ -4104,3 +4104,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: after gold unlocks, Settings explains how the switch tints the Moon Rabbit eyes or the whole Sphere or Diamond. The locked hint, tint behavior and unlock goal are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c877-390x844-before.png) / [after](sprint-shots/c877-390x844-after.png) and [landscape before](sprint-shots/c877-844x390-before.png) / [after](sprint-shots/c877-844x390-after.png). Both show the full two-line explanation next to the gold switch with the Done button visible at the bottom of the scroll.
 - Regression: 6/6 native comfort, controls, runner material, popup focus, Settings footer and Help suites. Last full native 107/107 at 16:23 SGT.
+
+### Cycle 878 (Dec 17) - explain how fewer visual effects interacts with motion (9b4a7d8)
+- What: Settings now explains that the Fewer visual effects switch independently turns off shake and score count-up. Players using Full motion can still suppress those effects. No motion, visual or save behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c878-390x844-before.png) / [after](sprint-shots/c878-390x844-after.png) and [landscape before](sprint-shots/c878-844x390-before.png) / [after](sprint-shots/c878-844x390-after.png). With Full motion and fewer effects selected, the complete guidance fits in three lines below Motion in each layout.
+- Regression: 6/6 native comfort, controls, Settings footer, popup focus, Help and stats in play suites. Last full native 107/107 at 16:23 SGT.

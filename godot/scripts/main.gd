@@ -3278,14 +3278,14 @@ func update_hud():
  if mode == "story":
   # W26 cycle 184: dew only exists on the Meadow - levels 1-5 displayed a
   # dead "Dew 0" cell. Show the run's points there instead.
-  var third := "Dew %d" % dew if level == 0 else "Pts %d" % int(score)
+  var third := "Dew %d" % dew if level == 0 else "Pts %s" % format_result_number(int(score))
   hud.text = "STORY  %d / 6 %s\nHearts %d   Bridge %d / 5\n%s   Time %s" % [level + 1, LEVEL_NAMES[level], hearts, pieces.size(), third, timer]
  elif mode == "mission":
   # W26 cycle 187: the mochi count is done from phase 1 on - a pinned
   # "Mochi 6 / 6" was dead weight through the crossing and the guardian.
   # Show points there instead (mirrors c184's story HUD swap).
   var mission_mid := "Hearts %d  Mochi %d / 6" % [hearts, mission_cores]
-  if mission_phase > 0: mission_mid = "Hearts %d  Pts %d" % [hearts, int(score)]
+  if mission_phase > 0: mission_mid = "Hearts %d  Pts %s" % [hearts, format_result_number(int(score))]
   hud.text = "MISSION  %d / 3\n%s\nTime %s" % [mission_phase + 1, mission_mid, timer]
  else:
   # W26 cycle 113: a first-ever endless run showed "Best 0 - 0m" - an empty

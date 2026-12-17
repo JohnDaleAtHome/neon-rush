@@ -1,5 +1,13 @@
 extends SceneTree
 func _init(): call_deferred("run")
+func assert_pause_back(g):
+ var text_size: int = g.message.get_theme_font_size("font_size")
+ var line_count: int = g.message.get_line_count()
+ var text_height: float = g.message.get_theme_default_font().get_height(text_size) * line_count + g.message.get_theme_constant("line_spacing") * maxi(0, line_count - 1)
+ assert(g.story_back.visible)
+ assert(g.story_back.position.y <= g.message.position.y and g.story_back.get_rect().end.y >= g.message.position.y + text_height + 3.0)
+ assert(g.story_back.get_rect().end.y <= g.panel.position.y - 8.0)
+
 func run():
  var g = load("res://scenes/main.tscn").instantiate()
  root.add_child(g)
@@ -14,11 +22,14 @@ func run():
  g.toggle_pause()
  assert(not g.progress_label.visible and not g.status_label.visible)
  assert(not g.chain_bar.visible and not g.status_back.visible, "live meters and strip backing hide during pause")
+ assert_pause_back(g)
  g.request_discard("menu")
+ assert_pause_back(g)
  assert(g.running and g.paused and g.elapsed == 1 and g.action.text == "KEEP RUN")
  assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nYour Story checkpoint is kept.")
  g.on_action()
  assert(g.running and not g.paused and g.discard_pending == "")
+ assert(not g.story_back.visible)
  assert(g.progress_label.visible and g.status_label.visible)
  g.toggle_pause()
  g.on_fresh_pressed()
@@ -61,13 +72,17 @@ func run():
  assert("Phase 2 / 3 · 1,284 pts" in g.message.text)
  g.on_action()
  assert(not g.paused and g.mission_time == 11.0 and g.score == 1284)
- for gold_case in [["classic", 173.0, 7, "Gold: 77m and 3 treats to go"], ["chase", 272.0, 9, "Gold: 1 treat to go"], ["chill", 249.9, 10, "Gold: 1m to go"], ["rush", 250.0, 10, "Gold goal met!"]]:
+ for gold_case in [["normal", 173.0, 7, "Gold: 77m and 3 treats to go"], ["chase", 272.0, 9, "Gold: 1 treat to go"], ["easy", 249.9, 10, "Gold: 1m to go"], ["hard", 250.0, 10, "Gold goal met!"]]:
   g.mode = gold_case[0]
   g.start_level()
+  g.banner_time = 0.01
+  g._process(0.1)
+  assert(g.message.text.is_empty(), "start banner has cleared before pausing")
   g.distance = gold_case[1]
   g.collected = gold_case[2]
   g.toggle_pause()
   assert(g.message.text.ends_with(gold_case[3]))
+  assert_pause_back(g)
   g.on_action()
   assert(not g.paused and g.distance == gold_case[1] and g.collected == gold_case[2])
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")

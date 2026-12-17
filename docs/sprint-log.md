@@ -4119,3 +4119,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: use nonbreaking spaces between scores and points and between treat counts and treats in the post-run summary. The counters, score breakdown, saves and points are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c880-390x844-before.png) / [after](sprint-shots/c880-390x844-after.png) and [landscape before](sprint-shots/c880-844x390-before.png) / [after](sprint-shots/c880-844x390-after.png). In the deliberately large staged Chase result, 14,320 treats wraps together instead of splitting over two lines in portrait; the same two portrait lines and the single landscape line fit without moving the controls.
 - Regression: 6/6 native game feel, stats in play, pause guard, retry inputs, run totals and stats labels suites. Last full native 107/107 at 17:03 SGT.
+
+### Cycle 881 (Dec 17) - explain where to tap and when swipe still works (9038b19)
+- What: put a note beside Tap to jump in Settings. Tap the open play area to jump; swiping up still works if this switch is off. No input, settings or balance behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c881-390x844-before.png) / [after](sprint-shots/c881-390x844-after.png) and [landscape before](sprint-shots/c881-844x390-before.png) / [after](sprint-shots/c881-844x390-after.png). The two-line note fits directly below the enabled switch with Movement buttons off and without covering either adjacent switch. The later rows remain scrollable.
+- Regression: 6/6 native comfort, control options, Help, popup focus, Settings footer and touch cancellation suites. Last full native 107/107 at 17:03 SGT.

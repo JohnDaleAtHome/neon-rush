@@ -4124,3 +4124,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: put a note beside Tap to jump in Settings. Tap the open play area to jump; swiping up still works if this switch is off. No input, settings or balance behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c881-390x844-before.png) / [after](sprint-shots/c881-390x844-after.png) and [landscape before](sprint-shots/c881-844x390-before.png) / [after](sprint-shots/c881-844x390-after.png). The two-line note fits directly below the enabled switch with Movement buttons off and without covering either adjacent switch. The later rows remain scrollable.
 - Regression: 6/6 native comfort, control options, Help, popup focus, Settings footer and touch cancellation suites. Last full native 107/107 at 17:03 SGT.
+
+### Cycle 882 (Dec 17) - distinguish active and past Daily streaks in stats (0be7de9)
+- What: give the Daily stats streak its own line. Name it Current streak if the last clear was today or yesterday, and Streak at last clear if it was earlier. No changes to streak rules, storage, gameplay or mode picker.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c882-390x844-before.png) / [after](sprint-shots/c882-390x844-after.png) and [landscape before](sprint-shots/c882-844x390-before.png) / [after](sprint-shots/c882-844x390-after.png). With the last clear three days ago, both show the four-day streak as historical in its own line, with the clear date and exports still readable.
+- Regression: 6/6 native stats labels, Daily ritual, browser save, popup focus, stats in play and Stats CSV suites. Added label assertions for today, yesterday, a lapsed streak and a single clear. Last full native 107/107 at 17:03 SGT.

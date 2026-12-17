@@ -130,8 +130,10 @@ func run():
  g.hearts = 1
  g.score = 1284
  g.toggle_pause()
- assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nGuardian wakes in 7s · Hearts 1 · 1,284 pts\nSlide under arches. Jump low blocks."))
+ assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nGuardian wakes in 7s\nHearts 1 · 1,284 pts · Elapsed 1m 07s\nSlide under arches. Jump low blocks."))
  assert_pause_back(g)
+ g._process(2)
+ assert(g.mission_time == 11.0 and g.elapsed == 67.9)
  g.on_action()
  assert(not g.paused and g.mission_time == 11.0 and g.score == 1284)
  for gold_case in [["normal", 173.0, 7, "Gold: 77m and 3 treats to go"], ["chase", 272.0, 9, "Gold: 1 treat to go"], ["easy", 249.9, 10, "Gold: 1m to go"], ["hard", 250.0, 10, "Gold goal met!"]]:

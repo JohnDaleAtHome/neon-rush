@@ -774,7 +774,9 @@ func pause_shadow_advice() -> String:
 
 func pause_guardian_summary() -> String:
  if finale:
-  return "Guardian calmed. Enjoy the starlight!\n%d %s caught\nBonus only. Missing stars is safe." % [finale_stars, "star" if finale_stars == 1 else "stars"]
+  var tally := "%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
+  if finale_stars > 0: tally += " · +%s bonus pts" % format_result_number(starlight_points())
+  return "Guardian calmed. Enjoy the starlight!\n%s\nBonus only. Missing stars is safe." % tally
  var shield_text := "Shield closed: wait"
  var bolt_warning: bool = guardian_aim_event == "warning"
  var bolt_lane: int = guardian_aim.target_lane if bolt_warning else approaching_guardian_bolt_lane()
@@ -4121,8 +4123,11 @@ func import_legacy_totals(data: Dictionary):
   if (n is float or n is int) and n >= 0 and n < 1e14: totals[pair[1]] = int(n)
  totals_scope = "Legacy totals + new engine attempts"
 
+func starlight_points() -> int:
+ return finale_stars * 10
+
 func score_breakdown_parts() -> Array:
- var starlight: int = finale_stars * 10
+ var starlight := starlight_points()
  var travel = maxi(0,int(score)-collected*50-chain_bonus-jump_bonus-risk_bonus-starlight)
  return [travel, collected * 50, chain_bonus, jump_bonus, risk_bonus, starlight]
 

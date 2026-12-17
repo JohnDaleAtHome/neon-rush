@@ -54,6 +54,7 @@ func run():
  assert(g.guardian_aim_event=="none" and g.eclipse_ring_event=="none")
  assert(g.message.text=="THE SKY CLEARS" and "CATCH THE STARLIGHT" in g.progress_label.text)
  assert(g.entities.is_empty())
+ assert("0 stars caught\nBonus only" in g.pause_guardian_summary())
  # Stars spawn during the storm and carry the authored star visual.
  for t in range(40):g._process(1.0/60)
  var star=first_star(g)
@@ -65,7 +66,7 @@ func run():
  g._process(1.0/60)
  assert(g.finale_stars==1 and g.score>=score_before+10 and g.score<=score_before+12)
  assert(g.pickup_feedback=="+10 STARLIGHT")
- assert(g.pause_guardian_summary() == "Guardian calmed. Enjoy the starlight!\n1 star caught\nBonus only. Missing stars is safe.")
+ assert(g.pause_guardian_summary() == "Guardian calmed. Enjoy the starlight!\n1 star caught · +10 bonus pts\nBonus only. Missing stars is safe.")
  # Miss: a star in another lane lands and vanishes without contact.
  var hearts_before=g.hearts
  var missed=null

@@ -4004,3 +4004,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Larger touch buttons replaces Large controls in Settings. It describes what the switch enlarges rather than suggesting it changes all controls or the HUD. Button sizing and saved values are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c857-390x844-before.png) / [after](sprint-shots/c857-390x844-after.png) and [landscape before](sprint-shots/c857-844x390-before.png) / [after](sprint-shots/c857-844x390-after.png). The label stays on one line, clear of the switch, in both sizes.
 - Regression: 5/5 focused native suites (Settings footer, comfort and control options, HUD telemetry and UI layout). Last full 107/107 at 12:42 SGT.
+
+### Cycle 858 (Dec 17) - name the smaller run stats text setting directly (79a5c93)
+- What: Replaces Compact HUD with Smaller run stats text. The switch changes the main in-run stats text size rather than hiding stats or shrinking the controls. Font sizing rules and saved values are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c858-390x844-before.png) / [after](sprint-shots/c858-390x844-after.png) and [landscape before](sprint-shots/c858-844x390-before.png) / [after](sprint-shots/c858-844x390-after.png). The whole label is readable on one line beside its switch in both layouts.
+- Regression: 5/5 focused native suites (Settings footer, comfort options, HUD telemetry, in-play stats and legacy migration). Last full 107/107 at 12:42 SGT.

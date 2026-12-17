@@ -912,6 +912,7 @@ func request_discard(destination: String):
  if discard_pending != destination:
   discard_pending = destination
   action.text = "KEEP RUN"
+  pause_button.text = action.text
   fresh_button.text = "DISCARD & RESTART?" if destination == "restart" else "RESTART RUN"
   menu_button.text = "DISCARD & EXIT TO MENU?" if destination == "menu" else "DISCARD RUN / MAIN MENU"
   var prompt := "Return to the main menu?"
@@ -5581,7 +5582,8 @@ func adapt_layout():
   story_back.size = Vector2(message.size.x + 8.0, minf(text_height + spacing + 8.0, panel.position.y - story_back.position.y - 8.0))
   story_back.show()
  if is_instance_valid(opening_card): opening_card.arrange(self)
- pause_button.position.x = size.x-104
+ pause_button.size.x = maxf(92.0, pause_button.get_combined_minimum_size().x)
+ pause_button.position.x = size.x - pause_button.size.x - 12.0
  status_label.position.x = (size.x-350)/2
  progress_label.position.x = (size.x-350)/2
  var fire_only = not options.buttons and guardian_combat()

@@ -4902,6 +4902,11 @@ func open_settings():
    banner_note.text = "Only affects the opening tip. Mid-run notices still show."
    banner_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(banner_note)
+  if key == "cbsafe":
+   var palette_note = Label.new()
+   palette_note.text = "Look for JUMP, SLIDE and DODGE on hazards in either palette."
+   palette_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(palette_note)
  var motion_choice = OptionButton.new()
  for label in ["Motion: system preference","Motion: full","Motion: reduced"]: motion_choice.add_item(label)
  motion_choice.selected = 0 if options.motion_system else 2 if options.motion else 1

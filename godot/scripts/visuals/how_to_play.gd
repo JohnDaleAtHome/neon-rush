@@ -7,7 +7,7 @@ const SECTIONS = [
  ["MODES AND GOALS", "CHILL, CLASSIC and RUSH are endless score runs: CHILL gentle, CLASSIC standard, RUSH fast. Reach 250m and 10 treats in one run to earn gold accents. Catch three treats to trigger a magnet. Keep each gap between catches under 4 seconds. A shield pickup blocks one hit.\nCHASE adds the shadow: it closes in over time, treats push it back, hits pull it closer.\nMISSION: gather six mochi (jump low blocks), survive the frost moon (slide under arches, jump low blocks), then face the guardian. Notices mark both halfway points.\nDAILY is one short seeded route, the same layout all day. Reach 300m to clear the ritual and grow a day streak. A notice marks the halfway point."],
  ["READ THE TRACK", "JUMP marks a low obstacle. SLIDE marks an arch. Dodge tall obstacles by changing lanes. A hit notice names what hit you.\nIn the Shadow Comet, collect light and avoid hits to keep the shadow back.
 In Chase and the Shadow Comet, the star bridge cracks, then drops away - jump the gap.
-At the Guardian, line up with its lane and fire when the shield opens. After two hits in one opening, wait for the next green shield. Its aimed bolt targets your lane: change lanes or jump clear. Its eclipse ring covers every lane: wait for it, then jump as it reaches you. When the Guardian falls, catch the starlight."],
+At the Guardian, line up with its lane and fire when the shield opens. After two hits in one opening, wait for the next opening. Its aimed bolt targets your lane: change lanes or jump clear. Its eclipse ring covers every lane: wait for it, then jump as it reaches you. When the Guardian falls, catch the starlight."],
 ]
 static func open(game):
  var list = game.popup_frame("HOW TO PLAY")

@@ -52,8 +52,8 @@ func run():
   for tick in range(18): g._process(1.0/60)
  assert(g.boss_hp == 1)
  assert(g.boss_hits == 2)
- assert("wait for green" in g.guardian_feedback)
- assert(g.progress_label.text == "WAIT FOR GREEN - 1 HIT LEFT")
+ assert("wait for next opening" in g.guardian_feedback)
+ assert(g.progress_label.text == "WAIT FOR OPENING - 1 HIT LEFT")
  g.boss_clock = 4.79
  g._process(0.02)
  assert(not g.last_open)

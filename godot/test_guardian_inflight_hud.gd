@@ -8,10 +8,10 @@ func run():
  g.lane=2
  for t in range(38):g._process(1.0/60)
  assert(g.guardian_aim_event=="warning" and g.guardian_aim.target_lane==1)
- assert(g.message.text=="SHIELD CLOSED - WAIT FOR GREEN" and g.progress_label.text=="BOLT AIM: CENTER - STAY CLEAR")
+ assert(g.message.text=="SHIELD CLOSED - WAIT" and g.progress_label.text=="BOLT AIM: CENTER - STAY CLEAR")
  for t in range(52):g._process(1.0/60)
  assert(not g.last_open and g.guardian_aim_event=="released" and g.approaching_guardian_bolt_lane()==1)
- assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD CLOSED - WAIT FOR GREEN")
+ assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD CLOSED - WAIT")
  g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - MOVE OR JUMP")
  g.lane=2
  for t in range(54):g._process(1.0/60)
@@ -20,7 +20,7 @@ func run():
  assert(g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
  g.guardian_feedback="HIT! Guardian 2 / 3";g.guardian_feedback_time=.9;g.boss_hits=2;g.boss_hp=1;g.update_hud()
  assert(g.status_label.text==g.guardian_feedback)
- assert(g.progress_label.text=="WAIT FOR GREEN - 1 HIT LEFT")
+ assert(g.progress_label.text=="WAIT FOR OPENING - 1 HIT LEFT")
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR")
  g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - MOVE OR JUMP")
  g.lane=2
@@ -32,9 +32,9 @@ func run():
  g.mode="mission";g.mission_phase=2;g.last_open=true;g.message.text="MISSION UNCHANGED";g.update_hud()
  assert(g.message.text=="MISSION UNCHANGED")
  g.boss_hits=2;g.boss_hp=2;g.update_hud()
- assert(g.progress_label.text=="WAIT FOR GREEN - 2 HITS LEFT")
+ assert(g.progress_label.text=="WAIT FOR OPENING - 2 HITS LEFT")
  g.boss_hp=1;g.update_hud()
- assert(g.progress_label.text=="WAIT FOR GREEN - 1 HIT LEFT")
+ assert(g.progress_label.text=="WAIT FOR OPENING - 1 HIT LEFT")
  g.boss_hits=0;g.update_hud()
  assert(g.progress_label.text=="FINAL HIT - ALIGN AND FIRE")
  g.mode="story";g.level=5

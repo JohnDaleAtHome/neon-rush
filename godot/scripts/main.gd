@@ -770,9 +770,9 @@ func pause_shadow_text() -> String:
 func pause_guardian_summary() -> String:
  if finale:
   return "Catch the starlight: %d" % finale_stars
- var shield_text := "Shield closed: wait for green"
+ var shield_text := "Shield closed: wait"
  if last_open:
-  shield_text = "Wait for the next green window" if boss_hits >= 2 else "Shield open: align and fire"
+  shield_text = "Wait for the next opening" if boss_hits >= 2 else "Shield open: align and fire"
  return "Guardian %d / %d - Hearts %d\n%s" % [boss_hp, guardian_max_hp(), hearts, shield_text]
 
 func pause_run_totals() -> String:
@@ -2654,7 +2654,7 @@ func _process(dt):
       sound("whoosh", 0.58, -23.0) # A quiet fly-by when the shot misses the open shield.
      # Do not compete with live attack warnings with feedback from a late shot.
      if eclipse_ring_event != "telegraph" and guardian_aim_event != "warning":
-      guardian_feedback = "Shield closed - wait for green" if not last_open else "Two hits landed - wait for green" if boss_hits >= 2 else "Missed - align with guardian"
+      guardian_feedback = "Shield closed - wait" if not last_open else "Two hits landed - wait for next opening" if boss_hits >= 2 else "Missed - align with guardian"
       guardian_feedback_time = 0.9
     entities.erase(item); item.queue_free()
    continue
@@ -3251,7 +3251,7 @@ func guardian_bolt_approaching() -> bool:
 
 func guardian_shield_cue() -> String:
  if not last_open: return "SHIELD CLOSED - ALIGN AND WAIT"
- if boss_hits >= 2: return "WAIT FOR GREEN - %d HIT%s LEFT" % [boss_hp, "" if boss_hp == 1 else "S"]
+ if boss_hits >= 2: return "WAIT FOR OPENING - %d HIT%s LEFT" % [boss_hp, "" if boss_hp == 1 else "S"]
  if boss_hp == 1: return "FINAL HIT - ALIGN AND FIRE"
  return "SHIELD OPEN - ALIGN AND FIRE"
 
@@ -3453,7 +3453,7 @@ func update_hud():
   elif guardian_aim_event=="warning":
    var in_aim_lane: bool = lane == guardian_aim.target_lane
    var aim_cue := "BOLT AIM: %s - %s" % [["LEFT","CENTER","RIGHT"][guardian_aim.target_lane], guardian_bolt_dodge_hint(guardian_aim.target_lane)]
-   message.text = aim_cue if in_aim_lane else "SHIELD CLOSED - WAIT FOR GREEN"
+   message.text = aim_cue if in_aim_lane else "SHIELD CLOSED - WAIT"
    progress_label.text = "SHIELD CLOSED" if in_aim_lane else aim_cue
   elif eclipse_ring_event=="telegraph":
    message.text="RING COVERS ALL LANES"
@@ -3465,7 +3465,7 @@ func update_hud():
    var bolt_lane := approaching_guardian_bolt_lane()
    message.text = ""
    if bolt_lane >= 0:
-    if not last_open: progress_label.text = "SHIELD CLOSED - WAIT FOR GREEN"
+    if not last_open: progress_label.text = "SHIELD CLOSED - WAIT"
     elif boss_hits < 2 and bolt_lane == boss_lane: progress_label.text = "SHIELD OPEN - LET BOLT PASS"
     var bolt_action := guardian_bolt_dodge_hint(bolt_lane)
     message.text = "BOLT IN %s - %s" % [["LEFT", "CENTER", "RIGHT"][bolt_lane], bolt_action]

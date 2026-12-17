@@ -4878,10 +4878,11 @@ func open_settings():
   button.custom_minimum_size.y = 42
   button.toggled.connect(func(on): options[key] = on; save_options(); apply_options())
   list.add_child(button)
- var fire_note = Label.new()
- fire_note.text = "FIRE stays visible during Guardian fights."
- fire_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
- list.add_child(fire_note)
+  if key == "buttons":
+   var fire_note = Label.new()
+   fire_note.text = "Guardian fights still show FIRE if movement buttons are off."
+   fire_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(fire_note)
  var motion_choice = OptionButton.new()
  for label in ["Motion: system preference","Motion: full","Motion: reduced"]: motion_choice.add_item(label)
  motion_choice.selected = 0 if options.motion_system else 2 if options.motion else 1

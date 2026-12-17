@@ -4109,3 +4109,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Settings now explains that the Fewer visual effects switch independently turns off shake and score count-up. Players using Full motion can still suppress those effects. No motion, visual or save behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c878-390x844-before.png) / [after](sprint-shots/c878-390x844-after.png) and [landscape before](sprint-shots/c878-844x390-before.png) / [after](sprint-shots/c878-844x390-after.png). With Full motion and fewer effects selected, the complete guidance fits in three lines below Motion in each layout.
 - Regression: 6/6 native comfort, controls, Settings footer, popup focus, Help and stats in play suites. Last full native 107/107 at 16:23 SGT.
+
+### Cycle 879 (Dec 17) - keep a swipe with the finger that started it (0ed5898)
+- What: a secondary touch no longer steals the active gesture, moves the runner, cancels the first finger's swipe or fires a tap-to-jump by lifting. Releasing the owner while paused clears the touch without jumping. Swipe distances and game balance are unchanged.
+- Verdict: improved. Probe godot/tools/w26_c879_touch_ownership_probe.gd drove the same synthetic input sequence before and after. Secondary drag left lane 1 unchanged (was lane 0); the owner's rightward swipe reached lane 2 (was lost at lane 0); a secondary release no longer injected jump velocity (0 vs 9). The owner's ordinary tap still launched at velocity 9. This is a native input probe, not a device playtest.
+- Regression: full native 107/107 at 17:03 SGT (20/20, 26/26, 31/31, 30/30; exact inventory). Touch cancellation test now checks secondary drag, cancel, release and owner release while paused.

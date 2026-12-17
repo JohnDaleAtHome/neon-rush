@@ -79,6 +79,17 @@ func run():
  assert(g.pickup_feedback=="+10 STARLIGHT")
  assert(g.progress_label.text=="1 STAR CAUGHT · +10 PTS")
  assert(g.pause_guardian_summary() == "Guardian calmed. Enjoy the starlight!\n1 star caught · +10 bonus pts\nBonus only. Missing stars is safe.")
+ # Two on one frame are a double catch, separate from the running tally.
+ var pair: Array = []
+ for t in range(90):
+  g._process(1.0/60)
+  pair = g.entities.filter(func(item):return item.get_meta("kind")=="star")
+  if pair.size() >= 2: break
+ assert(pair.size() >= 2 and g.finale_stars == 1)
+ for item in pair.slice(0, 2): item.position=Vector3(g.player.position.x,1.0,-0.5)
+ g._process(1.0/60)
+ assert(g.pickup_feedback == "DOUBLE CATCH! +20" and g.finale_stars == 3)
+ assert(g.progress_label.text == "3 STARS CAUGHT · +30 PTS")
  # Miss: a star in another lane lands and vanishes without contact.
  var hearts_before=g.hearts
  var missed=null

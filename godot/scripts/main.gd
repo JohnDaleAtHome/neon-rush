@@ -2815,7 +2815,11 @@ func _process(dt):
   if kind == "star" and absf(item.position.z) < 1.4 and absf(item.position.x - player.position.x) < 1.3 and item.position.y < 2.0:
    score += 10
    finale_stars += 1
-   pickup_feedback = "+%d STARLIGHT" % [10 * (stars_this_frame + 1)]
+   var batch := stars_this_frame + 1
+   if batch == 1: pickup_feedback = "+10 STARLIGHT"
+   elif batch == 2: pickup_feedback = "DOUBLE CATCH! +20"
+   elif batch == 3: pickup_feedback = "TRIPLE CATCH! +30"
+   else: pickup_feedback = "%d STARS AT ONCE! +%d" % [batch, batch * 10]
    if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.5, 0), "+10", Color("ffb347"))
    pickup_feedback_time = 0.9
    # The finale pickups play a repeating four-note climb.

@@ -6,7 +6,7 @@ func run():
  assert(help.SECTIONS.size()==5)
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
- for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Swipe left / right","FIRE stays visible","RUSH fast","250m and 10 treats","day streak","not bridge pieces","current level again","not a restorable journey save","two hits","aimed bolt targets your lane","eclipse ring covers every lane"]:assert(required in text)
+ for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","RUSH fast","250m and 10 treats","day streak","not bridge pieces","current level again","not a restorable journey save","two hits","aimed bolt targets your lane","eclipse ring covers every lane"]:assert(required in text)
  for paused in [false,true]:
   if paused:g.start_level();g.toggle_pause()
   var state=[g.level,g.pieces.duplicate(),g.options.duplicate(true),g.stats.duplicate(true),g.elapsed,g.running,g.paused]
@@ -38,6 +38,12 @@ func run():
   g._unhandled_key_input(escape);await process_frame;await process_frame
   assert(g.popup_stack.is_empty() and g.overlay_root.get_child_count()==before and g.options_button.has_focus())
   assert([g.level,g.pieces,g.options,g.stats,g.elapsed,g.running,g.paused]==state)
+ g.toggle_pause()
+ assert(g.running and not g.paused)
+ g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+ assert(g.running and g.paused)
+ g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+ assert(g.running and g.paused)
  g.queue_free();await process_frame
  print("PASS read-only control/save guidance, Settings path, nested menu/pause focus, resize, close/reopen and no state changes")
  quit()

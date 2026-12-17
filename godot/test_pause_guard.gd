@@ -16,6 +16,7 @@ func run():
  assert(not g.chain_bar.visible and not g.status_back.visible, "live meters and strip backing hide during pause")
  g.request_discard("menu")
  assert(g.running and g.paused and g.elapsed == 1 and g.action.text == "KEEP RUN")
+ assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nYour Story checkpoint is kept.")
  g.on_action()
  assert(g.running and not g.paused and g.discard_pending == "")
  assert(g.progress_label.visible and g.status_label.visible)
@@ -32,6 +33,7 @@ func run():
  g.request_discard("menu")
  assert(not g.running and not g.paused and g.fresh_button.text == "NEW JOURNEY")
  assert(g.stats.story.runs == before+2)
+ assert(g.level == 2 and g.pieces == g.PIECES.slice(0,2))
  g.mode = "daily"
  g.start_level()
  g._process(1)

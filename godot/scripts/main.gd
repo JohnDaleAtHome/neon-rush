@@ -883,6 +883,7 @@ func request_discard(destination: String):
    prompt = "Restart this level from its checkpoint?" if mode == "story" else "Restart from the beginning?"
    if mode == "daily": prompt = "Restart the Daily run?\nThe course stays the same all day."
   message.text = prompt + "\nYour current attempt will end."
+  if destination == "menu" and mode == "story": message.text += "\nYour Story checkpoint is kept."
   adapt_layout()
   return
  if destination == "restart":

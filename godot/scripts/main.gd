@@ -772,6 +772,10 @@ func pause_shadow_text() -> String:
 func pause_shadow_advice() -> String:
  return "\nCollect treats to push it back." if shadow_gap < 6.0 else ""
 
+func live_starlight_cue() -> String:
+ if finale_stars == 0: return "BONUS: CATCH THE STARLIGHT"
+ return "%d %s CAUGHT · +%s PTS" % [finale_stars, "STAR" if finale_stars == 1 else "STARS", format_result_number(starlight_points())]
+
 func pause_guardian_summary() -> String:
  if finale:
   var tally := "%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
@@ -3522,7 +3526,7 @@ func update_hud():
   # mirrors the phase-2 trigger above; display only, not a tuning change.
   progress_label.text = "GATHER MOCHI: %d / 6" % mission_cores if mission_phase == 0 else "THE GUARDIAN WAKES IN %ds" % mission_wake_seconds()
  elif mode == "mission" and running and mission_phase == 2:
-  progress_label.text = "CATCH THE STARLIGHT: %d" % finale_stars if finale else "ALL LANES - JUMP AS IT NEARS" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else guardian_shield_cue()
+  progress_label.text = live_starlight_cue() if finale else "ALL LANES - JUMP AS IT NEARS" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else guardian_shield_cue()
  elif running and mode == "daily":
   progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
  elif running and mode in ["easy","normal","hard","chase"]:
@@ -3539,7 +3543,7 @@ func update_hud():
  if ((mode=="story" and level==5) or finale) and running and not paused:
   if finale:
    message.text="THE SKY CLEARS"
-   progress_label.text="CATCH THE STARLIGHT: %d" % finale_stars
+   progress_label.text=live_starlight_cue()
   elif guardian_aim_event=="warning":
    var in_aim_lane: bool = lane == guardian_aim.target_lane
    var aim_cue := "BOLT AIM: %s - %s" % [["LEFT","CENTER","RIGHT"][guardian_aim.target_lane], guardian_bolt_dodge_hint(guardian_aim.target_lane)]

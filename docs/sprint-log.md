@@ -4160,3 +4160,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: add a note beside Run-start hints to distinguish the opening tip from mid-run notices that still appear. Banner timing and settings behavior are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c888-390x844-before.png) / [after](sprint-shots/c888-390x844-after.png) and [landscape before](sprint-shots/c888-844x390-before.png) / [after](sprint-shots/c888-844x390-after.png). In both layouts the whole two-line note fits directly under the switch; it does not overlap the palette switch, and the remaining rows stay scrollable.
 - Regression: 6/6 native comfort options, control options, Help, popup focus, Settings footer and Daily ritual suites. Last full native 107/107 at 17:54 SGT.
+
+### Cycle 889 (Dec 17) - point players to hazard action words in either palette (ff7f7b7)
+- What: the Settings note beneath the colorblind-friendly hazard palette tells players to look for JUMP, SLIDE and DODGE on hazards in either palette. Actual colors, cue words and gameplay are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c889-390x844-before.png) / [after](sprint-shots/c889-390x844-after.png) and [landscape before](sprint-shots/c889-844x390-before.png) / [after](sprint-shots/c889-844x390-after.png). The new instruction is fully visible just below its switch in both layouts. The following Motion selector stays readable and the list scrolls as before.
+- Regression: full native 107/107 at 18:44 SGT (20/20, 26/26, 31/31, 30/30; exact suite inventory), including comfort options and hazard cues.

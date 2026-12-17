@@ -4054,3 +4054,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a note under the Motion dropdown names two concrete effects it disables: camera shake and the results score count-up. These both already use the reduced-motion gate; settings and effects are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c867-390x844-before.png) / [after](sprint-shots/c867-390x844-after.png) and [landscape before](sprint-shots/c867-844x390-before.png) / [after](sprint-shots/c867-844x390-after.png). The note fits below the dropdown in two lines with no horizontal overflow; touch settings are still next in the scroll order.
 - Regression: 6/6 targeted native motion, comfort, Settings footer, popup focus, stats and Help suites. Last full native 107/107 at 14:44 SGT.
+
+### Cycle 868 (Dec 17) - name lane swipe settings by gesture length (890ad8f)
+- What: label the lane change choices as short, standard and long swipes instead of sensitive, standard and deliberate. Only the labels change; the swipe distances and option order stay the same.
+- Verdict: improved. Inspected the open dropdown in [portrait before](sprint-shots/c868-390x844-before.png) / [after](sprint-shots/c868-390x844-after.png) and [landscape before](sprint-shots/c868-844x390-before.png) / [after](sprint-shots/c868-844x390-after.png). All choices and the selected marker remain visible. The alternatives now say how the player's gesture differs from standard.
+- Regression: 6/6 targeted native touch cancellation, comfort, Settings footer, popup focus, Help and retry input suites. Last full native 107/107 at 14:44 SGT.

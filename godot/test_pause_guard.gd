@@ -65,7 +65,7 @@ func run():
  g.shadow_gap = 4.2
  g.hearts = 1
  g.toggle_pause()
- assert(g.message.text.ends_with("Path to Eclipse Key: 50%\nShadow 4.2m (too close!)  /  Hearts 1"), g.message.text)
+ assert(g.message.text.ends_with("Path to Eclipse Key: 50%\nShadow 4.2m (too close!)  /  Hearts 1\nCollect treats to push it back."), g.message.text)
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2) and g.hearts == 1)
@@ -136,5 +136,14 @@ func run():
   assert_pause_back(g)
   g.on_action()
   assert(not g.paused and g.distance == gold_case[1] and g.collected == gold_case[2] and g.shield == (g.mode == "hard"))
+ g.mode = "chase"
+ g.start_level()
+ for gap in [5.99, 6.0]:
+  g.shadow_gap = gap
+  g.toggle_pause()
+  assert(g.message.text.ends_with("Collect treats to push it back.") == (gap < 6.0))
+  assert_pause_back(g)
+  g.on_action()
+  assert(g.shadow_gap == gap)
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

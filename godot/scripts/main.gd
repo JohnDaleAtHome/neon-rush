@@ -768,6 +768,9 @@ func display_shadow_gap() -> float:
 func pause_shadow_text() -> String:
  return "Shadow %.1fm%s" % [display_shadow_gap(), " (too close!)" if shadow_gap < 6.0 else " behind"]
 
+func pause_shadow_advice() -> String:
+ return "\nCollect treats to push it back." if shadow_gap < 6.0 else ""
+
 func pause_guardian_summary() -> String:
  if finale:
   return "Guardian calmed. Enjoy the starlight!\n%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
@@ -842,6 +845,7 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n%s: %d%%\nNext: %s%s" % [crossing, mini(100, int(unlock_time / 5 * 100)), LEVEL_NAMES[level + 1], hearts_note]
   elif mode == "story" and level == 4:
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), pause_shadow_text(), hearts]
+   message.text += pause_shadow_advice()
   elif mode == "story" and level == 5:
    message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
   elif mode == "story":
@@ -861,6 +865,7 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%d pts - %d treats" % [ritual, pause_shield_status(), int(score), collected]
   elif mode == "chase":
    message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), pause_gold_goal()]
+   message.text += pause_shadow_advice()
   else:
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\n%s" % [display_mode(mode), pause_shield_status(), pause_run_totals(), pause_gold_goal()]
  else:

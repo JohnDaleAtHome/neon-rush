@@ -3994,3 +3994,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Settings now says Show moons and sky stars, rather than Show moons. The setting already controls the decorative starfield where available as well as the moons, and does not affect collectible stars. Sky behavior and saved setting values are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c855-390x844-before.png) / [after](sprint-shots/c855-390x844-after.png) and [landscape before](sprint-shots/c855-844x390-before.png) / [after](sprint-shots/c855-844x390-after.png). The whole label fits on one line, with the switch and surrounding rows in place in both orientations.
 - Regression: 5/5 focused native suites (Settings footer, comfort options, legacy migration, scene art and moon names). Last full 107/107 at 12:42 SGT.
+
+### Cycle 856 (Dec 17) - name the touch button placement choices in Settings (75c70fd)
+- What: The centered, left and right choices now say Touch buttons instead of Controls. Players can tell the selector places the on-screen button row rather than changing key bindings or swipe directions. Button placement behavior and saved values are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c856-390x844-before.png) / [after](sprint-shots/c856-390x844-after.png) and [landscape before](sprint-shots/c856-844x390-before.png) / [after](sprint-shots/c856-844x390-after.png). The selected value and all three options fit fully in both layouts.
+- Regression: 5/5 focused native suites (Settings footer, comfort options, control options, Guardian gesture handling and Help). Last full 107/107 at 12:42 SGT.

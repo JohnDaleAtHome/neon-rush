@@ -5026,6 +5026,10 @@ func open_stats():
   records.text += mode_records_text(key, stats.get(key,{})) + "\n\n"
  records.add_theme_font_size_override("font_size",15)
  list.add_child(records)
+ var export_note = Label.new()
+ export_note.text = "JSON: Recent runs, records and totals.\nCSV: Recent runs for a spreadsheet."
+ export_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ list.add_child(export_note)
  var exports = HBoxContainer.new()
  # W26 cycle 110: the export buttons fired silently - name what was saved,
  # or that it failed (the non-web file write can).

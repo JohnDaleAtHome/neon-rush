@@ -3924,3 +3924,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: on a 500px logical play area the fixed 250px top cutoff rejected a tap at the center of the track. The compact tap region now starts proportionally higher, while keeping the bottom control reserve and excluding visible captions. Portrait bounds, jump strength, tap preference and gesture rules are unchanged.
 - Verdict: improved. Targeted probe godot/tools/w26_c841_compact_tap_probe.gd dispatched real input event objects through the game input handler. At the compact center the baseline left jump velocity at 0; the revised code sets 9. Revised probe 14/14, including unchanged portrait taps, ignored HUD and bottom-area touches, caption exclusion, canceled taps, and tap setting off. Automated native check, not a physical phone playtest.
 - Regression: full native 107/107 (20+26+31+30) at 10:43 SGT.
+
+### Cycle 842 (Dec 17) - name the lane swipe setting precisely (24e5f5e)
+- What: the Swipe setting sounded like it governed every direction, but it only changes the horizontal detection threshold for lane changes. All three choices now say Lane swipe. Input thresholds and saved preferences are unchanged.
+- Verdict: improved. Inspected the open selector in [portrait before](sprint-shots/c842-390x844-before.png) / [after](sprint-shots/c842-390x844-after.png) and [landscape before](sprint-shots/c842-844x390-before.png) / [after](sprint-shots/c842-844x390-after.png). Each choice and the selected value fit, and the popup stays in view.
+- Regression: 4/4 focused native suites (control and comfort options, touch cancellation, How to Play). Last full native 107/107 at 10:43 SGT.

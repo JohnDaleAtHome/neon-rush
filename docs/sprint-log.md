@@ -4150,3 +4150,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Inspected [portrait before](sprint-shots/c886-390x844-before.png) / [after](sprint-shots/c886-390x844-after.png) and [landscape before](sprint-shots/c886-844x390-before.png) / [after](sprint-shots/c886-844x390-after.png). The checkpoint note fits inside the dark backing in both layouts. Keep Run and Discard & Exit to Menu remain fully visible in the same positions.
 - Regression: 6/6 native pause guard, endless discard, popup focus, retry inputs, browser save and Stats in Play suites. Pause guard checks both the Story-specific copy and that leaving the run keeps the level and bridge pieces. Last full native 107/107 at 17:54 SGT.
 - Pace: Dec 17 reached 100 validated improvements at 18:10 SGT. Evidence-only commits are excluded. Cadence continues.
+
+### Cycle 887 (Dec 17) - explain that swipes still work with movement buttons off (ab5e473)
+- What: the Settings note under Movement buttons now tells players that swipes still work with buttons off, while keeping the detail that FIRE stays in guardian fights. The controls and switch behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c887-390x844-before.png) / [after](sprint-shots/c887-390x844-after.png) and [landscape before](sprint-shots/c887-844x390-before.png) / [after](sprint-shots/c887-844x390-after.png). With movement buttons off, the complete note stays on two lines in both layouts, and nearby controls do not move or clip.
+- Regression: 6/6 native comfort options, control options, Help, popup focus, Settings footer and touch cancellation suites. Last full native 107/107 at 17:54 SGT.

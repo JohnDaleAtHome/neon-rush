@@ -24,6 +24,7 @@ func run():
    g.toggle_pause();g._process(2)
    check("Calm-water crossing:" in g.message.text and "Next: Shadow Comet · Hearts 3" in g.message.text,"pause names the active crossing, destination and hearts")
    check("Path to Tide Pearl" not in g.message.text,"pause does not show the finished chapter objective")
+   check(g.message.text.ends_with("Jump waves. Slide under arches."),"pause explains both playable crossing hazards")
    g.input_action(-1)
    check(g.entities[0].position.z==z and g.unlock_time==t and g.elapsed==elapsed and g.lane==1,"paused exit freezes input time hazards")
    root.size=Vector2i(844,390);await process_frame
@@ -39,6 +40,9 @@ func run():
  g._process(3);check(g.totals.runs==runs+1,"no duplicate death")
  g.load_checkpoint();check(g.level==3 and g.pieces.size()==3,"reload before completion retains sea")
  g.on_action();check(g.gate==null and g.running and not g.unlock and g.level==3 and g.hearts==3,"retry sea not exit")
+ # A scripted crossing has no hazard instructions.
+ g.mode="story";g.level=0;g.pieces=[];g.start_level();g.begin_unlock();g.toggle_pause()
+ check("Bridge crossing:" in g.message.text and "Jump waves" not in g.message.text,"scripted crossing stays hands-off")
  # Same ordinary jump and slide controls/thresholds. No bonus farm.
  sea();g.input_action(-1);step(2.2);g.input_action(0);step(0.6)
  check(g.hearts==3 and g.jump_bonus==0 and g.risk_bonus==0,"jump wave without exit bonus")

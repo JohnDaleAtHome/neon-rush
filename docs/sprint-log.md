@@ -3858,3 +3858,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The sentence wraps cleanly in the STORY AND SAVES section at 390x844 and 844x390; panel scroll unchanged at 999px. Capture: `godot/tools/w26_c829_help_story_capture.gd` (help panel scrolled to the Story section).
 - Evidence: [portrait before](sprint-shots/c829-390x844-before.png), [portrait after](sprint-shots/c829-390x844-after.png), [landscape before](sprint-shots/c829-844x390-before.png), [landscape after](sprint-shots/c829-844x390-after.png). Inspected the composite of all four.
 - Validation: 5/5 focused native suites (how-to-play, moon names, stats in play, systems, story voice). Full native 107/107 at 08:09 SGT (four batches, 20+26+31+30); next due by 09:09.
+
+### Cycle 830 (Dec 17) - open the Palace chapter with its corrected lights line (307aa7f)
+- What: the Story chapter 5 opening banner overwrote LEVEL_HINTS[5] with the Eclipse Key tutorial, so the palace line ("Five lights open the palace. FIRE when the shield falls.") was dead text, and its count predated the guardian's 3 HP. The banner now leads with the corrected "Three lights open the palace." ahead of the unchanged tutorial lines, matching the live Guardian 3 / 3 HUD.
+- Verdict: improved. The three-line banner wraps cleanly at 390x844 and 844x390 in the capture; the shield cue stays legible under it. Capture: `godot/tools/w26_c830_hint_capture.gd` (story level 5 opening).
+- Evidence: [portrait before](sprint-shots/c830-390x844-before.png), [portrait after](sprint-shots/c830-390x844-after.png), [landscape before](sprint-shots/c830-844x390-before.png), [landscape after](sprint-shots/c830-844x390-after.png). Inspected portrait and landscape composites.
+- Validation: 9/9 focused native suites (pearl key, moon names, story voice, guardian aim/feedback/inflight-hud/pickups, opening card, campaign). Full native 107/107 at 08:38 SGT (four batches, 20+26+31+30); next due by 09:38.

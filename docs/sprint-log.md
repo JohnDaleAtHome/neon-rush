@@ -4024,3 +4024,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: apply the results screen's thousand separators to each Best score line in the stats records. No change to ranking, stored scores, history, or export.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c861-390x844-before.png) / [after](sprint-shots/c861-390x844-after.png) and [landscape before](sprint-shots/c861-844x390-before.png) / [after](sprint-shots/c861-844x390-after.png). The staged 12345 score reads 12,345 in both layouts, still on one line. Zero scores and the other record lines are unchanged.
 - Regression: 6/6 targeted native stats, records, save, CSV and run history suites. Last full native 107/107 at 13:42 SGT.
+
+### Cycle 862 (Dec 17) - group large totals in the stats overview (88f4faf)
+- What: add thousand separators to saved attempt, distance and treat totals shown at the top of This Browser Stats. No changes to tracked numbers, playtime, records or export.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c862-390x844-before.png) / [after](sprint-shots/c862-390x844-after.png) and [landscape before](sprint-shots/c862-844x390-before.png) / [after](sprint-shots/c862-844x390-after.png). 1,234 attempts, 98,765m and 12,345 treats scan as separate values. Both tested layouts now wrap before the treat count rather than leaving its unit alone, without adding a line.
+- Regression: 6/6 targeted native stats, records, CSV, persistence and history suites. Last full native 107/107 at 13:42 SGT.

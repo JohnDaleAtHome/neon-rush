@@ -60,5 +60,29 @@ func run():
   assert(g.stats.normal.get("golds", 0) == prior_golds)
   g.request_discard(destination)
   assert(g.stats.normal.golds == prior_golds + 1 and g.gold_unlocked)
+ for destination in ["restart", "menu"]:
+  g.mode = "mission"
+  g.start_level()
+  g.spawn_time = 99.0
+  g.mission_cores = 6
+  g._process(1.0 / 60.0)
+  for i in range(1081): g._process(1.0 / 60.0)
+  assert(g.mission_phase == 2 and not g.finale)
+  g.boss_hp = 1
+  g.boss_clock = 2.39
+  g._process(0.02)
+  g.lane = g.boss_lane
+  g.player.position.x = g.LANES[g.lane]
+  g.boss.position.x = g.player.position.x
+  g.input_action(3)
+  for i in range(18): g._process(1.0 / 60.0)
+  assert(g.finale and g.boss_hp == 0)
+  var prior_completions := int(g.stats.mission.get("completions", 0))
+  g.toggle_pause()
+  g.request_discard(destination)
+  assert(g.message.text.ends_with("Mission completion still counts."))
+  assert(g.stats.mission.get("completions", 0) == prior_completions)
+  g.request_discard(destination)
+  assert(g.stats.mission.completions == prior_completions + 1)
  print("PASS five endless-mode confirmed discards, restart/menu, totals and no duplicate accounting")
  quit()

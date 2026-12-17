@@ -934,6 +934,8 @@ func request_discard(destination: String):
    message.text += "\nThis Gold goal still counts."
   if destination == "restart" and mode == "mission" and mission_phase > 0:
    message.text += "\nYou'll start back at Phase 1: Gather mochi."
+  if mode == "mission" and finale and boss_hp <= 0:
+   message.text += "\nMission completion still counts."
   if destination == "restart" and mode == "chase":
    message.text += "\nThe Shadow starts %dm behind." % int(SHADOW_INITIAL_GAP)
   if destination == "menu" and mode == "story": message.text += "\nYour Story checkpoint is kept."

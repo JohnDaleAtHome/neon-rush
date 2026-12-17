@@ -3954,3 +3954,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the gold goal used to be in the sentence group about the three endless modes, with CHASE introduced separately afterward. The goal now has its own line after CHASE and explicitly names all four eligible modes, matching Settings and the existing unlock logic.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c847-390x844-before.png) / [after](sprint-shots/c847-390x844-after.png) and [landscape before](sprint-shots/c847-844x390-before.png) / [after](sprint-shots/c847-844x390-after.png). The goal is easy to spot and both parts of it and all four modes fit in two lines in each layout. Mission and Daily start at the same positions.
 - Regression: full native 107/107 at 11:44 SGT, including Help, unlock behavior, Story copy and in-play stats.
+
+### Cycle 848 (Dec 17) - explain Daily rollover and streak credit in Help (aa57434)
+- What: the old copy said the layout stayed the same all day but did not say when it changed or whether replay clears counted. Help now says local midnight, confirms a replay uses the same route, and explains only the first clear each day counts toward the streak. The 300m goal, halfway notice and gameplay are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c848-390x844-before.png) / [after](sprint-shots/c848-390x844-after.png) and [landscape before](sprint-shots/c848-844x390-before.png) / [after](sprint-shots/c848-844x390-after.png). At both sizes the new rules fit with one extra line and are readable without cutting off any part of Daily's paragraph.
+- Regression: 5/5 focused native suites (Help, Daily, in-play stats, moon names and Story voice). Last full 107/107 at 11:44 SGT.

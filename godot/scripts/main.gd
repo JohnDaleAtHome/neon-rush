@@ -816,12 +816,11 @@ func toggle_pause():
   # during the boss; the fight's state is guardian HP and hearts.
   if mode == "story" and level == 4:
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_shadow_text(), hearts]
+  elif mode == "story" and level == 5:
+   message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
   elif mode == "story":
-   # W26 cycle 189: pausing hid the live "PATH TO X: N%" strip with no
-   # replacement - name the current level's progress on the pause card
-   # (the Meadow's dew count already carries its own progress).
-   var path_suffix := " - %d%%" % mini(100,int(elapsed/[24,25,26,27,28][level]*100)) if level > 0 and level < 5 else ""
-   message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary() if level == 5 else "PAUSED - your run is frozen.\nLevel %d / 6: %s%s\nHearts %d  /  Bridge %d of 5  /  %s" % [level + 1, LEVEL_NAMES[level], path_suffix, hearts, pieces.size(), "Dew %d" % dew if level == 0 else "Pts %d" % int(score)]
+   var goal: String = "Launch pad: %d / 6 dew" % mini(dew, 6) if level == 0 else "Path to %s: %d%%" % [PIECES[level], mini(100, int(elapsed / [24, 25, 26, 27, 28][level] * 100))]
+   message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, hearts, pieces.size(), "  /  %s pts" % format_result_number(int(score)) if level > 0 else ""]
   elif mode == "mission":
    if mission_phase == 1:
     message.text = "PAUSED - your run is frozen.\nGuardian wakes in %ds  /  Hearts %d\nPhase 2 / 3 · %s pts" % [mission_wake_seconds(), hearts, format_result_number(int(score))]

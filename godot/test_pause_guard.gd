@@ -20,6 +20,7 @@ func run():
  g._process(1)
  var before = g.stats.get("story",{}).get("runs",0)
  g.toggle_pause()
+ assert(g.message.text.split("\n")[2].begins_with("Path to Cinnamon Blossom: "), g.message.text)
  assert(not g.progress_label.visible and not g.status_label.visible)
  assert(not g.chain_bar.visible and not g.status_back.visible, "live meters and strip backing hide during pause")
  assert_pause_back(g)
@@ -47,6 +48,16 @@ func run():
  assert(not g.running and not g.paused and g.fresh_button.text == "NEW JOURNEY")
  assert(g.stats.story.runs == before+2)
  assert(g.level == 2 and g.pieces == g.PIECES.slice(0,2))
+ g.level = 0
+ g.pieces = []
+ g.start_level()
+ g.dew = 4
+ g.toggle_pause()
+ assert("Launch pad: 4 / 6 dew" in g.message.text)
+ assert("Hearts %d  /  Bridge 0 of 5" % g.hearts in g.message.text)
+ assert_pause_back(g)
+ g.on_action()
+ assert(not g.paused and g.dew == 4)
  g.mode = "daily"
  g.stats.erase("daily_last_date")
  g.start_level()

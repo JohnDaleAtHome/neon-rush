@@ -4155,3 +4155,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the Settings note under Movement buttons now tells players that swipes still work with buttons off, while keeping the detail that FIRE stays in guardian fights. The controls and switch behavior are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c887-390x844-before.png) / [after](sprint-shots/c887-390x844-after.png) and [landscape before](sprint-shots/c887-844x390-before.png) / [after](sprint-shots/c887-844x390-after.png). With movement buttons off, the complete note stays on two lines in both layouts, and nearby controls do not move or clip.
 - Regression: 6/6 native comfort options, control options, Help, popup focus, Settings footer and touch cancellation suites. Last full native 107/107 at 17:54 SGT.
+
+### Cycle 888 (Dec 17) - clarify which notices the run-start hints switch affects (49408d4)
+- What: add a note beside Run-start hints to distinguish the opening tip from mid-run notices that still appear. Banner timing and settings behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c888-390x844-before.png) / [after](sprint-shots/c888-390x844-after.png) and [landscape before](sprint-shots/c888-844x390-before.png) / [after](sprint-shots/c888-844x390-after.png). In both layouts the whole two-line note fits directly under the switch; it does not overlap the palette switch, and the remaining rows stay scrollable.
+- Regression: 6/6 native comfort options, control options, Help, popup focus, Settings footer and Daily ritual suites. Last full native 107/107 at 17:54 SGT.

@@ -19,5 +19,6 @@ static func open(game):
  close.custom_minimum_size.y=44
  close.pressed.connect(func(): panel.queue_free())
  list.add_child(close)
+ load("res://scripts/visuals/hud_theme.gd").style_popup(list)
  list.get_child(1).grab_focus()
  return list

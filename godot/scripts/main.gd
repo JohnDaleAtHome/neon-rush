@@ -788,7 +788,7 @@ func pause_guardian_summary() -> String:
   shield_text = "%s %s: %s" % ["Bolt aims" if bolt_warning else "Bolt in", ["left", "center", "right"][bolt_lane], dodge]
  elif last_open:
   if boss_hits >= 2:
-   shield_text = "Wait for the next opening"
+   shield_text = "Two hits per opening. Wait for the next."
   elif lane == boss_lane:
    shield_text = "Shield open: you're lined up. Fire!"
   else:

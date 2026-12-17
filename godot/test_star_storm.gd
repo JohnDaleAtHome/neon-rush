@@ -104,7 +104,13 @@ func run():
  g.boss_clock=2.5;g._process(0.01);g.lane=g.boss_lane;g.player.position.x=g.LANES[g.lane];g.boss.position.x=g.player.position.x
  land_hits(g,2)
  assert(g.boss_hp==2 and g.boss_hits==2)
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Two hits per opening. Wait for the next."))
+ g.toggle_pause()
  next_open_window(g)
+ g.toggle_pause()
+ assert(not "Two hits per opening" in g.message.text and g.boss_hits==0)
+ g.toggle_pause()
  land_hits(g,2)
  assert(g.finale and g.running)
  g.toggle_pause()

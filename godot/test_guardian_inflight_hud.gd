@@ -79,7 +79,7 @@ func run():
  g.toggle_pause()
  g.boss_hits=2
  g.toggle_pause()
- assert(g.message.text.ends_with("Wait for the next opening"))
+ assert(g.message.text.ends_with("Two hits per opening. Wait for the next."))
  g.toggle_pause()
  g.start_level();g.spawn_time=999.0
  for t in range(210):

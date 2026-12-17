@@ -854,7 +854,9 @@ func toggle_pause():
    var retry := str(stats.get("daily_last_date", "")) == daily_date()
    var remaining := maxi(0, DAILY_GOAL - int(distance))
    var ritual := "Daily replay: %dm to finish" % remaining if retry else "Daily Ritual: %dm to clear" % remaining
-   message.text = "PAUSED - your run is frozen.\n%s · Hearts %d\n%d pts - %d treats" % [ritual, hearts, int(score), collected]
+   # Daily ends on the first unshielded collision, regardless of the hearts counter.
+   var protection := "Shield ready" if shield else "No shield"
+   message.text = "PAUSED - your run is frozen.\n%s · %s\n%d pts - %d treats" % [ritual, protection, int(score), collected]
   elif mode == "chase":
    message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), pause_gold_goal()]
   else:

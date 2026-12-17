@@ -73,20 +73,20 @@ func run():
  g.stats.erase("daily_last_date")
  g.start_level()
  g._process(1)
- g.hearts = 1
  g.distance = 283.1
  g.toggle_pause()
- assert("Daily Ritual: 17m to clear · Hearts 1" in g.message.text)
+ assert("Daily Ritual: 17m to clear · No shield" in g.message.text)
  assert_pause_back(g)
  g.on_fresh_pressed()
  assert(g.message.text == "Restart the Daily run?\nThe course stays the same all day.\nYour current attempt will end.")
  assert(g.running and g.paused and g.elapsed == 1)
  g.on_action()
- assert(g.running and not g.paused and g.elapsed == 1 and g.hearts == 1)
+ assert(g.running and not g.paused and g.elapsed == 1 and not g.shield)
  g.stats["daily_last_date"] = g.daily_date()
+ g.shield = true
  g.distance = 299.8
  g.toggle_pause()
- assert("Daily replay: 1m to finish · Hearts 1" in g.message.text)
+ assert("Daily replay: 1m to finish · Shield ready" in g.message.text)
  assert_pause_back(g)
  g.stats["daily_streak"] = 4
  g.on_fresh_pressed()

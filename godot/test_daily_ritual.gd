@@ -112,5 +112,20 @@ func run():
  assert(not g.running and g.stats.get("daily_streak") == 1)
  assert("DAILY REPLAY COMPLETE" in g.message.text and "New Daily best score!" in g.message.text)
  assert(g.stats["daily"]["best"] >= prior_best + 100)
+ # The pause cue must refer to the shield, not the unused Daily hearts counter.
+ g.start_level()
+ g.shield = true
+ g.toggle_pause()
+ assert(g.message.text.contains("Shield ready"))
+ g.toggle_pause()
+ g.last_hit_kind = "low"
+ g.hurt()
+ assert(g.running and not g.shield and g.hearts == 3)
+ g.toggle_pause()
+ assert(g.message.text.contains("No shield"))
+ g.toggle_pause()
+ g.guard = 0
+ g.hurt()
+ assert(not g.running and g.hearts == 3)
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear and same-day replay")
  quit()

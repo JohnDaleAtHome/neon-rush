@@ -3969,3 +3969,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the Help panel explained one hit per shield but left open whether picking up a second shield would protect the next hit too. Help now says the player can carry only one at a time. Pickup and hit behavior are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c850-390x844-before.png) / [after](sprint-shots/c850-390x844-after.png) and [landscape before](sprint-shots/c850-844x390-before.png) / [after](sprint-shots/c850-844x390-after.png). The rule adds one line and the full sentence is visible in both orientations.
 - Regression: 4/4 focused native suites (Help, systems, Guardian pickups and game feel). Last full 107/107 at 11:44 SGT.
+
+### Cycle 851 (Dec 17) - explain the Chase meter and catch rule in Help (ce46de8)
+- What: Chase guidance now connects the Shadow meter to the distance behind the player and explains that getting caught ends a run even when hearts remain. It keeps the effects of treats and hits. Rules and balance are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c851-390x844-before.png) / [after](sprint-shots/c851-390x844-after.png) and [landscape before](sprint-shots/c851-844x390-before.png) / [after](sprint-shots/c851-844x390-after.png). The entire Chase note is readable at both sizes without horizontal scrolling.
+- Regression: 4/4 focused native suites (Help, shadow creep, in-play stats and systems). Last full 107/107 at 11:44 SGT.

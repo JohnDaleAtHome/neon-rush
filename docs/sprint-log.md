@@ -4134,3 +4134,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Settings explains that Short needs less sideways movement and that jump and slide swipes are unchanged. The selector still saves the same values. No input behavior or balance changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c883-390x844-before.png) / [after](sprint-shots/c883-390x844-after.png) and [landscape before](sprint-shots/c883-844x390-before.png) / [after](sprint-shots/c883-844x390-after.png). The explanation fits on two lines between the lane swipe and runner tint selectors in both layouts; at the portrait scroll end Done remains fully visible.
 - Regression: 6/6 native comfort, control options, Help, popup focus, Settings footer and touch cancellation suites. Last full native 107/107 at 17:03 SGT.
+
+### Cycle 884 (Dec 17) - explain what each stats export contains (be8825b)
+- What: place a format guide above the export buttons: JSON contains recent runs, records and totals, while CSV is a spreadsheet of recent runs. The exports themselves are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c884-390x844-before.png) / [after](sprint-shots/c884-390x844-after.png) and [landscape before](sprint-shots/c884-844x390-before.png) / [after](sprint-shots/c884-844x390-after.png). In both layouts the two options are fully readable above their buttons, in matching order, with no overlap or smaller targets.
+- Regression: full native 107/107 at 17:54 SGT (20/20, 26/26, 31/31, 30/30; exact suite inventory), including Stats CSV and web export compatibility suites. No deployed browser or device test.

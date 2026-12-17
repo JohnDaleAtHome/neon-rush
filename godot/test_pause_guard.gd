@@ -82,6 +82,7 @@ func run():
  g.distance = 283.1
  g.toggle_pause()
  assert("Daily Ritual: 17m to clear · No shield" in g.message.text)
+ assert(not "Best Daily score" in g.message.text)
  assert_pause_back(g)
  g.on_fresh_pressed()
  assert(g.message.text == "Restart the Daily run?\nThe course stays the same all day.\nYour current attempt will end.")

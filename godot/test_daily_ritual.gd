@@ -115,8 +115,13 @@ func run():
  # The pause cue must refer to the shield, not the unused Daily hearts counter.
  g.start_level()
  g.shield = true
+ g.score = 1284
+ g.collected = 1
+ var recorded_best: int = g.stats.daily.best
  g.toggle_pause()
  assert(g.message.text.contains("Shield ready"))
+ assert("1,284 pts - 1 treat\nBest Daily score: %s pts" % g.format_result_number(recorded_best) in g.message.text)
+ assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
  g.toggle_pause()
  g.last_hit_kind = "low"
  g.hurt()

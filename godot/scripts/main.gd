@@ -874,7 +874,11 @@ func toggle_pause():
    var retry := str(stats.get("daily_last_date", "")) == daily_date()
    var remaining := maxi(0, DAILY_GOAL - int(distance))
    var ritual := "Daily replay: %dm to finish" % remaining if retry else "Daily Ritual: %dm to clear" % remaining
-   message.text = "PAUSED - your run is frozen.\n%s · %s\n%d pts - %d treats" % [ritual, pause_shield_status(), int(score), collected]
+   var best_pts := int(stats.get("daily", {}).get("best", 0))
+   var totals := "%s pts - %d %s" % [format_result_number(int(score)), collected, "treat" if collected == 1 else "treats"]
+   message.text = "PAUSED - your run is frozen.\n%s · %s\n%s" % [ritual, pause_shield_status(), totals]
+   if retry and best_pts > 0:
+    message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
   elif mode == "chase":
    message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), pause_gold_goal()]
    var power_ups := PackedStringArray()

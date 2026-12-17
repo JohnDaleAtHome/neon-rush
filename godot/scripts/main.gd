@@ -4920,6 +4920,10 @@ func open_settings():
  sensitivity.selected = [30,45,65].find(int(options.swipe))
  sensitivity.item_selected.connect(func(i): options.swipe = [30,45,65][i]; save_options())
  list.add_child(sensitivity)
+ var swipe_note = Label.new()
+ swipe_note.text = "Short needs less side-to-side movement. Jump and slide swipes stay the same."
+ swipe_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ list.add_child(swipe_note)
  var colors = OptionButton.new()
  for label in ["Runner tint: pink","Runner tint: mint","Runner tint: violet"]: colors.add_item(label)
  colors.selected = ["pink","mint","violet"].find(options.color)

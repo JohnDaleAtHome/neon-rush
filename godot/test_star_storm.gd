@@ -51,6 +51,7 @@ func run():
  land_hits(g,1)
  # Finale entry: fight won but run still live; field swept; cues cleared.
  assert(g.finale and g.running and g.boss != null)
+ assert(not g.boss.get_node("EclipseRing").visible and g.boss.get_node("EclipseMask").visible)
  assert(g.guardian_aim_event=="none" and g.eclipse_ring_event=="none")
  assert(g.message.text=="THE SKY CLEARS" and g.progress_label.text=="BONUS: CATCH THE STARLIGHT")
  assert(g.entities.is_empty())

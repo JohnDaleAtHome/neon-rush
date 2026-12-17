@@ -3270,6 +3270,8 @@ func update_eclipse_rings(dt:float):
 
 func begin_finale():
  finale=true
+ # The shield ring is a combat cue, not part of the calmed Guardian.
+ if is_instance_valid(boss): boss.get_node("EclipseRing").hide()
  refresh_touch_controls()
  finale_stars=0
  star_storm.reset()

@@ -21,7 +21,7 @@ func run():
  var texts = []
  collect_labels(g, texts)
  var rendered = "\n".join(texts)
- assert("1,234 recorded attempts / 98,765m / 12,345 treats" in rendered)
+ assert("1,234 recorded attempts\n98,765m · 12,345\u00a0treats" in rendered)
  assert("Independent records, not one attempt." in rendered)
  assert("Story counts level attempts, not full journeys." in rendered)
  assert("Best score: 1,028 pts" in rendered)
@@ -39,7 +39,7 @@ func run():
  g.open_stats()
  texts.clear()
  collect_labels(g, texts)
- assert("1 recorded attempt / 24m / 2 treats" in "\n".join(texts))
+ assert("1 recorded attempt\n24m · 2\u00a0treats" in "\n".join(texts))
  print("PASS independent record labels, Story level attempts, cumulative totals and no data mutation")
  quit()
 func collect_labels(node: Node, texts: Array):

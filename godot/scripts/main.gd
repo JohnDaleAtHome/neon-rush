@@ -2866,6 +2866,11 @@ func _process(dt):
      shield_pickup_gain = -20.0 if already_shielded else -8.0
     spawn_burst(player.position + Vector3(0, 0.9, 0), Color("9fffc8"), 7, 1.8, 2.2)
     if feel_allowed(): spawn_score_pop(item.position + Vector3(0, 0.7, 0), "SHIELD HELD" if already_shielded else "SHIELD UP", Color("b8ffd0"))
+    # W26 cycle 834: the pop is feel-gated, so reduced-motion and light-mode
+    # players got no word that a shield was picked up (or held as a spare).
+    # Same text parity c604/c833 gave the distance marks.
+    pickup_feedback = "SHIELD HELD" if already_shielded else "SHIELD UP"
+    pickup_feedback_time = 1.2
     entities.erase(item); item.queue_free()
    elif kind not in ["orb","ring","star"]:
     var collision = not (slide_time > 0 and height < 0.1) if kind == "beam" else height < (0.65 if kind == "low" else 2.3)

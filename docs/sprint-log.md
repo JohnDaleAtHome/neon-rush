@@ -4014,3 +4014,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Replaces High contrast HUD with Yellow run stats text. The switch changes the main stats text from white to pale yellow, not the contrast of the entire HUD. Colors and saved values are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c859-390x844-before.png) / [after](sprint-shots/c859-390x844-after.png) and [landscape before](sprint-shots/c859-844x390-before.png) / [after](sprint-shots/c859-844x390-after.png). The new label fits beside its switch without moving the adjacent controls in either layout.
 - Regression: full native 107/107 by 13:42 SGT, including Settings, comfort options, UI layout and HUD telemetry.
+
+### Cycle 860 (Dec 17) - name the lane dividers in Settings (c84fe1e)
+- What: Show lane dividers replaces Lane guides, naming the two lines between the road's three lanes. The switch still shows or hides only those lines; the road edges and saved setting are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c860-390x844-before.png) / [after](sprint-shots/c860-390x844-after.png) and [landscape before](sprint-shots/c860-844x390-before.png) / [after](sprint-shots/c860-844x390-after.png). The clear action fits on one line beside the switch, with adjacent rows unchanged in both layouts.
+- Regression: 6/6 targeted native suites, including the on/off divider test. Last full native 107/107 at 13:42 SGT.

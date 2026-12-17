@@ -4936,7 +4936,7 @@ func open_settings():
  NeonHudTheme.style_popup(list)
 
 func mode_records_text(key: String, record: Dictionary) -> String:
- var text := "%s\nBest score: %d pts\nLongest distance: %dm\nMost treats: %d\nLongest time: %s\nRecorded %s: %d" % [display_mode(key),int(record.get("best",0)),int(record.get("distance",0)),int(record.get("treats",0)),fmt_playtime(int(record.get("seconds",0))),"level attempts" if key == "story" else "attempts",int(record.get("runs",0))]
+ var text := "%s\nBest score: %s pts\nLongest distance: %dm\nMost treats: %d\nLongest time: %s\nRecorded %s: %d" % [display_mode(key),format_result_number(int(record.get("best",0))),int(record.get("distance",0)),int(record.get("treats",0)),fmt_playtime(int(record.get("seconds",0))),"level attempts" if key == "story" else "attempts",int(record.get("runs",0))]
  # W26 cycle 165: the daily's last clear and streak only showed on the picker
  # and the clear beat - the stats record now names them too. Display only.
  if key == "story" and int(record.get("reunions",0)) > 0:

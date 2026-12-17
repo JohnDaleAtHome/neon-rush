@@ -4912,7 +4912,7 @@ func open_settings():
  sensitivity.item_selected.connect(func(i): options.swipe = [30,45,65][i]; save_options())
  list.add_child(sensitivity)
  var colors = OptionButton.new()
- for label in ["Rabbit accents: pink","Rabbit accents: mint","Rabbit accents: violet"]: colors.add_item(label)
+ for label in ["Runner tint: pink","Runner tint: mint","Runner tint: violet"]: colors.add_item(label)
  colors.selected = ["pink","mint","violet"].find(options.color)
  colors.item_selected.connect(func(i): options.color = ["pink","mint","violet"][i]; save_options(); apply_options())
  list.add_child(colors)

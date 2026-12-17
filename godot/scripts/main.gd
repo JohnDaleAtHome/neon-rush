@@ -807,6 +807,9 @@ func pause_shield_status() -> String:
  # Daily and the standard endless modes end on the first unshielded collision.
  return "Shield ready" if shield else "No shield"
 
+func pause_magnet_status() -> String:
+ return "Magnet %.1fs" % maxf(0.1, magnet_time)
+
 func pause_gold_goal() -> String:
  var meters_left := maxi(0, 250 - int(distance))
  var treats_left := maxi(0, 10 - collected)
@@ -871,10 +874,11 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%d pts - %d treats" % [ritual, pause_shield_status(), int(score), collected]
   elif mode == "chase":
    message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), pause_gold_goal()]
+   if magnet_time > 0.0: message.text += "\n" + pause_magnet_status()
    message.text += pause_shadow_advice()
   else:
    var power_ups := pause_shield_status()
-   if magnet_time > 0.0: power_ups += " · Magnet %.1fs" % maxf(0.1, magnet_time)
+   if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\n%s" % [display_mode(mode), power_ups, pause_run_totals(), pause_gold_goal()]
  else:
   progress_label.show()

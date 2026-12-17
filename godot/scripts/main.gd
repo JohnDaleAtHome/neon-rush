@@ -772,7 +772,11 @@ func pause_guardian_summary() -> String:
  if finale:
   return "Guardian calmed. Enjoy the starlight!\n%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
  var shield_text := "Shield closed: wait"
- if last_open:
+ if eclipse_ring_event == "incoming":
+  shield_text = "Eclipse ring: jump as it reaches you"
+ elif eclipse_ring_event == "telegraph":
+  shield_text = "Ring charging: wait, then jump"
+ elif last_open:
   shield_text = "Wait for the next opening" if boss_hits >= 2 else "Shield open: align and fire"
  return "Guardian %d / %d - Hearts %d\n%s" % [boss_hp, guardian_max_hp(), hearts, shield_text]
 

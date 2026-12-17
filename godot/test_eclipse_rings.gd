@@ -44,6 +44,7 @@ func run():
  # Pause freezes the telegraph.
  var age=g.eclipse_rings.telegraph_age
  g.toggle_pause()
+ assert(g.message.text.ends_with("Ring charging: wait, then jump"))
  for t in range(120):g._process(1.0/60)
  g.toggle_pause()
  assert(g.eclipse_rings.telegraph_age==age and g.eclipse_rings.telegraphing)
@@ -57,6 +58,12 @@ func run():
  for item in g.entities:
   if item.get_meta("eclipse_ring",false):ring=item
  assert(ring!=null and ring.get_meta("kind")=="ring" and ring.mesh==null)
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Eclipse ring: jump as it reaches you"))
+ var paused_ring_position: Vector3 = ring.position
+ g._process(0.5)
+ assert(g.eclipse_ring_event == "incoming" and ring.position == paused_ring_position)
+ g.toggle_pause()
  assert(ring.has_node("RingBar") and ring.has_node("RingTorus") and ring.has_node("RingMoon") and ring.has_node("RingMoonGlow") and ring.has_node("RingCap"))
  assert(ring.get_node("RingTorus").material_override.emission==Color("8a3fd6"))
  assert(ring.get_node("RingInlay").material_override.emission==Color("ffbd63"))

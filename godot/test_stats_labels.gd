@@ -14,6 +14,14 @@ func run():
  assert("Most treats: 1,234" in large_record)
  assert("Recorded level attempts: 5,432" in large_record)
  assert("Best score: 0 pts" in g.mode_records_text("mission",{}))
+ for age in [0, 1, 3]:
+  g.stats["daily_last_date"] = g.date_days_ago(age)
+  g.stats["daily_streak"] = 4
+  var daily_record: String = g.mode_records_text("daily", {})
+  assert(("Current streak: 4 days" if age <= 1 else "Streak at last clear: 4 days") in daily_record)
+  assert(daily_record.contains("Last clear: ") and g.stats["daily_streak"] == 4)
+ g.stats["daily_streak"] = 1
+ assert(not g.mode_records_text("daily", {}).contains("streak") and not g.mode_records_text("daily", {}).contains("Streak"))
  assert(record == snapshot)
  g.stats.story = record
  g.totals = {"runs":1234,"distance":98765,"treats":12345,"seconds":100}

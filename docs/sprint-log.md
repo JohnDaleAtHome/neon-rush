@@ -4129,3 +4129,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: give the Daily stats streak its own line. Name it Current streak if the last clear was today or yesterday, and Streak at last clear if it was earlier. No changes to streak rules, storage, gameplay or mode picker.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c882-390x844-before.png) / [after](sprint-shots/c882-390x844-after.png) and [landscape before](sprint-shots/c882-844x390-before.png) / [after](sprint-shots/c882-844x390-after.png). With the last clear three days ago, both show the four-day streak as historical in its own line, with the clear date and exports still readable.
 - Regression: 6/6 native stats labels, Daily ritual, browser save, popup focus, stats in play and Stats CSV suites. Added label assertions for today, yesterday, a lapsed streak and a single clear. Last full native 107/107 at 17:03 SGT.
+
+### Cycle 883 (Dec 17) - explain what the side swipe length setting changes (bc004bb)
+- What: Settings explains that Short needs less sideways movement and that jump and slide swipes are unchanged. The selector still saves the same values. No input behavior or balance changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c883-390x844-before.png) / [after](sprint-shots/c883-390x844-after.png) and [landscape before](sprint-shots/c883-844x390-before.png) / [after](sprint-shots/c883-844x390-after.png). The explanation fits on two lines between the lane swipe and runner tint selectors in both layouts; at the portrait scroll end Done remains fully visible.
+- Regression: 6/6 native comfort, control options, Help, popup focus, Settings footer and touch cancellation suites. Last full native 107/107 at 17:03 SGT.

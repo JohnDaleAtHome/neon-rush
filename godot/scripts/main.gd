@@ -3451,6 +3451,12 @@ func update_hud():
   progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
  elif running and mode in ["easy","normal","hard","chase"]:
   progress_label.text = "GOAL COMPLETE" if run_goal else "EARN GOLD: %d / 250m + %d / 10 TREATS" % [mini(250,int(distance)),mini(10,collected)]
+  if not run_goal:
+   if distance >= 250.0 and collected < 10:
+    var left := 10 - int(collected)
+    progress_label.text = "GOLD: %d %s TO GO" % [left, "TREAT" if left == 1 else "TREATS"]
+   elif collected >= 10 and distance < 250.0:
+    progress_label.text = "GOLD: %dM TO GO" % (250 - int(distance))
   if chase_shadow_meter: progress_label.text = "GOAL COMPLETE / SHADOW GAP"
  elif unlock: progress_label.text = ("TIDE PEARL FOUND - CROSSING %d%%" if playable_sea_exit() else "BRIDGE CROSSING %d%%") % mini(100,int(unlock_time/5*100))
  else: progress_label.text = ""

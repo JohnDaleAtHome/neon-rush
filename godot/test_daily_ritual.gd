@@ -91,6 +91,7 @@ func run():
  assert(g.stats.get("story", null) == null, "daily run leaves story progress untouched")
 
  assert("DAILY RITUAL CLEARED" in g.message.text and g.stats.get("daily_streak") == 1)
+ assert("Streak started! New route tomorrow." in g.message.text)
  # Another successful run today is a replay, not a second streak day.
  g.set_process(false)
  g.start_level()
@@ -99,6 +100,7 @@ func run():
  g._process(0.025)
  assert(not g.running and g.stats.get("daily_streak") == 1)
  assert("DAILY REPLAY COMPLETE" in g.message.text and "Today's clear already counted." in g.message.text)
+ assert("Streak started!" not in g.message.text)
  assert(g.action.text == "REPLAY DAILY")
  assert("New Daily best score!" not in g.message.text, "an ordinary replay does not announce a record")
  var prior_best: int = g.stats["daily"]["best"]

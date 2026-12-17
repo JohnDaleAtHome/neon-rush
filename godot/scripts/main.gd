@@ -1999,6 +1999,8 @@ func _process(dt):
   stats["daily_last_date"] = today
   var daily_title := "DAILY REPLAY COMPLETE" if replaying_today else "DAILY RITUAL CLEARED"
   var daily_note := "Today's clear already counted." if replaying_today else "A new seeded run arrives tomorrow"
+  if not replaying_today and int(stats["daily_streak"]) == 1:
+   daily_note = "Streak started! New route tomorrow."
   finish_run(daily_note, daily_title, "Daily ritual cleared - a new seeded run arrives tomorrow")
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).

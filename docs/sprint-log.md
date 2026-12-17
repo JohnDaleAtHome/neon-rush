@@ -4139,3 +4139,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: place a format guide above the export buttons: JSON contains recent runs, records and totals, while CSV is a spreadsheet of recent runs. The exports themselves are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c884-390x844-before.png) / [after](sprint-shots/c884-390x844-after.png) and [landscape before](sprint-shots/c884-844x390-before.png) / [after](sprint-shots/c884-844x390-after.png). In both layouts the two options are fully readable above their buttons, in matching order, with no overlap or smaller targets.
 - Regression: full native 107/107 at 17:54 SGT (20/20, 26/26, 31/31, 30/30; exact suite inventory), including Stats CSV and web export compatibility suites. No deployed browser or device test.
+
+### Cycle 885 (Dec 17) - explain that restarting Daily keeps the same course (9d7f119)
+- What: the paused Daily restart confirmation now names Daily and says the course stays the same all day, while keeping the warning about ending the attempt. Seeds, restart behavior and attempt accounting are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c885-390x844-before.png) / [after](sprint-shots/c885-390x844-after.png) and [landscape before](sprint-shots/c885-844x390-before.png) / [after](sprint-shots/c885-844x390-after.png). The full three-line confirmation fits in both layouts without moving Keep Run or Discard & Restart.
+- Regression: 6/6 native pause guard, endless discard, Daily ritual, popup focus, retry inputs and run totals suites. Added a Daily pause check that Keep Run preserves elapsed time. Last full native 107/107 at 17:54 SGT.

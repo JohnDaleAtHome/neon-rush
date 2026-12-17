@@ -873,7 +873,9 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), pause_gold_goal()]
    message.text += pause_shadow_advice()
   else:
-   message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\n%s" % [display_mode(mode), pause_shield_status(), pause_run_totals(), pause_gold_goal()]
+   var power_ups := pause_shield_status()
+   if magnet_time > 0.0: power_ups += " · Magnet %.1fs" % maxf(0.1, magnet_time)
+   message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\n%s" % [display_mode(mode), power_ups, pause_run_totals(), pause_gold_goal()]
  else:
   progress_label.show()
   status_label.show()

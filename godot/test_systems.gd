@@ -31,8 +31,16 @@ func run():
  assert(shield_pickup.get_node("ShieldPickupCore").material_override.emission == Color("6cffb9"))
  g.toggle_pause()
  var score = g.score
+ var magnet_on_pause: float = g.magnet_time
+ assert("Magnet %.1fs" % magnet_on_pause in g.message.text)
  g._process(2)
- assert(g.score == score)
+ assert(g.score == score and g.magnet_time == magnet_on_pause)
+ g.toggle_pause()
+ g._process(0.01)
+ assert(g.magnet_time < magnet_on_pause)
+ g.magnet_time = 0.0
+ g.toggle_pause()
+ assert(not "Magnet" in g.message.text)
  g.toggle_pause()
  g.return_menu()
  g.open_settings()

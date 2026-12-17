@@ -1971,6 +1971,12 @@ func _process(dt):
   if big:
    pickup_feedback = "%dm!" % [dist_mark * 100]
    pickup_feedback_time = 1.2
+  # W26 cycle 833: the 100m marks were a feel-gated pop with no chime and no
+  # text - reduced-motion and light-mode players got no word until 500m.
+  # Give the small marks the same text parity c604 gave the big ones.
+  else:
+   pickup_feedback = "%dm" % [dist_mark * 100]
+   pickup_feedback_time = 1.2
  var best_just_announced := check_new_best()
  var score_best_note: AudioStreamPlayer = audio_players.back() if best_just_announced and options.sound else null
  if is_instance_valid(score_best_note): duck_lane_shuffle()

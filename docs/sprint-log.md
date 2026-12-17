@@ -3979,3 +3979,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Read the Track now distinguishes the crack warning from the moment to jump and says the gap covers all three lanes, so lane changes are not an alternative. Chase and Shadow Comet gameplay are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c852-390x844-before.png) / [after](sprint-shots/c852-390x844-after.png) and [landscape before](sprint-shots/c852-844x390-before.png) / [after](sprint-shots/c852-844x390-after.png). The instruction fits in the original three lines in both layouts, without moving the Guardian hint.
 - Regression: 4/4 focused native suites (Help, Comet bridge, Comet fairness, Story voice). The bridge suites check a post-drop jump can clear the gap and lane-only avoidance fails in every lane. Last full 107/107 at 11:44 SGT.
+
+### Cycle 853 (Dec 17) - explain that swipes still work with movement buttons off (50c717d)
+- What: Touch Help names the Movement buttons setting and makes clear it hides the buttons without disabling swipes. It retains the Guardian FIRE exception and the PAUSE instruction. Controls and saved settings are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c853-390x844-before.png) / [after](sprint-shots/c853-390x844-after.png) and [landscape before](sprint-shots/c853-844x390-before.png) / [after](sprint-shots/c853-844x390-after.png). The full Touch section, including the new line, is visible in both orientations.
+- Regression: full native 107/107 at 12:42 SGT, including Help, control and comfort options, touch cancellation, and Guardian gesture handling.

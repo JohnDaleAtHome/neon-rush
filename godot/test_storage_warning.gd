@@ -11,6 +11,17 @@ func run():
  assert(g.storage_warning.begins_with("Some data could not be saved."))
  assert(g.storage_warning.contains("This Browser Stats"))
  assert(g.storage_warning.contains("not journey progress"))
+ var action: Button = notice.get_child(0).get_child(0).get_child(3)
+ assert(action.text == "OPEN THIS BROWSER STATS" and action.custom_minimum_size.y >= 44)
+ var state = [g.running, g.paused, g.elapsed, g.level]
+ action.grab_focus()
+ action.pressed.emit();await process_frame
+ assert(g.popup_stack.size() == 2 and g.popup_stack[0] == notice)
+ var stats_list = g.popup_stack.back().get_child(0).get_child(0)
+ assert(stats_list.get_child(0).text == "THIS BROWSER STATS")
+ assert(stats_list.get_child(1).has_focus() and [g.running, g.paused, g.elapsed, g.level] == state)
+ stats_list.get_child(1).pressed.emit();await process_frame;await process_frame
+ assert(g.popup_stack == [notice] and action.has_focus())
  notice.queue_free();await process_frame;await process_frame
  g.set_storage_warning();await process_frame
  assert(g.popup_stack.is_empty(),"Notice only once per session")

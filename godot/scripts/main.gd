@@ -4198,6 +4198,11 @@ func show_storage_notice():
  storage_notice_shown = true
  var list = popup_frame("SAVE WARNING")
  storage_warning_label(list)
+ var stats_action = Button.new()
+ stats_action.text = "OPEN THIS BROWSER STATS"
+ stats_action.custom_minimum_size.y = 44
+ stats_action.pressed.connect(open_stats)
+ list.add_child(stats_action)
  NeonHudTheme.style_popup(list)
 
 func browser_backup(kind: String, data: Dictionary):

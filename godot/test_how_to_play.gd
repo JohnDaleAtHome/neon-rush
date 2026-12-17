@@ -11,11 +11,12 @@ func run():
  assert(save_steps[1].begins_with("RETRY:") and save_steps[2].begins_with("BACKUPS:"))
  assert(help.SECTIONS[-1][0] == "GUARDIAN FIGHTS")
  var guardian_steps: PackedStringArray = help.SECTIONS[-1][1].split("\n")
- assert(guardian_steps.size() == 4)
- for i in range(4):
-  assert(guardian_steps[i].begins_with(["SHIELD:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:"][i]))
- assert("in Story, it targets your lane" in guardian_steps[1])
- assert("bonus points" in guardian_steps[3] and "Missing stars is safe." in guardian_steps[3])
+ assert(guardian_steps.size() == 5)
+ for i in range(5):
+  assert(guardian_steps[i].begins_with(["SHIELD:", "STORY:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:"][i]))
+ assert(guardian_steps[1] == "STORY: the Eclipse Key breaks one Guardian light before the fight.")
+ assert("in Story, it targets your lane" in guardian_steps[2])
+ assert("bonus points" in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
  for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","day streak","not bridge pieces","current level again","not a restorable journey save","two hits per opening","it targets your lane","it covers every lane","DODGE: change lanes"]:assert(required in text)

@@ -3939,3 +3939,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: replace 'Light quality', which can sound like a lighting option, with 'Fewer visual effects' so players can tell what switching it on does. Setting, stored value and applied effects are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c844-390x844-before.png) / [after](sprint-shots/c844-390x844-after.png) and [landscape before](sprint-shots/c844-844x390-before.png) / [after](sprint-shots/c844-844x390-after.png). The label stays on one line with room before the switch, and the other controls stay in place in both layouts.
 - Regression: 5/5 focused native suites (comfort, controls, Settings footer, scene art and How to Play). Last full native 107/107 at 10:43 SGT.
+
+### Cycle 845 (Dec 17) - explain the Guardian FIRE exception at the movement switch (6dee2e9)
+- What: moved the note about FIRE from the end of the toggle section to directly below Movement buttons, with wording that explicitly covers the off state. Control behavior is unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c845-390x844-before.png) / [after](sprint-shots/c845-390x844-after.png) and [landscape before](sprint-shots/c845-844x390-before.png) / [after](sprint-shots/c845-844x390-after.png). The switch and full two-line note now read together at both sizes; before, the note was far below it in portrait and offscreen at the same scroll position in landscape.
+- Regression: 4/4 focused native suites (comfort, controls, Settings footer and How to Play). Last full native 107/107 at 10:43 SGT.

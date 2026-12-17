@@ -69,7 +69,7 @@ func run():
  g.options.banners = true
  g.start_level()
  assert(g.message.text == NeonHudTheme.mode_hint("mission"), "Mission intro names the objectives at launch")
- assert("Collect six mochi to reach the Frost Moon." in g.message.text and "Stay alive until the guardian wakes." in g.message.text, "Mission explains how to reach each phase")
+ assert("Get six mochi. Jump low blocks." in g.message.text and "Last until the guardian wakes." in g.message.text, "Mission explains the first hazard and how to reach each phase")
  g.mission_cores = 4
  var fifth = g.box(Vector3.ONE,Vector3(0,1,0),Color.WHITE)
  fifth.set_meta("kind","orb")

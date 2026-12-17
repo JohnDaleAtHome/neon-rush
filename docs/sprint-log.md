@@ -3944,3 +3944,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: moved the note about FIRE from the end of the toggle section to directly below Movement buttons, with wording that explicitly covers the off state. Control behavior is unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c845-390x844-before.png) / [after](sprint-shots/c845-390x844-after.png) and [landscape before](sprint-shots/c845-844x390-before.png) / [after](sprint-shots/c845-844x390-after.png). The switch and full two-line note now read together at both sizes; before, the note was far below it in portrait and offscreen at the same scroll position in landscape.
 - Regression: 4/4 focused native suites (comfort, controls, Settings footer and How to Play). Last full native 107/107 at 10:43 SGT.
+
+### Cycle 846 (Dec 17) - say the color-vision setting changes the palette (299ff78)
+- What: change 'Colorblind-safe hazards' to 'Colorblind-friendly palette'. The new label tells players the option changes colors, not hazard behavior, and does not imply the palette works equally well for every type of color vision. Actual colors, cue words and gameplay are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c846-390x844-before.png) / [after](sprint-shots/c846-390x844-after.png) and [landscape before](sprint-shots/c846-844x390-before.png) / [after](sprint-shots/c846-844x390-after.png). The updated label fits on one line clear of the switch in both layouts.
+- Regression: 5/5 focused native suites (comfort, Settings footer, eclipse rings, Guardian aim and feedback). Last full native 107/107 at 10:43 SGT.

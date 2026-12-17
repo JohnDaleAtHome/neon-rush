@@ -4427,7 +4427,7 @@ func show_story_encounter(which: int):
  # A stopped collection/kindness beat is not an active hazard scene.
  # Crossing/retry already clears these run entities before gameplay resumes.
  for item in entities:item.hide()
- if which not in [2,3,4]: return
+ if which not in [0,2,3,4]: return
  player.hide()
  # W26 cycle 718: the c717 landing-spot shadow syncs its visibility in the
  # run loop, which the beat card stops - hide it with Mochi here.
@@ -4439,7 +4439,30 @@ func show_story_encounter(which: int):
  actor.position = Vector3(0,0,-2)
  add_child(actor)
  story_props.append(actor)
- if which == 2:
+ if which == 0:
+  # W26 cycle 831: the Meadow's chapter beat was the only early beat with no
+  # vignette - the filled vial the words celebrate never appeared. Show it:
+  # a glass vial with the glowing dew inside (transparent glass, else the
+  # glow hides), a cork on top.
+  var body = MeshInstance3D.new()
+  var glass = CylinderMesh.new()
+  glass.top_radius = 0.22
+  glass.bottom_radius = 0.26
+  glass.height = 1.1
+  body.mesh = glass
+  body.position = Vector3(0,1.30,0)
+  var glass_mat = StandardMaterial3D.new()
+  glass_mat.albedo_color = Color(0.70,0.82,0.90,0.45)
+  glass_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+  glass_mat.roughness = 0.15
+  body.material_override = glass_mat
+  actor.add_child(body)
+  var dew = encounter_sphere(actor,Vector3(0,1.22,0),Vector3(0.36,0.44,0.36),Color("d8ffd0"))
+  dew.material_override = material(Color("d8ffd0"),true)
+  add_glow(dew,Color(0.72,0.92,0.62,0.4),0.030)
+  encounter_sphere(actor,Vector3(0,1.98,0),Vector3(0.22,0.24,0.22),Color("8a6a4a"))
+  story_label("FULL MOON DEW VIAL",Vector3(0,2.5,-2))
+ elif which == 2:
   # W13: authored 3D Wu Gang stands beside the trapped firefly (plan week 13).
   var wu_gang=load("res://scripts/visuals/wu_gang_figure.gd").build(actor)
   wu_gang.position=Vector3(0.95,0,0)
@@ -4490,8 +4513,8 @@ func layout_encounter(size: Vector2):
  # windows - phone-landscape heights hid "A SHADOW, ALONE" the same way.
  var wide := size.x / size.y > 1.4
  # Phone-landscape heights: raise the whole vignette above the panel.
- var raised: bool = wide and size.y < 600 and level in [2,3,4]
- var center_y := size.y * (0.37 if level == 2 else 0.40 if level == 4 else 0.30) if raised else size.y * 0.50
+ var raised: bool = wide and size.y < 600 and level in [0,2,3,4]
+ var center_y := size.y * (0.37 if level in [0,2] else 0.40 if level == 4 else 0.30) if raised else size.y * 0.50
  var center = camera.project_position(Vector2(size.x/2,center_y),8.0)
  var origin = Vector3(0,1,-3 if level == 4 else -2)
  var offset = center-origin
@@ -4502,7 +4525,7 @@ func layout_encounter(size: Vector2):
  # W26 cycle 828: on desktop the raised caption landed dimmed inside the
  # beat text box - keep the vignette centered and lift only the caption
  # into the clear band under the text, like the Comet's caption move below.
- if level in [2,3] and wide and size.y>=600:
+ if level in [0,2,3] and wide and size.y>=600:
   for prop in story_props:
    if prop is Label3D: prop.position=camera.project_position(Vector2(size.x/2,size.y*0.43),8.0)
  if level==4 and wide and size.y>=600:

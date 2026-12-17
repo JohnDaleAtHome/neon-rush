@@ -4,6 +4,7 @@ func run():
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
  var help=load("res://scripts/visuals/how_to_play.gd")
  assert(help.SECTIONS.size()==7)
+ assert("Lane change: short swipe in Settings" in help.SECTIONS[1][1])
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")
  assert("STORM SEA EXIT: after the Tide Pearl, jump waves and slide under arches to cross." in help.SECTIONS[2][1])
  var save_steps: PackedStringArray = help.SECTIONS[3][1].split("\n")

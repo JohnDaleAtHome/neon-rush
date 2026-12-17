@@ -4361,7 +4361,7 @@ func _input(event):
    touch_active = true
    touch_moved = false
   elif touch_active:
-   if options.tap and not touch_moved and event.position.y > 250 and event.position.y < get_viewport().get_visible_rect().size.y - 140: input_action(0)
+   if options.tap and not touch_moved and tap_in_play_area(event.position): input_action(0)
    touch_active = false
  elif event is InputEventScreenDrag and touch_active:
   var delta = event.position - touch_origin
@@ -4373,6 +4373,16 @@ func _input(event):
    input_action(0); touch_origin = event.position; touch_moved = true
   elif delta.y > 55:
    input_action(2); touch_origin = event.position; touch_moved = true
+
+func tap_in_play_area(point: Vector2) -> bool:
+ var height := get_viewport().get_visible_rect().size.y
+ # The fixed 250px cutoff excluded the center in a 500px-tall layout.
+ # Keep the original portrait band and reserve the same bottom control area.
+ var compact := height < 650.0
+ var top := minf(250.0, height * 0.42) if compact else 250.0
+ if point.y <= top or point.y >= height - 140.0: return false
+ if compact and story_back.visible and story_back.get_global_rect().has_point(point): return false
+ return true
 
 func _notification(what):
  if what == NOTIFICATION_APPLICATION_FOCUS_IN: apply_options()

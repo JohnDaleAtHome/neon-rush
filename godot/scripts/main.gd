@@ -4897,6 +4897,11 @@ func open_settings():
    tap_note.text = "Tap the open play area to jump. Swipe up still works with this off."
    tap_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(tap_note)
+  if key == "banners":
+   var banner_note = Label.new()
+   banner_note.text = "Only affects the opening tip. Mid-run notices still show."
+   banner_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(banner_note)
  var motion_choice = OptionButton.new()
  for label in ["Motion: system preference","Motion: full","Motion: reduced"]: motion_choice.add_item(label)
  motion_choice.selected = 0 if options.motion_system else 2 if options.motion else 1

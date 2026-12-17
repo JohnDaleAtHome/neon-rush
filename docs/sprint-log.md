@@ -4175,3 +4175,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the Touch section of Help now names the Touch buttons selector and its left and right options so players can find the reach setting without searching. Control position and interaction are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c891-390x844-before.png) / [after](sprint-shots/c891-390x844-after.png) and [landscape before](sprint-shots/c891-844x390-before.png) / [after](sprint-shots/c891-844x390-after.png). The new guidance fits on two lines and the complete Touch section remains visible above Story and Saves when scrolled to its heading in either layout.
 - Regression: 6/6 native Help, control options, comfort options, popup focus, gesture fire and Settings footer. Help test checks the selector name and both options. Last full native 107/107 at 18:44 SGT.
+
+### Cycle 892 (Dec 17) - distinguish stats exports from Story save backups (ec99a9f)
+- What: the text above JSON and CSV now warns that neither option restores a Story save. This puts the distinction from Help at the point where players choose an export. Export contents and checkpoint saving are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c892-390x844-before.png) / [after](sprint-shots/c892-390x844-after.png) and [landscape before](sprint-shots/c892-844x390-before.png) / [after](sprint-shots/c892-844x390-after.png). The warning fits on one line above both export buttons in both layouts. Both buttons and nearby history filters remain fully visible and the same size.
+- Regression: 6/6 native stats labels, Stats CSV, web export compatibility, Stats in Play, browser save and popup focus. Last full native 107/107 at 18:44 SGT.

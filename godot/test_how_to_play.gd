@@ -13,6 +13,7 @@ func run():
  assert(guardian_steps.size() == 4)
  for i in range(4):
   assert(guardian_steps[i].begins_with(["SHIELD:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:"][i]))
+ assert("in Story, it targets your lane" in guardian_steps[1])
  assert("bonus points" in guardian_steps[3] and "Missing stars is safe." in guardian_steps[3])
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]

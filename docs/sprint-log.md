@@ -3974,3 +3974,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Chase guidance now connects the Shadow meter to the distance behind the player and explains that getting caught ends a run even when hearts remain. It keeps the effects of treats and hits. Rules and balance are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c851-390x844-before.png) / [after](sprint-shots/c851-390x844-after.png) and [landscape before](sprint-shots/c851-844x390-before.png) / [after](sprint-shots/c851-844x390-after.png). The entire Chase note is readable at both sizes without horizontal scrolling.
 - Regression: 4/4 focused native suites (Help, shadow creep, in-play stats and systems). Last full 107/107 at 11:44 SGT.
+
+### Cycle 852 (Dec 17) - explain when to jump the collapsing star bridge in Help (98261f9)
+- What: Read the Track now distinguishes the crack warning from the moment to jump and says the gap covers all three lanes, so lane changes are not an alternative. Chase and Shadow Comet gameplay are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c852-390x844-before.png) / [after](sprint-shots/c852-390x844-after.png) and [landscape before](sprint-shots/c852-844x390-before.png) / [after](sprint-shots/c852-844x390-after.png). The instruction fits in the original three lines in both layouts, without moving the Guardian hint.
+- Regression: 4/4 focused native suites (Help, Comet bridge, Comet fairness, Story voice). The bridge suites check a post-drop jump can clear the gap and lane-only avoidance fails in every lane. Last full 107/107 at 11:44 SGT.

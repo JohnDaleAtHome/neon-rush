@@ -4074,3 +4074,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: write the mode picker's gold-goal counts as gold runs rather than gold xN. Counts and the mode picker behavior are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c871-390x844-before.png) / [after](sprint-shots/c871-390x844-after.png) and [landscape before](sprint-shots/c871-844x390-before.png) / [after](sprint-shots/c871-844x390-after.png). The staged Classic and Chase records say 1 gold run and 12 gold runs. Both fit alongside the scores, and the full picker stays in view in each layout.
 - Regression: 6/6 native stats in play, save, remembered mode, stats labels, difficulty data and run totals suites. Last full native 107/107 at 15:32 SGT.
+
+### Cycle 872 (Dec 17) - keep the Mission best score visible after a clear (8d25ae3)
+- What: show the Mission best score and clear count together in the mode picker. Previously the first clear replaced the best score there. Recording, saves and mode selection are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c872-390x844-before.png) / [after](sprint-shots/c872-390x844-after.png) and [landscape before](sprint-shots/c872-844x390-before.png) / [after](sprint-shots/c872-844x390-after.png). The staged 12,345 best and 12 clears fit on one line in the selection and dropdown without moving the controls in either layout.
+- Regression: 6/6 native stats in play, save, remembered mode, stats labels, difficulty data and run totals suites. Last full native 107/107 at 15:32 SGT.

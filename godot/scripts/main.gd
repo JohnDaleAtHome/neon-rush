@@ -800,7 +800,7 @@ func pause_guardian_summary() -> String:
    shield_text = "Shield closed: you're lined up"
   else:
    shield_text = "Shield closed: line up in the %s lane" % ["left", "center", "right"][boss_lane]
- return "Guardian %d / %d - Hearts %d\n%s" % [boss_hp, guardian_max_hp(), hearts, shield_text]
+ return "Guardian %d / %d · Hearts %d · Time %s\n%s" % [boss_hp, guardian_max_hp(), hearts, format_hud_elapsed(int(elapsed)), shield_text]
 
 func pause_run_totals() -> String:
  return "%s pts - %sm - %s treats" % [format_result_number(int(score)), format_result_number(int(distance)), format_result_number(int(collected))]

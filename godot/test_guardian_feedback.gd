@@ -62,8 +62,13 @@ func run():
  assert(g.last_open and g.boss_hits == 0)
  assert(g.progress_label.text == "FINAL HIT - ALIGN AND FIRE")
  g.lane = g.boss_lane
+ var fight_time: float = g.elapsed
+ var fight_clock: float = g.boss_clock
  g.toggle_pause()
+ assert("Guardian 1 / 3 · Hearts %d · Time %s" % [g.hearts, g.format_hud_elapsed(int(fight_time))] in g.message.text)
  assert(g.message.text.ends_with("Final hit: you're lined up. Fire!"))
+ g._process(2)
+ assert(g.elapsed == fight_time and g.boss_clock == fight_clock)
  g.toggle_pause()
  g.lane = (g.boss_lane + 1) % 3
  g.toggle_pause()

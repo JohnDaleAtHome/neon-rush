@@ -794,6 +794,10 @@ func pause_guardian_summary() -> String:
 func pause_run_totals() -> String:
  return "%s pts - %sm - %s treats" % [format_result_number(int(score)), format_result_number(int(distance)), format_result_number(int(collected))]
 
+func pause_shield_status() -> String:
+ # Daily and the standard endless modes end on the first unshielded collision.
+ return "Shield ready" if shield else "No shield"
+
 func pause_gold_goal() -> String:
  var meters_left := maxi(0, 250 - int(distance))
  var treats_left := maxi(0, 10 - collected)
@@ -854,13 +858,11 @@ func toggle_pause():
    var retry := str(stats.get("daily_last_date", "")) == daily_date()
    var remaining := maxi(0, DAILY_GOAL - int(distance))
    var ritual := "Daily replay: %dm to finish" % remaining if retry else "Daily Ritual: %dm to clear" % remaining
-   # Daily ends on the first unshielded collision, regardless of the hearts counter.
-   var protection := "Shield ready" if shield else "No shield"
-   message.text = "PAUSED - your run is frozen.\n%s · %s\n%d pts - %d treats" % [ritual, protection, int(score), collected]
+   message.text = "PAUSED - your run is frozen.\n%s · %s\n%d pts - %d treats" % [ritual, pause_shield_status(), int(score), collected]
   elif mode == "chase":
    message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), pause_gold_goal()]
   else:
-   message.text = "PAUSED - your run is frozen.\n%s\n%s" % [pause_run_totals(), pause_gold_goal()]
+   message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\n%s" % [display_mode(mode), pause_shield_status(), pause_run_totals(), pause_gold_goal()]
  else:
   progress_label.show()
   status_label.show()

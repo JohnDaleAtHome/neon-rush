@@ -128,10 +128,13 @@ func run():
   assert(g.message.text.is_empty(), "start banner has cleared before pausing")
   g.distance = gold_case[1]
   g.collected = gold_case[2]
+  g.shield = g.mode == "hard"
   g.toggle_pause()
   assert(g.message.text.ends_with(gold_case[3]))
+  if g.mode != "chase":
+   assert(g.message.text.split("\n")[1] == "%s · %s" % [g.display_mode(g.mode), "Shield ready" if g.shield else "No shield"])
   assert_pause_back(g)
   g.on_action()
-  assert(not g.paused and g.distance == gold_case[1] and g.collected == gold_case[2])
+  assert(not g.paused and g.distance == gold_case[1] and g.collected == gold_case[2] and g.shield == (g.mode == "hard"))
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

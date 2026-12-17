@@ -15,12 +15,19 @@ func run():
   g.score = 800.0
   g.distance = 50.0
   g.collected = 3
+  if mode == "mission":
+   g.mission_phase = 1
+   g.mission_cores = 6
   g.toggle_pause()
   g.request_discard("restart")
+  if mode == "mission":
+   assert(g.message.text == "Restart the Mission?\nYour current attempt will end.\nYou'll start back at Phase 1: Gather mochi.")
+   assert(g.mission_phase == 1 and g.mission_cores == 6 and g.running and g.paused)
   assert(not g.stats.has(mode))
   g.request_discard("restart")
   assert(g.stats[mode].runs == 1 and g.stats[mode].best == 800)
   assert(g.running and not g.paused and g.elapsed == 0)
+  if mode == "mission": assert(g.mission_phase == 0 and g.mission_cores == 0)
   g.elapsed = 4.0
   g.distance = 10.0
   g.toggle_pause()

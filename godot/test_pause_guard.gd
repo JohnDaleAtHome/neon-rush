@@ -88,6 +88,14 @@ func run():
  assert(not g.running and g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == 4)
  g.mode = "mission"
  g.start_level()
+ g.mission_cores = 5
+ g.hearts = 1
+ g.score = 1284
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Phase 1 / 3: Gather mochi\n5 / 6 mochi to open the crossing\nHearts 1 · 1,284 pts"))
+ assert_pause_back(g)
+ g.on_action()
+ assert(not g.paused and g.mission_phase == 0 and g.mission_cores == 5 and g.hearts == 1 and g.score == 1284)
  g.mission_phase = 1
  g.mission_time = 11.0
  g.hearts = 1

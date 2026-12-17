@@ -3883,3 +3883,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved (measured). Probe `godot/tools/w26_c833_mark_probe.gd`: reduced motion 100m -> "100m" with feedback time set; reduced motion 500m -> "500m!" (unchanged); light mode 320m -> "300m"; full motion 400m -> "400m". 5/5 PASS.
 - Also surveyed clean this cycle (no defect, no commit): Chase mid-run HUD and gold strip at 390x844 + 844x390; Cinnamon Grove mid-run; Storm Sea mid-run; mode dropdown popup with long best labels at both sizes; gold-goal strip states; retry advice map; magnet threshold text.
 - Validation: 7/7 focused native suites (game feel, near miss, stats in play, systems, daily ritual, campaign, moon names). Full native 107/107 at 09:07 SGT; next due by 10:07.
+
+### Cycle 834 (Dec 17) - give shield pickups text parity in reduced motion and light mode (7c52745)
+- What: the shield pickup popped "SHIELD UP" (or "SHIELD HELD" for a spare, c102) only through a feel-gated score pop, so reduced-motion and light-mode players got no word that a shield was picked up. The pickup now also sets the pickup feedback line, the same parity c604/c833 gave the distance marks.
+- Verdict: improved (measured). Probe `godot/tools/w26_c834_shield_probe.gd`: reduced motion first shield -> "SHIELD UP" with feedback time and shield held; reduced motion spare -> "SHIELD HELD"; light mode -> "SHIELD UP"; full motion -> "SHIELD UP" alongside the pop. 6/6 PASS.
+- Note: viewport screenshot capture broke in this environment around 09:23 SGT (workspace box restarted; viewport texture reads back null under xvfb and plain headless since, on scripts that captured fine at 09:20-09:23). This cycle used a logic probe per the playbook's feel/logic path; no visual change. Surveys before the outage found no defect on the mission guardian-wake moment at 390x844 + 844x390.
+- Validation: full native 107/107 at 09:38 SGT (four batches, 20+26+31+30); next due by 10:38.

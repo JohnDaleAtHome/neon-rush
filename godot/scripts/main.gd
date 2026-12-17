@@ -779,6 +779,15 @@ func pause_guardian_summary() -> String:
 func pause_run_totals() -> String:
  return "%s pts - %sm - %s treats" % [format_result_number(int(score)), format_result_number(int(distance)), format_result_number(int(collected))]
 
+func pause_gold_goal() -> String:
+ var meters_left := maxi(0, 250 - int(distance))
+ var treats_left := maxi(0, 10 - collected)
+ if run_goal or (meters_left == 0 and treats_left == 0): return "Gold goal met!"
+ var remaining := PackedStringArray()
+ if meters_left > 0: remaining.append("%dm" % meters_left)
+ if treats_left > 0: remaining.append("%d %s" % [treats_left, "treat" if treats_left == 1 else "treats"])
+ return "Gold: %s to go" % " and ".join(remaining)
+
 func toggle_pause():
  if not running: return
  paused = not paused
@@ -824,15 +833,9 @@ func toggle_pause():
    var ritual := "Daily replay: %s" % progress if retry else "Daily Ritual: %s" % progress
    message.text = "PAUSED - your run is frozen.\n%s · Hearts %d\n%d pts - %d treats" % [ritual, hearts, int(score), collected]
   elif mode == "chase":
-   # W26 cycle 168: chase runs the same 250m + 10 treats gold goal as the
-   # other endless modes - the pause card never showed its progress.
-   var chase_goal := "Gold goal met!" if run_goal else "Gold: %d / 250m - %d / 10 treats" % [mini(250, int(distance)), mini(10, collected)]
-   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), chase_goal]
+   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), pause_gold_goal()]
   else:
-   # W26 cycle 167: the endless pause card showed raw stats but not the
-   # gold-goal progress - the run's objective (mirrors the live goal strip).
-   var goal_line := "Gold goal met!" if run_goal else "Gold: %d / 250m - %d / 10 treats" % [mini(250, int(distance)), mini(10, collected)]
-   message.text = "PAUSED - your run is frozen.\n%s\n%s" % [pause_run_totals(), goal_line]
+   message.text = "PAUSED - your run is frozen.\n%s\n%s" % [pause_run_totals(), pause_gold_goal()]
  else:
   progress_label.show()
   status_label.show()

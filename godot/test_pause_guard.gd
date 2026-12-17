@@ -61,5 +61,14 @@ func run():
  assert("Phase 2 / 3 · 1,284 pts" in g.message.text)
  g.on_action()
  assert(not g.paused and g.mission_time == 11.0 and g.score == 1284)
+ for gold_case in [["classic", 173.0, 7, "Gold: 77m and 3 treats to go"], ["chase", 272.0, 9, "Gold: 1 treat to go"], ["chill", 249.9, 10, "Gold: 1m to go"], ["rush", 250.0, 10, "Gold goal met!"]]:
+  g.mode = gold_case[0]
+  g.start_level()
+  g.distance = gold_case[1]
+  g.collected = gold_case[2]
+  g.toggle_pause()
+  assert(g.message.text.ends_with(gold_case[3]))
+  g.on_action()
+  assert(not g.paused and g.distance == gold_case[1] and g.collected == gold_case[2])
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

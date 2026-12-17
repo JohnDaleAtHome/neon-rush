@@ -4798,6 +4798,7 @@ func finish_story():
  if not is_instance_valid(reunion_card):
   reunion_card=load("res://scripts/visuals/reunion_card.gd").new(self)
   overlay_root.add_child(reunion_card)
+ reunion_card.show_starlight_bonus(finale_stars, format_result_number(starlight_points()))
  reunion_card.show();reunion_card.arrange();reunion_card.primary.grab_focus()
  panel.hide();message.hide()
 

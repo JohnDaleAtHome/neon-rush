@@ -3964,3 +3964,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: keyboard Help now distinguishes Escape closing the open popup from Escape pausing or resuming a run. Players can use the shortcut from a popup without worrying about restarting a paused run. Input behavior is unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c849-390x844-before.png) / [after](sprint-shots/c849-390x844-after.png) and [landscape before](sprint-shots/c849-844x390-before.png) / [after](sprint-shots/c849-844x390-after.png). The full hint fits in two lines after the existing shortcuts at both sizes.
 - Regression: 4/4 focused native suites (Help, popup focus, pause guard and controls). The Help test already checks that Escape closes each nested popup while the game state stays unchanged. Last full 107/107 at 11:44 SGT.
+
+### Cycle 850 (Dec 17) - explain that shields do not stack (26f6150)
+- What: the Help panel explained one hit per shield but left open whether picking up a second shield would protect the next hit too. Help now says the player can carry only one at a time. Pickup and hit behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c850-390x844-before.png) / [after](sprint-shots/c850-390x844-after.png) and [landscape before](sprint-shots/c850-844x390-before.png) / [after](sprint-shots/c850-844x390-after.png). The rule adds one line and the full sentence is visible in both orientations.
+- Regression: 4/4 focused native suites (Help, systems, Guardian pickups and game feel). Last full 107/107 at 11:44 SGT.

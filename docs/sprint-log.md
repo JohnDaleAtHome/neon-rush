@@ -3984,3 +3984,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Touch Help names the Movement buttons setting and makes clear it hides the buttons without disabling swipes. It retains the Guardian FIRE exception and the PAUSE instruction. Controls and saved settings are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c853-390x844-before.png) / [after](sprint-shots/c853-390x844-after.png) and [landscape before](sprint-shots/c853-844x390-before.png) / [after](sprint-shots/c853-844x390-after.png). The full Touch section, including the new line, is visible in both orientations.
 - Regression: full native 107/107 at 12:42 SGT, including Help, control and comfort options, touch cancellation, and Guardian gesture handling.
+
+### Cycle 854 (Dec 17) - name the opening hint switch for every mode (329e55a)
+- What: Settings now calls the switch Run-start hints. The former label, Story guidance, implied it was Story-only, but it controls how long the opening hint stays visible in all modes. Story narration, hint timing, and saved setting values are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c854-390x844-before.png) / [after](sprint-shots/c854-390x844-after.png) and [landscape before](sprint-shots/c854-844x390-before.png) / [after](sprint-shots/c854-844x390-after.png). The replacement fits on one line beside the switch at both sizes, without shifting other controls.
+- Regression: 5/5 focused native suites (Settings footer, comfort options, legacy migration, systems and Help). Last full 107/107 at 12:42 SGT.

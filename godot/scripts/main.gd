@@ -871,7 +871,7 @@ func toggle_pause():
    elif mission_phase == 2:
     message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
    else:
-    message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%d / 6 mochi to open the crossing\nHearts %d · %s pts" % [mission_cores, hearts, format_result_number(int(score))]
+    message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%d / 6 mochi to open the crossing\nHearts %d · %s pts · Time %s" % [mission_cores, hearts, format_result_number(int(score)), format_hud_elapsed(int(elapsed))]
   elif mode == "daily":
    var retry := str(stats.get("daily_last_date", "")) == daily_date()
    var remaining := maxi(0, DAILY_GOAL - int(distance))

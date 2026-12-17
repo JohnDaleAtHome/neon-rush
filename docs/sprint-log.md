@@ -4059,3 +4059,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: label the lane change choices as short, standard and long swipes instead of sensitive, standard and deliberate. Only the labels change; the swipe distances and option order stay the same.
 - Verdict: improved. Inspected the open dropdown in [portrait before](sprint-shots/c868-390x844-before.png) / [after](sprint-shots/c868-390x844-after.png) and [landscape before](sprint-shots/c868-844x390-before.png) / [after](sprint-shots/c868-844x390-after.png). All choices and the selected marker remain visible. The alternatives now say how the player's gesture differs from standard.
 - Regression: 6/6 targeted native touch cancellation, comfort, Settings footer, popup focus, Help and retry input suites. Last full native 107/107 at 14:44 SGT.
+
+### Cycle 869 (Dec 17) - show touch players how to resume a paused run (d968eea)
+- What: replace the instruction to stop the run with guidance to use PAUSE and then RESUME, matching the touch button in each state. Pause behavior is unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c869-390x844-before.png) / [after](sprint-shots/c869-390x844-after.png) and [landscape before](sprint-shots/c869-844x390-before.png) / [after](sprint-shots/c869-844x390-after.png). Both renders show the two controls together on their own line with no clipping or change to the Touch section's height.
+- Regression: 6/6 native Help, comfort, Settings footer, popup focus, stats and touch cancellation suites. Last full native 107/107 at 14:44 SGT.

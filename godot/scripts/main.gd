@@ -4890,6 +4890,11 @@ func open_settings():
    fire_note.text = "Guardian fights still show FIRE if movement buttons are off."
    fire_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(fire_note)
+  if key == "tap":
+   var tap_note = Label.new()
+   tap_note.text = "Tap the open play area to jump. Swipe up still works with this off."
+   tap_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(tap_note)
  var motion_choice = OptionButton.new()
  for label in ["Motion: system preference","Motion: full","Motion: reduced"]: motion_choice.add_item(label)
  motion_choice.selected = 0 if options.motion_system else 2 if options.motion else 1

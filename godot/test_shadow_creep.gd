@@ -63,5 +63,13 @@ func run():
  assert(g.progress_label.text=="GOAL COMPLETE / SHADOW GAP" and g.chain_bar.position.y>g.progress_label.position.y)
  g.toggle_pause()
  assert(not "Magnet" in g.message.text)
+ g.toggle_pause()
+ g.shield=true;g.magnet_time=1.5
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Shield ready · Magnet 1.5s\nCollect treats to push it back."))
+ g.toggle_pause();g.guard=0.0;g.hurt()
+ assert(not g.shield and g.hearts==1 and is_equal_approx(g.shadow_gap,5.7))
+ g.toggle_pause()
+ assert(not "Shield ready" in g.message.text and "Magnet 1.5s" in g.message.text)
  print("PASS shadow motion, Chase HUD, and post-gold shadow meter respects magnet priority")
  quit()

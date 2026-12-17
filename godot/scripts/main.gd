@@ -874,7 +874,10 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%d pts - %d treats" % [ritual, pause_shield_status(), int(score), collected]
   elif mode == "chase":
    message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\n%s" % [pause_shadow_text(), hearts, pause_run_totals(), pause_gold_goal()]
-   if magnet_time > 0.0: message.text += "\n" + pause_magnet_status()
+   var power_ups := PackedStringArray()
+   if shield: power_ups.append(pause_shield_status())
+   if magnet_time > 0.0: power_ups.append(pause_magnet_status())
+   if not power_ups.is_empty(): message.text += "\n" + " · ".join(power_ups)
    message.text += pause_shadow_advice()
   else:
    var power_ups := pause_shield_status()

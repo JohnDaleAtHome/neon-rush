@@ -19,6 +19,13 @@ func run():
   orb.set_meta("kind","orb")
   g.entities.append(orb)
   g._process(0.01)
+  if i == 1:
+   var chain_on_pause: float = g.chain_time
+   g.toggle_pause()
+   assert("Chain 2/3 (%.1fs)" % chain_on_pause in g.message.text)
+   g._process(2.0)
+   assert(g.chain == 2 and g.chain_time == chain_on_pause and g.magnet_time == 0.0)
+   g.toggle_pause()
  assert(g.collected == 3 and g.chain_bonus == 25 and g.magnet_time > 0)
  # The shield pickup wears its authored bubble-and-charm visual.
  g.shield_time = 0.01
@@ -32,7 +39,7 @@ func run():
  g.toggle_pause()
  var score = g.score
  var magnet_on_pause: float = g.magnet_time
- assert("Magnet %.1fs" % magnet_on_pause in g.message.text)
+ assert("Magnet %.1fs" % magnet_on_pause in g.message.text and not "Chain" in g.message.text)
  g._process(2)
  assert(g.score == score and g.magnet_time == magnet_on_pause)
  g.toggle_pause()
@@ -40,7 +47,7 @@ func run():
  assert(g.magnet_time < magnet_on_pause)
  g.magnet_time = 0.0
  g.toggle_pause()
- assert(not "Magnet" in g.message.text)
+ assert(not "Magnet" in g.message.text and not "Chain" in g.message.text)
  g.toggle_pause()
  g.return_menu()
  g.open_settings()

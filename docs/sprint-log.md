@@ -3934,3 +3934,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the locked Settings switch listed the two goals in dim text without saying where or whether they had to happen together. The switch now explicitly says locked, and a readable note names CHILL, CLASSIC, RUSH and CHASE and says both goals are needed in one run. The note is only shown while locked; unlock and selection behavior is unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c843-390x844-before.png) / [after](sprint-shots/c843-390x844-after.png) and [landscape before](sprint-shots/c843-844x390-before.png) / [after](sprint-shots/c843-844x390-after.png). The full note and the close control are readable at the bottom of Settings in both sizes.
 - Regression: 5/5 focused suites (gold unlock, control and comfort options, runner materials and How to Play). Last full native 107/107 at 10:43 SGT.
+
+### Cycle 844 (Dec 17) - make the visual effects toggle self-explanatory (f05c18f)
+- What: replace 'Light quality', which can sound like a lighting option, with 'Fewer visual effects' so players can tell what switching it on does. Setting, stored value and applied effects are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c844-390x844-before.png) / [after](sprint-shots/c844-390x844-after.png) and [landscape before](sprint-shots/c844-844x390-before.png) / [after](sprint-shots/c844-844x390-after.png). The label stays on one line with room before the switch, and the other controls stay in place in both layouts.
+- Regression: 5/5 focused native suites (comfort, controls, Settings footer, scene art and How to Play). Last full native 107/107 at 10:43 SGT.

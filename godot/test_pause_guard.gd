@@ -58,6 +58,17 @@ func run():
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and g.dew == 4)
+ g.level = 4
+ g.pieces = g.PIECES.slice(0, 4)
+ g.start_level()
+ g.elapsed = 14.0
+ g.shadow_gap = 4.2
+ g.hearts = 1
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Path to Eclipse Key: 50%\nShadow 4.2m (too close!)  /  Hearts 1"), g.message.text)
+ assert_pause_back(g)
+ g.on_action()
+ assert(not g.paused and g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2) and g.hearts == 1)
  g.mode = "daily"
  g.stats.erase("daily_last_date")
  g.start_level()

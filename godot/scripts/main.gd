@@ -788,6 +788,9 @@ func pause_gold_goal() -> String:
  if treats_left > 0: remaining.append("%d %s" % [treats_left, "treat" if treats_left == 1 else "treats"])
  return "Gold: %s to go" % " and ".join(remaining)
 
+func pause_story_piece_goal() -> String:
+ return "Path to %s: %d%%" % [PIECES[level], mini(100, int(elapsed / [24, 25, 26, 27, 28][level] * 100))]
+
 func toggle_pause():
  if not running: return
  paused = not paused
@@ -815,11 +818,11 @@ func toggle_pause():
   # W26 cycle 116: pausing mid-guardian-fight showed dew/mochi - irrelevant
   # during the boss; the fight's state is guardian HP and hearts.
   if mode == "story" and level == 4:
-   message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_shadow_text(), hearts]
+   message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), pause_shadow_text(), hearts]
   elif mode == "story" and level == 5:
    message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
   elif mode == "story":
-   var goal: String = "Launch pad: %d / 6 dew" % mini(dew, 6) if level == 0 else "Path to %s: %d%%" % [PIECES[level], mini(100, int(elapsed / [24, 25, 26, 27, 28][level] * 100))]
+   var goal: String = "Launch pad: %d / 6 dew" % mini(dew, 6) if level == 0 else pause_story_piece_goal()
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, hearts, pieces.size(), "  /  %s pts" % format_result_number(int(score)) if level > 0 else ""]
   elif mode == "mission":
    if mission_phase == 1:

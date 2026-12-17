@@ -4914,11 +4914,16 @@ func open_settings():
  shape_choice.item_selected.connect(func(i): options.shape = ["rabbit","sphere","diamond"][i]; save_options(); apply_options())
  list.add_child(shape_choice)
  var gold = CheckButton.new()
- gold.text = "Gold accents" if gold_unlocked else "Gold: reach 250m + 10 treats"
+ gold.text = "Gold accents" if gold_unlocked else "Gold accents (locked)"
  gold.disabled = not gold_unlocked
  gold.button_pressed = options.gold and gold_unlocked
  gold.toggled.connect(func(on): options.gold = on; save_options(); apply_options())
  list.add_child(gold)
+ if not gold_unlocked:
+  var gold_hint = Label.new()
+  gold_hint.text = "In one CHILL, CLASSIC, RUSH or CHASE run, reach 250m and collect 10 treats."
+  gold_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+  list.add_child(gold_hint)
  var footer = Button.new()
  footer.text = "DONE - CLOSE SETTINGS"
  footer.custom_minimum_size.y = 44

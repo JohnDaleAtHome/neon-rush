@@ -4064,3 +4064,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: replace the instruction to stop the run with guidance to use PAUSE and then RESUME, matching the touch button in each state. Pause behavior is unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c869-390x844-before.png) / [after](sprint-shots/c869-390x844-after.png) and [landscape before](sprint-shots/c869-844x390-before.png) / [after](sprint-shots/c869-844x390-after.png). Both renders show the two controls together on their own line with no clipping or change to the Touch section's height.
 - Regression: 6/6 native Help, comfort, Settings footer, popup focus, stats and touch cancellation suites. Last full native 107/107 at 14:44 SGT.
+
+### Cycle 870 (Dec 17) - group large distance, treat and attempt records (7e534c3)
+- What: use the existing score formatter for large distances, treat counts and attempt counts in each mode's stats block. This changes display only, not recording, saves or exports.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c870-390x844-before.png) / [after](sprint-shots/c870-390x844-after.png) and [landscape before](sprint-shots/c870-844x390-before.png) / [after](sprint-shots/c870-844x390-after.png). The staged Story records now read 23,456m, 1,234 treats and 5,432 attempts, matching the score format without a change in wrapping. Small numbers are unchanged.
+- Regression: full native 107/107 at 15:32 SGT (20/20, 26/26, 31/31, 30/30; exact suite inventory). The added stats test checks all three large values and the existing small and empty records. Fixed a test-only type declaration and reran its suite before push.

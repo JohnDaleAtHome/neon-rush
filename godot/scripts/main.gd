@@ -4888,10 +4888,10 @@ func open_settings():
   button.toggled.connect(func(on): options[key] = on; save_options(); apply_options())
   list.add_child(button)
   if key == "buttons":
-   var fire_note = Label.new()
-   fire_note.text = "Guardian fights still show FIRE if movement buttons are off."
-   fire_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-   list.add_child(fire_note)
+   var movement_note = Label.new()
+   movement_note.text = "Swipes still work with buttons off. FIRE stays in guardian fights."
+   movement_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(movement_note)
   if key == "tap":
    var tap_note = Label.new()
    tap_note.text = "Tap the open play area to jump. Swipe up still works with this off."

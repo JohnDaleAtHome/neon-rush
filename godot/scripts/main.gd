@@ -4904,7 +4904,7 @@ func open_settings():
  hand.item_selected.connect(func(i): options.hand = ["center","left","right"][i]; save_options(); apply_options())
  list.add_child(hand)
  var sensitivity = OptionButton.new()
- for label in ["Lane swipe: sensitive","Lane swipe: standard","Lane swipe: deliberate"]: sensitivity.add_item(label)
+ for label in ["Lane change: short swipe","Lane change: standard swipe","Lane change: long swipe"]: sensitivity.add_item(label)
  sensitivity.selected = [30,45,65].find(int(options.swipe))
  sensitivity.item_selected.connect(func(i): options.swipe = [30,45,65][i]; save_options())
  list.add_child(sensitivity)

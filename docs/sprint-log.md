@@ -4089,3 +4089,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the stats popup now labels the time as run time since the engine update. Old saves can carry forward attempt, distance and treat counts, but the legacy import does not include run time. No save, import, export or tally behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c874-390x844-before.png) / [after](sprint-shots/c874-390x844-after.png) and [landscape before](sprint-shots/c874-844x390-before.png) / [after](sprint-shots/c874-844x390-after.png). With staged legacy totals, both put the scope and unchanged 1h 30m on the same line without changing the layout.
 - Regression: 6/6 native discard, popup focus, run totals, Stats CSV, stats in play and stats labels suites. Last full native 107/107 at 15:32 SGT.
+
+### Cycle 875 (Dec 17) - keep browser stats values with their units (02b0091)
+- What: give recorded attempts their own line and bind the total treat count to its unit, so the stats popup no longer wraps the unit alone. Totals and exports are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c875-390x844-before.png) / [after](sprint-shots/c875-390x844-after.png) and [landscape before](sprint-shots/c875-844x390-before.png) / [after](sprint-shots/c875-844x390-after.png). The staged distance and 1,234 treats now fit together on the second line, taking up the same two lines as before in both layouts.
+- Regression: full native 107/107 at 16:23 SGT (20/20, 26/26, 31/31, 30/30; exact inventory). Updated stats labels test for grouped values and the one-attempt case.

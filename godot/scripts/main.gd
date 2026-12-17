@@ -822,7 +822,7 @@ func toggle_pause():
    var retry := str(stats.get("daily_last_date", "")) == daily_date()
    var progress := "%d / %dm" % [mini(DAILY_GOAL, int(distance)), DAILY_GOAL]
    var ritual := "Daily replay: %s" % progress if retry else "Daily Ritual: %s" % progress
-   message.text = "PAUSED - your run is frozen.\n%s\n%d pts - %d treats" % [ritual, int(score), collected]
+   message.text = "PAUSED - your run is frozen.\n%s · Hearts %d\n%d pts - %d treats" % [ritual, hearts, int(score), collected]
   elif mode == "chase":
    # W26 cycle 168: chase runs the same 250m + 10 treats gold goal as the
    # other endless modes - the pause card never showed its progress.

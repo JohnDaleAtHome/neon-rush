@@ -4094,3 +4094,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: give recorded attempts their own line and bind the total treat count to its unit, so the stats popup no longer wraps the unit alone. Totals and exports are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c875-390x844-before.png) / [after](sprint-shots/c875-390x844-after.png) and [landscape before](sprint-shots/c875-844x390-before.png) / [after](sprint-shots/c875-844x390-after.png). The staged distance and 1,234 treats now fit together on the second line, taking up the same two lines as before in both layouts.
 - Regression: full native 107/107 at 16:23 SGT (20/20, 26/26, 31/31, 30/30; exact inventory). Updated stats labels test for grouped values and the one-attempt case.
+
+### Cycle 876 (Dec 17) - label the tint selector for every runner shape (c853761)
+- What: name the color selection Runner tint instead of Rabbit accents. It already sets the tint on the Sphere and Diamond as well as accents on the Moon Rabbit. Materials, settings and gold behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c876-390x844-before.png) / [after](sprint-shots/c876-390x844-after.png) and [landscape before](sprint-shots/c876-844x390-before.png) / [after](sprint-shots/c876-844x390-after.png). With Sphere chosen, the selector now reads Runner tint: mint without changing the layout or implying the setting is rabbit-only.
+- Regression: 6/6 native comfort, controls, runner material, popup focus, Settings footer and Help suites. Last full native 107/107 at 16:23 SGT.

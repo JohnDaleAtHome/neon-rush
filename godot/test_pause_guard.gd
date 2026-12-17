@@ -145,5 +145,18 @@ func run():
   assert_pause_back(g)
   g.on_action()
   assert(g.shadow_gap == gap)
+ g.shadow_gap = 4.2
+ g.elapsed = 14.0
+ g.toggle_pause()
+ g.on_fresh_pressed()
+ assert(g.message.text == "Restart the Chase?\nYour current attempt will end.\nThe Shadow starts 20m behind.")
+ assert(is_equal_approx(g.shadow_gap, 4.2) and g.elapsed == 14.0)
+ assert_pause_back(g)
+ g.on_action()
+ assert(not g.paused and is_equal_approx(g.shadow_gap, 4.2) and g.elapsed == 14.0)
+ g.toggle_pause()
+ g.on_fresh_pressed()
+ g.on_fresh_pressed()
+ assert(not g.paused and g.running and g.mode == "chase" and g.shadow_gap == 20.0 and g.elapsed == 0.0)
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

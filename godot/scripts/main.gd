@@ -317,7 +317,8 @@ var action: Button
 var controls: HBoxContainer
 var current_action = ""
 var guard = 0.0
-var shadow_gap = 20.0
+const SHADOW_INITIAL_GAP := 20.0
+var shadow_gap = SHADOW_INITIAL_GAP
 var shadow_warning_active := false
 var story_line = ""
 var story_line_time = 0.0
@@ -918,12 +919,15 @@ func request_discard(destination: String):
    prompt = "Restart Level %d: %s?" % [level + 1, LEVEL_NAMES[level]] if mode == "story" else "Restart from the beginning?"
    if mode == "daily": prompt = "Restart the Daily run?\nThe course stays the same all day."
    if mode == "mission": prompt = "Restart the Mission?"
+   if mode == "chase": prompt = "Restart the Chase?"
   var daily_replay: bool = mode == "daily" and str(stats.get("daily_last_date", "")) == daily_date()
   if daily_replay and destination == "restart": prompt = "Restart the Daily replay?"
   message.text = prompt + "\nYour current attempt will end."
   if daily_replay: message.text += "\nToday's clear and streak are kept."
   if destination == "restart" and mode == "mission" and mission_phase > 0:
    message.text += "\nYou'll start back at Phase 1: Gather mochi."
+  if destination == "restart" and mode == "chase":
+   message.text += "\nThe Shadow starts %dm behind." % int(SHADOW_INITIAL_GAP)
   if destination == "menu" and mode == "story": message.text += "\nYour Story checkpoint is kept."
   if destination == "restart" and mode == "story" and not pieces.is_empty():
    message.text += "\nEarlier bridge pieces are kept."
@@ -1136,7 +1140,7 @@ func start_level(play_start_cue: bool = true):
  speed_mark = 0
  top_speed_announced = false
  guard = 0
- shadow_gap = 20
+ shadow_gap = SHADOW_INITIAL_GAP
  shadow_warning_active = false
  boss_hp = guardian_max_hp()
  guardian_waver_announced = false

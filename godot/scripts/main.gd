@@ -793,6 +793,11 @@ func pause_guardian_summary() -> String:
    shield_text = "Shield open: you're lined up. Fire!"
   else:
    shield_text = "Shield open: move %s, then fire" % ["left", "to center", "right"][boss_lane]
+ elif boss_clock > 0.0:
+  if lane == boss_lane:
+   shield_text = "Shield closed: you're lined up"
+  else:
+   shield_text = "Shield closed: line up in the %s lane" % ["left", "center", "right"][boss_lane]
  return "Guardian %d / %d - Hearts %d\n%s" % [boss_hp, guardian_max_hp(), hearts, shield_text]
 
 func pause_run_totals() -> String:

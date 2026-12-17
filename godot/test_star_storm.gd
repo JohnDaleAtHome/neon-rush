@@ -118,8 +118,12 @@ func run():
  g.toggle_pause()
  assert("Guardian calmed. Enjoy the starlight!" in g.message.text and "0 stars caught" in g.message.text)
  g.toggle_pause()
- for t in range(400):g._process(1.0/60)
+ for t in range(400):
+  for item in g.entities:
+   if item.get_meta("kind") == "star": item.position.x = g.player.position.x + 10.0
+  g._process(1.0/60)
  assert(not g.finale and not g.running)
+ assert(g.finale_stars == 0 and "Guardian calmed. Starlight was optional." in g.message.text)
  assert(g.action.text=="RETRY MISSION")
  g.stop_audio();g.queue_free();await process_frame
  print("STAR_STORM_TEST_PASS spawner/entry/visual/catch/miss/harmless/pause/reunion/mission SYNTHETIC")

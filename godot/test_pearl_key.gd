@@ -80,7 +80,9 @@ func run():
  check(g.finale and g.running,"mission win opens the star-storm finale")
  step(6)
  check(not g.running and g.message.text.begins_with("MISSION COMPLETE"),"mission four hits completes second window")
- check("Guardian calmed." in g.message.text and "starlight caught" in g.message.text,"mission results carry the starlight tally")
+ var caught: int = g.finale_stars
+ var bonus_note := "Starlight was optional." if caught == 0 else "%d bonus %s caught." % [caught, "star" if caught == 1 else "stars"]
+ check("Guardian calmed. " + bonus_note in g.message.text,"mission results frame starlight as a bonus")
  check(g.history[0].outcome.begins_with("Mission complete! Mochi gathered"),"mission keeps its stored outcome")
  # W26 cycle 693: starlight points read as their own breakdown line, not as distance.
  g.finale_stars=7;g.score=470;g.collected=4;g.chain_bonus=0;g.jump_bonus=0;g.risk_bonus=0

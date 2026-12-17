@@ -53,7 +53,7 @@ const LEVEL_HINTS := [
 	"Cinnamon Moon: slide under branches.\nJump low blocks. Help the firefly.",
 	"Storm Moon: jump waves. Slide under lightning arches.",
 	"Grab light to push the shadow back.\nHits bring it closer.",
-	"Five lights open the palace. FIRE when the shield falls.",
+	"Three lights open the palace.",
 ]
 
 static func mode_hint(mode: String) -> String:

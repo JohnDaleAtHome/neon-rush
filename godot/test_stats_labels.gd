@@ -9,6 +9,10 @@ func run():
  var snapshot = record.duplicate(true)
  assert(g.mode_records_text("story",record) == "STORY\nBest score: 1,028 pts\nLongest distance: 364m\nMost treats: 6\nLongest time: 30s\nRecorded level attempts: 4")
  assert("Recorded attempts: 4" in g.mode_records_text("normal",record))
+ var large_record: String = g.mode_records_text("story", {"distance": 23456, "treats": 1234, "runs": 5432})
+ assert("Longest distance: 23,456m" in large_record)
+ assert("Most treats: 1,234" in large_record)
+ assert("Recorded level attempts: 5,432" in large_record)
  assert("Best score: 0 pts" in g.mode_records_text("mission",{}))
  assert(record == snapshot)
  g.stats.story = record

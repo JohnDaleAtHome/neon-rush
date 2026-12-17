@@ -930,6 +930,8 @@ func request_discard(destination: String):
   if daily_replay and destination == "restart": prompt = "Restart the Daily replay?"
   message.text = prompt + "\nYour current attempt will end."
   if daily_replay: message.text += "\nToday's clear and streak are kept."
+  if run_goal and mode in ["easy", "normal", "hard", "chase"]:
+   message.text += "\nThis Gold goal still counts."
   if destination == "restart" and mode == "mission" and mission_phase > 0:
    message.text += "\nYou'll start back at Phase 1: Gather mochi."
   if destination == "restart" and mode == "chase":

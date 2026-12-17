@@ -286,7 +286,7 @@ func run():
  g.score=237;g.distance=180;g.collected=2;g.chain_bonus=20;g.jump_bonus=15;g.risk_bonus=10
  g.elapsed=47.0
  g.hearts=1;g.guard=0.0;g.hurt()
- assert(g.message.text.contains("0 points / 0m / 0 treats / 0s"),"the results first paint starts all counters together")
+ assert(g.message.text.contains("0\u00a0points / 0m / 0\u00a0treats / 0s"),"the results first paint starts all counters together")
  assert(g.message.text.contains("Distance: 0 pts · Treats: 0 pts"),"the first breakdown matches zero points")
  var opening_back_y: float = g.story_back.size.y
  for i in range(30): await process_frame
@@ -392,7 +392,7 @@ func run():
  assert(absf(g.get("beat_countup_dur")-2.0)<0.001,"a big score counts over 2s")
  var big_frames=0
  while g.beat_countup_target>=0 and big_frames<3000: await process_frame; big_frames+=1
- assert(g.message.text.contains("9,000 points"),"the long count settles on the final score")
+ assert(g.message.text.contains("9,000\u00a0points"),"the long count settles on the final score")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

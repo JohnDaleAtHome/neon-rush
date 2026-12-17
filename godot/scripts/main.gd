@@ -3897,7 +3897,7 @@ func format_run_result(args: Array) -> String:
  var treats := int(args[3])
  # Keep hours and minutes (or minutes and seconds) together when the row wraps.
  var duration := str(args[4]).replace(" ", "\u00a0")
- return "%s\n%s %s / %sm / %s %s / %s\n%s\n%s" % [args[0], format_result_number(points), "point" if points == 1 else "points", format_result_number(int(args[2])), format_result_number(treats), "treat" if treats == 1 else "treats", duration, args[5], args[6]]
+ return "%s\n%s\u00a0%s / %sm / %s\u00a0%s / %s\n%s\n%s" % [args[0], format_result_number(points), "point" if points == 1 else "points", format_result_number(int(args[2])), format_result_number(treats), "treat" if treats == 1 else "treats", duration, args[5], args[6]]
 
 func finish_run(reason: String, title_override: String = "", history_outcome: String = ""):
  var previous_distance := int(stats.get(mode, {}).get("distance", 0))

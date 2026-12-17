@@ -893,7 +893,7 @@ func toggle_pause():
    var power_ups := pause_shield_status()
    if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()
    elif chain > 0 and chain_time > 0.0: power_ups += " · " + pause_chain_status()
-   message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\n%s" % [display_mode(mode), power_ups, pause_run_totals(), pause_gold_goal()]
+   message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\nTime %s · %s" % [display_mode(mode), power_ups, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
  else:
   progress_label.show()
   status_label.show()

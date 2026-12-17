@@ -136,10 +136,15 @@ func run():
   g.distance = gold_case[1]
   g.collected = gold_case[2]
   g.shield = g.mode == "hard"
+  g.elapsed = 64.9 if g.mode == "hard" else 16.9
+  var elapsed_at_pause: float = g.elapsed
   g.toggle_pause()
   assert(g.message.text.ends_with(gold_case[3]))
   if g.mode != "chase":
    assert(g.message.text.split("\n")[1] == "%s · %s" % [g.display_mode(g.mode), "Shield ready" if g.shield else "No shield"])
+   assert(g.message.text.split("\n")[3].begins_with("Time %s · " % ("1m 04s" if g.mode == "hard" else "16s")))
+  g._process(2.0)
+  assert(g.elapsed == elapsed_at_pause)
   assert_pause_back(g)
   g.on_action()
   assert(not g.paused and g.distance == gold_case[1] and g.collected == gold_case[2] and g.shield == (g.mode == "hard"))

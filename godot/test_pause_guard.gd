@@ -49,5 +49,17 @@ func run():
  g.stats["daily_last_date"] = g.daily_date()
  g.toggle_pause()
  assert("Daily replay:" in g.message.text and "· Hearts 1" in g.message.text)
+ g.on_action()
+ g.mode = "mission"
+ g.start_level()
+ g.mission_phase = 1
+ g.mission_time = 11.0
+ g.hearts = 1
+ g.score = 1284
+ g.toggle_pause()
+ assert("Guardian wakes in 7s  /  Hearts 1" in g.message.text)
+ assert("Phase 2 / 3 · 1,284 pts" in g.message.text)
+ g.on_action()
+ assert(not g.paused and g.mission_time == 11.0 and g.score == 1284)
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

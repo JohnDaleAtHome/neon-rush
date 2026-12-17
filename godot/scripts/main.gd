@@ -815,7 +815,7 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary() if level == 5 else "PAUSED - your run is frozen.\nLevel %d / 6: %s%s\nHearts %d  /  Bridge %d of 5  /  %s" % [level + 1, LEVEL_NAMES[level], path_suffix, hearts, pieces.size(), "Dew %d" % dew if level == 0 else "Pts %d" % int(score)]
   elif mode == "mission":
    if mission_phase == 1:
-    message.text = "PAUSED - your run is frozen.\nGuardian wakes in %ds  /  Hearts %d" % [mission_wake_seconds(), hearts]
+    message.text = "PAUSED - your run is frozen.\nGuardian wakes in %ds  /  Hearts %d\nPhase 2 / 3 · %s pts" % [mission_wake_seconds(), hearts, format_result_number(int(score))]
    else:
     message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary() if mission_phase == 2 else "PAUSED - your run is frozen.\nPhase %d / 3 - Hearts %d - Mochi %d / 6" % [mission_phase + 1, hearts, mission_cores]
   elif mode == "daily":

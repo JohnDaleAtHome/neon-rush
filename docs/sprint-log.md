@@ -4756,3 +4756,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Modes and Goals explains that CHAIN shows how much time remains to catch another treat, while MAGNET counts down the active pull. No timer or score changes.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1007-390x844-before.png) / [after](sprint-shots/c1007-390x844-after.png) and [landscape before](sprint-shots/c1007-844x390-before.png) / [after](sprint-shots/c1007-844x390-after.png). The timer roles are together in a fully visible paragraph, one extra line at both sizes.
 - Regression: 4/4 native How to Play, Systems, HUD Telemetry and portrait framing. Latest full native 107/107 exact at 14:52:35 SGT (cycle 1005, player commit 7d094fa6).
+
+### Cycle 1008 (Dec 18) - explain the system motion setting in Visual Comfort (7eae0c75)
+- What: Visual Comfort tells browser players that Motion: system preference follows their device's reduced-motion setting. The manual override and visuals are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1008-390x844-before.png) / [after](sprint-shots/c1008-390x844-after.png) and [landscape before](sprint-shots/c1008-844x390-before.png) / [after](sprint-shots/c1008-844x390-after.png). It gives players the exact dropdown label and keeps the whole comfort section readable at both sizes.
+- Regression: 4/4 native How to Play, Motion Preference, Web Export Compat and portrait framing. Latest full native 107/107 exact at 14:52:35 SGT (cycle 1005, player commit 7d094fa6).

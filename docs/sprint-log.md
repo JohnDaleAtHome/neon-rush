@@ -4826,3 +4826,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Touch Help explains that swiping up just before landing queues another jump. No input or timing change.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1021-390x844-before.png) / [after](sprint-shots/c1021-390x844-after.png) and [landscape before](sprint-shots/c1021-844x390-before.png) / [after](sprint-shots/c1021-844x390-after.png). The new tip is fully visible alongside the jump control in both layouts.
 - Regression: 4/4 native How to Play, Portrait Framing, Jump Buffer and Touch Cancel. Jump Buffer verifies a near-landing input retriggers a jump and an earlier input expires. Latest full native 107/107 exact at 17:33:44 SGT (cycle 1019, player commit 4be89432).
+
+### Cycle 1022 (Dec 18) - explain the warning crack before the star bridge drops (b999a067)
+- What: Read the Track tells players that the bridge makes a short crack with sound on and that the crack is a warning, not the moment to jump. The visual crack remains an independent cue. No hazard timing or audio change.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1022-390x844-before.png) / [after](sprint-shots/c1022-390x844-after.png) and [landscape before](sprint-shots/c1022-844x390-before.png) / [after](sprint-shots/c1022-844x390-after.png). The complete wait-and-jump instruction is readable in both layouts.
+- Regression: 3/3 native How to Play, Portrait Framing and Comet Bridge. Latest full native 107/107 exact at 17:33:44 SGT (cycle 1019, player commit 4be89432).

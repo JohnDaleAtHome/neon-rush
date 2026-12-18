@@ -5064,6 +5064,10 @@ func open_settings():
   button.custom_minimum_size.y = 42
   button.toggled.connect(func(on): options[key] = on; save_options(); apply_options())
   list.add_child(button)
+ var stats_note = Label.new()
+ stats_note.text = "Smaller text keeps the same counters. Chase already uses it to fit the Shadow counter."
+ stats_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ list.add_child(stats_note)
  var touch_heading = Label.new()
  touch_heading.text = "TOUCH LAYOUT"
  touch_heading.add_theme_font_size_override("font_size", 18)

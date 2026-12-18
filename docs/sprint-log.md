@@ -4721,3 +4721,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Touch Help explains where to turn off tap-to-jump if taps cause unwanted jumps, and confirms that swiping up still jumps. Input and the default are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1000-390x844-before.png) / [after](sprint-shots/c1000-390x844-after.png) and [landscape before](sprint-shots/c1000-844x390-before.png) / [after](sprint-shots/c1000-844x390-after.png). The complete tip fits near the top of the Touch section in both. In landscape some of the pause tip now sits below the fold, reachable by scrolling.
 - Regression: full native 107/107 exact on-disk inventory on d2e33af6 at 14:03:56 SGT, including How to Play, Touch Cancel and portrait framing.
+
+### Cycle 1001 (Dec 18) - explain that leaving a Story attempt keeps its checkpoint (6da9fdad)
+- What: Story Saves Help distinguishes leaving the current attempt from erasing a Story checkpoint with New Journey. Save and exit behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1001-390x844-before.png) / [after](sprint-shots/c1001-390x844-after.png) and [landscape before](sprint-shots/c1001-844x390-before.png) / [after](sprint-shots/c1001-844x390-after.png). The entire Story Saves section, including both outcomes, is readable in both views.
+- Regression: 4/4 native How to Play, Pause Guard, Verified Save and portrait framing. Latest full native 107/107 exact at 14:03:56 SGT (cycle 1000).

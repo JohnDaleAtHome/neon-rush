@@ -104,7 +104,7 @@ func run():
  assert(g.pickup_feedback != "HALFWAY TO THE GUARDIAN", "the frost midpoint notice fires once")
  g.mission_time = 9.0
  g.update_hud()
- assert(g.progress_label.text == "THE GUARDIAN WAKES IN 9s" and is_equal_approx(g.chain_bar.size.x, 90.0))
+ assert(g.progress_label.text == "FROST CROSSING · SURVIVE 9s" and is_equal_approx(g.chain_bar.size.x, 90.0))
  assert(g.chain_bar.position.y > g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()), "survival meter is under its caption")
  g._process(18.1)
  assert(g.mission_phase == 2 and g.boss != null)

@@ -3597,7 +3597,7 @@ func update_hud():
   # mirrors the phase-2 trigger above; display only, not a tuning change.
   progress_label.text = "GATHER MOCHI: %d / 6" % mission_cores if mission_phase == 0 else "FROST CROSSING · SURVIVE %ds" % mission_wake_seconds()
   if mission_phase == 1 and not paused and banner_time <= 0.0:
-   message.text = "Slide under arches. Jump low blocks."
+   message.text = "Slide under arches. Jump low blocks." if options.buttons else "Swipe down for arches, up for low blocks."
  elif mode == "mission" and running and mission_phase == 2:
   progress_label.text = live_starlight_cue() if finale else "ALL LANES - JUMP AS IT NEARS" if eclipse_ring_event=="telegraph" else "JUMP WHEN THE RING REACHES YOU" if eclipse_ring_event=="incoming" else guardian_shield_cue()
  elif running and mode == "daily":

@@ -105,6 +105,12 @@ func run():
  g.banner_time = 0.01
  g._process(0.02)
  assert(g.message.text == "Slide under arches. Jump low blocks.", "the shorter frost hint stays after its banner")
+ g.options.buttons = false
+ g.update_hud()
+ assert(g.message.text == "Swipe down for arches, up for low blocks.", "gesture mode keeps swipe guidance after the opening banner")
+ g.options.buttons = true
+ g.update_hud()
+ assert(g.message.text == "Slide under arches. Jump low blocks.")
  assert(g.status_label.text == "ALL SIX MOCHI FOUND!", "the handoff confirms the pickup goal was met")
  g.pickup_feedback = ""
  g.pickup_feedback_time = 0.0

@@ -5009,3 +5009,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Midnight proof (Dec 19 SGT)
 - Exact 107/107 native suites at 00:03:51 SGT (20/20, 26/26, 31/31, 30/30) on the final Dec 18 player state, including the Daily replay target. Final remote Dec 18 tally: 137 validated improvements. This proof and ledger update do not count.
+
+### Cycle 1058 (Dec 19) - celebrate a new best only once the displayed score beats it (ca1ed610)
+- What: trigger the one-time best-score feedback from whole points, matching the live score display and saved results. Score accumulation, rewards and record storage did not change.
+- Verdict: improved. In the [native threshold probe](sprint-probes/c1058-best-threshold.txt) with a 1,000-point best, the old cue fired at internal 1,000.75 while the display still said 1,000. The new cue stays off at 1,000.75, fires once at 1,001, and does not repeat at 1,002. The saved threshold stayed 1,000 throughout. Stats in Play also checks the fractional tie, first whole point over it, one-shot behavior and no first-run cue.
+- Regression: exact full native 107/107 at 00:12:59 SGT (20/20, 26/26, 31/31, 30/30).

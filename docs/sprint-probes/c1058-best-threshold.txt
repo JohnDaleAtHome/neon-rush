@@ -1,0 +1,11 @@
+Before
+BEST_PROBE raw=1000.0 shown=1000 cue=false stored=1000
+BEST_PROBE raw=1000.75 shown=1000 cue=true stored=1000
+BEST_PROBE raw=1001.0 shown=1001 cue=false stored=1000
+BEST_PROBE raw=1002.0 shown=1002 cue=false stored=1000
+
+After
+BEST_PROBE raw=1000.0 shown=1000 cue=false stored=1000
+BEST_PROBE raw=1000.75 shown=1000 cue=false stored=1000
+BEST_PROBE raw=1001.0 shown=1001 cue=true stored=1000
+BEST_PROBE raw=1002.0 shown=1002 cue=false stored=1000

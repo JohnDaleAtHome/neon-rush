@@ -87,6 +87,7 @@ func run():
  g.toggle_pause()
  assert("Daily Ritual: 17m to clear · No shield" in g.message.text)
  assert("Time 1s" in g.message.text and not "Best Daily score" in g.message.text)
+ assert(not "Today's clear is kept." in g.message.text)
  assert_pause_back(g)
  g.on_fresh_pressed()
  assert(g.message.text == "Restart the Daily run?\nThe course stays the same all day.\nYour current attempt will end.")
@@ -121,6 +122,7 @@ func run():
  g.score = 3450.75
  g.toggle_pause()
  assert("Daily replay: 1m to finish · Shield ready" in g.message.text)
+ assert("\nToday's clear is kept.\n" in g.message.text)
  assert(g.message.text.ends_with("Daily best matched · 1 pt to beat it"))
  assert_pause_back(g)
  g.on_action()

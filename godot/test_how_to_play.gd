@@ -55,7 +55,7 @@ func run():
   var settings=g.popup_stack.back();var button=settings.get_child(0).get_child(0).get_child(3)
   assert(button.text=="HOW TO PLAY");button.grab_focus();button.pressed.emit();await process_frame
   var popup=g.popup_stack.back();var list=popup.get_child(0).get_child(0)
-  assert(list.get_child(0).text=="HOW TO PLAY" and list.get_child(1).has_focus())
+  assert(list.get_child(0).text=="HOW TO PLAY" and list.get_child(1).text=="BACK TO SETTINGS" and list.get_child(1).has_focus())
   assert(g.popup_stack.size()==2 and button.focus_mode==Control.FOCUS_NONE)
   var connections=g.get_viewport().size_changed.get_connections().size()
   for size in [Vector2i(390,844),Vector2i(320,568),Vector2i(844,390),Vector2i(1280,720),Vector2i(390,844)]:

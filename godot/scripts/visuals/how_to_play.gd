@@ -14,6 +14,7 @@ In Chase and the Shadow Comet, cracks warn that the star bridge is about to fall
 static func open(game):
  var list = game.popup_frame("HOW TO PLAY")
  var panel = list.get_parent().get_parent() as PanelContainer
+ list.get_child(1).text = "BACK TO SETTINGS"
  for section in SECTIONS:
   var heading = Label.new()
   heading.text = section[0]

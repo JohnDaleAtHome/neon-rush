@@ -4916,3 +4916,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Settings explains beside the scenery toggle that Guardian bonus round collectibles still appear if the sky moons and stars are hidden. No rendering or gameplay behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1039-390x844-before.png) / [after](sprint-shots/c1039-390x844-after.png) and [landscape before](sprint-shots/c1039-844x390-before.png) / [after](sprint-shots/c1039-844x390-after.png). The note is fully readable directly beneath its toggle in both.
 - Regression: 4/4 native Comfort Options, How to Play, Portrait Framing and Compact Moon Layout. Latest full native 107/107 exact at 20:44:23 SGT (cycle 1038, player commit 432f6c41).
+
+### Cycle 1040 (Dec 18) - separate touch layout from runner appearance in Settings (b77365b1)
+- What: Headings mark the start of the touch layout and runner appearance groups so the two sets of pickers can be found separately in the long Settings panel. No control behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1040-390x844-before.png) / [after](sprint-shots/c1040-390x844-after.png) and [landscape before](sprint-shots/c1040-844x390-before.png) / [after](sprint-shots/c1040-844x390-after.png). Both headings and their controls are visible in each viewport at the inspected scroll position.
+- Regression: 4/4 native Comfort Options, Runner Shapes, Portrait Framing and Touch Cancel. Latest full native 107/107 exact at 20:44:23 SGT (cycle 1038, player commit 432f6c41).

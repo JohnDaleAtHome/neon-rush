@@ -101,6 +101,18 @@ func run():
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and g.elapsed == 1 and g.stats.daily_streak == 7)
+ # Simulate pausing a run begun on the previous date, then restarting it.
+ var previous_daily_seed := hash(g.date_days_ago(1)) & 0x7fffffff
+ assert(previous_daily_seed != g.daily_seed())
+ g.rng.seed = previous_daily_seed
+ g.toggle_pause()
+ g.on_fresh_pressed()
+ assert(g.message.text == "Restart the Daily run?\nRestart uses today's new route.\nYour current attempt will end.\nClear today to keep your 7-day streak.")
+ assert(g.rng.seed == previous_daily_seed and g.paused)
+ assert_pause_back(g)
+ g.on_fresh_pressed()
+ assert(g.running and not g.paused and g.rng.seed == g.daily_seed())
+ assert(g.stats.daily_streak == 7 and g.stats.daily_last_date == g.date_days_ago(1))
  g.toggle_pause()
  g.on_fresh_pressed()
  assert(g.message.text.ends_with("Your current attempt will end.\nClear today to keep your 7-day streak."))

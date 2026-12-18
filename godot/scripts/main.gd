@@ -971,7 +971,9 @@ func request_discard(destination: String):
   var prompt := "Return to the main menu?"
   if destination == "restart":
    prompt = "Restart Level %d: %s?" % [level + 1, LEVEL_NAMES[level]] if mode == "story" else "Restart from the beginning?"
-   if mode == "daily": prompt = "Restart the Daily run?\nThe course stays the same all day."
+   if mode == "daily":
+    var route_note := "The course stays the same all day." if rng.seed == daily_seed() else "Restart uses today's new route."
+    prompt = "Restart the Daily run?\n" + route_note
    if mode == "mission": prompt = "Restart the Mission?"
    if mode == "chase": prompt = "Restart the Chase?"
   var daily_replay: bool = mode == "daily" and str(stats.get("daily_last_date", "")) == daily_date()

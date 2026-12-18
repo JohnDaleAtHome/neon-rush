@@ -209,11 +209,13 @@ func run():
  assert(g.action.text == "REPLAY DAILY", "a finished ritual offers replay")
  g.start_level()
  g.distance = 283.0
- g.score = g.run_best_at_start
+ var replay_best: int = g.run_best_at_start
+ g.score = float(replay_best) + 0.75
  g.guard = 0.0
  g.last_hit_kind = "low"
  g.hurt()
- assert("DAILY REPLAY ENDED" in g.message.text and "Clear kept · Best: %s pts" % g.format_result_number(int(g.stats.daily.best)) in g.message.text)
+ assert("DAILY REPLAY ENDED" in g.message.text and "Clear kept · Best matched" in g.message.text)
+ assert(int(g.stats.daily.best) == replay_best and "New Daily best" not in g.message.text)
  assert("Low block: jump as it gets close." in g.message.text and g.action.text == "REPLAY DAILY")
 
  # Classic modes teach the same tall-block response as Daily.

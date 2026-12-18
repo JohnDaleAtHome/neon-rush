@@ -4741,3 +4741,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Modes and Goals Help says an unshielded hit ends a Chill, Classic or Rush run. The nearby Shield entry explains how to block one hit. Collision, shields, and hearts are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1004-390x844-before.png) / [after](sprint-shots/c1004-390x844-after.png) and [landscape before](sprint-shots/c1004-844x390-before.png) / [after](sprint-shots/c1004-844x390-after.png). The rule fits immediately below the mode names, and the Shield and Chase tips stay fully visible in both.
 - Regression: 4/4 native How to Play, Systems, Endless Discard and portrait framing. Latest full native 107/107 exact at 14:03:56 SGT (cycle 1000).
+
+### Cycle 1005 (Dec 18) - explain the TOO CLOSE warning in Chase Help (7d094fa6)
+- What: Chase Help identifies the live Shadow distance number and links the TOO CLOSE! warning to grabbing treats. The warning and chase rules are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1005-390x844-before.png) / [after](sprint-shots/c1005-390x844-after.png) and [landscape before](sprint-shots/c1005-844x390-before.png) / [after](sprint-shots/c1005-844x390-after.png). All of the Chase tip is visible, including what to do and why hearts do not save a caught run. It gains one line in both views.
+- Regression: 4/4 native How to Play, Shadow Creep, Pause Guard and portrait framing. Latest full native 107/107 exact at 14:03:56 SGT (cycle 1000).

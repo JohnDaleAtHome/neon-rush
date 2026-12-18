@@ -1424,13 +1424,16 @@ func hurt(side := 0.0):
    var phase_name = ["gathering mochi", "crossing the frost moon", "facing the guardian"][mission_phase]
    var phase_advice = ["Jump low blocks.", "Slide under blue arches. Jump low blocks.", "Dodge while the shield is closed; fire when it glows green."][mission_phase]
    var reason := "An eclipse ring ended the mission. Jump as the shadow bar reaches you." if last_hit_kind == "ring" else "Three hits ended the mission while %s. %s" % [phase_name, phase_advice]
-   var retry_advice: String = ["%d / 6 mochi. Jump low blocks." % mission_cores, "Slide under arches; jump low blocks.", "Guardian: jump low blocks. Fire when open."][mission_phase]
+   var retry_advice: String = ["%d / 6 mochi. Jump low blocks." % mission_cores, "Slide under arches; jump low blocks.", "Fire when the shield opens."][mission_phase]
    if last_hit_kind == "ring": retry_advice = "Eclipse ring: jump as it reaches you."
    elif mission_phase == 1:
     if last_hit_kind == "beam": retry_advice = "Slide under the arch."
     elif last_hit_kind == "low": retry_advice = "Jump the low block."
     retry_advice = "%ds left. %s" % [mission_wake_seconds(), retry_advice]
-   elif mission_phase == 2 and last_hit_kind == "low": retry_advice = "Guardian fight: jump the low block."
+   if mission_phase == 2:
+    if last_hit_kind == "ring": retry_advice = "Jump as the ring nears."
+    elif last_hit_kind == "low": retry_advice = "Jump the low block."
+    retry_advice = "Guardian: %d %s left. %s" % [boss_hp, "hit" if boss_hp == 1 else "hits", retry_advice]
    finish_run(retry_advice, "", reason)
   elif mode == "chase":
    var chase_fix: String = {"beam": "Overhead arch: stay low and slide.", "low": "Low block: jump as it gets close.", "tall": "Tall block: switch lanes, don't jump.", "bridge": "Jump the collapsing bridge."}.get(last_hit_kind, "")

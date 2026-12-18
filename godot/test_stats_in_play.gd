@@ -305,12 +305,13 @@ func run():
    assert(("matched!" in g.message.text) == (near_case[0] > 0))
 
  # Mission result advice stays tied to the failed phase without changing its saved outcome.
- for retry in [[0, "low", "0 / 6 mochi. Jump low blocks.", "gathering mochi", 0], [0, "low", "5 / 6 mochi. Jump low blocks.", "gathering mochi", 5], [1, "beam", "7s left. Slide under the arch.", "crossing the frost moon", 11.2], [1, "low", "1s left. Jump the low block.", "crossing the frost moon", 17.75], [1, "", "18s left. Slide under arches; jump low blocks.", "crossing the frost moon", 0.0], [2, "low", "Guardian fight: jump the low block.", "facing the guardian"], [2, "", "Guardian: jump low blocks. Fire when open.", "facing the guardian"], [2, "ring", "Eclipse ring: jump as it reaches you.", "An eclipse ring ended the mission"]]:
+ for retry in [[0, "low", "0 / 6 mochi. Jump low blocks.", "gathering mochi", 0], [0, "low", "5 / 6 mochi. Jump low blocks.", "gathering mochi", 5], [1, "beam", "7s left. Slide under the arch.", "crossing the frost moon", 11.2], [1, "low", "1s left. Jump the low block.", "crossing the frost moon", 17.75], [1, "", "18s left. Slide under arches; jump low blocks.", "crossing the frost moon", 0.0], [2, "low", "Guardian: 1 hit left. Jump the low block.", "facing the guardian", 1], [2, "", "Guardian: 4 hits left. Fire when the shield opens.", "facing the guardian", 4], [2, "ring", "Guardian: 2 hits left. Jump as the ring nears.", "An eclipse ring ended the mission", 2]]:
   g.mode = "mission"
   g.start_level()
   g.mission_phase = retry[0]
   if retry.size() == 5 and g.mission_phase == 0: g.mission_cores = retry[4]
   if retry.size() == 5 and g.mission_phase == 1: g.mission_time = retry[4]
+  if retry.size() == 5 and g.mission_phase == 2: g.boss_hp = retry[4]
   g.last_hit_kind = retry[1]
   g.hearts = 1
   g.guard = 0.0

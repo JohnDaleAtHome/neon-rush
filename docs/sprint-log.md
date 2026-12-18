@@ -4801,3 +4801,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Modes and Goals connects SHIELD HELD to collecting another mint bubble while still protected. The pickup behavior is unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1016-390x844-before.png) / [after](sprint-shots/c1016-390x844-after.png) and [landscape before](sprint-shots/c1016-844x390-before.png) / [after](sprint-shots/c1016-844x390-after.png). The full note is readable in both orientations and explains why a second bubble did not add protection.
 - Regression: 4/4 native How to Play, Stats in Play, Systems and portrait framing. Latest full native 107/107 exact at 16:32:46 SGT (cycle 1014, player commit 50175b91).
+
+### Cycle 1017 (Dec 18) - explain repeat lane changes on a single touch drag (f367d632)
+- What: Touch Help explains that one continuous drag can cross two lanes. It recommends lifting after the first move for a one-lane dodge. The gesture handler and sensitivity are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1017-390x844-before.png) / [after](sprint-shots/c1017-390x844-after.png) and [landscape before](sprint-shots/c1017-844x390-before.png) / [after](sprint-shots/c1017-844x390-after.png). Both layouts show the full instruction beside the sensitivity advice, and the pause/discard block remains readable.
+- Regression: 3/3 native How to Play, Portrait Framing and Touch Cancel. Latest full native 107/107 exact at 16:32:46 SGT (cycle 1014, player commit 50175b91).

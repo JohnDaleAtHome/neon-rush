@@ -571,6 +571,8 @@ func _ready():
   options.last_mode = mode
   save_options()
   action.text = start_action_label()
+  # Picking a mode leaves the current Story reset confirmation.
+  fresh_button.text = "NEW JOURNEY"
   fresh_button.show()
  )
  mode_select.custom_minimum_size.y = 48

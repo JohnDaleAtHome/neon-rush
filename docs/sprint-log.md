@@ -4666,3 +4666,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Story Saves now says that the second tap on ERASE SAVE & RESTART? deletes the checkpoint and starts over in the Meadow. Previously it only described resetting to the Meadow. Save behavior is unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c989-390x844-before.png) / [after](sprint-shots/c989-390x844-after.png) and [landscape before](sprint-shots/c989-844x390-before.png) / [after](sprint-shots/c989-844x390-after.png). The added line explains the permanent effect, and Story Saves remains fully readable in both views.
 - Regression: 3/3 native How to Play (includes a saved checkpoint and both confirmation taps), Pause Guard and portrait framing. Latest full native 107/107 at 11:31:48 SGT (cycle 987).
+
+### Cycle 990 (Dec 18) - point players to the simpler sky setting (326998f4)
+- What: Visual Comfort Help now points players to Show moons and sky stars in Settings if they prefer a simpler sky. Settings and visuals themselves are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c990-390x844-before.png) / [after](sprint-shots/c990-390x844-after.png) and [landscape before](sprint-shots/c990-844x390-before.png) / [after](sprint-shots/c990-844x390-after.png). The two-line instruction fits at the end of Visual Comfort in both views. Guardian Fights remains directly below it and scrolls as before.
+- Regression: 4/4 native How to Play, Comfort Options, Sky Resource Lifecycle and portrait framing. Full native 107/107 exact inventory on 326998f4 at 12:21:36 SGT.

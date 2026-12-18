@@ -6,6 +6,7 @@ func run():
  assert(help.SECTIONS.size()==8)
  assert(help.SECTIONS[-2][0] == "VISUAL COMFORT" and "Motion: reduced" in help.SECTIONS[-2][1] and "Fewer visual effects" in help.SECTIONS[-2][1])
  assert("Yellow run stats text in Settings" in help.SECTIONS[-2][1])
+ assert("If stats take up too much space, try Smaller run stats text." in help.SECTIONS[-2][1])
  assert("turn off Show moons and sky stars in Settings" in help.SECTIONS[-2][1])
  assert("try Colorblind-friendly hazard colors in Settings" in help.SECTIONS[-2][1])
  assert("Press just before landing to jump again as you touch down." in help.SECTIONS[0][1])

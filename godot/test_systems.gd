@@ -69,7 +69,7 @@ func run():
  g.options.banners = true
  g.start_level()
  assert(g.message.text == NeonHudTheme.mode_hint("mission"), "Mission intro names the objectives at launch")
- assert("Get six mochi. Jump low blocks." in g.message.text and "Last until the guardian wakes." in g.message.text, "Mission explains the first hazard and how to reach each phase")
+ assert(g.message.text.split("\n") == PackedStringArray(["Six mochi open the Frost Crossing.", "Jump low blocks. Reach the Guardian."]) and g.banner_time == 7.0, "Mission explains what opens the crossing, how to protect hearts and what comes next without changing the banner time")
  g.mission_cores = 4
  var fifth = g.box(Vector3.ONE,Vector3(0,1,0),Color.WHITE)
  fifth.set_meta("kind","orb")

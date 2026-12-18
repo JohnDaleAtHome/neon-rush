@@ -5053,6 +5053,10 @@ func open_settings():
  hand.selected = ["center","left","right"].find(options.hand)
  hand.item_selected.connect(func(i): options.hand = ["center","left","right"][i]; save_options(); apply_options())
  list.add_child(hand)
+ var hand_note = Label.new()
+ hand_note.text = "Pick left or right to bring the buttons closer to that thumb."
+ hand_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ list.add_child(hand_note)
  var sensitivity = OptionButton.new()
  for label in ["Lane change: short swipe","Lane change: standard swipe","Lane change: long swipe"]: sensitivity.add_item(label)
  sensitivity.selected = [30,45,65].find(int(options.swipe))

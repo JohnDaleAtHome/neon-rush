@@ -93,6 +93,13 @@ func run():
  assert(g.running and g.paused and g.elapsed == 1)
  g.on_action()
  assert(g.running and not g.paused and g.elapsed == 1 and not g.shield)
+ g.stats["daily_last_date"] = g.date_days_ago(1)
+ g.stats["daily_streak"] = 7
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Clear to keep your 7-day streak."))
+ assert_pause_back(g)
+ g.on_action()
+ assert(not g.paused and g.elapsed == 1 and g.stats.daily_streak == 7)
  g.stats["daily_last_date"] = g.daily_date()
  g.shield = true
  g.distance = 299.8

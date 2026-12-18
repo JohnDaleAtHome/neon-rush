@@ -4696,3 +4696,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The first How to Play button says BACK TO SETTINGS instead of CLOSE. It closes only this popup and returns to the Settings screen the player came from. Navigation, initial focus and the footer button are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c995-390x844-before.png) / [after](sprint-shots/c995-390x844-after.png) and [landscape before](sprint-shots/c995-844x390-before.png) / [after](sprint-shots/c995-844x390-after.png). The new label fits and names the destination without moving other controls.
 - Regression: 3/3 native How to Play (both menu and paused entry, return and focus restoration), Settings Footer and portrait framing. Full native 107/107 exact inventory on d5a1d902 at 13:12:01 SGT.
+
+### Cycle 996 (Dec 18) - make the keyboard sound shortcut easier to find (51aa4868)
+- What: Keyboard Help gives M its own Sound on / off line and groups the two Escape instructions together. Key mappings and sound behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c996-390x844-before.png) / [after](sprint-shots/c996-390x844-after.png) and [landscape before](sprint-shots/c996-844x390-before.png) / [after](sprint-shots/c996-844x390-after.png). M is easier to scan and the popup exception is directly under the pause shortcut. The keyboard section remains fully readable in both views.
+- Regression: 4/4 native How to Play, Pause Guard, Systems and portrait framing. Latest full native 107/107 at 13:12:01 SGT (cycle 995).

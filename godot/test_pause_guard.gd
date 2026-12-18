@@ -206,6 +206,22 @@ func run():
  assert(g.mission_time == 11.0 and g.elapsed == 67.9)
  g.on_action()
  assert(not g.paused and g.mission_time == 11.0 and g.score == 1284)
+ g.toggle_pause()
+ g.request_discard("menu")
+ assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nYour next Mission starts at Phase 1.")
+ assert_pause_back(g)
+ g.on_action()
+ assert(not g.paused and g.mission_phase == 1 and g.mission_time == 11.0)
+ g.toggle_pause()
+ g.request_discard("menu")
+ g.request_discard("menu")
+ assert(not g.running and not g.paused)
+ g.mode = "mission"
+ g.start_level()
+ assert(g.mission_phase == 0 and g.mission_cores == 0 and g.mission_time == 0.0)
+ g.toggle_pause()
+ g.request_discard("menu")
+ assert(not "Your next Mission" in g.message.text)
  for gold_case in [["normal", 173.0, 7, "Gold: 77m and 3 treats to go"], ["chase", 272.0, 9, "Gold: 1 treat to go"], ["easy", 249.9, 10, "Gold: 1m to go"], ["hard", 250.0, 10, "Gold goal met!"]]:
   g.mode = gold_case[0]
   g.start_level()

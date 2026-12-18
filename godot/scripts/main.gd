@@ -990,6 +990,8 @@ func request_discard(destination: String):
    elif mission_cores > 0: message.text += "\nStart again with 0 of 6 mochi."
   if mode == "mission" and finale and boss_hp <= 0:
    message.text += "\nMission completion still counts."
+  elif destination == "menu" and mode == "mission" and mission_phase > 0:
+   message.text += "\nYour next Mission starts at Phase 1."
   if destination == "restart" and mode == "chase":
    message.text += "\nThe Shadow starts %dm behind." % int(SHADOW_INITIAL_GAP)
   if destination == "menu" and mode == "story": message.text += "\nYour Story checkpoint is kept."

@@ -5005,8 +5005,13 @@ func open_settings():
  help.pressed.connect(func(): load("res://scripts/visuals/how_to_play.gd").open(self))
  list.add_child(help)
  storage_warning_label(list)
- for entry in [["light","Fewer visual effects"],["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly hazard colors"]]:
+ for entry in [["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly hazard colors"],["light","Fewer visual effects"]]:
   var key: String = entry[0]
+  if key == "light":
+   var motion_heading = Label.new()
+   motion_heading.text = "MOTION AND EFFECTS"
+   motion_heading.add_theme_font_size_override("font_size", 18)
+   list.add_child(motion_heading)
   var button = CheckButton.new()
   button.text = entry[1]
   button.button_pressed = options[key]

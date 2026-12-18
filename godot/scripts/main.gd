@@ -5059,7 +5059,7 @@ func open_settings():
  sensitivity.item_selected.connect(func(i): options.swipe = [30,45,65][i]; save_options())
  list.add_child(sensitivity)
  var swipe_note = Label.new()
- swipe_note.text = "Short needs less side-to-side movement. Jump and slide swipes stay the same."
+ swipe_note.text = "Choose short for less finger travel, or long if you change lanes by accident. Jump and slide swipes stay the same."
  swipe_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(swipe_note)
  var colors = OptionButton.new()

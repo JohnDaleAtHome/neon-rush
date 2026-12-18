@@ -4761,3 +4761,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Visual Comfort tells browser players that Motion: system preference follows their device's reduced-motion setting. The manual override and visuals are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1008-390x844-before.png) / [after](sprint-shots/c1008-390x844-after.png) and [landscape before](sprint-shots/c1008-844x390-before.png) / [after](sprint-shots/c1008-844x390-after.png). It gives players the exact dropdown label and keeps the whole comfort section readable at both sizes.
 - Regression: 4/4 native How to Play, Motion Preference, Web Export Compat and portrait framing. Latest full native 107/107 exact at 14:52:35 SGT (cycle 1005, player commit 7d094fa6).
+
+### Cycle 1009 (Dec 18) - explain the Mission Guardian lane cue in Help (6942a3e6)
+- What: Guardian Fights tells Mission players to use LINE UP for the lane and FIRE NOW for the shot. Shield windows and combat are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1009-390x844-before.png) / [after](sprint-shots/c1009-390x844-after.png) and [landscape before](sprint-shots/c1009-844x390-before.png) / [after](sprint-shots/c1009-844x390-after.png). Both cues fit in the same number of lines, with the Done button still readable.
+- Regression: 4/4 native How to Play, Guardian Inflight HUD, Systems and portrait framing. Latest full native 107/107 exact at 14:52:35 SGT (cycle 1005, player commit 7d094fa6).

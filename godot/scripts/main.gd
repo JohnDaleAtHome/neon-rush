@@ -69,6 +69,8 @@ var story_back: ColorRect
 var status_back: ColorRect
 var pause_button: Button
 var menu_button: Button
+const SOUND_MUTED_ICON = preload("res://assets/visuals/ui/sound_muted.svg")
+const SOUND_ON_ICON = preload("res://assets/visuals/ui/sound_on.svg")
 var sound_button: Button
 var stats_button: Button
 var options_button: Button
@@ -585,6 +587,7 @@ func _ready():
  panel.add_child(fresh)
  sound_button = Button.new()
  sound_button.text = "TURN SOUND ON"
+ sound_button.icon = SOUND_MUTED_ICON
  sound_button.custom_minimum_size.y = 44
  sound_button.pressed.connect(toggle_sound)
  panel.add_child(sound_button)
@@ -4435,6 +4438,7 @@ func load_music_loop(path: String) -> AudioStreamWAV:
 func toggle_sound():
  options.sound = not options.sound
  sound_button.text = "TURN SOUND OFF" if options.sound else "TURN SOUND ON"
+ sound_button.icon = SOUND_ON_ICON if options.sound else SOUND_MUTED_ICON
  # W26 cycle 217: turning sound on was silent - chime so the player hears
  # the toggle take effect.
  if options.sound: sound("coin", 1.47, -18.0) # A soft confirmation, not a treat pickup.

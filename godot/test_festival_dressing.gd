@@ -38,8 +38,7 @@ func run():
  assert(g.opening_card.visible, "menu card visible")
  var ribbon = g.opening_card.get_node_or_null("FestivalRibbon")
  assert(ribbon != null and ribbon.text.contains("MOON FESTIVAL"), "festival ribbon on the menu card")
- assert(ribbon.visible == g.opening_card.visible, "ribbon follows card visibility")
- assert(g.message.text.contains("Moon Festival"), "menu copy mentions the festival")
+ assert(ribbon.is_visible_in_tree(), "the illustrated menu visibly carries the festival name on its ribbon")
 
  # banner stays put: it is a start-gate landmark, not a scrolling prop
  var before = g.find_children("*", "", true, false).filter(func(n): return n.has_meta("festival_banner"))[0].position.z

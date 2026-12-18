@@ -5006,3 +5006,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: a successful same-day replay that did not set a record shows the existing Daily best in the results card. The previous line repeated the 300m already in the run totals. New records, first clears, streak rules, saved scores and generation are unchanged.
 - Verdict: improved. In the native 897-point replay, the results card now gives the 3,450-point target on the same six lines, without moving Replay Daily. The saved best and the two-day streak remain unchanged. Inspected [portrait before](sprint-shots/c1057-390x844-before.png) / [after](sprint-shots/c1057-390x844-after.png) and [landscape before](sprint-shots/c1057-844x390-before.png) / [after](sprint-shots/c1057-844x390-after.png).
 - Regression: 5/5 fast native (Daily Ritual, Stats in Play, Pause Guard, Portrait Framing and Remember Mode). Daily Ritual checks that first-clear and new-record wording remain distinct and that an ordinary completed replay shows the stored best. Latest full native 107/107 at 23:17:45 SGT (cycle 1053).
+
+### Midnight proof (Dec 19 SGT)
+- Exact 107/107 native suites at 00:03:51 SGT (20/20, 26/26, 31/31, 30/30) on the final Dec 18 player state, including the Daily replay target. Final remote Dec 18 tally: 137 validated improvements. This proof and ledger update do not count.

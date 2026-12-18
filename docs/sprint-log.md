@@ -4946,3 +4946,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: In Settings, Smaller run stats text now says that it keeps all counters and that Chase already uses the smaller size to fit the Shadow counter. No display or scoring behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1045-390x844-before.png) / [after](sprint-shots/c1045-390x844-after.png) and [landscape before](sprint-shots/c1045-844x390-before.png) / [after](sprint-shots/c1045-844x390-after.png). Both switches and the full new help are readable above the next section in both viewports.
 - Regression: 4/4 native Comfort Options, How to Play, Portrait Framing and Stats in Play. Latest full native 107/107 exact at 21:34:49 SGT (cycle 1043, player commit be02644a).
+
+### Cycle 1046 (Dec 18) - name the touch button height control precisely (73459e94)
+- What: Taller touch buttons replaces Larger touch buttons, so Settings names the dimension the switch changes. How to Play uses the same label and explains why to use it. No button sizes, settings behavior or inputs changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1046-390x844-before.png) / [after](sprint-shots/c1046-390x844-after.png), [landscape before](sprint-shots/c1046-844x390-before.png) / [after](sprint-shots/c1046-844x390-after.png) and portrait Help [before](sprint-shots/c1046-390x844-before-help.png) / [after](sprint-shots/c1046-390x844-after-help.png). The switch stays on one line in both Settings viewports, and the Help sentence fits without adding a line to the Touch section.
+- Regression: 4/4 native Comfort Options, How to Play, Portrait Framing and Touch Cancel. Latest full native 107/107 exact at 21:34:49 SGT (cycle 1043, player commit be02644a).

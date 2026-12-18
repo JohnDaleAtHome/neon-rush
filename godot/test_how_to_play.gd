@@ -28,7 +28,7 @@ func run():
  assert(guardian_steps.size() == 5)
  for i in range(5):
   assert(guardian_steps[i].begins_with(["SHIELD:", "STORY:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:"][i]))
- assert(guardian_steps[0] == "SHIELD: line up with the Guardian while the shield is closed. Press F or tap FIRE when the shield opens. Land up to two hits per opening. In Mission, FIRE NOW means the shield is open and you are lined up.")
+ assert(guardian_steps[0] == "SHIELD: line up with the Guardian while the shield is closed. Press F or tap FIRE when the shield opens. Land up to two hits per opening. In Mission, LINE UP names the lane. FIRE NOW means take the shot.")
  assert(guardian_steps[1] == "STORY: the Eclipse Key breaks one Guardian light before the fight.")
  assert(guardian_steps[2] == "AIMED BOLT: in Story, it targets your lane. Leave that lane when warned, or jump as the bolt reaches you.")
  assert("bonus points" in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])

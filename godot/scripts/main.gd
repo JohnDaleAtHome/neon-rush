@@ -5028,7 +5028,7 @@ func open_settings():
   list.add_child(button)
   if key == "stars":
    var sky_note = Label.new()
-   sky_note.text = "Turning this off keeps the collectible stars in the Guardian bonus round."
+   sky_note.text = "Fewer visual effects hides sky stars even with this on. Neither switch hides the collectible stars in the Guardian bonus round."
    sky_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(sky_note)
   if key == "banners":

@@ -32,7 +32,7 @@ func run():
   assert(guardian_steps[i].begins_with(["SHIELD:", "STORY:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:"][i]))
  assert(guardian_steps[0] == "SHIELD: line up with the Guardian while the shield is closed. Press F or tap FIRE when the shield opens. Land up to two hits per opening. In Mission, LINE UP names the lane. FIRE NOW means take the shot.")
  assert(guardian_steps[1] == "STORY: the Eclipse Key breaks one Guardian light before the fight.")
- assert(guardian_steps[2] == "AIMED BOLT: in Story, it targets your lane. Leave that lane when warned, or jump as the bolt reaches you.")
+ assert(guardian_steps[2] == "AIMED BOLT: in Story, BOLT AIM marks the lane to avoid. STAY CLEAR means you are already out of that lane. If you stay in its path, jump as the bolt reaches you.")
  assert("bonus points" in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])
  assert("The gold look turns on when first unlocked. Toggle it under Gold accents in Settings. It only changes how your runner looks." in help.SECTIONS[4][1])
  assert("MAGNET (also in Chase): catch three treats, less than 4 seconds apart. CHAIN shows how long you have to catch the next treat. When the magnet starts pulling in treats, MAGNET counts down to its end." in help.SECTIONS[4][1])
@@ -56,7 +56,7 @@ func run():
  assert("Changed your mind about restarting or leaving? Tap KEEP RUN to resume. To end the attempt, confirm DISCARD & RESTART? or DISCARD & EXIT TO MENU?" in help.SECTIONS[1][1])
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
- for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","After a clear, REPLAY DAILY runs the same route without adding to your streak.","not bridge pieces","current level again","not a restorable journey save","two hits per opening","it targets your lane","it covers every lane","DODGE: change lanes"]:assert(required in text)
+ for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","After a clear, REPLAY DAILY runs the same route without adding to your streak.","not bridge pieces","current level again","not a restorable journey save","two hits per opening","BOLT AIM marks the lane to avoid","it covers every lane","DODGE: change lanes"]:assert(required in text)
  for paused in [false,true]:
   if paused:
    g.start_level();g.toggle_pause()

@@ -4856,3 +4856,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Story Saves names the shortcut from SAVE WARNING to THIS BROWSER STATS, so players know how to export a copy of their records before closing the game. The existing warning that exports do not restore journeys remains.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1027-390x844-before.png) / [after](sprint-shots/c1027-390x844-after.png) and [landscape before](sprint-shots/c1027-844x390-before.png) / [after](sprint-shots/c1027-844x390-after.png). The full export paragraph is visible in both layouts.
 - Regression: 4/4 native How to Play, Portrait Framing, Storage Warning and Stats CSV. Latest full native 107/107 exact at 18:13:36 SGT (cycle 1023, player commit a24c8de0).
+
+### Cycle 1028 (Dec 18) - tell players tall Dodge hazards cannot be jumped (72c5320a)
+- What: Read the Track says why players should change lanes for a tall DODGE obstacle instead of trying to jump it. No change to movement or hazards.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1028-390x844-before.png) / [after](sprint-shots/c1028-390x844-after.png) and [landscape before](sprint-shots/c1028-844x390-before.png) / [after](sprint-shots/c1028-844x390-after.png). The new distinction and near-miss advice are both fully visible.
+- Regression: full native 107/107 exact at 19:03:57 SGT, four batches verified against the top-level test inventory.

@@ -34,6 +34,7 @@ func run():
  assert(guardian_steps[0] == "SHIELD: line up with the Guardian while the shield is closed. Press F or tap FIRE when the shield opens. Land up to two hits per opening. In Mission, LINE UP names the lane. FIRE NOW means take the shot.")
  assert(guardian_steps[1] == "STORY: the Eclipse Key breaks one Guardian light before the fight.")
  assert(guardian_steps[2] == "AIMED BOLT: in Story, BOLT AIM marks the lane to avoid. STAY CLEAR means you are already out of that lane. If you stay in its path, jump as the bolt reaches you.")
+ assert("CATCH THE STARLIGHT starts a safe bonus round." in guardian_steps[4])
  assert("bonus points" in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])
  assert("The gold look turns on when first unlocked. Toggle it under Gold accents in Settings. It only changes how your runner looks." in help.SECTIONS[4][1])
  assert("MAGNET (also in Chase): catch three treats, less than 4 seconds apart. CHAIN shows how long you have to catch the next treat. When the magnet starts pulling in treats, MAGNET counts down to its end." in help.SECTIONS[4][1])

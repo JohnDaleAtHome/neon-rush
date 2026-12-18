@@ -25,6 +25,7 @@ func run():
  assert("MAGNET (also in Chase): catch three treats, with less than 4 seconds between catches, to pull in nearby treats." in help.SECTIONS[4][1])
  assert("In Chill, Classic, Rush and Chase, a close dodge on the ground can earn a near-miss bonus." in help.SECTIONS[5][1])
  assert("SHIELD: collect the mint bubble to block one hit. A second pickup does not stack." in help.SECTIONS[4][1])
+ assert("In the Shadow Comet, treats push the shadow back and hits bring it closer. If it catches you, retry the checkpoint." in help.SECTIONS[5][1])
  assert("For a jump-clear bonus, stay above the block in its lane until it passes." in help.SECTIONS[5][1])
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]

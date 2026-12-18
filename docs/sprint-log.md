@@ -4626,3 +4626,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: How to Play explains that the MAGNET timer shows time remaining on the power-up. The HUD already renders that countdown, including when a shield is active. No timing, HUD behavior or balance changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c981-390x844-before.png) / [after](sprint-shots/c981-390x844-after.png) and [landscape before](sprint-shots/c981-844x390-before.png) / [after](sprint-shots/c981-844x390-after.png). The sentence adds one line in each orientation, fits without overlap, and sits next to the pickup instructions.
 - Regression: full native 107/107 exact inventory at 10:40:14 SGT before the Help copy edit, then 5/5 native How to Play, HUD Telemetry, Stats in Play, Systems and portrait framing after the edit.
+
+### Cycle 982 (Dec 18) - explain the Mission Guardian fire cue in How to Play (b12713ef)
+- What: Help connects the Mission Guardian FIRE NOW cue to the open shield and correct lane. The existing instructions for both controls, timing and the two-hit limit stay in place. Story does not use this cue; the note names Mission explicitly. No gameplay or cue changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c982-390x844-before.png) / [after](sprint-shots/c982-390x844-after.png) and [landscape before](sprint-shots/c982-844x390-before.png) / [after](sprint-shots/c982-844x390-after.png). The new line is fully visible alongside the same shield instructions in both orientations, with no overlap.
+- Regression: 5/5 native How to Play, Guardian Aim, Guardian Feedback, Guardian Inflight HUD and portrait framing. Latest full native 107/107 at 10:40:14 SGT (cycle 981).

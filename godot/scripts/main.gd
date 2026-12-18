@@ -5072,7 +5072,7 @@ func open_settings():
  touch_heading.text = "TOUCH LAYOUT"
  touch_heading.add_theme_font_size_override("font_size", 18)
  list.add_child(touch_heading)
- for entry in [["buttons","Movement buttons"],["large","Larger touch buttons"],["tap","Tap to jump"]]:
+ for entry in [["buttons","Movement buttons"],["large","Taller touch buttons"],["tap","Tap to jump"]]:
   var key: String = entry[0]
   var button = CheckButton.new()
   button.text = entry[1]

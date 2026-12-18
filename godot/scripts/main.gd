@@ -899,6 +899,10 @@ func toggle_pause():
     var ahead := int(score) - best_pts
     if ahead > 0:
      message.text += "\n%s %s over Daily best." % [format_result_number(ahead), "pt" if ahead == 1 else "pts"]
+    elif ahead == 0:
+     message.text += "\nDaily best matched · 1 pt to beat it"
+    elif -ahead * 10 <= best_pts:
+     message.text += "\n%s pts to beat Daily best" % format_result_number(1 - ahead)
     else:
      message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
    elif not retry and str(stats.get("daily_last_date", "")) == date_days_ago(1):

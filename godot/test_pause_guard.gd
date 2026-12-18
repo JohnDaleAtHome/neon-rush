@@ -107,8 +107,17 @@ func run():
  g.score = 3450.75
  g.toggle_pause()
  assert("Daily replay: 1m to finish · Shield ready" in g.message.text)
- assert(g.message.text.ends_with("Best Daily score: 3,450 pts"))
+ assert(g.message.text.ends_with("Daily best matched · 1 pt to beat it"))
  assert_pause_back(g)
+ g.on_action()
+ g.score = 3432.5
+ g.toggle_pause()
+ assert(g.message.text.ends_with("19 pts to beat Daily best"))
+ assert_pause_back(g)
+ g.on_action()
+ g.score = 3000.0
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Best Daily score: 3,450 pts"))
  g.on_action()
  g.score = 3451.0
  g.toggle_pause()

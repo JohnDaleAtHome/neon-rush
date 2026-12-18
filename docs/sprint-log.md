@@ -4836,3 +4836,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Story Saves directs players to the saved chapter name in the mode picker and explains where RESUME JOURNEY takes them. No change to saving or resuming.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1023-390x844-before.png) / [after](sprint-shots/c1023-390x844-after.png) and [landscape before](sprint-shots/c1023-844x390-before.png) / [after](sprint-shots/c1023-844x390-after.png). The full checkpoint directions remain readable at the top of the section in both layouts.
 - Regression: full native 107/107 exact at 18:13:36 SGT, verified against the top-level test inventory. How to Play checks the chapter name in the picker and the resumed level and pieces.
+
+### Cycle 1024 (Dec 18) - explain why the Chase shadow gains even on clean runs (557cc70b)
+- What: Modes and Goals explains that the Shadow closes the gap even when you avoid every hit, and recommends collecting treats before the warning. No change to Chase behavior.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1024-390x844-before.png) / [after](sprint-shots/c1024-390x844-after.png) and [landscape before](sprint-shots/c1024-844x390-before.png) / [after](sprint-shots/c1024-844x390-after.png). The new advice and its failure condition remain readable in both layouts.
+- Regression: 4/4 native How to Play, Portrait Framing, Shadow Creep and Comet Bridge. Latest full native 107/107 exact at 18:13:36 SGT (cycle 1023, player commit a24c8de0).

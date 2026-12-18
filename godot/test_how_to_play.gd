@@ -6,6 +6,7 @@ func run():
  assert(help.SECTIONS.size()==7)
  assert("Press just before landing to jump again as you touch down." in help.SECTIONS[0][1])
  assert("Lane change: short swipe in Settings" in help.SECTIONS[1][1])
+ assert("For taller buttons, turn on Larger touch buttons." in help.SECTIONS[1][1])
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")
  assert("STORM SEA EXIT: after the Tide Pearl, jump waves and slide under arches to cross." in help.SECTIONS[2][1])
  var save_steps: PackedStringArray = help.SECTIONS[3][1].split("\n")

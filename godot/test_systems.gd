@@ -67,9 +67,12 @@ func run():
  assert(g.dew == 5 and g.pickup_feedback == "ONE MORE DEW!", "the fifth dew drop names the last one")
  g.mode = "mission"
  g.options.banners = true
+ g.options.buttons = false
  g.start_level()
- assert(g.message.text == NeonHudTheme.mode_hint("mission"), "Mission intro names the objectives at launch")
- assert(g.message.text.split("\n") == PackedStringArray(["Six mochi open the Frost Crossing.", "Jump low blocks. Reach the Guardian."]) and g.banner_time == 7.0, "Mission explains what opens the crossing, how to protect hearts and what comes next without changing the banner time")
+ assert(g.message.text.split("\n") == PackedStringArray(["Six mochi open the Frost Crossing.", "Low blocks: swipe up or Space."]) and g.banner_time == 7.0, "Mission opens with the goal and a usable gesture or keyboard cue")
+ g.options.buttons = true
+ g.start_level()
+ assert(g.message.text.split("\n") == PackedStringArray(["Six mochi open the Frost Crossing.", "Low blocks: JUMP or Space."]) and g.banner_time == 7.0, "Mission teaches the active on-screen button without changing banner duration")
  for mochi in range(1, 5):
   var gathered = g.box(Vector3.ONE, Vector3(0, 1, 0), Color.WHITE)
   gathered.set_meta("kind", "orb")

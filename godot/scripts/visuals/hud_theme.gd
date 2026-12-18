@@ -56,12 +56,13 @@ const LEVEL_HINTS := [
 	"Three lights open the palace.",
 ]
 
-static func mode_hint(mode: String) -> String:
+static func mode_hint(mode: String, buttons: bool) -> String:
 	match mode:
 		# W26 cycle 166: the chase banner never named the shadow - the mode's
 		# defining threat read as an unexplained HUD number to new players.
 		"chase": return "Grab treats to push the shadow back.\nSlide under overhead arches."
-		"mission": return "Six mochi open the Frost Crossing.\nJump low blocks. Reach the Guardian."
+		"mission":
+			return "Six mochi open the Frost Crossing.\n" + ("Low blocks: JUMP or Space." if buttons else "Low blocks: swipe up or Space.")
 		_: return "Jump low blocks. Switch lanes for tall ones.\nThree quick treats trigger a magnet."
 
 

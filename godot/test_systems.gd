@@ -82,14 +82,19 @@ func run():
  g.update_hud()
  assert(g.progress_label.text == "GATHER MOCHI: 4 / 6" and is_equal_approx(g.chain_bar.size.x, 120.0))
  assert(g.chain_bar.position.y > g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()), "gathering meter is under its caption")
- g.mission_cores = 6
+ g.mission_cores = 5
+ var sixth = g.box(Vector3.ONE, Vector3(0,1,0), Color.WHITE)
+ sixth.set_meta("kind", "orb")
+ g.entities.append(sixth)
  g._process(0.016)
- assert(g.mission_phase == 1)
+ assert(g.mission_cores == 6 and g.mission_phase == 0)
+ g._process(0.016)
+ assert(g.mission_phase == 1 and g.mission_time == 0.0)
  assert(g.message.text == "Arches: Down or SLIDE.\nLow blocks: Space or JUMP." and g.banner_time == 4.0, "the frost phase pairs both hazards with their controls for four seconds")
  g.banner_time = 0.01
  g._process(0.02)
  assert(g.message.text == "Slide under arches. Jump low blocks.", "the shorter frost hint stays after its banner")
- assert(g.status_label.text == "THE SKY SHIFTS", "the live phase-shift notice is kept")
+ assert(g.status_label.text == "ALL SIX MOCHI FOUND!", "the handoff confirms the pickup goal was met")
  g.pickup_feedback = ""
  g.pickup_feedback_time = 0.0
  g.mission_time = 8.9

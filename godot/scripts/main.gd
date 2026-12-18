@@ -2580,9 +2580,8 @@ func _process(dt):
     if feel_allowed():
      spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE SKY SHIFTS", Color("ffe9a8"))
      flash_phase(Color(0.55, 0.75, 1.0))
-    # W26 cycle 172: the shift pop is feel-gated - reduced-motion players got
-    # no word that the frost moon began. Name it in the text channel too.
-    pickup_feedback = "THE SKY SHIFTS"
+    # Confirm the completed goal even without the feel-gated effects.
+    pickup_feedback = "ALL SIX MOCHI FOUND!"
     pickup_feedback_time = 1.8
     sound("star", 1.18) # A light cue before the frost route.
    elif mission_phase == 1 and mission_time >= 18:

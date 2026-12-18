@@ -45,7 +45,7 @@ func run():
  assert("An unshielded hit ends the run in all three." in mode_tips[0])
  assert(mode_tips[1].begins_with("MAGNET") and mode_tips[2].begins_with("SHIELD:"))
  assert("the Shadow number shows the gap in meters. When it says TOO CLOSE!, grab treats to push the shadow back." in mode_tips[3])
- assert("SHIELD: collect the mint bubble to block one hit. A second pickup does not stack." in help.SECTIONS[4][1])
+ assert("SHIELD: collect the mint bubble to block one hit. SHIELD HELD means you already had one, so the pickup did not add a second charge." in help.SECTIONS[4][1])
  assert("In the Shadow Comet, treats push the shadow back and hits bring it closer. If it catches you, retry the checkpoint." in help.SECTIONS[5][1])
  assert("For a jump-clear bonus, stay above the block in its lane until it passes." in help.SECTIONS[5][1])
  assert("LIMBO! confirms a clean slide without adding points." in help.SECTIONS[5][1])

@@ -46,7 +46,7 @@ func run():
  assert("Show lane dividers in Settings" in help.SECTIONS[5][1])
  assert("Look for JUMP, SLIDE or DODGE on approaching obstacles." in help.SECTIONS[5][1])
  assert("The x-count is a streak, not a score multiplier." in help.SECTIONS[5][1])
- assert("Gold checkered tape marks your best distance in Chill, Classic, Rush and Daily. It is safe to cross." in help.SECTIONS[5][1])
+ assert("Gold checkered tape marks your best distance in Chill, Classic, Rush and Daily. It is safe to cross. Crossing it shows BEST DISTANCE! In Daily, 300m is still the clear goal." in help.SECTIONS[5][1])
  assert("With sound on, you hear a short crack too. Wait for the drop, then jump" in help.SECTIONS[5][1])
  var mode_tips: PackedStringArray = help.SECTIONS[4][1].split("\n")
  assert("An unshielded hit ends the run in all three." in mode_tips[0])

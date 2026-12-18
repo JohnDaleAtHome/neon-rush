@@ -18,9 +18,11 @@ func run():
  g.score = 50
  g.check_new_best()
  assert(not g.new_best_announced and g.pickup_feedback != "NEW BEST!", "no flash below the best")
- g.score = 150
- g.check_new_best()
- assert(g.new_best_announced and g.pickup_feedback == "NEW BEST!", "flash fires crossing the best")
+ g.score = 100.75
+ assert(not g.check_new_best() and not g.new_best_announced, "a fractional lead still ties the displayed best")
+ g.score = 101.0
+ assert(g.check_new_best())
+ assert(g.new_best_announced and g.pickup_feedback == "NEW BEST!", "flash fires at the first displayed point over the best")
  # the status panel fits its content: the strip gets its own backing and
  # story_back starts at the message/progress lines, not at the strip
  g.update_hud()

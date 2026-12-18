@@ -4136,7 +4136,8 @@ func flash_gold_beat():
 # run does not flash from its first point.
 func check_new_best() -> bool:
  if new_best_announced or run_best_at_start <= 0 or not running: return false
- if score > run_best_at_start:
+ # Compare the same whole points the HUD and results report.
+ if int(score) > run_best_at_start:
   new_best_announced = true
   pickup_feedback = "NEW BEST!"
   pickup_feedback_time = 1.6

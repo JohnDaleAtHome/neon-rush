@@ -32,7 +32,7 @@ func run():
  assert(guardian_steps[2] == "AIMED BOLT: in Story, it targets your lane. Leave that lane when warned, or jump as the bolt reaches you.")
  assert("bonus points" in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])
  assert("The gold look turns on when first unlocked. Toggle it under Gold accents in Settings. It only changes how your runner looks." in help.SECTIONS[4][1])
- assert("MAGNET (also in Chase): catch three treats, with less than 4 seconds between catches, to pull in nearby treats. The MAGNET timer shows how long it has left." in help.SECTIONS[4][1])
+ assert("MAGNET (also in Chase): catch three treats, less than 4 seconds apart. CHAIN shows how long you have to catch the next treat. When the magnet starts pulling in treats, MAGNET counts down to its end." in help.SECTIONS[4][1])
  assert("In Chill, Classic, Rush and Chase, a close dodge on the ground can earn a near-miss bonus." in help.SECTIONS[5][1])
  assert("Show lane dividers in Settings" in help.SECTIONS[5][1])
  assert("Look for JUMP, SLIDE or DODGE on approaching obstacles." in help.SECTIONS[5][1])

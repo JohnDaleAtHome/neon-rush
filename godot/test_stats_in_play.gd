@@ -59,7 +59,7 @@ func run():
  assert(g.hud.text.contains("Goal: reach 300m"), "yesterday's clear does not count today")
  g.stats["daily_last_date"] = g.daily_date()
  g.update_hud()
- assert(g.hud.text.contains("Cleared today"), "today's clear remains visible on replay")
+ assert(g.hud.text.contains("Cleared · Best 100 pts"), "the replay HUD keeps today's clear and shows the score target")
  g.mode = "daily"
  g.start_level()
  g.running = true

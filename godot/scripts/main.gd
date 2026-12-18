@@ -3423,10 +3423,9 @@ func update_hud():
   elif running and best_m > 0 and int(distance) > best_m:
    best_line = "Distance PB / Best %s pts" % format_result_number(best_pts) if best_pts > 0 else "Distance record"
   if mode == "daily":
-   # W26 cycle 188: a same-day replay's HUD said only "Cleared today" -
-   # name today's distance mark so the replay has a target.
+   # After clearing the fixed distance, a replay can beat the score.
    if str(stats.get("daily_last_date", "")) == daily_date():
-    best_line = "Cleared today" + (" - best %sm" % format_result_number(best_m) if best_m > 0 else "")
+    best_line = "Cleared" + (" · Best %s pts" % format_result_number(best_pts) if best_pts > 0 else "")
    else:
     best_line = "Goal: reach %dm" % DAILY_GOAL
   # Keep Chase health alongside the score so the danger row is only about the shadow.

@@ -9,6 +9,7 @@ func run():
  assert("If stats take up too much space, try Smaller run stats text." in help.SECTIONS[-2][1])
  assert("turn off Show moons and sky stars in Settings" in help.SECTIONS[-2][1])
  assert("try Colorblind-friendly hazard colors in Settings" in help.SECTIONS[-2][1])
+ assert("Turn off Run-start hints in Settings to dismiss the opening tip faster. Mid-run notices still show." in help.SECTIONS[-2][1])
  assert("Press just before landing to jump again as you touch down." in help.SECTIONS[0][1])
  assert("Lane change: short swipe in Settings" in help.SECTIONS[1][1])
  assert("For taller buttons, turn on Larger touch buttons." in help.SECTIONS[1][1])

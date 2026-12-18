@@ -4861,3 +4861,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Read the Track says why players should change lanes for a tall DODGE obstacle instead of trying to jump it. No change to movement or hazards.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1028-390x844-before.png) / [after](sprint-shots/c1028-390x844-after.png) and [landscape before](sprint-shots/c1028-844x390-before.png) / [after](sprint-shots/c1028-844x390-after.png). The new distinction and near-miss advice are both fully visible.
 - Regression: full native 107/107 exact at 19:03:57 SGT, four batches verified against the top-level test inventory.
+
+### Cycle 1029 (Dec 18) - explain when the Limbo slide cue is hidden (6e7d217e)
+- What: Read the Track explains why a clean slide may show no LIMBO! pop-up when using comfort settings. The slide itself still works and adds no points.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1029-390x844-before.png) / [after](sprint-shots/c1029-390x844-after.png) and [landscape before](sprint-shots/c1029-844x390-before.png) / [after](sprint-shots/c1029-844x390-after.png). The full slide instructions read clearly in both.
+- Regression: 4/4 native How to Play, Portrait Framing, Comfort Options and Systems. Latest full native 107/107 exact at 19:03:57 SGT (cycle 1028, player commit 72c5320a).

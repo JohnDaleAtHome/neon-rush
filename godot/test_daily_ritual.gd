@@ -114,6 +114,15 @@ func run():
  assert(not g.running and g.stats.daily.best == prior_best and g.stats.daily_streak == 1)
  assert("Matched Daily best: %s pts" % g.format_result_number(prior_best) in g.message.text)
  assert("New Daily best score!" not in g.message.text)
+ g.stats["daily"]["best"] = 3450
+ prior_best = int(g.stats.daily.best)
+ g.start_level()
+ g.spawn_time = 999.0
+ g.distance = g.DAILY_GOAL - 0.05
+ g.score = 3432.0
+ g._process(0.0125)
+ assert(not g.running and g.stats.daily.best == prior_best and g.stats.daily_streak == 1)
+ assert("Daily best 3,450 · 18 pts shy" in g.message.text and "Today's clear already counted." in g.message.text)
  g.start_level()
  g.spawn_time = 999.0
  g.distance = g.DAILY_GOAL - 0.05

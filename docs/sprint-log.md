@@ -4936,3 +4936,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: MOTION AND EFFECTS places the Fewer visual effects switch next to the Motion picker and their shared help, instead of separating them with unrelated switches. No comfort behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1043-390x844-before.png) / [after](sprint-shots/c1043-390x844-after.png) and [landscape before](sprint-shots/c1043-844x390-before.png) / [after](sprint-shots/c1043-844x390-after.png). The heading, both controls and the whole note fit together in both.
 - Regression: full native 107/107, exact top-level inventory, at 21:34:49 SGT on this change (20+26+31+30).
+
+### Cycle 1044 (Dec 18) - label the run cues and scenery controls in Settings (77786eab)
+- What: A RUN CUES AND SCENERY heading separates the sky, lane divider, opening hint and hazard palette switches from the Help button and the next settings group. No setting behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1044-390x844-before.png) / [after](sprint-shots/c1044-390x844-after.png) and [landscape before](sprint-shots/c1044-844x390-before.png) / [after](sprint-shots/c1044-844x390-after.png). The heading and all four switches are readable in both viewports. The palette note is below the fold in landscape and remains scrollable.
+- Regression: 4/4 native Comfort Options, How to Play, Portrait Framing and Compact Moon Layout. Latest full native 107/107 exact at 21:34:49 SGT (cycle 1043, player commit be02644a).

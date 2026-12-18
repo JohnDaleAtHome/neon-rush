@@ -4245,8 +4245,11 @@ func refresh_mode_bests():
    if cleared_today and best > 0 and streak >= 2:
     # Keep today's state, score and streak visible together on a phone.
     label = "DAILY done today · PB %s · %d-day streak" % [format_result_number(best), streak]
-   elif streak >= 2 and (cleared_today or last_clear == date_days_ago(1)):
+   elif cleared_today and streak >= 2:
     label += " - %d day streak" % streak
+   elif streak >= 2 and last_clear == date_days_ago(1):
+    label = "DAILY · keep %d-day streak" % streak
+    if best > 0: label += " · PB %s" % format_result_number(best)
   mode_select.set_item_text(i, label)
 
 func load_stats():

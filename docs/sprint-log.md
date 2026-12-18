@@ -4791,3 +4791,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Guardian Fights identifies the exact WAIT FOR THE RING, THEN JUMP cue and distinguishes the warning from the moment to jump. The attack and its timing are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1014-390x844-before.png) / [after](sprint-shots/c1014-390x844-after.png) and [landscape before](sprint-shots/c1014-844x390-before.png) / [after](sprint-shots/c1014-844x390-after.png). The new instruction and the rest of the Guardian advice remain readable in both layouts. On landscape the last line still fits, with Done reachable by scrolling down.
 - Regression: full native 107/107 exact at 16:32:46 SGT, four batches verified against every top-level test script.
+
+### Cycle 1015 (Dec 18) - decode the Guardian aimed-bolt warnings in Help (e792fb5b)
+- What: Guardian Fights explains that BOLT AIM names the lane to avoid and STAY CLEAR confirms a safe lane. The jump option remains. No change to the attack.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1015-390x844-before.png) / [after](sprint-shots/c1015-390x844-after.png) and [landscape before](sprint-shots/c1015-844x390-before.png) / [after](sprint-shots/c1015-844x390-after.png). The exact warning names distinguish what to do when already safe from what to do in the bolt path. Both orientations show the whole section; on landscape Done is a short scroll below it.
+- Regression: 6/6 native How to Play, portrait framing and all four named Guardian suites. Latest full native 107/107 exact at 16:32:46 SGT (cycle 1014, player commit 50175b91).

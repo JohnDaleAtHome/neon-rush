@@ -12,8 +12,10 @@ func run():
   var before=g.overlay_root.get_child_count();var level=g.level;var pieces=g.pieces.duplicate();var time=g.elapsed
   g.open_settings()
   var settings=g.overlay_root.get_child(-1)
-  var button=settings.get_child(0).get_child(0).get_child(2)
-  assert(button.text=="ART CREDITS");button.grab_focus();button.pressed.emit();await process_frame
+  var button: Button
+  for child in settings.get_child(0).get_child(0).get_children():
+   if child is Button and child.text=="ART CREDITS": button=child;break
+  assert(button!=null);button.grab_focus();button.pressed.emit();await process_frame
   var popup=g.overlay_root.get_child(-1);var list=popup.get_child(0).get_child(0)
   assert(list.get_child(1).has_focus() and button.focus_mode==Control.FOCUS_NONE)
   assert(g.overlay_root.get_child(-2).mouse_filter==Control.MOUSE_FILTER_STOP)

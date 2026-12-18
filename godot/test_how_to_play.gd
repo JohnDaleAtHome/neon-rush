@@ -74,8 +74,10 @@ func run():
   var state=[g.level,g.pieces.duplicate(),g.options.duplicate(true),g.stats.duplicate(true),g.elapsed,g.running,g.paused]
   var before=g.overlay_root.get_child_count()
   g.options_button.grab_focus();g.open_settings();await process_frame
-  var settings=g.popup_stack.back();var button=settings.get_child(0).get_child(0).get_child(3)
-  assert(button.text=="HOW TO PLAY");button.grab_focus();button.pressed.emit();await process_frame
+  var settings=g.popup_stack.back();var button: Button
+  for child in settings.get_child(0).get_child(0).get_children():
+   if child is Button and child.text=="HOW TO PLAY": button=child;break
+  assert(button!=null);button.grab_focus();button.pressed.emit();await process_frame
   var popup=g.popup_stack.back();var list=popup.get_child(0).get_child(0)
   assert(list.get_child(0).text=="HOW TO PLAY" and list.get_child(1).text=="BACK TO SETTINGS" and list.get_child(1).has_focus())
   for i in range(help.SECTIONS.size()):

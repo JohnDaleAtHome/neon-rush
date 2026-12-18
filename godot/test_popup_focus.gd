@@ -34,8 +34,10 @@ func run():
     assert(g.popup_stack.is_empty() and g.overlay_root.get_child_count()==before)
     assert(opener.has_focus() and opener.focus_mode==Control.FOCUS_ALL)
   g.options_button.grab_focus();g.open_settings();await process_frame
-  var settings=g.popup_stack.back();var button=settings.get_child(0).get_child(0).get_child(2)
-  button.grab_focus();button.pressed.emit();await process_frame
+  var settings=g.popup_stack.back();var button: Button
+  for child in settings.get_child(0).get_child(0).get_children():
+   if child is Button and child.text=="ART CREDITS": button=child;break
+  assert(button!=null);button.grab_focus();button.pressed.emit();await process_frame
   assert(g.popup_stack.size()==2 and button.focus_mode==Control.FOCUS_NONE)
   var escape=InputEventKey.new();escape.keycode=KEY_ESCAPE;escape.pressed=true
   g._unhandled_key_input(escape);await process_frame;await process_frame

@@ -5053,6 +5053,10 @@ func open_settings():
  motion_note.text = "Reduced motion and Fewer visual effects each turn off camera shake and score count-up. In the browser, system preference follows your device’s reduced-motion setting."
  motion_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(motion_note)
+ var touch_heading = Label.new()
+ touch_heading.text = "TOUCH LAYOUT"
+ touch_heading.add_theme_font_size_override("font_size", 18)
+ list.add_child(touch_heading)
  var hand = OptionButton.new()
  for title in ["Touch buttons: centered","Touch buttons: left","Touch buttons: right"]: hand.add_item(title)
  hand.selected = ["center","left","right"].find(options.hand)
@@ -5071,6 +5075,10 @@ func open_settings():
  swipe_note.text = "Choose short for less finger travel, or long if you change lanes by accident. Jump and slide swipes stay the same."
  swipe_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(swipe_note)
+ var runner_heading = Label.new()
+ runner_heading.text = "RUNNER APPEARANCE"
+ runner_heading.add_theme_font_size_override("font_size", 18)
+ list.add_child(runner_heading)
  var colors = OptionButton.new()
  for label in ["Runner tint: pink","Runner tint: mint","Runner tint: violet"]: colors.add_item(label)
  colors.selected = ["pink","mint","violet"].find(options.color)

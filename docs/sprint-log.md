@@ -4891,3 +4891,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Visual Comfort explains that smaller text keeps every counter and that Chase already uses that size to fit the Shadow counter. Players can tell why enabling it during Chase does not make the text smaller.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1034-390x844-before.png) / [after](sprint-shots/c1034-390x844-after.png) and [landscape before](sprint-shots/c1034-844x390-before.png) / [after](sprint-shots/c1034-844x390-after.png). The full smaller-text guidance is visible in both.
 - Regression: 4/4 native How to Play, Portrait Framing, Stats in Play and Comfort Options. Latest full native 107/107 exact at 19:54:06 SGT (cycle 1033, player commit c6eedf00).
+
+### Cycle 1035 (Dec 18) - explain the system motion preference next to its setting (2e62c0c2)
+- What: Settings explains beside the Motion picker that the browser follows the device's reduced-motion setting when System preference is selected. Players no longer have to open Help to interpret that choice. This is copy only, not a settings behavior change.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1035-390x844-before.png) / [after](sprint-shots/c1035-390x844-after.png) and [landscape before](sprint-shots/c1035-844x390-before.png) / [after](sprint-shots/c1035-844x390-after.png). The picker and full note are readable together in both.
+- Regression: 4/4 native Comfort Options, How to Play, Portrait Framing and Web Export Compatibility. Latest full native 107/107 exact at 19:54:06 SGT (cycle 1033, player commit c6eedf00).

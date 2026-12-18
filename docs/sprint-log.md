@@ -4956,3 +4956,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The top of Settings says changes apply as players make them, next to Close, so nobody needs to look for a separate Apply button. The setting callbacks and save behavior are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1047-390x844-before.png) / [after](sprint-shots/c1047-390x844-after.png) and [landscape before](sprint-shots/c1047-844x390-before.png) / [after](sprint-shots/c1047-844x390-after.png). The note fits on one line under Close with Art Credits, How to Play and the first options still visible.
 - Regression: 11/11 native Comfort Options, How to Play, Portrait Framing, Browser Save, Art Credits, Popup Focus, Settings Footer, Storage Warning, Systems, Runner Shapes and Opening Card. Three tests now locate Help or Credits by button name instead of child index; their existing popup and focus checks still pass. Latest full native 107/107 exact at 21:34:49 SGT (cycle 1043, player commit be02644a).
+
+### Cycle 1048 (Dec 18) - explain the sky setting override (32f885a2)
+- What: The sky toggle explains that Fewer visual effects hides sky stars even when the sky toggle is on. The note still distinguishes Guardian bonus collectibles. No scenery or collectible behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1048-390x844-before.png) / [after](sprint-shots/c1048-390x844-after.png) and [landscape before](sprint-shots/c1048-844x390-before.png) / [after](sprint-shots/c1048-844x390-after.png). The toggle and the full clarification fit together in both viewports.
+- Regression: full native 107/107, exact top-level inventory, at 22:25:32 SGT on this change (20+26+31+30).

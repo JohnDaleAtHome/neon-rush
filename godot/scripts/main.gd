@@ -1426,6 +1426,9 @@ func hurt(side := 0.0):
    var reason := "An eclipse ring ended the mission. Jump as the shadow bar reaches you." if last_hit_kind == "ring" else "Three hits ended the mission while %s. %s" % [phase_name, phase_advice]
    var retry_advice: String = ["Gathering mochi: jump low blocks.", "Frost crossing: slide under arches, jump low blocks.", "Guardian: dodge bolts. Fire on green."][mission_phase]
    if last_hit_kind == "ring": retry_advice = "Eclipse ring: jump as it reaches you."
+   elif mission_phase == 1:
+    if last_hit_kind == "beam": retry_advice = "Frost crossing: slide under the arch."
+    elif last_hit_kind == "low": retry_advice = "Frost crossing: jump the low block."
    finish_run(retry_advice, "", reason)
   elif mode == "chase":
    var chase_fix: String = {"beam": "Overhead arch: stay low and slide.", "low": "Low block: jump as it gets close.", "tall": "Tall block: switch lanes, don't jump.", "bridge": "Jump the collapsing bridge."}.get(last_hit_kind, "")

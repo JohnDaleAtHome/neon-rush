@@ -57,6 +57,13 @@ func run():
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.update_hud()
  assert(g.hud.text.contains("Goal: reach 300m"), "yesterday's clear does not count today")
+ g.stats["daily_streak"] = 7
+ g.update_hud()
+ assert(g.hud.text.contains("300m keeps 7-day streak") and g.stats.daily_streak == 7)
+ g.stats["daily_last_date"] = g.date_days_ago(2)
+ g.update_hud()
+ assert(g.hud.text.contains("Goal: reach 300m"), "the HUD does not promise to keep an expired streak")
+ g.stats.erase("daily_streak")
  g.stats["daily_last_date"] = g.daily_date()
  g.running = true
  g.score = 100.75

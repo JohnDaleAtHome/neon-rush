@@ -3442,13 +3442,17 @@ func update_hud():
    best_line = "Distance PB / Best %s pts" % format_result_number(best_pts) if best_pts > 0 else "Distance record"
   if mode == "daily":
    # After clearing the fixed distance, a replay can beat the score.
-   if str(stats.get("daily_last_date", "")) == daily_date():
+   var last_clear := str(stats.get("daily_last_date", ""))
+   if last_clear == daily_date():
     if running and best_pts > 0 and int(score) > best_pts:
      best_line = "Cleared · Best beaten"
     else:
      best_line = "Cleared" + (" · Best %s pts" % format_result_number(best_pts) if best_pts > 0 else "")
    else:
     best_line = "Goal: reach %dm" % DAILY_GOAL
+    var streak := int(stats.get("daily_streak", 0))
+    if streak >= 2 and last_clear == date_days_ago(1):
+     best_line = "%dm keeps %d-day streak" % [DAILY_GOAL, streak]
   # Keep Chase health alongside the score so the danger row is only about the shadow.
   var top_line := "%s  %s pts" % [display_mode(mode), format_result_number(int(score))]
   if mode == "chase": top_line += "  /  %d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"]

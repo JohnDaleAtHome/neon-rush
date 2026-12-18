@@ -4631,3 +4631,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Help connects the Mission Guardian FIRE NOW cue to the open shield and correct lane. The existing instructions for both controls, timing and the two-hit limit stay in place. Story does not use this cue; the note names Mission explicitly. No gameplay or cue changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c982-390x844-before.png) / [after](sprint-shots/c982-390x844-after.png) and [landscape before](sprint-shots/c982-844x390-before.png) / [after](sprint-shots/c982-844x390-after.png). The new line is fully visible alongside the same shield instructions in both orientations, with no overlap.
 - Regression: 5/5 native How to Play, Guardian Aim, Guardian Feedback, Guardian Inflight HUD and portrait framing. Latest full native 107/107 at 10:40:14 SGT (cycle 981).
+
+### Cycle 983 (Dec 18) - tell Daily runners what ends a run (1908fb80)
+- What: Daily Help now states that one hit ends a run unless you have a shield. The existing Daily Ritual test confirms a shielded hit consumes the shield and an unshielded hit ends the run without using hearts. No gameplay or balance changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c983-390x844-before.png) / [after](sprint-shots/c983-390x844-after.png) and [landscape before](sprint-shots/c983-844x390-before.png) / [after](sprint-shots/c983-844x390-after.png). The whole Daily paragraph stays visible in both views and states the survival rule next to the distance goal.
+- Regression: 5/5 native How to Play, Daily Ritual, Systems, Stats in Play and portrait framing. Latest full native 107/107 at 10:40:14 SGT (cycle 981).

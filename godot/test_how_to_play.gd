@@ -6,6 +6,7 @@ func run():
  assert(help.SECTIONS.size()==8)
  assert(help.SECTIONS[-2][0] == "VISUAL COMFORT" and "Motion: reduced" in help.SECTIONS[-2][1] and "Fewer visual effects" in help.SECTIONS[-2][1])
  assert("In the browser, Motion: system preference follows your device’s reduced-motion setting." in help.SECTIONS[-2][1])
+ assert("the low-heart warning stays red without pulsing" in help.SECTIONS[-2][1])
  assert("Yellow run stats text in Settings" in help.SECTIONS[-2][1])
  assert("If stats take up too much space, try Smaller run stats text." in help.SECTIONS[-2][1])
  assert("turn off Show moons and sky stars in Settings" in help.SECTIONS[-2][1])

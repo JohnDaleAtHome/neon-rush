@@ -22,6 +22,7 @@ func run():
  assert("bonus points" in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])
  assert("MAGNET (also in Chase): catch three treats, with less than 4 seconds between catches, to pull in nearby treats." in help.SECTIONS[4][1])
  assert("In Chill, Classic, Rush and Chase, a close dodge on the ground can earn a near-miss bonus." in help.SECTIONS[5][1])
+ assert("SHIELD: collect the mint bubble to block one hit. A second pickup does not stack." in help.SECTIONS[4][1])
  assert("For a jump-clear bonus, stay above the block in its lane until it passes." in help.SECTIONS[5][1])
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]

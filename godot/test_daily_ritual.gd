@@ -123,6 +123,8 @@ func run():
  assert("DAILY REPLAY COMPLETE" in g.message.text and "New Daily best score!" in g.message.text)
  assert(g.stats["daily"]["best"] >= prior_best + 100)
  # The pause cue must refer to the shield, not the unused Daily hearts counter.
+ # Use a known above-run target to exercise the trailing-best pause copy.
+ g.stats["daily"]["best"] = maxi(2000, int(g.stats.daily.best))
  g.start_level()
  g.shield = true
  g.score = 1284

@@ -101,10 +101,24 @@ func run():
  g.on_action()
  assert(not g.paused and g.elapsed == 1 and g.stats.daily_streak == 7)
  g.stats["daily_last_date"] = g.daily_date()
+ g.stats["daily"] = {"best": 3450, "distance": 300, "treats": 18, "seconds": 48, "runs": 3}
  g.shield = true
  g.distance = 299.8
+ g.score = 3450.75
  g.toggle_pause()
  assert("Daily replay: 1m to finish · Shield ready" in g.message.text)
+ assert(g.message.text.ends_with("Best Daily score: 3,450 pts"))
+ assert_pause_back(g)
+ g.on_action()
+ g.score = 3451.0
+ g.toggle_pause()
+ assert(g.message.text.ends_with("1 pt over Daily best.") and int(g.stats.daily.best) == 3450)
+ assert_pause_back(g)
+ g.on_action()
+ assert(not g.paused and g.score == 3451.0 and g.distance == 299.8 and g.shield)
+ g.score = 4129.0
+ g.toggle_pause()
+ assert(g.message.text.ends_with("679 pts over Daily best."))
  assert_pause_back(g)
  g.stats["daily_streak"] = 4
  g.on_fresh_pressed()

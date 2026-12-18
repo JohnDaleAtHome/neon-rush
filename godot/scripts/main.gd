@@ -896,7 +896,11 @@ func toggle_pause():
    var totals := "%s pts - %d %s · Time %s" % [format_result_number(int(score)), collected, "treat" if collected == 1 else "treats", format_hud_elapsed(int(elapsed))]
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s" % [ritual, pause_shield_status(), totals]
    if retry and best_pts > 0:
-    message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
+    var ahead := int(score) - best_pts
+    if ahead > 0:
+     message.text += "\n%s %s over Daily best." % [format_result_number(ahead), "pt" if ahead == 1 else "pts"]
+    else:
+     message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
    elif not retry and str(stats.get("daily_last_date", "")) == date_days_ago(1):
     var streak := int(stats.get("daily_streak", 0))
     if streak >= 2: message.text += "\nClear to keep your %d-day streak." % streak

@@ -4886,3 +4886,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Visual Comfort explains that hiding scenery moons and stars is safe even if players want to catch starlight after a Guardian fight. The two sets of stars are separate and behavior is unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1033-390x844-before.png) / [after](sprint-shots/c1033-390x844-after.png) and [landscape before](sprint-shots/c1033-844x390-before.png) / [after](sprint-shots/c1033-844x390-after.png). The full clarification is visible in both layouts.
 - Regression: full native 107/107 exact at 19:54:06 SGT, four batches verified against the top-level test inventory.
+
+### Cycle 1034 (Dec 18) - explain smaller run stats text in Chase (25ae0842)
+- What: Visual Comfort explains that smaller text keeps every counter and that Chase already uses that size to fit the Shadow counter. Players can tell why enabling it during Chase does not make the text smaller.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1034-390x844-before.png) / [after](sprint-shots/c1034-390x844-after.png) and [landscape before](sprint-shots/c1034-844x390-before.png) / [after](sprint-shots/c1034-844x390-after.png). The full smaller-text guidance is visible in both.
+- Regression: 4/4 native How to Play, Portrait Framing, Stats in Play and Comfort Options. Latest full native 107/107 exact at 19:54:06 SGT (cycle 1033, player commit c6eedf00).

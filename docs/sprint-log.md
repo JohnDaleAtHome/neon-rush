@@ -4921,3 +4921,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Headings mark the start of the touch layout and runner appearance groups so the two sets of pickers can be found separately in the long Settings panel. No control behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1040-390x844-before.png) / [after](sprint-shots/c1040-390x844-after.png) and [landscape before](sprint-shots/c1040-844x390-before.png) / [after](sprint-shots/c1040-844x390-after.png). Both headings and their controls are visible in each viewport at the inspected scroll position.
 - Regression: 4/4 native Comfort Options, Runner Shapes, Portrait Framing and Touch Cancel. Latest full native 107/107 exact at 20:44:23 SGT (cycle 1038, player commit 432f6c41).
+
+### Cycle 1041 (Dec 18) - put both run stats display options together (a49fc92e)
+- What: Settings puts the yellow-text and smaller-text switches next to each other in the list under RUN STATS. Players can find both without scrolling through unrelated options. Neither switch changed behavior.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1041-390x844-before.png) / [after](sprint-shots/c1041-390x844-after.png) and [landscape before](sprint-shots/c1041-844x390-before.png) / [after](sprint-shots/c1041-844x390-after.png). Both options are adjacent and readable under their own heading in both.
+- Regression: 4/4 native Comfort Options, Stats in Play, Portrait Framing and How to Play. Latest full native 107/107 exact at 20:44:23 SGT (cycle 1038, player commit 432f6c41).

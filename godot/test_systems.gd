@@ -115,6 +115,30 @@ func run():
  assert(g.animator.speed_scale == 0)
  g.options.motion = false
  g.apply_options()
+ g.options.buttons = false
+ var saved_tap: bool = g.options.tap
+ g.options.tap = false
+ g.start_level()
+ g.mission_cores = 6
+ g._process(1.0/60.0)
+ assert(g.mission_phase == 1 and not g.controls.visible)
+ assert(g.message.text == "Arches: swipe down or Down key.\nLow blocks: swipe up or Space." and g.banner_time == 4.0)
+ var press := InputEventScreenTouch.new()
+ press.pressed = true
+ press.position = Vector2(145, 300)
+ g._input(press)
+ var swipe := InputEventScreenDrag.new()
+ swipe.position = press.position + Vector2(0, 65)
+ g._input(swipe)
+ assert(g.slide_time > 0.0 and g.touch_moved)
+ swipe.position = press.position
+ g._input(swipe)
+ assert(g.velocity > 0.0 and g.touch_moved)
+ press.pressed = false
+ g._input(press)
+ assert(not g.touch_active)
+ g.options.buttons = true
+ g.options.tap = saved_tap
  g.mode = "story"
  g.level = 3
  g.pieces = g.PIECES.slice(0,3)

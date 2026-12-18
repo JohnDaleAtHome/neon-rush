@@ -5005,7 +5005,7 @@ func open_settings():
  help.pressed.connect(func(): load("res://scripts/visuals/how_to_play.gd").open(self))
  list.add_child(help)
  storage_warning_label(list)
- for entry in [["light","Fewer visual effects"],["buttons","Movement buttons"],["large","Larger touch buttons"],["tap","Tap to jump"],["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly hazard colors"]]:
+ for entry in [["light","Fewer visual effects"],["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly hazard colors"]]:
   var key: String = entry[0]
   var button = CheckButton.new()
   button.text = entry[1]
@@ -5013,16 +5013,6 @@ func open_settings():
   button.custom_minimum_size.y = 42
   button.toggled.connect(func(on): options[key] = on; save_options(); apply_options())
   list.add_child(button)
-  if key == "buttons":
-   var movement_note = Label.new()
-   movement_note.text = "Swipes still work with buttons off. FIRE stays in guardian fights."
-   movement_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-   list.add_child(movement_note)
-  if key == "tap":
-   var tap_note = Label.new()
-   tap_note.text = "Tap the open play area to jump. Swipe up still works with this off."
-   tap_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-   list.add_child(tap_note)
   if key == "stars":
    var sky_note = Label.new()
    sky_note.text = "Turning this off keeps the collectible stars in the Guardian bonus round."
@@ -5069,6 +5059,24 @@ func open_settings():
  touch_heading.text = "TOUCH LAYOUT"
  touch_heading.add_theme_font_size_override("font_size", 18)
  list.add_child(touch_heading)
+ for entry in [["buttons","Movement buttons"],["large","Larger touch buttons"],["tap","Tap to jump"]]:
+  var key: String = entry[0]
+  var button = CheckButton.new()
+  button.text = entry[1]
+  button.button_pressed = options[key]
+  button.custom_minimum_size.y = 42
+  button.toggled.connect(func(on): options[key] = on; save_options(); apply_options())
+  list.add_child(button)
+  if key == "buttons":
+   var movement_note = Label.new()
+   movement_note.text = "Swipes still work with buttons off. FIRE stays in guardian fights."
+   movement_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(movement_note)
+  if key == "tap":
+   var tap_note = Label.new()
+   tap_note.text = "Tap the open play area to jump. Swipe up still works with this off."
+   tap_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(tap_note)
  var hand = OptionButton.new()
  for title in ["Touch buttons: centered","Touch buttons: left","Touch buttons: right"]: hand.add_item(title)
  hand.selected = ["center","left","right"].find(options.hand)

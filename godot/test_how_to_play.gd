@@ -23,6 +23,7 @@ func run():
  assert(save_steps[1].begins_with("RETRY:") and save_steps[4].begins_with("BACKUPS:"))
  assert(save_steps[2] == "EXIT TO MENU: your current attempt ends, but your last Story checkpoint is kept.")
  assert("tap again at ERASE SAVE & RESTART?" in save_steps[3] and "delete your checkpoint and start over in the Meadow" in save_steps[3])
+ assert("In THIS BROWSER STATS, EXPORT JSON and EXPORT CSV save stats, not a restorable journey save." in save_steps[4])
  assert(help.SECTIONS[-1][0] == "GUARDIAN FIGHTS")
  var guardian_steps: PackedStringArray = help.SECTIONS[-1][1].split("\n")
  assert(guardian_steps.size() == 5)

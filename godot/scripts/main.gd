@@ -5005,7 +5005,7 @@ func open_settings():
  help.pressed.connect(func(): load("res://scripts/visuals/how_to_play.gd").open(self))
  list.add_child(help)
  storage_warning_label(list)
- for entry in [["light","Fewer visual effects"],["buttons","Movement buttons"],["large","Larger touch buttons"],["contrast","Yellow run stats text"],["tap","Tap to jump"],["stars","Show moons and sky stars"],["guides","Show lane dividers"],["compact","Smaller run stats text"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly hazard colors"]]:
+ for entry in [["light","Fewer visual effects"],["buttons","Movement buttons"],["large","Larger touch buttons"],["tap","Tap to jump"],["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly hazard colors"]]:
   var key: String = entry[0]
   var button = CheckButton.new()
   button.text = entry[1]
@@ -5053,6 +5053,18 @@ func open_settings():
  motion_note.text = "Reduced motion and Fewer visual effects each turn off camera shake and score count-up. In the browser, system preference follows your device’s reduced-motion setting."
  motion_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(motion_note)
+ var stats_heading = Label.new()
+ stats_heading.text = "RUN STATS"
+ stats_heading.add_theme_font_size_override("font_size", 18)
+ list.add_child(stats_heading)
+ for entry in [["contrast","Yellow run stats text"],["compact","Smaller run stats text"]]:
+  var key: String = entry[0]
+  var button = CheckButton.new()
+  button.text = entry[1]
+  button.button_pressed = options[key]
+  button.custom_minimum_size.y = 42
+  button.toggled.connect(func(on): options[key] = on; save_options(); apply_options())
+  list.add_child(button)
  var touch_heading = Label.new()
  touch_heading.text = "TOUCH LAYOUT"
  touch_heading.add_theme_font_size_override("font_size", 18)

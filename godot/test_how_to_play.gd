@@ -44,6 +44,7 @@ func run():
  assert("Look for JUMP, SLIDE or DODGE on approaching obstacles." in help.SECTIONS[5][1])
  assert("The x-count is a streak, not a score multiplier." in help.SECTIONS[5][1])
  assert("Gold checkered tape marks your best distance in Chill, Classic, Rush and Daily. It is safe to cross." in help.SECTIONS[5][1])
+ assert("With sound on, you hear a short crack too. Wait for the drop, then jump" in help.SECTIONS[5][1])
  var mode_tips: PackedStringArray = help.SECTIONS[4][1].split("\n")
  assert("An unshielded hit ends the run in all three." in mode_tips[0])
  assert(mode_tips[1].begins_with("MAGNET") and mode_tips[2].begins_with("SHIELD:"))

@@ -560,6 +560,7 @@ func _ready():
  panel.add_child(action)
  mode_select = OptionButton.new()
  mode_select.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+ mode_select.get_popup().add_theme_constant_override("v_separation", 8)
  for label in ["STORY - Moon Bridge", "CHILL", "CLASSIC", "RUSH", "CHASE", "MISSION", "DAILY"]: mode_select.add_item(label)
  mode_select.item_selected.connect(func(i):
   if running: return

@@ -4821,3 +4821,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Guardian Fights names the CATCH THE STARLIGHT cue and explains that changing lanes to catch stars is a safe bonus round. No attack, movement, or scoring change.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1020-390x844-before.png) / [after](sprint-shots/c1020-390x844-after.png) and [landscape before](sprint-shots/c1020-844x390-before.png) / [after](sprint-shots/c1020-844x390-after.png). The new direction and the Done button are fully readable at the end of Help in both layouts.
 - Regression: 4/4 native How to Play, Portrait Framing, Star Storm and Guardian Inflight HUD. Latest full native 107/107 exact at 17:33:44 SGT (cycle 1019, player commit 4be89432).
+
+### Cycle 1021 (Dec 18) - show touch players how to queue a landing jump (26a5c72d)
+- What: Touch Help explains that swiping up just before landing queues another jump. No input or timing change.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1021-390x844-before.png) / [after](sprint-shots/c1021-390x844-after.png) and [landscape before](sprint-shots/c1021-844x390-before.png) / [after](sprint-shots/c1021-844x390-after.png). The new tip is fully visible alongside the jump control in both layouts.
+- Regression: 4/4 native How to Play, Portrait Framing, Jump Buffer and Touch Cancel. Jump Buffer verifies a near-landing input retriggers a jump and an earlier input expires. Latest full native 107/107 exact at 17:33:44 SGT (cycle 1019, player commit 4be89432).

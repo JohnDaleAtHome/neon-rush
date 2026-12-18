@@ -25,6 +25,7 @@ func run():
  assert("tap again at ERASE SAVE & RESTART?" in save_steps[3] and "delete your checkpoint and start over in the Meadow" in save_steps[3])
  assert("In THIS BROWSER STATS, EXPORT JSON and EXPORT CSV save stats, not a restorable journey save." in save_steps[4])
  assert(help.SECTIONS[-1][0] == "GUARDIAN FIGHTS")
+ assert("ECLIPSE RING: it covers every lane. When you see WAIT FOR THE RING, THEN JUMP, stay grounded. Jump when the ring reaches you." in help.SECTIONS[-1][1])
  var guardian_steps: PackedStringArray = help.SECTIONS[-1][1].split("\n")
  assert(guardian_steps.size() == 5)
  for i in range(5):

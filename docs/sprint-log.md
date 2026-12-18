@@ -4881,3 +4881,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Read the Track explains where the in-run hit notice appears and how to check the hearts left after a surviving hit in Story, Chase or Mission. No hit logic changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1032-390x844-before.png) / [after](sprint-shots/c1032-390x844-after.png) and [landscape before](sprint-shots/c1032-844x390-before.png) / [after](sprint-shots/c1032-844x390-after.png). The whole hit notice paragraph is readable in both.
 - Regression: 4/4 native How to Play, Portrait Framing, Stats in Play and Eclipse Rings. Latest full native 107/107 exact at 19:03:57 SGT (cycle 1028, player commit 72c5320a).
+
+### Cycle 1033 (Dec 18) - distinguish scenery stars from collectible starlight (c6eedf00)
+- What: Visual Comfort explains that hiding scenery moons and stars is safe even if players want to catch starlight after a Guardian fight. The two sets of stars are separate and behavior is unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1033-390x844-before.png) / [after](sprint-shots/c1033-390x844-after.png) and [landscape before](sprint-shots/c1033-844x390-before.png) / [after](sprint-shots/c1033-844x390-after.png). The full clarification is visible in both layouts.
+- Regression: full native 107/107 exact at 19:54:06 SGT, four batches verified against the top-level test inventory.

@@ -56,7 +56,7 @@ func run():
  assert("SHIELD: collect the mint bubble to block one hit. SHIELD HELD means you already had one, so the pickup did not add a second charge." in help.SECTIONS[4][1])
  assert("In the Shadow Comet, treats push the shadow back and hits bring it closer. If it catches you, retry the checkpoint." in help.SECTIONS[5][1])
  assert("For a jump-clear bonus, stay above the block in its lane until it passes." in help.SECTIONS[5][1])
- assert("LIMBO! confirms a clean slide without adding points." in help.SECTIONS[5][1])
+ assert("SLIDE: go under arches. A clean slide adds no points. LIMBO! only appears with full motion and Fewer visual effects off." in help.SECTIONS[5][1])
  assert("One hit ends the run unless you have a shield." in help.SECTIONS[4][1].split("\n")[-1])
  assert("You can still improve your best Daily score." in mode_tips[-1])
  assert("RETRY MISSION starts over at the mochi phase." in mode_tips[-2])

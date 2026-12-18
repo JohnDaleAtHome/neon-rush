@@ -157,7 +157,15 @@ func run():
  g.score = float(recorded_best - 1) # exercise the below-best replay result
  g.hurt()
  assert(not g.running and g.hearts == 3)
- assert("DAILY REPLAY ENDED" in g.message.text and "Clear kept · Best: %s pts" % g.format_result_number(recorded_best) in g.message.text)
+ assert("DAILY REPLAY ENDED" in g.message.text and "Clear kept · 1 pt shy of best" in g.message.text)
+ assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
+ g.start_level()
+ g.distance = 182.0
+ g.score = 0.0
+ g.guard = 0.0
+ g.last_hit_kind = "low"
+ g.hurt()
+ assert(not g.running and "Clear kept · Best: %s pts" % g.format_result_number(recorded_best) in g.message.text)
  assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear and same-day replay")
  quit()

@@ -103,6 +103,7 @@ func run():
  assert("Streak started!" not in g.message.text)
  assert(g.action.text == "REPLAY DAILY")
  assert("New Daily best score!" not in g.message.text, "an ordinary replay does not announce a record")
+ assert("Daily best: %s pts" % g.format_result_number(int(g.stats.daily.best)) in g.message.text, "a completed replay shows the best score to beat")
  var prior_best: int = g.stats["daily"]["best"]
  g.start_level()
  g.spawn_time = 999.0

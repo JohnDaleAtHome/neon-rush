@@ -14,7 +14,7 @@ func run():
  var save_steps: PackedStringArray = help.SECTIONS[3][1].split("\n")
  assert(save_steps.size() == 4 and "In the same browser profile, choose Story, then RESUME JOURNEY." in save_steps[0])
  assert(save_steps[1].begins_with("RETRY:") and save_steps[3].begins_with("BACKUPS:"))
- assert("ERASE SAVE & RESTART?" in save_steps[2] and "resets Story to the Meadow" in save_steps[2])
+ assert("tap again at ERASE SAVE & RESTART?" in save_steps[2] and "delete your checkpoint and start over in the Meadow" in save_steps[2])
  assert(help.SECTIONS[-1][0] == "GUARDIAN FIGHTS")
  var guardian_steps: PackedStringArray = help.SECTIONS[-1][1].split("\n")
  assert(guardian_steps.size() == 5)

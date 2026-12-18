@@ -200,7 +200,7 @@ func run():
  g.hearts = 1
  g.score = 1284
  g.toggle_pause()
- assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nGuardian wakes in 7s\nHearts 1 · 1,284 pts · Elapsed 1m 07s\nSlide under arches. Jump low blocks."))
+ assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nSurvive 7s to face the Guardian.\nHearts 1 · 1,284 pts · Elapsed 1m 07s\nSlide under arches. Jump low blocks."))
  assert_pause_back(g)
  g._process(2)
  assert(g.mission_time == 11.0 and g.elapsed == 67.9)

@@ -4781,3 +4781,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Story Saves names the THIS BROWSER STATS panel and EXPORT JSON / EXPORT CSV controls, while making clear that neither export restores a journey. No storage changes.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1012-390x844-before.png) / [after](sprint-shots/c1012-390x844-after.png) and [landscape before](sprint-shots/c1012-844x390-before.png) / [after](sprint-shots/c1012-844x390-after.png). The actual control names disambiguate the exports from a Story backup. The full warning still fits at both sizes.
 - Regression: 4/4 native How to Play, Stats CSV, Browser Save and portrait framing. Latest full native 107/107 exact at 15:42:37 SGT (cycle 1010, player commit d669505f).
+
+### Cycle 1013 (Dec 18) - explain the gold personal-best tape in Help (37f1d1be)
+- What: Read the Track identifies the gold checkered personal-best distance tape, names the four modes that use it and says it is safe to cross. The tape and its crossing behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1013-390x844-before.png) / [after](sprint-shots/c1013-390x844-after.png) and [landscape before](sprint-shots/c1013-844x390-before.png) / [after](sprint-shots/c1013-844x390-after.png). The complete explanation is readable beside the hazard cues in both orientations, so the tape is distinguishable from hazards before the player has to react.
+- Regression: 4/4 native How to Play, Stats in Play, Hazard Cues and portrait framing. Latest full native 107/107 exact at 15:42:37 SGT (cycle 1010, player commit d669505f).

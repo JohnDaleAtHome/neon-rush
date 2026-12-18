@@ -4906,3 +4906,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Settings tells players they can pick the runner shape by appearance without changing movement or hits. No runner behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1037-390x844-before.png) / [after](sprint-shots/c1037-390x844-after.png) and [landscape before](sprint-shots/c1037-844x390-before.png) / [after](sprint-shots/c1037-844x390-after.png). The new note is readable next to the picker in both.
 - Regression: 4/4 native Runner Shapes, How to Play, Portrait Framing and Near Miss. Latest full native 107/107 exact at 19:54:06 SGT (cycle 1033, player commit c6eedf00).
+
+### Cycle 1038 (Dec 18) - explain the one-thumb touch button layouts (432f6c41)
+- What: Settings explains that the left and right layouts bring the touch buttons closer to the matching thumb. No button placement or input behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1038-390x844-before.png) / [after](sprint-shots/c1038-390x844-after.png) and [landscape before](sprint-shots/c1038-844x390-before.png) / [after](sprint-shots/c1038-844x390-after.png). The note and picker are readable together in both; the rest of Settings remains scrollable.
+- Regression: full native 107/107, exact top-level inventory, at 20:44:23 SGT on this change (20+26+31+30).

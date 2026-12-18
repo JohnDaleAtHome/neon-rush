@@ -20,7 +20,7 @@ func run():
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")
  assert("STORM SEA EXIT: after the Tide Pearl, jump waves and slide under arches to cross." in help.SECTIONS[2][1])
  var save_steps: PackedStringArray = help.SECTIONS[3][1].split("\n")
- assert(save_steps.size() == 5 and "In the same browser profile, choose Story, then RESUME JOURNEY." in save_steps[0])
+ assert(save_steps.size() == 5 and "The mode picker shows your saved chapter. Select RESUME JOURNEY to start that chapter." in save_steps[0])
  assert(save_steps[1].begins_with("RETRY:") and save_steps[4].begins_with("BACKUPS:"))
  assert("Bridge pieces from earlier levels are kept." in save_steps[1])
  assert(save_steps[2] == "EXIT TO MENU: your current attempt ends, but your last Story checkpoint is kept.")
@@ -109,6 +109,7 @@ func run():
  g.level = 2
  g.pieces = g.PIECES.slice(0, 2)
  g.save_checkpoint()
+ assert(g.LEVEL_NAMES[2] in g.mode_select.get_item_text(0))
  var chase_index: int = g.mode_names.find("chase")
  g.mode_select.select(chase_index)
  g.mode_select.item_selected.emit(chase_index)

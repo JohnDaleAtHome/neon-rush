@@ -31,6 +31,7 @@ func run():
  assert("MAGNET (also in Chase): catch three treats, with less than 4 seconds between catches, to pull in nearby treats. The MAGNET timer shows how long it has left." in help.SECTIONS[4][1])
  assert("In Chill, Classic, Rush and Chase, a close dodge on the ground can earn a near-miss bonus." in help.SECTIONS[5][1])
  assert("Show lane dividers in Settings" in help.SECTIONS[5][1])
+ assert("Look for JUMP, SLIDE or DODGE on approaching obstacles." in help.SECTIONS[5][1])
  assert("The x-count is a streak, not a score multiplier." in help.SECTIONS[5][1])
  var mode_tips: PackedStringArray = help.SECTIONS[4][1].split("\n")
  assert(mode_tips[1].begins_with("MAGNET") and mode_tips[2].begins_with("SHIELD:"))

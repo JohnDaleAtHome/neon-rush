@@ -47,6 +47,7 @@ func run():
  assert("For a jump-clear bonus, stay above the block in its lane until it passes." in help.SECTIONS[5][1])
  assert("LIMBO! confirms a clean slide without adding points." in help.SECTIONS[5][1])
  assert("One hit ends the run unless you have a shield." in help.SECTIONS[4][1].split("\n")[-1])
+ assert("RETRY MISSION starts over at the mochi phase." in mode_tips[-2])
  assert("Before your first clear, RETRY DAILY starts the same route again until midnight." in help.SECTIONS[4][1].split("\n")[-1])
  assert("While paused, tap TURN SOUND ON or TURN SOUND OFF to change audio." in help.SECTIONS[1][1])
  assert("Changed your mind about restarting or leaving? Tap KEEP RUN to resume. To end the attempt, confirm DISCARD & RESTART? or DISCARD & EXIT TO MENU?" in help.SECTIONS[1][1])

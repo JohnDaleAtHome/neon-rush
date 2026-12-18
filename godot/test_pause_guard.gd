@@ -177,7 +177,7 @@ func run():
  g.score = 1284
  g.elapsed = 67.9
  g.toggle_pause()
- assert(g.message.text.ends_with("Phase 1 / 3: Gather mochi\n5 / 6 mochi to open the crossing\nHearts 1 · 1,284 pts · Time 1m 07s"))
+ assert(g.message.text.ends_with("Phase 1 / 3: Gather mochi\n5 / 6 mochi to open the crossing\nHearts 1 · 1,284 pts · Time 1m 07s\nJump low blocks to protect your hearts."))
  assert_pause_back(g)
  g._process(2)
  assert(g.elapsed == 67.9)

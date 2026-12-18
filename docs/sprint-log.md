@@ -4646,3 +4646,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Touch Help names KEEP RUN as the way to cancel either discard confirmation and resume the current attempt. Buttons and discard behavior are unchanged. Pause Guard and Endless Discard verify the run state survives when the player keeps it.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c985-390x844-before.png) / [after](sprint-shots/c985-390x844-after.png) and [landscape before](sprint-shots/c985-844x390-before.png) / [after](sprint-shots/c985-844x390-after.png). The full tip fits in both orientations next to pause and resume, before the Story heading.
 - Regression: 5/5 native How to Play, Pause Guard, Endless Discard, Retry Inputs and portrait framing. Latest full native 107/107 at 10:40:14 SGT (cycle 981).
+
+### Cycle 986 (Dec 18) - point players to yellow run stats in Help (9a0ac0fb)
+- What: Visual Comfort Help names Yellow run stats text in Settings as an option for players who find white numbers hard to read. The color, default, and settings behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c986-390x844-before.png) / [after](sprint-shots/c986-390x844-after.png) and [landscape before](sprint-shots/c986-844x390-before.png) / [after](sprint-shots/c986-844x390-after.png). The full two-line tip is visible after the motion advice in both orientations.
+- Regression: 5/5 native How to Play, Comfort Options, Settings Footer, Ink Jade UI and portrait framing. Latest full native 107/107 at 10:40:14 SGT (cycle 981).

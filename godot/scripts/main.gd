@@ -1424,7 +1424,7 @@ func hurt(side := 0.0):
    var phase_name = ["gathering mochi", "crossing the frost moon", "facing the guardian"][mission_phase]
    var phase_advice = ["Jump low blocks.", "Slide under blue arches. Jump low blocks.", "Dodge while the shield is closed; fire when it glows green."][mission_phase]
    var reason := "An eclipse ring ended the mission. Jump as the shadow bar reaches you." if last_hit_kind == "ring" else "Three hits ended the mission while %s. %s" % [phase_name, phase_advice]
-   var retry_advice: String = ["Gathering mochi: jump low blocks.", "Frost crossing: slide under arches, jump low blocks.", "Guardian: jump low blocks. Fire when open."][mission_phase]
+   var retry_advice: String = ["%d / 6 mochi. Jump low blocks." % mission_cores, "Frost crossing: slide under arches, jump low blocks.", "Guardian: jump low blocks. Fire when open."][mission_phase]
    if last_hit_kind == "ring": retry_advice = "Eclipse ring: jump as it reaches you."
    elif mission_phase == 1:
     if last_hit_kind == "beam": retry_advice = "Frost crossing: slide under the arch."

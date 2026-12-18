@@ -4866,3 +4866,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Read the Track explains why a clean slide may show no LIMBO! pop-up when using comfort settings. The slide itself still works and adds no points.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1029-390x844-before.png) / [after](sprint-shots/c1029-390x844-after.png) and [landscape before](sprint-shots/c1029-844x390-before.png) / [after](sprint-shots/c1029-844x390-after.png). The full slide instructions read clearly in both.
 - Regression: 4/4 native How to Play, Portrait Framing, Comfort Options and Systems. Latest full native 107/107 exact at 19:03:57 SGT (cycle 1028, player commit 72c5320a).
+
+### Cycle 1030 (Dec 18) - explain the tall-block near-miss cue and reward (bd773e2f)
+- What: Read the Track names the tall block and the +15 NEAR MISS callout so players can match the reward to the grounded dodge that earns it. No score logic changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1030-390x844-before.png) / [after](sprint-shots/c1030-390x844-after.png) and [landscape before](sprint-shots/c1030-844x390-before.png) / [after](sprint-shots/c1030-844x390-after.png). New text is fully visible in both; the next line continues below the landscape fold.
+- Regression: 4/4 native How to Play, Portrait Framing, Systems and Stats Labels. Latest full native 107/107 exact at 19:03:57 SGT (cycle 1028, player commit 72c5320a).

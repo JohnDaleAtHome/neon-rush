@@ -985,8 +985,9 @@ func request_discard(destination: String):
    if streak >= 2: message.text += "\nClear today to keep your %d-day streak." % streak
   if run_goal and mode in ["easy", "normal", "hard", "chase"]:
    message.text += "\nThis Gold goal still counts."
-  if destination == "restart" and mode == "mission" and mission_phase > 0:
-   message.text += "\nYou'll start back at Phase 1: Gather mochi."
+  if destination == "restart" and mode == "mission":
+   if mission_phase > 0: message.text += "\nYou'll start back at Phase 1: Gather mochi."
+   elif mission_cores > 0: message.text += "\nStart again with 0 of 6 mochi."
   if mode == "mission" and finale and boss_hp <= 0:
    message.text += "\nMission completion still counts."
   if destination == "restart" and mode == "chase":

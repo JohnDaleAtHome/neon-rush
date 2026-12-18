@@ -183,6 +183,18 @@ func run():
  assert(g.elapsed == 67.9)
  g.on_action()
  assert(not g.paused and g.mission_phase == 0 and g.mission_cores == 5 and g.hearts == 1 and g.score == 1284)
+ g.toggle_pause()
+ g.on_fresh_pressed()
+ assert(g.message.text.ends_with("Your current attempt will end.\nStart again with 0 of 6 mochi."))
+ assert_pause_back(g)
+ assert(g.mission_cores == 5)
+ g.on_action()
+ assert(not g.paused and g.mission_cores == 5 and g.hearts == 1)
+ g.toggle_pause()
+ g.on_fresh_pressed()
+ g.on_fresh_pressed()
+ assert(g.running and not g.paused and g.mission_cores == 0)
+ g.elapsed = 67.9
  g.mission_phase = 1
  g.mission_time = 11.0
  g.hearts = 1

@@ -4806,3 +4806,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Touch Help explains that one continuous drag can cross two lanes. It recommends lifting after the first move for a one-lane dodge. The gesture handler and sensitivity are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1017-390x844-before.png) / [after](sprint-shots/c1017-390x844-after.png) and [landscape before](sprint-shots/c1017-844x390-before.png) / [after](sprint-shots/c1017-844x390-after.png). Both layouts show the full instruction beside the sensitivity advice, and the pause/discard block remains readable.
 - Regression: 3/3 native How to Play, Portrait Framing and Touch Cancel. Latest full native 107/107 exact at 16:32:46 SGT (cycle 1014, player commit 50175b91).
+
+### Cycle 1018 (Dec 18) - tell Story players which bridge pieces survive a retry (e14325e1)
+- What: Story Saves explains that retry starts the current level over but keeps bridge pieces from earlier levels. No change to saves or retry behavior.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1018-390x844-before.png) / [after](sprint-shots/c1018-390x844-after.png) and [landscape before](sprint-shots/c1018-844x390-before.png) / [after](sprint-shots/c1018-844x390-after.png). The full Story Saves block remains readable at both sizes; retry and New Journey now distinguish what progress is kept versus erased.
+- Regression: 4/4 native How to Play, Portrait Framing, Pearl/Key and Retry Inputs. Pearl/Key covers retention of earlier pieces. Latest full native 107/107 exact at 16:32:46 SGT (cycle 1014, player commit 50175b91).

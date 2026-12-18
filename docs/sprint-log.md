@@ -4931,3 +4931,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Movement buttons, Larger touch buttons and Tap to jump are now in TOUCH LAYOUT, with the button positioning and swipe pickers. The related help moved with the switches. No controls changed behavior.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1042-390x844-before.png) / [after](sprint-shots/c1042-390x844-after.png) and [landscape before](sprint-shots/c1042-844x390-before.png) / [after](sprint-shots/c1042-844x390-after.png). The heading, all three switches and button positioning appear together, without unrelated scenery settings between them.
 - Regression: 4/4 native Comfort Options, Touch Cancel, Portrait Framing and How to Play on the final change. Latest full native 107/107 exact at 20:44:23 SGT (cycle 1038, player commit 432f6c41).
+
+### Cycle 1043 (Dec 18) - put motion and visual effects controls together (be02644a)
+- What: MOTION AND EFFECTS places the Fewer visual effects switch next to the Motion picker and their shared help, instead of separating them with unrelated switches. No comfort behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1043-390x844-before.png) / [after](sprint-shots/c1043-390x844-after.png) and [landscape before](sprint-shots/c1043-844x390-before.png) / [after](sprint-shots/c1043-844x390-after.png). The heading, both controls and the whole note fit together in both.
+- Regression: full native 107/107, exact top-level inventory, at 21:34:49 SGT on this change (20+26+31+30).

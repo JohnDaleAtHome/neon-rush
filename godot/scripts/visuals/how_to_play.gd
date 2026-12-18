@@ -1,5 +1,6 @@
 extends RefCounted
 # Read-only reference. Keep these mappings aligned with main.gd input handlers.
+const HUD_THEME = preload("res://scripts/visuals/hud_theme.gd")
 const SECTIONS = [
  ["KEYBOARD", "Move: Left / Right arrows or A / D.\nJump: Space, Up arrow or W. Press just before landing to jump again as you touch down.\nSlide: Down arrow or S in Story, Chase and Mission.\nFire moonlight: F during Guardian fights.\nPause / resume: P or Escape.\nIn a popup, Escape closes it without resuming the run.\nSound on / off: M.\nSwitching away pauses a live run. Resume when you return."],
  ["TOUCH", "Swipe left / right to change lanes, up to jump, down to slide. Slide works in Story, Chase and Mission.\nTap the open play area to jump when Tap to jump is on.\nTurn off Movement buttons in Settings to hide them without disabling swipes. FIRE stays visible during Guardian fights.\nFor easier reach, set Touch buttons to Left or Right. For taller buttons, turn on Larger touch buttons.\nLane change in Settings: choose short swipe for less finger travel, or long swipe if you change lanes by accident.\nTap PAUSE, then RESUME to continue. While paused, tap TURN SOUND ON or TURN SOUND OFF to change audio.\nChanged your mind about restarting or leaving? Tap KEEP RUN to resume. To end the attempt, confirm DISCARD & RESTART? or DISCARD & EXIT TO MENU?"],
@@ -31,6 +32,8 @@ static func open(game):
  close.custom_minimum_size.y = 44
  close.pressed.connect(func(): panel.queue_free())
  list.add_child(close)
- load("res://scripts/visuals/hud_theme.gd").style_popup(list)
+ HUD_THEME.style_popup(list)
+ for i in range(2, 2 + 2 * SECTIONS.size(), 2):
+  list.get_child(i).add_theme_color_override("font_color", HUD_THEME.GOLD)
  list.get_child(1).grab_focus()
  return list

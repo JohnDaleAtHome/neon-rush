@@ -4736,3 +4736,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Daily Help says that RETRY DAILY keeps the same route before the first clear of the day. This distinguishes practice after a failed attempt from REPLAY DAILY after a clear. Seeding and streak logic are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1003-390x844-before.png) / [after](sprint-shots/c1003-390x844-after.png) and [landscape before](sprint-shots/c1003-844x390-before.png) / [after](sprint-shots/c1003-844x390-after.png). Both retry and replay explanations are fully visible in both views. Later track tips move one line down the scroll.
 - Regression: 4/4 native How to Play, Daily Ritual, Retry Inputs and portrait framing. Latest full native 107/107 exact at 14:03:56 SGT (cycle 1000).
+
+### Cycle 1004 (Dec 18) - explain the one-hit rule for Chill, Classic and Rush (e00eec8e)
+- What: Modes and Goals Help says an unshielded hit ends a Chill, Classic or Rush run. The nearby Shield entry explains how to block one hit. Collision, shields, and hearts are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1004-390x844-before.png) / [after](sprint-shots/c1004-390x844-after.png) and [landscape before](sprint-shots/c1004-844x390-before.png) / [after](sprint-shots/c1004-844x390-after.png). The rule fits immediately below the mode names, and the Shield and Chase tips stay fully visible in both.
+- Regression: 4/4 native How to Play, Systems, Endless Discard and portrait framing. Latest full native 107/107 exact at 14:03:56 SGT (cycle 1000).

@@ -4771,3 +4771,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Visual Comfort points to JUMP, SLIDE and DODGE as the same readable cues in both palettes. No palette or hazard behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1010-390x844-before.png) / [after](sprint-shots/c1010-390x844-after.png) and [landscape before](sprint-shots/c1010-844x390-before.png) / [after](sprint-shots/c1010-844x390-after.png). The replacement tells players what to look for without relying on color. It is fully readable in both views and adds one line.
 - Regression: 4/4 native How to Play, Comfort Options, Hazard Cues and portrait framing. Latest full native 107/107 exact at 14:52:35 SGT (cycle 1005, player commit 7d094fa6).
+
+### Cycle 1011 (Dec 18) - explain where Retry Mission starts (cef67084)
+- What: Modes and Goals says RETRY MISSION starts over at the mochi phase. Retry behavior is unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1011-390x844-before.png) / [after](sprint-shots/c1011-390x844-after.png) and [landscape before](sprint-shots/c1011-844x390-before.png) / [after](sprint-shots/c1011-844x390-after.png). The new line answers whether Mission retries a phase or the whole run, and both Mission and Daily entries remain fully visible at the captured scroll position.
+- Regression: 4/4 native How to Play, Retry Inputs, Stats in Play and portrait framing. Latest full native 107/107 exact at 15:42:37 SGT (cycle 1010, player commit d669505f).

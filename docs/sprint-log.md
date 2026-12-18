@@ -4896,3 +4896,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Settings explains beside the Motion picker that the browser follows the device's reduced-motion setting when System preference is selected. Players no longer have to open Help to interpret that choice. This is copy only, not a settings behavior change.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1035-390x844-before.png) / [after](sprint-shots/c1035-390x844-after.png) and [landscape before](sprint-shots/c1035-844x390-before.png) / [after](sprint-shots/c1035-844x390-after.png). The picker and full note are readable together in both.
 - Regression: 4/4 native Comfort Options, How to Play, Portrait Framing and Web Export Compatibility. Latest full native 107/107 exact at 19:54:06 SGT (cycle 1033, player commit c6eedf00).
+
+### Cycle 1036 (Dec 18) - explain when to choose a longer lane-change swipe (5d44855c)
+- What: Settings explains that Long is for accidental lane changes while Short needs less finger travel. It keeps the existing note that jumping and sliding are unchanged. Copy only; no thresholds changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1036-390x844-before.png) / [after](sprint-shots/c1036-390x844-after.png) and [landscape before](sprint-shots/c1036-844x390-before.png) / [after](sprint-shots/c1036-844x390-after.png). The choice and full guidance appear together in both.
+- Regression: 4/4 native Touch Cancel, How to Play, Portrait Framing and Comfort Options. Latest full native 107/107 exact at 19:54:06 SGT (cycle 1033, player commit c6eedf00).

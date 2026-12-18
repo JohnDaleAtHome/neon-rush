@@ -4871,3 +4871,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Read the Track names the tall block and the +15 NEAR MISS callout so players can match the reward to the grounded dodge that earns it. No score logic changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1030-390x844-before.png) / [after](sprint-shots/c1030-390x844-after.png) and [landscape before](sprint-shots/c1030-844x390-before.png) / [after](sprint-shots/c1030-844x390-after.png). New text is fully visible in both; the next line continues below the landscape fold.
 - Regression: 4/4 native How to Play, Portrait Framing, Systems and Stats Labels. Latest full native 107/107 exact at 19:03:57 SGT (cycle 1028, player commit 72c5320a).
+
+### Cycle 1031 (Dec 18) - distinguish the best-distance tape from the Daily goal (f4c82c44)
+- What: Read the Track connects the safe gold tape to BEST DISTANCE! and clarifies that the Daily goal remains 300m. This answers what to do when players reach an old record before clearing Daily.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1031-390x844-before.png) / [after](sprint-shots/c1031-390x844-after.png) and [landscape before](sprint-shots/c1031-844x390-before.png) / [after](sprint-shots/c1031-844x390-after.png). The tape and Daily goal text is fully visible in both.
+- Regression: 4/4 native How to Play, Portrait Framing, Daily Ritual and Stats Labels. Latest full native 107/107 exact at 19:03:57 SGT (cycle 1028, player commit 72c5320a).

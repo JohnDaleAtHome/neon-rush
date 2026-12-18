@@ -4911,3 +4911,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Settings explains that the left and right layouts bring the touch buttons closer to the matching thumb. No button placement or input behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1038-390x844-before.png) / [after](sprint-shots/c1038-390x844-after.png) and [landscape before](sprint-shots/c1038-844x390-before.png) / [after](sprint-shots/c1038-844x390-after.png). The note and picker are readable together in both; the rest of Settings remains scrollable.
 - Regression: full native 107/107, exact top-level inventory, at 20:44:23 SGT on this change (20+26+31+30).
+
+### Cycle 1039 (Dec 18) - explain which stars the sky setting hides (f881664b)
+- What: Settings explains beside the scenery toggle that Guardian bonus round collectibles still appear if the sky moons and stars are hidden. No rendering or gameplay behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1039-390x844-before.png) / [after](sprint-shots/c1039-390x844-after.png) and [landscape before](sprint-shots/c1039-844x390-before.png) / [after](sprint-shots/c1039-844x390-after.png). The note is fully readable directly beneath its toggle in both.
+- Regression: 4/4 native Comfort Options, How to Play, Portrait Framing and Compact Moon Layout. Latest full native 107/107 exact at 20:44:23 SGT (cycle 1038, player commit 432f6c41).

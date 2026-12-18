@@ -4751,3 +4751,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Read the Track explains that LIMBO! confirms a clean slide, without adding score like a jump clear. Slide behavior and scoring are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1006-390x844-before.png) / [after](sprint-shots/c1006-390x844-after.png) and [landscape before](sprint-shots/c1006-844x390-before.png) / [after](sprint-shots/c1006-844x390-after.png). The new continuation is fully visible between JUMP and DODGE, one extra line at both sizes.
 - Regression: 4/4 native How to Play, Cue Pass, Systems and portrait framing. Latest full native 107/107 exact at 14:52:35 SGT (cycle 1005, player commit 7d094fa6).
+
+### Cycle 1007 (Dec 18) - distinguish the Chain and Magnet timers in Help (10ef37f5)
+- What: Modes and Goals explains that CHAIN shows how much time remains to catch another treat, while MAGNET counts down the active pull. No timer or score changes.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1007-390x844-before.png) / [after](sprint-shots/c1007-390x844-after.png) and [landscape before](sprint-shots/c1007-844x390-before.png) / [after](sprint-shots/c1007-844x390-after.png). The timer roles are together in a fully visible paragraph, one extra line at both sizes.
+- Regression: 4/4 native How to Play, Systems, HUD Telemetry and portrait framing. Latest full native 107/107 exact at 14:52:35 SGT (cycle 1005, player commit 7d094fa6).

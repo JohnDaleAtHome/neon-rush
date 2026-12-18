@@ -2598,7 +2598,7 @@ func _process(dt):
     pickup_feedback = "THE GUARDIAN WAKES"
     pickup_feedback_time = 1.8
     # Teach the fight the way the Palace does: where to stand and when to fire.
-    message.text = "Match its lane. Fire when open.\nTwo hits per opening."
+    message.text = "Match its lane. Wait for the shield to open.\nPress F or tap FIRE. Two hits per opening."
     banner_time = 5.0
     # Mark the start of the fight while the Palace music fades in.
     sound("bell", 0.8)

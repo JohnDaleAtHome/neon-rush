@@ -32,6 +32,7 @@ func run():
  assert("For a jump-clear bonus, stay above the block in its lane until it passes." in help.SECTIONS[5][1])
  assert("One hit ends the run unless you have a shield." in help.SECTIONS[4][1].split("\n")[-1])
  assert("While paused, tap TURN SOUND ON or TURN SOUND OFF to change audio." in help.SECTIONS[1][1])
+ assert("If asked to confirm a restart or exit, tap KEEP RUN to resume without losing the attempt." in help.SECTIONS[1][1])
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
  for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","After a clear, REPLAY DAILY runs the same route without adding to your streak.","not bridge pieces","current level again","not a restorable journey save","two hits per opening","it targets your lane","it covers every lane","DODGE: change lanes"]:assert(required in text)

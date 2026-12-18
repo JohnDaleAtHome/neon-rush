@@ -5023,6 +5023,11 @@ func open_settings():
    tap_note.text = "Tap the open play area to jump. Swipe up still works with this off."
    tap_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(tap_note)
+  if key == "stars":
+   var sky_note = Label.new()
+   sky_note.text = "Turning this off keeps the collectible stars in the Guardian bonus round."
+   sky_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(sky_note)
   if key == "banners":
    var banner_note = Label.new()
    banner_note.text = "Only affects the opening tip. Mid-run notices still show."

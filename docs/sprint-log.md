@@ -4636,3 +4636,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Daily Help now states that one hit ends a run unless you have a shield. The existing Daily Ritual test confirms a shielded hit consumes the shield and an unshielded hit ends the run without using hearts. No gameplay or balance changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c983-390x844-before.png) / [after](sprint-shots/c983-390x844-after.png) and [landscape before](sprint-shots/c983-844x390-before.png) / [after](sprint-shots/c983-844x390-after.png). The whole Daily paragraph stays visible in both views and states the survival rule next to the distance goal.
 - Regression: 5/5 native How to Play, Daily Ritual, Systems, Stats in Play and portrait framing. Latest full native 107/107 at 10:40:14 SGT (cycle 981).
+
+### Cycle 984 (Dec 18) - show touch players how to change sound mid-run (94f2fd55)
+- What: Touch Help points to the TURN SOUND ON and TURN SOUND OFF button in Pause. Players do not need a keyboard shortcut or to leave the run. The test checks that the actual pause control is visible; no sound, pause behavior or defaults changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c984-390x844-before.png) / [after](sprint-shots/c984-390x844-after.png) and [landscape before](sprint-shots/c984-844x390-before.png) / [after](sprint-shots/c984-844x390-after.png). The full sound instruction is readable alongside the pause and resume instructions in both views.
+- Regression: 5/5 native How to Play, Pause Guard, Music Loop, World Music and portrait framing. Latest full native 107/107 at 10:40:14 SGT (cycle 981).

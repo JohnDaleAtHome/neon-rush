@@ -22,6 +22,14 @@ func run():
  g.entities.append(far)
  g._process(0.1)
  assert(g.risk_bonus == 15)
+ # A quick second near miss shows x2 but still adds only 15 points.
+ var next_hazard = g.box(Vector3.ONE,Vector3(1.4,0,0),Color.WHITE)
+ next_hazard.set_meta("kind","tall")
+ g.entities.append(next_hazard)
+ g._process(0.08)
+ assert(g.near_miss_streak == 2 and g.pickup_feedback == "+15 NEAR MISS x2")
+ assert(g.risk_bonus == 30)
+ g.risk_bonus = 15
  g.collected = 2
  g.chain_bonus = 25
  g.jump_bonus = 20

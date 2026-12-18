@@ -4069,7 +4069,8 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   if not title_override.is_empty():
    result_note = "New Daily best score!" if is_new_best else "Ritual goal reached: %dm" % DAILY_GOAL
    if title_override == "DAILY REPLAY COMPLETE" and not is_new_best:
-    result_note = "Daily best: %s pts" % format_result_number(int(record.best))
+    var best_label := "Matched Daily best" if score_shortfall == 0 and run_best_at_start > 0 else "Daily best"
+    result_note = "%s: %s pts" % [best_label, format_result_number(int(record.best))]
    # W26 cycle 164: the clear beat never named the streak it just grew -
    # the picker is the only place streaks show. Two or more days earns a line.
    var streak := int(stats.get("daily_streak", 0))

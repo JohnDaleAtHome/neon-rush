@@ -4671,3 +4671,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Visual Comfort Help now points players to Show moons and sky stars in Settings if they prefer a simpler sky. Settings and visuals themselves are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c990-390x844-before.png) / [after](sprint-shots/c990-390x844-after.png) and [landscape before](sprint-shots/c990-844x390-before.png) / [after](sprint-shots/c990-844x390-after.png). The two-line instruction fits at the end of Visual Comfort in both views. Guardian Fights remains directly below it and scrolls as before.
 - Regression: 4/4 native How to Play, Comfort Options, Sky Resource Lifecycle and portrait framing. Full native 107/107 exact inventory on 326998f4 at 12:21:36 SGT.
+
+### Cycle 991 (Dec 18) - help players find the alternate hazard palette (0eace87f)
+- What: Visual Comfort Help points players to Colorblind-friendly hazard colors in Settings if the hazard colors are hard to tell apart. Palette values, cue words, settings defaults and gameplay are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c991-390x844-before.png) / [after](sprint-shots/c991-390x844-after.png) and [landscape before](sprint-shots/c991-844x390-before.png) / [after](sprint-shots/c991-844x390-after.png). The two-line tip fits under the existing comfort choices in both views and uses the exact Settings label. The added lines move the portrait close button below the anchored view; it still appears at the bottom of the scroll.
+- Regression: 4/4 native How to Play, Comfort Options, Hazard Cues and portrait framing. Latest full native 107/107 at 12:21:36 SGT (cycle 990).

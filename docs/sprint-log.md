@@ -4651,3 +4651,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Visual Comfort Help names Yellow run stats text in Settings as an option for players who find white numbers hard to read. The color, default, and settings behavior are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c986-390x844-before.png) / [after](sprint-shots/c986-390x844-after.png) and [landscape before](sprint-shots/c986-844x390-before.png) / [after](sprint-shots/c986-844x390-after.png). The full two-line tip is visible after the motion advice in both orientations.
 - Regression: 5/5 native How to Play, Comfort Options, Settings Footer, Ink Jade UI and portrait framing. Latest full native 107/107 at 10:40:14 SGT (cycle 981).
+
+### Cycle 987 (Dec 18) - point players to visible lane boundaries (779a7a6c)
+- What: Read the Track points to Show lane dividers in Settings for players who have trouble seeing where lanes meet. The track art, default and movement are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c987-390x844-before.png) / [after](sprint-shots/c987-390x844-after.png) and [landscape before](sprint-shots/c987-844x390-before.png) / [after](sprint-shots/c987-844x390-after.png). The three-line tip is fully visible above the obstacle controls in both views; the bottom of the landscape section still scrolls.
+- Regression: full native 107/107 exact inventory on the prior main at 11:31:48 SGT, then 4/4 native How to Play, Comfort Options, Settings Footer and portrait framing after the Help change.

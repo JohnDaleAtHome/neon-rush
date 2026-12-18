@@ -4811,3 +4811,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Story Saves explains that retry starts the current level over but keeps bridge pieces from earlier levels. No change to saves or retry behavior.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1018-390x844-before.png) / [after](sprint-shots/c1018-390x844-after.png) and [landscape before](sprint-shots/c1018-844x390-before.png) / [after](sprint-shots/c1018-844x390-after.png). The full Story Saves block remains readable at both sizes; retry and New Journey now distinguish what progress is kept versus erased.
 - Regression: 4/4 native How to Play, Portrait Framing, Pearl/Key and Retry Inputs. Pearl/Key covers retention of earlier pieces. Latest full native 107/107 exact at 16:32:46 SGT (cycle 1014, player commit 50175b91).
+
+### Cycle 1019 (Dec 18) - explain how Daily replays can still set a best score (4be89432)
+- What: Modes and Goals explains that a Daily replay can still set a best score, even though it does not extend the streak. No change to scoring or replay rules.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1019-390x844-before.png) / [after](sprint-shots/c1019-390x844-after.png) and [landscape before](sprint-shots/c1019-844x390-before.png) / [after](sprint-shots/c1019-844x390-after.png). The full Daily entry remains readable in both sizes and separates setting a score from extending a streak.
+- Regression: full native 107/107 exact at 17:33:44 SGT, four batches verified against every top-level test script. The initial invocation hit its time cap; resumed from passed logs. No changes pushed until full proof was fresh.

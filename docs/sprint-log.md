@@ -4691,3 +4691,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Visual Comfort Help explains that turning off Run-start hints clears the opening tip faster without removing the mid-run notices. The hint durations and setting default are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c994-390x844-before.png) / [after](sprint-shots/c994-390x844-after.png) and [landscape before](sprint-shots/c994-844x390-before.png) / [after](sprint-shots/c994-844x390-after.png). Both sentences fit below the other comfort choices in both layouts. In landscape, the Guardian Fights heading is still visible below the tip and its content is further down the scroll.
 - Regression: 4/4 native How to Play, Systems, Legacy Migration and portrait framing. Latest full native 107/107 at 12:21:36 SGT (cycle 990).
+
+### Cycle 995 (Dec 18) - name the return to Settings at the top of Help (d5a1d902)
+- What: The first How to Play button says BACK TO SETTINGS instead of CLOSE. It closes only this popup and returns to the Settings screen the player came from. Navigation, initial focus and the footer button are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c995-390x844-before.png) / [after](sprint-shots/c995-390x844-after.png) and [landscape before](sprint-shots/c995-844x390-before.png) / [after](sprint-shots/c995-844x390-after.png). The new label fits and names the destination without moving other controls.
+- Regression: 3/3 native How to Play (both menu and paused entry, return and focus restoration), Settings Footer and portrait framing. Full native 107/107 exact inventory on d5a1d902 at 13:12:01 SGT.

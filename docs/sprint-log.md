@@ -4726,3 +4726,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Story Saves Help distinguishes leaving the current attempt from erasing a Story checkpoint with New Journey. Save and exit behavior are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1001-390x844-before.png) / [after](sprint-shots/c1001-390x844-after.png) and [landscape before](sprint-shots/c1001-844x390-before.png) / [after](sprint-shots/c1001-844x390-after.png). The entire Story Saves section, including both outcomes, is readable in both views.
 - Regression: 4/4 native How to Play, Pause Guard, Verified Save and portrait framing. Latest full native 107/107 exact at 14:03:56 SGT (cycle 1000).
+
+### Cycle 1002 (Dec 18) - explain what happens when Gold accents unlock (9eb0e27a)
+- What: Modes and Goals Help explains that the cosmetic Gold accents turn on at first unlock and can then be toggled in Settings. It retains the same requirements; unlock logic, runner tint, and goal are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1002-390x844-before.png) / [after](sprint-shots/c1002-390x844-after.png) and [landscape before](sprint-shots/c1002-844x390-before.png) / [after](sprint-shots/c1002-844x390-after.png). The unlock, effect and switch all fit together in both views; the tip gains one line and pushes later information down the scroll.
+- Regression: 4/4 native How to Play, Mochi Material Options, Endless Discard and portrait framing. Latest full native 107/107 exact at 14:03:56 SGT (cycle 1000).

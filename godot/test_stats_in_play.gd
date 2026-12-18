@@ -188,6 +188,7 @@ func run():
  assert(g.message.text.contains("20m short of the ritual goal"), "Daily result shows the remaining distance")
  assert(g.message.text.begins_with("DAILY NOT CLEARED"), "a first Daily crash cannot read as a clear")
  assert(g.action.text == "RETRY DAILY", "an unfinished ritual offers retry")
+ assert("Same route until local midnight." in g.message.text)
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.start_level()
@@ -199,6 +200,7 @@ func run():
  g.last_hit_kind = "low"
  g.hurt()
  assert("18m short · 7-day streak still live" in g.message.text and g.action.text == "RETRY DAILY")
+ assert("Same route until local midnight." in g.message.text)
  assert(g.stats.daily_streak == 7 and g.stats.daily_last_date == g.date_days_ago(1))
  g.stats.erase("daily_last_date")
  g.stats.erase("daily_streak")
@@ -211,6 +213,12 @@ func run():
  assert("New Daily best score!" in g.message.text and "20m short of the ritual goal" in g.message.text)
  assert(g.message.text.begins_with("DAILY NOT CLEARED") and g.action.text == "RETRY DAILY")
  assert("Tall block: switch lanes, don't jump." in g.message.text, "Daily explains how to dodge an unjumpable block")
+ # Simulate a midnight crossing in an unfinished run: a retry uses the new seed.
+ g.start_level()
+ g.rng.seed = g.daily_seed() + 1
+ g.distance = 282.0
+ g.finish_run("Low block: jump as it gets close.")
+ assert(not "Same route until local midnight." in g.message.text and g.action.text == "RETRY DAILY")
  g.start_level()
  g.stats["daily_last_date"] = g.daily_date()
  g.distance = 300.2

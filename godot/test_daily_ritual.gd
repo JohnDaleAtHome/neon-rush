@@ -92,6 +92,7 @@ func run():
 
  assert("DAILY RITUAL CLEARED" in g.message.text and g.stats.get("daily_streak") == 1)
  assert("Streak started! New route tomorrow." in g.message.text)
+ assert("First Daily score!" in g.message.text and "New Daily best score!" not in g.message.text)
  # Another successful run today is a replay, not a second streak day.
  g.set_process(false)
  g.start_level()

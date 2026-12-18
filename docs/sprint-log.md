@@ -4941,3 +4941,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: A RUN CUES AND SCENERY heading separates the sky, lane divider, opening hint and hazard palette switches from the Help button and the next settings group. No setting behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1044-390x844-before.png) / [after](sprint-shots/c1044-390x844-after.png) and [landscape before](sprint-shots/c1044-844x390-before.png) / [after](sprint-shots/c1044-844x390-after.png). The heading and all four switches are readable in both viewports. The palette note is below the fold in landscape and remains scrollable.
 - Regression: 4/4 native Comfort Options, How to Play, Portrait Framing and Compact Moon Layout. Latest full native 107/107 exact at 21:34:49 SGT (cycle 1043, player commit be02644a).
+
+### Cycle 1045 (Dec 18) - explain what smaller run stats text changes (a5c65139)
+- What: In Settings, Smaller run stats text now says that it keeps all counters and that Chase already uses the smaller size to fit the Shadow counter. No display or scoring behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1045-390x844-before.png) / [after](sprint-shots/c1045-390x844-after.png) and [landscape before](sprint-shots/c1045-844x390-before.png) / [after](sprint-shots/c1045-844x390-after.png). Both switches and the full new help are readable above the next section in both viewports.
+- Regression: 4/4 native Comfort Options, How to Play, Portrait Framing and Stats in Play. Latest full native 107/107 exact at 21:34:49 SGT (cycle 1043, player commit be02644a).

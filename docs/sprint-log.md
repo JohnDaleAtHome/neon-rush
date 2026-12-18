@@ -4686,3 +4686,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Read the Track points out that the words JUMP, SLIDE and DODGE appear on approaching obstacles. Previously Help explained the actions without telling players where to see those words during a run. Cue behavior and controls are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c993-390x844-before.png) / [after](sprint-shots/c993-390x844-after.png) and [landscape before](sprint-shots/c993-844x390-before.png) / [after](sprint-shots/c993-844x390-after.png). The two-line tip and all three actions fit together in both views, above the later Shadow Comet and bridge tips.
 - Regression: 4/4 native How to Play, Hazard Cues, Comfort Options and portrait framing. Latest full native 107/107 at 12:21:36 SGT (cycle 990).
+
+### Cycle 994 (Dec 18) - distinguish opening hints from mid-run notices (ac8784bc)
+- What: Visual Comfort Help explains that turning off Run-start hints clears the opening tip faster without removing the mid-run notices. The hint durations and setting default are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c994-390x844-before.png) / [after](sprint-shots/c994-390x844-after.png) and [landscape before](sprint-shots/c994-844x390-before.png) / [after](sprint-shots/c994-844x390-after.png). Both sentences fit below the other comfort choices in both layouts. In landscape, the Guardian Fights heading is still visible below the tip and its content is further down the scroll.
+- Regression: 4/4 native How to Play, Systems, Legacy Migration and portrait framing. Latest full native 107/107 at 12:21:36 SGT (cycle 990).

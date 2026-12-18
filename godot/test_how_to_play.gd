@@ -13,7 +13,7 @@ func run():
  assert("Turn off Run-start hints in Settings to dismiss the opening tip faster. Mid-run notices still show." in help.SECTIONS[-2][1])
  assert("Press just before landing to jump again as you touch down." in help.SECTIONS[0][1])
  assert("Sound on / off: M." in help.SECTIONS[0][1].split("\n"))
- assert("Lane change in Settings: choose short swipe for less finger travel, or long swipe if you change lanes by accident." in help.SECTIONS[1][1])
+ assert("Lane change in Settings: choose short swipe for less finger travel, or long swipe if you change lanes by accident. One long drag can move you two lanes. For one lane, lift your finger after the move." in help.SECTIONS[1][1])
  assert("For taller buttons, turn on Larger touch buttons." in help.SECTIONS[1][1])
  assert("Turn it off in Settings to avoid stray jumps. Swipe up still works." in help.SECTIONS[1][1])
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")

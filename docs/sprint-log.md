@@ -4706,3 +4706,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Touch Help explains that short swipe takes less finger travel and long swipe can help with accidental lane changes. Settings and gesture thresholds are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c997-390x844-before.png) / [after](sprint-shots/c997-390x844-after.png) and [landscape before](sprint-shots/c997-844x390-before.png) / [after](sprint-shots/c997-844x390-after.png). The comparison is fully readable in both and gives a choice instead of recommending one sensitivity to everyone. The landscape pause tip ends a line below the fold and is reachable by scrolling.
 - Regression: 4/4 native How to Play, Pause Guard, Systems and portrait framing. Latest full native 107/107 at 13:12:01 SGT (cycle 995).
+
+### Cycle 998 (Dec 18) - name the pause discard and keep-run choices in Help (56487c0b)
+- What: Touch Help names the two discard confirmations and explains that KEEP RUN resumes instead of ending the current attempt. Pause and discard behavior are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c998-390x844-before.png) / [after](sprint-shots/c998-390x844-after.png) and [landscape before](sprint-shots/c998-844x390-before.png) / [after](sprint-shots/c998-844x390-after.png). All three button labels and both outcomes are readable together in both views. The extra lines push some Story text further down the scroll.
+- Regression: 4/4 native How to Play, Pause Guard, Endless Discard and portrait framing. Latest full native 107/107 at 13:12:01 SGT (cycle 995).

@@ -4661,3 +4661,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Magnet and Shield each start on their own line under Modes and Goals. Previously both labels could land mid-line inside the endless-mode paragraph. The wording and mechanics are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c988-390x844-before.png) / [after](sprint-shots/c988-390x844-after.png) and [landscape before](sprint-shots/c988-844x390-before.png) / [after](sprint-shots/c988-844x390-after.png). Both power-up labels now align with the left edge, and both tips remain fully visible in the same viewport. The later modes remain reachable by scrolling.
 - Regression: 4/4 native How to Play, HUD Telemetry, Systems and portrait framing. Latest full native 107/107 at 11:31:48 SGT (cycle 987).
+
+### Cycle 989 (Dec 18) - warn that New Journey deletes the checkpoint (5ed4439e)
+- What: Story Saves now says that the second tap on ERASE SAVE & RESTART? deletes the checkpoint and starts over in the Meadow. Previously it only described resetting to the Meadow. Save behavior is unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c989-390x844-before.png) / [after](sprint-shots/c989-390x844-after.png) and [landscape before](sprint-shots/c989-844x390-before.png) / [after](sprint-shots/c989-844x390-after.png). The added line explains the permanent effect, and Story Saves remains fully readable in both views.
+- Regression: 3/3 native How to Play (includes a saved checkpoint and both confirmation taps), Pause Guard and portrait framing. Latest full native 107/107 at 11:31:48 SGT (cycle 987).

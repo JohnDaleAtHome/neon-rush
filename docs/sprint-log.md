@@ -4786,3 +4786,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Read the Track identifies the gold checkered personal-best distance tape, names the four modes that use it and says it is safe to cross. The tape and its crossing behavior are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1013-390x844-before.png) / [after](sprint-shots/c1013-390x844-after.png) and [landscape before](sprint-shots/c1013-844x390-before.png) / [after](sprint-shots/c1013-844x390-after.png). The complete explanation is readable beside the hazard cues in both orientations, so the tape is distinguishable from hazards before the player has to react.
 - Regression: 4/4 native How to Play, Stats in Play, Hazard Cues and portrait framing. Latest full native 107/107 exact at 15:42:37 SGT (cycle 1010, player commit d669505f).
+
+### Cycle 1014 (Dec 18) - teach players to wait for the Eclipse Ring (50175b91)
+- What: Guardian Fights identifies the exact WAIT FOR THE RING, THEN JUMP cue and distinguishes the warning from the moment to jump. The attack and its timing are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1014-390x844-before.png) / [after](sprint-shots/c1014-390x844-after.png) and [landscape before](sprint-shots/c1014-844x390-before.png) / [after](sprint-shots/c1014-844x390-after.png). The new instruction and the rest of the Guardian advice remain readable in both layouts. On landscape the last line still fits, with Done reachable by scrolling down.
+- Regression: full native 107/107 exact at 16:32:46 SGT, four batches verified against every top-level test script.

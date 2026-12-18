@@ -4846,3 +4846,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Visual Comfort tells players that the low-heart warning is still visible as steady red with either Reduced Motion or Fewer visual effects. No change to the warning or settings.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1025-390x844-before.png) / [after](sprint-shots/c1025-390x844-after.png) and [landscape before](sprint-shots/c1025-844x390-before.png) / [after](sprint-shots/c1025-844x390-after.png). Both layouts show the full explanation with the settings that affect it.
 - Regression: 4/4 native How to Play, Portrait Framing, Motion Preference and Comfort Options. Latest full native 107/107 exact at 18:13:36 SGT (cycle 1023, player commit a24c8de0).
+
+### Cycle 1026 (Dec 18) - explain what another treat chain does during a magnet (76acab5d)
+- What: Modes and Goals explains that another treat chain earns points during an active magnet without extending its timer. No change to the magnet or scoring.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1026-390x844-before.png) / [after](sprint-shots/c1026-390x844-after.png) and [landscape before](sprint-shots/c1026-844x390-before.png) / [after](sprint-shots/c1026-844x390-after.png). The new distinction stays with the full magnet instructions in both layouts.
+- Regression: 4/4 native How to Play, Portrait Framing, Game Feel and Systems. Latest full native 107/107 exact at 18:13:36 SGT (cycle 1023, player commit a24c8de0).

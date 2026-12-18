@@ -4716,3 +4716,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Help section headings use the existing gold accent (8.27:1 contrast against the panel background). Body text keeps its color; text, spacing and focus are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c999-390x844-before.png) / [after](sprint-shots/c999-390x844-after.png) and [landscape before](sprint-shots/c999-844x390-before.png) / [after](sprint-shots/c999-844x390-after.png). Gold makes the Story Saves and Modes and Goals headings easier to pick out among the all-caps labels in the body. Both layouts retain the same wrapping and visible text at the matched scroll position.
 - Regression: 4/4 native How to Play (all eight headings and unaccented bodies, both entry paths), Pause Guard, Systems and portrait framing. Latest full native 107/107 at 13:12:01 SGT (cycle 995).
+
+### Cycle 1000 (Dec 18) - show how to avoid accidental tap jumps without losing swipe (d2e33af6)
+- What: Touch Help explains where to turn off tap-to-jump if taps cause unwanted jumps, and confirms that swiping up still jumps. Input and the default are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1000-390x844-before.png) / [after](sprint-shots/c1000-390x844-after.png) and [landscape before](sprint-shots/c1000-844x390-before.png) / [after](sprint-shots/c1000-844x390-after.png). The complete tip fits near the top of the Touch section in both. In landscape some of the pause tip now sits below the fold, reachable by scrolling.
+- Regression: full native 107/107 exact on-disk inventory on d2e33af6 at 14:03:56 SGT, including How to Play, Touch Cancel and portrait framing.

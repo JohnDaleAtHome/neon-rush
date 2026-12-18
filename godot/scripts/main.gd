@@ -5007,16 +5007,16 @@ func open_settings():
  apply_note.text = "Changes apply as you make them."
  apply_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(apply_note)
- var credits = Button.new()
- credits.text = "ART CREDITS"
- credits.custom_minimum_size.y = 44
- credits.pressed.connect(func(): load("res://scripts/visuals/art_credits.gd").open(self))
- list.add_child(credits)
  var help = Button.new()
  help.text = "HOW TO PLAY"
  help.custom_minimum_size.y = 44
  help.pressed.connect(func(): load("res://scripts/visuals/how_to_play.gd").open(self))
  list.add_child(help)
+ var credits = Button.new()
+ credits.text = "ART CREDITS"
+ credits.custom_minimum_size.y = 44
+ credits.pressed.connect(func(): load("res://scripts/visuals/art_credits.gd").open(self))
+ list.add_child(credits)
  storage_warning_label(list)
  var display_heading = Label.new()
  display_heading.text = "RUN CUES AND SCENERY"

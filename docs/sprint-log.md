@@ -4681,3 +4681,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Visual Comfort Help names Smaller run stats text next to the existing tip for changing the text color. Run stats styling, sizing rules and settings defaults are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c992-390x844-before.png) / [after](sprint-shots/c992-390x844-after.png) and [landscape before](sprint-shots/c992-844x390-before.png) / [after](sprint-shots/c992-844x390-after.png). The tip is fully visible in both views, and both stats controls are now documented together. More of Guardian Fights is below the fold and remains reachable by scrolling.
 - Regression: 4/4 native How to Play, Comfort Options, HUD Telemetry and portrait framing. Latest full native 107/107 at 12:21:36 SGT (cycle 990).
+
+### Cycle 993 (Dec 18) - tell players where to find obstacle cues (345d6173)
+- What: Read the Track points out that the words JUMP, SLIDE and DODGE appear on approaching obstacles. Previously Help explained the actions without telling players where to see those words during a run. Cue behavior and controls are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c993-390x844-before.png) / [after](sprint-shots/c993-390x844-after.png) and [landscape before](sprint-shots/c993-844x390-before.png) / [after](sprint-shots/c993-844x390-after.png). The two-line tip and all three actions fit together in both views, above the later Shadow Comet and bridge tips.
+- Regression: 4/4 native How to Play, Hazard Cues, Comfort Options and portrait framing. Latest full native 107/107 at 12:21:36 SGT (cycle 990).

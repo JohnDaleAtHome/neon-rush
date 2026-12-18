@@ -59,6 +59,7 @@ func run():
  assert("For a jump-clear bonus, stay above the block in its lane until it passes." in help.SECTIONS[5][1])
  assert("SLIDE: go under arches. A clean slide adds no points. LIMBO! only appears with full motion and Fewer visual effects off." in help.SECTIONS[5][1])
  assert("One hit ends the run unless you have a shield." in help.SECTIONS[4][1].split("\n")[-1])
+ assert("A same-day replay keeps your clear and streak, even if you crash." in mode_tips[-1])
  assert("You can still improve your best Daily score." in mode_tips[-1])
  assert("RETRY MISSION starts over at the mochi phase." in mode_tips[-2])
  assert("Before your first clear, RETRY DAILY starts the same route again until midnight." in help.SECTIONS[4][1].split("\n")[-1])
@@ -66,7 +67,7 @@ func run():
  assert("Changed your mind about restarting or leaving? Tap KEEP RUN to resume. To end the attempt, confirm DISCARD & RESTART? or DISCARD & EXIT TO MENU?" in help.SECTIONS[1][1])
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
- for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","After a clear, REPLAY DAILY runs the same route without adding to your streak.","not bridge pieces","current level again","not a restorable journey save","two hits per opening","BOLT AIM marks the lane to avoid","it covers every lane","DODGE: change lanes"]:assert(required in text)
+ for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","After a clear, REPLAY DAILY runs the same route.","not bridge pieces","current level again","not a restorable journey save","two hits per opening","BOLT AIM marks the lane to avoid","it covers every lane","DODGE: change lanes"]:assert(required in text)
  for paused in [false,true]:
   if paused:
    g.start_level();g.toggle_pause()

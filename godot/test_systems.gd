@@ -70,7 +70,18 @@ func run():
  g.start_level()
  assert(g.message.text == NeonHudTheme.mode_hint("mission"), "Mission intro names the objectives at launch")
  assert(g.message.text.split("\n") == PackedStringArray(["Six mochi open the Frost Crossing.", "Jump low blocks. Reach the Guardian."]) and g.banner_time == 7.0, "Mission explains what opens the crossing, how to protect hearts and what comes next without changing the banner time")
- g.mission_cores = 4
+ for mochi in range(1, 5):
+  var gathered = g.box(Vector3.ONE, Vector3(0, 1, 0), Color.WHITE)
+  gathered.set_meta("kind", "orb")
+  g.entities.append(gathered)
+  g._process(0.01)
+  assert(g.mission_cores == mochi and g.mission_phase == 0)
+  if mochi == 3:
+   assert(g.pickup_feedback == "3 MORE MOCHI TO CROSS" and g.status_label.text == g.pickup_feedback, "third mochi explains what is left to open the crossing")
+   g.pickup_feedback = ""
+   g.pickup_feedback_time = 0.0
+  else:
+   assert(g.pickup_feedback != "3 MORE MOCHI TO CROSS", "only the third pickup starts the halfway cue")
  var fifth = g.box(Vector3.ONE,Vector3(0,1,0),Color.WHITE)
  fifth.set_meta("kind","orb")
  g.entities.append(fifth)

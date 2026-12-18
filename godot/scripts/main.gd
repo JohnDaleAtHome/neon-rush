@@ -4083,6 +4083,8 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     # say when it beats the day's best score.
     beat_title = "DAILY REPLAY ENDED"
     result_note = "Clear still counts · New Daily best!" if is_new_best else "Today's clear still counts."
+    if not is_new_best and int(record.best) > 0:
+     result_note = "Clear kept · Best: %s pts" % format_result_number(int(record.best))
    else:
     beat_title = "DAILY NOT CLEARED"
     result_note = "%dm short of the ritual goal" % remaining if remaining > 0 else "Ritual not cleared"

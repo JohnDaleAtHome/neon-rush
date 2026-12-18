@@ -142,7 +142,10 @@ func run():
  assert(g.message.text.contains("No shield"))
  g.toggle_pause()
  g.guard = 0
+ g.score = float(recorded_best - 1) # exercise the below-best replay result
  g.hurt()
  assert(not g.running and g.hearts == 3)
+ assert("DAILY REPLAY ENDED" in g.message.text and "Clear kept · Best: %s pts" % g.format_result_number(recorded_best) in g.message.text)
+ assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear and same-day replay")
  quit()

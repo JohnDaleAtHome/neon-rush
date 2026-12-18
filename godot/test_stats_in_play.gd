@@ -196,7 +196,7 @@ func run():
  g.guard = 0.0
  g.last_hit_kind = "low"
  g.hurt()
- assert("DAILY REPLAY ENDED" in g.message.text and "Today's clear still counts." in g.message.text)
+ assert("DAILY REPLAY ENDED" in g.message.text and "Clear kept · Best: %s pts" % g.format_result_number(int(g.stats.daily.best)) in g.message.text)
  assert("Low block: jump as it gets close." in g.message.text and g.action.text == "REPLAY DAILY")
 
  # Classic modes teach the same tall-block response as Daily.

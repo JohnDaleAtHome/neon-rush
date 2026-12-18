@@ -4656,3 +4656,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Read the Track points to Show lane dividers in Settings for players who have trouble seeing where lanes meet. The track art, default and movement are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c987-390x844-before.png) / [after](sprint-shots/c987-390x844-after.png) and [landscape before](sprint-shots/c987-844x390-before.png) / [after](sprint-shots/c987-844x390-after.png). The three-line tip is fully visible above the obstacle controls in both views; the bottom of the landscape section still scrolls.
 - Regression: full native 107/107 exact inventory on the prior main at 11:31:48 SGT, then 4/4 native How to Play, Comfort Options, Settings Footer and portrait framing after the Help change.
+
+### Cycle 988 (Dec 18) - make magnet and shield tips easier to find (bd4b2a18)
+- What: Magnet and Shield each start on their own line under Modes and Goals. Previously both labels could land mid-line inside the endless-mode paragraph. The wording and mechanics are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c988-390x844-before.png) / [after](sprint-shots/c988-390x844-after.png) and [landscape before](sprint-shots/c988-844x390-before.png) / [after](sprint-shots/c988-844x390-after.png). Both power-up labels now align with the left edge, and both tips remain fully visible in the same viewport. The later modes remain reachable by scrolling.
+- Regression: 4/4 native How to Play, HUD Telemetry, Systems and portrait framing. Latest full native 107/107 at 11:31:48 SGT (cycle 987).

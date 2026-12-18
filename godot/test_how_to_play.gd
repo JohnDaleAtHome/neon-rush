@@ -29,6 +29,8 @@ func run():
  assert("In Chill, Classic, Rush and Chase, a close dodge on the ground can earn a near-miss bonus." in help.SECTIONS[5][1])
  assert("Show lane dividers in Settings" in help.SECTIONS[5][1])
  assert("The x-count is a streak, not a score multiplier." in help.SECTIONS[5][1])
+ var mode_tips: PackedStringArray = help.SECTIONS[4][1].split("\n")
+ assert(mode_tips[1].begins_with("MAGNET") and mode_tips[2].begins_with("SHIELD:"))
  assert("SHIELD: collect the mint bubble to block one hit. A second pickup does not stack." in help.SECTIONS[4][1])
  assert("In the Shadow Comet, treats push the shadow back and hits bring it closer. If it catches you, retry the checkpoint." in help.SECTIONS[5][1])
  assert("For a jump-clear bonus, stay above the block in its lane until it passes." in help.SECTIONS[5][1])

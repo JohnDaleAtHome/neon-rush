@@ -4621,3 +4621,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the new Visual Comfort section names Motion: reduced and Fewer visual effects in Settings. Either option turns off camera shake and the animated score count-up. No defaults, effects or options behavior changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c980-390x844-before.png) / [after](sprint-shots/c980-390x844-after.png) and [landscape before](sprint-shots/c980-844x390-before.png) / [after](sprint-shots/c980-844x390-after.png). The new heading and tip fit in both orientations, without changing the text in the two neighboring sections. Reused the cycle 852 capture with the scroll anchored just above Guardian Fights.
 - Regression: 6/6 native How to Play, Comfort Options, Motion Preference, Settings Footer, HUD Telemetry and portrait framing. Latest full native 107/107 at 09:40:39 SGT (cycle 975).
+
+### Cycle 981 (Dec 18) - explain the magnet countdown in How to Play (a3857082)
+- What: How to Play explains that the MAGNET timer shows time remaining on the power-up. The HUD already renders that countdown, including when a shield is active. No timing, HUD behavior or balance changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c981-390x844-before.png) / [after](sprint-shots/c981-390x844-after.png) and [landscape before](sprint-shots/c981-844x390-before.png) / [after](sprint-shots/c981-844x390-after.png). The sentence adds one line in each orientation, fits without overlap, and sits next to the pickup instructions.
+- Regression: full native 107/107 exact inventory at 10:40:14 SGT before the Help copy edit, then 5/5 native How to Play, HUD Telemetry, Stats in Play, Systems and portrait framing after the edit.

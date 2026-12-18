@@ -4876,3 +4876,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Read the Track connects the safe gold tape to BEST DISTANCE! and clarifies that the Daily goal remains 300m. This answers what to do when players reach an old record before clearing Daily.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1031-390x844-before.png) / [after](sprint-shots/c1031-390x844-after.png) and [landscape before](sprint-shots/c1031-844x390-before.png) / [after](sprint-shots/c1031-844x390-after.png). The tape and Daily goal text is fully visible in both.
 - Regression: 4/4 native How to Play, Portrait Framing, Daily Ritual and Stats Labels. Latest full native 107/107 exact at 19:03:57 SGT (cycle 1028, player commit 72c5320a).
+
+### Cycle 1032 (Dec 18) - explain the surviving-hit and remaining-hearts notice (3ee5c0a6)
+- What: Read the Track explains where the in-run hit notice appears and how to check the hearts left after a surviving hit in Story, Chase or Mission. No hit logic changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1032-390x844-before.png) / [after](sprint-shots/c1032-390x844-after.png) and [landscape before](sprint-shots/c1032-844x390-before.png) / [after](sprint-shots/c1032-844x390-after.png). The whole hit notice paragraph is readable in both.
+- Regression: 4/4 native How to Play, Portrait Framing, Stats in Play and Eclipse Rings. Latest full native 107/107 exact at 19:03:57 SGT (cycle 1028, player commit 72c5320a).

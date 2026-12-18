@@ -5072,6 +5072,10 @@ func open_settings():
  shape_choice.selected = ["rabbit","sphere","diamond"].find(options.shape)
  shape_choice.item_selected.connect(func(i): options.shape = ["rabbit","sphere","diamond"][i]; save_options(); apply_options())
  list.add_child(shape_choice)
+ var shape_note = Label.new()
+ shape_note.text = "Runner shape changes the look, not how you move or take hits."
+ shape_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ list.add_child(shape_note)
  var gold = CheckButton.new()
  gold.text = "Gold accents" if gold_unlocked else "Gold accents (locked)"
  gold.disabled = not gold_unlocked

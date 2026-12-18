@@ -5,6 +5,7 @@ func run():
  var help=load("res://scripts/visuals/how_to_play.gd")
  assert(help.SECTIONS.size()==8)
  assert(help.SECTIONS[-2][0] == "VISUAL COMFORT" and "Motion: reduced" in help.SECTIONS[-2][1] and "Fewer visual effects" in help.SECTIONS[-2][1])
+ assert("Yellow run stats text in Settings" in help.SECTIONS[-2][1])
  assert("Press just before landing to jump again as you touch down." in help.SECTIONS[0][1])
  assert("Lane change: short swipe in Settings" in help.SECTIONS[1][1])
  assert("For taller buttons, turn on Larger touch buttons." in help.SECTIONS[1][1])

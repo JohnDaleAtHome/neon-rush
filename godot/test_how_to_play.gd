@@ -14,6 +14,7 @@ func run():
  assert("Sound on / off: M." in help.SECTIONS[0][1].split("\n"))
  assert("Lane change in Settings: choose short swipe for less finger travel, or long swipe if you change lanes by accident." in help.SECTIONS[1][1])
  assert("For taller buttons, turn on Larger touch buttons." in help.SECTIONS[1][1])
+ assert("Turn it off in Settings to avoid stray jumps. Swipe up still works." in help.SECTIONS[1][1])
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")
  assert("STORM SEA EXIT: after the Tide Pearl, jump waves and slide under arches to cross." in help.SECTIONS[2][1])
  var save_steps: PackedStringArray = help.SECTIONS[3][1].split("\n")

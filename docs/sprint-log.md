@@ -4641,3 +4641,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Touch Help points to the TURN SOUND ON and TURN SOUND OFF button in Pause. Players do not need a keyboard shortcut or to leave the run. The test checks that the actual pause control is visible; no sound, pause behavior or defaults changed.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c984-390x844-before.png) / [after](sprint-shots/c984-390x844-after.png) and [landscape before](sprint-shots/c984-844x390-before.png) / [after](sprint-shots/c984-844x390-after.png). The full sound instruction is readable alongside the pause and resume instructions in both views.
 - Regression: 5/5 native How to Play, Pause Guard, Music Loop, World Music and portrait framing. Latest full native 107/107 at 10:40:14 SGT (cycle 981).
+
+### Cycle 985 (Dec 18) - explain how Keep Run cancels restart or exit (857e4a8d)
+- What: Touch Help names KEEP RUN as the way to cancel either discard confirmation and resume the current attempt. Buttons and discard behavior are unchanged. Pause Guard and Endless Discard verify the run state survives when the player keeps it.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c985-390x844-before.png) / [after](sprint-shots/c985-390x844-after.png) and [landscape before](sprint-shots/c985-844x390-before.png) / [after](sprint-shots/c985-844x390-after.png). The full tip fits in both orientations next to pause and resume, before the Story heading.
+- Regression: 5/5 native How to Play, Pause Guard, Endless Discard, Retry Inputs and portrait framing. Latest full native 107/107 at 10:40:14 SGT (cycle 981).

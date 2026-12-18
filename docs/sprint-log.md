@@ -4571,3 +4571,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the low-block tip explains how to earn the jump-clear bonus: stay above the block in its lane until it passes. No change to scoring, hazards or jumping.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c970-390x844-before.png) / [after](sprint-shots/c970-390x844-after.png) and [landscape before](sprint-shots/c970-844x390-before.png) / [after](sprint-shots/c970-844x390-after.png) in the actual Help panel. Two more lines explain the bonus, with the whole Track section still in view in both sizes. Reused the cycle 852 Help capture.
 - Regression: 6/6 native How to Play, Jump Buffer, Near Miss, Skipped Contact, Pearl and Key, and portrait framing. Jump Buffer verifies an airborne pass in another lane earns nothing and a same-lane clear earns the bonus once. Latest full native 107/107 at 07:59:49 SGT (cycle 967).
+
+### Cycle 971 (Dec 18) - identify the mint shield pickup in Help (ce33392)
+- What: Modes and Goals tells players to look for the mint bubble, links it to one blocked hit, and explains that a second pickup does not stack. No pickup, spawning or damage behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c971-390x844-before.png) / [after](sprint-shots/c971-390x844-after.png) and [landscape before](sprint-shots/c971-844x390-before.png) / [after](sprint-shots/c971-844x390-after.png). The complete shield advice fits in the same space in each view. Reused the cycle 850 capture. The pickup shape and color match the native visual documented in cycle 689.
+- Regression: full native 107/107 at 08:50:29 SGT; exact inventory matched across four batches. How to Play covers the pickup wording. Git whitespace check passed.

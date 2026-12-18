@@ -4746,3 +4746,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Chase Help identifies the live Shadow distance number and links the TOO CLOSE! warning to grabbing treats. The warning and chase rules are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1005-390x844-before.png) / [after](sprint-shots/c1005-390x844-after.png) and [landscape before](sprint-shots/c1005-844x390-before.png) / [after](sprint-shots/c1005-844x390-after.png). All of the Chase tip is visible, including what to do and why hearts do not save a caught run. It gains one line in both views.
 - Regression: 4/4 native How to Play, Shadow Creep, Pause Guard and portrait framing. Latest full native 107/107 exact at 14:03:56 SGT (cycle 1000).
+
+### Cycle 1006 (Dec 18) - explain the clean slide cue in Track Help (04366db1)
+- What: Read the Track explains that LIMBO! confirms a clean slide, without adding score like a jump clear. Slide behavior and scoring are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1006-390x844-before.png) / [after](sprint-shots/c1006-390x844-after.png) and [landscape before](sprint-shots/c1006-844x390-before.png) / [after](sprint-shots/c1006-844x390-after.png). The new continuation is fully visible between JUMP and DODGE, one extra line at both sizes.
+- Regression: 4/4 native How to Play, Cue Pass, Systems and portrait framing. Latest full native 107/107 exact at 14:52:35 SGT (cycle 1005, player commit 7d094fa6).

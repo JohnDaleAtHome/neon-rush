@@ -4796,3 +4796,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Guardian Fights explains that BOLT AIM names the lane to avoid and STAY CLEAR confirms a safe lane. The jump option remains. No change to the attack.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1015-390x844-before.png) / [after](sprint-shots/c1015-390x844-after.png) and [landscape before](sprint-shots/c1015-844x390-before.png) / [after](sprint-shots/c1015-844x390-after.png). The exact warning names distinguish what to do when already safe from what to do in the bolt path. Both orientations show the whole section; on landscape Done is a short scroll below it.
 - Regression: 6/6 native How to Play, portrait framing and all four named Guardian suites. Latest full native 107/107 exact at 16:32:46 SGT (cycle 1014, player commit 50175b91).
+
+### Cycle 1016 (Dec 18) - explain the SHIELD HELD pickup notice (628da482)
+- What: Modes and Goals connects SHIELD HELD to collecting another mint bubble while still protected. The pickup behavior is unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1016-390x844-before.png) / [after](sprint-shots/c1016-390x844-after.png) and [landscape before](sprint-shots/c1016-844x390-before.png) / [after](sprint-shots/c1016-844x390-after.png). The full note is readable in both orientations and explains why a second bubble did not add protection.
+- Regression: 4/4 native How to Play, Stats in Play, Systems and portrait framing. Latest full native 107/107 exact at 16:32:46 SGT (cycle 1014, player commit 50175b91).

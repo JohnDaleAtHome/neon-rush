@@ -85,7 +85,7 @@ func run():
  g.mission_cores = 6
  g._process(0.016)
  assert(g.mission_phase == 1)
- assert(g.message.text == "Frost Moon: slide under arches.\nJump low blocks." and g.banner_time == 4.0, "the frost phase names its two hazards for four seconds")
+ assert(g.message.text == "Arches: Down or SLIDE.\nLow blocks: Space or JUMP." and g.banner_time == 4.0, "the frost phase pairs both hazards with their controls for four seconds")
  g.banner_time = 0.01
  g._process(0.02)
  assert(g.message.text == "Slide under arches. Jump low blocks.", "the shorter frost hint stays after its banner")

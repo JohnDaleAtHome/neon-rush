@@ -2572,7 +2572,7 @@ func _process(dt):
     mission_time = 0
     # The countdown takes over as soon as the gather objective is done.
     # The frost route brings overhead arches and low blocks: say what to do, briefly.
-    message.text = "Frost Moon: slide under arches.\nJump low blocks."
+    message.text = "Arches: Down or SLIDE.\nLow blocks: Space or JUMP."
     banner_time = 4.0
     apply_world(1)
     apply_music()

@@ -27,6 +27,9 @@ func run():
   var art=g.opening_card.get_global_rect();var message=g.message.get_global_rect();var panel=g.panel.get_global_rect()
   print("BOUNDS ",dims," art=",art," message=",message," panel=",panel)
   assert(not art.intersects(message) and not art.intersects(panel))
+  var ribbon: Label = g.opening_card.get_node("FestivalRibbon")
+  assert(ribbon.is_visible_in_tree())
+  assert(("lanterns lit for" in ribbon.text) == (art.size.x >= 500.0))
   for c in g.panel.get_children():
    if c.visible:assert(c.get_global_rect().end.y<=root.get_visible_rect().end.y+1)
  print("PASS menu-only opening image, six modes, pause/retry/encounter isolation, popup and layout")

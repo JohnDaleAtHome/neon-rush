@@ -171,7 +171,8 @@ func run():
  g.stats["daily_last_date"] = g.daily_date()
  g.start_level()
  assert("Cleared today. Replay the same 300m route." in g.message.text and "Switch lanes for tall ones." in g.message.text, "Daily replay keeps the dodge reminder")
- g.stats["daily_last_date"] = g.date_days_ago(1)
+ g.stats["daily_last_date"] = g.date_days_ago(2)
+ g.stats["daily_streak"] = 7
  g.start_level()
  assert("Goal: 300m." in g.message.text and "Switch lanes for tall ones." in g.message.text, "fresh Daily names the goal and the dodge controls")
  assert("at local midnight" in g.message.text, "fresh Daily explains when the route changes")
@@ -183,6 +184,8 @@ func run():
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.start_level()
+ assert(g.message.text == "Clear 300m to keep your 7-day streak.\nJump low blocks. Switch lanes for tall ones.")
+ assert(g.stats.daily_last_date == g.date_days_ago(1) and g.stats.daily_streak == 7)
  g.guard = 0.0
  g.distance = 282.0
  g.score = g.run_best_at_start

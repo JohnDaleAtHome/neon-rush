@@ -3595,7 +3595,11 @@ func update_hud():
   # W26 cycle 107: the first two mission phases showed an unlabeled
   # purple bar only - name what it is filling toward. The 18s literal
   # mirrors the phase-2 trigger above; display only, not a tuning change.
-  progress_label.text = "GATHER MOCHI: %d / 6" % mission_cores if mission_phase == 0 else "FROST CROSSING · SURVIVE %ds" % mission_wake_seconds()
+  if mission_phase == 0:
+   progress_label.text = "GATHER MOCHI: %d / 6" % mission_cores
+  else:
+   var left := mission_wake_seconds()
+   progress_label.text = ("GUARDIAN WAKES IN %ds" if left <= 3 else "FROST CROSSING · SURVIVE %ds") % left
   if mission_phase == 1 and not paused and banner_time <= 0.0:
    message.text = "Slide under arches. Jump low blocks." if options.buttons else "Swipe down for arches, up for low blocks."
  elif mode == "mission" and running and mission_phase == 2:

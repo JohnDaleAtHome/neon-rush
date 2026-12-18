@@ -4701,3 +4701,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Keyboard Help gives M its own Sound on / off line and groups the two Escape instructions together. Key mappings and sound behavior are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c996-390x844-before.png) / [after](sprint-shots/c996-390x844-after.png) and [landscape before](sprint-shots/c996-844x390-before.png) / [after](sprint-shots/c996-844x390-after.png). M is easier to scan and the popup exception is directly under the pause shortcut. The keyboard section remains fully readable in both views.
 - Regression: 4/4 native How to Play, Pause Guard, Systems and portrait framing. Latest full native 107/107 at 13:12:01 SGT (cycle 995).
+
+### Cycle 997 (Dec 18) - explain when to use short or long lane swipes (1b7298bf)
+- What: Touch Help explains that short swipe takes less finger travel and long swipe can help with accidental lane changes. Settings and gesture thresholds are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c997-390x844-before.png) / [after](sprint-shots/c997-390x844-after.png) and [landscape before](sprint-shots/c997-844x390-before.png) / [after](sprint-shots/c997-844x390-after.png). The comparison is fully readable in both and gives a choice instead of recommending one sensitivity to everyone. The landscape pause tip ends a line below the fold and is reachable by scrolling.
+- Regression: 4/4 native How to Play, Pause Guard, Systems and portrait framing. Latest full native 107/107 at 13:12:01 SGT (cycle 995).

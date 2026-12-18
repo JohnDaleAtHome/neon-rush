@@ -21,6 +21,7 @@ func run():
  assert("in Story, it targets your lane" in guardian_steps[2])
  assert("bonus points" in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])
  assert("MAGNET (also in Chase): catch three treats, with less than 4 seconds between catches, to pull in nearby treats." in help.SECTIONS[4][1])
+ assert("In Chill, Classic, Rush and Chase, a close dodge on the ground can earn a near-miss bonus." in help.SECTIONS[5][1])
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
  for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","day streak","not bridge pieces","current level again","not a restorable journey save","two hits per opening","it targets your lane","it covers every lane","DODGE: change lanes"]:assert(required in text)

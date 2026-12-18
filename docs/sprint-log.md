@@ -4766,3 +4766,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Guardian Fights tells Mission players to use LINE UP for the lane and FIRE NOW for the shot. Shield windows and combat are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1009-390x844-before.png) / [after](sprint-shots/c1009-390x844-after.png) and [landscape before](sprint-shots/c1009-844x390-before.png) / [after](sprint-shots/c1009-844x390-after.png). Both cues fit in the same number of lines, with the Done button still readable.
 - Regression: 4/4 native How to Play, Guardian Inflight HUD, Systems and portrait framing. Latest full native 107/107 exact at 14:52:35 SGT (cycle 1005, player commit 7d094fa6).
+
+### Cycle 1010 (Dec 18) - show that hazard labels work in either palette (d669505f)
+- What: Visual Comfort points to JUMP, SLIDE and DODGE as the same readable cues in both palettes. No palette or hazard behavior changed.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1010-390x844-before.png) / [after](sprint-shots/c1010-390x844-after.png) and [landscape before](sprint-shots/c1010-844x390-before.png) / [after](sprint-shots/c1010-844x390-after.png). The replacement tells players what to look for without relying on color. It is fully readable in both views and adds one line.
+- Regression: 4/4 native How to Play, Comfort Options, Hazard Cues and portrait framing. Latest full native 107/107 exact at 14:52:35 SGT (cycle 1005, player commit 7d094fa6).

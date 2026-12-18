@@ -4816,3 +4816,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Modes and Goals explains that a Daily replay can still set a best score, even though it does not extend the streak. No change to scoring or replay rules.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1019-390x844-before.png) / [after](sprint-shots/c1019-390x844-after.png) and [landscape before](sprint-shots/c1019-844x390-before.png) / [after](sprint-shots/c1019-844x390-after.png). The full Daily entry remains readable in both sizes and separates setting a score from extending a streak.
 - Regression: full native 107/107 exact at 17:33:44 SGT, four batches verified against every top-level test script. The initial invocation hit its time cap; resumed from passed logs. No changes pushed until full proof was fresh.
+
+### Cycle 1020 (Dec 18) - explain how to catch the Guardian finale stars (750123df)
+- What: Guardian Fights names the CATCH THE STARLIGHT cue and explains that changing lanes to catch stars is a safe bonus round. No attack, movement, or scoring change.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1020-390x844-before.png) / [after](sprint-shots/c1020-390x844-after.png) and [landscape before](sprint-shots/c1020-844x390-before.png) / [after](sprint-shots/c1020-844x390-after.png). The new direction and the Done button are fully readable at the end of Help in both layouts.
+- Regression: 4/4 native How to Play, Portrait Framing, Star Storm and Guardian Inflight HUD. Latest full native 107/107 exact at 17:33:44 SGT (cycle 1019, player commit 4be89432).

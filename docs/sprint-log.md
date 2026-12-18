@@ -4926,3 +4926,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Settings puts the yellow-text and smaller-text switches next to each other in the list under RUN STATS. Players can find both without scrolling through unrelated options. Neither switch changed behavior.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1041-390x844-before.png) / [after](sprint-shots/c1041-390x844-after.png) and [landscape before](sprint-shots/c1041-844x390-before.png) / [after](sprint-shots/c1041-844x390-after.png). Both options are adjacent and readable under their own heading in both.
 - Regression: 4/4 native Comfort Options, Stats in Play, Portrait Framing and How to Play. Latest full native 107/107 exact at 20:44:23 SGT (cycle 1038, player commit 432f6c41).
+
+### Cycle 1042 (Dec 18) - group movement button and tap switches with touch layout (e648fe13)
+- What: Movement buttons, Larger touch buttons and Tap to jump are now in TOUCH LAYOUT, with the button positioning and swipe pickers. The related help moved with the switches. No controls changed behavior.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1042-390x844-before.png) / [after](sprint-shots/c1042-390x844-after.png) and [landscape before](sprint-shots/c1042-844x390-before.png) / [after](sprint-shots/c1042-844x390-after.png). The heading, all three switches and button positioning appear together, without unrelated scenery settings between them.
+- Regression: 4/4 native Comfort Options, Touch Cancel, Portrait Framing and How to Play on the final change. Latest full native 107/107 exact at 20:44:23 SGT (cycle 1038, player commit 432f6c41).

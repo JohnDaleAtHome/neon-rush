@@ -373,6 +373,13 @@ func run():
  g.shield=true;g.magnet_time=2.4;g.update_hud()
  assert(g.status_label.text.begins_with("SHIELD + MAGNET"),"shield plus magnet names both")
  assert(g.status_back.get_rect().encloses(g.chain_bar.get_rect()),"the magnet meter is backed beneath its status")
+ g.magnet_time=1.0;g.update_hud()
+ assert(g.status_label.text=="SHIELD + MAGNET 1.0s")
+ g.magnet_time=0.8;g.update_hud()
+ assert(g.status_label.text=="SHIELD + MAGNET ENDING · 0.8s")
+ g.shield=false;g.update_hud()
+ assert(g.status_label.text=="MAGNET ENDING · 0.8s")
+ g.shield=true
  g.magnet_time=0.0;g.update_hud()
  assert(g.status_label.text=="SHIELD READY · BLOCKS 1 HIT","the standalone shield line says what it absorbs")
  g.chain=1;g.chain_time=3.1;g.update_hud()

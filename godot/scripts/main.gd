@@ -3736,8 +3736,11 @@ func update_hud():
     elif boss_hp == 1:
      progress_label.text = "FINAL HIT - FIRE NOW"
  var chain_status := "1 TREAT TO MAGNET · %.1fs" % maxf(0.1, chain_time) if chain == 2 else "CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)]
+ var magnet_status := ""
+ if magnet_time > 0.0:
+  magnet_status = ("MAGNET ENDING · %.1fs" if magnet_time < 1.0 else "MAGNET %.1fs") % maxf(0.1, magnet_time)
  var pickup_status: String = "MAGNET FADED · SHIELD READY" if pickup_feedback == "MAGNET FADED" and shield else pickup_feedback
- status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_status if pickup_feedback_time > 0 else "SHIELD + MAGNET %.1fs" % maxf(0.1, magnet_time) if shield and magnet_time > 0 else ("SHIELD + " + chain_status) if shield and chain > 0 else "SHIELD READY · BLOCKS 1 HIT" if shield else "MAGNET %.1fs" % maxf(0.1, magnet_time) if magnet_time > 0 else chain_status if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
+ status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_status if pickup_feedback_time > 0 else ("SHIELD + " + magnet_status) if shield and magnet_time > 0 else ("SHIELD + " + chain_status) if shield and chain > 0 else "SHIELD READY · BLOCKS 1 HIT" if shield else magnet_status if magnet_time > 0 else chain_status if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
  # W26 cycle 835: name the chain bonus when the animated pop is disabled.
  # Keep the power-up timer visible and leave transient feedback in charge.
  if chain_reward_time > 0 and not feel_allowed() and pickup_feedback_time <= 0 and (shield or magnet_time > 0 or chain > 0):

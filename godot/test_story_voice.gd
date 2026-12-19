@@ -45,7 +45,8 @@ func run():
     g.options.buttons = buttons_enabled
     g.start_level()
     var bees := "Bees: LEFT/RIGHT to dodge." if buttons_enabled else "Bees: swipe sideways to dodge."
-    assert(g.message.text == "Gather six dew drops. Jump the bales.\n" + bees, "first chapter names the active bee-dodge input")
+    var bales := "Bales: JUMP/Space." if buttons_enabled else "Bales: swipe up."
+    assert(g.message.text == "Get 6 dew drops. " + bales + "\n" + bees, "first chapter names the jump and lane-change inputs")
    g.options.buttons = saved_buttons
    g.start_level()
   if lvl==1:

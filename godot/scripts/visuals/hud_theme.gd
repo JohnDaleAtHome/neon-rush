@@ -58,7 +58,7 @@ const LEVEL_HINTS := [
 
 static func story_hint(level: int, buttons: bool) -> String:
 	if level == 0:
-		return LEVEL_HINTS[0] + ("\nBees: LEFT/RIGHT to dodge." if buttons else "\nBees: swipe sideways to dodge.")
+		return "Get 6 dew drops. " + ("Bales: JUMP/Space.\nBees: LEFT/RIGHT to dodge." if buttons else "Bales: swipe up.\nBees: swipe sideways to dodge.")
 	if level == 1:
 		return LEVEL_HINTS[1] + ("\nTall blocks: use LEFT/RIGHT." if buttons else "\nTall blocks: swipe sideways.")
 	if level == 2:

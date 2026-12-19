@@ -3671,6 +3671,8 @@ func update_hud():
   # mirrors the phase-2 trigger above; display only, not a tuning change.
   if mission_phase == 0:
    progress_label.text = "GATHER MOCHI: %d / 6" % mission_cores
+   if mission_cores == 4 or mission_cores == 5:
+    progress_label.text = "%d MORE MOCHI TO OPEN THE CROSSING" % (6 - mission_cores)
   else:
    var left := mission_wake_seconds()
    progress_label.text = ("GUARDIAN WAKES IN %ds" if left <= 3 else "FROST CROSSING · SURVIVE %ds") % left

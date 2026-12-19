@@ -1440,7 +1440,7 @@ func hurt(side := 0.0):
    if last_hit_kind == "ring":
     level_advice = "Eclipse ring: all lanes.\nJUMP or Space as it nears." if options.buttons else "Eclipse ring: all lanes.\nSwipe up as it nears."
    elif last_hit_kind == "bolt":
-    level_advice = "Bolt: switch lanes at lock-on.\nOr jump as it reaches you." if options.buttons else "Bolt: swipe sideways at lock-on.\nOr swipe up as it nears."
+    level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP as it nears." if options.buttons else "Bolt: swipe sideways at lock-on.\nOr swipe up as it nears."
    var kept := checkpoint_pieces_text()
    var retry_separator := "\n" if last_hit_kind in ["ring", "bolt"] else " "
    show_beat("The silver bell rings", kept + retry_separator + level_advice, "RETRY CHECKPOINT")

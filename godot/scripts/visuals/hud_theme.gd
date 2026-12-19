@@ -50,7 +50,7 @@ const INTRO_WORDS := "The eclipse shattered the Moon Bridge. Gather the five pie
 const LEVEL_HINTS := [
 	"Gather six dew drops. Jump the bales.",
 	"Silver Moon: long hops over crater lips.",
-	"Cinnamon Moon: slide under branches.\nJump low blocks. Help the firefly.",
+	"Cinnamon Moon:",
 	"Storm Moon: jump waves. Slide under lightning arches.",
 	"Grab light to push the shadow back.\nHits bring it closer.",
 	"Three lights open the palace.",
@@ -61,6 +61,9 @@ static func story_hint(level: int, buttons: bool) -> String:
 		return LEVEL_HINTS[0] + ("\nBees: LEFT/RIGHT to dodge." if buttons else "\nBees: swipe sideways to dodge.")
 	if level == 1:
 		return LEVEL_HINTS[1] + ("\nTall blocks: use LEFT/RIGHT." if buttons else "\nTall blocks: swipe sideways.")
+	if level == 2:
+		var branches := "SLIDE under branches." if buttons else "swipe down for branches."
+		return LEVEL_HINTS[2] + " " + branches + "\nJump low blocks. Help the firefly."
 	return LEVEL_HINTS[level]
 
 

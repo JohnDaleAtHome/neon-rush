@@ -19,6 +19,7 @@ func run():
  assert(not g.last_open and g.guardian_aim_event=="released" and g.approaching_guardian_bolt_lane()==1)
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD CLOSED - WAIT")
  g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - MOVE OR JUMP")
+ assert(g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
  g.lane=2
  for t in range(54):g._process(1.0/60)
  assert(g.last_open and g.hearts==3 and g.guardian_bolt_approaching())
@@ -58,6 +59,7 @@ func run():
   assert(g.message.text==("BOLT IN LEFT - STAY CLEAR" if edge==0 else "BOLT IN RIGHT - STAY CLEAR"))
   g.lane=edge;g.update_hud()
   assert(g.message.text==("BOLT IN LEFT - RIGHT OR JUMP" if edge==0 else "BOLT IN RIGHT - LEFT OR JUMP"))
+  assert(g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
  g.start_level();g.spawn_time=999.0
  g.input_action(-1)
  for t in range(39):g._process(1.0/60)

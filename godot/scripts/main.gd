@@ -3519,10 +3519,13 @@ func update_hud():
   # grows. Display only; the c2134 pop and the c58 results tag already
   # cover the one-shot moments, this is the persistent readout.
   if best_pts > 0 and int(score) > best_pts and running:
-   best_line = "NEW BEST: %s - %sm" % [format_result_number(int(score)), format_result_number(int(distance))]
-   # A points record can come from a shorter run. Keep the actual
-   # distance record in view instead of promoting the shorter distance.
-   if int(distance) < best_m:
+   # The rows above already show the live score and distance. Name the
+   # records broken here, and keep the prior distance when it still holds.
+   if best_m <= 0:
+    best_line = "Score record"
+   elif int(distance) > best_m:
+    best_line = "Score + distance records"
+   else:
     best_line = "Score record / Best %sm" % format_result_number(best_m)
   elif running and best_m > 0 and int(distance) > best_m:
    best_line = "Distance record · Best %s" % format_result_number(best_pts) if best_pts > 0 else "Distance record"

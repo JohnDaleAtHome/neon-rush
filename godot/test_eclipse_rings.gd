@@ -160,9 +160,14 @@ func run():
  assert(g.status_label.text=="ECLIPSE RING CHARGING")
  # A ring that takes the last heart gets its own actionable Mission retry tip.
  g.hearts=1;g.shield=false;g.guard=0.0
+ var saw_mission_launch := false
  for t in range(300):
   sweep(g);g._process(1.0/60)
   if not g.running: break
+  if g.eclipse_ring_event == "incoming":
+   saw_mission_launch = true
+   assert(g.progress_label.text == "ALL LANES - JUMP WHEN IT REACHES YOU", "the Mission ring keeps coverage and jump timing after launch")
+ assert(saw_mission_launch)
  assert(not g.running and g.hearts==0 and g.last_hit_kind=="ring" and g.action.text=="RETRY MISSION")
  assert("Guardian: 4 hits left. Jump as the ring nears." in g.message.text)
  g.stop_audio();g.queue_free();await process_frame

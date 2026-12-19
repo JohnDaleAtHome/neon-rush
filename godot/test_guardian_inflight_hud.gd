@@ -2,9 +2,13 @@ extends SceneTree
 func _init():call_deferred("run")
 func run():
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
+ g.options.buttons=true
  g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.start_level();g.options.sound=false;g.stop_audio()
  g._process(1.0/60)
  assert(g.message.text=="BOLT AIM: CENTER - MOVE OR JUMP" and g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
+ g.options.buttons=false;g.update_hud()
+ assert(g.progress_label.text=="SHIELD CLOSED · SWIPE UP AS BOLT NEARS")
+ g.options.buttons=true;g.update_hud()
  g.toggle_pause()
  assert(g.message.text.ends_with("Bolt aims center: move or jump as it nears"))
  var aim_at_pause: float = g.boss_clock
@@ -33,6 +37,9 @@ func run():
  assert(g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
  g.lane=1;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - MOVE OR JUMP" and g.progress_label.text=="SHIELD OPEN · JUMP WHEN BOLT NEARS")
+ g.options.buttons=false;g.update_hud()
+ assert(g.progress_label.text=="SHIELD OPEN · SWIPE UP AS BOLT NEARS")
+ g.options.buttons=true;g.update_hud()
  g.lane=g.boss_lane;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN - FIRE NOW")
  assert(g.fire_button.modulate.r < 1.0, "a bolt in another lane does not suppress the mint cue")

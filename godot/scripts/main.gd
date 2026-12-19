@@ -3436,6 +3436,10 @@ func guardian_bolt_dodge_hint(target_lane: int) -> String:
  if lane == 2: return "LEFT OR JUMP"
  return "MOVE OR JUMP"
 
+func guardian_bolt_jump_cue(shield_state: String) -> String:
+ var input_hint := "JUMP WHEN BOLT NEARS" if options.buttons else "SWIPE UP AS BOLT NEARS"
+ return "SHIELD %s · %s" % [shield_state, input_hint]
+
 func approaching_guardian_bolt_lane() -> int:
  for item in entities:
   if item.get_meta("guardian_aim",false) and item.position.z <= 1.1:
@@ -3681,7 +3685,7 @@ func update_hud():
    var in_aim_lane: bool = lane == guardian_aim.target_lane
    var aim_cue := "BOLT AIM: %s - %s" % [["LEFT","CENTER","RIGHT"][guardian_aim.target_lane], guardian_bolt_dodge_hint(guardian_aim.target_lane)]
    message.text = aim_cue if in_aim_lane else "SHIELD CLOSED - WAIT"
-   progress_label.text = "SHIELD CLOSED · JUMP WHEN BOLT NEARS" if in_aim_lane else aim_cue
+   progress_label.text = guardian_bolt_jump_cue("CLOSED") if in_aim_lane else aim_cue
   elif eclipse_ring_event=="telegraph":
    message.text="RING COVERS ALL LANES"
    progress_label.text="WAIT FOR THE RING, THEN JUMP"
@@ -3692,11 +3696,11 @@ func update_hud():
    var bolt_lane := approaching_guardian_bolt_lane()
    message.text = ""
    if bolt_lane >= 0:
-    if not last_open: progress_label.text = "SHIELD CLOSED · JUMP WHEN BOLT NEARS" if lane == bolt_lane else "SHIELD CLOSED - WAIT"
+    if not last_open: progress_label.text = guardian_bolt_jump_cue("CLOSED") if lane == bolt_lane else "SHIELD CLOSED - WAIT"
     elif boss_hits < 2 and bolt_lane == boss_lane:
      progress_label.text = "SHIELD OPEN - LET BOLT PASS" if lane == bolt_lane else "SHIELD OPEN · LINE UP AFTER BOLT"
     elif boss_hits < 2 and lane == bolt_lane:
-     progress_label.text = "SHIELD OPEN · JUMP WHEN BOLT NEARS"
+     progress_label.text = guardian_bolt_jump_cue("OPEN")
     var bolt_action := guardian_bolt_dodge_hint(bolt_lane)
     message.text = "BOLT IN %s - %s" % [["LEFT", "CENTER", "RIGHT"][bolt_lane], bolt_action]
    elif last_open and boss_hits < 2:

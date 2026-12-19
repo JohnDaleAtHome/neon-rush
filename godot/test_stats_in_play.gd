@@ -118,6 +118,18 @@ func run():
  g.last_hit_kind = "low"
  g.hurt()
  assert("Slide under branches." in g.message.text and "dodge tall ones" not in g.message.text, "chapter 2 retry names its own hazards")
+ var buttons_before_branch: bool = g.options.buttons
+ for buttons_enabled in [false, true]:
+  g.options.buttons = buttons_enabled
+  g.start_level()
+  g.guard = 0.0
+  g.hearts = 1
+  g.last_hit_kind = "beam"
+  g.hurt()
+  assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 2)
+  assert(("Slide as the branch reaches you." if buttons_enabled else "Swipe down as the branch reaches you.") in g.message.text)
+  assert("Jump low blocks." not in g.message.text)
+ g.options.buttons = buttons_before_branch
  g.level = 1
  g.pieces = g.PIECES.slice(0,1)
  g.start_level()

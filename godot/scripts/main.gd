@@ -1408,6 +1408,8 @@ func hurt(side := 0.0):
    # W26 cycle 109: checkpoint advice named standard hazards even on the
    # bridge/shadow/guardian levels - match the advice to the level.
    var level_advice = {0: "Jump the bales. Switch lanes to dodge the bees.", 1: "Jump low blocks. Switch lanes for tall ones.", 2: "Slide under branches. Jump low blocks.", 3: "Jump the waves. Slide under lightning arches.", 4: "Jump low blocks, switch lanes for tall ones, slide under arches. Treats push the shadow back.", 5: "Dodge the guardian's bolts. Jump the shadow rings. Fire when the shield opens."}.get(level, "Jump low hazards, dodge tall ones, slide under arches.")
+   if level == 2 and last_hit_kind == "beam":
+    level_advice = "Slide as the branch reaches you." if options.buttons else "Swipe down as the branch reaches you."
    if last_hit_kind == "bridge": level_advice = "Jump the collapsing bridge."
    if last_hit_kind == "ring": level_advice = "Eclipse ring: all lanes.\nJump as it reaches you."
    elif last_hit_kind == "bolt": level_advice = "Bolt: switch lanes at lock-on.\nOr jump as it reaches you."

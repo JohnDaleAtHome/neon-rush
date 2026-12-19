@@ -151,6 +151,7 @@ func run():
  assert(canceled)
  # Re-arm proof: the fresh fights above telegraphed again after earlier launches.
  # Mission phase 2 runs the same ring phase.
+ g.options.buttons=false
  g.mode="mission";g.start_level();g.options.sound=false;g.stop_audio()
  g.mission_cores=6;g._process(0.016)
  assert(g.mission_phase==1)
@@ -174,7 +175,8 @@ func run():
    assert(g.progress_label.text == "ALL LANES - JUMP WHEN IT REACHES YOU", "the Mission ring keeps coverage and jump timing after launch")
  assert(saw_mission_launch)
  assert(not g.running and g.hearts==0 and g.last_hit_kind=="ring" and g.action.text=="RETRY MISSION")
- assert("Guardian: 4 hits left.\nAll lanes: jump as the ring nears." in g.message.text)
+ assert("Guardian: 4 hits left.\nAll lanes: swipe up as the ring nears." in g.message.text)
+ assert(g.history[0].outcome.begins_with("An eclipse ring ended the mission."))
  g.stop_audio();g.queue_free();await process_frame
  print("ECLIPSE_RINGS_TEST_PASS cadence/telegraph/pause/launch/art/jumpclear/all-lane-hit/open-cancel/rearm/Mission SYNTHETIC")
  quit()

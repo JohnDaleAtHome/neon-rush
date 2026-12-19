@@ -1477,10 +1477,9 @@ func hurt(side := 0.0):
      retry_advice = hits_left + "\nBolt: LEFT/RIGHT at lock-on." if options.buttons else "%d %s left · Bolt: swipe sideways at lock-on." % [boss_hp, "hit" if boss_hp == 1 else "hits"]
     elif last_hit_kind == "beam":
      retry_advice = hits_left + ("\nArch: SLIDE or Down." if options.buttons else "\nSwipe down under the arch.")
-    elif last_hit_kind == "low" and not options.buttons:
-     retry_advice = "%d %s left · Swipe up over the low block." % [boss_hp, "hit" if boss_hp == 1 else "hits"]
+    elif last_hit_kind == "low":
+     retry_advice = hits_left + ("\nLow block: JUMP or Space." if options.buttons else "\nLow block: swipe up.")
     else:
-     if last_hit_kind == "low": retry_advice = "Jump the low block."
      retry_advice = hits_left + " " + retry_advice
    finish_run(retry_advice, "", reason)
   elif mode == "chase":

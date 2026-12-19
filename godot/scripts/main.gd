@@ -878,9 +878,9 @@ func toggle_pause():
   # W26 cycle 116: pausing mid-guardian-fight showed dew/mochi - irrelevant
   # during the boss; the fight's state is guardian HP and hearts.
   if mode == "story" and unlock:
-   var crossing := "Calm-water crossing" if playable_sea_exit() else "Bridge crossing"
+   var crossing := "Calm-water crossing: %d%%" % mini(100, int(unlock_time / 5 * 100)) if playable_sea_exit() else "Bridge crossing: %ds left" % crossing_seconds_left()
    var hearts_note: String = " · Hearts %d" % hearts if playable_sea_exit() else ""
-   message.text = "PAUSED - your run is frozen.\n%s: %d%%\nNext: %s%s" % [crossing, mini(100, int(unlock_time / 5 * 100)), LEVEL_NAMES[level + 1], hearts_note]
+   message.text = "PAUSED - your run is frozen.\n%s\nNext: %s%s" % [crossing, LEVEL_NAMES[level + 1], hearts_note]
    if playable_sea_exit():
     message.text += "\nWaves: JUMP/Space. Arches: SLIDE/Down." if options.buttons else "\nWaves: swipe up. Arches: swipe down."
    else: message.text += "\nNo moves needed after resuming."
@@ -3485,6 +3485,9 @@ func guardian_max_hp() -> int:
 func playable_sea_exit() -> bool:
  return unlock and mode == "story" and level == 3
 
+func crossing_seconds_left() -> int:
+ return maxi(0, ceili(5.0 - unlock_time))
+
 func format_hud_elapsed(seconds: int) -> String:
  if seconds < 60: return "%ds" % seconds
  if seconds < 3600: return "%dm %02ds" % [seconds / 60, seconds % 60]
@@ -3722,7 +3725,8 @@ func update_hud():
     var treats_left := 10 - int(collected)
     progress_label.text = "GOLD: %dM + %d %s TO GO" % [250 - int(distance), treats_left, "TREAT" if treats_left == 1 else "TREATS"]
   if chase_shadow_meter: progress_label.text = "GOLD EARNED / SHADOW GAP"
- elif unlock: progress_label.text = ("TIDE PEARL FOUND - CROSSING %d%%" if playable_sea_exit() else "AUTO CROSSING · %d%%") % mini(100,int(unlock_time/5*100))
+ elif unlock:
+  progress_label.text = "TIDE PEARL FOUND - CROSSING %d%%" % mini(100, int(unlock_time / 5 * 100)) if playable_sea_exit() else "AUTO CROSSING · %ds LEFT" % crossing_seconds_left()
  else: progress_label.text = ""
  if ((mode=="story" and level==5) or finale) and running and not paused:
   if finale:

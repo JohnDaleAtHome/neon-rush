@@ -1474,7 +1474,7 @@ func hurt(side := 0.0):
     if last_hit_kind == "ring":
      retry_advice = hits_left + ("\nAll lanes: JUMP or Space as it nears." if options.buttons else "\nAll lanes: swipe up as the ring nears.")
     elif last_hit_kind == "bolt":
-     retry_advice = hits_left + "\nBolt: LEFT/RIGHT at lock-on." if options.buttons else "%d %s left · Bolt: swipe sideways at lock-on." % [boss_hp, "hit" if boss_hp == 1 else "hits"]
+     retry_advice = hits_left + ("\nBolt: LEFT/RIGHT at lock-on." if options.buttons else "\nBolt: swipe to a new lane at lock-on.")
     elif last_hit_kind == "beam":
      retry_advice = hits_left + ("\nArch: SLIDE or Down." if options.buttons else "\nSwipe down under the arch.")
     elif last_hit_kind == "low":

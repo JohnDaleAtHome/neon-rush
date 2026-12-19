@@ -59,7 +59,7 @@ func run():
  # Story and Mission independently own max HP; reset never stacks key effect.
  g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.start_level()
  check(g.boss_hp==3 and g.guardian_max_hp()==3 and "The Eclipse Key breaks one Guardian light." in g.message.text,"key visibly weakens story")
- check("Match its lane. Fire when the shield opens." in g.message.text,"palace opening teaches when and where to fire")
+ check("Match its lane. Shield open: FIRE/F." in g.message.text,"palace opening teaches when, where and how to fire")
  g.update_hud();check("Guardian 3 / 3" in g.hud.text,"story correct max display")
  g.guardian_feedback_time=.9;g.toggle_pause();g.update_hud()
  check("PAUSED" in g.message.text,"combat feedback cannot clear pause message")

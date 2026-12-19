@@ -1239,7 +1239,7 @@ func start_level(play_start_cue: bool = true):
   # W26 cycle 830: the palace opening line (LEVEL_HINTS[5]) was dead text -
   # this tutorial overwrote it, and its "five lights" count predated the
   # guardian's 3 HP. Show the corrected line ahead of the key tutorial.
-  message.text = NeonHudTheme.LEVEL_HINTS[5] + "\nThe Eclipse Key breaks one Guardian light.\nMatch its lane. Fire when the shield opens."
+  message.text = NeonHudTheme.LEVEL_HINTS[5] + "\nThe Eclipse Key breaks one Guardian light.\nMatch its lane. Shield open: FIRE/F."
  # W26 cycle 112: the daily ritual opened with the generic endless hint
  # ("Three treats build a magnet chain") - name the actual ritual instead.
  if mode == "daily":

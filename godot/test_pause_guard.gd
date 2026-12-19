@@ -71,7 +71,12 @@ func run():
  g.start_level()
  g.elapsed = 14.0
  g.shadow_gap = 4.2
+ g.hearts = 2
+ g.update_hud()
+ assert("Hearts 2   Bridge 4 / 5" in g.hud.text and not "Last heart" in g.hud.text)
  g.hearts = 1
+ g.update_hud()
+ assert("Last heart   Bridge 4 / 5" in g.hud.text and "Shadow 4.2m" in g.hud.text)
  g.toggle_pause()
  assert(g.message.text.ends_with("14s to Eclipse Key · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\nCollect treats to push it back."), g.message.text)
  assert_pause_back(g)
@@ -193,6 +198,8 @@ func run():
  assert(not g.paused and g.mission_cores == 0)
  g.mission_cores = 5
  g.hearts = 1
+ g.update_hud()
+ assert("Last heart  Mochi 5 / 6" in g.hud.text)
  g.score = 1284
  g.elapsed = 67.9
  g.toggle_pause()
@@ -218,6 +225,8 @@ func run():
  g.mission_time = 11.0
  g.hearts = 1
  g.score = 1284
+ g.update_hud()
+ assert("Last heart  Pts 1,284" in g.hud.text)
  g.options.buttons = true
  g.toggle_pause()
  assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nSurvive 7s to face the Guardian.\nHearts 1 · 1,284 pts · Elapsed 1m 07s\nArch: SLIDE or Down.\nLow block: JUMP or Space."))

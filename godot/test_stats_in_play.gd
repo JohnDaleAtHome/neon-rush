@@ -121,6 +121,15 @@ func run():
   assert(comet_case[2] in g.message.text)
   assert("4 of 5 bridge pieces safe." in g.message.text and g.pieces.size() == 4 and g.action.text == "RETRY CHECKPOINT")
  g.options.buttons = comet_original_buttons
+ g.start_level()
+ g.hearts = 2
+ g.shadow_gap = 2.5
+ g._process(1.0 / 60.0)
+ assert(not g.running and g.hearts == 2, "the shadow can catch up before the runner loses their last heart")
+ assert("The shadow caught up. Collect treats to push it back.\n4 of 5 bridge pieces safe." in g.message.text)
+ assert(g.pieces.size() == 4 and g.action.text == "RETRY CHECKPOINT")
+ g.on_action()
+ assert(g.running and g.pieces.size() == 4 and g.level == 4 and g.shadow_gap > 2.5)
  g.level = 0
  g.pieces = g.PIECES.slice(0,0)
  var meadow_original_buttons: bool = g.options.buttons

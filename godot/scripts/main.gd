@@ -1030,6 +1030,9 @@ func return_menu():
  menu_button.hide()
  pause_button.hide()
 
+func checkpoint_pieces_text() -> String:
+ return "No bridge pieces to lose yet." if pieces.is_empty() else "%d of 5 bridge pieces safe." % pieces.size()
+
 func show_beat(title: String, words: String, label: String, illustrated_menu: bool = false):
  beat_countup_target = -1
  # a beat screen cancels any run-start fade still in flight
@@ -1438,7 +1441,7 @@ func hurt(side := 0.0):
     level_advice = "Eclipse ring: all lanes.\nJump as it reaches you." if options.buttons else "Eclipse ring: all lanes.\nSwipe up as it nears."
    elif last_hit_kind == "bolt":
     level_advice = "Bolt: switch lanes at lock-on.\nOr jump as it reaches you." if options.buttons else "Bolt: swipe sideways at lock-on.\nOr swipe up as it nears."
-   var kept := "No bridge pieces to lose yet." if pieces.is_empty() else "%d of 5 bridge pieces safe." % pieces.size()
+   var kept := checkpoint_pieces_text()
    var retry_separator := "\n" if last_hit_kind in ["ring", "bolt"] else " "
    show_beat("The silver bell rings", kept + retry_separator + level_advice, "RETRY CHECKPOINT")
    sound("bell")
@@ -2593,7 +2596,7 @@ func _process(dt):
   if shadow_gap <= 2.5:
    if mode == "story":
     record_story_attempt("shadow checkpoint retry")
-    show_beat("The silver bell rings", "The shadow caught up. Gather light to push it back.", "RETRY CHECKPOINT")
+    show_beat("The silver bell rings", "The shadow caught up. Collect treats to push it back.\n" + checkpoint_pieces_text(), "RETRY CHECKPOINT")
     sound("bell")
    else:
     # W26 cycle 201: the story shadow-catch rings the bell; the chase-mode

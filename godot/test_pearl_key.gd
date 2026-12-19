@@ -32,7 +32,9 @@ func run():
    check(g.entities[0].position.z==z and g.unlock_time==t and g.elapsed==elapsed and g.lane==1,"paused exit freezes input time hazards")
    root.size=Vector2i(844,390);await process_frame
    check(g.unlock_time==t,"resize does not advance exit")
-   g.toggle_pause();step(3.1)
+   g.toggle_pause()
+   check("The center lane is clear." in g.message.text,"resuming restores the playable crossing's safe lane hint")
+   step(3.1)
    check(g.level==4 and g.pieces==g.PIECES.slice(0,4) and not g.unlock,"clear lane completes once")
    check(g.totals.runs==runs+1,"one completion record")
    g.load_checkpoint();check(g.level==4 and g.pieces.size()==4,"completion checkpoint")

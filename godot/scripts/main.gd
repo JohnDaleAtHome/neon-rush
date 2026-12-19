@@ -944,7 +944,7 @@ func toggle_pause():
   dimmer.hide()
   panel.hide()
   refresh_touch_controls()
-  message.text = ""
+  message.text = "The center lane is clear." if playable_sea_exit() else crossing_message() if mode == "story" and unlock else ""
   story_back.hide()
   if options.sound: resume_music()
  for moon in moons: moon.visible = options.stars and running and not paused
@@ -4031,6 +4031,9 @@ func build_scenery():
    canopy.material_override = material(Color("c27a35") if j%2 == 0 else Color("a96632"))
    tree.add_child(canopy)
 
+func crossing_message() -> String:
+ return ["The MOON DEW launch pad sends Mochi to the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "TIDE PEARL found. The storm slows.\nThe center lane is clear.", "ECLIPSE KEY opens the palace and weakens the Guardian."][level]
+
 func begin_unlock():
  dimmer.hide()
  clear_encounter()
@@ -4064,7 +4067,7 @@ func begin_unlock():
   MoonDewLight.attach(gate)
   MoonDewLight.update(gate,0.0,reduced_motion())
  if level == 2: blossom_gate.build(gate)
- message.text = ["The MOON DEW launch pad sends Mochi to the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "TIDE PEARL found. The storm slows.\nThe center lane is clear.", "ECLIPSE KEY opens the palace and weakens the Guardian."][level]
+ message.text = crossing_message()
  speed = 7 if level == 3 else 12
  if level == 3:
   # Two existing hazard forms, separate lanes; center stays continuously clear.

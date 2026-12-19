@@ -41,6 +41,7 @@ func run():
  assert(g.unlock_time == 2.5, "pausing does not drain the crossing countdown")
  g.toggle_pause();g.update_unlock(1.51)
  assert(g.progress_label.text=="AUTO CROSSING · 1s LEFT" and g.level==0)
+ assert("launch pad sends Mochi" in g.message.text, "resuming restores the scripted crossing message")
  assert(g.gate.get_node_or_null('BlossomGate')==null,'no blossom gate outside the grove')
  # L3: the tide pearl calms the storm - crossing slows and storm hazards calm.
  g.level=3;g.pieces=['a','a','a'];g.start_level();g.begin_unlock()

@@ -39,8 +39,14 @@ func run():
  # first-ever run: no stored best, no flash
  g.mode = "chase"
  g.stats.erase("chase")
+ var opening_buttons: bool = g.options.buttons
+ for buttons_enabled in [true, false]:
+  g.options.buttons = buttons_enabled
+  g.start_level()
+  var arch_hint := "Arch: SLIDE or Down key." if buttons_enabled else "Arch: swipe down or Down key."
+  assert(g.message.text == "Grab treats to push the shadow back.\n" + arch_hint)
+ g.options.buttons = opening_buttons
  g.start_level()
- assert("Grab treats to push the shadow back." in g.message.text and "Slide under overhead arches." in g.message.text)
  g.running = true
  assert(g.run_best_at_start == 0, "no prior best reads as 0")
  g.score = 500

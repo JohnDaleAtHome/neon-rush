@@ -101,7 +101,11 @@ func run():
  assert(g.running and not g.paused and g.elapsed == 1 and not g.shield)
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
+ g.chain=2;g.chain_time=2.4
  g.toggle_pause()
+ assert("\n1 treat to magnet (2.4s)\n" in g.message.text)
+ g._process(0.5)
+ assert(g.chain==2 and is_equal_approx(g.chain_time,2.4))
  assert(g.message.text.ends_with("Clear to keep your 7-day streak."))
  assert_pause_back(g)
  g.on_action()
@@ -137,7 +141,11 @@ func run():
  g.shield = true
  g.distance = 299.8
  g.score = 3450.75
+ g.magnet_time=2.4
  g.toggle_pause()
+ assert("\nMagnet 2.4s\n" in g.message.text)
+ g._process(0.5)
+ assert(is_equal_approx(g.magnet_time,2.4))
  assert("Daily replay: 1m to finish · Shield ready" in g.message.text)
  assert("\nToday's clear is kept.\n" in g.message.text)
  assert(g.message.text.ends_with("Daily best matched · 1 pt to beat it"))

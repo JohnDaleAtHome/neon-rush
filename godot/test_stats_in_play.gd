@@ -95,7 +95,12 @@ func run():
  g.hurt()
  assert("switch lanes for tall ones, slide under arches" in g.message.text and "comet strikes" not in g.message.text, "Shadow Comet fallback names the actual hazards")
  var comet_original_buttons: bool = g.options.buttons
- for comet_case in [["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["beam", true, "Overhead arch: slide under it."], ["beam", false, "Overhead arch: swipe down to slide."]]:
+ var comet_cases := [
+  ["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."],
+  ["beam", true, "Overhead arch: slide under it."], ["beam", false, "Overhead arch: swipe down to slide."],
+  ["tall", true, "Tall block: switch lanes, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]
+ ]
+ for comet_case in comet_cases:
   var kind: String = comet_case[0]
   g.options.buttons = comet_case[1]
   g.start_level()
@@ -105,7 +110,8 @@ func run():
   g.height = 0.0
   g.velocity = 0.0
   g.slide_time = 0.0
-  var obstacle = g.box(Vector3(1.4, 0.4 if kind == "beam" else 0.8, 1.2), Vector3(g.player.position.x, 1.65 if kind == "beam" else 0.4, -0.05), g.hazard_color(kind))
+  var hazard_height: float = {"beam": 0.4, "low": 0.8, "tall": 2.5}[kind]
+  var obstacle = g.box(Vector3(1.4, hazard_height, 1.2), Vector3(g.player.position.x, 1.65 if kind == "beam" else hazard_height * 0.5, -0.05), g.hazard_color(kind))
   g.decorate_hazard(obstacle, kind)
   obstacle.set_meta("kind", kind)
   obstacle.set_meta("lane", g.lane)

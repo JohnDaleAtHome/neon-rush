@@ -835,8 +835,8 @@ func pause_magnet_status() -> String:
  return "Magnet %.1fs" % maxf(0.1, magnet_time)
 
 func pause_chain_status() -> String:
- if chain == 2: return "1 treat to magnet (%.1fs)" % maxf(0.1, chain_time)
- return "Chain %d/3 (%.1fs)" % [chain, maxf(0.1, chain_time)]
+ var left: int = 3 - chain
+ return "%d %s to magnet (%.1fs)" % [left, "treat" if left == 1 else "treats", maxf(0.1, chain_time)]
 
 func pause_gold_goal() -> String:
  var meters_left := maxi(0, 250 - int(distance))
@@ -3756,7 +3756,8 @@ func update_hud():
      progress_label.text = "%s - MOVE %s, FIRE" % [opening, ["LEFT", "TO CENTER", "RIGHT"][boss_lane]]
     elif boss_hp == 1:
      progress_label.text = "FINAL HIT - FIRE NOW"
- var chain_status := "1 TREAT TO MAGNET · %.1fs" % maxf(0.1, chain_time) if chain == 2 else "CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)]
+ var chain_left: int = 3 - chain
+ var chain_status := "%d %s TO MAGNET · %.1fs" % [chain_left, "TREAT" if chain_left == 1 else "TREATS", maxf(0.1, chain_time)]
  var magnet_status := ""
  if magnet_time > 0.0:
   magnet_status = ("MAGNET ENDING · %.1fs" if magnet_time < 1.0 else "MAGNET %.1fs") % maxf(0.1, magnet_time)

@@ -821,8 +821,11 @@ func pause_guardian_summary() -> String:
    shield_text = "Shield closed: line up in the %s lane" % ["left", "center", "right"][boss_lane]
  return "Guardian %d / %d · Hearts %d · Time %s\n%s" % [boss_hp, guardian_max_hp(), hearts, format_hud_elapsed(int(elapsed)), shield_text]
 
+func live_treat_count() -> String:
+ return "%s %s" % [format_result_number(collected), "treat" if collected == 1 else "treats"]
+
 func pause_run_totals() -> String:
- return "%s pts - %sm - %s treats" % [format_result_number(int(score)), format_result_number(int(distance)), format_result_number(int(collected))]
+ return "%s pts - %sm - %s" % [format_result_number(int(score)), format_result_number(int(distance)), live_treat_count()]
 
 func pause_shield_status() -> String:
  # Daily and the standard endless modes end on the first unshielded collision.
@@ -3552,7 +3555,7 @@ func update_hud():
   # Keep Chase health alongside the score so the danger row is only about the shadow.
   var top_line := "%s  %s pts" % [display_mode(mode), format_result_number(int(score))]
   if mode == "chase": top_line += "  /  %d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"]
-  hud.text = "%s\n%s m  %s treats  %s\n%s" % [top_line, format_result_number(int(distance)), format_result_number(int(collected)), timer, best_line]
+  hud.text = "%s\n%s m  %s  %s\n%s" % [top_line, format_result_number(int(distance)), live_treat_count(), timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4):
   var shadow_close: bool = shadow_gap < 6.0 and running
   hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), " - TOO CLOSE!" if shadow_close else ""]

@@ -58,6 +58,13 @@ func run():
  g.mode = "easy"
  g.update_hud()
  assert(g.hud.text.contains("Best 1,240 - 380m"), "HUD shows score and distance best: %s" % g.hud.text.replace("\n", " | "))
+ for count in [0, 1, 2]:
+  g.collected = count
+  g.update_hud()
+  var counter := "%d %s" % [count, "treat" if count == 1 else "treats"]
+  assert(("  %s  " % counter) in g.hud.text, "the live HUD uses the current treat count and correct noun")
+  assert(g.pause_run_totals().ends_with(" - " + counter), "the pause totals match the live HUD count")
+ g.collected = 0
  # Daily uses today's goal, never an all-time best from a different seed.
  g.mode = "daily"
  g.stats["daily_last_date"] = g.date_days_ago(1)

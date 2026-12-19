@@ -1463,6 +1463,8 @@ func hurt(side := 0.0):
     elif last_hit_kind == "bolt":
      var bolt_hint := "Switch lanes at bolt lock-on." if options.buttons else "Bolt: swipe sideways at lock-on."
      retry_advice = "%d %s left · %s" % [boss_hp, "hit" if boss_hp == 1 else "hits", bolt_hint]
+    elif last_hit_kind == "low" and not options.buttons:
+     retry_advice = "%d %s left · Swipe up over the low block." % [boss_hp, "hit" if boss_hp == 1 else "hits"]
     else:
      if last_hit_kind == "low": retry_advice = "Jump the low block."
      retry_advice = hits_left + " " + retry_advice

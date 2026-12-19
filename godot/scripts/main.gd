@@ -1374,6 +1374,7 @@ func hurt(side := 0.0):
   # W26 cycle 94: name the remedy for the hazard that ended the run.
   var advice: String = {"beam": "Overhead arch: stay low and slide.", "low": "Low block: jump as it gets close.", "tall": "Tall block: switch lanes, don't jump.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks.")
   if last_hit_kind == "beam" and not options.buttons: advice = "Overhead arch: swipe down to slide."
+  if last_hit_kind == "low" and not options.buttons: advice = "Low block: swipe up as it nears."
   finish_run(advice)
   sound("hurt", 0.82) # Match the deeper run-ending impact in other modes.
   return

@@ -327,22 +327,21 @@ func run():
  g.mode_select.item_selected.emit(1)
  assert(g.action.text == "START CHILL" and g.message.text.begins_with("RUSH RUN COMPLETE"))
 
- # The arch remedy names the selected input without relying on hazard color.
- var arch_original_buttons = g.options.buttons
- for arch_mode in ["easy", "normal", "hard", "daily"]:
-  for use_buttons in [true, false]:
-   g.mode = arch_mode
-   g.options.buttons = use_buttons
+ # The result remedy names the selected input without relying on hazard color.
+ var hazard_original_buttons = g.options.buttons
+ for hazard_mode in ["easy", "normal", "hard", "daily"]:
+  for hazard_case in [["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."]]:
+   g.mode = hazard_mode
+   g.options.buttons = hazard_case[1]
    g.start_level()
    g.guard = 0.0
-   g.last_hit_kind = "beam"
+   g.last_hit_kind = hazard_case[0]
    g.hurt()
-   var arch_hint := "Overhead arch: stay low and slide." if use_buttons else "Overhead arch: swipe down to slide."
-   assert(arch_hint in g.message.text, "%s names the selected input for the arch" % arch_mode)
+   assert(hazard_case[2] in g.message.text, "%s names the selected input for %s" % [hazard_mode, hazard_case[0]])
    var daily_retry := "REPLAY DAILY" if str(g.stats.get("daily_last_date", "")) == g.daily_date() else "RETRY DAILY"
-   var arch_retry: String = {"easy": "RETRY CHILL", "normal": "RETRY CLASSIC", "hard": "RETRY RUSH", "daily": daily_retry}[arch_mode]
-   assert(g.action.text == arch_retry)
- g.options.buttons = arch_original_buttons
+   var hazard_retry: String = {"easy": "RETRY CHILL", "normal": "RETRY CLASSIC", "hard": "RETRY RUSH", "daily": daily_retry}[hazard_mode]
+   assert(g.action.text == hazard_retry)
+ g.options.buttons = hazard_original_buttons
 
  # 3. completion beat marks a new record only when the run set it
  g.stats["easy"] = {"best": 100, "distance": 0, "treats": 0, "seconds": 0, "runs": 1}

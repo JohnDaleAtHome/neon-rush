@@ -180,7 +180,8 @@ func run():
   g.last_hit_kind = "tall"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 1)
-  assert(("Switch lanes to dodge the serpent." if buttons_enabled else "Swipe sideways to dodge the serpent.") in g.message.text)
+  assert(("Serpent: LEFT/RIGHT to dodge." if buttons_enabled else "Swipe sideways to dodge the serpent.") in g.message.text)
+  if buttons_enabled: assert("1 of 5 bridge pieces safe.\nSerpent: LEFT/RIGHT to dodge." in g.message.text)
   assert("Jump low blocks." not in g.message.text)
  g.options.buttons = dunes_original_buttons
  g.level = 2

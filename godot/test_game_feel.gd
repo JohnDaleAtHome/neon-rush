@@ -400,6 +400,9 @@ func run():
   g.shield=held;g.magnet_time=0.01;g._process(0.02)
   assert(g.magnet_time==0.0 and g.shield==held and g.pickup_feedback=="MAGNET FADED")
   assert(g.status_label.text==("MAGNET FADED · SHIELD READY" if held else "MAGNET FADED"))
+ g.chain=2;g.chain_time=0.01;g._process(0.02)
+ assert(g.chain==0 and g.magnet_time==0.0)
+ assert(g.status_label.text=="CHAIN EXPIRED · 1 TREAT SHORT")
  g.queue_free();await process_frame
  # W26 cycle 729: a big score stretches the count-up toward 2s.
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame

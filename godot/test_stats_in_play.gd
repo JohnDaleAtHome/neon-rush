@@ -212,7 +212,7 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 3)
-  assert(("Jump over the whirlpool." if buttons_enabled else "Swipe up to jump the whirlpool.") in g.message.text)
+  assert(("Whirlpool: JUMP or Space." if buttons_enabled else "Swipe up to jump the whirlpool.") in g.message.text)
   assert("lightning arches" not in g.message.text)
   g.start_level()
   g.guard = 0.0

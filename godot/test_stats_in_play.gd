@@ -463,9 +463,14 @@ func run():
   assert(g.history[0].outcome.begins_with("Three hits ended the chase."))
   assert(chase_hit[2] in g.message.text, "chase result names the input for the hazard that ended it")
  g.options.buttons = retry_original_buttons
- g.start_level()
- g.finish_run("The shadow caught up. Treats push it back.")
- assert("The shadow caught up." in g.message.text and "Out of hearts" not in g.message.text)
+ for chase_catch in [[1, "1 heart left"], [2, "2 hearts left"]]:
+  g.start_level()
+  g.hearts = chase_catch[0]
+  g.shadow_gap = 2.5
+  g._process(1.0 / 60.0)
+  assert(not g.running and g.hearts == chase_catch[0] and g.action.text == "RETRY CHASE")
+  assert(("Caught with %s. Treats push the shadow back." % chase_catch[1]) in g.message.text and "Out of hearts" not in g.message.text)
+  assert(g.history[0].outcome == "The shadow caught up. Treats push it back.")
  g.mode = "easy"
 
  # The deepest compact result leaves the stats button fully on screen.

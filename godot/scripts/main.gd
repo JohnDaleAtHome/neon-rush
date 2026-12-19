@@ -1375,7 +1375,7 @@ func hurt(side := 0.0):
   hurt_edge.visible = true
  if mode in ["easy", "normal", "hard", "daily"]:
   # W26 cycle 94: name the remedy for the hazard that ended the run.
-  var advice: String = {"beam": "Overhead arch: use SLIDE as it nears.", "low": "Low block: jump as it gets close.", "tall": "Tall block: use LEFT/RIGHT, don't jump.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks.")
+  var advice: String = {"beam": "Overhead arch: use SLIDE as it nears.", "low": "Low block: JUMP or Space as it nears.", "tall": "Tall block: use LEFT/RIGHT, don't jump.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks.")
   if last_hit_kind == "beam" and not options.buttons: advice = "Overhead arch: swipe down to slide."
   if last_hit_kind == "low" and not options.buttons: advice = "Low block: swipe up as it nears."
   if last_hit_kind == "tall" and not options.buttons: advice = "Tall block: swipe sideways, don't jump."
@@ -1431,7 +1431,7 @@ func hurt(side := 0.0):
    if level == 3 and last_hit_kind == "beam":
     level_advice = "Slide under the lightning gate." if options.buttons else "Swipe down under the lightning gate."
    if level == 4 and last_hit_kind == "low":
-    level_advice = "Low block: jump as it gets close." if options.buttons else "Low block: swipe up as it nears."
+    level_advice = "Low block: JUMP or Space as it nears." if options.buttons else "Low block: swipe up as it nears."
    if level == 4 and last_hit_kind == "beam":
     level_advice = "Overhead arch: use SLIDE as it nears." if options.buttons else "Overhead arch: swipe down to slide."
    if level == 4 and last_hit_kind == "tall":
@@ -1482,7 +1482,7 @@ func hurt(side := 0.0):
      retry_advice = hits_left + " " + retry_advice
    finish_run(retry_advice, "", reason)
   elif mode == "chase":
-   var chase_fix: String = {"beam": "Overhead arch: use SLIDE as it nears.", "low": "Low block: jump as it gets close.", "tall": "Tall block: use LEFT/RIGHT, don't jump.", "bridge": "Jump the collapsing bridge."}.get(last_hit_kind, "")
+   var chase_fix: String = {"beam": "Overhead arch: use SLIDE as it nears.", "low": "Low block: JUMP or Space as it nears.", "tall": "Tall block: use LEFT/RIGHT, don't jump.", "bridge": "Jump the collapsing bridge."}.get(last_hit_kind, "")
    if last_hit_kind == "low" and not options.buttons: chase_fix = "Low block: swipe up as it nears."
    if last_hit_kind == "beam" and not options.buttons: chase_fix = "Overhead arch: swipe down to slide."
    if last_hit_kind == "tall" and not options.buttons: chase_fix = "Tall block: swipe sideways, don't jump."

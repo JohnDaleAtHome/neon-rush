@@ -220,7 +220,7 @@ func run():
   g.last_hit_kind = "beam"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 3)
-  assert(("Slide under the lightning gate." if buttons_enabled else "Swipe down under the lightning gate.") in g.message.text)
+  assert(("Lightning gate: SLIDE or Down." if buttons_enabled else "Swipe down under the lightning gate.") in g.message.text)
   assert("whirlpool" not in g.message.text)
  g.options.buttons = buttons_before_branch
  g.level = 1
@@ -268,7 +268,7 @@ func run():
  g.hearts = 1
  g.last_hit_kind = "beam"
  g.hurt()
- assert("under the lightning gate." in g.message.text and "collapsing" not in g.message.text, "Storm Sea retry names its own hazards")
+ assert("lightning gate" in g.message.text.to_lower() and "collapsing" not in g.message.text, "Storm Sea retry names its own hazards")
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)
  var bridge_original_buttons: bool = g.options.buttons

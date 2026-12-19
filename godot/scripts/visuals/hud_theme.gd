@@ -51,7 +51,7 @@ const LEVEL_HINTS := [
 	"Gather six dew drops. Jump the bales.",
 	"Silver Moon: long hops over crater lips.",
 	"Cinnamon Moon:",
-	"Storm Moon: jump waves. Slide under lightning arches.",
+	"Storm Moon: jump waves.",
 	"Grab light to push the shadow back.\nHits bring it closer.",
 	"Three lights open the palace.",
 ]
@@ -64,6 +64,8 @@ static func story_hint(level: int, buttons: bool) -> String:
 	if level == 2:
 		var branches := "SLIDE under branches." if buttons else "swipe down for branches."
 		return LEVEL_HINTS[2] + " " + branches + "\nJump low blocks. Help the firefly."
+	if level == 3:
+		return LEVEL_HINTS[3] + ("\nLightning arches: use SLIDE." if buttons else "\nLightning arches: swipe down.")
 	return LEVEL_HINTS[level]
 
 

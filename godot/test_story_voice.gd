@@ -66,6 +66,15 @@ func run():
     assert(g.message.text == "Cinnamon Moon: " + branches + "\nJump low blocks. Help the firefly.", "Cinnamon Moon names the branch input and keeps the low-block and firefly tips")
    g.options.buttons = saved_buttons
    g.start_level()
+  if lvl==3:
+   var saved_buttons: bool = g.options.buttons
+   for buttons_enabled in [true, false]:
+    g.options.buttons = buttons_enabled
+    g.start_level()
+    var arch := "Lightning arches: use SLIDE." if buttons_enabled else "Lightning arches: swipe down."
+    assert(g.message.text == "Storm Moon: jump waves.\n" + arch, "Storm Moon separates wave jumps from the input for lightning arches")
+   g.options.buttons = saved_buttons
+   g.start_level()
   if lvl==4:
    assert(g.message.text=="Grab light to push the shadow back.\nHits bring it closer.","story chase explains how light and hits affect the shadow")
   g._process(1./60)

@@ -22,7 +22,7 @@ func run():
   if i == 1:
    var chain_on_pause: float = g.chain_time
    g.toggle_pause()
-   assert("Chain 2/3 (%.1fs)" % chain_on_pause in g.message.text)
+   assert("1 treat to magnet (%.1fs)" % chain_on_pause in g.message.text)
    g._process(2.0)
    assert(g.chain == 2 and g.chain_time == chain_on_pause and g.magnet_time == 0.0)
    g.toggle_pause()

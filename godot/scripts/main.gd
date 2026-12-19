@@ -832,6 +832,7 @@ func pause_magnet_status() -> String:
  return "Magnet %.1fs" % maxf(0.1, magnet_time)
 
 func pause_chain_status() -> String:
+ if chain == 2: return "1 treat to magnet (%.1fs)" % maxf(0.1, chain_time)
  return "Chain %d/3 (%.1fs)" % [chain, maxf(0.1, chain_time)]
 
 func pause_gold_goal() -> String:

@@ -80,12 +80,12 @@ func run():
  g.toggle_pause()
  g.magnet_time=0.0;g.chain=2;g.chain_time=2.25
  g.toggle_pause()
- assert(g.message.text.ends_with("Chain 2/3 (%.1fs)\nCollect treats to push it back." % g.chain_time))
+ assert(g.message.text.ends_with("1 treat to magnet (%.1fs)\nCollect treats to push it back." % g.chain_time))
  g._process(1.0)
  assert(g.chain==2 and g.chain_time==2.25 and is_equal_approx(g.shadow_gap,5.7))
  g.toggle_pause()
  g.chain=0;g.chain_time=0.0
  g.toggle_pause()
- assert(not "Chain" in g.message.text and g.message.text.ends_with("Collect treats to push it back."))
+ assert(not "1 treat to magnet" in g.message.text and g.message.text.ends_with("Collect treats to push it back."))
  print("PASS shadow motion, Chase HUD, and post-gold shadow meter respects magnet priority")
  quit()

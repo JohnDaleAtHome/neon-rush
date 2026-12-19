@@ -3413,6 +3413,8 @@ func guardian_shield_cue() -> String:
   if lane == boss_lane: return "%s - FIRE NOW" % opening
   return "%s - MOVE %s, FIRE" % [opening, ["LEFT", "TO CENTER", "RIGHT"][boss_lane]]
  if boss_hp == 1: return "FINAL HIT - ALIGN AND FIRE"
+ if mode == "story" and level == 5 and boss_clock > 0.0 and lane == boss_lane:
+  return "SHIELD OPEN - FIRE NOW"
  return "SHIELD OPEN - ALIGN AND FIRE"
 
 func guardian_max_hp() -> int:

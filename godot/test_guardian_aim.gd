@@ -16,7 +16,7 @@ func run():
  for t in range(80):g._process(1.0/60)
  assert(g.hearts==3)
  assert(g.last_open and g.guardian_aim_event=="none")
- assert("ALIGN AND FIRE" in g.progress_label.text)
+ assert(g.lane == g.boss_lane and g.progress_label.text == "SHIELD OPEN - FIRE NOW")
  g.start_level();assert(not g.guardian_aim.launched and g.guardian_aim.target_lane==-1)
  # Reduced motion keeps the lane paint, held steady instead of pulsing.
  g.options.motion_system=false;g.options.motion=true

@@ -31,6 +31,9 @@ func run():
  assert(g.last_open and g.hearts==3 and g.guardian_bolt_approaching())
  assert(g.approaching_guardian_bolt_lane()==1 and g.message.text=="BOLT IN CENTER - STAY CLEAR")
  assert(g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
+ g.lane=g.boss_lane;g.update_hud()
+ assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN - FIRE NOW")
+ g.lane=2
  g.guardian_feedback="HIT! Guardian 2 / 3";g.guardian_feedback_time=.9;g.boss_hits=2;g.boss_hp=1;g.update_hud()
  assert(g.status_label.text==g.guardian_feedback)
  assert(g.progress_label.text=="WAIT FOR OPENING - 1 HIT LEFT")
@@ -97,7 +100,7 @@ func run():
  g.toggle_pause()
  assert(g.message.text.ends_with("Shield open: you're lined up. Fire!"))
  g.toggle_pause();g.update_hud()
- assert(g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
+ assert(g.progress_label.text=="SHIELD OPEN - FIRE NOW")
  assert(g.fire_button.modulate.r < 1.0, "lined-up Story FIRE has the mint cue")
  g.boss_hp=1;g.update_hud()
  assert(g.progress_label.text=="FINAL HIT - FIRE NOW")

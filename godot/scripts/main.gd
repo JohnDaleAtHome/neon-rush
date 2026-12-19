@@ -3769,6 +3769,9 @@ func update_hud():
  if pickup_feedback == "SO CLOSE! CHAIN LOST": pickup_status = "CHAIN EXPIRED · 1 TREAT SHORT"
  if pickup_feedback == "SHIELD SAVED YOU": pickup_status = "HIT BLOCKED · SHIELD USED"
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_status if pickup_feedback_time > 0 else ("SHIELD + " + magnet_status) if shield and magnet_time > 0 else ("SHIELD + " + chain_status) if shield and chain > 0 else "SHIELD READY · BLOCKS 1 HIT" if shield else magnet_status if magnet_time > 0 else chain_status if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
+ # A completed Story objective must not keep showing a pre-crossing pickup cue.
+ if running and unlock and mode == "story" and not playable_sea_exit():
+  status_label.text = story_line if story_line_time > 0.0 else ""
  # W26 cycle 835: name the chain bonus when the animated pop is disabled.
  # Keep the power-up timer visible and leave transient feedback in charge.
  if chain_reward_time > 0 and not feel_allowed() and pickup_feedback_time <= 0 and (shield or magnet_time > 0 or chain > 0):

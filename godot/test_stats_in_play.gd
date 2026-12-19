@@ -103,7 +103,7 @@ func run():
  var comet_original_buttons: bool = g.options.buttons
  var comet_cases := [
   ["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."],
-  ["beam", true, "Overhead arch: slide under it."], ["beam", false, "Overhead arch: swipe down to slide."],
+  ["beam", true, "Overhead arch: use SLIDE as it nears."], ["beam", false, "Overhead arch: swipe down to slide."],
   ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]
  ]
  for comet_case in comet_cases:
@@ -382,7 +382,7 @@ func run():
  # The result remedy names the selected input without relying on hazard color.
  var hazard_original_buttons = g.options.buttons
  for hazard_mode in ["easy", "normal", "hard", "daily"]:
-  for hazard_case in [["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]]:
+  for hazard_case in [["beam", true, "Overhead arch: use SLIDE as it nears."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]]:
    g.mode = hazard_mode
    g.options.buttons = hazard_case[1]
    g.start_level()
@@ -452,7 +452,7 @@ func run():
 
  # A fatal hit states why Chase ended and is distinct from being caught.
  g.mode = "chase"
- for chase_hit in [["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."], ["bridge", true, "Jump the collapsing bridge."], ["bridge", false, "All lanes: swipe up over the gap."]]:
+ for chase_hit in [["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["beam", true, "Overhead arch: use SLIDE as it nears."], ["beam", false, "Overhead arch: swipe down to slide."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."], ["bridge", true, "Jump the collapsing bridge."], ["bridge", false, "All lanes: swipe up over the gap."]]:
   g.options.buttons = chase_hit[1]
   g.start_level()
   g.guard = 0.0

@@ -1263,8 +1263,9 @@ func start_level(play_start_cue: bool = true):
   var daily_open := "New route at local midnight. Goal: %dm." % DAILY_GOAL
   if last_clear == daily_date():
    daily_open = "Cleared today. Replay the same %dm route." % DAILY_GOAL
-  elif streak >= 2 and last_clear == date_days_ago(1):
-   daily_open = "Clear %dm to keep your %d-day streak." % [DAILY_GOAL, streak]
+  elif last_clear == date_days_ago(1):
+   if streak == 1: daily_open = "Clear %dm for a 2-day streak." % DAILY_GOAL
+   elif streak >= 2: daily_open = "Clear %dm to keep your %d-day streak." % [DAILY_GOAL, streak]
   message.text = daily_open + "\n" + NeonHudTheme.block_input_hint(options.buttons)
  elif mode != "story": message.text = NeonHudTheme.mode_hint(mode, options.buttons)
  banner_time = 7.0 if options.banners else 0.1
@@ -3557,8 +3558,9 @@ func update_hud():
    else:
     best_line = "Goal: reach %dm" % DAILY_GOAL
     var streak := int(stats.get("daily_streak", 0))
-    if streak >= 2 and last_clear == date_days_ago(1):
-     best_line = "%dm keeps %d-day streak" % [DAILY_GOAL, streak]
+    if last_clear == date_days_ago(1):
+     if streak == 1: best_line = "%dm for a 2-day streak" % DAILY_GOAL
+     elif streak >= 2: best_line = "%dm keeps %d-day streak" % [DAILY_GOAL, streak]
   # Keep Chase health alongside the score so the danger row is only about the shadow.
   var top_line := "%s  %s pts" % [display_mode(mode), format_result_number(int(score))]
   if mode == "chase":

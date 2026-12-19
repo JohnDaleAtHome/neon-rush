@@ -56,7 +56,7 @@ func run():
  assert(g.progress_label.text == "GOLD: 1M TO GO" and g.chain_bar.visible)
  g.distance = 250
  g._process(0.01)
- assert(g.run_goal and g.progress_label.text == "GOAL COMPLETE")
+ assert(g.run_goal and g.progress_label.text == "GOLD EARNED")
  assert(g.gold_unlocked and g.options.gold and g.message.text.begins_with("GOLD ACCENTS UNLOCKED"))
  # An earned cosmetic stays unlocked but off when the player has turned it off.
  g.options.gold = false

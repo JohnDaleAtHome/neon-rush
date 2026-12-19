@@ -490,7 +490,7 @@ func run():
   g.shadow_gap = 2.5
   g._process(1.0 / 60.0)
   assert(not g.running and g.hearts == chase_catch[0] and g.action.text == "RETRY CHASE")
-  assert(("Caught with %s. Treats push the shadow back." % chase_catch[1]) in g.message.text and "Out of hearts" not in g.message.text)
+  assert(("Shadow caught you: %s.\nTreats push it back; hits pull it closer." % chase_catch[1]) in g.message.text and "Out of hearts" not in g.message.text)
   assert(g.history[0].outcome == "The shadow caught up. Treats push it back.")
  g.mode = "easy"
 

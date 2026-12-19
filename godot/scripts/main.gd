@@ -3634,7 +3634,7 @@ func update_hud():
    var in_aim_lane: bool = lane == guardian_aim.target_lane
    var aim_cue := "BOLT AIM: %s - %s" % [["LEFT","CENTER","RIGHT"][guardian_aim.target_lane], guardian_bolt_dodge_hint(guardian_aim.target_lane)]
    message.text = aim_cue if in_aim_lane else "SHIELD CLOSED - WAIT"
-   progress_label.text = "SHIELD CLOSED" if in_aim_lane else aim_cue
+   progress_label.text = "SHIELD CLOSED · JUMP WHEN BOLT NEARS" if in_aim_lane else aim_cue
   elif eclipse_ring_event=="telegraph":
    message.text="RING COVERS ALL LANES"
    progress_label.text="WAIT FOR THE RING, THEN JUMP"

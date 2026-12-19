@@ -4,7 +4,7 @@ func run():
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
  g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.start_level();g.options.sound=false;g.stop_audio()
  g._process(1.0/60)
- assert(g.message.text=="BOLT AIM: CENTER - MOVE OR JUMP" and g.progress_label.text=="SHIELD CLOSED")
+ assert(g.message.text=="BOLT AIM: CENTER - MOVE OR JUMP" and g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
  g.toggle_pause()
  assert(g.message.text.ends_with("Bolt aims center: move or jump"))
  var aim_at_pause: float = g.boss_clock
@@ -50,7 +50,7 @@ func run():
   g.start_level();g.lane=edge;g._process(1.0/60)
   assert(g.guardian_aim_event=="warning" and g.guardian_aim.target_lane==edge)
   assert(g.message.text==("BOLT AIM: LEFT - RIGHT OR JUMP" if edge==0 else "BOLT AIM: RIGHT - LEFT OR JUMP"))
-  assert(g.progress_label.text=="SHIELD CLOSED")
+  assert(g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
   g.lane=1;g.update_hud()
   assert(g.progress_label.text==("BOLT AIM: LEFT - STAY CLEAR" if edge==0 else "BOLT AIM: RIGHT - STAY CLEAR"))
   for t in range(90):g._process(1.0/60)

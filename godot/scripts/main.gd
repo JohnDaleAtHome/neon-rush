@@ -844,7 +844,8 @@ func pause_gold_goal() -> String:
  return "Gold: %s to go" % " and ".join(remaining)
 
 func pause_story_piece_goal() -> String:
- return "Path to %s: %d%%" % [PIECES[level], mini(100, int(elapsed / [24, 25, 26, 27, 28][level] * 100))]
+ var remaining := maxi(1, ceili([24, 25, 26, 27, 28][level] - elapsed))
+ return "%ds to %s" % [remaining, PIECES[level]]
 
 func toggle_pause():
  if not running: return

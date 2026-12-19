@@ -20,7 +20,7 @@ func run():
  g._process(1)
  var before = g.stats.get("story",{}).get("runs",0)
  g.toggle_pause()
- assert(g.message.text.split("\n")[2] == "Path to Cinnamon Blossom: 0% · Time 1s", g.message.text)
+ assert(g.message.text.split("\n")[2] == "25s to Cinnamon Blossom · Time 1s", g.message.text)
  g._process(2)
  assert(g.elapsed == 1)
  assert(not g.progress_label.visible and not g.status_label.visible)
@@ -73,12 +73,17 @@ func run():
  g.shadow_gap = 4.2
  g.hearts = 1
  g.toggle_pause()
- assert(g.message.text.ends_with("Path to Eclipse Key: 50% · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\nCollect treats to push it back."), g.message.text)
+ assert(g.message.text.ends_with("14s to Eclipse Key · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\nCollect treats to push it back."), g.message.text)
  assert_pause_back(g)
  g._process(2)
  assert(g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2))
  g.on_action()
  assert(not g.paused and g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2) and g.hearts == 1)
+ g.elapsed = 27.9
+ g.toggle_pause()
+ assert("1s to Eclipse Key" in g.message.text)
+ assert_pause_back(g)
+ g.on_action()
  g.mode = "daily"
  g.stats.erase("daily_last_date")
  g.start_level()

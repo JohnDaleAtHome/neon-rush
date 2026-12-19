@@ -1452,7 +1452,7 @@ func hurt(side := 0.0):
     retry_advice = ("Crossing: %d mochi short. " % mochi_short if mochi_short > 0 else "All six mochi found. ") + retry_advice
    if last_hit_kind == "ring": retry_advice = "Eclipse ring: jump as it reaches you."
    elif mission_phase == 1:
-    if last_hit_kind == "beam": retry_advice = "Slide under the arch."
+    if last_hit_kind == "beam": retry_advice = "Slide under the arch." if options.buttons else "Swipe down under the arch."
     elif last_hit_kind == "low": retry_advice = "Jump the low block."
     retry_advice = "%ds left. %s" % [mission_wake_seconds(), retry_advice]
    if mission_phase == 2:

@@ -95,22 +95,24 @@ func run():
  g.hurt()
  assert("switch lanes for tall ones, slide under arches" in g.message.text and "comet strikes" not in g.message.text, "Shadow Comet fallback names the actual hazards")
  var comet_original_buttons: bool = g.options.buttons
- for buttons_enabled in [false, true]:
-  g.options.buttons = buttons_enabled
+ for comet_case in [["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["beam", true, "Overhead arch: slide under it."], ["beam", false, "Overhead arch: swipe down to slide."]]:
+  var kind: String = comet_case[0]
+  g.options.buttons = comet_case[1]
   g.start_level()
   g.hearts = 1
   g.guard = 0.0
   g.spawn_time = 999.0
   g.height = 0.0
   g.velocity = 0.0
-  var obstacle = g.box(Vector3(1.4, 0.8, 1.2), Vector3(g.player.position.x, 0.4, -0.05), g.hazard_color("low"))
-  g.decorate_hazard(obstacle, "low")
-  obstacle.set_meta("kind", "low")
+  g.slide_time = 0.0
+  var obstacle = g.box(Vector3(1.4, 0.4 if kind == "beam" else 0.8, 1.2), Vector3(g.player.position.x, 1.65 if kind == "beam" else 0.4, -0.05), g.hazard_color(kind))
+  g.decorate_hazard(obstacle, kind)
+  obstacle.set_meta("kind", kind)
   obstacle.set_meta("lane", g.lane)
   g.entities.append(obstacle)
   g._process(1.0 / 60.0)
-  assert(not g.running and g.hearts == 0 and g.last_hit_kind == "low", "a grounded runner hits the low block")
-  assert(("Low block: jump as it gets close." if buttons_enabled else "Low block: swipe up as it nears.") in g.message.text)
+  assert(not g.running and g.hearts == 0 and g.last_hit_kind == kind, "a grounded runner hits the %s" % kind)
+  assert(comet_case[2] in g.message.text)
   assert("4 of 5 bridge pieces safe." in g.message.text and g.pieces.size() == 4 and g.action.text == "RETRY CHECKPOINT")
  g.options.buttons = comet_original_buttons
  g.level = 0

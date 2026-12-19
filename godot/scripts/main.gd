@@ -1429,6 +1429,8 @@ func hurt(side := 0.0):
     level_advice = "Slide under the lightning gate." if options.buttons else "Swipe down under the lightning gate."
    if level == 4 and last_hit_kind == "low":
     level_advice = "Low block: jump as it gets close." if options.buttons else "Low block: swipe up as it nears."
+   if level == 4 and last_hit_kind == "beam":
+    level_advice = "Overhead arch: slide under it." if options.buttons else "Overhead arch: swipe down to slide."
    if last_hit_kind == "bridge": level_advice = "Bridge gap spans all lanes. Jump." if options.buttons else "Bridge gap spans all lanes. Swipe up."
    if last_hit_kind == "ring":
     level_advice = "Eclipse ring: all lanes.\nJump as it reaches you." if options.buttons else "Eclipse ring: all lanes.\nSwipe up as it nears."

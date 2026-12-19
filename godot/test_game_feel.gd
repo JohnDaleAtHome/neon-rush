@@ -385,6 +385,15 @@ func run():
  assert(g.status_label.position.y+chain_extent<g.chain_bar.position.y and g.chain_bar.get_rect().end.y<g.message.position.y,"the chain meter fits between status and objective")
  assert(is_equal_approx(g.chain_bar.position.x+90.0,g.status_label.position.x+g.status_label.size.x/2.0),"the timer track aligns with the centered status")
  g.queue_free();await process_frame
+ # Let the magnet expire with and without an independently held shield.
+ g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
+ g.mode="normal";g.options.sound=false;g.start_level();g.stop_audio()
+ g.spawn_time=999.0
+ for held in [true, false]:
+  g.shield=held;g.magnet_time=0.01;g._process(0.02)
+  assert(g.magnet_time==0.0 and g.shield==held and g.pickup_feedback=="MAGNET FADED")
+  assert(g.status_label.text==("MAGNET FADED · SHIELD READY" if held else "MAGNET FADED"))
+ g.queue_free();await process_frame
  # W26 cycle 729: a big score stretches the count-up toward 2s.
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame
  g.options.motion_system=false;g.options.motion=false;g.options.light=false

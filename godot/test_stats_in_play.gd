@@ -110,6 +110,18 @@ func run():
  g.last_hit_kind = "low"
  g.hurt()
  assert("Switch lanes for tall ones." in g.message.text and "dodge tall ones" not in g.message.text, "chapter 1 retry names its own hazards")
+ var dunes_original_buttons: bool = g.options.buttons
+ for buttons_enabled in [false, true]:
+  g.start_level()
+  g.options.buttons = buttons_enabled
+  g.guard = 0.0
+  g.hearts = 1
+  g.last_hit_kind = "tall"
+  g.hurt()
+  assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 1)
+  assert(("Switch lanes to dodge the serpent." if buttons_enabled else "Swipe sideways to dodge the serpent.") in g.message.text)
+  assert("Jump low blocks." not in g.message.text)
+ g.options.buttons = dunes_original_buttons
  g.level = 2
  g.pieces = g.PIECES.slice(0,2)
  g.start_level()

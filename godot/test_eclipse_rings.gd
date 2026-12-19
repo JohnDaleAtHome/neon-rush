@@ -128,7 +128,7 @@ func run():
    g._process(1.0/60);sweep(g)
    if not g.running: break
   assert(not g.running and g.last_hit_kind=="ring" and g.action.text=="RETRY CHECKPOINT")
-  var gesture_hint := "Jump as it reaches you." if buttons_enabled else "Swipe up as it nears."
+  var gesture_hint := "JUMP or Space as it nears." if buttons_enabled else "Swipe up as it nears."
   assert(g.pieces.size()==5 and g.message.text.ends_with("5 of 5 bridge pieces safe.\nEclipse ring: all lanes.\n" + gesture_hint))
  g.options.buttons=previous_buttons
  # An opened shield cancels a pending telegraph: no surprise ring.

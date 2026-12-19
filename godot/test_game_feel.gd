@@ -370,6 +370,7 @@ func run():
  g.guard=0.0;g.hearts=3;g.hurt()
  await process_frame
  assert(not g.shield and not shield_ring.visible,"the ring goes when the shield is spent")
+ assert(g.status_label.text == "HIT BLOCKED · SHIELD USED" and g.hearts == 3, "ordinary shield saves name what got spent without taking a heart")
  g.queue_free();await process_frame
  # W26 cycle 726: shield held + magnet running names both on the status
  # line - the time-critical magnet countdown was masked by SHIELD READY.

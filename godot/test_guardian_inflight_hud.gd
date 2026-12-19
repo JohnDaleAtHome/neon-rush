@@ -102,7 +102,7 @@ func run():
  assert(not g.running and g.hearts==0 and g.last_hit_kind=="bolt")
  assert(g.action.text=="RETRY CHECKPOINT" and g.pieces.size()==5)
  for t in range(30):g._process(1.0/60)
- assert("5 of 5 bridge pieces safe. Guardian bolt hit. Switch lanes when it locks on." in g.message.text.replace("\n", " "))
+ assert(g.message.text.ends_with("5 of 5 bridge pieces safe.\nBolt: switch lanes at lock-on.\nOr jump as it reaches you."))
  g.start_level();g.spawn_time=999.0
  var jumped := false
  for t in range(210):

@@ -1409,9 +1409,9 @@ func hurt(side := 0.0):
    var level_advice = {0: "Jump the bales. Switch lanes to dodge the bees.", 1: "Jump low blocks. Switch lanes for tall ones.", 2: "Slide under branches. Jump low blocks.", 3: "Jump the waves. Slide under lightning arches.", 4: "Jump low blocks, switch lanes for tall ones, slide under arches. Treats push the shadow back.", 5: "Dodge the guardian's bolts. Jump the shadow rings. Fire when the shield opens."}.get(level, "Jump low hazards, dodge tall ones, slide under arches.")
    if last_hit_kind == "bridge": level_advice = "Jump the collapsing bridge."
    if last_hit_kind == "ring": level_advice = "Eclipse ring: all lanes.\nJump as it reaches you."
-   elif last_hit_kind == "bolt": level_advice = "Guardian bolt hit. Switch lanes when it locks on."
+   elif last_hit_kind == "bolt": level_advice = "Bolt: switch lanes at lock-on.\nOr jump as it reaches you."
    var kept := "No bridge pieces to lose yet." if pieces.is_empty() else "%d of 5 bridge pieces safe." % pieces.size()
-   var retry_separator := "\n" if last_hit_kind == "ring" else " "
+   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt"] else " "
    show_beat("The silver bell rings", kept + retry_separator + level_advice, "RETRY CHECKPOINT")
    sound("bell")
   # W26 cycle 108: a chase ending on three hits read as a generic journey

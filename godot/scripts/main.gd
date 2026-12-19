@@ -1483,7 +1483,7 @@ func hurt(side := 0.0):
      retry_advice = hits_left + " " + retry_advice
    finish_run(retry_advice, "", reason)
   elif mode == "chase":
-   var chase_fix: String = {"beam": "Overhead arch: use SLIDE as it nears.", "low": "Low block: JUMP or Space as it nears.", "tall": "Tall block: use LEFT/RIGHT, don't jump.", "bridge": "All-lane gap: JUMP or Space."}.get(last_hit_kind, "")
+   var chase_fix: String = {"beam": "Arch: SLIDE or Down as it nears.", "low": "Low block: JUMP or Space as it nears.", "tall": "Tall block: use LEFT/RIGHT, don't jump.", "bridge": "All-lane gap: JUMP or Space."}.get(last_hit_kind, "")
    if last_hit_kind == "low" and not options.buttons: chase_fix = "Low block: swipe up as it nears."
    if last_hit_kind == "beam" and not options.buttons: chase_fix = "Overhead arch: swipe down to slide."
    if last_hit_kind == "tall" and not options.buttons: chase_fix = "Tall block: swipe sideways, don't jump."

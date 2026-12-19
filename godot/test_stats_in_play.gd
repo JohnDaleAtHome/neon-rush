@@ -373,19 +373,22 @@ func run():
    assert(("matched!" in g.message.text) == (near_case[0] > 0))
 
  # Mission result advice stays tied to the failed phase without changing its saved outcome.
- for retry in [[0, "low", "Crossing: 6 mochi short. Jump low blocks.", "gathering mochi", 0], [0, "low", "Crossing: 1 mochi short. Jump low blocks.", "gathering mochi", 5], [0, "low", "All six mochi found. Jump low blocks.", "gathering mochi", 6], [1, "beam", "7s left. Slide under the arch.", "crossing the frost moon", 11.2], [1, "low", "1s left. Jump the low block.", "crossing the frost moon", 17.75], [1, "", "18s left. Slide under arches; jump low blocks.", "crossing the frost moon", 0.0], [2, "low", "Guardian: 1 hit left. Jump the low block.", "facing the guardian", 1], [2, "", "Guardian: 4 hits left. Fire when the shield opens.", "facing the guardian", 4], [2, "ring", "Guardian: 2 hits left.\nAll lanes: jump as the ring nears.", "An eclipse ring ended the mission", 2], [2, "bolt", "2 hits left · Switch lanes at bolt lock-on.", "A bolt ended the mission", 2]]:
+ var retry_original_buttons: bool = g.options.buttons
+ for retry in [[0, "low", "Crossing: 6 mochi short. Jump low blocks.", "gathering mochi", 0], [0, "low", "Crossing: 1 mochi short. Jump low blocks.", "gathering mochi", 5], [0, "low", "All six mochi found. Jump low blocks.", "gathering mochi", 6], [1, "beam", "7s left. Slide under the arch.", "crossing the frost moon", 11.2], [1, "low", "1s left. Jump the low block.", "crossing the frost moon", 17.75], [1, "", "18s left. Slide under arches; jump low blocks.", "crossing the frost moon", 0.0], [2, "low", "Guardian: 1 hit left. Jump the low block.", "facing the guardian", 1], [2, "", "Guardian: 4 hits left. Fire when the shield opens.", "facing the guardian", 4], [2, "ring", "Guardian: 2 hits left.\nAll lanes: jump as the ring nears.", "An eclipse ring ended the mission", 2], [2, "bolt", "2 hits left · Switch lanes at bolt lock-on.", "A bolt ended the mission", 2], [2, "bolt", "1 hit left · Bolt: swipe sideways at lock-on.", "A bolt ended the mission", 1, false]]:
   g.mode = "mission"
+  g.options.buttons = retry[5] if retry.size() == 6 else true
   g.start_level()
   g.mission_phase = retry[0]
   if retry.size() == 5 and g.mission_phase == 0: g.mission_cores = retry[4]
   if retry.size() == 5 and g.mission_phase == 1: g.mission_time = retry[4]
-  if retry.size() == 5 and g.mission_phase == 2: g.boss_hp = retry[4]
+  if retry.size() >= 5 and g.mission_phase == 2: g.boss_hp = retry[4]
   g.last_hit_kind = retry[1]
   g.hearts = 1
   g.guard = 0.0
   g.hurt()
   assert(g.message.text.begins_with("MISSION FAILED") and retry[2] in g.message.text)
   assert(g.action.text == "RETRY MISSION" and retry[3] in g.history[0].outcome)
+ g.options.buttons = retry_original_buttons
  g.mode = "easy"
 
  # A fatal hit states why Chase ended and is distinct from being caught.

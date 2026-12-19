@@ -330,7 +330,7 @@ func run():
  # The result remedy names the selected input without relying on hazard color.
  var hazard_original_buttons = g.options.buttons
  for hazard_mode in ["easy", "normal", "hard", "daily"]:
-  for hazard_case in [["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."]]:
+  for hazard_case in [["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["tall", true, "Tall block: switch lanes, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]]:
    g.mode = hazard_mode
    g.options.buttons = hazard_case[1]
    g.start_level()

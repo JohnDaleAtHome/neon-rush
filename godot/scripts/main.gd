@@ -1375,6 +1375,7 @@ func hurt(side := 0.0):
   var advice: String = {"beam": "Overhead arch: stay low and slide.", "low": "Low block: jump as it gets close.", "tall": "Tall block: switch lanes, don't jump.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks.")
   if last_hit_kind == "beam" and not options.buttons: advice = "Overhead arch: swipe down to slide."
   if last_hit_kind == "low" and not options.buttons: advice = "Low block: swipe up as it nears."
+  if last_hit_kind == "tall" and not options.buttons: advice = "Tall block: swipe sideways, don't jump."
   finish_run(advice)
   sound("hurt", 0.82) # Match the deeper run-ending impact in other modes.
   return

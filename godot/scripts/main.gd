@@ -781,7 +781,7 @@ func pause_shadow_advice() -> String:
  return "\nCollect treats to push it back." if shadow_gap < 6.0 else ""
 
 func live_starlight_cue() -> String:
- if finale_stars == 0: return "BONUS: CATCH THE STARLIGHT"
+ if finale_stars == 0: return "BONUS: MOVE UNDER FALLING STARS"
  return "%d %s CAUGHT · +%s PTS" % [finale_stars, "STAR" if finale_stars == 1 else "STARS", format_result_number(starlight_points())]
 
 func pause_guardian_summary() -> String:

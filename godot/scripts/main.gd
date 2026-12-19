@@ -3700,6 +3700,9 @@ func update_hud():
     progress_label.text = "GOLD: %d %s TO GO" % [left, "TREAT" if left == 1 else "TREATS"]
    elif collected >= 10 and distance < 250.0:
     progress_label.text = "GOLD: %dM TO GO" % (250 - int(distance))
+   elif distance >= 225.0 and distance < 250.0 and collected >= 8:
+    var treats_left := 10 - int(collected)
+    progress_label.text = "GOLD: %dM + %d %s TO GO" % [250 - int(distance), treats_left, "TREAT" if treats_left == 1 else "TREATS"]
   if chase_shadow_meter: progress_label.text = "GOLD EARNED / SHADOW GAP"
  elif unlock: progress_label.text = ("TIDE PEARL FOUND - CROSSING %d%%" if playable_sea_exit() else "AUTO CROSSING · %d%%") % mini(100,int(unlock_time/5*100))
  else: progress_label.text = ""

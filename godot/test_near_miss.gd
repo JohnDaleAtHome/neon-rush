@@ -43,6 +43,17 @@ func run():
  g.distance = 249
  g.update_hud()
  assert("249 / 250m" in g.progress_label.text)
+ g.distance = 224.9
+ g.collected = 8
+ g.update_hud()
+ assert("224 / 250m" in g.progress_label.text, "the distant two-leg goal keeps its original tracker")
+ g.distance = 225.0
+ g.update_hud()
+ assert(g.progress_label.text == "GOLD: 25M + 2 TREATS TO GO" and g.chain_bar.visible)
+ g.distance = 249.9
+ g.collected = 9
+ g.update_hud()
+ assert(g.progress_label.text == "GOLD: 1M + 1 TREAT TO GO")
  g.distance = 272.0
  g.collected = 8
  g.update_hud()

@@ -52,7 +52,7 @@ const LEVEL_HINTS := [
 	"Silver Moon: long hops over crater lips.",
 	"Cinnamon Moon:",
 	"Storm Moon: jump waves.",
-	"Grab light to push the shadow back.\nHits bring it closer.",
+	"Treats push the shadow back.\nHits let it catch up.",
 	"Three lights open the palace.",
 ]
 

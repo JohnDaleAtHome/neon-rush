@@ -335,6 +335,12 @@ func run():
  await process_frame
  g.update_hud()
  assert(g.hud.text.contains("Best 1,234 - 312m"),"below the best the HUD keeps the stored record")
+ g.score=1209.0;g.update_hud()
+ assert(g.hud.text.contains("Best 1,234 - 312m"), "26 points needed is outside the near-record cue")
+ g.score=1210.0;g.update_hud()
+ assert(g.hud.text.contains("25 pts to beat best"))
+ g.score=1234.75;g.update_hud()
+ assert(g.hud.text.contains("1 pt to beat best"), "a fractional tie still needs one displayed point")
  g.score=4129.0;g.distance=839.0;g.update_hud()
  assert(g.hud.text.contains("NEW BEST: 4,129 - 839m"),"past the best the HUD names the live record")
  g.distance=300.0;g.update_hud()

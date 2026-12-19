@@ -6,7 +6,7 @@ func run():
  g._process(1.0/60)
  assert(g.message.text=="BOLT AIM: CENTER - MOVE OR JUMP" and g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
  g.toggle_pause()
- assert(g.message.text.ends_with("Bolt aims center: move or jump"))
+ assert(g.message.text.ends_with("Bolt aims center: move or jump as it nears"))
  var aim_at_pause: float = g.boss_clock
  g._process(0.5)
  assert(g.boss_clock == aim_at_pause and g.guardian_aim_event == "warning")
@@ -20,6 +20,12 @@ func run():
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD CLOSED - WAIT")
  g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - MOVE OR JUMP")
  assert(g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
+ var release_at_pause: float = g.boss_clock
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Bolt in center: move or jump as it nears"))
+ g._process(0.5)
+ assert(g.boss_clock == release_at_pause and g.guardian_aim_event == "released")
+ g.toggle_pause()
  g.lane=2
  for t in range(54):g._process(1.0/60)
  assert(g.last_open and g.hearts==3 and g.guardian_bolt_approaching())

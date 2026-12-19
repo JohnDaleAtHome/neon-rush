@@ -393,17 +393,16 @@ func run():
 
  # A fatal hit states why Chase ended and is distinct from being caught.
  g.mode = "chase"
- for buttons in [true, false]:
-  g.options.buttons = buttons
+ for chase_hit in [["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."]]:
+  g.options.buttons = chase_hit[1]
   g.start_level()
   g.guard = 0.0
   g.hearts = 1
-  g.last_hit_kind = "low"
+  g.last_hit_kind = chase_hit[0]
   g.hurt()
-  var chase_low_hint := "Low block: jump as it gets close." if buttons else "Low block: swipe up as it nears."
   assert("Out of hearts. Hits draw the shadow closer." in g.message.text and g.action.text == "RETRY CHASE")
   assert(g.history[0].outcome.begins_with("Three hits ended the chase."))
-  assert(chase_low_hint in g.message.text, "chase result names the input for the hazard that ended it")
+  assert(chase_hit[2] in g.message.text, "chase result names the input for the hazard that ended it")
  g.options.buttons = retry_original_buttons
  g.start_level()
  g.finish_run("The shadow caught up. Treats push it back.")

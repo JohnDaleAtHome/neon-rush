@@ -49,7 +49,14 @@ func run():
    g.options.buttons = saved_buttons
    g.start_level()
   if lvl==1:
-   assert("Switch lanes around tall blocks." in g.message.text,"Silver Moon teaches lane changes for tall blocks")
+   var saved_buttons: bool = g.options.buttons
+   for buttons_enabled in [true, false]:
+    g.options.buttons = buttons_enabled
+    g.start_level()
+    var tall := "Tall blocks: use LEFT/RIGHT." if buttons_enabled else "Tall blocks: swipe sideways."
+    assert(g.message.text == "Silver Moon: long hops over crater lips.\n" + tall, "Silver Moon names the active tall-block input")
+   g.options.buttons = saved_buttons
+   g.start_level()
   if lvl==2:
    assert("Jump low blocks." in g.message.text,"Cinnamon Moon teaches low-block jumps")
   if lvl==4:

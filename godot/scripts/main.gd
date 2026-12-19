@@ -1435,9 +1435,11 @@ func hurt(side := 0.0):
     elif last_hit_kind == "low": retry_advice = "Jump the low block."
     retry_advice = "%ds left. %s" % [mission_wake_seconds(), retry_advice]
    if mission_phase == 2:
-    if last_hit_kind == "ring": retry_advice = "Jump as the ring nears."
-    elif last_hit_kind == "low": retry_advice = "Jump the low block."
-    retry_advice = "Guardian: %d %s left. %s" % [boss_hp, "hit" if boss_hp == 1 else "hits", retry_advice]
+    var hits_left := "Guardian: %d %s left." % [boss_hp, "hit" if boss_hp == 1 else "hits"]
+    if last_hit_kind == "ring": retry_advice = hits_left + "\nAll lanes: jump as the ring nears."
+    else:
+     if last_hit_kind == "low": retry_advice = "Jump the low block."
+     retry_advice = hits_left + " " + retry_advice
    finish_run(retry_advice, "", reason)
   elif mode == "chase":
    var chase_fix: String = {"beam": "Overhead arch: stay low and slide.", "low": "Low block: jump as it gets close.", "tall": "Tall block: switch lanes, don't jump.", "bridge": "Jump the collapsing bridge."}.get(last_hit_kind, "")

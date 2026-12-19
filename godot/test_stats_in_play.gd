@@ -147,7 +147,8 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.is_empty())
-  assert(("Hay bale: jump as it nears." if buttons_enabled else "Hay bale: swipe up to jump.") in g.message.text)
+  assert(("Hay bale: JUMP or Space." if buttons_enabled else "Hay bale: swipe up to jump.") in g.message.text)
+  if buttons_enabled: assert("No bridge pieces to lose yet.\nHay bale: JUMP or Space." in g.message.text)
   assert("Bee swarm" not in g.message.text)
   g.start_level()
   g.guard = 0.0

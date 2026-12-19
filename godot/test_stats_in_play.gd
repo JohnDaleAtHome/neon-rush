@@ -142,6 +142,14 @@ func run():
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 3)
   assert(("Jump over the whirlpool." if buttons_enabled else "Swipe up to jump the whirlpool.") in g.message.text)
   assert("lightning arches" not in g.message.text)
+  g.start_level()
+  g.guard = 0.0
+  g.hearts = 1
+  g.last_hit_kind = "beam"
+  g.hurt()
+  assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 3)
+  assert(("Slide under the lightning gate." if buttons_enabled else "Swipe down under the lightning gate.") in g.message.text)
+  assert("whirlpool" not in g.message.text)
  g.options.buttons = buttons_before_branch
  g.level = 1
  g.pieces = g.PIECES.slice(0,1)
@@ -188,7 +196,7 @@ func run():
  g.hearts = 1
  g.last_hit_kind = "beam"
  g.hurt()
- assert("Slide under lightning arches." in g.message.text and "collapsing" not in g.message.text, "Storm Sea retry names its own hazards")
+ assert("under the lightning gate." in g.message.text and "collapsing" not in g.message.text, "Storm Sea retry names its own hazards")
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)
  g.start_level()

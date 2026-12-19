@@ -33,13 +33,15 @@ func run():
  g.dew=3;g.update_hud()
  assert(is_equal_approx(g.chain_bar.size.x,90.0),"the meadow meter still counts dew before crossing")
  g.dew=6;g.begin_unlock();g.update_unlock(2.5)
- assert(g.progress_label.text=="BRIDGE CROSSING 50%" and is_equal_approx(g.chain_bar.size.x,90.0),"the meadow bar and crossing percentage agree")
+ assert(g.progress_label.text=="AUTO CROSSING · 50%" and is_equal_approx(g.chain_bar.size.x,90.0),"the meadow bar and crossing percentage agree")
  assert(g.gate.get_node_or_null('BlossomGate')==null,'no blossom gate outside the grove')
  assert("launch pad sends Mochi" in g.message.text,"the automatic hop is described rather than framed as a control")
  # L3: the tide pearl calms the storm - crossing slows and storm hazards calm.
  g.level=3;g.pieces=['a','a','a'];g.start_level();g.begin_unlock()
  assert(g.speed==7,'calm crossing speed')
  assert(g.playable_sea_exit(),'playable sea exit kept')
+ g.update_hud()
+ assert(g.progress_label.text.begins_with("TIDE PEARL FOUND - CROSSING") and not g.progress_label.text.begins_with("AUTO"), "the playable crossing never implies it takes over movement")
  assert(g.controls.visible,'the playable Sea exit keeps movement buttons')
  var calmed=0
  for hazard in g.entities:

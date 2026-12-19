@@ -3698,7 +3698,7 @@ func update_hud():
    elif collected >= 10 and distance < 250.0:
     progress_label.text = "GOLD: %dM TO GO" % (250 - int(distance))
   if chase_shadow_meter: progress_label.text = "GOLD EARNED / SHADOW GAP"
- elif unlock: progress_label.text = ("TIDE PEARL FOUND - CROSSING %d%%" if playable_sea_exit() else "BRIDGE CROSSING %d%%") % mini(100,int(unlock_time/5*100))
+ elif unlock: progress_label.text = ("TIDE PEARL FOUND - CROSSING %d%%" if playable_sea_exit() else "AUTO CROSSING · %d%%") % mini(100,int(unlock_time/5*100))
  else: progress_label.text = ""
  if ((mode=="story" and level==5) or finale) and running and not paused:
   if finale:

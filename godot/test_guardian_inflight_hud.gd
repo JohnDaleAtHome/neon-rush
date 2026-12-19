@@ -84,6 +84,7 @@ func run():
  for t in range(40):g._process(1.0/60)
  assert(g.last_open and not g.guardian_bolt_approaching() and g.hearts==3)
  assert(g.message.text=="" and g.progress_label.text=="SHIELD OPEN - MOVE LEFT, FIRE")
+ assert(g.fire_button.modulate == Color.WHITE and not g.fire_button.disabled, "off-lane Story FIRE stays available without the mint cue")
  g.boss_lane=2;g.update_hud()
  assert(g.progress_label.text=="SHIELD OPEN - MOVE RIGHT, FIRE")
  g.lane=2;g.boss_lane=1;g.update_hud()
@@ -97,6 +98,7 @@ func run():
  assert(g.message.text.ends_with("Shield open: you're lined up. Fire!"))
  g.toggle_pause();g.update_hud()
  assert(g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
+ assert(g.fire_button.modulate.r < 1.0, "lined-up Story FIRE has the mint cue")
  g.boss_hits=2
  g.toggle_pause()
  assert(g.message.text.ends_with("Two hits per opening. Wait for the next."))

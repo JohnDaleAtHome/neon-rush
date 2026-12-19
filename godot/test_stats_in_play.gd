@@ -104,16 +104,18 @@ func run():
  assert("dodge the bees" in g.message.text and "dodge tall ones" not in g.message.text, "chapter 0 retry names its own hazards")
  g.level = 1
  g.pieces = g.PIECES.slice(0,1)
- g.start_level()
- g.guard = 0.0
- g.hearts = 1
- g.last_hit_kind = "low"
- g.hurt()
- assert("Switch lanes for tall ones." in g.message.text and "dodge tall ones" not in g.message.text, "chapter 1 retry names its own hazards")
  var dunes_original_buttons: bool = g.options.buttons
  for buttons_enabled in [false, true]:
-  g.start_level()
   g.options.buttons = buttons_enabled
+  g.start_level()
+  g.guard = 0.0
+  g.hearts = 1
+  g.last_hit_kind = "low"
+  g.hurt()
+  assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 1)
+  assert(("Jump over the crater." if buttons_enabled else "Swipe up to jump the crater.") in g.message.text)
+  assert("Switch lanes" not in g.message.text)
+  g.start_level()
   g.guard = 0.0
   g.hearts = 1
   g.last_hit_kind = "tall"

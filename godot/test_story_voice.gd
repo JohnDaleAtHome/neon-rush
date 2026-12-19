@@ -117,6 +117,11 @@ func run():
  assert(g.chain_bar.position.y>=g.progress_label.position.y+progress_h,'story meter sits below its progress text')
  assert(is_equal_approx(g.chain_bar.position.x+90.0,g.progress_label.position.x+g.progress_label.size.x/2.0),'the full meter track is centered under the progress text')
  assert(g.story_back.get_rect().end.y>=g.chain_bar.get_rect().end.y+4.0,'objective backing covers the meter')
+ # Keep the full target until the final two dew drops, then name the shortfall.
+ g.mode='story';g.level=0;g.pieces=[];g.start_level()
+ for target in [[3, 'DEW 3 / 6 TO LIGHT THE LAUNCH PAD'], [4, '2 MORE DEW DROPS FOR THE LAUNCH PAD'], [5, '1 MORE DEW DROP FOR THE LAUNCH PAD']]:
+  g.dew=target[0];g.update_hud()
+  assert(g.progress_label.text==target[1] and g.chain_bar.visible)
  # Timed chapters name their halfway point once.
  g.options.light=true;g.mode='story';g.level=1;g.pieces=g.PIECES.slice(0,1);g.start_level()
  g.elapsed=12.4;g._process(1./60)

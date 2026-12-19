@@ -3656,6 +3656,8 @@ func update_hud():
  if mode == "story" and running and not unlock:
   if level == 0:
    progress_label.text = "DEW %d / 6 TO LIGHT THE LAUNCH PAD" % mini(dew, 6)
+   if dew == 4 or dew == 5:
+    progress_label.text = "%d MORE DEW %s FOR THE LAUNCH PAD" % [6 - dew, "DROP" if dew == 5 else "DROPS"]
   elif level < 5:
    var chapter_time: float = [24.0, 25.0, 26.0, 27.0, 28.0][level]
    var chapter_left := ceili(chapter_time - elapsed)

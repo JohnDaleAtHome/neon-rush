@@ -260,7 +260,7 @@ func run():
  g.hearts = 1
  g.last_hit_kind = "low"
  g.hurt()
- assert("Fire when the shield opens." in g.message.text, "Palace retry reminds players how to damage the guardian")
+ assert("Dodge bolts. Jump rings. Tap FIRE or press F when the shield opens." in g.message.text, "Palace retry keeps the hazard reminders and names both firing inputs")
  g.level = 3
  g.pieces = g.PIECES.slice(0,3)
  g.start_level()

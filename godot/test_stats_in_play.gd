@@ -81,6 +81,15 @@ func run():
  g.mode = "daily"
  g.start_level()
  g.running = true
+ g.distance = float(g.DAILY_GOAL) - 25.1
+ g.update_hud()
+ assert(g.progress_label.text.ends_with("274 / 300m"), "ordinary Daily progress retains both distances")
+ g.distance = float(g.DAILY_GOAL) - 25.0
+ g.update_hud()
+ assert(g.progress_label.text.ends_with("25m TO CLEAR") and g.chain_bar.visible)
+ g.distance = float(g.DAILY_GOAL) - 0.1
+ g.update_hud()
+ assert(g.progress_label.text.ends_with("1m TO CLEAR"), "no premature zero just before the finish")
  g.distance = float(g.DAILY_GOAL) / 2.0 - 1.0
  g._process(0.016)
  assert(g.pickup_feedback != "HALFWAY TO 300m", "no halfway notice before the midpoint")

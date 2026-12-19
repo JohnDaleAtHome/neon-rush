@@ -3670,6 +3670,9 @@ func update_hud():
   progress_label.text = live_starlight_cue() if finale else "ALL LANES - WAIT, THEN JUMP" if eclipse_ring_event=="telegraph" else ("ALL LANES: JUMP/SPACE AS IT NEARS" if options.buttons else "ALL LANES: SWIPE UP AS IT NEARS") if eclipse_ring_event=="incoming" else guardian_shield_cue()
  elif running and mode == "daily":
   progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
+  var daily_left := DAILY_GOAL - int(distance)
+  if daily_left > 0 and daily_left <= 25:
+   progress_label.text = "DAILY %s · %dm TO CLEAR" % [daily_date().substr(5,5), daily_left]
  elif running and mode in ["easy","normal","hard","chase"]:
   progress_label.text = "GOLD EARNED" if run_goal else "EARN GOLD: %d / 250m + %d / 10 TREATS" % [mini(250,int(distance)),mini(10,collected)]
   if not run_goal:

@@ -59,13 +59,14 @@ func run():
  g.level = 0
  g.pieces = []
  g.start_level()
- g.dew = 4
- g.toggle_pause()
- assert("Launch pad: 4 / 6 dew · Time 0s" in g.message.text)
- assert("Hearts %d  /  Bridge 0 of 5" % g.hearts in g.message.text)
- assert_pause_back(g)
- g.on_action()
- assert(not g.paused and g.dew == 4)
+ for dew_case in [[3, "Launch pad: 3 / 6 dew"], [4, "Launch pad: 2 dew drops left"], [5, "Launch pad: 1 dew drop left"]]:
+  g.dew = dew_case[0]
+  g.toggle_pause()
+  assert((dew_case[1] + " · Time 0s") in g.message.text)
+  assert("Hearts %d  /  Bridge 0 of 5" % g.hearts in g.message.text)
+  assert_pause_back(g)
+  g.on_action()
+  assert(not g.paused and g.dew == dew_case[0])
  g.level = 4
  g.pieces = g.PIECES.slice(0, 4)
  g.start_level()

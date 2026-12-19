@@ -891,6 +891,8 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
   elif mode == "story":
    var goal: String = "Launch pad: %d / 6 dew" % mini(dew, 6) if level == 0 else pause_story_piece_goal()
+   if level == 0 and (dew == 4 or dew == 5):
+    goal = "Launch pad: %d dew %s left" % [6 - dew, "drop" if dew == 5 else "drops"]
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s pts" % format_result_number(int(score)) if level > 0 else ""]
   elif mode == "mission":
    if mission_phase == 1:

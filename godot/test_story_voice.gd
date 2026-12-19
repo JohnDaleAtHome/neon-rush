@@ -55,7 +55,8 @@ func run():
     g.options.buttons = buttons_enabled
     g.start_level()
     var tall := "Tall blocks: use LEFT/RIGHT." if buttons_enabled else "Tall blocks: swipe sideways."
-    assert(g.message.text == "Silver Moon: long hops over crater lips.\n" + tall, "Silver Moon names the active tall-block input")
+    var crater := "Craters: JUMP or Space." if buttons_enabled else "Craters: swipe up."
+    assert(g.message.text == crater + "\n" + tall, "Silver Moon names both active hazard controls")
    g.options.buttons = saved_buttons
    g.start_level()
   if lvl==2:

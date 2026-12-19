@@ -346,11 +346,17 @@ func run():
  assert(int(g.stats.daily.best) == replay_best and "New Daily best" not in g.message.text)
  assert("Low block: jump as it gets close." in g.message.text and g.action.text == "REPLAY DAILY")
 
- # Classic modes teach the same tall-block response as Daily.
+ # Classic modes name the tall-block input in either control layout.
+ var classic_buttons: bool = g.options.buttons
  for classic_mode in ["easy", "normal", "hard"]:
   g.mode = classic_mode
+  for buttons_enabled in [true, false]:
+   g.options.buttons = buttons_enabled
+   g.start_level()
+   var dodge := "use LEFT/RIGHT" if buttons_enabled else "swipe sideways"
+   assert(g.message.text == "Low blocks: jump. Tall: %s.\nThree quick treats trigger a magnet." % dodge)
+  g.options.buttons = classic_buttons
   g.start_level()
-  assert("Switch lanes for tall ones." in g.message.text and "Three quick treats trigger a magnet." in g.message.text)
   g.guard = 0.0
   g.last_hit_kind = "tall"
   g.hurt()

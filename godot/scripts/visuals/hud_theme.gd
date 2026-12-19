@@ -64,7 +64,9 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 			return "Grab treats to push the shadow back.\n" + ("Arch: SLIDE or Down key." if buttons else "Arch: swipe down or Down key.")
 		"mission":
 			return "Six mochi open the Frost Crossing.\n" + ("Low blocks: JUMP or Space." if buttons else "Low blocks: swipe up or Space.")
-		_: return "Jump low blocks. Switch lanes for tall ones.\nThree quick treats trigger a magnet."
+		_:
+			var dodge := "use LEFT/RIGHT" if buttons else "swipe sideways"
+			return "Low blocks: jump. Tall: %s.\nThree quick treats trigger a magnet." % dodge
 
 
 static func apply(root: Control, roles: Dictionary = {}) -> void:

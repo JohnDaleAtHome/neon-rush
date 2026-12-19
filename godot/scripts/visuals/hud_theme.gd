@@ -74,7 +74,7 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 		# W26 cycle 166: the chase banner never named the shadow - the mode's
 		# defining threat read as an unexplained HUD number to new players.
 		"chase":
-			return "Grab treats to push the shadow back.\n" + ("Arch: SLIDE or Down key." if buttons else "Arch: swipe down or Down key.")
+			return "Shadow: treats repel it, hits draw it in.\n" + ("Arch: SLIDE or Down key." if buttons else "Arch: swipe down or Down key.")
 		"mission":
 			return "Six mochi open the Frost Crossing.\n" + ("Low blocks: JUMP or Space." if buttons else "Low blocks: swipe up or Space.")
 		_:

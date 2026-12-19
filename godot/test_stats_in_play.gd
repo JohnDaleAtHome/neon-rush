@@ -44,7 +44,7 @@ func run():
   g.options.buttons = buttons_enabled
   g.start_level()
   var arch_hint := "Arch: SLIDE or Down key." if buttons_enabled else "Arch: swipe down or Down key."
-  assert(g.message.text == "Grab treats to push the shadow back.\n" + arch_hint)
+  assert(g.message.text == "Shadow: treats repel it, hits draw it in.\n" + arch_hint)
  g.options.buttons = opening_buttons
  g.start_level()
  g.running = true

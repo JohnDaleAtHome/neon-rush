@@ -75,7 +75,8 @@ func run():
     g.options.buttons = buttons_enabled
     g.start_level()
     var arch := "Lightning arches: use SLIDE." if buttons_enabled else "Lightning arches: swipe down."
-    assert(g.message.text == "Storm Moon: jump waves.\n" + arch, "Storm Moon separates wave jumps from the input for lightning arches")
+    var whirlpool := "Whirlpools: JUMP or Space." if buttons_enabled else "Whirlpools: swipe up."
+    assert(g.message.text == whirlpool + "\n" + arch, "Storm Moon names active controls for whirlpools and lightning arches")
    g.options.buttons = saved_buttons
    g.start_level()
   if lvl==4:

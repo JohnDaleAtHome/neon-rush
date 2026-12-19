@@ -66,7 +66,7 @@ static func story_hint(level: int, buttons: bool) -> String:
 		var ice := "Ice: JUMP/Space." if buttons else "Ice: swipe up."
 		return LEVEL_HINTS[2] + " " + branches + "\n" + ice + " Help the firefly."
 	if level == 3:
-		return LEVEL_HINTS[3] + ("\nLightning arches: use SLIDE." if buttons else "\nLightning arches: swipe down.")
+		return "Whirlpools: " + ("JUMP or Space.\nLightning arches: use SLIDE." if buttons else "swipe up.\nLightning arches: swipe down.")
 	return LEVEL_HINTS[level]
 
 

@@ -104,7 +104,7 @@ func run():
  var comet_cases := [
   ["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up as it nears."],
   ["beam", true, "4 of 5 bridge pieces safe.\nArch: SLIDE or Down as it nears."], ["beam", false, "Overhead arch: swipe down to slide."],
-  ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]
+  ["tall", true, "4 of 5 bridge pieces safe.\nTall block: LEFT/RIGHT, not JUMP."], ["tall", false, "Tall block: swipe sideways, don't jump."]
  ]
  for comet_case in comet_cases:
   var kind: String = comet_case[0]

@@ -172,7 +172,12 @@ func run():
   if not g.running: break
   if g.eclipse_ring_event == "incoming":
    saw_mission_launch = true
-   assert(g.progress_label.text == "ALL LANES - JUMP WHEN IT REACHES YOU", "the Mission ring keeps coverage and jump timing after launch")
+   assert(g.progress_label.text == "ALL LANES: SWIPE UP AS IT NEARS", "the Mission ring names the gesture without losing coverage or timing")
+   g.options.buttons = true
+   g.update_hud()
+   assert(g.progress_label.text == "ALL LANES: JUMP/SPACE AS IT NEARS", "button mode names the touch and keyboard inputs")
+   g.options.buttons = false
+   g.update_hud()
  assert(saw_mission_launch)
  assert(not g.running and g.hearts==0 and g.last_hit_kind=="ring" and g.action.text=="RETRY MISSION")
  assert("Guardian: 4 hits left.\nAll lanes: swipe up as the ring nears." in g.message.text)

@@ -3536,6 +3536,9 @@ func update_hud():
    if last_clear == daily_date():
     if running and best_pts > 0 and int(score) > best_pts:
      best_line = "Cleared · Best beaten"
+    elif running and best_pts > 0 and best_pts - int(score) < 25:
+     var points_left: int = best_pts - int(score) + 1
+     best_line = "Cleared · %d %s to beat best" % [points_left, "pt" if points_left == 1 else "pts"]
     else:
      best_line = "Cleared" + (" · Best %s pts" % format_result_number(best_pts) if best_pts > 0 else "")
    else:

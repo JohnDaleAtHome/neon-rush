@@ -72,9 +72,15 @@ func run():
  g.stats.erase("daily_streak")
  g.stats["daily_last_date"] = g.daily_date()
  g.running = true
+ g.score = 75
+ g.update_hud()
+ assert(g.hud.text.contains("Cleared · Best 100 pts"), "the replay HUD shows the stored best outside the near-record window")
+ g.score = 76
+ g.update_hud()
+ assert(g.hud.text.contains("Cleared · 25 pts to beat best"))
  g.score = 100.75
  g.update_hud()
- assert(g.hud.text.contains("Cleared · Best 100 pts"), "the replay HUD keeps today's clear and shows the score target through a displayed tie")
+ assert(g.hud.text.contains("Cleared · 1 pt to beat best"), "the replay keeps today's clear and counts a displayed tie as one point short")
  g.score = 101
  g.update_hud()
  assert(g.hud.text.contains("Cleared · Best beaten") and int(g.stats.daily.best) == 100, "the replay names a live best without changing the saved record")

@@ -2597,7 +2597,7 @@ func _process(dt):
   if shadow_gap <= 2.5:
    if mode == "story":
     record_story_attempt("shadow checkpoint retry")
-    show_beat("The silver bell rings", "The shadow caught up. Collect treats to push it back.\n" + checkpoint_pieces_text(), "RETRY CHECKPOINT")
+    show_beat("The silver bell rings", "The shadow caught up.\nTreats push it back; hits pull it closer.\n" + checkpoint_pieces_text(), "RETRY CHECKPOINT")
     sound("bell")
    else:
     # W26 cycle 201: the story shadow-catch rings the bell; the chase-mode

@@ -132,7 +132,7 @@ func run():
  g.shadow_gap = 2.5
  g._process(1.0 / 60.0)
  assert(not g.running and g.hearts == 2, "the shadow can catch up before the runner loses their last heart")
- assert("The shadow caught up. Collect treats to push it back.\n4 of 5 bridge pieces safe." in g.message.text)
+ assert("The shadow caught up.\nTreats push it back; hits pull it closer.\n4 of 5 bridge pieces safe." in g.message.text)
  assert(g.pieces.size() == 4 and g.action.text == "RETRY CHECKPOINT")
  g.on_action()
  assert(g.running and g.pieces.size() == 4 and g.level == 4 and g.shadow_gap > 2.5)

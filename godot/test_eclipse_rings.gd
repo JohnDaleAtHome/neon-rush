@@ -119,13 +119,18 @@ func run():
  assert(not g.shield and g.hearts==3 and g.last_hit_kind=="ring")
  assert(g.status_label.text=="RING BLOCKED - SHIELD USED")
  # A fatal Story ring hit gives checkpoint-specific advice without losing pieces.
- fresh(g)
- g.hearts=1;g.shield=false;g.guard=0.0
- for t in range(300):
-  g._process(1.0/60);sweep(g)
-  if not g.running: break
- assert(not g.running and g.last_hit_kind=="ring" and g.action.text=="RETRY CHECKPOINT")
- assert(g.pieces.size()==5 and g.message.text.ends_with("5 of 5 bridge pieces safe.\nEclipse ring: all lanes.\nJump as it reaches you."))
+ var previous_buttons: bool = g.options.buttons
+ for buttons_enabled in [false, true]:
+  g.options.buttons=buttons_enabled
+  fresh(g)
+  g.hearts=1;g.shield=false;g.guard=0.0
+  for t in range(300):
+   g._process(1.0/60);sweep(g)
+   if not g.running: break
+  assert(not g.running and g.last_hit_kind=="ring" and g.action.text=="RETRY CHECKPOINT")
+  var gesture_hint := "Jump as it reaches you." if buttons_enabled else "Swipe up as it nears."
+  assert(g.pieces.size()==5 and g.message.text.ends_with("5 of 5 bridge pieces safe.\nEclipse ring: all lanes.\n" + gesture_hint))
+ g.options.buttons=previous_buttons
  # An opened shield cancels a pending telegraph: no surprise ring.
  fresh(g)
  g.options.motion_system=false;g.options.motion=true

@@ -156,7 +156,7 @@ func run():
  assert(g.eclipse_ring_event=="telegraph")
  assert(g.ring_ghost!=null and is_instance_valid(g.ring_ghost))
  g.update_hud()
- assert(g.progress_label.text=="ALL LANES - JUMP AS IT NEARS")
+ assert(g.progress_label.text=="ALL LANES - WAIT, THEN JUMP")
  assert(g.status_label.text=="ECLIPSE RING CHARGING")
  # A ring that takes the last heart gets its own actionable Mission retry tip.
  g.hearts=1;g.shield=false;g.guard=0.0

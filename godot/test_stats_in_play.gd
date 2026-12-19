@@ -294,12 +294,12 @@ func run():
  g.options.buttons = true
  g.stats["daily_last_date"] = g.daily_date()
  g.start_level()
- assert(g.message.text == "Cleared today. Replay the same 300m route.\nLow blocks: jump. Tall: use LEFT/RIGHT.", "Daily replay names the lane buttons")
+ assert(g.message.text == "Cleared today. Replay the same 300m route.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the lane buttons")
  g.options.buttons = false
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.stats["daily_streak"] = 7
  g.start_level()
- assert(g.message.text.contains("Goal: 300m.\nLow blocks: jump. Tall: swipe sideways."), "fresh Daily names the goal and the dodge gesture")
+ assert(g.message.text.contains("Goal: 300m.\nLow: swipe up. Tall: swipe sideways."), "fresh Daily names the goal and the dodge gesture")
  assert("at local midnight" in g.message.text, "fresh Daily explains when the route changes")
  g.distance = 280.2
  g.finish_run("OUT OF HEARTS")
@@ -310,7 +310,7 @@ func run():
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.start_level()
- assert(g.message.text == "Clear 300m to keep your 7-day streak.\nLow blocks: jump. Tall: swipe sideways.")
+ assert(g.message.text == "Clear 300m to keep your 7-day streak.\nLow: swipe up. Tall: swipe sideways.")
  g.options.buttons = daily_open_buttons
  assert(g.stats.daily_last_date == g.date_days_ago(1) and g.stats.daily_streak == 7)
  g.guard = 0.0
@@ -362,8 +362,8 @@ func run():
   for buttons_enabled in [true, false]:
    g.options.buttons = buttons_enabled
    g.start_level()
-   var dodge := "use LEFT/RIGHT" if buttons_enabled else "swipe sideways"
-   assert(g.message.text == "Low blocks: jump. Tall: %s.\nThree quick treats trigger a magnet." % dodge)
+   var hazards := "Low: JUMP/Space. Tall: LEFT/RIGHT." if buttons_enabled else "Low: swipe up. Tall: swipe sideways."
+   assert(g.message.text == hazards + "\nThree quick treats trigger a magnet.")
   g.options.buttons = classic_buttons
   g.start_level()
   g.guard = 0.0

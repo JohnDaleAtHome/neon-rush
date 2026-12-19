@@ -85,8 +85,7 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 
 
 static func block_input_hint(buttons: bool) -> String:
-	var dodge := "use LEFT/RIGHT" if buttons else "swipe sideways"
-	return "Low blocks: jump. Tall: %s." % dodge
+	return "Low: JUMP/Space. Tall: LEFT/RIGHT." if buttons else "Low: swipe up. Tall: swipe sideways."
 
 
 static func apply(root: Control, roles: Dictionary = {}) -> void:

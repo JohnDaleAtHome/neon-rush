@@ -199,7 +199,7 @@ func run():
   g.last_hit_kind = "beam"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 2)
-  assert(("Slide as the branch reaches you." if buttons_enabled else "Swipe down as the branch reaches you.") in g.message.text)
+  assert(("Branch: SLIDE or Down as it nears." if buttons_enabled else "Swipe down as the branch reaches you.") in g.message.text)
   assert("ice patch" not in g.message.text)
 
  for buttons_enabled in [false, true]:

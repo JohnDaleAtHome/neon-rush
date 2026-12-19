@@ -156,7 +156,8 @@ func run():
   g.last_hit_kind = "tall"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.is_empty())
-  assert(("Bee swarm: switch lanes." if buttons_enabled else "Bee swarm: swipe sideways.") in g.message.text)
+  assert(("Bee swarm: LEFT/RIGHT to dodge." if buttons_enabled else "Bee swarm: swipe sideways.") in g.message.text)
+  if buttons_enabled: assert("No bridge pieces to lose yet.\nBee swarm: LEFT/RIGHT to dodge." in g.message.text)
   assert("Hay bale" not in g.message.text)
  g.options.buttons = meadow_original_buttons
  g.level = 1

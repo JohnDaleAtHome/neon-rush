@@ -3651,6 +3651,8 @@ func update_hud():
     if not last_open: progress_label.text = "SHIELD CLOSED · JUMP WHEN BOLT NEARS" if lane == bolt_lane else "SHIELD CLOSED - WAIT"
     elif boss_hits < 2 and bolt_lane == boss_lane:
      progress_label.text = "SHIELD OPEN - LET BOLT PASS" if lane == bolt_lane else "SHIELD OPEN · LINE UP AFTER BOLT"
+    elif boss_hits < 2 and lane == bolt_lane:
+     progress_label.text = "SHIELD OPEN · JUMP WHEN BOLT NEARS"
     var bolt_action := guardian_bolt_dodge_hint(bolt_lane)
     message.text = "BOLT IN %s - %s" % [["LEFT", "CENTER", "RIGHT"][bolt_lane], bolt_action]
    elif last_open and boss_hits < 2:

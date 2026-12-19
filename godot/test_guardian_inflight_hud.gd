@@ -31,6 +31,8 @@ func run():
  assert(g.last_open and g.hearts==3 and g.guardian_bolt_approaching())
  assert(g.approaching_guardian_bolt_lane()==1 and g.message.text=="BOLT IN CENTER - STAY CLEAR")
  assert(g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
+ g.lane=1;g.update_hud()
+ assert(g.message.text=="BOLT IN CENTER - MOVE OR JUMP" and g.progress_label.text=="SHIELD OPEN · JUMP WHEN BOLT NEARS")
  g.lane=g.boss_lane;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN - FIRE NOW")
  assert(g.fire_button.modulate.r < 1.0, "a bolt in another lane does not suppress the mint cue")
@@ -40,6 +42,7 @@ func run():
  assert(g.progress_label.text=="WAIT FOR OPENING - 1 HIT LEFT")
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR")
  g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - MOVE OR JUMP")
+ assert(g.progress_label.text=="WAIT FOR OPENING - 1 HIT LEFT")
  g.lane=2
  g.paused=true;g.message.text="PAUSED";g.update_hud();assert(g.message.text=="PAUSED")
  g.paused=false

@@ -3651,8 +3651,12 @@ func update_hud():
      progress_label.text = "SHIELD OPEN - LET BOLT PASS" if lane == bolt_lane else "SHIELD OPEN · LINE UP AFTER BOLT"
     var bolt_action := guardian_bolt_dodge_hint(bolt_lane)
     message.text = "BOLT IN %s - %s" % [["LEFT", "CENTER", "RIGHT"][bolt_lane], bolt_action]
-   elif last_open and boss_hits < 2 and boss_hp > 1 and lane != boss_lane:
-    progress_label.text = "SHIELD OPEN - MOVE %s, FIRE" % ["LEFT", "TO CENTER", "RIGHT"][boss_lane]
+   elif last_open and boss_hits < 2:
+    if lane != boss_lane:
+     var opening := "FINAL HIT" if boss_hp == 1 else "SHIELD OPEN"
+     progress_label.text = "%s - MOVE %s, FIRE" % [opening, ["LEFT", "TO CENTER", "RIGHT"][boss_lane]]
+    elif boss_hp == 1:
+     progress_label.text = "FINAL HIT - FIRE NOW"
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_feedback if pickup_feedback_time > 0 else "SHIELD + MAGNET %.1fs" % maxf(0.1, magnet_time) if shield and magnet_time > 0 else "SHIELD + CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if shield and chain > 0 else "SHIELD READY" if shield else "MAGNET %.1fs" % maxf(0.1, magnet_time) if magnet_time > 0 else "CHAIN %d / 3 - %.1fs" % [chain, maxf(0.1, chain_time)] if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
  # W26 cycle 835: name the chain bonus when the animated pop is disabled.
  # Keep the power-up timer visible and leave transient feedback in charge.

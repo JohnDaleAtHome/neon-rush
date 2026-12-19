@@ -99,6 +99,12 @@ func run():
  g.toggle_pause();g.update_hud()
  assert(g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
  assert(g.fire_button.modulate.r < 1.0, "lined-up Story FIRE has the mint cue")
+ g.boss_hp=1;g.update_hud()
+ assert(g.progress_label.text=="FINAL HIT - FIRE NOW")
+ for goal in range(3):
+  g.boss_lane=goal;g.lane=(goal+1)%3;g.update_hud()
+  assert(g.progress_label.text=="FINAL HIT - MOVE %s, FIRE" % ["LEFT", "TO CENTER", "RIGHT"][goal])
+ g.lane=0;g.boss_lane=0
  g.boss_hits=2
  g.toggle_pause()
  assert(g.message.text.ends_with("Two hits per opening. Wait for the next."))

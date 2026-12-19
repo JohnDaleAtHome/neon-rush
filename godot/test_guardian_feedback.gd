@@ -60,7 +60,7 @@ func run():
  g.boss_clock = 7.19
  g._process(0.02)
  assert(g.last_open and g.boss_hits == 0)
- assert(g.progress_label.text == "FINAL HIT - ALIGN AND FIRE")
+ assert(g.progress_label.text.begins_with("FINAL HIT - "))
  g.lane = g.boss_lane
  var fight_time: float = g.elapsed
  var fight_clock: float = g.boss_clock

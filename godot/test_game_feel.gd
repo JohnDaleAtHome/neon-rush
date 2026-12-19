@@ -346,7 +346,7 @@ func run():
  g.distance=300.0;g.update_hud()
  assert(g.hud.text.contains("Score record / Best 312m"),"a score record keeps the higher stored distance")
  g.score=1200.0;g.distance=350.0;g.update_hud()
- assert(g.hud.text.contains("Distance PB / Best 1,234 pts"),"a distance record keeps the higher stored score")
+ assert(g.hud.text.contains("Distance record · Best 1,234"),"a distance record keeps the higher stored score")
  g.distance=312.0;g.update_hud()
  assert(g.hud.text.contains("Best 1,234 - 312m"),"tying distance does not claim a new record")
  g.stats["normal"]={"best":1234,"distance":312,"treats":4,"seconds":30,"runs":1}

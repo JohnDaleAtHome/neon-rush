@@ -53,7 +53,15 @@ func run():
  assert(g.eclipse_ring_event=="incoming")
  assert(g.ring_ghost==null)
  assert(g.message.text=="ECLIPSE RING - ALL LANES")
- assert(g.progress_label.text=="JUMP WHEN THE RING REACHES YOU")
+ var ring_buttons: bool = g.options.buttons
+ g.options.buttons = true
+ g.update_hud()
+ assert(g.progress_label.text == "JUMP/SPACE AS THE RING NEARS")
+ g.options.buttons = false
+ g.update_hud()
+ assert(g.progress_label.text == "SWIPE UP AS THE RING NEARS")
+ g.options.buttons = ring_buttons
+ g.update_hud()
  var ring=null
  for item in g.entities:
   if item.get_meta("eclipse_ring",false):ring=item

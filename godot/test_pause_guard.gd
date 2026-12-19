@@ -171,17 +171,19 @@ func run():
  g.request_discard("menu")
  assert(not g.running and g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == 4)
  g.mode = "mission"
+ g.options.buttons = false
  g.start_level()
  g.toggle_pause()
- assert("6 mochi left to open the crossing." in g.message.text)
+ assert("6 mochi left to open the crossing." in g.message.text and g.message.text.ends_with("Low blocks: swipe up or Space."))
  g.on_action()
+ g.options.buttons = true
  assert(not g.paused and g.mission_cores == 0)
  g.mission_cores = 5
  g.hearts = 1
  g.score = 1284
  g.elapsed = 67.9
  g.toggle_pause()
- assert(g.message.text.ends_with("Phase 1 / 3: Gather mochi\n1 mochi left to open the crossing.\nHearts 1 · 1,284 pts · Time 1m 07s\nJump low blocks to protect your hearts."))
+ assert(g.message.text.ends_with("Phase 1 / 3: Gather mochi\n1 mochi left to open the crossing.\nHearts 1 · 1,284 pts · Time 1m 07s\nLow blocks: JUMP or Space."))
  assert_pause_back(g)
  g._process(2)
  assert(g.elapsed == 67.9)

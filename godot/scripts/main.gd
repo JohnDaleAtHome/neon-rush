@@ -793,9 +793,9 @@ func pause_guardian_summary() -> String:
  var bolt_warning: bool = guardian_aim_event == "warning"
  var bolt_lane: int = guardian_aim.target_lane if bolt_warning else approaching_guardian_bolt_lane()
  if eclipse_ring_event == "incoming":
-  shield_text = "Eclipse ring: jump as it reaches you"
+  shield_text = "Ring in all lanes. Jump as it reaches you."
  elif eclipse_ring_event == "telegraph":
-  shield_text = "Ring charging: wait, then jump"
+  shield_text = "Ring charging (all lanes). Wait, then jump."
  elif bolt_lane >= 0:
   var dodge := guardian_bolt_dodge_hint(bolt_lane).to_lower()
   if lane != bolt_lane and last_open and boss_hits < 2 and boss_lane == bolt_lane: dodge = "let it pass"

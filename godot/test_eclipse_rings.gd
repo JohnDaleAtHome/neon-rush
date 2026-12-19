@@ -44,7 +44,7 @@ func run():
  # Pause freezes the telegraph.
  var age=g.eclipse_rings.telegraph_age
  g.toggle_pause()
- assert(g.message.text.ends_with("Ring charging: wait, then jump"))
+ assert(g.message.text.ends_with("Ring charging (all lanes). Wait, then jump."))
  for t in range(120):g._process(1.0/60)
  g.toggle_pause()
  assert(g.eclipse_rings.telegraph_age==age and g.eclipse_rings.telegraphing)
@@ -59,7 +59,7 @@ func run():
   if item.get_meta("eclipse_ring",false):ring=item
  assert(ring!=null and ring.get_meta("kind")=="ring" and ring.mesh==null)
  g.toggle_pause()
- assert(g.message.text.ends_with("Eclipse ring: jump as it reaches you"))
+ assert(g.message.text.ends_with("Ring in all lanes. Jump as it reaches you."))
  var paused_ring_position: Vector3 = ring.position
  g._process(0.5)
  assert(g.eclipse_ring_event == "incoming" and ring.position == paused_ring_position)

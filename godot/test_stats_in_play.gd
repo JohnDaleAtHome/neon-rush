@@ -171,7 +171,8 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 1)
-  assert(("Jump over the crater." if buttons_enabled else "Swipe up to jump the crater.") in g.message.text)
+  assert(("Crater: JUMP or Space." if buttons_enabled else "Swipe up to jump the crater.") in g.message.text)
+  if buttons_enabled: assert("1 of 5 bridge pieces safe.\nCrater: JUMP or Space." in g.message.text)
   assert("Switch lanes" not in g.message.text)
   g.start_level()
   g.guard = 0.0

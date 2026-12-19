@@ -1474,6 +1474,7 @@ func hurt(side := 0.0):
    if last_hit_kind == "low" and not options.buttons: chase_fix = "Low block: swipe up as it nears."
    if last_hit_kind == "beam" and not options.buttons: chase_fix = "Overhead arch: swipe down to slide."
    if last_hit_kind == "tall" and not options.buttons: chase_fix = "Tall block: swipe sideways, don't jump."
+   if last_hit_kind == "bridge" and not options.buttons: chase_fix = "All lanes: swipe up over the gap."
    finish_run("Out of hearts. Hits draw the shadow closer." + ("\n" + chase_fix if chase_fix != "" else ""), "", "Three hits ended the chase. Each hit also pulled the shadow closer.")
   else: finish_run("Three hits ended this journey. Try a new route.")
   # Play after the results card has stopped the run audio. Story keeps its bell.

@@ -393,13 +393,29 @@ func run():
 
  # A fatal hit states why Chase ended and is distinct from being caught.
  g.mode = "chase"
- for chase_hit in [["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["tall", true, "Tall block: switch lanes, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]]:
+ for chase_hit in [["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["tall", true, "Tall block: switch lanes, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."], ["bridge", true, "Jump the collapsing bridge."], ["bridge", false, "All lanes: swipe up over the gap."]]:
   g.options.buttons = chase_hit[1]
   g.start_level()
   g.guard = 0.0
   g.hearts = 1
-  g.last_hit_kind = chase_hit[0]
-  g.hurt()
+  if chase_hit[0] == "bridge":
+   g.spawn_time = 999.0
+   g.lane = 0
+   g.player.position.x = g.LANES[0]
+   g.height = 0.0
+   g.velocity = 0.0
+   var gap = g.box(Vector3(5.6, 0.14, 1.6), Vector3(0, 0.07, -0.05), Color.WHITE)
+   g.decorate_hazard(gap, "bridge")
+   gap.set_meta("kind", "bridge")
+   gap.set_meta("lane", 1)
+   gap.set_meta("collapsed", true)
+   gap.set_meta("warned", true)
+   g.entities.append(gap)
+   g._process(1.0 / 60.0)
+   assert(g.hearts == 0 and g.last_hit_kind == "bridge", "a collapsed bridge catches a grounded Chase runner in a side lane")
+  else:
+   g.last_hit_kind = chase_hit[0]
+   g.hurt()
   assert("Out of hearts. Hits draw the shadow closer." in g.message.text and g.action.text == "RETRY CHASE")
   assert(g.history[0].outcome.begins_with("Three hits ended the chase."))
   assert(chase_hit[2] in g.message.text, "chase result names the input for the hazard that ended it")

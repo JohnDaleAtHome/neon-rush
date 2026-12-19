@@ -125,6 +125,17 @@ func run():
  assert(g.pickup_feedback=='HALFWAY TO THE SILVER LANTERN' and g.path_half_announced,'halfway notice at the midpoint')
  g.pickup_feedback='';g.pickup_feedback_time=0.0;g._process(1./60)
  assert(g.pickup_feedback!='HALFWAY TO THE SILVER LANTERN','halfway notice fires once')
+ # Each timed Story chapter counts down its last five seconds, never zero.
+ for chapter in range(1, 5):
+  g.level=chapter;g.pieces=g.PIECES.slice(0,chapter);g.start_level()
+  var duration := float(24 + chapter)
+  var piece: String = g.PIECES[chapter].to_upper()
+  g.elapsed=duration-5.01;g.update_hud()
+  assert(g.progress_label.text.begins_with("PATH TO %s:" % piece))
+  g.elapsed=duration-5.0;g.update_hud()
+  assert(g.progress_label.text=="SURVIVE 5s · %s" % piece)
+  g.elapsed=duration-0.01;g.update_hud()
+  assert(g.progress_label.text=="SURVIVE 1s · %s" % piece)
  # Non-story modes carry no story line.
  g.mode='easy';g.start_level();g._process(1./60)
  assert(g.story_line=='' and g.story_line_time==0,'non-story modes carry no story line')

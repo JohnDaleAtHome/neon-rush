@@ -3654,7 +3654,15 @@ func update_hud():
   hud.modulate = Color(1.0, warn_p, warn_p)
  else: hud.modulate = Color(1, 1, 1)
  if mode == "story" and running and not unlock:
-  progress_label.text = "DEW %d / 6 TO LIGHT THE LAUNCH PAD" % mini(dew,6) if level == 0 else "PATH TO %s: %d%%" % [PIECES[level].to_upper(),mini(100,int(elapsed/[24,25,26,27,28][level]*100))] if level < 5 else guardian_shield_cue()
+  if level == 0:
+   progress_label.text = "DEW %d / 6 TO LIGHT THE LAUNCH PAD" % mini(dew, 6)
+  elif level < 5:
+   var chapter_time: float = [24.0, 25.0, 26.0, 27.0, 28.0][level]
+   var chapter_left := ceili(chapter_time - elapsed)
+   var piece: String = PIECES[level].to_upper()
+   progress_label.text = "SURVIVE %ds · %s" % [chapter_left, piece] if chapter_left > 0 and chapter_left <= 5 else "PATH TO %s: %d%%" % [piece, mini(100, int(elapsed / chapter_time * 100))]
+  else:
+   progress_label.text = guardian_shield_cue()
  elif mode == "mission" and running and mission_phase < 2:
   # W26 cycle 107: the first two mission phases showed an unlabeled
   # purple bar only - name what it is filling toward. The 18s literal

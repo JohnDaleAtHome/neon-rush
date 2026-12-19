@@ -140,15 +140,17 @@ func run():
  g.options.buttons = dunes_original_buttons
  g.level = 2
  g.pieces = g.PIECES.slice(0,2)
- g.start_level()
- g.guard = 0.0
- g.hearts = 1
- g.last_hit_kind = "low"
- g.hurt()
- assert("Slide under branches." in g.message.text and "dodge tall ones" not in g.message.text, "chapter 2 retry names its own hazards")
  var buttons_before_branch: bool = g.options.buttons
  for buttons_enabled in [false, true]:
   g.options.buttons = buttons_enabled
+  g.start_level()
+  g.guard = 0.0
+  g.hearts = 1
+  g.last_hit_kind = "low"
+  g.hurt()
+  assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 2)
+  assert(("Jump over the ice patch." if buttons_enabled else "Swipe up to jump the ice patch.") in g.message.text)
+  assert("branch" not in g.message.text)
   g.start_level()
   g.guard = 0.0
   g.hearts = 1
@@ -156,7 +158,7 @@ func run():
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 2)
   assert(("Slide as the branch reaches you." if buttons_enabled else "Swipe down as the branch reaches you.") in g.message.text)
-  assert("Jump low blocks." not in g.message.text)
+  assert("ice patch" not in g.message.text)
 
  for buttons_enabled in [false, true]:
   g.level = 3

@@ -1416,6 +1416,8 @@ func hurt(side := 0.0):
     level_advice = "Jump over the crater." if options.buttons else "Swipe up to jump the crater."
    if level == 1 and last_hit_kind == "tall":
     level_advice = "Switch lanes to dodge the serpent." if options.buttons else "Swipe sideways to dodge the serpent."
+   if level == 2 and last_hit_kind == "low":
+    level_advice = "Jump over the ice patch." if options.buttons else "Swipe up to jump the ice patch."
    if level == 2 and last_hit_kind == "beam":
     level_advice = "Slide as the branch reaches you." if options.buttons else "Swipe down as the branch reaches you."
    if level == 3 and last_hit_kind == "low":

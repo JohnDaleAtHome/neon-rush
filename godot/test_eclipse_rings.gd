@@ -66,8 +66,14 @@ func run():
  for item in g.entities:
   if item.get_meta("eclipse_ring",false):ring=item
  assert(ring!=null and ring.get_meta("kind")=="ring" and ring.mesh==null)
+ for buttons_enabled in [true, false]:
+  g.options.buttons = buttons_enabled
+  g.toggle_pause()
+  var pause_input := "JUMP/Space" if buttons_enabled else "Swipe up"
+  assert(g.message.text.ends_with("Ring: all lanes. %s as it nears." % pause_input))
+  g.toggle_pause()
+ g.options.buttons = ring_buttons
  g.toggle_pause()
- assert(g.message.text.ends_with("Ring in all lanes. Jump as it reaches you."))
  var paused_ring_position: Vector3 = ring.position
  g._process(0.5)
  assert(g.eclipse_ring_event == "incoming" and ring.position == paused_ring_position)

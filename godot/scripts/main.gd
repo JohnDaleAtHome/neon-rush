@@ -1463,7 +1463,7 @@ func hurt(side := 0.0):
    if mission_phase == 0:
     var mochi_short := 6 - int(mission_cores)
     var crossing_count := "Crossing: %d mochi short." % mochi_short if mochi_short > 0 else "All six mochi found."
-    retry_advice = crossing_count + (" Jump low blocks." if options.buttons else " Swipe up to jump.")
+    retry_advice = crossing_count + ("\nLow blocks: JUMP or Space." if options.buttons else " Swipe up to jump.")
    if last_hit_kind == "ring": retry_advice = "Eclipse ring: jump as it reaches you."
    elif mission_phase == 1:
     if last_hit_kind == "beam": retry_advice = "Arch: SLIDE or Down." if options.buttons else "Swipe down under the arch."

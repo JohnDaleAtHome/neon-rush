@@ -3556,7 +3556,8 @@ func update_hud():
      best_line = "%dm keeps %d-day streak" % [DAILY_GOAL, streak]
   # Keep Chase health alongside the score so the danger row is only about the shadow.
   var top_line := "%s  %s pts" % [display_mode(mode), format_result_number(int(score))]
-  if mode == "chase": top_line += "  /  %d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"]
+  if mode == "chase":
+   top_line += "  /  " + ("LAST HEART" if running and hearts == 1 else "%d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"])
   hud.text = "%s\n%s m  %s  %s\n%s" % [top_line, format_result_number(int(distance)), live_treat_count(), timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4):
   var shadow_close: bool = shadow_gap < 6.0 and running

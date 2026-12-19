@@ -47,7 +47,7 @@ func run():
  assert(g.status_label.text != "COLLECT TREATS TO PUSH IT BACK", "the rescue hint stays hidden outside the danger window")
  g.hearts=1;g.shadow_gap=5.99;g.update_hud()
  rows=g.hud.text.split("\n")
- assert(rows.size()==4 and rows[0].ends_with("1 HEART") and rows[3]=="Shadow 5.9m - TOO CLOSE!")
+ assert(rows.size()==4 and rows[0].ends_with("LAST HEART") and rows[3]=="Shadow 5.9m - TOO CLOSE!")
  g.pickup_feedback_time=0.0;g.chain=0;g.magnet_time=0.0;g.update_hud()
  assert(g.status_label.text=="COLLECT TREATS TO PUSH IT BACK", "the live warning gives an action when the status strip is free")
  g.magnet_time=1.5;g.update_hud()

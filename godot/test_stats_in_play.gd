@@ -284,7 +284,8 @@ func run():
   g.last_hit_kind = "bridge"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 4)
-  assert(("Bridge gap spans all lanes. Jump." if buttons_enabled else "Bridge gap spans all lanes. Swipe up.") in g.message.text)
+  assert(("All-lane gap: JUMP or Space." if buttons_enabled else "Bridge gap spans all lanes. Swipe up.") in g.message.text)
+  if buttons_enabled: assert("4 of 5 bridge pieces safe.\nAll-lane gap: JUMP or Space." in g.message.text)
  g.options.buttons = bridge_original_buttons
  g.pieces = []
  g.level = 0

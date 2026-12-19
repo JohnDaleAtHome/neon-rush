@@ -121,7 +121,7 @@ func run():
  g.toggle_pause()
  g.input_action(-1)
  g.toggle_pause()
- assert(g.message.text.ends_with("Shield open: you're lined up. Fire!"))
+ assert(g.message.text.ends_with("Shield open: lined up. Tap FIRE or press F."))
  g.toggle_pause();g.update_hud()
  assert(g.progress_label.text=="SHIELD OPEN - FIRE NOW")
  assert(g.fire_button.modulate.r < 1.0, "lined-up Story FIRE has the mint cue")
@@ -201,7 +201,7 @@ func run():
  assert(g.fire_button.modulate == Color.WHITE, "off-lane FIRE stays neutral without disabling it")
  g.input_action(-1)
  g.toggle_pause()
- assert(g.message.text.ends_with("Shield open: you're lined up. Fire!"))
+ assert(g.message.text.ends_with("Shield open: lined up. Tap FIRE or press F."))
  g.stop_audio();g.queue_free();await process_frame
  print("GUARDIAN_INFLIGHT_HUD_TEST_PASS: overlappingflight/open/fire/feedback/cap/pause/clear/reset/Mission")
  quit()

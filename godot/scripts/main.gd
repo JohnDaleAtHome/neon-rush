@@ -811,7 +811,7 @@ func pause_guardian_summary() -> String:
   else:
    var opening := "Final hit" if boss_hp == 1 else "Shield open"
    if lane == boss_lane:
-    shield_text = "%s: you're lined up. Fire!" % opening
+    shield_text = "%s: lined up. Tap FIRE or press F." % opening
    else:
     shield_text = "%s: move %s, then fire" % [opening, ["left", "to center", "right"][boss_lane]]
  elif boss_clock > 0.0:

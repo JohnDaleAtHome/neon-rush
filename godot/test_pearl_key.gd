@@ -12,7 +12,7 @@ func run():
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
  for light in [false,true]:
   for motion in [false,true]:
-   g.options.light=light;g.options.motion_system=false;g.options.motion=motion
+   g.options.light=light;g.options.motion_system=false;g.options.motion=motion;g.options.buttons=not light
    sea()
    check(g.playable_sea_exit() and g.entities.size()==2 and g.speed==7,"two slowed hazards")
    check(g.entities[0].get_meta("kind")=="low" and g.entities[0].position==Vector3(-2.2,0.4,-18),"authored wave")
@@ -24,7 +24,8 @@ func run():
    g.toggle_pause();g._process(2)
    check("Calm-water crossing:" in g.message.text and "Next: Shadow Comet · Hearts 3" in g.message.text,"pause names the active crossing, destination and hearts")
    check("Path to Tide Pearl" not in g.message.text,"pause does not show the finished chapter objective")
-   check(g.message.text.ends_with("Jump waves. Slide under arches."),"pause explains both playable crossing hazards")
+   var expected_controls := "Waves: JUMP/Space. Arches: SLIDE/Down." if g.options.buttons else "Waves: swipe up. Arches: swipe down."
+   check(g.message.text.ends_with(expected_controls),"pause names the active inputs for both playable crossing hazards")
    g.input_action(-1)
    check(g.entities[0].position.z==z and g.unlock_time==t and g.elapsed==elapsed and g.lane==1,"paused exit freezes input time hazards")
    root.size=Vector2i(844,390);await process_frame
@@ -42,7 +43,7 @@ func run():
  g.on_action();check(g.gate==null and g.running and not g.unlock and g.level==3 and g.hearts==3,"retry sea not exit")
  # A scripted crossing has no hazard instructions.
  g.mode="story";g.level=0;g.pieces=[];g.start_level();g.begin_unlock();g.toggle_pause()
- check("Bridge crossing:" in g.message.text and g.message.text.ends_with("No moves needed after resuming.") and "Jump waves" not in g.message.text,"scripted crossing says no input is needed")
+ check("Bridge crossing:" in g.message.text and g.message.text.ends_with("No moves needed after resuming.") and "Waves:" not in g.message.text,"scripted crossing says no input is needed")
  g.toggle_pause();step(5.1)
  check(g.level==1 and not g.unlock,"scripted crossing advances without input")
  # Same ordinary jump and slide controls/thresholds. No bonus farm.

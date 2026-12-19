@@ -80,7 +80,14 @@ func run():
    g.options.buttons = saved_buttons
    g.start_level()
   if lvl==4:
-   assert(g.message.text=="Treats push the shadow back.\nHits let it catch up.","story chase explains how light and hits affect the shadow")
+   var saved_buttons: bool = g.options.buttons
+   for buttons_enabled in [true, false]:
+    g.options.buttons = buttons_enabled
+    g.start_level()
+    var gap := "Bridge gap: JUMP or Space." if buttons_enabled else "Bridge gap: swipe up."
+    assert(g.message.text == "Shadow: treats repel it, hits draw it in.\n" + gap, "Shadow Comet explains shadow pressure and the bridge controls")
+   g.options.buttons = saved_buttons
+   g.start_level()
   g._process(1./60)
   assert(g.story_line==g.STORY_INTRO_LINES[lvl],'intro line level %d' % lvl)
   g.pickup_feedback_time=0;g.update_hud() # past the c699 GO! beat: this checks line selection, not timing

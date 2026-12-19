@@ -48,13 +48,19 @@ const TOGGLE_OFF_PNG := "iVBORw0KGgoAAAANSUhEUgAAADgAAAAgCAYAAABHA7voAAAGRUlEQVR
 # Shortened copy: same meaning, less screen coverage.
 const INTRO_WORDS := "The eclipse shattered the Moon Bridge. Gather the five pieces and guide Mochi home."
 const LEVEL_HINTS := [
-	"Gather six dew drops. Jump the bales.\nSwitch lanes to dodge the bees.",
+	"Gather six dew drops. Jump the bales.",
 	"Silver Moon: long hops over crater lips.\nSwitch lanes around tall blocks.",
 	"Cinnamon Moon: slide under branches.\nJump low blocks. Help the firefly.",
 	"Storm Moon: jump waves. Slide under lightning arches.",
 	"Grab light to push the shadow back.\nHits bring it closer.",
 	"Three lights open the palace.",
 ]
+
+static func story_hint(level: int, buttons: bool) -> String:
+	if level == 0:
+		return LEVEL_HINTS[0] + ("\nBees: LEFT/RIGHT to dodge." if buttons else "\nBees: swipe sideways to dodge.")
+	return LEVEL_HINTS[level]
+
 
 static func mode_hint(mode: String, buttons: bool) -> String:
 	match mode:

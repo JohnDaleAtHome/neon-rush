@@ -1231,7 +1231,7 @@ func start_level(play_start_cue: bool = true):
  guardian_feedback_time = 0
  last_open = false
  apply_world(level if mode == "story" else 0 if mode in ["mission","daily"] else -1)
- message.text = NeonHudTheme.LEVEL_HINTS[level]
+ message.text = NeonHudTheme.story_hint(level, options.buttons)
  if boss: boss.queue_free(); boss = null
  if mode == "story" and level == 5:
   assert(pieces.size() == 5)

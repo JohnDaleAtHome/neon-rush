@@ -40,7 +40,14 @@ func run():
  for lvl in range(6):
   g.level=lvl;g.pieces=['a','a','a','a','a'] if lvl==5 else [];g.start_level()
   if lvl==0:
-   assert("Switch lanes to dodge the bees." in g.message.text,"first chapter teaches lane changes for bees")
+   var saved_buttons: bool = g.options.buttons
+   for buttons_enabled in [true, false]:
+    g.options.buttons = buttons_enabled
+    g.start_level()
+    var bees := "Bees: LEFT/RIGHT to dodge." if buttons_enabled else "Bees: swipe sideways to dodge."
+    assert(g.message.text == "Gather six dew drops. Jump the bales.\n" + bees, "first chapter names the active bee-dodge input")
+   g.options.buttons = saved_buttons
+   g.start_level()
   if lvl==1:
    assert("Switch lanes around tall blocks." in g.message.text,"Silver Moon teaches lane changes for tall blocks")
   if lvl==2:

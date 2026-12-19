@@ -125,7 +125,7 @@ func run():
   g._process(1.0/60);sweep(g)
   if not g.running: break
  assert(not g.running and g.last_hit_kind=="ring" and g.action.text=="RETRY CHECKPOINT")
- assert(g.pieces.size()==5 and "5 of 5 bridge pieces safe." in g.message.text and "Eclipse ring hit." in g.message.text)
+ assert(g.pieces.size()==5 and g.message.text.ends_with("5 of 5 bridge pieces safe.\nEclipse ring: all lanes.\nJump as it reaches you."))
  # An opened shield cancels a pending telegraph: no surprise ring.
  fresh(g)
  g.options.motion_system=false;g.options.motion=true

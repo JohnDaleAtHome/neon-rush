@@ -1423,7 +1423,7 @@ func hurt(side := 0.0):
    if level == 1 and last_hit_kind == "tall":
     level_advice = "Switch lanes to dodge the serpent." if options.buttons else "Swipe sideways to dodge the serpent."
    if level == 2 and last_hit_kind == "low":
-    level_advice = "Jump over the ice patch." if options.buttons else "Swipe up to jump the ice patch."
+    level_advice = "Ice patch: JUMP or Space." if options.buttons else "Swipe up to jump the ice patch."
    if level == 2 and last_hit_kind == "beam":
     level_advice = "Branch: SLIDE or Down as it nears." if options.buttons else "Swipe down as the branch reaches you."
    if level == 3 and last_hit_kind == "low":
@@ -1442,7 +1442,7 @@ func hurt(side := 0.0):
    elif last_hit_kind == "bolt":
     level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP as it nears." if options.buttons else "Bolt: swipe sideways at lock-on.\nOr swipe up as it nears."
    var kept := checkpoint_pieces_text()
-   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt"] else " "
+   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt"] or (level == 2 and last_hit_kind == "low" and options.buttons) else " "
    show_beat("The silver bell rings", kept + retry_separator + level_advice, "RETRY CHECKPOINT")
    sound("bell")
   # W26 cycle 108: a chase ending on three hits read as a generic journey

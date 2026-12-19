@@ -191,7 +191,7 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 2)
-  assert(("Jump over the ice patch." if buttons_enabled else "Swipe up to jump the ice patch.") in g.message.text)
+  assert(("Ice patch: JUMP or Space." if buttons_enabled else "Swipe up to jump the ice patch.") in g.message.text)
   assert("branch" not in g.message.text)
   g.start_level()
   g.guard = 0.0

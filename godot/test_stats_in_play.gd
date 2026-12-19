@@ -229,12 +229,17 @@ func run():
  assert("under the lightning gate." in g.message.text and "collapsing" not in g.message.text, "Storm Sea retry names its own hazards")
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)
- g.start_level()
- g.guard = 0.0
- g.hearts = 1
- g.last_hit_kind = "bridge"
- g.hurt()
- assert("Jump the collapsing bridge." in g.message.text, "a bridge hit keeps the bridge advice")
+ var bridge_original_buttons: bool = g.options.buttons
+ for buttons_enabled in [false, true]:
+  g.options.buttons = buttons_enabled
+  g.start_level()
+  g.guard = 0.0
+  g.hearts = 1
+  g.last_hit_kind = "bridge"
+  g.hurt()
+  assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 4)
+  assert(("Bridge gap spans all lanes. Jump." if buttons_enabled else "Bridge gap spans all lanes. Swipe up.") in g.message.text)
+ g.options.buttons = bridge_original_buttons
  g.pieces = []
  g.level = 0
  g.mode = "daily"

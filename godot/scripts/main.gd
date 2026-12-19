@@ -1424,7 +1424,7 @@ func hurt(side := 0.0):
     level_advice = "Jump over the whirlpool." if options.buttons else "Swipe up to jump the whirlpool."
    if level == 3 and last_hit_kind == "beam":
     level_advice = "Slide under the lightning gate." if options.buttons else "Swipe down under the lightning gate."
-   if last_hit_kind == "bridge": level_advice = "Jump the collapsing bridge."
+   if last_hit_kind == "bridge": level_advice = "Bridge gap spans all lanes. Jump." if options.buttons else "Bridge gap spans all lanes. Swipe up."
    if last_hit_kind == "ring": level_advice = "Eclipse ring: all lanes.\nJump as it reaches you."
    elif last_hit_kind == "bolt": level_advice = "Bolt: switch lanes at lock-on.\nOr jump as it reaches you."
    var kept := "No bridge pieces to lose yet." if pieces.is_empty() else "%d of 5 bridge pieces safe." % pieces.size()

@@ -799,7 +799,7 @@ func pause_guardian_summary() -> String:
  elif bolt_lane >= 0:
   var dodge := guardian_bolt_dodge_hint(bolt_lane).to_lower()
   if lane == bolt_lane: dodge += " as it nears"
-  elif last_open and boss_hits < 2 and boss_lane == bolt_lane: dodge = "let it pass"
+  elif last_open and boss_hits < 2 and boss_lane == bolt_lane: dodge = "line up after it passes"
   shield_text = "%s %s: %s" % ["Bolt aims" if bolt_warning else "Bolt in", ["left", "center", "right"][bolt_lane], dodge]
  elif last_open:
   if boss_hits >= 2:

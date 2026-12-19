@@ -75,7 +75,7 @@ func run():
  assert(g.last_open and g.boss_hits==0 and g.boss_lane==0 and g.approaching_guardian_bolt_lane()==0 and g.lane==1)
  assert(g.message.text=="BOLT IN LEFT - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN · LINE UP AFTER BOLT")
  g.toggle_pause()
- assert(g.message.text.ends_with("Bolt in left: let it pass"))
+ assert(g.message.text.ends_with("Bolt in left: line up after it passes"))
  g.toggle_pause()
  g.lane=0;g.update_hud()
  assert(g.message.text=="BOLT IN LEFT - RIGHT OR JUMP" and g.progress_label.text=="SHIELD OPEN - LET BOLT PASS")

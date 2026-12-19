@@ -96,15 +96,17 @@ func run():
  assert("switch lanes for tall ones, slide under arches" in g.message.text and "comet strikes" not in g.message.text, "Shadow Comet retry names the real hazards")
  g.level = 0
  g.pieces = g.PIECES.slice(0,0)
- g.start_level()
- g.guard = 0.0
- g.hearts = 1
- g.last_hit_kind = "low"
- g.hurt()
- assert("dodge the bees" in g.message.text and "dodge tall ones" not in g.message.text, "chapter 0 retry names its own hazards")
  var meadow_original_buttons: bool = g.options.buttons
  for buttons_enabled in [false, true]:
   g.options.buttons = buttons_enabled
+  g.start_level()
+  g.guard = 0.0
+  g.hearts = 1
+  g.last_hit_kind = "low"
+  g.hurt()
+  assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.is_empty())
+  assert(("Hay bale: jump as it nears." if buttons_enabled else "Hay bale: swipe up to jump.") in g.message.text)
+  assert("Bee swarm" not in g.message.text)
   g.start_level()
   g.guard = 0.0
   g.hearts = 1
@@ -112,7 +114,7 @@ func run():
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.is_empty())
   assert(("Bee swarm: switch lanes." if buttons_enabled else "Bee swarm: swipe sideways.") in g.message.text)
-  assert("Jump the bales." not in g.message.text)
+  assert("Hay bale" not in g.message.text)
  g.options.buttons = meadow_original_buttons
  g.level = 1
  g.pieces = g.PIECES.slice(0,1)

@@ -103,7 +103,7 @@ func run():
  var comet_original_buttons: bool = g.options.buttons
  var comet_cases := [
   ["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up as it nears."],
-  ["beam", true, "Overhead arch: use SLIDE as it nears."], ["beam", false, "Overhead arch: swipe down to slide."],
+  ["beam", true, "4 of 5 bridge pieces safe.\nArch: SLIDE or Down as it nears."], ["beam", false, "Overhead arch: swipe down to slide."],
   ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]
  ]
  for comet_case in comet_cases:

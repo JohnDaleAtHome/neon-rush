@@ -1433,7 +1433,7 @@ func hurt(side := 0.0):
    if level == 4 and last_hit_kind == "low":
     level_advice = "Low block: JUMP or Space as it nears." if options.buttons else "Low block: swipe up as it nears."
    if level == 4 and last_hit_kind == "beam":
-    level_advice = "Overhead arch: use SLIDE as it nears." if options.buttons else "Overhead arch: swipe down to slide."
+    level_advice = "Arch: SLIDE or Down as it nears." if options.buttons else "Overhead arch: swipe down to slide."
    if level == 4 and last_hit_kind == "tall":
     level_advice = "Tall block: use LEFT/RIGHT, don't jump." if options.buttons else "Tall block: swipe sideways, don't jump."
    if last_hit_kind == "bridge": level_advice = "All-lane gap: JUMP or Space." if options.buttons else "All lanes: swipe up at the gap."
@@ -1442,7 +1442,7 @@ func hurt(side := 0.0):
    elif last_hit_kind == "bolt":
     level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP as it nears." if options.buttons else "Bolt: swipe sideways at lock-on.\nOr swipe up as it nears."
    var kept := checkpoint_pieces_text()
-   var short_button_hint: bool = options.buttons and ((last_hit_kind == "low" and level in [0, 1, 2]) or (last_hit_kind == "tall" and level in [0, 1]))
+   var short_button_hint: bool = options.buttons and ((last_hit_kind == "low" and level in [0, 1, 2]) or (last_hit_kind == "tall" and level in [0, 1]) or (last_hit_kind == "beam" and level == 4))
    var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint else " "
    show_beat("The silver bell rings", kept + retry_separator + level_advice, "RETRY CHECKPOINT")
    sound("bell")

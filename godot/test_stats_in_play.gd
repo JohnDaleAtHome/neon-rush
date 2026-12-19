@@ -104,7 +104,7 @@ func run():
  var comet_cases := [
   ["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."],
   ["beam", true, "Overhead arch: slide under it."], ["beam", false, "Overhead arch: swipe down to slide."],
-  ["tall", true, "Tall block: switch lanes, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]
+  ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]
  ]
  for comet_case in comet_cases:
   var kind: String = comet_case[0]
@@ -326,7 +326,7 @@ func run():
  g.hurt()
  assert("New Daily best score!" in g.message.text and "20m short of the ritual goal" in g.message.text)
  assert(g.message.text.begins_with("DAILY NOT CLEARED") and g.action.text == "RETRY DAILY")
- assert("Tall block: switch lanes, don't jump." in g.message.text, "Daily explains how to dodge an unjumpable block")
+ assert(("Tall block: use LEFT/RIGHT, don't jump." if daily_open_buttons else "Tall block: swipe sideways, don't jump.") in g.message.text, "Daily explains how to dodge an unjumpable block")
  # Simulate a midnight crossing in an unfinished run: a retry uses the new seed.
  g.start_level()
  g.rng.seed = g.daily_seed() + 1
@@ -364,7 +364,7 @@ func run():
   g.guard = 0.0
   g.last_hit_kind = "tall"
   g.hurt()
-  assert("Tall block: switch lanes, don't jump." in g.message.text, "%s explains the lane change" % classic_mode)
+  assert(("Tall block: use LEFT/RIGHT, don't jump." if classic_buttons else "Tall block: swipe sideways, don't jump.") in g.message.text, "%s explains the lane change" % classic_mode)
   var expected_retry: String = {"easy": "RETRY CHILL", "normal": "RETRY CLASSIC", "hard": "RETRY RUSH"}[classic_mode]
   assert(g.action.text == expected_retry, "%s names the selected mode" % classic_mode)
   assert(g.message.text.begins_with(expected_retry.trim_prefix("RETRY ") + " RUN COMPLETE"))
@@ -382,7 +382,7 @@ func run():
  # The result remedy names the selected input without relying on hazard color.
  var hazard_original_buttons = g.options.buttons
  for hazard_mode in ["easy", "normal", "hard", "daily"]:
-  for hazard_case in [["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["tall", true, "Tall block: switch lanes, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]]:
+  for hazard_case in [["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]]:
    g.mode = hazard_mode
    g.options.buttons = hazard_case[1]
    g.start_level()
@@ -452,7 +452,7 @@ func run():
 
  # A fatal hit states why Chase ended and is distinct from being caught.
  g.mode = "chase"
- for chase_hit in [["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["tall", true, "Tall block: switch lanes, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."], ["bridge", true, "Jump the collapsing bridge."], ["bridge", false, "All lanes: swipe up over the gap."]]:
+ for chase_hit in [["low", true, "Low block: jump as it gets close."], ["low", false, "Low block: swipe up as it nears."], ["beam", true, "Overhead arch: stay low and slide."], ["beam", false, "Overhead arch: swipe down to slide."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."], ["bridge", true, "Jump the collapsing bridge."], ["bridge", false, "All lanes: swipe up over the gap."]]:
   g.options.buttons = chase_hit[1]
   g.start_level()
   g.guard = 0.0

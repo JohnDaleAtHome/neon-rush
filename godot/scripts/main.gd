@@ -1478,9 +1478,9 @@ func hurt(side := 0.0):
    if level == 0 and last_hit_kind == "tall":
     level_advice = "Bee swarm: LEFT/RIGHT to dodge." if options.buttons else "Bee swarm: side swipe or Left/Right."
    if level == 1 and last_hit_kind == "low":
-    level_advice = "Crater: JUMP or Space." if options.buttons else "Swipe up to jump the crater."
+    level_advice = "Crater: JUMP or Space." if options.buttons else "Crater: swipe up or press Space."
    if level == 1 and last_hit_kind == "tall":
-    level_advice = "Serpent: LEFT/RIGHT to dodge." if options.buttons else "Swipe sideways to dodge the serpent."
+    level_advice = "Serpent: LEFT/RIGHT to dodge." if options.buttons else "Serpent: side swipe or Left/Right."
    if level == 2 and last_hit_kind == "low":
     level_advice = "Ice patch: JUMP or Space." if options.buttons else "Swipe up to jump the ice patch."
    if level == 2 and last_hit_kind == "beam":
@@ -1503,8 +1503,8 @@ func hurt(side := 0.0):
    var kept := checkpoint_pieces_text()
    var short_button_hint: bool = options.buttons and ((last_hit_kind == "low" and level in [0, 1, 2, 4]) or (last_hit_kind == "tall" and level in [0, 1, 4]) or (last_hit_kind == "beam" and level == 4))
    var sea_hazard_hint := level == 3 and last_hit_kind in ["low", "beam"]
-   var meadow_hazard_hint := level == 0 and last_hit_kind in ["low", "tall"]
-   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint or sea_hazard_hint or meadow_hazard_hint else " "
+   var early_story_hazard_hint := level in [0, 1] and last_hit_kind in ["low", "tall"]
+   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint or sea_hazard_hint or early_story_hazard_hint else " "
    if lost_sea_crossing:
     var sea_retry: String = {"low": "Center is safe. Jump waves.", "beam": "Center is safe. Slide under arches."}.get(last_hit_kind, "Use the center lane on the crossing.")
     level_advice = "Tide Pearl not saved.\n" + sea_retry

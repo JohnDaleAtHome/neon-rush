@@ -405,7 +405,7 @@ func run():
  g.hurt()
  assert("DAILY REPLAY ENDED" in g.message.text and "Clear kept · Best matched" in g.message.text)
  assert(int(g.stats.daily.best) == replay_best and "New Daily best" not in g.message.text)
- assert(("Low block: JUMP or Space as it nears." if daily_open_buttons else "Low block: swipe up as it nears.") in g.message.text and g.action.text == "REPLAY DAILY")
+ assert(("Low block: JUMP or Space as it nears." if daily_open_buttons else "Low: swipe up or press Space as it nears.") in g.message.text and g.action.text == "REPLAY DAILY")
 
  # Classic modes name the tall-block input in either control layout.
  var classic_buttons: bool = g.options.buttons
@@ -439,7 +439,7 @@ func run():
  # The result remedy names the selected input without relying on hazard color.
  var hazard_original_buttons = g.options.buttons
  for hazard_mode in ["easy", "normal", "hard", "daily"]:
-  for hazard_case in [["beam", true, "Overhead arch: use SLIDE as it nears."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: side swipe or Left/Right. No jump."]]:
+  for hazard_case in [["beam", true, "Overhead arch: use SLIDE as it nears."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low: swipe up or press Space as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: side swipe or Left/Right. No jump."]]:
    g.mode = hazard_mode
    g.options.buttons = hazard_case[1]
    g.start_level()

@@ -3750,6 +3750,7 @@ func update_hud():
    var chapter_left := ceili(chapter_time - elapsed)
    var piece: String = PIECES[level].to_upper()
    progress_label.text = "SURVIVE %ds · %s" % [chapter_left, piece] if chapter_left > 0 and chapter_left <= 5 else "PATH TO %s: %d%%" % [piece, mini(100, int(elapsed / chapter_time * 100))]
+   if level == 4 and chapter_left > 0 and chapter_left <= 5: progress_label.text = "SURVIVE %ds · THEN OFFER A MOCHI" % chapter_left
   else:
    progress_label.text = guardian_shield_cue()
  elif mode == "mission" and running and mission_phase < 2:

@@ -103,6 +103,12 @@ func run():
  assert("1s to Eclipse Key" in g.message.text)
  assert_pause_back(g)
  g.on_action()
+ g.update_hud()
+ assert(g.progress_label.text == "SURVIVE 1s · THEN OFFER A MOCHI")
+ assert(g.pieces.size() == 4 and not g.pending_advance)
+ g.spawn_time = 999.0
+ g._process(0.2)
+ assert(g.pending_advance and g.action.text == "OFFER A MOCHI" and g.pieces.size() == 4)
  g.mode = "daily"
  g.stats.erase("daily_last_date")
  g.start_level()

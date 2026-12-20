@@ -4340,7 +4340,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
      if active_streak == 1: result_note = "%dm short · 2-day streak still possible" % remaining
      elif active_streak >= 2: result_note = "%dm short · %d-day streak still live" % [remaining, active_streak]
     if is_new_best: result_note += "\nNew Daily best score!"
-   if rng.seed == daily_seed(): result_note += "\nSame route until local midnight."
+   result_note += "\nSame route until local midnight." if rng.seed == daily_seed() else "\nNext run uses today's new route."
  var duration := format_hud_elapsed(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat

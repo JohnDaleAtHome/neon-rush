@@ -383,6 +383,10 @@ func run():
  g.distance = 282.0
  g.finish_run("Low block: jump as it gets close.")
  assert(not "Same route until local midnight." in g.message.text and g.action.text == "RETRY DAILY")
+ assert("Next run uses today's new route." in g.message.text)
+ var old_route_seed: int = g.rng.seed
+ g.on_action()
+ assert(g.running and g.rng.seed == g.daily_seed() and g.rng.seed != old_route_seed)
  g.start_level()
  g.stats["daily_last_date"] = g.daily_date()
  g.distance = 300.2

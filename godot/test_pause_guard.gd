@@ -249,14 +249,14 @@ func run():
  assert("Last heart  Pts 1,284" in g.hud.text)
  g.options.buttons = true
  g.toggle_pause()
- assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nSurvive 7s to face the Guardian.\nHearts 1 · 1,284 pts · Elapsed 1m 07s\nArch: SLIDE or Down.\nLow block: JUMP or Space."))
+ assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nGuardian in 7s. No mochi needed.\nHearts 1 · 1,284 pts · Elapsed 1m 07s\nArch: SLIDE or Down.\nLow block: JUMP or Space."))
  assert_pause_back(g)
  g._process(2)
  assert(g.mission_time == 11.0 and g.elapsed == 67.9)
  g.on_action()
  assert(not g.paused and g.mission_time == 11.0 and g.score == 1284)
  g.options.buttons = false
- for crossing in [[14.9, "Survive 4s to face the Guardian."], [15.0, "Guardian wakes 3s after resume."], [17.2, "Guardian wakes 1s after resume."]]:
+ for crossing in [[14.9, "Guardian in 4s. No mochi needed."], [15.0, "Guardian wakes 3s after resume."], [17.2, "Guardian wakes 1s after resume."]]:
   g.mission_time = crossing[0]
   g.toggle_pause()
   assert(crossing[1] in g.message.text)

@@ -5644,6 +5644,9 @@ func illustrated_menu_text() -> String:
   return "Mochi and the Moon Bridge\n\nReach %dm to clear the Daily Ritual.\nThe route changes at local midnight." % DAILY_GOAL
  if mode == "chase":
   return "Mochi and the Moon Bridge\n\nOutrun the Shadow.\nCatch treats to push it back."
+ if mode in ["easy", "normal", "hard"]:
+  var pace: String = {"easy": "gentle", "normal": "standard", "hard": "fast"}[mode]
+  return "Mochi and the Moon Bridge\n\nEndless score run · %s pace\nOne unshielded hit ends the run." % pace
  return illustrated_menu_default
 
 func start_action_label() -> String:

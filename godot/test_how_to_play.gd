@@ -130,6 +130,12 @@ func run():
  g.mode_select.select(0)
  g.mode_select.item_selected.emit(0)
  assert(g.message.text == menu_default and g.action.text == "RESUME JOURNEY")
+ for endless in [["easy", "CHILL", "gentle"], ["normal", "CLASSIC", "standard"], ["hard", "RUSH", "fast"]]:
+  var idx: int = g.mode_names.find(endless[0])
+  g.mode_select.select(idx)
+  g.mode_select.item_selected.emit(idx)
+  assert(g.action.text == "START " + endless[1])
+  assert("Endless score run · %s pace\nOne unshielded hit ends the run." % endless[2] in g.message.text)
  var chase_index: int = g.mode_names.find("chase")
  g.mode_select.select(chase_index)
  g.mode_select.item_selected.emit(chase_index)

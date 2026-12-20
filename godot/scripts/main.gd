@@ -5638,6 +5638,8 @@ func shown_average(rows: Array) -> String:
 # first-ever launch read "BEGIN / RESUME JOURNEY" and re-picking Story with
 # a saved checkpoint read "START STORY".
 func illustrated_menu_text() -> String:
+ if mode == "story" and level > 0 and level < LEVEL_NAMES.size():
+  return "Mochi and the Moon Bridge\n\nResume at %s.\n%d of %d bridge pieces saved." % [LEVEL_NAMES[level], pieces.size(), PIECES.size()]
  if mode == "mission":
   return "Mochi and the Moon Bridge\n\nGather 6 mochi. Survive the Frost Crossing.\nThen face the Guardian."
  if mode == "daily":

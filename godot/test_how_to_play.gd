@@ -119,6 +119,8 @@ func run():
  g.pieces = g.PIECES.slice(0, 2)
  g.save_checkpoint()
  assert(g.LEVEL_NAMES[2] in g.mode_select.get_item_text(0))
+ g.return_menu()
+ assert("Resume at Cinnamon Grove.\n2 of 5 bridge pieces saved." in g.message.text)
  var menu_default: String = g.message.text
  var mission_index: int = g.mode_names.find("mission")
  g.mode_select.select(mission_index)

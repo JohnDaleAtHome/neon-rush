@@ -4563,6 +4563,9 @@ func refresh_mode_bests():
    elif streak >= 2 and last_clear == date_days_ago(1):
     label = "DAILY · keep %d-day streak" % streak
     if best > 0: label += " · PB %s" % format_result_number(best)
+   elif streak == 1 and last_clear == date_days_ago(1):
+    label = "DAILY · 2-day streak goal"
+    if best > 0: label += " · PB %s" % format_result_number(best)
   mode_select.set_item_text(i, label)
 
 func load_stats():

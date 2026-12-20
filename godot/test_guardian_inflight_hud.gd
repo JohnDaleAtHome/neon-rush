@@ -12,7 +12,7 @@ func run():
  assert(g.guardian_shield_cue()=="SHIELD CLOSED - LINED UP", "the quiet Story cue confirms alignment")
  g.lane=original_lane
  g.options.buttons=false;g.update_hud()
- assert(g.progress_label.text=="SHIELD CLOSED · SWIPE UP AS BOLT NEARS")
+ assert(g.progress_label.text=="SHIELD CLOSED · SWIPE UP/SPACE NEAR BOLT")
  g.options.buttons=true;g.update_hud()
  g.toggle_pause()
  assert(g.message.text.ends_with("Bolt aims center: left/right or jump as it nears"))
@@ -65,7 +65,7 @@ func run():
  g.lane=1;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - LEFT/RIGHT OR JUMP" and g.progress_label.text=="SHIELD OPEN · JUMP WHEN BOLT NEARS")
  g.options.buttons=false;g.update_hud()
- assert(g.progress_label.text=="SHIELD OPEN · SWIPE UP AS BOLT NEARS")
+ assert(g.progress_label.text=="SHIELD OPEN · SWIPE UP/SPACE NEAR BOLT")
  g.options.buttons=true;g.update_hud()
  g.lane=g.boss_lane;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN - FIRE NOW")

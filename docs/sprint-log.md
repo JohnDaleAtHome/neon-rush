@@ -6248,3 +6248,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: If a partial chain expires while a magnet still has time, the status strip names both and keeps the magnet countdown visible. With no active magnet the one-treat-short cue is unchanged.
 - Verdict: improved. Inspected [320px gestures before](sprint-shots/c1298-320x568-before.png) / [after](sprint-shots/c1298-320x568-after.png) and [landscape buttons before](sprint-shots/c1298-844x390-before.png) / [after](sprint-shots/c1298-844x390-after.png) on an actual expiration with 1.58s of magnet time left. The existing one-line strip explains the active bar instead of making it look like the magnet expired too.
 - Regression: targeted 4/4 covers the 1.6s and final 0.9s live labels, unchanged bar and chain state, and the ordinary expiry without a magnet. Latest exact 107/107 at 17:49:01 SGT.
+
+### Cycle 1299 (Dec 20) - tell players a second shield does not add a charge (db437f36)
+- What: Collecting another shield while one is already held adds No Extra Charge to the HUD note. A first pickup still says Shield Up. No pickup, scoring or protection rule changed.
+- Verdict: improved. Inspected [320px gestures before](sprint-shots/c1299-320x568-before.png) / [after](sprint-shots/c1299-320x568-after.png) and [landscape buttons before](sprint-shots/c1299-844x390-before.png) / [after](sprint-shots/c1299-844x390-after.png) after two actual shield pickups. The one-line message states the limit without sending players to Help or adding to the playfield coverage.
+- Regression: targeted 4/4 and the seven-check shield probe, including the first-pickup distinction, reduced-motion repeat pickup, and the unchanged existing feedback. Latest exact 107/107 at 17:49:01 SGT.

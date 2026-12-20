@@ -6524,3 +6524,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Inspected [320px left warning before](sprint-shots/c1354-320x568-warning-before.png) / [after](sprint-shots/c1354-320x568-warning-after.png) and [landscape center bolt before](sprint-shots/c1354-844x390-incoming-before.png) / [after](sprint-shots/c1354-844x390-incoming-after.png) at matched live phases and three hearts. The controls fit their original two-row area and Resume stays in place.
 - Regression: full native 107/107 at 03:42:29 SGT on incoming verified remote main 7e25f259. All four fresh batches (20/26/31/30), suite names and logs matched. Targeted 4/4 after the text-only edit (guardian aim, in-flight HUD, eclipse rings and portrait).
 - Cadence: no 03:28 wake was delivered to this task. No improvement counted for that slot; the 03:38 wake resumed normal work.
+
+### Cycle 1356 (Dec 21) - name Space in the live guardian bolt warning (5841aa18)
+- What: When a guardian bolt targets the player's lane with touch buttons off, the live jump prompt now names Space beside the upward swipe. The prompt still names the shield state and says to jump when near the bolt. No inputs, attack timing or button-mode copy changed.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1356-320x568-closed-before.png) / [after](sprint-shots/c1356-320x568-closed-after.png) and [landscape before](sprint-shots/c1356-844x390-closed-before.png) / [after](sprint-shots/c1356-844x390-closed-after.png) at the same live left-lane bolt phase. Shortened the first draft after it exceeded the HUD backing. The final cue fits on the existing row, with the same separate lane hint and shield status.
+- Regression: targeted 4/4 (guardian HUD, aim, eclipse rings and portrait framing), including both shield states. Latest exact native 107/107 at 03:42:29 SGT on incoming 7e25f259.
+- Cadence: no 03:48 wake reached this task. Nothing counted for that slot; work resumed at 03:58.

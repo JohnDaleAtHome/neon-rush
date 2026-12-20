@@ -1027,7 +1027,8 @@ func request_discard(destination: String):
    message.text += "\nYour next Mission starts at Phase 1."
   if destination == "restart" and mode == "chase":
    message.text += "\nThe Shadow starts %dm behind." % int(SHADOW_INITIAL_GAP)
-  if destination == "menu" and mode == "story": message.text += "\nYour Story checkpoint is kept."
+  if destination == "menu" and mode == "story":
+   message.text += "\nYour Story checkpoint is kept." if level > 0 else "\nNo Story checkpoint yet."
   if destination == "restart" and mode == "story" and not pieces.is_empty():
    message.text += "\nEarlier bridge pieces are kept."
   adapt_layout()

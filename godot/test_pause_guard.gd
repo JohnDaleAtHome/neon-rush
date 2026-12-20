@@ -59,6 +59,19 @@ func run():
  g.level = 0
  g.pieces = []
  g.start_level()
+ g.elapsed = 8.0
+ g.toggle_pause()
+ g.request_discard("menu")
+ assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nNo Story checkpoint yet.")
+ assert_pause_back(g)
+ g.on_action()
+ assert(g.running and not g.paused and g.elapsed == 8.0)
+ g.toggle_pause()
+ g.request_discard("menu")
+ g.request_discard("menu")
+ assert(not g.running and g.level == 0 and g.pieces.is_empty() and g.action.text == "BEGIN JOURNEY")
+ g.on_action()
+ assert(g.running and g.level == 0 and g.elapsed == 0)
  for dew_case in [[3, "Launch pad: 3 / 6 dew"], [4, "Launch pad: 2 dew drops left"], [5, "Launch pad: 1 dew drop left"]]:
   g.dew = dew_case[0]
   g.toggle_pause()

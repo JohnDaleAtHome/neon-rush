@@ -3048,6 +3048,9 @@ func _process(dt):
     if mode == "story" and level == 0 and dew == 3 and treats_this_frame < 3:
      pickup_feedback = "HALFWAY TO THE MOON DEW VIAL"
      pickup_feedback_time = 1.8
+    elif mode == "story" and level == 0 and dew == 4 and pickup_feedback == "HALFWAY TO THE MOON DEW VIAL" and pickup_feedback_time > 0.0:
+     # Keep a visible halfway cue accurate without restarting its clock.
+     pickup_feedback = "MOON DEW VIAL: 4 / 6 FULL"
     if mode == "story" and level == 0 and dew == 5 and treats_this_frame < 3:
      pickup_feedback = "ONE MORE DEW!"
      pickup_feedback_time = 1.6

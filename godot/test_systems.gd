@@ -59,7 +59,18 @@ func run():
  g.pieces = []
  g.start_level()
  g.running = true
- g.dew = 4
+ g.dew = 2
+ g.spawn_time = 999.0
+ for drop in [3, 4]:
+  var dew_drop = g.box(Vector3.ONE, Vector3(0,1,0), Color.WHITE)
+  dew_drop.set_meta("kind", "orb")
+  g.entities.append(dew_drop)
+  g._process(0.01)
+  assert(g.dew == drop and g.status_label.text == g.pickup_feedback)
+  if drop == 3:
+   assert(g.pickup_feedback == "HALFWAY TO THE MOON DEW VIAL" and g.pickup_feedback_time == 1.8)
+  else:
+   assert(g.pickup_feedback == "MOON DEW VIAL: 4 / 6 FULL" and g.pickup_feedback_time < 1.8)
  var fifth_dew = g.box(Vector3.ONE,Vector3(0,1,0),Color.WHITE)
  fifth_dew.set_meta("kind","orb")
  g.entities.append(fifth_dew)

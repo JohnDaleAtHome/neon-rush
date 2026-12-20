@@ -106,6 +106,12 @@ func run():
  g.entities.append(sixth)
  g._process(0.016)
  assert(g.mission_cores == 6 and g.mission_phase == 0)
+ g.toggle_pause()
+ assert("All six mochi found.\nFrost crossing starts on resume." in g.message.text)
+ var pickup_time: float = g.elapsed
+ g._process(1.0)
+ assert(g.mission_phase == 0 and g.elapsed == pickup_time)
+ g.on_action()
  g._process(0.016)
  assert(g.mission_phase == 1 and g.mission_time == 0.0)
  assert(g.message.text == "Arches: Down or SLIDE.\nLow blocks: Space or JUMP." and g.banner_time == 4.0, "the frost phase pairs both hazards with their controls for four seconds")

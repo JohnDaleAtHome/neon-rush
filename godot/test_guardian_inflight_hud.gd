@@ -49,6 +49,9 @@ func run():
  assert(g.approaching_guardian_bolt_lane()==1 and g.message.text=="BOLT IN CENTER - STAY CLEAR")
  assert(g.boss_lane==0 and g.progress_label.text=="SHIELD OPEN - MOVE LEFT, FIRE")
  g.boss_hp=1;g.update_hud();assert(g.progress_label.text=="FINAL HIT - MOVE LEFT, FIRE")
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Bolt in center: stay clear\nFinal hit: move left, then fire"))
+ g.toggle_pause()
  g.boss_hp=3
  g.lane=1;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - LEFT/RIGHT OR JUMP" and g.progress_label.text=="SHIELD OPEN · JUMP WHEN BOLT NEARS")
@@ -58,6 +61,9 @@ func run():
  g.lane=g.boss_lane;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN - FIRE NOW")
  assert(g.fire_button.modulate.r < 1.0, "a bolt in another lane does not suppress the mint cue")
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Bolt in center: stay clear\nShield open: FIRE now"))
+ g.toggle_pause()
  g.lane=2
  g.guardian_feedback="HIT! Guardian 2 / 3";g.guardian_feedback_time=.9;g.boss_hits=2;g.boss_hp=1;g.update_hud()
  assert(g.status_label.text==g.guardian_feedback)

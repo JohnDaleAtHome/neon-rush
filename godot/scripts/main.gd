@@ -805,6 +805,10 @@ func pause_guardian_summary() -> String:
    shield_text = "%s.\nSwipe %s or up as it nears." % [bolt_place, ["right", "sideways", "left"][bolt_lane]]
   else:
    shield_text = "%s: %s" % [bolt_place, dodge]
+   if not bolt_warning and last_open and boss_hits < 2 and lane != bolt_lane and boss_lane != bolt_lane:
+    var opening := "Final hit" if boss_hp == 1 else "Shield open"
+    var fire_step := "FIRE now" if lane == boss_lane else "move %s, then fire" % ["left", "to center", "right"][boss_lane]
+    shield_text += "\n%s: %s" % [opening, fire_step]
  elif last_open:
   if boss_hits >= 2:
    shield_text = "Two hits per opening. Wait for the next."

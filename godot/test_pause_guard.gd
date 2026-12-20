@@ -237,6 +237,16 @@ func run():
  g.on_action()
  assert(not g.paused and g.mission_time == 11.0 and g.score == 1284)
  g.options.buttons = false
+ for crossing in [[14.9, "Survive 4s to face the Guardian."], [15.0, "Guardian wakes 3s after resume."], [17.2, "Guardian wakes 1s after resume."]]:
+  g.mission_time = crossing[0]
+  g.toggle_pause()
+  assert(crossing[1] in g.message.text)
+  assert(g.message.text.ends_with("Arch: swipe down or Down key.\nLow block: swipe up or Space."))
+  assert_pause_back(g)
+  g._process(2)
+  assert(g.mission_phase == 1 and g.mission_time == crossing[0])
+  g.on_action()
+ g.mission_time = 11.0
  g.toggle_pause()
  assert(g.message.text.ends_with("Arch: swipe down or Down key.\nLow block: swipe up or Space."))
  g.options.buttons = true

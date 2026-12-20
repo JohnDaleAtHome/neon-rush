@@ -902,7 +902,9 @@ func toggle_pause():
   elif mode == "mission":
    if mission_phase == 1:
     var crossing_controls := "Arch: SLIDE or Down.\nLow block: JUMP or Space." if options.buttons else "Arch: swipe down or Down key.\nLow block: swipe up or Space."
-    message.text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Moon Crossing\nSurvive %ds to face the Guardian.\nHearts %d · %s pts · Elapsed %s\n%s" % [mission_wake_seconds(), hearts, format_result_number(int(score)), format_hud_elapsed(int(elapsed)), crossing_controls]
+    var crossing_left := mission_wake_seconds()
+    var crossing_goal := ("Guardian wakes %ds after resume." if crossing_left <= 3 else "Survive %ds to face the Guardian.") % crossing_left
+    message.text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Moon Crossing\n%s\nHearts %d · %s pts · Elapsed %s\n%s" % [crossing_goal, hearts, format_result_number(int(score)), format_hud_elapsed(int(elapsed)), crossing_controls]
    elif mission_phase == 2:
     message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
    elif mission_cores >= 6:

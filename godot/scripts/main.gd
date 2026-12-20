@@ -3499,7 +3499,8 @@ func format_hud_elapsed(seconds: int) -> String:
  return "%dh %02dm %02ds" % [seconds / 3600, (seconds % 3600) / 60, seconds % 60]
 
 func hud_has_extra_metrics() -> bool:
- return mode == "chase" or (mode == "story" and level in [4, 5]) or (mode == "mission" and mission_phase == 2)
+ # The safe finale no longer has a Guardian health row to fit.
+ return not finale and (mode == "chase" or (mode == "story" and level in [4, 5]) or (mode == "mission" and mission_phase == 2))
 
 func update_hud():
  var timer := format_hud_elapsed(int(elapsed))

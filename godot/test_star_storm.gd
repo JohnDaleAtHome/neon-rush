@@ -104,6 +104,11 @@ func run():
  # One heart left: the storm still cannot hurt; it is a celebration.
  g.hearts=1;g.update_hud()
  assert(g.hud.modulate == Color.WHITE and not "Last heart" in g.hud.text, "the safe star storm has no low-health warning")
+ g.options.compact=false;g.update_hud()
+ assert(g.hud.get_theme_font_size("font_size")==17 and not "Guardian" in g.hud.text, "the safe finale has room for the normal HUD font")
+ g.options.compact=true;g.apply_options()
+ assert(g.hud.get_theme_font_size("font_size")==14, "the finale still honors the smaller-text preference")
+ g.options.compact=false;g.apply_options()
  # Pause freezes the storm clock.
  g.toggle_pause()
  var stars_at_pause: int = g.finale_stars

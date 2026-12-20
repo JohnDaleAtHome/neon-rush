@@ -3403,6 +3403,10 @@ func begin_finale():
  # and a third status line read as duplicated text in review frames.
  guardian_feedback=""
  guardian_feedback_time=0.0
+ # Drop the encounter's damage notice, but keep a score-record cue if it just fired.
+ if pickup_feedback.begins_with("-1 HEART") or "HIT: -1 HEART" in pickup_feedback or pickup_feedback in ["SHIELD SAVED YOU", "RING BLOCKED - SHIELD USED", "BOLT BLOCKED - SHIELD USED"]:
+  pickup_feedback = ""
+  pickup_feedback_time = 0.0
  sound("finale_start")
  for entry in entities.duplicate():
   entities.erase(entry)

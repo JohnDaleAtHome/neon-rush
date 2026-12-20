@@ -48,7 +48,11 @@ func run():
  land_hits(g,3)
  assert(g.boss_hp==1 and g.boss_hits==2)
  next_open_window(g)
+ g.options.motion_system=false;g.options.motion=true
+ g.hearts=2;g.guard=0.0;g.last_hit_kind="bolt";g.hurt()
+ assert(g.hearts==1 and "BOLT HIT: -1 HEART" in g.pickup_feedback)
  land_hits(g,1)
+ assert(not "BOLT HIT" in g.status_label.text and not "BOLT HIT" in g.pickup_feedback,"combat damage text does not cross into the safe finale")
  # Finale entry: fight won but run still live; field swept; cues cleared.
  assert(g.finale and g.running and g.boss != null)
  assert(not g.boss.get_node("EclipseRing").visible and g.boss.get_node("EclipseMask").visible)

@@ -6463,3 +6463,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: With touch buttons hidden, Neon Meadow now pairs the bale jump with Space and the bee dodge with the Left/Right keys. The six-drop objective and on-screen-button copy are unchanged. No input changes.
 - Verdict: improved. Inspected [320px before](sprint-shots/c1341-320x568-before.png) / [after](sprint-shots/c1341-320x568-after.png) and [landscape before](sprint-shots/c1341-844x390-before.png) / [after](sprint-shots/c1341-844x390-after.png) at 13m and zero drops. Both tips fit their existing rows and keep the story line, drop count and launch-pad goal in view.
 - Regression: targeted 4/4, including both openers, bale and bee interaction and portrait layout. Latest exact native 107/107 at 01:03:00 SGT.
+
+### Cycle 1342 (Dec 21) - show keyboard controls on block-run openers (f39f191f)
+- What: Daily, Chill, Classic and Rush now pair the touch gestures with Space and the left/right arrow keys in the opening hint when touch buttons are off. On-screen-button hints are unchanged.
+- Verdict: improved. Inspected [320px Daily before](sprint-shots/c1342-320x568-daily-before.png) / [after](sprint-shots/c1342-320x568-daily-after.png) and [landscape Classic before](sprint-shots/c1342-844x390-normal-before.png) / [after](sprint-shots/c1342-844x390-normal-after.png) at matching 20/21m HUD distances. Shortened the draft after the first render wrapped the arrows into the Daily goal. The final two arrows are visible, the hint stays on one line, and streak, magnet and goal copy remain visible as applicable.
+- Regression: targeted 4/4 (Daily ritual, in-play state, systems and portrait framing). Latest exact native 107/107 at 01:03:00 SGT.

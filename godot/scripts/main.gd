@@ -5640,6 +5640,8 @@ func shown_average(rows: Array) -> String:
 func illustrated_menu_text() -> String:
  if mode == "mission":
   return "Mochi and the Moon Bridge\n\nGather 6 mochi. Survive the Frost Crossing.\nThen face the Guardian."
+ if mode == "daily":
+  return "Mochi and the Moon Bridge\n\nReach %dm to clear the Daily Ritual.\nThe route changes at local midnight." % DAILY_GOAL
  return illustrated_menu_default
 
 func start_action_label() -> String:

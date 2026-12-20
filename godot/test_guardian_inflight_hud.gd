@@ -47,7 +47,9 @@ func run():
  for t in range(54):g._process(1.0/60)
  assert(g.last_open and g.hearts==3 and g.guardian_bolt_approaching())
  assert(g.approaching_guardian_bolt_lane()==1 and g.message.text=="BOLT IN CENTER - STAY CLEAR")
- assert(g.progress_label.text=="SHIELD OPEN - ALIGN AND FIRE")
+ assert(g.boss_lane==0 and g.progress_label.text=="SHIELD OPEN - MOVE LEFT, FIRE")
+ g.boss_hp=1;g.update_hud();assert(g.progress_label.text=="FINAL HIT - MOVE LEFT, FIRE")
+ g.boss_hp=3
  g.lane=1;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - LEFT/RIGHT OR JUMP" and g.progress_label.text=="SHIELD OPEN · JUMP WHEN BOLT NEARS")
  g.options.buttons=false;g.update_hud()

@@ -109,5 +109,24 @@ func run():
  assert(not g.running and g.shield and g.hearts == 1 and "Shadow caught you" in g.message.text, "the Shadow can end a run without consuming an equipped shield")
  assert("Shadow caught you: 1 heart left.\nShields won't stop it. Grab treats." in g.message.text)
  assert(g.action.text == "RETRY CHASE")
+ g.mode = "story"
+ g.level = 4
+ g.pieces = g.PIECES.slice(0,4)
+ g.start_level()
+ g.shield = true
+ g.pickup_feedback_time = 0.0
+ g.shadow_gap = 6.0
+ g.update_hud()
+ assert(g.status_label.text == "SHIELD READY · BLOCKS 1 HIT")
+ g.shadow_gap = 5.9
+ g.update_hud()
+ assert(g.status_label.text == "GRAB TREATS · SHIELD CAN'T STOP SHADOW")
+ g.magnet_time = 1.5
+ g.update_hud()
+ assert(g.status_label.text == "SHIELD + MAGNET 1.5s")
+ g.magnet_time = 0.0
+ g.shadow_gap = 2.5
+ g._process(0.01)
+ assert(not g.running and g.shield and g.action.text == "RETRY CHECKPOINT")
  print("PASS shadow motion, Chase HUD, and post-gold shadow meter respects magnet priority")
  quit()

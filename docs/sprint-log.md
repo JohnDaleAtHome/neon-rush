@@ -6640,3 +6640,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: After a first clear yesterday, the Daily pause card now says today's clear would make a two-day streak. A gap of two or more dates shows no such promise, and longer streaks retain their own prompt.
 - Verdict: improved. Inspected [320px before](sprint-shots/c1378-320x568-before.png) / [after](sprint-shots/c1378-320x568-after.png) and [landscape before](sprint-shots/c1378-844x390-before.png) / [after](sprint-shots/c1378-844x390-after.png) from 17m short with 596 points. The prompt is readable even when the small HUD is hidden in landscape. Resume and the other controls stay put.
 - Regression: targeted 4/4, including the date boundary, longer streaks and other pause/discard paths. Latest exact native 107/107 at 07:05:16 SGT on 4f5a39f8.
+
+### Cycle 1379 (Dec 21) - show the two-day streak goal before choosing Daily (5a0ccfa4)
+- What: The mode picker shows the first streak goal alongside the Daily personal best if yesterday was the first clear. Today's completed state, longer active streaks and older records keep their existing labels.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1379-320x568-before.png) / [after](sprint-shots/c1379-320x568-after.png) and [landscape before](sprint-shots/c1379-844x390-before.png) / [after](sprint-shots/c1379-844x390-after.png). With Story still selected, the Daily row now shows both the 2-day streak goal and PB 3,450 without clipping or moving any row vertically.
+- Regression: targeted 4/4 after editing. Fresh exact native 107/107 on incoming verified remote 263b9694 at 07:55:30 SGT; all 107 inventory entries match unique pass lines and exit-zero logs. Streak logic and saves are unchanged.

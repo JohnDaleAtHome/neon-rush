@@ -6453,3 +6453,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The opening now pairs Down with the branch slide and Space with the ice jump even when touch buttons are hidden. It drops the duplicate alternate level name from the hint and keeps the firefly objective. Movement and the encounter are unchanged.
 - Verdict: improved. Inspected [320px swipe before](sprint-shots/c1339-320x568-before.png) / [after](sprint-shots/c1339-320x568-after.png) and [landscape buttons before](sprint-shots/c1339-844x390-before.png) / [after](sprint-shots/c1339-844x390-after.png) at the same 13m with three hearts. The new controls fit their original rows above the Cinnamon Blossom meter, without moving the firefly reminder.
 - Regression: targeted 4/4, including both Cinnamon Grove opening layouts, hazard collisions and the bridge handoff. Latest exact native 107/107 at 01:03:00 SGT.
+
+### Cycle 1340 (Dec 21) - show how to jump craters and dodge serpents in Silver Dunes (4106b65e)
+- What: The opening now identifies the tall hazards as serpents, matching what the player sees and what the retry card names. With touch buttons hidden, it adds Space for craters and Left/Right for serpents. Actual inputs and obstacles are unchanged.
+- Verdict: improved. Inspected [320px swipe before](sprint-shots/c1340-320x568-before.png) / [after](sprint-shots/c1340-320x568-after.png) and [landscape buttons before](sprint-shots/c1340-844x390-before.png) / [after](sprint-shots/c1340-844x390-after.png) at 13m and three hearts. Both hazard hints fit the original rows above the Silver Lantern meter.
+- Regression: targeted 4/4, including both control layouts, authored obstacle contact rules and the bridge handoff. Latest exact native 107/107 at 01:03:00 SGT.

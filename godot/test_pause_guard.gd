@@ -217,6 +217,12 @@ func run():
  g.score = 1284
  g.elapsed = 67.9
  g.toggle_pause()
+ g.request_discard("menu")
+ assert(g.message.text.ends_with("Your current attempt will end.\nYour next Mission starts with 0 mochi."))
+ assert_pause_back(g)
+ g.on_action()
+ assert(g.running and not g.paused and g.mission_cores == 5 and g.elapsed == 67.9)
+ g.toggle_pause()
  assert(g.message.text.ends_with("Phase 1 / 3: Gather mochi\n1 mochi left to open the crossing.\nHearts 1 · 1,284 pts · Time 1m 07s\nLow blocks: JUMP or Space."))
  assert_pause_back(g)
  g._process(2)
@@ -278,6 +284,15 @@ func run():
  g.toggle_pause()
  g.request_discard("menu")
  assert(not "Your next Mission" in g.message.text)
+ g.on_action()
+ g.elapsed = 12.0
+ g.mission_cores = 5
+ g.toggle_pause()
+ g.request_discard("menu")
+ g.request_discard("menu")
+ assert(not g.running and g.mode == "mission" and g.action.text == "START MISSION")
+ g.on_action()
+ assert(g.running and g.mission_cores == 0 and g.elapsed == 0.0)
  for gold_case in [["normal", 173.0, 7, "Gold: 77m and 3 treats to go"], ["chase", 272.0, 9, "Gold: 1 treat to go"], ["easy", 249.9, 10, "Gold: 1m to go"], ["hard", 250.0, 10, "Gold goal met!"]]:
   g.mode = gold_case[0]
   g.start_level()

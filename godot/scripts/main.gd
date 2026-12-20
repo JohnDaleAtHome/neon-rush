@@ -1023,8 +1023,9 @@ func request_discard(destination: String):
    elif mission_cores > 0: message.text += "\nStart again with 0 of 6 mochi."
   if cleared_mission:
    message.text += "\nMission clear and +%s bonus pts count." % format_result_number(starlight_points()) if finale_stars > 0 else "\nMission completion still counts."
-  elif destination == "menu" and mode == "mission" and mission_phase > 0:
-   message.text += "\nYour next Mission starts at Phase 1."
+  elif destination == "menu" and mode == "mission":
+   if mission_phase > 0: message.text += "\nYour next Mission starts at Phase 1."
+   elif mission_cores > 0: message.text += "\nYour next Mission starts with 0 mochi."
   if destination == "restart" and mode == "chase":
    message.text += "\nThe Shadow starts %dm behind." % int(SHADOW_INITIAL_GAP)
   if destination == "menu" and mode == "story":

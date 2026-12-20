@@ -623,5 +623,22 @@ func run():
  g.adapt_layout()
  assert(g.message.size.x == 354.0)
 
+ # The fatal hit can still be on screen when the player hits Retry.
+ g.options.light = false
+ g.options.motion_system = false
+ g.options.motion = false
+ g.mode = "chase"
+ g.start_level()
+ g.guard = 0.0
+ g.hearts = 1
+ g.last_hit_kind = "tall"
+ g.hurt()
+ assert(g.action.text == "RETRY CHASE" and g.score_pops.any(func(pop): return pop.node.text == "-1 HEART"))
+ g.on_action()
+ assert(g.running and g.hearts == 3 and g.score_pops.map(func(pop): return pop.node.text) == ["GO!"], "retry only shows the fresh run cue")
+ g.options.motion = true
+ g.start_level()
+ assert(g.score_pops.is_empty() and g.pickup_feedback == "GO!", "reduced motion retry keeps text only")
+
  print("PASS test_stats_in_play")
  quit()

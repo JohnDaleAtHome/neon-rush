@@ -1183,6 +1183,12 @@ func start_level(play_start_cue: bool = true):
  # W26 cycle 85: RETRY hit during the score count-up (c84) must cancel it,
  # or it keeps overwriting message.text into the fresh run.
  beat_countup_target = -1
+ # A quick retry should not carry the previous run's floating feedback.
+ for pop in score_pops:
+  if is_instance_valid(pop.node):
+   pop.node.hide()
+   pop.node.queue_free()
+ score_pops.clear()
  if mode == "daily": rng.seed = daily_seed()
  clear_encounter()
  for item in entities: item.queue_free()

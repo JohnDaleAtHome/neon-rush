@@ -6458,3 +6458,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The opening now identifies the tall hazards as serpents, matching what the player sees and what the retry card names. With touch buttons hidden, it adds Space for craters and Left/Right for serpents. Actual inputs and obstacles are unchanged.
 - Verdict: improved. Inspected [320px swipe before](sprint-shots/c1340-320x568-before.png) / [after](sprint-shots/c1340-320x568-after.png) and [landscape buttons before](sprint-shots/c1340-844x390-before.png) / [after](sprint-shots/c1340-844x390-after.png) at 13m and three hearts. Both hazard hints fit the original rows above the Silver Lantern meter.
 - Regression: targeted 4/4, including both control layouts, authored obstacle contact rules and the bridge handoff. Latest exact native 107/107 at 01:03:00 SGT.
+
+### Cycle 1341 (Dec 21) - teach keyboard moves in the first Story chapter (2ce5904e)
+- What: With touch buttons hidden, Neon Meadow now pairs the bale jump with Space and the bee dodge with the Left/Right keys. The six-drop objective and on-screen-button copy are unchanged. No input changes.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1341-320x568-before.png) / [after](sprint-shots/c1341-320x568-after.png) and [landscape before](sprint-shots/c1341-844x390-before.png) / [after](sprint-shots/c1341-844x390-after.png) at 13m and zero drops. Both tips fit their existing rows and keep the story line, drop count and launch-pad goal in view.
+- Regression: targeted 4/4, including both openers, bale and bee interaction and portrait layout. Latest exact native 107/107 at 01:03:00 SGT.

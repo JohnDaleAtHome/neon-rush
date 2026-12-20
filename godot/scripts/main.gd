@@ -3777,7 +3777,7 @@ func update_hud():
    var left := mission_wake_seconds()
    progress_label.text = ("GUARDIAN WAKES IN %ds" if left <= 3 else "FROST CROSSING · SURVIVE %ds") % left
   if mission_phase == 1 and not paused and banner_time <= 0.0:
-   message.text = "Arches: SLIDE/Down. Low: JUMP/Space." if options.buttons else "Swipe down for arches, up for low blocks."
+   message.text = "Arches: SLIDE/Down. Low: JUMP/Space." if options.buttons else "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."
  elif mode == "mission" and running and mission_phase == 2:
   progress_label.text = live_starlight_cue() if finale else ("ALL LANES - WAIT, THEN JUMP" if options.buttons else "ALL LANES - WAIT, THEN SWIPE UP") if eclipse_ring_event=="telegraph" else ("ALL LANES: JUMP/SPACE AS IT NEARS" if options.buttons else "ALL LANES: SWIPE UP AS IT NEARS") if eclipse_ring_event=="incoming" else guardian_shield_cue()
  elif running and mode == "daily":

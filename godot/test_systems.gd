@@ -134,7 +134,7 @@ func run():
  assert(g.message.text == "Arches: SLIDE/Down. Low: JUMP/Space.", "the frost hint keeps the button and keyboard inputs after its banner")
  g.options.buttons = false
  g.update_hud()
- assert(g.message.text == "Swipe down for arches, up for low blocks.", "gesture mode keeps swipe guidance after the opening banner")
+ assert(g.message.text == "Arches: swipe down or Down key.\nLow blocks: swipe up or Space.", "gesture layout keeps the same swipe and keyboard hints after the opening banner")
  g.options.buttons = true
  g.update_hud()
  assert(g.message.text == "Arches: SLIDE/Down. Low: JUMP/Space.")

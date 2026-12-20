@@ -72,7 +72,7 @@ func run():
  g.toggle_pause()
  g.shield=true;g.magnet_time=1.5
  g.toggle_pause()
- assert(g.message.text.ends_with("Shield ready · Magnet 1.5s\nCollect treats to push it back."))
+ assert(g.message.text.ends_with("Shield ready · Magnet 1.5s\nGrab treats. Shield won't stop Shadow."))
  g.toggle_pause();g.guard=0.0;g.hurt()
  assert(not g.shield and g.hearts==1 and is_equal_approx(g.shadow_gap,5.7))
  g.toggle_pause()
@@ -87,5 +87,10 @@ func run():
  g.chain=0;g.chain_time=0.0
  g.toggle_pause()
  assert(not "1 treat to magnet" in g.message.text and g.message.text.ends_with("Collect treats to push it back."))
+ g.toggle_pause()
+ g.shield = true
+ g.shadow_gap = 2.5
+ g._process(0.01)
+ assert(not g.running and g.shield and g.hearts == 1 and "Shadow caught you" in g.message.text, "the Shadow can end a run without consuming an equipped shield")
  print("PASS shadow motion, Chase HUD, and post-gold shadow meter respects magnet priority")
  quit()

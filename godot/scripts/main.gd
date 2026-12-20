@@ -949,7 +949,7 @@ func toggle_pause():
    if magnet_time > 0.0: power_ups.append(pause_magnet_status())
    elif chain > 0 and chain_time > 0.0: power_ups.append(pause_chain_status())
    if not power_ups.is_empty(): message.text += "\n" + " · ".join(power_ups)
-   message.text += pause_shadow_advice()
+   message.text += "\nGrab treats. Shield won't stop Shadow." if shield and shadow_gap < 6.0 else pause_shadow_advice()
   else:
    var power_ups := pause_shield_status()
    if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()

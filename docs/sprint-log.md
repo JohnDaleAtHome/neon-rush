@@ -6408,3 +6408,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The Shadow Comet checkpoint card now names the hearts left when the shadow catches up, distinguishing that loss from running out of hearts. The treat and hit guidance, saved pieces, outcome record, retry and Chase wording are unchanged.
 - Verdict: improved. Inspected [320px one heart before](sprint-shots/c1330-320x568-before.png) / [after](sprint-shots/c1330-320x568-after.png) and [landscape two hearts before](sprint-shots/c1330-844x390-before.png) / [after](sprint-shots/c1330-844x390-after.png) at the same catch boundary. The clarification fits on the same line in each layout and keeps the advice and saved count visible.
 - Regression: targeted 4/4, including both remaining-heart values, the original retry, and unchanged Chase loss wording and history. Latest exact native 107/107 at 23:22:25 SGT.
+
+### Cycle 1331 (Dec 20) - show the keyboard jump after a Story bridge-gap loss (2cfb222d)
+- What: With touch buttons hidden, the checkpoint card calls out an all-lane gap and lists swipe up or Space. The previous hint named only the gesture. Button-mode and Chase retry copy are unchanged.
+- Verdict: improved. Inspected fatal collisions in the left lane in [portrait before](sprint-shots/c1331-320x568-before.png) / [after](sprint-shots/c1331-320x568-after.png) and the right lane in [landscape before](sprint-shots/c1331-844x390-before.png) / [after](sprint-shots/c1331-844x390-after.png). Both layouts fit the keyboard hint on the original row. The loss keeps all four saved pieces and returns to the same Retry Checkpoint action.
+- Regression: targeted 4/4, including original button-mode hint and jump/collision rules. Latest exact native 107/107 at 23:22:25 SGT.

@@ -6323,3 +6323,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: When pausing the last five seconds of the Storm Sea run, the frozen countdown names the turtle encounter rather than saying the Tide Pearl is imminent. Earlier pearl guidance, the run clock, encounter, and crossing save are unchanged.
 - Verdict: improved. Inspected [320px before](sprint-shots/c1313-320x568-before.png) / [after](sprint-shots/c1313-320x568-after.png) at 1s left and the last heart, and [landscape before](sprint-shots/c1313-844x390-before.png) / [after](sprint-shots/c1313-844x390-after.png) at 5s left and two hearts. The new text fits the same row and leaves elapsed time, three saved pieces and Resume visible.
 - Regression: targeted 4/4 covering the earlier pearl message, the frozen timer and actual encounter after resuming without saving the pearl early. Latest exact 107/107 at 20:30:07 SGT.
+
+### Cycle 1314 (Dec 20) - preview the firefly encounter at the end of Cinnamon Grove (5e8419e5)
+- What: The final five seconds of the live Grove timer preview Help the Firefly, the choice that actually appears at zero. Earlier Blossom progress, encounter, crossing and save rules are unchanged.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1314-320x568-before.png) / [after](sprint-shots/c1314-320x568-after.png) at one heart and [landscape before](sprint-shots/c1314-844x390-before.png) / [after](sprint-shots/c1314-844x390-after.png) at two. At 24.01s the next-action text fits above the existing bar without moving the HUD or controls.
+- Regression: targeted 4/4, covering the timer boundaries and the actual Help the Firefly card with the same two saved pieces and the Blossom still unsaved. Latest exact 107/107 at 20:30:07 SGT.

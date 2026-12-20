@@ -19,7 +19,7 @@ func run():
  assert("Turn it off in Settings to avoid stray jumps. Swipe up still works." in help.SECTIONS[1][1])
  assert("Swipe up just before landing to jump again as you touch down." in help.SECTIONS[1][1])
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")
- assert("STORM SEA EXIT: after the Tide Pearl, jump waves and slide under arches to cross." in help.SECTIONS[2][1])
+ assert("STORM SEA EXIT: after the Tide Pearl, the center lane is clear. In the side lanes, jump waves and slide under arches." in help.SECTIONS[2][1])
  var save_steps: PackedStringArray = help.SECTIONS[3][1].split("\n")
  assert(save_steps.size() == 5 and "The mode picker shows your saved chapter. Select RESUME JOURNEY to start that chapter." in save_steps[0])
  assert(save_steps[1].begins_with("RETRY:") and save_steps[4].begins_with("BACKUPS:"))

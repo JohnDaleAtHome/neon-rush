@@ -3035,11 +3035,11 @@ func _process(dt):
     # W26 cycle 824: the frost crossing calls its midpoint (c819) - name the
     # third of six mochi the same way, after the frost-moon destination.
     if mode == "mission" and mission_phase == 0 and mission_cores == 3 and treats_this_frame < 3:
-     pickup_feedback = "3 MORE MOCHI TO CROSS"
+     pickup_feedback = "3 MORE MOCHI TO OPEN THE CROSSING"
      pickup_feedback_time = 1.8
-    elif mode == "mission" and mission_phase == 0 and mission_cores == 4 and pickup_feedback == "3 MORE MOCHI TO CROSS" and pickup_feedback_time > 0.0:
+    elif mode == "mission" and mission_phase == 0 and mission_cores == 4 and pickup_feedback == "3 MORE MOCHI TO OPEN THE CROSSING" and pickup_feedback_time > 0.0:
      # Keep a visible halfway reminder accurate without extending its timer.
-     pickup_feedback = "2 MORE MOCHI TO CROSS"
+     pickup_feedback = "4 OF 6 MOCHI FOUND"
     if mode == "mission" and mission_phase == 0 and mission_cores == 5 and treats_this_frame < 3:
      pickup_feedback = "ONE MORE MOCHI!"
      pickup_feedback_time = 1.6

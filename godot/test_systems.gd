@@ -92,12 +92,12 @@ func run():
   assert(g.mission_cores == mochi and g.mission_phase == 0)
   assert(g.hud.text.begins_with("MISSION 1/3 · MOCHI\n"))
   if mochi == 3:
-   assert(g.pickup_feedback == "3 MORE MOCHI TO CROSS" and g.status_label.text == g.pickup_feedback, "third mochi explains what is left to open the crossing")
+   assert(g.pickup_feedback == "3 MORE MOCHI TO OPEN THE CROSSING" and g.status_label.text == g.pickup_feedback, "third mochi explains what is left to open the crossing")
   elif mochi == 4:
-   assert(g.pickup_feedback == "2 MORE MOCHI TO CROSS" and g.status_label.text == g.pickup_feedback, "a fourth pickup updates the live halfway cue")
+   assert(g.pickup_feedback == "4 OF 6 MOCHI FOUND" and g.status_label.text == g.pickup_feedback, "a fourth pickup updates the live halfway cue")
    assert(g.pickup_feedback_time < 1.8, "an already visible reminder is not restarted")
   else:
-   assert(g.pickup_feedback != "3 MORE MOCHI TO CROSS", "only the third pickup starts the halfway cue")
+   assert(g.pickup_feedback != "3 MORE MOCHI TO OPEN THE CROSSING", "only the third pickup starts the halfway cue")
  var fifth = g.box(Vector3.ONE,Vector3(0,1,0),Color.WHITE)
  fifth.set_meta("kind","orb")
  g.entities.append(fifth)

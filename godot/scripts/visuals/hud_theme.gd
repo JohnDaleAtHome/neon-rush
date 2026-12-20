@@ -60,7 +60,7 @@ static func story_hint(level: int, buttons: bool) -> String:
 	if level == 0:
 		return "Get 6 dew drops. " + ("Bales: JUMP/Space.\nBees: LEFT/RIGHT to dodge." if buttons else "Bales: swipe up.\nBees: swipe sideways to dodge.")
 	if level == 1:
-		return "Craters: " + ("JUMP or Space.\nTall blocks: use LEFT/RIGHT." if buttons else "swipe up.\nTall blocks: swipe sideways.")
+		return "Craters: " + ("JUMP or Space.\nSerpents: use LEFT/RIGHT." if buttons else "swipe up or Space.\nSerpents: swipe sideways or Left/Right.")
 	if level == 2:
 		var branches := "Branches: SLIDE or Down." if buttons else "Branches: swipe down or Down key."
 		var ice := "Ice: JUMP/Space." if buttons else "Ice: swipe up or Space."

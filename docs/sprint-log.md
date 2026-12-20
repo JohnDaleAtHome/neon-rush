@@ -6413,3 +6413,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: With touch buttons hidden, the checkpoint card calls out an all-lane gap and lists swipe up or Space. The previous hint named only the gesture. Button-mode and Chase retry copy are unchanged.
 - Verdict: improved. Inspected fatal collisions in the left lane in [portrait before](sprint-shots/c1331-320x568-before.png) / [after](sprint-shots/c1331-320x568-after.png) and the right lane in [landscape before](sprint-shots/c1331-844x390-before.png) / [after](sprint-shots/c1331-844x390-after.png). Both layouts fit the keyboard hint on the original row. The loss keeps all four saved pieces and returns to the same Retry Checkpoint action.
 - Regression: targeted 4/4, including original button-mode hint and jump/collision rules. Latest exact native 107/107 at 23:22:25 SGT.
+
+### Cycle 1332 (Dec 20) - name the keyboard jump after a Chase bridge-gap loss (ea907013)
+- What: Chase results now tell players with touch buttons hidden to swipe up or press Space after a fatal all-lane gap. The earlier hint omitted the keyboard input. The loss reason, button-mode cue, stats and history stay the same.
+- Verdict: improved. Inspected the left-lane collision in [portrait before](sprint-shots/c1332-320x568-before.png) / [after](sprint-shots/c1332-320x568-after.png) and the right-lane collision in [landscape before](sprint-shots/c1332-844x390-before.png) / [after](sprint-shots/c1332-844x390-after.png). The updated hint fits above the unchanged score and shadow advice. Both still end on Retry Chase.
+- Regression: targeted 4/4, including the side-lane fall, both control layouts, the distinct shadow-caught result and unchanged history. Latest exact native 107/107 at 23:22:25 SGT.

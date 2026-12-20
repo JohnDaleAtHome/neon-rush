@@ -43,7 +43,7 @@ func run():
  for buttons_enabled in [true, false]:
   g.options.buttons = buttons_enabled
   g.start_level()
-  var hazard_hint := "Arch: SLIDE/Down. Gap: JUMP/Space." if buttons_enabled else "Arch: down. All-lane gap: up (swipe/keys)."
+  var hazard_hint := "Arch: SLIDE/Down. Gap: JUMP/Space." if buttons_enabled else "Arch: swipe ↓/Down · Gap: swipe ↑/Space"
   assert(g.message.text == "Shadow: treats repel it, hits draw it in.\n" + hazard_hint)
  g.options.buttons = opening_buttons
  g.start_level()

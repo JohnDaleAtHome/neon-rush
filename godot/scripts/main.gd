@@ -1542,8 +1542,8 @@ func hurt(side := 0.0):
    finish_run(retry_advice, "", reason)
   elif mode == "chase":
    var chase_fix: String = {"beam": "Arch: SLIDE or Down as it nears.", "low": "Low block: JUMP or Space as it nears.", "tall": "Tall block: use LEFT/RIGHT, don't jump.", "bridge": "All-lane gap: JUMP or Space."}.get(last_hit_kind, "")
-   if last_hit_kind == "low" and not options.buttons: chase_fix = "Low block: swipe up as it nears."
-   if last_hit_kind == "beam" and not options.buttons: chase_fix = "Overhead arch: swipe down to slide."
+   if last_hit_kind == "low" and not options.buttons: chase_fix = "Low block: swipe up or Space as it nears."
+   if last_hit_kind == "beam" and not options.buttons: chase_fix = "Overhead arch: swipe down or Down key."
    if last_hit_kind == "tall" and not options.buttons: chase_fix = "Tall block: swipe sideways, don't jump."
    if last_hit_kind == "bridge" and not options.buttons: chase_fix = "All-lane gap: swipe up or Space."
    finish_run("Out of hearts. Hits draw the shadow closer." + ("\n" + chase_fix if chase_fix != "" else ""), "", "Three hits ended the chase. Each hit also pulled the shadow closer.")

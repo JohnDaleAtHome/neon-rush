@@ -161,7 +161,10 @@ func run():
   g._process(1.0/60)
  assert(not g.finale and not g.running)
  assert(g.finale_stars == 0 and "Guardian calmed. Starlight was optional." in g.message.text)
- assert(g.action.text=="RETRY MISSION")
+ assert(g.action.text=="REPLAY MISSION")
+ var missions_recorded: int = g.history.size()
+ g.action.pressed.emit()
+ assert(g.running and g.mode=="mission" and g.mission_phase==0 and g.mission_cores==0 and g.history.size()==missions_recorded)
  g.stop_audio();g.queue_free();await process_frame
  print("STAR_STORM_TEST_PASS spawner/entry/visual/catch/miss/harmless/pause/reunion/mission SYNTHETIC")
  quit()

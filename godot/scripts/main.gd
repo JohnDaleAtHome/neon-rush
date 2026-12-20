@@ -3754,7 +3754,8 @@ func update_hud():
    var piece: String = PIECES[level].to_upper()
    progress_label.text = "SURVIVE %ds · %s" % [chapter_left, piece] if chapter_left > 0 and chapter_left <= 5 else "PATH TO %s: %d%%" % [piece, mini(100, int(elapsed / chapter_time * 100))]
    if chapter_left > 0 and chapter_left <= 5:
-    if level == 3: progress_label.text = "SURVIVE %ds · THEN GREET THE TURTLE" % chapter_left
+    if level == 2: progress_label.text = "SURVIVE %ds · THEN HELP THE FIREFLY" % chapter_left
+    elif level == 3: progress_label.text = "SURVIVE %ds · THEN GREET THE TURTLE" % chapter_left
     elif level == 4: progress_label.text = "SURVIVE %ds · THEN OFFER A MOCHI" % chapter_left
   else:
    progress_label.text = guardian_shield_cue()

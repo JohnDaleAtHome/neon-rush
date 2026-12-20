@@ -1507,7 +1507,11 @@ func hurt(side := 0.0):
    var grove_swipe_hazard_hint: bool = level == 2 and not options.buttons and last_hit_kind in ["low", "beam"]
    var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint or sea_hazard_hint or early_story_hazard_hint or grove_swipe_hazard_hint else " "
    if lost_sea_crossing:
-    var sea_retry: String = {"low": "Center is safe. Jump waves.", "beam": "Center is safe. Slide under arches."}.get(last_hit_kind, "Use the center lane on the crossing.")
+    var sea_retry := "Use the center lane on the crossing."
+    if last_hit_kind == "low":
+     sea_retry = "Center is safe.\nWaves: JUMP or Space." if options.buttons else "Center is safe.\nWaves: swipe up or Space."
+    elif last_hit_kind == "beam":
+     sea_retry = "Center is safe.\nArches: SLIDE or Down." if options.buttons else "Center is safe.\nArches: swipe down or Down key."
     level_advice = "Tide Pearl not saved.\n" + sea_retry
     retry_separator = "\n"
    show_beat("The silver bell rings", kept + retry_separator + level_advice, "RETRY CHECKPOINT")

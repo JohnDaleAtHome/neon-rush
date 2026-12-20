@@ -39,15 +39,17 @@ func run():
    check(g.totals.runs==runs+1,"one completion record")
    g.load_checkpoint();check(g.level==4 and g.pieces.size()==4,"completion checkpoint")
  # A grounded wave hit; last life returns to old checkpoint, no pearl.
+ g.options.buttons=false
  sea();g.hearts=1;g.input_action(-1);var runs=g.totals.runs;step(2.7)
  check(not g.unlock and not g.running and g.hearts==0 and g.pieces.size()==3 and g.action.text=="RETRY CHECKPOINT","fallible wave and no early pearl")
- check("3 of 5 bridge pieces safe.\nTide Pearl not saved.\nCenter is safe. Jump waves." in g.message.text, "wave defeat names the unsaved Pearl, safe lane and jump")
+ check("3 of 5 bridge pieces safe.\nTide Pearl not saved.\nCenter is safe.\nWaves: swipe up or Space." in g.message.text, "wave defeat names the unsaved Pearl, safe lane and jump")
  check(g.totals.runs==runs+1,"one death record")
  g._process(3);check(g.totals.runs==runs+1,"no duplicate death")
  g.load_checkpoint();check(g.level==3 and g.pieces.size()==3,"reload before completion retains sea")
  g.on_action();check(g.gate==null and g.running and not g.unlock and g.level==3 and g.hearts==3,"retry sea not exit")
+ g.options.buttons=true
  sea();g.hearts=1;g.input_action(1);step(4.2)
- check(g.pieces.size()==3 and g.action.text=="RETRY CHECKPOINT" and "Tide Pearl not saved.\nCenter is safe. Slide under arches." in g.message.text,"arch defeat retains checkpoint and gives the matching slide advice")
+ check(g.pieces.size()==3 and g.action.text=="RETRY CHECKPOINT" and "Tide Pearl not saved.\nCenter is safe.\nArches: SLIDE or Down." in g.message.text,"arch defeat retains checkpoint and gives the matching slide advice")
  # A scripted crossing has no hazard instructions.
  g.mode="story";g.level=0;g.pieces=[];g.start_level();g.begin_unlock();g.toggle_pause()
  check("Bridge crossing:" in g.message.text and g.message.text.ends_with("No moves needed. Piece saves on arrival.") and "Waves:" not in g.message.text,"scripted crossing says no input is needed")

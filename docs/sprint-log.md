@@ -6218,3 +6218,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Earlier in Frost Crossing, Pause now tells the player that no mochi is required to reach the Guardian. The same countdown, hazard controls, metrics and final three-second cue remain in place.
 - Verdict: improved. Inspected [320px before](sprint-shots/c1292-320x568-before.png) / [after](sprint-shots/c1292-320x568-after.png) and [landscape before](sprint-shots/c1292-844x390-before.png) / [after](sprint-shots/c1292-844x390-after.png) at 15s left. Players can tell they can spend the crossing avoiding hazards instead of matching another pickup quota, with no extra line or button overlap.
 - Regression: targeted 4/4, including 7s and 4s Pause cues and the unchanged final-three-second transition. Latest exact 107/107 at 16:49:40 SGT.
+
+### Cycle 1293 (Dec 20) - show gathered mochi at risk in Mission discard prompts (8ff992dd)
+- What: Restart and main-menu confirmations from the first Mission phase now state the number of gathered mochi the player would lose, in addition to showing the zero-mochi restart count. No state changes before confirmation.
+- Verdict: improved. Inspected [exit with one before](sprint-shots/c1293-390x844-before.png) / [after](sprint-shots/c1293-390x844-after.png) in portrait and [restart with five before](sprint-shots/c1293-844x390-before.png) / [after](sprint-shots/c1293-844x390-after.png) in landscape. The decision screen gives the cost directly, including when landscape hides the Mission HUD, with no added line or change to the buttons.
+- Regression: targeted 4/4, including both prompts, Keep Run retaining five mochi, confirmed restart starting at zero, and existing later-phase completion accounting. Latest exact 107/107 at 16:49:40 SGT.

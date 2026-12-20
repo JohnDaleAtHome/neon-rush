@@ -6605,3 +6605,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The ending card starts a new line when the scene switches from Chang'e speaking to narration. The dialogue, artwork and bonus tally are unchanged.
 - Verdict: improved. Inspected the same three-star, +30 point finale at [320px before](sprint-shots/c1371-320x568-before.png) / [after](sprint-shots/c1371-320x568-after.png) and [landscape before](sprint-shots/c1371-844x390-before.png) / [after](sprint-shots/c1371-844x390-after.png). The narration can no longer be read as a continuation on Chang'e's last line, with no increase in lines or shift in button positions.
 - Regression: targeted 4/4, including reunion layout, scene, finale and portrait framing. Latest exact native 107/107 at 06:13:22 SGT on 6a8ada42.
+
+### Cycle 1372 (Dec 21) - name what ends when leaving a cleared Mission (9d32aff4)
+- What: When confirming restart or exit after calming the Guardian, the button says END STARLIGHT instead of DISCARD. Before a clear, the discard labels are unchanged. The saved clear, earned points and actions are unchanged.
+- Verdict: improved. Inspected [portrait restart before](sprint-shots/c1372-390x844-before.png) / [after](sprint-shots/c1372-390x844-after.png) and [landscape exit before](sprint-shots/c1372-844x390-before.png) / [after](sprint-shots/c1372-844x390-after.png). Both confirm buttons now agree with the existing notice that only the bonus round ends; neither button widens or shifts.
+- Regression: targeted 4/4, including tests for a retained clear and caught-star points, pause, Help and portrait framing. Latest exact native 107/107 at 06:13:22 SGT on 6a8ada42.

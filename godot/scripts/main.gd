@@ -5641,6 +5641,8 @@ func illustrated_menu_text() -> String:
  if mode == "mission":
   return "Mochi and the Moon Bridge\n\nGather 6 mochi. Survive the Frost Crossing.\nThen face the Guardian."
  if mode == "daily":
+  if str(stats.get("daily_last_date", "")) == daily_date():
+   return "Mochi and the Moon Bridge\n\nCleared today. Replay the same %dm route.\nA new route starts at local midnight." % DAILY_GOAL
   return "Mochi and the Moon Bridge\n\nReach %dm to clear the Daily Ritual.\nThe route changes at local midnight." % DAILY_GOAL
  if mode == "chase":
   return "Mochi and the Moon Bridge\n\nOutrun the Shadow.\nCatch treats to push it back."

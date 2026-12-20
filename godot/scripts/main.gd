@@ -2193,7 +2193,10 @@ func _process(dt):
   stats["daily_last_date"] = today
   var daily_title := "DAILY REPLAY COMPLETE" if replaying_today else "DAILY RITUAL CLEARED"
   var daily_note := "Today's clear already counted." if replaying_today else "A new seeded run arrives tomorrow"
-  if not replaying_today and int(stats["daily_streak"]) == 1:
+  var streak := int(stats.get("daily_streak", 0))
+  if replaying_today and streak >= 2:
+   daily_note = "Today's clear and %d-day streak kept." % streak
+  elif not replaying_today and streak == 1:
    daily_note = "Streak started! New route tomorrow."
   finish_run(daily_note, daily_title, "Daily ritual cleared - a new seeded run arrives tomorrow")
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
@@ -4262,7 +4265,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
    # W26 cycle 164: the clear beat never named the streak it just grew -
    # the picker is the only place streaks show. Two or more days earns a line.
    var streak := int(stats.get("daily_streak", 0))
-   if streak >= 2: result_note += " - %d day streak" % streak
+   if streak >= 2 and title_override != "DAILY REPLAY COMPLETE": result_note += " - %d day streak" % streak
   else:
    # W26 cycle 161: crashing on a same-day replay read "Nm short of the
    # ritual goal" though the goal is already cleared - name the replay.

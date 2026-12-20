@@ -6600,3 +6600,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: A zero-star Mission clear now says the bonus stars are optional instead of reading like a zero-star rating. The completion headline, positive catch tally, points and recorded result do not change.
 - Verdict: improved. Inspected [320px before](sprint-shots/c1370-320x568-clear-before.png) / [after](sprint-shots/c1370-320x568-clear-after.png) and [landscape before](sprint-shots/c1370-844x390-clear-before.png) / [after](sprint-shots/c1370-844x390-clear-after.png), from the same completed zero-catch storm with 647 points and one clear. The note fits its row above unchanged scoring and Replay Mission.
 - Regression: targeted 4/4 (starlight, Pearl/Key and Mission outcomes, portrait framing and in-play state). Latest exact native 107/107 at 06:13:22 SGT on incoming verified remote main 6a8ada42.
+
+### Cycle 1371 (Dec 21) - separate Story reunion dialogue from narration (75482953)
+- What: The ending card starts a new line when the scene switches from Chang'e speaking to narration. The dialogue, artwork and bonus tally are unchanged.
+- Verdict: improved. Inspected the same three-star, +30 point finale at [320px before](sprint-shots/c1371-320x568-before.png) / [after](sprint-shots/c1371-320x568-after.png) and [landscape before](sprint-shots/c1371-844x390-before.png) / [after](sprint-shots/c1371-844x390-after.png). The narration can no longer be read as a continuation on Chang'e's last line, with no increase in lines or shift in button positions.
+- Regression: targeted 4/4, including reunion layout, scene, finale and portrait framing. Latest exact native 107/107 at 06:13:22 SGT on 6a8ada42.

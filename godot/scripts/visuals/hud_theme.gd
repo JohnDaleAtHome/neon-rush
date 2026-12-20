@@ -79,7 +79,7 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 		"chase":
 			return "Shadow: treats repel it, hits draw it in.\n" + ("Arch: SLIDE/Down. Gap: JUMP/Space." if buttons else "Arch: down. All-lane gap: up (swipe/keys).")
 		"mission":
-			return "Gather 6 mochi to open the Frost Crossing.\n" + ("Low blocks: JUMP or Space." if buttons else "Low blocks: swipe up or Space.")
+			return "Gather 6 mochi to open the Frost Crossing.\n" + ("Low blocks: JUMP or Space." if buttons else "Lanes: swipe/← → · Low: swipe up/Space")
 		_:
 			return block_input_hint(buttons) + "\nThree quick treats trigger a magnet."
 

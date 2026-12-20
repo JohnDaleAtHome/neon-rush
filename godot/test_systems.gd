@@ -80,7 +80,7 @@ func run():
  g.options.banners = true
  g.options.buttons = false
  g.start_level()
- assert(g.message.text.split("\n") == PackedStringArray(["Gather 6 mochi to open the Frost Crossing.", "Low blocks: swipe up or Space."]) and g.banner_time == 7.0, "Mission opens with the goal and a usable gesture or keyboard cue")
+ assert(g.message.text.split("\n") == PackedStringArray(["Gather 6 mochi to open the Frost Crossing.", "Lanes: swipe/← → · Low: swipe up/Space"]) and g.banner_time == 7.0, "Mission opens with the goal and a usable gesture or keyboard cue")
  g.options.buttons = true
  g.start_level()
  assert(g.message.text.split("\n") == PackedStringArray(["Gather 6 mochi to open the Frost Crossing.", "Low blocks: JUMP or Space."]) and g.banner_time == 7.0, "Mission teaches the active on-screen button without changing banner duration")

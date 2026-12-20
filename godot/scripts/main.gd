@@ -1480,9 +1480,9 @@ func hurt(side := 0.0):
    if level == 2 and last_hit_kind == "beam":
     level_advice = "Branch: SLIDE or Down as it nears." if options.buttons else "Swipe down as the branch reaches you."
    if level == 3 and last_hit_kind == "low":
-    level_advice = "Whirlpool: JUMP or Space." if options.buttons else "Swipe up to jump the whirlpool."
+    level_advice = "Whirlpool: JUMP or Space." if options.buttons else "Whirlpool: swipe up or Space."
    if level == 3 and last_hit_kind == "beam":
-    level_advice = "Lightning gate: SLIDE or Down." if options.buttons else "Swipe down under the lightning gate."
+    level_advice = "Lightning gate: SLIDE or Down." if options.buttons else "Lightning gate: swipe down or Down key."
    if level == 4 and last_hit_kind == "low":
     level_advice = "Low block: JUMP or Space as it nears." if options.buttons else "Low block: swipe up as it nears."
    if level == 4 and last_hit_kind == "beam":
@@ -1496,7 +1496,8 @@ func hurt(side := 0.0):
     level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP as it nears." if options.buttons else "Bolt: swipe sideways at lock-on.\nOr swipe up as it nears."
    var kept := checkpoint_pieces_text()
    var short_button_hint: bool = options.buttons and ((last_hit_kind == "low" and level in [0, 1, 2, 4]) or (last_hit_kind == "tall" and level in [0, 1, 4]) or (last_hit_kind == "beam" and level == 4))
-   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint else " "
+   var sea_hazard_hint := level == 3 and last_hit_kind in ["low", "beam"]
+   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint or sea_hazard_hint else " "
    if lost_sea_crossing:
     var sea_retry: String = {"low": "Center is safe. Jump waves.", "beam": "Center is safe. Slide under arches."}.get(last_hit_kind, "Use the center lane on the crossing.")
     level_advice = "Tide Pearl not saved.\n" + sea_retry

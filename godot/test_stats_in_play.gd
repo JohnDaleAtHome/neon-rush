@@ -250,7 +250,7 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 3)
-  assert(("Whirlpool: JUMP or Space." if buttons_enabled else "Swipe up to jump the whirlpool.") in g.message.text)
+  assert("3 of 5 bridge pieces safe.\n" + ("Whirlpool: JUMP or Space." if buttons_enabled else "Whirlpool: swipe up or Space.") in g.message.text)
   assert("lightning arches" not in g.message.text)
   g.start_level()
   g.guard = 0.0
@@ -258,7 +258,7 @@ func run():
   g.last_hit_kind = "beam"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 3)
-  assert(("Lightning gate: SLIDE or Down." if buttons_enabled else "Swipe down under the lightning gate.") in g.message.text)
+  assert("3 of 5 bridge pieces safe.\n" + ("Lightning gate: SLIDE or Down." if buttons_enabled else "Lightning gate: swipe down or Down key.") in g.message.text)
   assert("whirlpool" not in g.message.text)
  g.options.buttons = buttons_before_branch
  g.level = 1

@@ -3590,6 +3590,7 @@ func update_hud():
  hud_chip.content_margin_bottom=3 if extra_metric else 5
  # Keep the warning readable when sound is off or motion is reduced.
  var hearts_line := "Last heart" if running and not finale and hearts == 1 else "Hearts %d" % hearts
+ if finale: hearts_line = "Bonus only"
  if mode == "story":
   # W26 cycle 184: dew only exists on the Meadow - levels 1-5 displayed a
   # dead "Dew 0" cell. Show the run's points there instead.

@@ -108,7 +108,7 @@ func run():
  assert(g.hearts==hearts_before)
  # One heart left: the storm still cannot hurt; it is a celebration.
  g.hearts=1;g.update_hud()
- assert(g.hud.modulate == Color.WHITE and not "Last heart" in g.hud.text, "the safe star storm has no low-health warning")
+ assert(g.hud.modulate == Color.WHITE and "Bonus only" in g.hud.text and not "heart" in g.hud.text.to_lower(), "the safe star storm has no low-health warning")
  g.options.compact=false;g.update_hud()
  assert(g.hud.get_theme_font_size("font_size")==17 and not "Guardian" in g.hud.text, "the safe finale has room for the normal HUD font")
  g.options.compact=true;g.apply_options()
@@ -155,6 +155,7 @@ func run():
  assert(g.progress_label.text == "SWIPE/← → UNDER STARS · SAFE TO MISS")
  assert(g.message.text == "THE SKY CLEARS")
  assert(g.hud.text.begins_with("MISSION 3/3 · STARLIGHT\n"))
+ assert("Bonus only" in g.hud.text and not "heart" in g.hud.text.to_lower())
  g.toggle_pause()
  assert("Guardian calmed. Enjoy the starlight!" in g.message.text and "0 stars caught" in g.message.text)
  assert(g.message.text.ends_with("Swipe/← → for bonus stars. Safe to miss."))

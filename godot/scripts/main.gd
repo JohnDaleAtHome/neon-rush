@@ -1490,11 +1490,11 @@ func hurt(side := 0.0):
    if level == 3 and last_hit_kind == "beam":
     level_advice = "Lightning gate: SLIDE or Down." if options.buttons else "Lightning gate: swipe down or Down key."
    if level == 4 and last_hit_kind == "low":
-    level_advice = "Low block: JUMP or Space as it nears." if options.buttons else "Low block: swipe up as it nears."
+    level_advice = "Low block: JUMP or Space as it nears." if options.buttons else "Low block: swipe up or Space."
    if level == 4 and last_hit_kind == "beam":
-    level_advice = "Arch: SLIDE or Down as it nears." if options.buttons else "Overhead arch: swipe down to slide."
+    level_advice = "Arch: SLIDE or Down as it nears." if options.buttons else "Arch: swipe down or Down key."
    if level == 4 and last_hit_kind == "tall":
-    level_advice = "Tall block: LEFT/RIGHT, not JUMP." if options.buttons else "Tall block: swipe sideways, don't jump."
+    level_advice = "Tall block: LEFT/RIGHT, not JUMP." if options.buttons else "Tall: side swipe or Left/Right. No jump."
    if last_hit_kind == "bridge": level_advice = "All-lane gap: JUMP or Space." if options.buttons else "All-lane gap: swipe up or Space."
    if last_hit_kind == "ring":
     level_advice = "Eclipse ring: all lanes.\nJUMP or Space as it nears." if options.buttons else "Eclipse ring: all lanes.\nSwipe up as it nears."
@@ -1505,7 +1505,8 @@ func hurt(side := 0.0):
    var sea_hazard_hint := level == 3 and last_hit_kind in ["low", "beam"]
    var early_story_hazard_hint := level in [0, 1] and last_hit_kind in ["low", "tall"]
    var grove_swipe_hazard_hint: bool = level == 2 and not options.buttons and last_hit_kind in ["low", "beam"]
-   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint or sea_hazard_hint or early_story_hazard_hint or grove_swipe_hazard_hint else " "
+   var comet_hazard_hint := level == 4 and last_hit_kind in ["low", "beam", "tall"]
+   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint or sea_hazard_hint or early_story_hazard_hint or grove_swipe_hazard_hint or comet_hazard_hint else " "
    if lost_sea_crossing:
     var sea_retry := "Use the center lane on the crossing."
     if last_hit_kind == "low":

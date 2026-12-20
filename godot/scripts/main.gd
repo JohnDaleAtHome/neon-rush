@@ -955,6 +955,7 @@ func toggle_pause():
    if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()
    elif chain > 0 and chain_time > 0.0: power_ups += " · " + pause_chain_status()
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\nTime %s · %s" % [display_mode(mode), power_ups, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
+   if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: message.text += "\nNext treat: +25 bonus pts."
  else:
   progress_label.show()
   status_label.show()

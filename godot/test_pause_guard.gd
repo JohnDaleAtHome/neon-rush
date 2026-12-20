@@ -314,6 +314,17 @@ func run():
   assert_pause_back(g)
   g.on_action()
   assert(not g.paused and g.distance == gold_case[1] and g.collected == gold_case[2] and g.shield == (g.mode == "hard"))
+ g.mode = "normal"
+ g.start_level()
+ g.magnet_time = 1.7
+ g.chain = 2
+ g.chain_time = 3.5
+ g.toggle_pause()
+ assert("Magnet 1.7s" in g.message.text and g.message.text.ends_with("Next treat: +25 bonus pts."))
+ assert_pause_back(g)
+ g._process(0.4)
+ assert(g.magnet_time == 1.7 and g.chain_time == 3.5)
+ g.on_action()
  g.mode = "chase"
  g.start_level()
  for gap in [5.99, 6.0]:

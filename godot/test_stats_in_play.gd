@@ -232,7 +232,7 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 2)
-  assert(("Ice patch: JUMP or Space." if buttons_enabled else "Swipe up to jump the ice patch.") in g.message.text)
+  assert(("Ice patch: JUMP or Space." if buttons_enabled else "2 of 5 bridge pieces safe.\nIce patch: swipe up or press Space.") in g.message.text)
   assert("branch" not in g.message.text)
   g.start_level()
   g.guard = 0.0
@@ -240,7 +240,7 @@ func run():
   g.last_hit_kind = "beam"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 2)
-  assert(("Branch: SLIDE or Down as it nears." if buttons_enabled else "Swipe down as the branch reaches you.") in g.message.text)
+  assert(("Branch: SLIDE or Down as it nears." if buttons_enabled else "2 of 5 bridge pieces safe.\nBranch: swipe down or press Down.") in g.message.text)
   assert("ice patch" not in g.message.text)
 
  for buttons_enabled in [false, true]:

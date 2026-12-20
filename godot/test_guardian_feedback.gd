@@ -44,6 +44,19 @@ func run():
  g.spawn_time = 999
  g.boss_clock = 2.5
  g._process(0.01)
+ var hp_before_miss: int = g.boss_hp
+ var miss_message := "Missed - line up %s" % ["left", "center", "right"][g.boss_lane]
+ for move_before_impact in [false, true]:
+  g.lane = (g.boss_lane + 1) % 3
+  g.player.position.x = g.LANES[g.lane]
+  g.fire_time = 0
+  g.input_action(3)
+  if move_before_impact:
+   g.lane = g.boss_lane
+   g.player.position.x = g.LANES[g.lane]
+  for tick in range(18): g._process(1.0/60)
+  assert(g.boss_hp == hp_before_miss and g.boss_hits == 0)
+  assert(g.status_label.text == ("Missed - lined up now" if move_before_impact else miss_message))
  g.lane = g.boss_lane
  g.player.position.x = g.LANES[g.lane]
  for n in range(3):

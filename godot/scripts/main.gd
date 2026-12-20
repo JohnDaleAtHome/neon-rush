@@ -2860,7 +2860,12 @@ func _process(dt):
       sound("whoosh", 0.58, -23.0) # A quiet fly-by when the shot misses the open shield.
      # Do not compete with live attack warnings with feedback from a late shot.
      if eclipse_ring_event != "telegraph" and guardian_aim_event != "warning":
-      guardian_feedback = "Shield closed - wait" if not last_open else "Two hits landed - wait for next opening" if boss_hits >= 2 else "Missed - align with guardian"
+      if not last_open:
+       guardian_feedback = "Shield closed - wait"
+      elif boss_hits >= 2:
+       guardian_feedback = "Two hits landed - wait for next opening"
+      else:
+       guardian_feedback = "Missed - lined up now" if lane == boss_lane else "Missed - line up %s" % ["left", "center", "right"][boss_lane]
       guardian_feedback_time = 0.9
     entities.erase(item); item.queue_free()
    continue

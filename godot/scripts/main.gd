@@ -3768,7 +3768,11 @@ func update_hud():
    var bolt_lane := approaching_guardian_bolt_lane()
    message.text = ""
    if bolt_lane >= 0:
-    if not last_open: progress_label.text = guardian_bolt_jump_cue("CLOSED") if lane == bolt_lane else "SHIELD CLOSED - WAIT"
+    if not last_open:
+     if lane == bolt_lane: progress_label.text = guardian_bolt_jump_cue("CLOSED")
+     # Do not suggest a path that enters or crosses the live bolt lane.
+     elif boss_lane == bolt_lane or (lane - bolt_lane) * (boss_lane - bolt_lane) < 0: progress_label.text = "SHIELD CLOSED - WAIT"
+     else: progress_label.text = guardian_shield_cue()
     elif boss_hits < 2 and bolt_lane == boss_lane:
      progress_label.text = "SHIELD OPEN - LET BOLT PASS" if lane == bolt_lane else "SHIELD OPEN · LINE UP AFTER BOLT"
     elif boss_hits < 2 and lane == bolt_lane:

@@ -106,6 +106,13 @@ func run():
  assert(g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2))
  g.on_action()
  assert(not g.paused and g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2) and g.hearts == 1)
+ g.shield = true
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Grab treats. Shield won't stop Shadow."))
+ assert_pause_back(g)
+ g.on_action()
+ assert(not g.paused and g.shield)
+ g.shield = false
  g.elapsed = 27.9
  g.toggle_pause()
  assert("1s to mochi offer · Time 27s" in g.message.text)

@@ -782,7 +782,8 @@ func pause_shadow_text() -> String:
  return "Shadow %.1fm%s" % [display_shadow_gap(), " (too close!)" if shadow_gap < 6.0 else " behind"]
 
 func pause_shadow_advice() -> String:
- return "\nCollect treats to push it back." if shadow_gap < 6.0 else ""
+ if shadow_gap >= 6.0: return ""
+ return "\nGrab treats. Shield won't stop Shadow." if shield else "\nCollect treats to push it back."
 
 func starlight_seconds_left() -> int:
  return maxi(1, ceili(star_storm.DURATION - star_storm.age))
@@ -955,7 +956,7 @@ func toggle_pause():
    elif chain > 0 and chain_time > 0.0: power_ups.append(pause_chain_status())
    if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: power_ups.append("Treat +25 pts")
    if not power_ups.is_empty(): message.text += "\n" + " · ".join(power_ups)
-   message.text += "\nGrab treats. Shield won't stop Shadow." if shield and shadow_gap < 6.0 else pause_shadow_advice()
+   message.text += pause_shadow_advice()
   else:
    var power_ups := pause_shield_status()
    if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()

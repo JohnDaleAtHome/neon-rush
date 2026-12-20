@@ -336,7 +336,18 @@ func run():
   assert(g.shadow_gap == gap)
  g.shadow_gap = 4.2
  g.elapsed = 14.0
+ g.shield = true
+ g.magnet_time = 1.4
+ g.chain = 2
+ g.chain_time = 3.0
  g.toggle_pause()
+ assert("Shield ready · Magnet 1.4s · Treat +25 pts" in g.message.text)
+ assert(g.message.text.ends_with("Grab treats. Shield won't stop Shadow."))
+ assert_pause_back(g)
+ g.on_action()
+ g.chain_time = 0.0
+ g.toggle_pause()
+ assert("Treat +25 pts" not in g.message.text)
  g.on_fresh_pressed()
  assert(g.message.text == "Restart the Chase?\nYour current attempt will end.\nShadow: 4.2m now, 20m on restart.")
  assert(is_equal_approx(g.shadow_gap, 4.2) and g.elapsed == 14.0)

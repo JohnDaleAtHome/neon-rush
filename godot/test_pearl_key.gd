@@ -24,7 +24,7 @@ func run():
    check(g.entities.size()==2 and g.entities[0].position.z < -3.9 and g.pieces.size()==3,"no random spawns or early reward")
    var z=g.entities[0].position.z;var t=g.unlock_time;var elapsed=g.elapsed
    g.toggle_pause();g._process(2)
-   check("Calm-water crossing:" in g.message.text and "Next: Shadow Comet · Hearts 3" in g.message.text,"pause names the active crossing, destination and hearts")
+   check("Crossing %d%% · Center lane clear" % int(t / 5 * 100) in g.message.text and "Next: Shadow Comet · Hearts 3" in g.message.text,"pause names the active crossing, safe lane, destination and hearts")
    check("Path to Tide Pearl" not in g.message.text,"pause does not show the finished chapter objective")
    var expected_controls := "Waves: JUMP/Space. Arches: SLIDE/Down." if g.options.buttons else "Waves: swipe up. Arches: swipe down."
    check(g.message.text.ends_with(expected_controls),"pause names the active inputs for both playable crossing hazards")

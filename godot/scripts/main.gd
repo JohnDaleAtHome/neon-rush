@@ -890,7 +890,7 @@ func toggle_pause():
   # W26 cycle 116: pausing mid-guardian-fight showed dew/mochi - irrelevant
   # during the boss; the fight's state is guardian HP and hearts.
   if mode == "story" and unlock:
-   var crossing := "Calm-water crossing: %d%%" % mini(100, int(unlock_time / 5 * 100)) if playable_sea_exit() else "Bridge crossing: %ds left" % crossing_seconds_left()
+   var crossing := "Crossing %d%% · Center lane clear" % mini(100, int(unlock_time / 5 * 100)) if playable_sea_exit() else "Bridge crossing: %ds left" % crossing_seconds_left()
    var hearts_note: String = " · Hearts %d" % hearts if playable_sea_exit() else ""
    message.text = "PAUSED - your run is frozen.\n%s\nNext: %s%s" % [crossing, LEVEL_NAMES[level + 1], hearts_note]
    if playable_sea_exit():

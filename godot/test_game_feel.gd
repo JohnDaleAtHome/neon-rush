@@ -86,6 +86,14 @@ func run():
  g.options.motion_system=false;g.options.motion=false;g.options.light=false
  g.mode="story";g.level=0;g.start_level();g.apply_options()
  assert(g.pickup_feedback!="GO!","full motion keeps the pop, not the text")
+ var original_elapsed: float = g.elapsed
+ g.hearts=1;g.elapsed=TAU*0.75/6.0;g.update_hud()
+ assert(g.hud.modulate.g >= 0.51 and g.hud.modulate.r == 1.0 and "Last heart" in g.hud.text,"the pulse trough keeps the stats bright and the health warning explicit")
+ g.elapsed=TAU*0.25/6.0;g.update_hud()
+ assert(g.hud.modulate.is_equal_approx(Color.WHITE),"full motion still reaches the same pulse peak")
+ g.options.motion=true;g.update_hud()
+ assert(g.hud.modulate.is_equal_approx(Color(1.0,0.75,0.75)),"reduced motion keeps the original steady tint")
+ g.options.motion=false;g.hearts=3;g.elapsed=original_elapsed;g.update_hud()
  # W26 cycle 741: the collect-spark pass must not erase the HUD tint.
  g.spawn_collect_spark(g.player.position)
  g.hud_pulse_score=g.score-12.0

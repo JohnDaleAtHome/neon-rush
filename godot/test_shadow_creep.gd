@@ -66,7 +66,7 @@ func run():
  assert(g.magnet_time==1.5 and g.elapsed==69.9 and is_equal_approx(g.shadow_gap,5.7))
  g.toggle_pause()
  g.magnet_time=0.0;g.update_hud()
- assert(g.progress_label.text=="GOLD EARNED · SHADOW CLOSE: 5.7m" and g.chain_bar.position.y>g.progress_label.position.y)
+ assert(g.progress_label.text=="SHADOW CLOSE: 5.7m · GOLD EARNED" and g.chain_bar.position.y>g.progress_label.position.y)
  assert(g.story_back.get_rect().encloses(g.chain_bar.get_rect()) and is_equal_approx(g.chain_bar.size.x, 180.0 * 5.7 / 28.0))
  g.shadow_gap=6.0;g.update_hud()
  assert(g.progress_label.text=="GOLD EARNED · SHADOW 6.0m BACK")

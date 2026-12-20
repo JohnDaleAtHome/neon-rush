@@ -3834,6 +3834,7 @@ func update_hud():
  if pickup_feedback == "SO CLOSE! CHAIN LOST": pickup_status = magnet_status + " · CHAIN EXPIRED" if magnet_time > 0.0 else "CHAIN EXPIRED · 1 TREAT SHORT"
  if pickup_feedback == "SHIELD SAVED YOU": pickup_status = "HIT BLOCKED · SHIELD USED"
  if pickup_feedback == "SHIELD HELD": pickup_status = "SHIELD HELD · NO EXTRA CHARGE"
+ if pickup_feedback == "SHIELD UP": pickup_status = "SHIELD UP · BLOCKS 1 HIT"
  if pickup_feedback == "BREATHING ROOM": pickup_status = "TREAT PUSHED THE SHADOW BACK"
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_status if pickup_feedback_time > 0 else ("SHIELD + " + magnet_status) if shield and magnet_time > 0 else ("SHIELD + " + chain_status) if shield and chain > 0 else "SHIELD READY · BLOCKS 1 HIT" if shield else magnet_status if magnet_time > 0 else chain_status if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
  # A completed Story objective must not keep showing a pre-crossing pickup cue.

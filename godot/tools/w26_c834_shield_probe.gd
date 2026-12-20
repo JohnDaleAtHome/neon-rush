@@ -28,6 +28,7 @@ func run():
  drop_shield()
  g._process(1.0/60.0)
  check("reduced_shield_text", g.pickup_feedback == "SHIELD UP")
+ check("reduced_first_shield_hud", g.status_label.text == "SHIELD UP · BLOCKS 1 HIT")
  check("reduced_shield_time", g.pickup_feedback_time > 0.5)
  check("reduced_shield_held", g.shield)
  # ---- reduced motion: a spare shield names the no-op ----

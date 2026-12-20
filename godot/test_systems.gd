@@ -109,6 +109,7 @@ func run():
  assert(g.mission_cores == 6 and g.mission_phase == 0)
  g.toggle_pause()
  assert("All six mochi found.\nFrost crossing starts on resume." in g.message.text)
+ assert(g.message.text.ends_with("Low: JUMP/Space. Arch: SLIDE/Down." if g.options.buttons else "Low: swipe up. Arch: swipe down."))
  var pickup_time: float = g.elapsed
  g._process(1.0)
  assert(g.mission_phase == 0 and g.elapsed == pickup_time)

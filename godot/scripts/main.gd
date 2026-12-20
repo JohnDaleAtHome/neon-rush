@@ -1543,7 +1543,7 @@ func hurt(side := 0.0):
    if mission_phase == 2:
     var hits_left := "Guardian: %d %s left." % [boss_hp, "hit" if boss_hp == 1 else "hits"]
     if last_hit_kind == "ring":
-     retry_advice = hits_left + ("\nAll lanes: JUMP or Space as it nears." if options.buttons else "\nAll lanes: swipe up as the ring nears.")
+     retry_advice = hits_left + ("\nAll lanes: JUMP or Space as it nears." if options.buttons else "\nAll lanes: swipe up or Space near the ring.")
     elif last_hit_kind == "bolt":
      retry_advice = hits_left + ("\nBolt: LEFT/RIGHT at lock-on." if options.buttons else "\nBolt: swipe to a new lane at lock-on.")
     elif last_hit_kind == "beam":

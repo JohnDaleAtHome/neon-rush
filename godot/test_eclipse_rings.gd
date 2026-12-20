@@ -26,7 +26,7 @@ func run():
  assert(g.message.text=="RING COVERS ALL LANES")
  assert(g.progress_label.text=="WAIT FOR THE RING, THEN JUMP")
  g.options.buttons=false;g.update_hud()
- assert(g.progress_label.text=="WAIT FOR THE RING, THEN SWIPE UP")
+ assert(g.progress_label.text=="WAIT, THEN SWIPE UP/SPACE")
  g.toggle_pause()
  assert(g.message.text.ends_with("Ring charging (all lanes).\nWait, then swipe up or Space."))
  g.toggle_pause()
@@ -66,7 +66,7 @@ func run():
  assert(g.progress_label.text == "JUMP/SPACE AS THE RING NEARS")
  g.options.buttons = false
  g.update_hud()
- assert(g.progress_label.text == "SWIPE UP AS THE RING NEARS")
+ assert(g.progress_label.text == "SWIPE UP/SPACE AS RING NEARS")
  g.options.buttons = ring_buttons
  g.update_hud()
  var ring=null

@@ -1003,7 +1003,8 @@ func request_discard(destination: String):
    if mode == "chase": prompt = "Restart the Chase?"
   var daily_replay: bool = mode == "daily" and str(stats.get("daily_last_date", "")) == daily_date()
   if daily_replay and destination == "restart": prompt = "Restart the Daily replay?"
-  message.text = prompt + "\nYour current attempt will end."
+  var cleared_mission: bool = mode == "mission" and finale and boss_hp <= 0
+  message.text = prompt + ("\nThe starlight round will end." if cleared_mission else "\nYour current attempt will end.")
   if daily_replay: message.text += "\nToday's clear and streak are kept."
   elif mode == "daily" and str(stats.get("daily_last_date", "")) == date_days_ago(1):
    var streak := int(stats.get("daily_streak", 0))
@@ -1013,8 +1014,8 @@ func request_discard(destination: String):
   if destination == "restart" and mode == "mission":
    if mission_phase > 0: message.text += "\nYou'll start back at Phase 1: Gather mochi."
    elif mission_cores > 0: message.text += "\nStart again with 0 of 6 mochi."
-  if mode == "mission" and finale and boss_hp <= 0:
-   message.text += "\nMission completion still counts."
+  if cleared_mission:
+   message.text += "\nMission clear and +%s bonus pts count." % format_result_number(starlight_points()) if finale_stars > 0 else "\nMission completion still counts."
   elif destination == "menu" and mode == "mission" and mission_phase > 0:
    message.text += "\nYour next Mission starts at Phase 1."
   if destination == "restart" and mode == "chase":

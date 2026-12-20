@@ -379,7 +379,7 @@ func run():
  g.hurt()
  assert("New Daily best score!" in g.message.text and "20m short of the ritual goal" in g.message.text)
  assert(g.message.text.begins_with("DAILY NOT CLEARED") and g.action.text == "RETRY DAILY")
- assert(("Tall block: use LEFT/RIGHT, don't jump." if daily_open_buttons else "Tall block: swipe sideways, don't jump.") in g.message.text, "Daily explains how to dodge an unjumpable block")
+ assert(("Tall block: use LEFT/RIGHT, don't jump." if daily_open_buttons else "Tall: side swipe or Left/Right. No jump.") in g.message.text, "Daily explains how to dodge an unjumpable block")
  # Simulate a midnight crossing in an unfinished run: a retry uses the new seed.
  g.start_level()
  g.rng.seed = g.daily_seed() + 1
@@ -421,7 +421,7 @@ func run():
   g.guard = 0.0
   g.last_hit_kind = "tall"
   g.hurt()
-  assert(("Tall block: use LEFT/RIGHT, don't jump." if classic_buttons else "Tall block: swipe sideways, don't jump.") in g.message.text, "%s explains the lane change" % classic_mode)
+  assert(("Tall block: use LEFT/RIGHT, don't jump." if classic_buttons else "Tall: side swipe or Left/Right. No jump.") in g.message.text, "%s explains the lane change" % classic_mode)
   var expected_retry: String = {"easy": "RETRY CHILL", "normal": "RETRY CLASSIC", "hard": "RETRY RUSH"}[classic_mode]
   assert(g.action.text == expected_retry, "%s names the selected mode" % classic_mode)
   assert(g.message.text.begins_with(expected_retry.trim_prefix("RETRY ") + " RUN COMPLETE"))
@@ -439,7 +439,7 @@ func run():
  # The result remedy names the selected input without relying on hazard color.
  var hazard_original_buttons = g.options.buttons
  for hazard_mode in ["easy", "normal", "hard", "daily"]:
-  for hazard_case in [["beam", true, "Overhead arch: use SLIDE as it nears."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."]]:
+  for hazard_case in [["beam", true, "Overhead arch: use SLIDE as it nears."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: side swipe or Left/Right. No jump."]]:
    g.mode = hazard_mode
    g.options.buttons = hazard_case[1]
    g.start_level()

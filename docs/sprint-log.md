@@ -6228,3 +6228,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: After earning Gold in Chase, the gap meter caption now says how far behind the Shadow is, with the same display rounding as the HUD. Power-up priority, danger warnings, bar fill and Shadow rules stay the same.
 - Verdict: improved. Inspected [320px before](sprint-shots/c1294-320x568-before.png) / [after](sprint-shots/c1294-320x568-after.png) with a 5.9m gap and [landscape before](sprint-shots/c1294-844x390-before.png) / [after](sprint-shots/c1294-844x390-after.png) at 14.0m, in earned-Gold play. The value is readable next to the meter in the player's line of sight, without an added row or shifted controls.
 - Regression: targeted 4/4, including the live 14.0m and 5.7m captions, preserved magnet priority and unmodified warning and bar geometry. Latest exact 107/107 at 16:49:40 SGT.
+
+### Cycle 1295 (Dec 20) - compare the current and restart Shadow gap (357ca5a4)
+- What: The Chase restart confirmation now shows the current gap and the fresh-run gap side by side. Players can see if restarting buys room or gives up the lead, including on landscape where the summary HUD is hidden.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1295-320x568-before.png) / [after](sprint-shots/c1295-320x568-after.png) at a 4.2m gap and [landscape before](sprint-shots/c1295-844x390-before.png) / [after](sprint-shots/c1295-844x390-after.png) at 24.0m. Both use the existing prompt line and controls.
+- Regression: targeted 4/4, including 4.2m preview, Keep Run preserving it, confirmed restart applying the existing 20m gap, and layout. Latest exact 107/107 at 16:49:40 SGT.

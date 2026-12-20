@@ -128,5 +128,6 @@ func run():
  g.shadow_gap = 2.5
  g._process(0.01)
  assert(not g.running and g.shield and g.action.text == "RETRY CHECKPOINT")
+ assert("Grab treats. Shields don't stop Shadow.\n4 of 5 bridge pieces safe." in g.message.text)
  print("PASS shadow motion, Chase HUD, and post-gold shadow meter respects magnet priority")
  quit()

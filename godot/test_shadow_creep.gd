@@ -89,6 +89,17 @@ func run():
  assert(not "1 treat to magnet" in g.message.text and g.message.text.ends_with("Collect treats to push it back."))
  g.toggle_pause()
  g.shield = true
+ g.pickup_feedback_time = 0.0
+ g.shadow_gap = 6.0
+ g.update_hud()
+ assert(g.status_label.text == "SHIELD READY · BLOCKS 1 HIT")
+ g.shadow_gap = 5.7
+ g.update_hud()
+ assert(g.status_label.text == "GRAB TREATS · SHIELD VS HITS ONLY")
+ g.pickup_feedback = "SHIELD UP"
+ g.pickup_feedback_time = 1.0
+ g.update_hud()
+ assert(g.status_label.text == "SHIELD UP · BLOCKS 1 HIT")
  g.shadow_gap = 2.5
  g._process(0.01)
  assert(not g.running and g.shield and g.hearts == 1 and "Shadow caught you" in g.message.text, "the Shadow can end a run without consuming an equipped shield")

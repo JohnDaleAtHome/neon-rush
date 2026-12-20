@@ -6488,3 +6488,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: With touch buttons hidden, crater retries now name Space and serpent retries name Left/Right beside their existing gestures. The hint sits below the saved-piece line. Button-mode copy and checkpoint behavior are unchanged.
 - Verdict: improved. Inspected 320px [crater before](sprint-shots/c1346-320x568-low-before.png) / [after](sprint-shots/c1346-320x568-low-after.png) and landscape [serpent before](sprint-shots/c1346-844x390-tall-before.png) / [after](sprint-shots/c1346-844x390-tall-after.png) at matched 31m and one saved bridge piece. The hint fits its own row and leaves the retry controls in the same place.
 - Regression: targeted 4/4 (in-play results, Dunes hazards, portrait framing and Story HUD). Latest exact native 107/107 at 01:53:16 SGT on incoming ee3312ec.
+
+### Cycle 1347 (Dec 21) - teach keyboard jumps and slides on Cinnamon Grove retries (b1982992)
+- What: With touch buttons hidden, ice retries now name Space and branch retries name the Down key alongside the corresponding swipe. Both hints get a dedicated row below the saved-piece count. On-screen button mode and checkpoint behavior are unchanged.
+- Verdict: improved. Inspected 320px [branch before](sprint-shots/c1347-320x568-beam-before.png) / [after](sprint-shots/c1347-320x568-beam-after.png) and landscape [ice before](sprint-shots/c1347-844x390-low-before.png) / [after](sprint-shots/c1347-844x390-low-after.png) at matched 31m and two saved pieces. The complete hint fits one row and Retry Checkpoint stays in place.
+- Regression: targeted 4/4 (in-play results, Grove hazards, portrait framing and Story HUD). Latest exact native 107/107 at 01:53:16 SGT on incoming ee3312ec.

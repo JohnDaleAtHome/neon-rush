@@ -1453,6 +1453,7 @@ func hurt(side := 0.0):
  if mode == "chase" or (mode == "story" and level == 4): shadow_gap -= 4.5
  if hearts <= 0:
   if mode == "story":
+   var lost_sea_crossing := playable_sea_exit()
    record_story_attempt("checkpoint retry")
    unlock = false
    # W26 cycle 109: checkpoint advice named standard hazards even on the
@@ -1488,6 +1489,9 @@ func hurt(side := 0.0):
    var kept := checkpoint_pieces_text()
    var short_button_hint: bool = options.buttons and ((last_hit_kind == "low" and level in [0, 1, 2, 4]) or (last_hit_kind == "tall" and level in [0, 1, 4]) or (last_hit_kind == "beam" and level == 4))
    var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint else " "
+   if lost_sea_crossing:
+    level_advice = "Tide Pearl not saved.\nUse the center lane on the crossing."
+    retry_separator = "\n"
    show_beat("The silver bell rings", kept + retry_separator + level_advice, "RETRY CHECKPOINT")
    sound("bell")
   # W26 cycle 108: a chase ending on three hits read as a generic journey

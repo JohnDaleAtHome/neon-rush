@@ -41,6 +41,7 @@ func run():
  # A grounded wave hit; last life returns to old checkpoint, no pearl.
  sea();g.hearts=1;g.input_action(-1);var runs=g.totals.runs;step(2.7)
  check(not g.unlock and not g.running and g.hearts==0 and g.pieces.size()==3 and g.action.text=="RETRY CHECKPOINT","fallible wave and no early pearl")
+ check("3 of 5 bridge pieces safe.\nTide Pearl not saved.\nUse the center lane on the crossing." in g.message.text, "crossing defeat explains the unsaved Pearl and safe lane")
  check(g.totals.runs==runs+1,"one death record")
  g._process(3);check(g.totals.runs==runs+1,"no duplicate death")
  g.load_checkpoint();check(g.level==3 and g.pieces.size()==3,"reload before completion retains sea")

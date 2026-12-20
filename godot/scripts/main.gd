@@ -923,7 +923,7 @@ func toggle_pause():
     message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
    elif mission_cores >= 6:
     message.text = "PAUSED - your run is frozen.\nAll six mochi found.\nFrost crossing starts on resume.\nHearts %d · %s pts · Time %s" % [hearts, format_result_number(int(score)), format_hud_elapsed(int(elapsed))]
-    message.text += "\nLow: JUMP/Space. Arch: SLIDE/Down." if options.buttons else "\nLow: swipe up. Arch: swipe down."
+    message.text += "\nLow: JUMP/Space. Arch: SLIDE/Down." if options.buttons else "\nLow: swipe up/Space.\nArch: swipe down/Down."
    else:
     message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%d mochi left to open the crossing.\nHearts %d · %s pts · Time %s\n%s" % [6 - mission_cores, hearts, format_result_number(int(score)), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
   elif mode == "daily":

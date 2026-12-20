@@ -6610,3 +6610,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: When confirming restart or exit after calming the Guardian, the button says END STARLIGHT instead of DISCARD. Before a clear, the discard labels are unchanged. The saved clear, earned points and actions are unchanged.
 - Verdict: improved. Inspected [portrait restart before](sprint-shots/c1372-390x844-before.png) / [after](sprint-shots/c1372-390x844-after.png) and [landscape exit before](sprint-shots/c1372-844x390-before.png) / [after](sprint-shots/c1372-844x390-after.png). Both confirm buttons now agree with the existing notice that only the bonus round ends; neither button widens or shifts.
 - Regression: targeted 4/4, including tests for a retained clear and caught-star points, pause, Help and portrait framing. Latest exact native 107/107 at 06:13:22 SGT on 6a8ada42.
+
+### Cycle 1373 (Dec 21) - explain which Mission rewards survive leaving starlight (beb4c6f4)
+- What: How to Play now tells Mission players they keep the clear and points already earned if they end starlight early. The note is Mission-specific, not a promise to save a Story ending.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1373-320x568-before.png) / [after](sprint-shots/c1373-320x568-after.png) and [landscape before](sprint-shots/c1373-844x390-before.png) / [after](sprint-shots/c1373-844x390-after.png). The missing rule is readable on two lines beside the existing starlight tips, and Done stays reachable.
+- Regression: fresh targeted 4/4, including Help, Mission exit/restart accounting, starlight and portrait framing. Latest exact native 107/107 at 06:13:22 SGT on 6a8ada42.

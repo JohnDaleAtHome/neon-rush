@@ -42,6 +42,7 @@ func run():
 
  var g=load("res://scenes/main.tscn").instantiate()
  root.add_child(g);await process_frame
+ g.options.buttons = true
  open_story_fight(g)
  # Window 1: two hits (cap). Window 2: the calming blow.
  g.boss_clock=2.5;g._process(0.01);g.lane=g.boss_lane;g.player.position.x=g.LANES[g.lane];g.boss.position.x=g.player.position.x
@@ -135,7 +136,7 @@ func run():
  # Mission variant: the same storm closes a Mission phase 2 win.
  g=load("res://scenes/main.tscn").instantiate()
  root.add_child(g);await process_frame
- g.set_process(false);g.mode="mission";g.start_level();g.options.sound=false;g.stop_audio()
+ g.set_process(false);g.mode="mission";g.options.buttons=false;g.start_level();g.options.sound=false;g.stop_audio()
  g.mission_phase=1;g.mission_time=17.9
  for t in range(30):g._process(1.0/60)
  assert(g.mission_phase==2 and g.boss != null and g.boss_hp==4)
@@ -151,7 +152,7 @@ func run():
  g.toggle_pause()
  land_hits(g,2)
  assert(g.finale and g.running)
- assert(g.progress_label.text == "MOVE UNDER STARS · SAFE TO MISS")
+ assert(g.progress_label.text == "SWIPE/← → UNDER STARS · SAFE TO MISS")
  assert(g.message.text == "THE SKY CLEARS")
  assert(g.hud.text.begins_with("MISSION 3/3 · STARLIGHT\n"))
  g.toggle_pause()
@@ -166,7 +167,7 @@ func run():
    var seconds_left := maxi(1, ceili(g.star_storm.DURATION - g.star_storm.age))
    live_countdown[seconds_left] = true
    assert(g.message.text == ("STARLIGHT · %ds LEFT" % seconds_left if seconds_left <= 3 else "THE SKY CLEARS"))
-   assert(g.progress_label.text == "MOVE UNDER STARS · SAFE TO MISS")
+   assert(g.progress_label.text == "SWIPE/← → UNDER STARS · SAFE TO MISS")
  assert(not g.finale and not g.running)
  assert(live_countdown.has(3) and live_countdown.has(2) and live_countdown.has(1))
  assert(g.finale_stars == 0 and "Guardian calmed. Clear with 0 stars." in g.message.text)

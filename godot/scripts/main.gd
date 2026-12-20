@@ -789,7 +789,7 @@ func starlight_seconds_left() -> int:
  return maxi(1, ceili(star_storm.DURATION - star_storm.age))
 
 func live_starlight_cue() -> String:
- if finale_stars == 0: return "MOVE UNDER STARS · SAFE TO MISS"
+ if finale_stars == 0: return "MOVE UNDER STARS · SAFE TO MISS" if options.buttons else "SWIPE/← → UNDER STARS · SAFE TO MISS"
  return "%d %s CAUGHT · +%s PTS" % [finale_stars, "STAR" if finale_stars == 1 else "STARS", format_result_number(starlight_points())]
 
 func pause_guardian_summary() -> String:

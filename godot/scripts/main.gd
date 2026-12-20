@@ -4302,6 +4302,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
    result_note += "\nGold: %d %s short" % [missing, "treat" if missing == 1 else "treats"]
   elif collected >= 10 and distance < 250.0:
    result_note += "\nGold: %dm short" % (250 - int(distance))
+  elif distance >= 225.0 and distance < 250.0 and collected >= 8 and collected < 10:
+   var missing := 10 - int(collected)
+   result_note += "\nGold: %dm and %d %s short" % [250 - int(distance), missing, "treat" if missing == 1 else "treats"]
  if mode == "daily":
   var remaining := DAILY_GOAL - int(distance)
   if not title_override.is_empty():

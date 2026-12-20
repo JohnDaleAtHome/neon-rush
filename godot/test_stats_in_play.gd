@@ -461,8 +461,8 @@ func run():
  g.finish_run("test")
  assert(not g.message.text.contains("(NEW BEST)"), "no marker when the record stands")
 
- # A one-leg Gold miss says which requirement was left, alongside the PB.
- for gold_case in [[283.0, 9, "Gold: 1 treat short"], [249.1, 10, "Gold: 1m short"], [283.0, 8, "Gold: 2 treats short"], [200.0, 5, ""]]:
+ # Gold results name the missing requirements for one-leg and close two-leg misses.
+ for gold_case in [[283.0, 9, "Gold: 1 treat short"], [249.1, 10, "Gold: 1m short"], [283.0, 8, "Gold: 2 treats short"], [249.9, 9, "Gold: 1m and 1 treat short"], [225.0, 8, "Gold: 25m and 2 treats short"], [224.9, 8, ""], [248.0, 7, ""], [200.0, 5, ""]]:
   g.start_level()
   g.distance = gold_case[0]
   g.collected = gold_case[1]

@@ -15,6 +15,8 @@ func run():
     check(g.hud.get_global_rect().end.x<g.get_viewport().get_visible_rect().size.x,"HUD on screen "+mode)
     check(g.hud.get_global_rect().end.y<=g.status_label.get_global_rect().position.y,"HUD above feedback "+mode)
     check(g.hud.get_theme_font_size("font_size")==14,"dense metrics compact font")
+    g.apply_options()
+    check(g.hud.get_theme_font_size("font_size")==14,"applying settings preserves the dense metrics font in "+mode)
     if mode in ["chase","story"]:check(g.hud.text.contains("\nShadow 28.0m"),"shadow own line")
     if mode=="chase":check("999,999 pts" in g.hud.text and "99,999 m" in g.hud.text,"Chase groups long counters")
     if mode=="mission":check(g.hud.text.contains("\nGuardian 4 / 4"),"guardian own line")
@@ -23,6 +25,8 @@ func run():
   check(not g.hud.get_global_rect().intersects(g.pause_button.get_global_rect()),"storyguardian clear pause")
   g.level=0;g.options.compact=false;g.update_hud()
   check(g.hud.get_theme_font_size("font_size")==17,"ordinaryfont restored")
+  g.apply_options()
+  check(g.hud.get_theme_font_size("font_size")==17,"ordinary layout keeps its regular font when applying settings")
  g.mode="chase";g.start_level();g.elapsed=15100;g.update_hud()
  check("4h 11m 40s" in g.hud.text,"live timer rolls into hours and still shows seconds")
  for time_case in [[59,"59s"],[60,"1m 00s"],[3599,"59m 59s"],[3600,"1h 00m 00s"],[3601,"1h 00m 01s"]]:

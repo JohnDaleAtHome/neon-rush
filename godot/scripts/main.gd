@@ -3498,10 +3498,13 @@ func format_hud_elapsed(seconds: int) -> String:
  # Keep seconds visible without forcing players to convert hundreds of minutes.
  return "%dh %02dm %02ds" % [seconds / 3600, (seconds % 3600) / 60, seconds % 60]
 
+func hud_has_extra_metrics() -> bool:
+ return mode == "chase" or (mode == "story" and level in [4, 5]) or (mode == "mission" and mission_phase == 2)
+
 func update_hud():
  var timer := format_hud_elapsed(int(elapsed))
  if running and not paused and mode == "story" and level == 5 and guardian_feedback_time > 0: message.text = ""
- var extra_metric=mode=="chase" or (mode=="story" and level in [4,5]) or (mode=="mission" and mission_phase==2)
+ var extra_metric := hud_has_extra_metrics()
  hud.add_theme_font_size_override("font_size",14 if options.compact or extra_metric else 17)
  var hud_chip=hud.get_theme_stylebox("normal")
  hud_chip.content_margin_top=3 if extra_metric else 5
@@ -5082,7 +5085,7 @@ func apply_options():
  refresh_touch_controls()
  controls.offset_top = -110 if options.large else -88
  for child in controls.get_children(): child.custom_minimum_size.y = 78 if options.large else 56
- hud.add_theme_font_size_override("font_size",14 if options.compact else 17)
+ hud.add_theme_font_size_override("font_size",14 if options.compact or (running and hud_has_extra_metrics()) else 17)
  if options.contrast:
   hud.add_theme_color_override("font_color",Color("ffffb0"))
  else: hud.add_theme_color_override("font_color",Color.WHITE)

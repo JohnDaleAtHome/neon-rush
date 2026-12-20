@@ -6630,3 +6630,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The Story and Mission HUD shows Bonus only in the health slot while catching starlight. Once the catch tally replaces SAFE TO MISS, the persistent HUD still shows that this is a bonus. The fight HUD and underlying hearts are unchanged.
 - Verdict: improved. Inspected [320px Story before](sprint-shots/c1376-320x568-before.png) / [after](sprint-shots/c1376-320x568-after.png) at zero catches and [landscape Mission before](sprint-shots/c1376-844x390-before.png) / [after](sprint-shots/c1376-844x390-after.png) with three catches and +30 bonus points. Same HUD bounds and legible score, timer and touch targets.
 - Regression: targeted 4/4, including actual Story and Mission finales, in-play stats, portrait framing and Pearl/Key. Latest exact native 107/107 at 07:05:16 SGT on 4f5a39f8.
+
+### Cycle 1377 (Dec 21) - put Chase danger before the earned Gold reminder (f7533ce1)
+- What: When the Chase meter warns of a close Shadow after Gold, it starts with the warning and distance. Gold still appears on the same line. The safe meter, danger threshold and bar are unchanged.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1377-320x568-before.png) / [after](sprint-shots/c1377-320x568-after.png) and [landscape before](sprint-shots/c1377-844x390-before.png) / [after](sprint-shots/c1377-844x390-after.png) at an identical 5.7m gap. The warning is now first at the left edge of the same centered line, and the bar stays at 36.64px with no wrapping.
+- Regression: targeted 4/4, including close and safe Shadow captions and Gold-goal behavior. Latest exact native 107/107 at 07:05:16 SGT on 4f5a39f8.

@@ -23,7 +23,7 @@ func run():
  var brief := frame(g,4.64)
  var holds := frame(g,5.0)
  print("SHADOW RELIEF HUD: brief=",brief," holds=",holds)
- var ok: bool = brief[0] == "BREATHING ROOM" and brief[1] != "BREATHING ROOM" and brief.slice(2) == [true,true,1] and holds == ["BREATHING ROOM","BREATHING ROOM",false,false,1]
+ var ok: bool = brief[0] == "TREAT PUSHED THE SHADOW BACK" and brief[1] != "TREAT PUSHED THE SHADOW BACK" and brief.slice(2) == [true,true,1] and holds == ["TREAT PUSHED THE SHADOW BACK","TREAT PUSHED THE SHADOW BACK",false,false,1]
  g.queue_free()
  await process_frame
  quit(0 if ok else 1)

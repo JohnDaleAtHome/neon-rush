@@ -431,6 +431,10 @@ func run():
  g.chain=2;g.chain_time=0.01;g._process(0.02)
  assert(g.chain==0 and g.magnet_time==0.0)
  assert(g.status_label.text=="CHAIN EXPIRED · 1 TREAT SHORT")
+ g.shield=true;g.chain=2;g.chain_time=0.01;g._process(0.02)
+ assert(g.shield and g.chain==0 and g.magnet_time==0.0)
+ assert(g.status_label.text=="SHIELD READY · CHAIN LOST")
+ g.shield=false
  g.chain=2;g.chain_time=0.01;g.magnet_time=1.6;g._process(0.02)
  assert(g.chain==0 and is_equal_approx(g.magnet_time,1.58) and g.chain_bar.visible)
  assert(g.status_label.text=="MAGNET 1.6s · CHAIN EXPIRED")

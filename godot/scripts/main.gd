@@ -3835,7 +3835,10 @@ func update_hud():
  var pickup_status: String = "MAGNET FADED · SHIELD READY" if pickup_feedback == "MAGNET FADED" and shield else pickup_feedback
  if pickup_feedback == "MAGNET FADED" and chain > 0 and chain_time > 0.0:
   pickup_status = "SHIELD + " + chain_status if shield else "MAGNET FADED · %d %s LEFT (%.1fs)" % [chain_left, "TREAT" if chain_left == 1 else "TREATS", maxf(0.1, chain_time)]
- if pickup_feedback == "SO CLOSE! CHAIN LOST": pickup_status = magnet_status + " · CHAIN EXPIRED" if magnet_time > 0.0 else "CHAIN EXPIRED · 1 TREAT SHORT"
+ if pickup_feedback == "SO CLOSE! CHAIN LOST":
+  if magnet_time > 0.0: pickup_status = magnet_status + " · CHAIN EXPIRED"
+  elif shield: pickup_status = "SHIELD READY · CHAIN LOST"
+  else: pickup_status = "CHAIN EXPIRED · 1 TREAT SHORT"
  if pickup_feedback == "SHIELD SAVED YOU": pickup_status = "HIT BLOCKED · SHIELD USED"
  if pickup_feedback == "SHIELD HELD": pickup_status = "SHIELD HELD · NO EXTRA CHARGE"
  if pickup_feedback == "SHIELD UP": pickup_status = "SHIELD UP · BLOCKS 1 HIT"

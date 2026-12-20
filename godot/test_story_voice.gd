@@ -119,7 +119,7 @@ func run():
  assert(g.story_back.get_rect().end.y>=g.chain_bar.get_rect().end.y+4.0,'objective backing covers the meter')
  # Keep the full target until the final two dew drops, then name the shortfall.
  g.mode='story';g.level=0;g.pieces=[];g.start_level()
- for target in [[3, 'DEW 3 / 6 TO LIGHT THE LAUNCH PAD'], [4, '2 MORE DEW DROPS FOR THE LAUNCH PAD'], [5, '1 MORE DEW DROP FOR THE LAUNCH PAD']]:
+ for target in [[3, 'DEW 3 / 6 TO LIGHT THE LAUNCH PAD'], [4, '2 MORE DEW DROPS FOR THE LAUNCH PAD'], [5, '1 DEW DROP LEFT · THEN TAKE THE VIAL']]:
   g.dew=target[0];g.update_hud()
   assert(g.progress_label.text==target[1] and g.chain_bar.visible)
  # A quick sixth pickup can carry the previous pickup cue to the story card.
@@ -127,7 +127,7 @@ func run():
  g.pickup_feedback_time = 1.6
  g.dew = 6
  g._process(1.0/60.0)
- assert(g.pending_advance and not g.running)
+ assert(g.pending_advance and not g.running and g.action.text == "TAKE MOON DEW VIAL" and g.pieces.is_empty())
  g.on_action();g.update_unlock(0.25)
  assert(g.unlock and g.pickup_feedback_time > 0.0)
  assert(g.status_label.text == g.STORY_OUTRO_LINES[0], "the crossing quote replaces outdated pickup feedback without touching its timer")

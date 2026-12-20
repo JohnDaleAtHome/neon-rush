@@ -99,7 +99,7 @@ func run():
  assert(g.status_label.text == "SHIELD READY · BLOCKS 1 HIT")
  g.shadow_gap = 5.7
  g.update_hud()
- assert(g.status_label.text == "GRAB TREATS · SHIELD VS HITS ONLY")
+ assert(g.status_label.text == "GRAB TREATS · SHIELD CAN'T STOP SHADOW")
  g.pickup_feedback = "SHIELD UP"
  g.pickup_feedback_time = 1.0
  g.update_hud()

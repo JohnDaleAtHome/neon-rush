@@ -5285,7 +5285,7 @@ func open_settings():
   button.toggled.connect(func(on): options[key] = on; save_options(); apply_options())
   list.add_child(button)
  var stats_note = Label.new()
- stats_note.text = "Smaller text keeps the same counters. Chase already uses it to fit the Shadow counter."
+ stats_note.text = "Smaller text keeps the same counters. Chase, Shadow Comet and Guardian fights already use smaller text."
  stats_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(stats_note)
  var touch_heading = Label.new()

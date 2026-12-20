@@ -8,7 +8,7 @@ func run():
  assert("In the browser, Motion: system preference follows your device’s reduced-motion setting." in help.SECTIONS[-2][1])
  assert("the low-heart warning stays red without pulsing" in help.SECTIONS[-2][1])
  assert("Yellow run stats text in Settings" in help.SECTIONS[-2][1])
- assert("If stats take up too much space, try Smaller run stats text. It keeps the same counters. Chase already uses the smaller size to fit the Shadow counter." in help.SECTIONS[-2][1])
+ assert("If stats take up too much space, try Smaller run stats text. It keeps the same counters. Chase, Shadow Comet and Guardian fights already use the smaller size." in help.SECTIONS[-2][1])
  assert("turn off Show moons and sky stars in Settings. Collectible stars still appear in the Guardian bonus round." in help.SECTIONS[-2][1])
  assert("Try Colorblind-friendly hazard colors in Settings. JUMP, SLIDE and DODGE labels stay the same in either palette." in help.SECTIONS[-2][1])
  assert("Turn off Run-start hints in Settings to dismiss the opening tip faster. Mid-run notices still show." in help.SECTIONS[-2][1])

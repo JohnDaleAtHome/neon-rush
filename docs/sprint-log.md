@@ -6328,3 +6328,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The final five seconds of the live Grove timer preview Help the Firefly, the choice that actually appears at zero. Earlier Blossom progress, encounter, crossing and save rules are unchanged.
 - Verdict: improved. Inspected [320px before](sprint-shots/c1314-320x568-before.png) / [after](sprint-shots/c1314-320x568-after.png) at one heart and [landscape before](sprint-shots/c1314-844x390-before.png) / [after](sprint-shots/c1314-844x390-after.png) at two. At 24.01s the next-action text fits above the existing bar without moving the HUD or controls.
 - Regression: targeted 4/4, covering the timer boundaries and the actual Help the Firefly card with the same two saved pieces and the Blossom still unsaved. Latest exact 107/107 at 20:30:07 SGT.
+
+### Cycle 1315 (Dec 20) - name the firefly encounter in late Cinnamon Grove Pause (76fb1566)
+- What: The last five paused seconds name the coming Help the Firefly choice rather than saying the Cinnamon Blossom arrives at zero. Earlier Blossom guidance, the timer and the save path are unchanged.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1315-320x568-before.png) / [after](sprint-shots/c1315-320x568-after.png) at one second and one heart, and [landscape before](sprint-shots/c1315-844x390-before.png) / [after](sprint-shots/c1315-844x390-after.png) at five seconds and two hearts. The new text fits the existing row and leaves time, hearts, pieces and Resume visible.
+- Regression: targeted 4/4, covering 6s/5s/1s Pause, a frozen clock, and Help the Firefly after resume with two pieces still saved. Latest exact 107/107 at 20:30:07 SGT.

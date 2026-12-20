@@ -3513,7 +3513,7 @@ func end_finale():
   # W26 cycle 692: the finale counts the catches - carry the tally onto the
   # results screen so the celebration closes its own loop.
   var mission_outcome := "Mission complete! Mochi gathered, frost crossed, guardian calmed. %d starlight caught." % finale_stars
-  var bonus_note := "Clear with 0 stars."
+  var bonus_note := "Bonus stars are optional."
   if finale_stars > 0:
    bonus_note = "%d bonus %s caught." % [finale_stars, "star" if finale_stars == 1 else "stars"]
   finish_run("Guardian calmed. " + bonus_note, "", mission_outcome)

@@ -171,7 +171,7 @@ func run():
    assert(g.progress_label.text == "SWIPE/← → UNDER STARS · SAFE TO MISS")
  assert(not g.finale and not g.running)
  assert(live_countdown.has(3) and live_countdown.has(2) and live_countdown.has(1))
- assert(g.finale_stars == 0 and "Guardian calmed. Clear with 0 stars." in g.message.text)
+ assert(g.finale_stars == 0 and "Guardian calmed. Bonus stars are optional." in g.message.text)
  assert(g.action.text=="REPLAY MISSION")
  var missions_recorded: int = g.history.size()
  g.action.pressed.emit()

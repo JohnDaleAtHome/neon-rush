@@ -100,7 +100,9 @@ func run():
  assert(not g.paused and g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2) and g.hearts == 1)
  g.elapsed = 27.9
  g.toggle_pause()
- assert("1s to Eclipse Key" in g.message.text)
+ assert("1s to mochi offer · Time 27s" in g.message.text)
+ g._process(1.0)
+ assert(g.elapsed == 27.9 and g.pieces.size() == 4 and not g.pending_advance)
  assert_pause_back(g)
  g.on_action()
  g.update_hud()

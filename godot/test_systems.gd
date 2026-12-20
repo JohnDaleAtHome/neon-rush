@@ -138,7 +138,7 @@ func run():
  g.options.buttons = true
  g.update_hud()
  assert(g.message.text == "Arches: SLIDE/Down. Low: JUMP/Space.")
- assert(g.status_label.text == "ALL SIX MOCHI FOUND!", "the handoff confirms the pickup goal was met")
+ assert(g.status_label.text == "SIX MOCHI FOUND · CROSSING OPEN", "the handoff confirms the pickup goal and identifies the open crossing")
  g.pickup_feedback = ""
  g.pickup_feedback_time = 0.0
  g.mission_time = 8.9

@@ -2696,8 +2696,8 @@ func _process(dt):
     if feel_allowed():
      spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE SKY SHIFTS", Color("ffe9a8"))
      flash_phase(Color(0.55, 0.75, 1.0))
-    # Confirm the completed goal even without the feel-gated effects.
-    pickup_feedback = "ALL SIX MOCHI FOUND!"
+    # Name the completed goal and the open route even without the effects.
+    pickup_feedback = "SIX MOCHI FOUND · CROSSING OPEN"
     pickup_feedback_time = 1.8
     sound("star", 1.18) # A light cue before the frost route.
    elif mission_phase == 1 and mission_time >= 18:

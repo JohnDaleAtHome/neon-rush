@@ -31,9 +31,9 @@ func run():
  assert(help.SECTIONS[-1][0] == "GUARDIAN FIGHTS")
  assert("ECLIPSE RING: it covers every lane. Stay grounded while the ring charges. Jump or swipe up, depending on your controls, as it reaches you." in help.SECTIONS[-1][1])
  var guardian_steps: PackedStringArray = help.SECTIONS[-1][1].split("\n")
- assert(guardian_steps.size() == 5)
- for i in range(5):
-  assert(guardian_steps[i].begins_with(["SHIELD:", "STORY:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:"][i]))
+ assert(guardian_steps.size() == 6)
+ for i in range(guardian_steps.size()):
+  assert(guardian_steps[i].begins_with(["SHIELD:", "STORY:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:", "MISSION:"][i]))
  assert(guardian_steps[0] == "SHIELD: in Story and Mission, LINE UP names the Guardian’s lane. When you see FIRE NOW, press F or tap FIRE. After two hits in one opening, WAIT FOR OPENING means hold fire until the shield opens again.")
  assert(guardian_steps[1] == "STORY: the Eclipse Key breaks one Guardian light before the fight.")
  assert(guardian_steps[2] == "AIMED BOLT: in Story, BOLT AIM marks the lane to avoid. STAY CLEAR means you are already out of that lane. If you stay in its path, jump as the bolt reaches you.")
@@ -66,6 +66,7 @@ func run():
  assert("Before your first clear, RETRY DAILY starts the same route again until midnight." in help.SECTIONS[4][1].split("\n")[-1])
  assert("While paused, tap TURN SOUND ON or TURN SOUND OFF to change audio." in help.SECTIONS[1][1])
  assert("Changed your mind about restarting or leaving? Tap KEEP RUN to resume. To end the attempt, confirm DISCARD & RESTART? or DISCARD & EXIT TO MENU?" in help.SECTIONS[1][1])
+ assert("your clear and the bonus points you earned still count" in guardian_steps[5])
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
  for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","After a clear, REPLAY DAILY runs the same route.","not bridge pieces","current level again","not a restorable journey save","After two hits in one opening, WAIT FOR OPENING","BOLT AIM marks the lane to avoid","it covers every lane","DODGE: change lanes"]:assert(required in text)

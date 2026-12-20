@@ -6253,3 +6253,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Collecting another shield while one is already held adds No Extra Charge to the HUD note. A first pickup still says Shield Up. No pickup, scoring or protection rule changed.
 - Verdict: improved. Inspected [320px gestures before](sprint-shots/c1299-320x568-before.png) / [after](sprint-shots/c1299-320x568-after.png) and [landscape buttons before](sprint-shots/c1299-844x390-before.png) / [after](sprint-shots/c1299-844x390-after.png) after two actual shield pickups. The one-line message states the limit without sending players to Help or adding to the playfield coverage.
 - Regression: targeted 4/4 and the seven-check shield probe, including the first-pickup distinction, reduced-motion repeat pickup, and the unchanged existing feedback. Latest exact 107/107 at 17:49:01 SGT.
+
+### Cycle 1300 (Dec 20) - explain the first shield's one-hit protection (ed785158)
+- What: On the first shield pickup, the immediate HUD notice says it blocks one hit. The separate repeat-pickup notice, HUD timing and damage rules are unchanged.
+- Verdict: improved. Inspected [Daily 320px gestures before](sprint-shots/c1300-320x568-before.png) / [after](sprint-shots/c1300-320x568-after.png) and [Classic landscape buttons before](sprint-shots/c1300-844x390-before.png) / [after](sprint-shots/c1300-844x390-after.png) after actual shield contact. One-hit modes now explain the protection as soon as it is acquired, using the same one-line strip.
+- Regression: targeted 4/4 and the eight-check shield probe (first and repeat notices, reduced motion, light and full motion). Latest exact 107/107 at 17:49:01 SGT.

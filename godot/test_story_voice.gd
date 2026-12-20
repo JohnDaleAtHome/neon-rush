@@ -64,9 +64,9 @@ func run():
    for buttons_enabled in [true, false]:
     g.options.buttons = buttons_enabled
     g.start_level()
-    var branches := "SLIDE under branches." if buttons_enabled else "swipe down for branches."
-    var ice := "Ice: JUMP/Space." if buttons_enabled else "Ice: swipe up."
-    assert(g.message.text == "Cinnamon Moon: " + branches + "\n" + ice + " Help the firefly.", "Cinnamon Moon names both hazard inputs and keeps the firefly tip")
+    var branches := "Branches: SLIDE or Down." if buttons_enabled else "Branches: swipe down or Down key."
+    var ice := "Ice: JUMP/Space." if buttons_enabled else "Ice: swipe up or Space."
+    assert(g.message.text == branches + "\n" + ice + " Help the firefly.", "Cinnamon Moon names both hazard inputs and keeps the firefly tip")
    g.options.buttons = saved_buttons
    g.start_level()
   if lvl==3:

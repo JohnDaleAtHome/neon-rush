@@ -72,7 +72,7 @@ func run():
  assert(not g.running and g.level == 0 and g.pieces.is_empty() and g.action.text == "BEGIN JOURNEY")
  g.on_action()
  assert(g.running and g.level == 0 and g.elapsed == 0)
- for dew_case in [[3, "Launch pad: 3 / 6 dew"], [4, "Launch pad: 2 dew drops left"], [5, "Launch pad: 1 dew drop left"]]:
+ for dew_case in [[3, "Launch pad: 3 / 6 dew"], [4, "Launch pad: 2 dew drops left"], [5, "1 dew drop left, then take the vial"]]:
   g.dew = dew_case[0]
   g.toggle_pause()
   assert((dew_case[1] + " · Time 0s") in g.message.text)
@@ -80,6 +80,14 @@ func run():
   assert_pause_back(g)
   g.on_action()
   assert(not g.paused and g.dew == dew_case[0])
+ g.toggle_pause()
+ g._process(0.2)
+ assert(g.paused and g.elapsed == 0.0 and g.dew == 5 and g.pieces.is_empty())
+ g.on_action()
+ g.dew = 6
+ g.spawn_time = 999.0
+ g._process(1.0 / 60.0)
+ assert(g.pending_advance and g.action.text == "TAKE MOON DEW VIAL" and g.pieces.is_empty())
  g.level = 4
  g.pieces = g.PIECES.slice(0, 4)
  g.start_level()

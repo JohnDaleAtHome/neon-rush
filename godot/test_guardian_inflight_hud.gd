@@ -18,7 +18,7 @@ func run():
  assert(g.message.text.ends_with("Bolt aims center: left/right or jump as it nears"))
  g.toggle_pause()
  g.options.buttons=false;g.toggle_pause()
- assert(g.message.text.ends_with("Bolt aims center.\nSwipe sideways or up as it nears."))
+ assert(g.message.text.ends_with("Bolt aims center. As it nears:\nSide swipe/← → or swipe up/Space."))
  var aim_at_pause: float = g.boss_clock
  g._process(0.5)
  assert(g.boss_clock == aim_at_pause and g.guardian_aim_event == "warning")
@@ -40,7 +40,7 @@ func run():
  assert(g.message.text.ends_with("Bolt in center: left/right or jump as it nears"))
  g.toggle_pause()
  g.options.buttons=false;g.toggle_pause()
- assert(g.message.text.ends_with("Bolt in center.\nSwipe sideways or up as it nears."))
+ assert(g.message.text.ends_with("Bolt in center. As it nears:\nSide swipe/← → or swipe up/Space."))
  g._process(0.5)
  assert(g.boss_clock == release_at_pause and g.guardian_aim_event == "released")
  g.toggle_pause()
@@ -103,7 +103,7 @@ func run():
   assert(g.message.text==("BOLT AIM: LEFT - RIGHT OR JUMP" if edge==0 else "BOLT AIM: RIGHT - LEFT OR JUMP"))
   assert(g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
   g.options.buttons=false;g.toggle_pause()
-  assert(g.message.text.ends_with("Swipe right or up as it nears." if edge==0 else "Swipe left or up as it nears."))
+  assert(g.message.text.ends_with("Swipe right/→ or swipe up/Space." if edge==0 else "Swipe left/← or swipe up/Space."))
   g.toggle_pause();g.options.buttons=true
   g.lane=1;g.update_hud()
   assert(g.progress_label.text==("BOLT AIM: LEFT - STAY CLEAR" if edge==0 else "BOLT AIM: RIGHT - STAY CLEAR"))

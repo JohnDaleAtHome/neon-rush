@@ -810,7 +810,7 @@ func pause_guardian_summary() -> String:
   elif last_open and boss_hits < 2 and guardian_bolt_blocks_lineup(bolt_lane): dodge = "line up after it passes"
   var bolt_place := "%s %s" % ["Bolt aims" if bolt_warning else "Bolt in", ["left", "center", "right"][bolt_lane]]
   if lane == bolt_lane and not options.buttons:
-   shield_text = "%s.\nSwipe %s or up as it nears." % [bolt_place, ["right", "sideways", "left"][bolt_lane]]
+   shield_text = "%s. As it nears:\n%s or swipe up/Space." % [bolt_place, ["Swipe right/→", "Side swipe/← →", "Swipe left/←"][bolt_lane]]
   else:
    shield_text = "%s: %s" % [bolt_place, dodge]
    if not bolt_warning and last_open and boss_hits < 2 and lane != bolt_lane and not guardian_bolt_blocks_lineup(bolt_lane):

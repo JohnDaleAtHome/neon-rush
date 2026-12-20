@@ -59,7 +59,7 @@ func run():
  assert(g.guardian_aim_event=="none" and g.eclipse_ring_event=="none")
  assert(g.message.text=="THE SKY CLEARS" and g.progress_label.text=="MOVE UNDER STARS · SAFE TO MISS")
  assert(g.entities.is_empty())
- assert("0 stars caught · Time " in g.pause_guardian_summary())
+ assert("0 stars caught · 5s left" in g.pause_guardian_summary())
  # Stars spawn during the storm with a steady position cue in reduced motion.
  g.options.light=false;g.options.motion_system=false;g.options.motion=true
  for t in range(40):g._process(1.0/60)
@@ -82,7 +82,7 @@ func run():
  assert(g.finale_stars==1 and g.score>=score_before+10 and g.score<=score_before+12)
  assert(g.pickup_feedback=="+10 STARLIGHT")
  assert(g.progress_label.text=="1 STAR CAUGHT · +10 PTS")
- assert(g.pause_guardian_summary() == "Guardian calmed. Enjoy the starlight!\n1 star caught · +10 bonus pts · Time %s\nBonus only. Missing stars is safe." % g.format_hud_elapsed(int(g.elapsed)))
+ assert(g.pause_guardian_summary() == "Guardian calmed. Enjoy the starlight!\n1 star caught · +10 bonus pts · 5s left\nBonus only. Missing stars is safe.")
  # Two on one frame are a double catch, separate from the running tally.
  var pair: Array = []
  for t in range(90):
@@ -121,6 +121,7 @@ func run():
  var age=g.star_storm.age
  var run_clock: float = g.elapsed
  var paused_copy: String = g.message.text
+ assert("· %ds left" % maxi(1, ceili(g.star_storm.DURATION - age)) in paused_copy and age > 1.0)
  for t in range(120):g._process(1.0/60)
  assert(g.star_storm.age==age and g.finale and g.finale_stars==stars_at_pause)
  assert(g.elapsed == run_clock and g.message.text == paused_copy)

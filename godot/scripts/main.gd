@@ -3456,7 +3456,7 @@ func guardian_bolt_dodge_hint(target_lane: int) -> String:
  if lane != target_lane: return "STAY CLEAR"
  if lane == 0: return "RIGHT OR JUMP"
  if lane == 2: return "LEFT OR JUMP"
- return "MOVE OR JUMP"
+ return "LEFT/RIGHT OR JUMP"
 
 func guardian_bolt_jump_cue(shield_state: String) -> String:
  var input_hint := "JUMP WHEN BOLT NEARS" if options.buttons else "SWIPE UP AS BOLT NEARS"

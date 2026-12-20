@@ -3844,6 +3844,9 @@ func update_hud():
  # Keep the power-up timer visible and leave transient feedback in charge.
  if chain_reward_time > 0 and not feel_allowed() and pickup_feedback_time <= 0 and (shield or magnet_time > 0 or chain > 0):
   status_label.text += " | +25 CHAIN"
+ elif pickup_feedback_time <= 0 and magnet_time > 0 and chain == 2 and chain_time > 0 and mode in ["easy", "normal", "hard", "chase"]:
+  if shield and magnet_time < 1.0: status_label.text = "SHIELD + MAGNET %.1fs" % maxf(0.1, magnet_time)
+  status_label.text += " · 1 TREAT TO +25"
  # W26 cycle 53: typewriter reveal for story intro lines - each level opens
  # with its line writing itself in (~30 chars/sec) instead of appearing
  # fully formed. Crossing lines are complete when they appear so the short

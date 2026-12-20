@@ -7,8 +7,8 @@ func _init(): call_deferred("run")
 func check(label, condition):
  print(("PASS " if condition else "FAIL ") + label)
  if not condition: fails += 1
-func collect_chain():
- for i in range(3):
+func collect_chain(count := 3):
+ for i in range(count):
   var orb = g.box(Vector3(0.5, 0.5, 0.5), Vector3(g.player.position.x, 0.9, -0.5), Color("ffe9a8"))
   orb.set_meta("kind", "orb")
   g.entities.append(orb)
@@ -45,6 +45,13 @@ func run():
  g.options.light = false
  g.update_hud()
  check("full motion keeps existing status", g.status_label.text.begins_with("SHIELD + MAGNET ") and not g.status_label.text.contains("CHAIN"))
+ g.chain_reward_time = 0.0
+ collect_chain(2)
+ check("repeat chain announces the next treat bonus", g.shield and g.chain == 2 and g.status_label.text.begins_with("SHIELD + MAGNET ") and g.status_label.text.ends_with(" · 1 TREAT TO +25"))
+ var saved_magnet: float = g.magnet_time
+ var saved_bonus: int = g.chain_bonus
+ collect_chain(1)
+ check("repeat chain adds 25 without resetting the timer", g.chain_bonus == saved_bonus + 25 and g.magnet_time < saved_magnet and not g.status_label.text.contains("1 TREAT TO +25"))
  var args = OS.get_cmdline_user_args()
  if not args.is_empty():
   g.options.motion = true

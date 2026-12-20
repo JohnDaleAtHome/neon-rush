@@ -862,6 +862,7 @@ func pause_gold_goal() -> String:
 func pause_story_piece_goal() -> String:
  var remaining := maxi(1, ceili([24, 25, 26, 27, 28][level] - elapsed))
  if remaining <= 5:
+  if level == 1: return "%ds to lift the lantern" % remaining
   if level == 2: return "%ds to help the firefly" % remaining
   if level == 3: return "%ds to meet the turtle" % remaining
   if level == 4: return "%ds to mochi offer" % remaining

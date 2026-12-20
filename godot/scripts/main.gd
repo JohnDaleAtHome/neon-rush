@@ -3543,7 +3543,8 @@ func update_hud():
   # Show points there instead (mirrors c184's story HUD swap).
   var mission_mid := "%s  Mochi %d / 6" % [hearts_line, mission_cores]
   if mission_phase > 0: mission_mid = "%s  Pts %s" % [hearts_line, format_result_number(int(score))]
-  hud.text = "MISSION  %d / 3\n%s\nTime %s" % [mission_phase + 1, mission_mid, timer]
+  var phase_label := "STARLIGHT" if finale else ["MOCHI", "FROST", "GUARDIAN"][mission_phase] as String
+  hud.text = "MISSION %d/3 · %s\n%s\nTime %s" % [mission_phase + 1, phase_label, mission_mid, timer]
  else:
   # W26 cycle 113: a first-ever endless run showed "Best 0 - 0m" - an empty
   # record, not a goal. Name the first run instead; recorded runs keep the

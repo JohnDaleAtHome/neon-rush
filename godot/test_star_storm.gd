@@ -152,6 +152,7 @@ func run():
  land_hits(g,2)
  assert(g.finale and g.running)
  assert(g.progress_label.text == "MOVE UNDER STARS · SAFE TO MISS")
+ assert(g.hud.text.begins_with("MISSION 3/3 · STARLIGHT\n"))
  g.toggle_pause()
  assert("Guardian calmed. Enjoy the starlight!" in g.message.text and "0 stars caught" in g.message.text)
  g.toggle_pause()

@@ -79,6 +79,7 @@ func run():
   g.entities.append(gathered)
   g._process(0.01)
   assert(g.mission_cores == mochi and g.mission_phase == 0)
+  assert(g.hud.text.begins_with("MISSION 1/3 · MOCHI\n"))
   if mochi == 3:
    assert(g.pickup_feedback == "3 MORE MOCHI TO CROSS" and g.status_label.text == g.pickup_feedback, "third mochi explains what is left to open the crossing")
   elif mochi == 4:
@@ -114,6 +115,7 @@ func run():
  g.on_action()
  g._process(0.016)
  assert(g.mission_phase == 1 and g.mission_time == 0.0)
+ assert(g.hud.text.begins_with("MISSION 2/3 · FROST\n"))
  assert(g.message.text == "Arches: Down or SLIDE.\nLow blocks: Space or JUMP." and g.banner_time == 4.0, "the frost phase pairs both hazards with their controls for four seconds")
  g.banner_time = 0.01
  g._process(0.02)

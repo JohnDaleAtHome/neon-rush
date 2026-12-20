@@ -178,6 +178,7 @@ func run():
  assert(g.mission_phase==1)
  g._process(18.1)
  assert(g.mission_phase==2 and g.boss!=null)
+ assert(g.hud.text.begins_with("MISSION 3/3 · GUARDIAN\n"))
  g.boss_clock=9.62;g._process(0.02)
  for t in range(6):g._process(1.0/60)
  assert(g.eclipse_ring_event=="telegraph")

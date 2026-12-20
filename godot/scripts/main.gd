@@ -1474,9 +1474,9 @@ func hurt(side := 0.0):
    # bridge/shadow/guardian levels - match the advice to the level.
    var level_advice = {0: "Jump the bales. Switch lanes to dodge the bees.", 1: "Jump low blocks. Switch lanes for tall ones.", 2: "Slide under branches. Jump low blocks.", 3: "Jump the waves. Slide under lightning arches.", 4: "Jump low blocks, switch lanes for tall ones, slide under arches. Treats push the shadow back.", 5: "Dodge bolts. Jump rings. Tap FIRE or press F when the shield opens."}.get(level, "Jump low hazards, dodge tall ones, slide under arches.")
    if level == 0 and last_hit_kind == "low":
-    level_advice = "Hay bale: JUMP or Space." if options.buttons else "Hay bale: swipe up to jump."
+    level_advice = "Hay bale: JUMP or Space." if options.buttons else "Hay bale: swipe up or press Space."
    if level == 0 and last_hit_kind == "tall":
-    level_advice = "Bee swarm: LEFT/RIGHT to dodge." if options.buttons else "Bee swarm: swipe sideways."
+    level_advice = "Bee swarm: LEFT/RIGHT to dodge." if options.buttons else "Bee swarm: side swipe or Left/Right."
    if level == 1 and last_hit_kind == "low":
     level_advice = "Crater: JUMP or Space." if options.buttons else "Swipe up to jump the crater."
    if level == 1 and last_hit_kind == "tall":
@@ -1503,7 +1503,8 @@ func hurt(side := 0.0):
    var kept := checkpoint_pieces_text()
    var short_button_hint: bool = options.buttons and ((last_hit_kind == "low" and level in [0, 1, 2, 4]) or (last_hit_kind == "tall" and level in [0, 1, 4]) or (last_hit_kind == "beam" and level == 4))
    var sea_hazard_hint := level == 3 and last_hit_kind in ["low", "beam"]
-   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint or sea_hazard_hint else " "
+   var meadow_hazard_hint := level == 0 and last_hit_kind in ["low", "tall"]
+   var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint or sea_hazard_hint or meadow_hazard_hint else " "
    if lost_sea_crossing:
     var sea_retry: String = {"low": "Center is safe. Jump waves.", "beam": "Center is safe. Slide under arches."}.get(last_hit_kind, "Use the center lane on the crossing.")
     level_advice = "Tide Pearl not saved.\n" + sea_retry

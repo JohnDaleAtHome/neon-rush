@@ -1537,8 +1537,8 @@ func hurt(side := 0.0):
     retry_advice = crossing_count + ("\nLow blocks: JUMP or Space." if options.buttons else "\nLow blocks: swipe up or Space.")
    if last_hit_kind == "ring": retry_advice = "Eclipse ring: jump as it reaches you."
    elif mission_phase == 1:
-    if last_hit_kind == "beam": retry_advice = "Arch: SLIDE or Down." if options.buttons else "Swipe down under the arch."
-    elif last_hit_kind == "low": retry_advice = "Low block: JUMP or Space." if options.buttons else "Swipe up over the low block."
+    if last_hit_kind == "beam": retry_advice = "Arch: SLIDE or Down." if options.buttons else "Arch: swipe down or Down key."
+    elif last_hit_kind == "low": retry_advice = "Low block: JUMP or Space." if options.buttons else "Low block: swipe up or Space."
     retry_advice = "%ds short of the Guardian.\n%s" % [mission_wake_seconds(), retry_advice]
    if mission_phase == 2:
     var hits_left := "Guardian: %d %s left." % [boss_hp, "hit" if boss_hp == 1 else "hits"]

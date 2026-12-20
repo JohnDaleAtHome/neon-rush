@@ -15,7 +15,7 @@ func run():
    g.options.light=light;g.options.motion_system=false;g.options.motion=motion;g.options.buttons=not light
    sea()
    check(g.playable_sea_exit() and g.entities.size()==2 and g.speed==7,"two slowed hazards")
-   check(g.message.text.ends_with("The center lane is clear."),"live crossing teaches the safe route")
+   check(g.message.text.ends_with("Use the center lane."),"live crossing teaches the safe route")
    check(g.entities.all(func(item): return item.get_meta("lane") != 1),"neither exit hazard blocks the stated safe lane")
    check(g.entities[0].get_meta("kind")=="low" and g.entities[0].position==Vector3(-2.2,0.4,-18),"authored wave")
    check(g.entities[1].get_meta("kind")=="beam" and g.entities[1].position==Vector3(2.2,1.65,-28),"authored arch")
@@ -33,7 +33,7 @@ func run():
    root.size=Vector2i(844,390);await process_frame
    check(g.unlock_time==t,"resize does not advance exit")
    g.toggle_pause()
-   check("The center lane is clear." in g.message.text,"resuming restores the playable crossing's safe lane hint")
+   check("Use the center lane." in g.message.text,"resuming restores the playable crossing's safe lane hint")
    step(3.1)
    check(g.level==4 and g.pieces==g.PIECES.slice(0,4) and not g.unlock,"clear lane completes once")
    check(g.totals.runs==runs+1,"one completion record")

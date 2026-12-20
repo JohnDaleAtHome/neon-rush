@@ -968,7 +968,7 @@ func toggle_pause():
   dimmer.hide()
   panel.hide()
   refresh_touch_controls()
-  message.text = "The center lane is clear." if playable_sea_exit() else crossing_message() if mode == "story" and unlock else ""
+  message.text = "Use the center lane." if playable_sea_exit() else crossing_message() if mode == "story" and unlock else ""
   story_back.hide()
   if options.sound: resume_music()
  for moon in moons: moon.visible = options.stars and running and not paused
@@ -4131,7 +4131,7 @@ func build_scenery():
    tree.add_child(canopy)
 
 func crossing_message() -> String:
- return ["The MOON DEW launch pad sends Mochi to the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "TIDE PEARL found. The storm slows.\nThe center lane is clear.", "ECLIPSE KEY opens the palace and weakens the Guardian."][level]
+ return ["The MOON DEW launch pad sends Mochi to the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "TIDE PEARL found. The storm slows.\nUse the center lane.", "ECLIPSE KEY opens the palace and weakens the Guardian."][level]
 
 func begin_unlock():
  dimmer.hide()

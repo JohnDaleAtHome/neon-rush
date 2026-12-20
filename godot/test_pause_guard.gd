@@ -327,7 +327,7 @@ func run():
  g.elapsed = 14.0
  g.toggle_pause()
  g.on_fresh_pressed()
- assert(g.message.text == "Restart the Chase?\nYour current attempt will end.\nThe Shadow starts 20m behind.")
+ assert(g.message.text == "Restart the Chase?\nYour current attempt will end.\nShadow: 4.2m now, 20m on restart.")
  assert(is_equal_approx(g.shadow_gap, 4.2) and g.elapsed == 14.0)
  assert_pause_back(g)
  g.on_action()

@@ -1032,7 +1032,7 @@ func request_discard(destination: String):
    if mission_phase > 0: message.text += "\nYour next Mission starts at Phase 1."
    elif mission_cores > 0: message.text += "\nLose %d mochi. Next Mission starts at 0." % mission_cores
   if destination == "restart" and mode == "chase":
-   message.text += "\nThe Shadow starts %dm behind." % int(SHADOW_INITIAL_GAP)
+   message.text += "\nShadow: %.1fm now, %dm on restart." % [display_shadow_gap(), int(SHADOW_INITIAL_GAP)]
   if destination == "menu" and mode == "story":
    message.text += "\nYour Story checkpoint is kept." if level > 0 else "\nNo Story checkpoint yet."
   if destination == "restart" and mode == "story" and not pieces.is_empty():

@@ -1032,6 +1032,8 @@ func request_discard(destination: String):
    message.text += "\nYour Story checkpoint is kept." if level > 0 else "\nNo Story checkpoint yet."
   if destination == "restart" and mode == "story" and not pieces.is_empty():
    message.text += "\nEarlier bridge pieces are kept."
+  if mode == "story" and unlock:
+   message.text += "\nFinish crossing to save this piece."
   adapt_layout()
   return
  if destination == "restart":

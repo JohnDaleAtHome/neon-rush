@@ -24,6 +24,13 @@ func run():
   check(g.level==world+1 and not g.unlock,"existing next level after five seconds")
   check(g.gate==null,"bridge removed at level change")
   await process_frame;check(not is_instance_valid(bridge),"bridge freed after level change")
- g.level=2;g.pieces=g.PIECES.slice(0,2);g.start_level();g.begin_unlock();var bridge=g.gate;g.return_menu();await process_frame
+ g.level=2;g.pieces=g.PIECES.slice(0,2);g.start_level();g.begin_unlock();var bridge=g.gate
+ for destination in ["restart", "menu"]:
+  g.toggle_pause();g.request_discard(destination)
+  check(g.message.text.ends_with("Finish crossing to save this piece."), "crossing confirmation names the unsaved piece")
+  check(g.unlock and g.pieces.size()==2 and g.action.text=="KEEP RUN", "confirmation keeps the crossing open and earlier pieces intact")
+  g.on_action()
+ g.toggle_pause();g.request_discard("menu");g.request_discard("menu");await process_frame
+ check(not g.running and g.level==2 and g.pieces.size()==2, "exiting mid-crossing keeps the old checkpoint only")
  check(g.gate==null and not is_instance_valid(bridge),"menu cleans temporary bridge")
  print("CROSSING_VISUAL failures=",failures);quit(failures)

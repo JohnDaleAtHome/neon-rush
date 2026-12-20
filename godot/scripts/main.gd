@@ -948,7 +948,8 @@ func toggle_pause():
      message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
    elif not retry and str(stats.get("daily_last_date", "")) == date_days_ago(1):
     var streak := int(stats.get("daily_streak", 0))
-    if streak >= 2: message.text += "\nClear to keep your %d-day streak." % streak
+    if streak == 1: message.text += "\nClear today for a 2-day streak."
+    elif streak >= 2: message.text += "\nClear to keep your %d-day streak." % streak
   elif mode == "chase":
    message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\nTime %s · %s" % [pause_shadow_text(), hearts, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
    var power_ups := PackedStringArray()

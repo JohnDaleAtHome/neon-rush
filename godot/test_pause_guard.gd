@@ -141,6 +141,13 @@ func run():
  assert(g.running and g.paused and g.elapsed == 1)
  g.on_action()
  assert(g.running and not g.paused and g.elapsed == 1 and not g.shield)
+ g.stats["daily_streak"] = 1
+ for days_ago in [1,2]:
+  g.stats["daily_last_date"] = g.date_days_ago(days_ago)
+  g.toggle_pause()
+  assert(("Clear today for a 2-day streak." in g.message.text) == (days_ago == 1))
+  assert_pause_back(g)
+  g.on_action()
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.chain=2;g.chain_time=2.4

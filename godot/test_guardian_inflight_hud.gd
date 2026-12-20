@@ -49,10 +49,17 @@ func run():
  for t in range(54):g._process(1.0/60)
  assert(g.last_open and g.hearts==3 and g.guardian_bolt_approaching())
  assert(g.approaching_guardian_bolt_lane()==1 and g.message.text=="BOLT IN CENTER - STAY CLEAR")
- assert(g.boss_lane==0 and g.progress_label.text=="SHIELD OPEN - MOVE LEFT, FIRE")
- g.boss_hp=1;g.update_hud();assert(g.progress_label.text=="FINAL HIT - MOVE LEFT, FIRE")
+ g.fire_time=0;g.input_action(3)
+ var miss = g.entities.back()
+ assert(miss.get_meta("kind")=="shot")
+ # Put the shot at its endpoint without letting the live bolt pass first.
+ miss.position.z=-17.9
+ g._process(1.0/60)
+ assert(g.guardian_feedback=="Missed - wait for bolt" and g.boss_hits==0)
+ assert(g.boss_lane==0 and g.progress_label.text=="SHIELD OPEN · LINE UP AFTER BOLT")
+ g.boss_hp=1;g.update_hud();assert(g.progress_label.text=="SHIELD OPEN · LINE UP AFTER BOLT")
  g.toggle_pause()
- assert(g.message.text.ends_with("Bolt in center: stay clear\nFinal hit: move left, then fire"))
+ assert(g.message.text.ends_with("Bolt in center: line up after it passes"))
  g.toggle_pause()
  g.boss_hp=3
  g.lane=1;g.update_hud()

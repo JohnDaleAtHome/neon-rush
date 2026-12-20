@@ -799,13 +799,13 @@ func pause_guardian_summary() -> String:
  elif bolt_lane >= 0:
   var dodge := guardian_bolt_dodge_hint(bolt_lane).to_lower()
   if lane == bolt_lane: dodge += " as it nears"
-  elif last_open and boss_hits < 2 and boss_lane == bolt_lane: dodge = "line up after it passes"
+  elif last_open and boss_hits < 2 and guardian_bolt_blocks_lineup(bolt_lane): dodge = "line up after it passes"
   var bolt_place := "%s %s" % ["Bolt aims" if bolt_warning else "Bolt in", ["left", "center", "right"][bolt_lane]]
   if lane == bolt_lane and not options.buttons:
    shield_text = "%s.\nSwipe %s or up as it nears." % [bolt_place, ["right", "sideways", "left"][bolt_lane]]
   else:
    shield_text = "%s: %s" % [bolt_place, dodge]
-   if not bolt_warning and last_open and boss_hits < 2 and lane != bolt_lane and boss_lane != bolt_lane:
+   if not bolt_warning and last_open and boss_hits < 2 and lane != bolt_lane and not guardian_bolt_blocks_lineup(bolt_lane):
     var opening := "Final hit" if boss_hp == 1 else "Shield open"
     var fire_step := "FIRE now" if lane == boss_lane else "move %s, then fire" % ["left", "to center", "right"][boss_lane]
     shield_text += "\n%s: %s" % [opening, fire_step]
@@ -2865,7 +2865,10 @@ func _process(dt):
       elif boss_hits >= 2:
        guardian_feedback = "Two hits landed - wait for next opening"
       else:
-       guardian_feedback = "Missed - lined up now" if lane == boss_lane else "Missed - line up %s" % ["left", "center", "right"][boss_lane]
+       if guardian_bolt_blocks_lineup(approaching_guardian_bolt_lane()):
+        guardian_feedback = "Missed - wait for bolt"
+       else:
+        guardian_feedback = "Missed - lined up now" if lane == boss_lane else "Missed - line up %s" % ["left", "center", "right"][boss_lane]
       guardian_feedback_time = 0.9
     entities.erase(item); item.queue_free()
    continue
@@ -3467,6 +3470,9 @@ func guardian_bolt_dodge_hint(target_lane: int) -> String:
  if lane == 2: return "LEFT OR JUMP"
  return "LEFT/RIGHT OR JUMP"
 
+func guardian_bolt_blocks_lineup(bolt_lane: int) -> bool:
+ return bolt_lane >= 0 and (boss_lane == bolt_lane or (lane - bolt_lane) * (boss_lane - bolt_lane) < 0)
+
 func guardian_bolt_jump_cue(shield_state: String) -> String:
  var input_hint := "JUMP WHEN BOLT NEARS" if options.buttons else "SWIPE UP AS BOLT NEARS"
  return "SHIELD %s · %s" % [shield_state, input_hint]
@@ -3771,12 +3777,14 @@ func update_hud():
     if not last_open:
      if lane == bolt_lane: progress_label.text = guardian_bolt_jump_cue("CLOSED")
      # Do not suggest a path that enters or crosses the live bolt lane.
-     elif boss_lane == bolt_lane or (lane - bolt_lane) * (boss_lane - bolt_lane) < 0: progress_label.text = "SHIELD CLOSED - WAIT"
+     elif guardian_bolt_blocks_lineup(bolt_lane): progress_label.text = "SHIELD CLOSED - WAIT"
      else: progress_label.text = guardian_shield_cue()
     elif boss_hits < 2 and bolt_lane == boss_lane:
      progress_label.text = "SHIELD OPEN - LET BOLT PASS" if lane == bolt_lane else "SHIELD OPEN · LINE UP AFTER BOLT"
     elif boss_hits < 2 and lane == bolt_lane:
      progress_label.text = guardian_bolt_jump_cue("OPEN")
+    elif boss_hits < 2 and guardian_bolt_blocks_lineup(bolt_lane):
+     progress_label.text = "SHIELD OPEN · LINE UP AFTER BOLT"
     var bolt_action := guardian_bolt_dodge_hint(bolt_lane)
     message.text = "BOLT IN %s - %s" % [["LEFT", "CENTER", "RIGHT"][bolt_lane], bolt_action]
    elif last_open and boss_hits < 2:

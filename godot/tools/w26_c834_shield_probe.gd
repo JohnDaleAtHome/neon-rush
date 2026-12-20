@@ -36,6 +36,7 @@ func run():
  drop_shield()
  g._process(1.0/60.0)
  check("reduced_spare_text", g.pickup_feedback == "SHIELD HELD")
+ check("reduced_spare_hud", g.status_label.text == "SHIELD HELD · NO EXTRA CHARGE")
  # ---- light mode: text too ----
  g.options.motion = false
  g.options.light = true

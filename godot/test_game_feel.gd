@@ -418,6 +418,10 @@ func run():
   g.shield=held;g.magnet_time=0.01;g._process(0.02)
   assert(g.magnet_time==0.0 and g.shield==held and g.pickup_feedback=="MAGNET FADED")
   assert(g.status_label.text==("MAGNET FADED · SHIELD READY" if held else "MAGNET FADED"))
+ for count in [1, 2]:
+  g.chain=count;g.chain_time=3.2;g.magnet_time=0.01;g._process(0.02)
+  assert(g.magnet_time==0.0 and g.chain==count and g.chain_bar.visible)
+  assert(g.status_label.text==("MAGNET FADED · 1 TREAT LEFT (3.2s)" if count==2 else "MAGNET FADED · 2 TREATS LEFT (3.2s)"))
  g.chain=2;g.chain_time=0.01;g._process(0.02)
  assert(g.chain==0 and g.magnet_time==0.0)
  assert(g.status_label.text=="CHAIN EXPIRED · 1 TREAT SHORT")

@@ -190,6 +190,10 @@ func run():
  press.pressed = false
  g._input(press)
  assert(not g.touch_active)
+ g.mission_time = 18.0
+ g._process(1.0/60.0)
+ assert(g.mission_phase == 2 and g.banner_time == 5.0 and g.fire_button.visible)
+ assert(g.message.text == "Side swipe/← → to match its lane.\nShield open: F/tap FIRE (max 2 hits).")
  g.options.buttons = true
  g.options.tap = saved_tap
  g.mode = "story"

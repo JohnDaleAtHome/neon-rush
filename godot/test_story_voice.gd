@@ -84,7 +84,7 @@ func run():
    for buttons_enabled in [true, false]:
     g.options.buttons = buttons_enabled
     g.start_level()
-    var gap := "Bridge gap: JUMP or Space." if buttons_enabled else "Bridge gap: swipe up."
+    var gap := "All-lane gap: JUMP or Space." if buttons_enabled else "All-lane gap: swipe up or Space."
     assert(g.message.text == "Shadow: treats repel it, hits draw it in.\n" + gap, "Shadow Comet explains shadow pressure and the bridge controls")
    g.options.buttons = saved_buttons
    g.start_level()

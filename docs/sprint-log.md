@@ -6483,3 +6483,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: With touch buttons hidden, a retry after a hay bale now names Space beside the swipe. A bee retry similarly names Left/Right. Each hazard gets a separate line from the checkpoint status. Button-mode copy and checkpoint behavior are unchanged.
 - Verdict: improved. Inspected 320px [bale before](sprint-shots/c1345-320x568-low-before.png) / [after](sprint-shots/c1345-320x568-low-after.png) and [bee before](sprint-shots/c1345-320x568-tall-before.png) / [after](sprint-shots/c1345-320x568-tall-after.png). The old text wrapped the hazard onto the checkpoint line. Each new hint fits its own line, with the same status and Retry Checkpoint button.
 - Regression: targeted 4/4 (in-play results, bale, bees and portrait framing). Latest exact native 107/107 at 01:53:16 SGT on incoming ee3312ec.
+
+### Cycle 1346 (Dec 21) - teach keyboard recoveries on Silver Dunes retries (5190a854)
+- What: With touch buttons hidden, crater retries now name Space and serpent retries name Left/Right beside their existing gestures. The hint sits below the saved-piece line. Button-mode copy and checkpoint behavior are unchanged.
+- Verdict: improved. Inspected 320px [crater before](sprint-shots/c1346-320x568-low-before.png) / [after](sprint-shots/c1346-320x568-low-after.png) and landscape [serpent before](sprint-shots/c1346-844x390-tall-before.png) / [after](sprint-shots/c1346-844x390-tall-after.png) at matched 31m and one saved bridge piece. The hint fits its own row and leaves the retry controls in the same place.
+- Regression: targeted 4/4 (in-play results, Dunes hazards, portrait framing and Story HUD). Latest exact native 107/107 at 01:53:16 SGT on incoming ee3312ec.

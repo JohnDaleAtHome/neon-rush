@@ -48,7 +48,7 @@ func run():
  assert(g.speed==7,'calm crossing speed')
  assert(g.playable_sea_exit(),'playable sea exit kept')
  g.update_hud()
- assert(g.progress_label.text.begins_with("TIDE PEARL FOUND - CROSSING") and not g.progress_label.text.begins_with("AUTO"), "the playable crossing never implies it takes over movement")
+ assert(g.progress_label.text == "CROSSING 0% · PEARL SAVES AT EXIT" and g.pieces.size()==3, "the playable crossing says when the Pearl will save, not that the crossing is automatic")
  assert(g.controls.visible,'the playable Sea exit keeps movement buttons')
  var calmed=0
  for hazard in g.entities:

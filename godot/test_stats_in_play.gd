@@ -509,7 +509,7 @@ func run():
 
  # A fatal hit states why Chase ended and is distinct from being caught.
  g.mode = "chase"
- for chase_hit in [["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up or Space as it nears."], ["beam", true, "Arch: SLIDE or Down as it nears."], ["beam", false, "Overhead arch: swipe down or Down key."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall block: swipe sideways, don't jump."], ["bridge", true, "All-lane gap: JUMP or Space."], ["bridge", false, "All-lane gap: swipe up or Space."]]:
+ for chase_hit in [["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up or Space as it nears."], ["beam", true, "Arch: SLIDE or Down as it nears."], ["beam", false, "Overhead arch: swipe down or Down key."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: side swipe or Left/Right. No jump."], ["bridge", true, "All-lane gap: JUMP or Space."], ["bridge", false, "All-lane gap: swipe up or Space."]]:
   g.options.buttons = chase_hit[1]
   g.start_level()
   g.guard = 0.0

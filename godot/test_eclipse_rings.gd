@@ -184,7 +184,7 @@ func run():
  assert(g.eclipse_ring_event=="telegraph")
  assert(g.ring_ghost!=null and is_instance_valid(g.ring_ghost))
  g.update_hud()
- assert(g.progress_label.text=="ALL LANES - WAIT, THEN SWIPE UP")
+ assert(g.progress_label.text=="ALL LANES: WAIT → SWIPE UP/SPACE")
  g.options.buttons=true;g.update_hud()
  assert(g.progress_label.text=="ALL LANES - WAIT, THEN JUMP")
  g.options.buttons=false;g.update_hud()
@@ -197,7 +197,7 @@ func run():
   if not g.running: break
   if g.eclipse_ring_event == "incoming":
    saw_mission_launch = true
-   assert(g.progress_label.text == "ALL LANES: SWIPE UP AS IT NEARS", "the Mission ring names the gesture without losing coverage or timing")
+   assert(g.progress_label.text == "ALL LANES: SWIPE UP/SPACE NEAR RING", "the Mission ring names both controls without losing coverage or timing")
    g.options.buttons = true
    g.update_hud()
    assert(g.progress_label.text == "ALL LANES: JUMP/SPACE AS IT NEARS", "button mode names the touch and keyboard inputs")

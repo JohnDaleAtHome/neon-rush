@@ -54,7 +54,7 @@ func run():
  assert(g.status_label.text=="MAGNET 1.5s", "a live power-up still has priority")
  g.magnet_time=0.0
  g.run_goal=true;g.shadow_gap=14.0;g.update_hud()
- assert(g.progress_label.text=="GOLD EARNED / SHADOW GAP" and is_equal_approx(g.chain_bar.size.x,90.0))
+ assert(g.progress_label.text=="GOLD EARNED · SHADOW 14.0m BACK" and is_equal_approx(g.chain_bar.size.x,90.0))
  assert(g.chain_bar.position.y>g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()))
  g.magnet_time=1.5;g.pickup_feedback_time=0.0;g.update_hud()
  assert(g.progress_label.text=="GOLD EARNED" and g.status_label.text=="MAGNET 1.5s")
@@ -66,7 +66,7 @@ func run():
  assert(g.magnet_time==1.5 and g.elapsed==69.9 and is_equal_approx(g.shadow_gap,5.7))
  g.toggle_pause()
  g.magnet_time=0.0;g.update_hud()
- assert(g.progress_label.text=="GOLD EARNED / SHADOW GAP" and g.chain_bar.position.y>g.progress_label.position.y)
+ assert(g.progress_label.text=="GOLD EARNED · SHADOW 5.7m BACK" and g.chain_bar.position.y>g.progress_label.position.y)
  g.toggle_pause()
  assert(not "Magnet" in g.message.text)
  g.toggle_pause()

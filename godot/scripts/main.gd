@@ -895,7 +895,7 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n%s\nNext: %s%s" % [crossing, LEVEL_NAMES[level + 1], hearts_note]
    if playable_sea_exit():
     message.text += "\nWaves: JUMP/Space. Arches: SLIDE/Down." if options.buttons else "\nWaves: swipe up. Arches: swipe down."
-   else: message.text += "\nNo moves needed after resuming."
+   else: message.text += "\nNo moves needed. Piece saves on arrival."
   elif mode == "story" and level == 4:
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), format_hud_elapsed(int(elapsed)), pause_shadow_text(), hearts]
    message.text += pause_shadow_advice()

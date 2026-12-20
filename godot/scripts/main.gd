@@ -795,7 +795,7 @@ func pause_guardian_summary() -> String:
  if eclipse_ring_event == "incoming":
   shield_text = "Ring: all lanes. JUMP/Space as it nears." if options.buttons else "Ring: all lanes. Swipe up as it nears."
  elif eclipse_ring_event == "telegraph":
-  shield_text = "Ring charging (all lanes). Wait, then jump."
+  shield_text = "Ring charging (all lanes). Wait, then jump." if options.buttons else "Ring charging (all lanes).\nWait, then swipe up."
  elif bolt_lane >= 0:
   var dodge := guardian_bolt_dodge_hint(bolt_lane).to_lower()
   if lane == bolt_lane: dodge += " as it nears"
@@ -3721,7 +3721,7 @@ func update_hud():
   if mission_phase == 1 and not paused and banner_time <= 0.0:
    message.text = "Arches: SLIDE/Down. Low: JUMP/Space." if options.buttons else "Swipe down for arches, up for low blocks."
  elif mode == "mission" and running and mission_phase == 2:
-  progress_label.text = live_starlight_cue() if finale else "ALL LANES - WAIT, THEN JUMP" if eclipse_ring_event=="telegraph" else ("ALL LANES: JUMP/SPACE AS IT NEARS" if options.buttons else "ALL LANES: SWIPE UP AS IT NEARS") if eclipse_ring_event=="incoming" else guardian_shield_cue()
+  progress_label.text = live_starlight_cue() if finale else ("ALL LANES - WAIT, THEN JUMP" if options.buttons else "ALL LANES - WAIT, THEN SWIPE UP") if eclipse_ring_event=="telegraph" else ("ALL LANES: JUMP/SPACE AS IT NEARS" if options.buttons else "ALL LANES: SWIPE UP AS IT NEARS") if eclipse_ring_event=="incoming" else guardian_shield_cue()
  elif running and mode == "daily":
   progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
   var daily_left := DAILY_GOAL - int(distance)
@@ -3755,7 +3755,7 @@ func update_hud():
    progress_label.text = guardian_bolt_jump_cue("CLOSED") if in_aim_lane else aim_cue
   elif eclipse_ring_event=="telegraph":
    message.text="RING COVERS ALL LANES"
-   progress_label.text="WAIT FOR THE RING, THEN JUMP"
+   progress_label.text="WAIT FOR THE RING, THEN JUMP" if options.buttons else "WAIT FOR THE RING, THEN SWIPE UP"
   elif eclipse_ring_event=="incoming":
    message.text="ECLIPSE RING - ALL LANES"
    progress_label.text = "JUMP/SPACE AS THE RING NEARS" if options.buttons else "SWIPE UP AS THE RING NEARS"

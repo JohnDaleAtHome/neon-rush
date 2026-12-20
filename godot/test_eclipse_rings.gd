@@ -18,12 +18,19 @@ func run():
   g._process(1.0/60);sweep(g)
  assert(g.eclipse_ring_event=="none")
  # Third closed window: telegraph, then launch after 1.2s.
+ g.options.buttons=true
  fresh(g)
  for t in range(6):
   g._process(1.0/60);sweep(g)
  assert(g.eclipse_ring_event=="telegraph" and g.eclipse_rings.telegraphing)
  assert(g.message.text=="RING COVERS ALL LANES")
  assert(g.progress_label.text=="WAIT FOR THE RING, THEN JUMP")
+ g.options.buttons=false;g.update_hud()
+ assert(g.progress_label.text=="WAIT FOR THE RING, THEN SWIPE UP")
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Ring charging (all lanes).\nWait, then swipe up."))
+ g.toggle_pause()
+ g.options.buttons=true;g.update_hud()
  assert(g.status_label.text=="ECLIPSE RING CHARGING")
  # The charging silhouette stands at the spawn point, dim and off the entity list.
  assert(g.ring_ghost!=null and is_instance_valid(g.ring_ghost))
@@ -176,7 +183,10 @@ func run():
  assert(g.eclipse_ring_event=="telegraph")
  assert(g.ring_ghost!=null and is_instance_valid(g.ring_ghost))
  g.update_hud()
+ assert(g.progress_label.text=="ALL LANES - WAIT, THEN SWIPE UP")
+ g.options.buttons=true;g.update_hud()
  assert(g.progress_label.text=="ALL LANES - WAIT, THEN JUMP")
+ g.options.buttons=false;g.update_hud()
  assert(g.status_label.text=="ECLIPSE RING CHARGING")
  # A ring that takes the last heart gets its own actionable Mission retry tip.
  g.hearts=1;g.shield=false;g.guard=0.0

@@ -29,7 +29,7 @@ func run():
  assert("In THIS BROWSER STATS, EXPORT JSON and EXPORT CSV save stats, not a restorable journey save." in save_steps[4])
  assert("If you see SAVE WARNING, use OPEN THIS BROWSER STATS before leaving to export your records." in save_steps[4])
  assert(help.SECTIONS[-1][0] == "GUARDIAN FIGHTS")
- assert("ECLIPSE RING: it covers every lane. When you see WAIT FOR THE RING, THEN JUMP, stay grounded. Jump when the ring reaches you." in help.SECTIONS[-1][1])
+ assert("ECLIPSE RING: it covers every lane. Stay grounded while the ring charges. Jump or swipe up, depending on your controls, as it reaches you." in help.SECTIONS[-1][1])
  var guardian_steps: PackedStringArray = help.SECTIONS[-1][1].split("\n")
  assert(guardian_steps.size() == 5)
  for i in range(5):

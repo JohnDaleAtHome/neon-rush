@@ -167,6 +167,7 @@ var pieces: Array = []
 var entities: Array[Node3D] = []
 var reunion_card:Control
 var opening_card:TextureRect
+var illustrated_menu_default := ""
 var player: Node3D
 var runner_variant: MeshInstance3D
 var bunny: Node3D
@@ -573,6 +574,9 @@ func _ready():
   options.last_mode = mode
   save_options()
   action.text = start_action_label()
+  if is_instance_valid(opening_card) and opening_card.visible:
+   message.text = illustrated_menu_text()
+   adapt_layout()
   # Picking a mode leaves the current Story reset confirmation.
   fresh_button.text = "NEW JOURNEY"
   fresh_button.show()
@@ -1083,7 +1087,11 @@ func show_beat(title: String, words: String, label: String, illustrated_menu: bo
  hud.hide()
  panel.show()
  controls.hide()
- message.text = title + "\n\n" + words
+ if illustrated_menu:
+  illustrated_menu_default = title + "\n\n" + words
+  message.text = illustrated_menu_text()
+ else:
+  message.text = title + "\n\n" + words
  action.text = label
  fresh_button.visible = label != "NEW JOURNEY" and not pending_advance
  sound_button.visible = not pending_advance
@@ -5629,6 +5637,11 @@ func shown_average(rows: Array) -> String:
 # saved checkpoint is RESUME, endless modes START their mode. Before, a
 # first-ever launch read "BEGIN / RESUME JOURNEY" and re-picking Story with
 # a saved checkpoint read "START STORY".
+func illustrated_menu_text() -> String:
+ if mode == "mission":
+  return "Mochi and the Moon Bridge\n\nGather 6 mochi. Survive the Frost Crossing.\nThen face the Guardian."
+ return illustrated_menu_default
+
 func start_action_label() -> String:
  if mode == "story": return "RESUME JOURNEY" if level > 0 else "BEGIN JOURNEY"
  # W26 cycle 185: a cleared ritual replays the same seed - say REPLAY like

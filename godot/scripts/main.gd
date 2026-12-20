@@ -1489,7 +1489,7 @@ func hurt(side := 0.0):
     level_advice = "Arch: SLIDE or Down as it nears." if options.buttons else "Overhead arch: swipe down to slide."
    if level == 4 and last_hit_kind == "tall":
     level_advice = "Tall block: LEFT/RIGHT, not JUMP." if options.buttons else "Tall block: swipe sideways, don't jump."
-   if last_hit_kind == "bridge": level_advice = "All-lane gap: JUMP or Space." if options.buttons else "All lanes: swipe up at the gap."
+   if last_hit_kind == "bridge": level_advice = "All-lane gap: JUMP or Space." if options.buttons else "All-lane gap: swipe up or Space."
    if last_hit_kind == "ring":
     level_advice = "Eclipse ring: all lanes.\nJUMP or Space as it nears." if options.buttons else "Eclipse ring: all lanes.\nSwipe up as it nears."
    elif last_hit_kind == "bolt":

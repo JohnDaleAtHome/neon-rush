@@ -3680,7 +3680,7 @@ func update_hud():
  # UI feedback: no gameplay numbers touched.
  # W26 cycle 91: chase shows hearts too now (c90), so the warning applies
  # there as well - endless modes never reach it (one hit ends those runs).
- if (mode == "story" or mode == "mission" or mode == "chase") and running and hearts <= 1:
+ if (mode == "story" or mode == "mission" or mode == "chase") and running and not finale and hearts <= 1:
   # Keep the whole stats chip readable at the reddest point of the pulse.
   var warn_p = 0.76 + 0.24 * sin(elapsed * 6.0) if feel_allowed() else 0.75
   hud.modulate = Color(1.0, warn_p, warn_p)

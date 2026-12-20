@@ -102,7 +102,8 @@ func run():
   for t in range(20):g._process(1.0/60)
  assert(g.hearts==hearts_before)
  # One heart left: the storm still cannot hurt; it is a celebration.
- g.hearts=1
+ g.hearts=1;g.update_hud()
+ assert(g.hud.modulate == Color.WHITE and not "Last heart" in g.hud.text, "the safe star storm has no low-health warning")
  # Pause freezes the storm clock.
  g.toggle_pause()
  var stars_at_pause: int = g.finale_stars

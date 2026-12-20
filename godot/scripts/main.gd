@@ -4151,7 +4151,7 @@ func build_scenery():
    tree.add_child(canopy)
 
 func crossing_message() -> String:
- return ["The MOON DEW launch pad sends Mochi to the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "TIDE PEARL found. The storm slows.\nUse the center lane.", "ECLIPSE KEY opens the palace and weakens the Guardian."][level]
+ return ["The MOON DEW launch pad sends Mochi to the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "TIDE PEARL found. The storm slows.\nUse the center lane.", "ECLIPSE KEY opens the Palace.\nIt breaks one Guardian light."][level]
 
 func begin_unlock():
  dimmer.hide()

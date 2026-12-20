@@ -66,6 +66,8 @@ func run():
  g.toggle_pause();g.request_discard("restart");g.request_discard("restart")
  check(g.gate==null and g.level==3 and not g.unlock and g.pieces.size()==3,"discard restart retains prior checkpoint")
  sea();g.return_menu();check(not g.running and not g.unlock and g.entities.is_empty() and g.gate==null,"menu cleans exit")
+ g.mode="story";g.level=4;g.pieces=g.PIECES.slice(0,4);g.start_level();g.begin_unlock()
+ check(g.message.text=="ECLIPSE KEY opens the Palace.\nIt breaks one Guardian light.","key crossing names the benefit before the fight")
  # Story and Mission independently own max HP; reset never stacks key effect.
  g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.start_level()
  check(g.boss_hp==3 and g.guardian_max_hp()==3 and "The Eclipse Key breaks one Guardian light." in g.message.text,"key visibly weakens story")

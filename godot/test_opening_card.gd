@@ -21,6 +21,7 @@ func run():
  assert(not g.opening_card.visible)
  g.show_beat("RUN COMPLETE","Done","RETRY RUN");assert(not g.opening_card.visible)
  g.return_menu()
+ assert(g.action.text == "BEGIN JOURNEY" and "Start in Neon Meadow.\nFinish the level to save your first piece." in g.message.text)
  for dims in [Vector2i(390,844),Vector2i(844,500),Vector2i(1280,800)]:
   root.size=dims;await process_frame;g.adapt_layout()
   assert(g.opening_card.visible)

@@ -780,6 +780,9 @@ func pause_shadow_text() -> String:
 func pause_shadow_advice() -> String:
  return "\nCollect treats to push it back." if shadow_gap < 6.0 else ""
 
+func starlight_seconds_left() -> int:
+ return maxi(1, ceili(star_storm.DURATION - star_storm.age))
+
 func live_starlight_cue() -> String:
  if finale_stars == 0: return "MOVE UNDER STARS · SAFE TO MISS"
  return "%d %s CAUGHT · +%s PTS" % [finale_stars, "STAR" if finale_stars == 1 else "STARS", format_result_number(starlight_points())]
@@ -788,7 +791,7 @@ func pause_guardian_summary() -> String:
  if finale:
   var tally := "%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
   if finale_stars > 0: tally += " · +%s bonus pts" % format_result_number(starlight_points())
-  var seconds_left := maxi(1, ceili(star_storm.DURATION - star_storm.age))
+  var seconds_left := starlight_seconds_left()
   return "Guardian calmed. Enjoy the starlight!\n%s · %ds left\nBonus only. Missing stars is safe." % [tally, seconds_left]
  var shield_text := "Shield closed: wait"
  var bolt_warning: bool = guardian_aim_event == "warning"
@@ -3764,7 +3767,8 @@ func update_hud():
  else: progress_label.text = ""
  if ((mode=="story" and level==5) or finale) and running and not paused:
   if finale:
-   message.text="THE SKY CLEARS"
+   var starlight_left := starlight_seconds_left()
+   message.text = "STARLIGHT · %ds LEFT" % starlight_left if starlight_left <= 3 else "THE SKY CLEARS"
    progress_label.text=live_starlight_cue()
   elif guardian_aim_event=="warning":
    var in_aim_lane: bool = lane == guardian_aim.target_lane

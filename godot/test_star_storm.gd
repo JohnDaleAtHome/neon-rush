@@ -152,15 +152,23 @@ func run():
  land_hits(g,2)
  assert(g.finale and g.running)
  assert(g.progress_label.text == "MOVE UNDER STARS · SAFE TO MISS")
+ assert(g.message.text == "THE SKY CLEARS")
  assert(g.hud.text.begins_with("MISSION 3/3 · STARLIGHT\n"))
  g.toggle_pause()
  assert("Guardian calmed. Enjoy the starlight!" in g.message.text and "0 stars caught" in g.message.text)
  g.toggle_pause()
+ var live_countdown := {}
  for t in range(400):
   for item in g.entities:
    if item.get_meta("kind") == "star": item.position.x = g.player.position.x + 10.0
   g._process(1.0/60)
+  if g.finale:
+   var seconds_left := maxi(1, ceili(g.star_storm.DURATION - g.star_storm.age))
+   live_countdown[seconds_left] = true
+   assert(g.message.text == ("STARLIGHT · %ds LEFT" % seconds_left if seconds_left <= 3 else "THE SKY CLEARS"))
+   assert(g.progress_label.text == "MOVE UNDER STARS · SAFE TO MISS")
  assert(not g.finale and not g.running)
+ assert(live_countdown.has(3) and live_countdown.has(2) and live_countdown.has(1))
  assert(g.finale_stars == 0 and "Guardian calmed. Starlight was optional." in g.message.text)
  assert(g.action.text=="REPLAY MISSION")
  var missions_recorded: int = g.history.size()

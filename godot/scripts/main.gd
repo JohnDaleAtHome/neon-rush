@@ -1036,6 +1036,8 @@ func request_discard(destination: String):
    if mission_phase > 0: message.text += "\nYou'll start back at Phase 1: Gather mochi."
    elif mission_cores > 0: message.text += "\nLose %d mochi. Restart at 0 of 6." % mission_cores
   if cleared_mission:
+   if destination == "restart": fresh_button.text = "END STARLIGHT & RESTART?"
+   else: menu_button.text = "END STARLIGHT & EXIT?"
    message.text += "\nMission clear and +%s bonus pts count." % format_result_number(starlight_points()) if finale_stars > 0 else "\nMission completion still counts."
   elif destination == "menu" and mode == "mission":
    if mission_phase > 0: message.text += "\nYour next Mission starts at Phase 1."

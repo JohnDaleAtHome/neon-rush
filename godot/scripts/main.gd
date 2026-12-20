@@ -1498,7 +1498,8 @@ func hurt(side := 0.0):
    var short_button_hint: bool = options.buttons and ((last_hit_kind == "low" and level in [0, 1, 2, 4]) or (last_hit_kind == "tall" and level in [0, 1, 4]) or (last_hit_kind == "beam" and level == 4))
    var retry_separator := "\n" if last_hit_kind in ["ring", "bolt", "bridge"] or short_button_hint else " "
    if lost_sea_crossing:
-    level_advice = "Tide Pearl not saved.\nUse the center lane on the crossing."
+    var sea_retry: String = {"low": "Center is safe. Jump waves.", "beam": "Center is safe. Slide under arches."}.get(last_hit_kind, "Use the center lane on the crossing.")
+    level_advice = "Tide Pearl not saved.\n" + sea_retry
     retry_separator = "\n"
    show_beat("The silver bell rings", kept + retry_separator + level_advice, "RETRY CHECKPOINT")
    sound("bell")

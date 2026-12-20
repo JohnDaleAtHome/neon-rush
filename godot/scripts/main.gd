@@ -3473,7 +3473,7 @@ func guardian_bolt_approaching() -> bool:
 
 func guardian_shield_cue() -> String:
  if not last_open:
-  if mode == "mission" and boss_clock > 0.0:
+  if guardian_combat() and boss_clock > 0.0:
    if lane == boss_lane: return "SHIELD CLOSED - LINED UP"
    return "SHIELD CLOSED - LINE UP %s" % ["LEFT", "CENTER", "RIGHT"][boss_lane]
   return "SHIELD CLOSED - ALIGN AND WAIT"

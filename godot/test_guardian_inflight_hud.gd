@@ -6,6 +6,11 @@ func run():
  g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.start_level();g.options.sound=false;g.stop_audio()
  g._process(1.0/60)
  assert(g.message.text=="BOLT AIM: CENTER - LEFT/RIGHT OR JUMP" and g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
+ assert(g.guardian_shield_cue()=="SHIELD CLOSED - LINE UP LEFT", "the quiet Story cue names the Guardian lane")
+ var original_lane: int = g.lane
+ g.lane=g.boss_lane
+ assert(g.guardian_shield_cue()=="SHIELD CLOSED - LINED UP", "the quiet Story cue confirms alignment")
+ g.lane=original_lane
  g.options.buttons=false;g.update_hud()
  assert(g.progress_label.text=="SHIELD CLOSED · SWIPE UP AS BOLT NEARS")
  g.options.buttons=true;g.update_hud()

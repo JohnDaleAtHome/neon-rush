@@ -2656,14 +2656,14 @@ func _process(dt):
    else:
     shadow_creep.modulate = Color(1, 1, 1, shadow_creep.modulate.a)
   if shadow_gap <= 2.5:
+   var catch_result := "Shadow caught you: %d %s left." % [hearts, "heart" if hearts == 1 else "hearts"]
    if mode == "story":
     record_story_attempt("shadow checkpoint retry")
-    show_beat("The silver bell rings", "The shadow caught up.\nTreats push it back; hits pull it closer.\n" + checkpoint_pieces_text(), "RETRY CHECKPOINT")
+    show_beat("The silver bell rings", catch_result + "\nTreats push it back; hits pull it closer.\n" + checkpoint_pieces_text(), "RETRY CHECKPOINT")
     sound("bell")
    else:
     # W26 cycle 201: the story shadow-catch rings the bell; the chase-mode
     # catch ended the run in silence. Sound the defeat like a hazard death.
-    var catch_result := "Shadow caught you: %d %s left." % [hearts, "heart" if hearts == 1 else "hearts"]
     catch_result += "\nShields won't stop it. Grab treats." if shield else "\nTreats push it back; hits pull it closer."
     finish_run(catch_result, "", "The shadow caught up. Treats push it back.")
     sound("hurt", 0.65) # The shadow reaching you sounds lower than a collision.

@@ -6213,3 +6213,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Pause at six mochi now names the jump for low blocks and slide for arches before Frost Crossing starts. The cue follows the active control layout; the original progress, resume and stats information stays.
 - Verdict: improved. Inspected [320px gestures before](sprint-shots/c1291-320x568-before.png) / [after](sprint-shots/c1291-320x568-after.png) and [landscape buttons before](sprint-shots/c1291-844x390-before.png) / [after](sprint-shots/c1291-844x390-after.png). The short cue fits inside the Pause backing above Resume Run in both snapshots, with every button still visible.
 - Regression: targeted 4/4, including systems (six mochi still waits for resume), Pause guard, portrait framing and help. Latest exact native 107/107 at 16:49:40 SGT (cycle 1290).
+
+### Cycle 1292 (Dec 20) - distinguish the timed Frost Crossing from the mochi objective (6e24baef)
+- What: Earlier in Frost Crossing, Pause now tells the player that no mochi is required to reach the Guardian. The same countdown, hazard controls, metrics and final three-second cue remain in place.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1292-320x568-before.png) / [after](sprint-shots/c1292-320x568-after.png) and [landscape before](sprint-shots/c1292-844x390-before.png) / [after](sprint-shots/c1292-844x390-after.png) at 15s left. Players can tell they can spend the crossing avoiding hazards instead of matching another pickup quota, with no extra line or button overlap.
+- Regression: targeted 4/4, including 7s and 4s Pause cues and the unchanged final-three-second transition. Latest exact 107/107 at 16:49:40 SGT.

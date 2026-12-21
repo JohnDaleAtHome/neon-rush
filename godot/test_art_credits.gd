@@ -17,7 +17,7 @@ func run():
    if child is Button and child.text=="ART CREDITS": button=child;break
   assert(button!=null);button.grab_focus();button.pressed.emit();await process_frame
   var popup=g.overlay_root.get_child(-1);var list=popup.get_child(0).get_child(0)
-  assert(list.get_child(1).has_focus() and button.focus_mode==Control.FOCUS_NONE)
+  assert(list.get_child(1).text=="BACK TO SETTINGS" and list.get_child(1).has_focus() and button.focus_mode==Control.FOCUS_NONE)
   assert(g.overlay_root.get_child(-2).mouse_filter==Control.MOUSE_FILTER_STOP)
   var connections=g.get_viewport().size_changed.get_connections().size()
   assert(list.get_node("ArtCreditsNotice").text==text)
@@ -26,7 +26,7 @@ func run():
    assert(popup.position.x>=0 and popup.position.y>=0)
    assert(popup.position.x+popup.size.x<=g.get_viewport().get_visible_rect().size.x+.1)
    assert(popup.position.y+popup.size.y<=g.get_viewport().get_visible_rect().size.y+.1)
-  var close=list.get_child(-1);assert(close.text=="DONE - CLOSE CREDITS");close.pressed.emit();await process_frame
+  var close=list.get_child(-1);assert(close.text=="BACK TO SETTINGS");close.pressed.emit();await process_frame
   await process_frame
   assert(g.get_viewport().size_changed.get_connections().size()==connections-1)
   assert(g.overlay_root.get_child_count()==before+2 and is_instance_valid(settings))

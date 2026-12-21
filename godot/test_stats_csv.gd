@@ -43,6 +43,9 @@ func run():
  assert(status.text.begins_with("CSV export failed. No new file saved.") and status.get_theme_color("font_color") == NeonHudTheme.ACCENT)
  assert(status.text.contains("free space and write access") and status.text.ends_with("then retry."))
  assert(DirAccess.remove_absolute(csv_path) == OK)
+ row.get_child(1).pressed.emit()
+ assert(status.text.contains("The CSV has only column headers."))
+ assert(FileAccess.get_file_as_string(csv_path).split("\n", false).size() == 1)
  var attempts := []
  for n in range(23, 0, -1):
   attempts.append({"mode":"normal","score":n,"distance":100,"treats":0,"seconds":10})

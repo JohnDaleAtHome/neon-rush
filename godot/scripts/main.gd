@@ -5693,10 +5693,13 @@ func open_stats():
    if not export_stats(kind):
     export_status.add_theme_color_override("font_color", NeonHudTheme.ACCENT)
     export_status.text = "%s export failed. No new file saved.\n" % kind + "Check free space and write access to the game data folder, then retry."
-   elif OS.has_feature("web"):
+    return
+   if OS.has_feature("web"):
     export_status.text = "Download requested: " + filename
    else:
     export_status.text = "Saved %s in the game data folder." % filename
+   if kind == "CSV" and history.is_empty():
+    export_status.text += "\nNo recorded attempts yet. The CSV has only column headers."
   )
   exports.add_child(button)
  list.add_child(exports)

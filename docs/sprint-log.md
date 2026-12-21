@@ -6710,3 +6710,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The live zero-catch cue in button mode names LEFT/RIGHT and still says stars are safe to miss. Swipe-mode text and the tally after the first catch are unchanged.
 - Verdict: improved. Inspected [Story portrait before](sprint-shots/c1392-320x568-before.png) / [after](sprint-shots/c1392-320x568-after.png) and [Mission landscape before](sprint-shots/c1392-844x390-before.png) / [after](sprint-shots/c1392-844x390-after.png) at the start of bonus play. The cue fits the original live strip without moving other controls.
 - Regression: targeted 3/3 (Star Storm, Guardian in-flight HUD and portrait framing). Latest exact native 107/107 at 09:27:43 SGT on d7b33eb3.
+
+### Cycle 1393 (Dec 21) - confirm the current Guardian opening is spent in Pause (37078748)
+- What: After two Guardian hits land in one opening, Pause now confirms those hits and says to wait for the shield to reopen. The hit cap, health and timing are unchanged.
+- Verdict: improved. Landed two hits with the Mission Guardian still at 2/4 HP and the shield still open. Inspected [320x568 large-text before](sprint-shots/c1393-320x568-before.png) / [after](sprint-shots/c1393-320x568-after.png) and [844x390 landscape before](sprint-shots/c1393-844x390-before.png) / [after](sprint-shots/c1393-844x390-after.png). The new cue fits on one line with no button movement.
+- Regression: fresh exact 107/107 on live fe6899dd at 10:16:31 SGT, batches 20/26/31/30, exact native filename inventory and 107 exit-zero verdicts. Post-copy change targeted 3/3: Guardian in-flight HUD, Star Storm, portrait framing.

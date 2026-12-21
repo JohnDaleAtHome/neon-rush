@@ -15,7 +15,7 @@ func run():
    g.options.light=light;g.options.motion_system=false;g.options.motion=motion;g.options.buttons=not light
    sea()
    check(g.playable_sea_exit() and g.entities.size()==2 and g.speed==7,"two slowed hazards")
-   check(g.message.text.ends_with("Use the center lane."),"live crossing teaches the safe route")
+   check(g.message.text.ends_with("Use center. Pearl saves at the far end."),"crossing starts with both the safe route and the actual save point")
    check(g.entities.all(func(item): return item.get_meta("lane") != 1),"neither exit hazard blocks the stated safe lane")
    check(g.entities[0].get_meta("kind")=="low" and g.entities[0].position==Vector3(-2.2,0.4,-18),"authored wave")
    check(g.entities[1].get_meta("kind")=="beam" and g.entities[1].position==Vector3(2.2,1.65,-28),"authored arch")

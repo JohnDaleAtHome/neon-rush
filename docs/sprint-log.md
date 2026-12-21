@@ -6847,3 +6847,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: An aligned player facing a closed Guardian shield gets a direct action cue, "LINED UP · WAIT TO FIRE". Unaligned, open-shield and attack cues are unchanged. No firing-window changes.
 - Verdict: improved. Inspected [320x568 swipe before](sprint-shots/c1419-320x568-before.png) / [after](sprint-shots/c1419-320x568-after.png) during the first closed window and [844x390 buttons before](sprint-shots/c1419-844x390-before.png) / [after](sprint-shots/c1419-844x390-after.png) during the second closed window, after the tutorial disappears. The cue fits on the original strip and the inactive FIRE control is unchanged.
 - Regression: targeted 6/6 (Guardian aim, feedback and inflight HUD, eclipse rings, How to Play and portrait framing). Exact 107/107 verified at 14:50:51 SGT on eb812c91.
+
+### Cycle 1420 (Dec 21) - name the Story Starlight finale in the HUD (37857074)
+- What: During Story's safe finale, the HUD names Starlight and keeps the bonus-only label, live points and time. It no longer repeats the completed 5/5 bridge tally. Palace combat and Mission's HUD are unchanged.
+- Verdict: improved. Inspected [320x568 large-text swipe before](sprint-shots/c1420-320x568-before.png) / [after](sprint-shots/c1420-320x568-after.png) after one catch, and [844x390 buttons before](sprint-shots/c1420-844x390-before.png) / [after](sprint-shots/c1420-844x390-after.png) after three. Both identify the bonus round in a narrower chip and keep the star and points feedback intact.
+- Regression: targeted 6/6 (star storm, Pearl/Key, Guardian feedback, portrait framing, Story voice and pause guard). Exact 107/107 verified at 14:50:51 SGT on eb812c91.

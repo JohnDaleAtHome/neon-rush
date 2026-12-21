@@ -3838,7 +3838,18 @@ func update_hud():
   if mission_phase == 1 and not paused and banner_time <= 0.0:
    message.text = mission_frost_controls()
  elif mode == "mission" and running and mission_phase == 2:
-  progress_label.text = live_starlight_cue() if finale else ("ALL LANES: WAIT, THEN JUMP/SPACE" if options.buttons else "ALL LANES: WAIT → SWIPE UP/SPACE") if eclipse_ring_event=="telegraph" else ("ALL LANES: JUMP/SPACE AT SHADOW BAR" if options.buttons else "ALL LANES: SWIPE UP/SPACE AT SHADOW BAR") if eclipse_ring_event=="incoming" else guardian_shield_cue()
+  if finale:
+   progress_label.text = live_starlight_cue()
+  elif eclipse_ring_event == "telegraph":
+   progress_label.text = "STAY GROUNDED · THEN JUMP/SPACE" if options.buttons else "STAY GROUNDED · THEN SWIPE UP/SPACE"
+   if not paused: message.text = "NO SAFE LANE"
+  elif eclipse_ring_event == "incoming":
+   progress_label.text = "JUMP/SPACE AT SHADOW BAR" if options.buttons else "SWIPE UP/SPACE AT SHADOW BAR"
+   if not paused: message.text = "ECLIPSE RING - ALL LANES"
+  else:
+   progress_label.text = guardian_shield_cue()
+   if not paused and message.text in ["NO SAFE LANE", "ECLIPSE RING - ALL LANES"]:
+    message.text = mission_guardian_intro() if banner_time > 0.0 else ""
  elif running and mode == "daily":
   progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
   var daily_left := DAILY_GOAL - int(distance)

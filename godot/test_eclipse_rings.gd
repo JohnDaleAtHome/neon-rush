@@ -184,9 +184,9 @@ func run():
  assert(g.eclipse_ring_event=="telegraph")
  assert(g.ring_ghost!=null and is_instance_valid(g.ring_ghost))
  g.update_hud()
- assert(g.progress_label.text=="ALL LANES: WAIT → SWIPE UP/SPACE")
+ assert(g.message.text=="NO SAFE LANE" and g.progress_label.text=="STAY GROUNDED · THEN SWIPE UP/SPACE")
  g.options.buttons=true;g.update_hud()
- assert(g.progress_label.text=="ALL LANES: WAIT, THEN JUMP/SPACE")
+ assert(g.message.text=="NO SAFE LANE" and g.progress_label.text=="STAY GROUNDED · THEN JUMP/SPACE")
  g.toggle_pause()
  assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then JUMP/Space."))
  g.toggle_pause()
@@ -200,10 +200,10 @@ func run():
   if not g.running: break
   if g.eclipse_ring_event == "incoming":
    saw_mission_launch = true
-   assert(g.progress_label.text == "ALL LANES: SWIPE UP/SPACE AT SHADOW BAR", "the Mission ring names both controls without losing coverage or timing")
+   assert(g.message.text == "ECLIPSE RING - ALL LANES" and g.progress_label.text == "SWIPE UP/SPACE AT SHADOW BAR", "the Mission ring names both controls without losing coverage or timing")
    g.options.buttons = true
    g.update_hud()
-   assert(g.progress_label.text == "ALL LANES: JUMP/SPACE AT SHADOW BAR", "button mode names the touch and keyboard inputs")
+   assert(g.message.text == "ECLIPSE RING - ALL LANES" and g.progress_label.text == "JUMP/SPACE AT SHADOW BAR", "button mode names the touch and keyboard inputs")
    g.options.buttons = false
    g.update_hud()
  assert(saw_mission_launch)

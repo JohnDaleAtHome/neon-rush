@@ -63,10 +63,10 @@ func run():
  var ring_buttons: bool = g.options.buttons
  g.options.buttons = true
  g.update_hud()
- assert(g.progress_label.text == "JUMP/SPACE AS THE RING NEARS")
+ assert(g.progress_label.text == "JUMP/SPACE AT THE SHADOW BAR")
  g.options.buttons = false
  g.update_hud()
- assert(g.progress_label.text == "SWIPE UP/SPACE AS RING NEARS")
+ assert(g.progress_label.text == "SWIPE UP/SPACE AT THE SHADOW BAR")
  g.options.buttons = ring_buttons
  g.update_hud()
  var ring=null

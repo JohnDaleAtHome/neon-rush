@@ -971,7 +971,8 @@ func toggle_pause():
     if streak == 1: message.text += "\nClear today for a 2-day streak."
     elif streak >= 2: message.text += "\nClear to keep your %d-day streak." % streak
   elif mode == "chase":
-   message.text = "PAUSED - your run is frozen.\n%s  /  Hearts %d\n%s\nTime %s · %s" % [pause_shadow_text(), hearts, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
+   var danger := "Last heart  /  %s" % pause_shadow_text() if hearts == 1 else "%s  /  Hearts %d" % [pause_shadow_text(), hearts]
+   message.text = "PAUSED - your run is frozen.\n%s\n%s\nTime %s · %s" % [danger, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
    var power_ups := PackedStringArray()
    if shield: power_ups.append(pause_shield_status())
    if magnet_time > 0.0: power_ups.append(pause_magnet_status())

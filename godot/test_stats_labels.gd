@@ -44,12 +44,13 @@ func run():
  assert("MISSION: No records yet" in rendered)
  assert(g.totals == {"runs":1234,"distance":98765,"treats":12345,"seconds":100} and g.stats.story == snapshot)
  g.popup_stack.back().free()
- g.stats.clear()
- g.totals = {"runs":0,"distance":0,"treats":0,"seconds":0}
+ assert(g.apply_stats_data({"records":{"normal":record},"history":[]}))
+ assert(g.totals.runs == 0 and g.history.is_empty())
  g.open_stats()
  texts.clear()
  collect_labels(g, texts)
- assert("No attempts recorded yet. Finish a run to see your totals here." in texts)
+ assert("No run totals yet. Finish a run to start tracking them." in texts)
+ assert("CLASSIC\nBest score: 1,028 pts" in "\n".join(texts))
  g.popup_stack.back().free()
  g.totals = {"runs":1,"distance":24,"treats":2,"seconds":10}
  g.open_stats()

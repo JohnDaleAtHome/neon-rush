@@ -5646,7 +5646,7 @@ func open_stats():
  var totals_label = Label.new()
  totals_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  if totals.runs == 0 and totals.distance == 0 and totals.treats == 0 and totals.seconds == 0:
-  totals_label.text = "No attempts recorded yet. Finish a run to see your totals here."
+  totals_label.text = "No run totals yet. Finish a run to start tracking them."
  else:
   var attempts := "1 recorded attempt" if totals.runs == 1 else "%s recorded attempts" % format_result_number(totals.runs)
   totals_label.text = "%s\n%s\n%sm · %s\u00a0treats\nRun time since engine update: %s" % [totals_scope,attempts,format_result_number(totals.distance),format_result_number(totals.treats),fmt_playtime(totals.seconds)]

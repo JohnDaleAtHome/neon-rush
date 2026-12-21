@@ -58,7 +58,7 @@ func run():
  assert(g.finale and g.running and g.boss != null)
  assert(not g.boss.get_node("EclipseRing").visible and g.boss.get_node("EclipseMask").visible)
  assert(g.guardian_aim_event=="none" and g.eclipse_ring_event=="none")
- assert(g.message.text=="THE SKY CLEARS" and g.progress_label.text=="MOVE UNDER STARS · SAFE TO MISS")
+ assert(g.message.text=="THE SKY CLEARS" and g.progress_label.text=="LEFT/RIGHT UNDER STARS · SAFE TO MISS")
  assert(g.entities.is_empty())
  assert("0 stars caught · 5s left" in g.pause_guardian_summary())
  # Stars spawn during the storm with a steady position cue in reduced motion.

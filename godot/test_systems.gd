@@ -164,6 +164,13 @@ func run():
  g._process(18.1)
  assert(g.mission_phase == 2 and g.boss != null)
  assert(g.message.text == "Match its lane. Wait for the shield to open.\nPress F or tap FIRE. Two hits per opening." and g.banner_time == 5.0, "the Mission guardian wake teaches alignment, timing and the hit cap")
+ var wake_instructions: String = g.message.text
+ g.toggle_pause();g.toggle_pause()
+ assert(g.message.text == wake_instructions and g.banner_time == 5.0, "resuming restores the active Guardian instructions without restarting the banner")
+ g.banner_time = 0.0
+ g.toggle_pause();g.toggle_pause()
+ assert(g.message.text.is_empty(), "resuming does not bring back expired Guardian instructions")
+ g.update_hud()
  assert(g.chain_bar.visible and g.chain_bar.position == Vector2(101, 140), "the guardian keeps its existing HP slot")
  g.options.motion = true
  g.apply_options()

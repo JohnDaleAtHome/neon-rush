@@ -982,6 +982,7 @@ func toggle_pause():
   refresh_touch_controls()
   message.text = crossing_message() if mode == "story" and unlock else ""
   if mode == "mission" and mission_phase == 1: message.text = mission_frost_controls()
+  elif mode == "mission" and mission_phase == 2 and not finale and banner_time > 0.0: message.text = mission_guardian_intro()
   story_back.hide()
   if options.sound: resume_music()
  for moon in moons: moon.visible = options.stars and running and not paused
@@ -2744,7 +2745,7 @@ func _process(dt):
     pickup_feedback = "THE GUARDIAN WAKES"
     pickup_feedback_time = 1.8
     # Teach the fight the way the Palace does: where to stand and when to fire.
-    message.text = "Match its lane. Wait for the shield to open.\nPress F or tap FIRE. Two hits per opening." if options.buttons else "Side swipe/← → to match its lane.\nShield open: F/tap FIRE (max 2 hits)."
+    message.text = mission_guardian_intro()
     banner_time = 5.0
     # Mark the start of the fight while the Palace music fades in.
     sound("bell", 0.8)
@@ -3577,6 +3578,9 @@ func guardian_max_hp() -> int:
 
 func playable_sea_exit() -> bool:
  return unlock and mode == "story" and level == 3
+
+func mission_guardian_intro() -> String:
+ return "Match its lane. Wait for the shield to open.\nPress F or tap FIRE. Two hits per opening." if options.buttons else "Side swipe/← → to match its lane.\nShield open: F/tap FIRE (max 2 hits)."
 
 func mission_frost_controls() -> String:
  if not options.buttons: return "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."

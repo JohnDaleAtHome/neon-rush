@@ -5692,7 +5692,7 @@ func open_stats():
    export_status.add_theme_color_override("font_color", NeonHudTheme.TEXT_MAIN)
    if not export_stats(kind):
     export_status.add_theme_color_override("font_color", NeonHudTheme.ACCENT)
-    export_status.text = "%s export failed. No file saved." % kind
+    export_status.text = "%s export failed. No new file saved.\n" % kind + "Check free space and write access to the game data folder, then retry."
    elif OS.has_feature("web"):
     export_status.text = "Download requested: " + filename
    else:

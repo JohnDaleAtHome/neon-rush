@@ -40,13 +40,15 @@ func run():
  assert(DirAccess.make_dir_absolute(csv_path) == OK)
  var status: Label = row.get_parent().get_child(row.get_index() + 1)
  row.get_child(1).pressed.emit()
- assert(status.text == "CSV export failed. No file saved." and status.get_theme_color("font_color") == NeonHudTheme.ACCENT)
+ assert(status.text.begins_with("CSV export failed. No new file saved.") and status.get_theme_color("font_color") == NeonHudTheme.ACCENT)
+ assert(status.text.contains("free space and write access") and status.text.ends_with("then retry."))
  assert(DirAccess.remove_absolute(csv_path) == OK)
  var attempts := []
  for n in range(23, 0, -1):
   attempts.append({"mode":"normal","score":n,"distance":100,"treats":0,"seconds":10})
  assert(g.apply_stats_data({"records":{},"history":attempts}))
  row.get_child(1).pressed.emit()
+ assert(status.text == "Saved neon-rush-stats.csv in the game data folder." and status.get_theme_color("font_color") == NeonHudTheme.TEXT_MAIN)
  var exported_csv = FileAccess.get_file_as_string(csv_path).split("\n", false)
  assert(exported_csv.size() == 21 and exported_csv[1].begins_with("normal,23,") and exported_csv[-1].begins_with("normal,4,"))
  row.get_child(0).pressed.emit()

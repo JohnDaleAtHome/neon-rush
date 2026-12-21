@@ -31,6 +31,9 @@ func run():
  for t in range(52):g._process(1.0/60)
  assert(not g.last_open and g.guardian_aim_event=="released" and g.approaching_guardian_bolt_lane()==1)
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD CLOSED - WAIT")
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Bolt in center: stay clear\nShield closed: line up after the bolt"), "do not lead the player through a center bolt")
+ g.toggle_pause()
  g.lane=g.boss_lane;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="LINED UP · WAIT TO FIRE")
  g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - LEFT/RIGHT OR JUMP")
@@ -131,7 +134,7 @@ func run():
   var bolt_name := "left" if edge == 0 else "right"
   var safe_name := "right" if edge == 0 else "left"
   g.toggle_pause()
-  assert(g.message.text.ends_with("Bolt in %s: stay clear" % bolt_name), "no instruction to enter the bolt lane")
+  assert(g.message.text.ends_with("Bolt in %s: stay clear\nShield closed: line up after the bolt" % bolt_name), "no instruction to enter the bolt lane")
   g.toggle_pause()
   g.boss_lane=2-edge;g.update_hud()
   assert(g.progress_label.text==("SHIELD CLOSED - LINE UP RIGHT" if edge==0 else "SHIELD CLOSED - LINE UP LEFT"))

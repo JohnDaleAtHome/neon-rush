@@ -825,8 +825,9 @@ func pause_guardian_summary() -> String:
     var opening := "Final hit" if boss_hp == 1 else "Shield open"
     var fire_step := "tap FIRE or press F" if lane == boss_lane else "move %s, then fire" % ["left", "to center", "right"][boss_lane]
     shield_text += "\n%s: %s" % [opening, fire_step]
-   elif not bolt_warning and not last_open and not guardian_bolt_blocks_lineup(bolt_lane):
-    shield_text += "\n" + guardian_closed_pause_text()
+   elif not bolt_warning and not last_open:
+    var setup := "Shield closed: line up after the bolt" if guardian_bolt_blocks_lineup(bolt_lane) else guardian_closed_pause_text()
+    shield_text += "\n" + setup
   if last_open and boss_hits >= 2:
    shield_text += "\n2 hits landed. Wait for next opening."
  elif last_open:

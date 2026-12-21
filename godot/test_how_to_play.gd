@@ -26,7 +26,7 @@ func run():
  assert(save_steps[1].begins_with("RETRY:") and save_steps[4].begins_with("BACKUPS:"))
  assert("Bridge pieces from earlier levels are kept." in save_steps[1])
  assert(save_steps[2] == "EXIT TO MENU: your current attempt ends, but your last Story checkpoint is kept.")
- assert("tap again at ERASE STORY SAVE & RESTART?" in save_steps[3] and "delete your checkpoint and start over in the Meadow" in save_steps[3])
+ assert(save_steps[3].begins_with(g.fresh_button.text + ": tap ERASE STORY SAVE & RESTART?") and "delete your checkpoint and start over in the Meadow" in save_steps[3] and save_steps[3].ends_with("Switch modes to cancel."))
  assert("In THIS BROWSER STATS, EXPORT JSON and EXPORT CSV save stats, not a restorable journey save." in save_steps[4])
  assert("If you see SAVE WARNING, use OPEN THIS BROWSER STATS before leaving to export your records." in save_steps[4])
  assert(help.SECTIONS[-1][0] == "GUARDIAN FIGHTS")

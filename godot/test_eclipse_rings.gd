@@ -28,7 +28,7 @@ func run():
  g.options.buttons=false;g.update_hud()
  assert(g.progress_label.text=="STAY GROUNDED · THEN SWIPE UP/SPACE")
  g.toggle_pause()
- assert(g.message.text.ends_with("Ring charging (all lanes).\nWait, then swipe up or Space."))
+ assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then swipe up/Space."))
  g.toggle_pause()
  g.options.buttons=true;g.update_hud()
  assert(g.status_label.text=="ECLIPSE RING CHARGING")
@@ -51,7 +51,7 @@ func run():
  # Pause freezes the telegraph.
  var age=g.eclipse_rings.telegraph_age
  g.toggle_pause()
- assert(g.message.text.ends_with("Ring charging (all lanes).\nWait, then JUMP/Space."))
+ assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then JUMP/Space."))
  for t in range(120):g._process(1.0/60)
  g.toggle_pause()
  assert(g.eclipse_rings.telegraph_age==age and g.eclipse_rings.telegraphing)
@@ -188,7 +188,7 @@ func run():
  g.options.buttons=true;g.update_hud()
  assert(g.progress_label.text=="ALL LANES: WAIT, THEN JUMP/SPACE")
  g.toggle_pause()
- assert(g.message.text.ends_with("Ring charging (all lanes).\nWait, then JUMP/Space."))
+ assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then JUMP/Space."))
  g.toggle_pause()
  g.options.buttons=false;g.update_hud()
  assert(g.status_label.text=="ECLIPSE RING CHARGING")

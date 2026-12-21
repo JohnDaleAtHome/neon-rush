@@ -811,7 +811,7 @@ func pause_guardian_summary() -> String:
  if eclipse_ring_event == "incoming":
   shield_text = "Ring: all lanes. JUMP/Space at the shadow bar." if options.buttons else "Ring: all lanes.\nSwipe up/Space at the shadow bar."
  elif eclipse_ring_event == "telegraph":
-  shield_text = "Ring charging (all lanes).\nWait, then JUMP/Space." if options.buttons else "Ring charging (all lanes).\nWait, then swipe up or Space."
+  shield_text = "Ring charging (all lanes).\nStay grounded, then JUMP/Space." if options.buttons else "Ring charging (all lanes).\nStay grounded, then swipe up/Space."
  elif bolt_lane >= 0:
   var dodge := guardian_bolt_dodge_hint(bolt_lane).to_lower()
   if lane != bolt_lane and last_open and boss_hits < 2 and guardian_bolt_blocks_lineup(bolt_lane): dodge = "line up after it passes"

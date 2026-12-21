@@ -821,6 +821,8 @@ func pause_guardian_summary() -> String:
     var opening := "Final hit" if boss_hp == 1 else "Shield open"
     var fire_step := "tap FIRE or press F" if lane == boss_lane else "move %s, then fire" % ["left", "to center", "right"][boss_lane]
     shield_text += "\n%s: %s" % [opening, fire_step]
+  if last_open and boss_hits >= 2:
+   shield_text += "\n2 hits landed. Wait for next opening."
  elif last_open:
   if boss_hits >= 2:
    shield_text = "2 hits landed. Wait for the shield to reopen."

@@ -87,7 +87,13 @@ func run():
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR")
  g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - LEFT/RIGHT OR JUMP")
  assert(g.progress_label.text=="WAIT FOR OPENING - 1 HIT LEFT")
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Bolt in center. As it nears:\nLEFT/RIGHT (← →) or JUMP/Space.\n2 hits landed. Wait for next opening."))
+ g.toggle_pause()
  g.lane=2
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Bolt in center: stay clear\n2 hits landed. Wait for next opening."))
+ g.toggle_pause()
  g.paused=true;g.message.text="PAUSED";g.update_hud();assert(g.message.text=="PAUSED")
  g.paused=false
  for t in range(40):g._process(1.0/60)

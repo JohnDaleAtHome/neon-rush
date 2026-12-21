@@ -5625,6 +5625,8 @@ func mode_records_text(key: String, record: Dictionary) -> String:
     text += "\n%s: %d days" % ["Current streak" if active_streak else "Streak at last clear", streak]
    elif streak == 1 and active_streak:
     text += "\nCurrent streak: 1 day"
+   if streak > 0 and active_streak and last_clear == date_days_ago(1):
+    text += "\nClear today's Daily to keep your streak."
  return text
 
 # W26 cycle 104: tracked playtime read as raw seconds ("152340 seconds")

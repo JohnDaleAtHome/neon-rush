@@ -28,10 +28,13 @@ func run():
   var daily_record: String = g.mode_records_text("daily", {})
   assert(("Current streak: 4 days" if age <= 1 else "Streak at last clear: 4 days") in daily_record)
   assert(daily_record.contains("Last clear: ") and g.stats["daily_streak"] == 4)
+  assert(daily_record.contains("to keep your streak") == (age == 1))
  g.stats["daily_streak"] = 1
  for age in [0, 1]:
   g.stats["daily_last_date"] = g.date_days_ago(age)
-  assert(g.mode_records_text("daily", {}).ends_with("Current streak: 1 day"))
+  var single_day: String = g.mode_records_text("daily", {})
+  assert(single_day.contains("Current streak: 1 day"))
+  assert(single_day.contains("to keep your streak") == (age == 1))
  g.stats["daily_last_date"] = g.date_days_ago(3)
  assert(not g.mode_records_text("daily", {}).contains("streak") and not g.mode_records_text("daily", {}).contains("Streak"))
  assert(record == snapshot)

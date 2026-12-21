@@ -44,12 +44,18 @@ func run():
  assert("launch pad sends Mochi" in g.message.text, "resuming restores the scripted crossing message")
  assert(g.gate.get_node_or_null('BlossomGate')==null,'no blossom gate outside the grove')
  # L3: the tide pearl calms the storm - crossing slows and storm hazards calm.
- g.level=3;g.pieces=['a','a','a'];g.start_level();g.begin_unlock()
+ g.level=3;g.pieces=['a','a','a'];g.start_level()
+ g.pickup_feedback="HALFWAY TO THE TIDE PEARL";g.pickup_feedback_time=1.8;g.update_hud()
+ assert(g.status_label.text==g.pickup_feedback, "the halfway milestone is visible before the crossing")
+ g.begin_unlock()
  assert(g.speed==7,'calm crossing speed')
  assert(g.playable_sea_exit(),'playable sea exit kept')
  g.update_hud()
  assert(g.progress_label.text == "CROSSING 0% · PEARL SAVES AT EXIT" and g.pieces.size()==3, "the playable crossing says when the Pearl will save, not that the crossing is automatic")
  assert(g.controls.visible,'the playable Sea exit keeps movement buttons')
+ assert(g.status_label.text==g.story_line and not g.status_label.text.is_empty(), "the crossing outro replaces the old halfway milestone")
+ g.pickup_feedback="SHIELD SAVED YOU";g.pickup_feedback_time=1.8;g.update_hud()
+ assert(g.status_label.text=="HIT BLOCKED · SHIELD USED", "playable crossing keeps live shield feedback")
  var calmed=0
  for hazard in g.entities:
   if hazard.get_meta('kind') in ['low','beam']:

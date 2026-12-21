@@ -6655,3 +6655,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Chase's menu states the existing 250m and 10-treat Gold goal before the player starts. It retains the Shadow and treat advice. No scoring, tuning or event changes.
 - Verdict: improved. Inspected [320px before](sprint-shots/c1381-320x568-before.png) / [after](sprint-shots/c1381-320x568-after.png) and [landscape before](sprint-shots/c1381-844x390-before.png) / [after](sprint-shots/c1381-844x390-after.png). The two-line version preserves the art frame and Start Chase position in both sizes.
 - Regression: targeted 4/4 on the final copy. Latest exact native 107/107 at 07:55:30 SGT on 263b9694.
+
+### Cycle 1382 (Dec 21) - name the fire inputs while a bolt passes safely (3d753b71)
+- What: When the Guardian is open and a passing bolt is clear of the player's aligned firing lane, Pause now says to tap FIRE or press F. The bolt, lane, shield, final-hit and two-hit-limit checks stay the same.
+- Verdict: improved. Inspected [320px swipe before](sprint-shots/c1382-320x568-before.png) / [after](sprint-shots/c1382-320x568-after.png) and [landscape buttons before](sprint-shots/c1382-844x390-before.png) / [after](sprint-shots/c1382-844x390-after.png) with a real center bolt in flight and both Mochi and the Guardian in the left lane. The existing pause row holds the cue without wrapping or shifting Resume Run.
+- Regression: targeted 4/4, including real bolt flight, aligned final-hit advice, blocked alignment and Guardian feedback. Latest exact native 107/107 at 07:55:30 SGT on 263b9694.

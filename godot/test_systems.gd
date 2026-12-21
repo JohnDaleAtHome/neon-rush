@@ -107,10 +107,10 @@ func run():
  g.pickup_feedback_time = 0.0
  g.mission_cores = 4
  g.update_hud()
- assert(g.progress_label.text == "2 MORE MOCHI TO OPEN THE CROSSING" and is_equal_approx(g.chain_bar.size.x, 120.0))
+ assert(g.progress_label.text == "2 MOCHI TO OPEN FROST CROSSING" and is_equal_approx(g.chain_bar.size.x, 120.0))
  g.mission_cores = 5
  g.update_hud()
- assert(g.progress_label.text == "1 MORE MOCHI TO OPEN THE CROSSING" and g.status_label.text.is_empty())
+ assert(g.progress_label.text == "LAST MOCHI OPENS FROST CROSSING" and g.status_label.text.is_empty())
  assert(g.chain_bar.position.y > g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()), "gathering meter is under its caption")
  g.mission_cores = 5
  var sixth = g.box(Vector3.ONE, Vector3(0,1,0), Color.WHITE)

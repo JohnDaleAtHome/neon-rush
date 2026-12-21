@@ -331,7 +331,14 @@ func run():
  g.options.buttons = true
  g.stats["daily_last_date"] = g.daily_date()
  g.start_level()
+ var saved_daily_best: int = int(g.stats.daily.best)
+ g.stats.daily.best = 1234500
+ g.start_level()
+ assert(g.message.text == "Beat 1,234,500 pts on the same 300m route.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the score to beat and the lane buttons")
+ g.stats.daily.best = 0
+ g.start_level()
  assert(g.message.text == "Cleared today. Replay the same 300m route.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the lane buttons")
+ g.stats.daily.best = saved_daily_best
  g.options.buttons = false
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.stats["daily_streak"] = 7

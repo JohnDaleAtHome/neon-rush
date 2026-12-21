@@ -5649,7 +5649,12 @@ func open_stats():
   totals_label.text = "No run totals yet. Finish a run to start tracking them."
  else:
   var attempts := "1 recorded attempt" if totals.runs == 1 else "%s recorded attempts" % format_result_number(totals.runs)
-  totals_label.text = "%s\n%s\n%sm · %s\u00a0treats\nRun time since engine update: %s" % [totals_scope,attempts,format_result_number(totals.distance),format_result_number(totals.treats),fmt_playtime(totals.seconds)]
+  var scope_label := str(totals_scope)
+  if scope_label == "Legacy totals + new engine attempts":
+   scope_label = "Includes totals from before the game update"
+  elif scope_label == "Tracked from this engine update":
+   scope_label = "Totals tracked since the game update"
+  totals_label.text = "%s\n%s\n%sm · %s\u00a0treats\nRun time since the game update: %s" % [scope_label,attempts,format_result_number(totals.distance),format_result_number(totals.treats),fmt_playtime(totals.seconds)]
  list.add_child(totals_label)
  # W26 cycle 85: recent-run history - the last 5 recorded attempts up top,
  # so the popup shows how runs are trending, not only lifetime records.

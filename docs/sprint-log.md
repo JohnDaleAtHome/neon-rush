@@ -6695,3 +6695,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: If a crossing arch ends Mission just after the Guardian wakes, the swipe-mode results now name the Down key as well as the down swipe. Guardian hits left and the button-mode cue are unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1389-320x568-before.png) / [after](sprint-shots/c1389-320x568-after.png) and [landscape before](sprint-shots/c1389-844x390-before.png) / [after](sprint-shots/c1389-844x390-after.png). A live arch hits on the frame that crosses into phase 3. The new cue fits on the old line without shifting Retry Mission or the scores.
 - Regression: targeted 3/3 on this edit. Fresh exact native 107/107 at 09:27:43 SGT on incoming verified remote d7b33eb3, with all suite names and exit-zero logs checked.
+
+### Cycle 1390 (Dec 21) - name the keyboard jump on Story Guardian bolt retries (e116b2f3)
+- What: The Story Palace retry card in button mode says that JUMP or Space works as the bolt nears. The early lane dodge, swipe copy, checkpoint and combat controls are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1390-320x568-before.png) / [after](sprint-shots/c1390-320x568-after.png) and [landscape before](sprint-shots/c1390-844x390-before.png) / [after](sprint-shots/c1390-844x390-after.png) after a real center-lane bolt ended both runs. The hint stays on one line, with all five bridge pieces safe and Retry Checkpoint unmoved.
+- Regression: targeted 3/3, including the real bolt path and both control schemes. Latest exact native 107/107 at 09:27:43 SGT on d7b33eb3.

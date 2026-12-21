@@ -78,5 +78,32 @@ func run():
   assert(matched, "cue label color comes from hazard_color for some kind")
  g.options.cbsafe = false
 
+ # The same clean slide earns no bonus across motion settings. Comfort
+ # confirmations stay steady and do not replace live survival feedback.
+ for appearance in [[false, true], [true, false], [false, false]]:
+  slide_fixture(g, appearance[0], appearance[1], false)
+ slide_fixture(g, true, false, true)
  print("PASS test_comfort_options")
  quit()
+
+func slide_fixture(g, light: bool, reduced: bool, show_impact: bool):
+ g.set_process(false)
+ g.mode="story";g.level=2;g.pieces=g.PIECES.slice(0,2)
+ g.options.light=light;g.options.motion_system=false;g.options.motion=reduced;g.options.sound=false
+ g.start_level();g.spawn_time=999.0
+ for i in range(48): g._process(1.0/60.0)
+ g.banner_time=0.0;g.story_line_time=0.0
+ if show_impact:
+  g.pickup_feedback="SHIELD SAVED YOU";g.pickup_feedback_time=1.2
+ var beam = g.box(Vector3(1.4,0.4,1.2),Vector3(0,1.65,-1.5),Color.WHITE)
+ beam.set_meta("kind","beam");beam.set_meta("lane",1);g.entities.append(beam)
+ g.input_action(2)
+ for i in range(35):
+  g._process(1.0/60.0)
+  if g.jump_scored.has(beam.get_instance_id()): break
+ assert(g.jump_scored.has(beam.get_instance_id()) and g.running and g.hearts==3 and g.jump_bonus==0 and g.risk_bonus==0)
+ assert(g.score_pops.any(func(pop): return pop.node.text == "LIMBO!") == (not light and not reduced))
+ assert(g.status_label.text == ("HIT BLOCKED · SHIELD USED" if show_impact else "CLEAN SLIDE" if light or reduced else ""))
+ if not show_impact and (light or reduced):
+  for i in range(66): g._process(1.0/60.0)
+  assert(g.status_label.text != "CLEAN SLIDE", "the cue expires and does not restart after the same beam")

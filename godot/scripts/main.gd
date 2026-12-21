@@ -2821,6 +2821,7 @@ func _process(dt):
  var guard_before_contacts: float = guard
  var dodge_pitch := 0.0
  var clear_pitch := 0.0
+ var slide_cleared := false
  var treat_note: AudioStreamPlayer = null
  var chain_pickup_cue := false
  var treat_goal_note: AudioStreamPlayer = null
@@ -3008,6 +3009,7 @@ func _process(dt):
    if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "LIMBO!", Color("9eccec"))
    # Keep the slide-clear cue lower than the jump-clear and pickup chimes.
    clear_pitch = maxf(clear_pitch, 0.86)
+   slide_cleared = true
    # W26 cycle 81: a small blue burst matches the juice of every other clear cue.
    spawn_burst(player.position + Vector3(0, 0.6, 0), Color("9eccec"), 6, 1.7, 1.6)
   if kind == "ring" and not item.get_meta("ring_judged",false) and item.position.z >= -1.1:
@@ -3257,6 +3259,10 @@ func _process(dt):
   if not equipped_shield and (reached_top_speed_cue or reached_ramp_cue): equip_gain = minf(equip_gain, -28.0)
   if not warn_shadow_now and not cue_magnet_expiry and not cue_magnet_warning and cue_chain_warning: equip_gain = minf(equip_gain, -32.0)
   sound("coin", 0.72, equip_gain)
+ # A steady slide confirmation replaces the pop-up when comfort settings hide it.
+ if slide_cleared and running and not feel_allowed() and not unlock and not guardian_combat() and not contact_impact and not shield and magnet_time <= 0.0 and chain == 0 and pickup_feedback_time <= 0.0 and not (shadow_mode and shadow_gap < 6.0):
+  pickup_feedback = "CLEAN SLIDE"
+  pickup_feedback_time = 0.9
  if cue_chain_loss:
   duck_lane_shuffle()
   sound("powerdown", 1.0, -18.0)

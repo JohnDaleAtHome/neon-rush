@@ -289,7 +289,7 @@ func run():
  assert("Last heart  Pts 1,284" in g.hud.text)
  g.options.buttons = true
  g.toggle_pause()
- assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nDodge until Guardian wakes: 7s\nHearts 1 · 1,284 pts · Elapsed 1m 07s\nArch: SLIDE or Down.\nLow block: JUMP or Space."))
+ assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nDodge until Guardian wakes: 7s\nLast heart · 1,284 pts · Elapsed 1m 07s\nArch: SLIDE or Down.\nLow block: JUMP or Space."))
  assert_pause_back(g)
  g._process(2)
  assert(g.mission_time == 11.0 and g.elapsed == 67.9)
@@ -325,8 +325,10 @@ func run():
   assert(g.mission_phase == 1 and g.mission_time == crossing[0])
   g.on_action()
  g.mission_time = 11.0
+ g.hearts = 2
  g.toggle_pause()
- assert(g.message.text.ends_with("Arch: swipe down or Down key.\nLow block: swipe up or Space."))
+ assert(g.message.text.ends_with("Hearts 2 · 1,284 pts · Elapsed 1m 07s\nArch: swipe down or Down key.\nLow block: swipe up or Space."))
+ g.hearts = 1
  g.options.buttons = true
  g.request_discard("menu")
  assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nYour next Mission starts at Phase 1.")

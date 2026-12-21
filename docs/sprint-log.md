@@ -6810,3 +6810,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The paused playable exit names the save point in the header. It still shows the safe lane, next chapter, hearts and hazard inputs. Scripted crossings and actual save timing are unchanged.
 - Verdict: improved. Inspected the left lane at [320x568 swipe before](sprint-shots/c1412-320x568-before.png) / [after](sprint-shots/c1412-320x568-after.png) and [844x390 buttons before](sprint-shots/c1412-844x390-before.png) / [after](sprint-shots/c1412-844x390-after.png). The new line explains when the Pearl saves in the same space, with the controls and progress still fully readable.
 - Regression: targeted 4/4 (Pearl and Key, bridge payoffs, portrait framing, Story voice). The save remains pending on pause; the automatic crossing pause is unchanged. Exact hourly native 107/107 verified at 13:18:53 SGT on 187bf7d5.
+
+### Cycle 1413 (Dec 21) - carry the Storm Sea save cue through Resume (e3262613)
+- What: Resuming the playable exit restores the same crossing cue as at entry: take the center and reach the far end to save the Pearl. It no longer falls back to a direction-only message.
+- Verdict: improved. Inspected the left lane at [320x568 swipe before](sprint-shots/c1413-320x568-before.png) / [after](sprint-shots/c1413-320x568-after.png) and [844x390 buttons before](sprint-shots/c1413-844x390-before.png) / [after](sprint-shots/c1413-844x390-after.png). The restored save line and directional prompt are readable together, without shifting the controls or losing progress.
+- Regression: targeted 4/4 (Pearl and Key, bridge payoffs, portrait framing, pause guard); crossing state and save timing are unchanged. Exact hourly native 107/107 verified at 13:18:53 SGT on 187bf7d5.

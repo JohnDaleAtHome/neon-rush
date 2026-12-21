@@ -6685,3 +6685,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Chill, Classic and Rush now say up front that Gold takes 250m and 10 treats. The menu still states the mode's pace, that it is endless and that one unshielded hit ends it. No scoring or balance change.
 - Verdict: improved. Inspected [Chill portrait before](sprint-shots/c1387-320x568-before.png) / [after](sprint-shots/c1387-320x568-after.png) and [Rush landscape before](sprint-shots/c1387-844x390-before.png) / [after](sprint-shots/c1387-844x390-after.png). Reworked the first three-line version into two lines to keep the illustration framing and Start button position.
 - Regression: targeted 3/3 (How to Play, HUD telemetry, portrait framing), including all three pace modes in the picker.
+
+### Cycle 1388 (Dec 21) - confirm streak retention on the Daily Replay menu (aafc5ee8)
+- What: After today's clear, the menu says that a replay keeps the recorded streak and still states the same route length and local midnight rollover. Records without a streak count keep the previous copy. No replay, save or date logic changes.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1388-320x568-before.png) / [after](sprint-shots/c1388-320x568-after.png) for the first clear and [landscape before](sprint-shots/c1388-844x390-before.png) / [after](sprint-shots/c1388-844x390-after.png) for a seven-day streak. Both lines fit and preserve the illustration and Replay Daily position.
+- Regression: targeted 4/4, including same-day replay, streak retention, missing count fallback, and the new-route menu.

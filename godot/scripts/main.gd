@@ -5423,7 +5423,7 @@ func popup_frame(title: String) -> VBoxContainer:
 func open_settings():
  var list = popup_frame("SETTINGS - THIS BROWSER")
  var apply_note = Label.new()
- apply_note.text = "Changes apply as you make them."
+ apply_note.text = "No Save button needed. Run-start hints apply on your next run."
  apply_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(apply_note)
  var help = Button.new()

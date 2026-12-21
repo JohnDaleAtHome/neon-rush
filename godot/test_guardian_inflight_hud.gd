@@ -153,7 +153,16 @@ func run():
  assert(g.progress_label.text=="SHIELD OPEN - MOVE TO CENTER, FIRE")
  g.lane=1;g.boss_lane=0
  g.toggle_pause()
- assert(g.message.text.ends_with("Shield open: move left, then fire"))
+ assert(g.message.text.ends_with("Shield open: move left.\nThen tap FIRE or press F."))
+ g.toggle_pause()
+ g.boss_hp = 1
+ g.options.buttons = false
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Final hit: move left.\nThen tap FIRE or press F."))
+ g.toggle_pause()
+ g.boss_hp = 3
+ g.options.buttons = true
+ g.toggle_pause()
  g.toggle_pause()
  g.input_action(-1)
  g.toggle_pause()

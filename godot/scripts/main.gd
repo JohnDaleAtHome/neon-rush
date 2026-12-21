@@ -5576,7 +5576,7 @@ func open_settings():
   list.add_child(gold_hint)
  else:
   var gold_note = Label.new()
-  gold_note.text = "Gold tints the rabbit's eyes or the whole Sphere or Diamond."
+  gold_note.text = "Gold changes the rabbit's eyes only. On Sphere and Diamond it replaces the runner tint. Turn it off to show your tint again."
   gold_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
   list.add_child(gold_note)
  var footer = Button.new()

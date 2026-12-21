@@ -51,7 +51,7 @@ func run():
  # Pause freezes the telegraph.
  var age=g.eclipse_rings.telegraph_age
  g.toggle_pause()
- assert(g.message.text.ends_with("Ring charging (all lanes). Wait, then jump."))
+ assert(g.message.text.ends_with("Ring charging (all lanes).\nWait, then JUMP/Space."))
  for t in range(120):g._process(1.0/60)
  g.toggle_pause()
  assert(g.eclipse_rings.telegraph_age==age and g.eclipse_rings.telegraphing)
@@ -187,6 +187,9 @@ func run():
  assert(g.progress_label.text=="ALL LANES: WAIT → SWIPE UP/SPACE")
  g.options.buttons=true;g.update_hud()
  assert(g.progress_label.text=="ALL LANES: WAIT, THEN JUMP/SPACE")
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Ring charging (all lanes).\nWait, then JUMP/Space."))
+ g.toggle_pause()
  g.options.buttons=false;g.update_hud()
  assert(g.status_label.text=="ECLIPSE RING CHARGING")
  # A ring that takes the last heart gets its own actionable Mission retry tip.

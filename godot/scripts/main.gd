@@ -901,8 +901,8 @@ func toggle_pause():
    var crossing := "Bridge crossing: %ds left" % crossing_seconds_left()
    if playable_sea_exit():
     var safe_lane := "Center lane clear"
-    if lane == 0: safe_lane = "RIGHT to center" if options.buttons else "Swipe right/→ to center"
-    elif lane == 2: safe_lane = "LEFT to center" if options.buttons else "Swipe left/← to center"
+    if lane == 0: safe_lane = "RIGHT/→ to center" if options.buttons else "Swipe right/→ to center"
+    elif lane == 2: safe_lane = "LEFT/← to center" if options.buttons else "Swipe left/← to center"
     crossing = "Crossing %d%% · %s" % [mini(100, int(unlock_time / 5 * 100)), safe_lane]
    var hearts_note: String = " · Hearts %d" % hearts if playable_sea_exit() else ""
    message.text = "PAUSED - your run is frozen.\n%s\nNext: %s%s" % [crossing, LEVEL_NAMES[level + 1], hearts_note]

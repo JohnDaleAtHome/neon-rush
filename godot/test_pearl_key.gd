@@ -53,9 +53,12 @@ func run():
  g.options.buttons=true
  sea();g.hearts=1;g.input_action(1)
  g.toggle_pause()
- check("LEFT to center" in g.message.text and g.lane==2,"arch lane pause names the safe left button")
+ check("LEFT/← to center" in g.message.text and g.lane==2,"arch lane pause names the safe left button and key")
  g.toggle_pause();step(4.2)
  check(g.pieces.size()==3 and g.action.text=="RETRY CHECKPOINT" and "Tide Pearl not saved.\nCenter is safe.\nArches: SLIDE or Down." in g.message.text,"arch defeat retains checkpoint and gives the matching slide advice")
+ sea();g.input_action(-1);g.toggle_pause()
+ check("RIGHT/→ to center" in g.message.text and g.lane==0,"wave lane pause names the safe right button and key")
+ g.toggle_pause()
  # A scripted crossing has no hazard instructions.
  g.mode="story";g.level=0;g.pieces=[];g.start_level();g.begin_unlock();g.toggle_pause()
  check("Bridge crossing:" in g.message.text and g.message.text.ends_with("No moves needed.\nMoon Dew Vial saves on arrival.") and "Waves:" not in g.message.text,"scripted crossing says no input is needed")

@@ -1508,7 +1508,7 @@ func hurt(side := 0.0):
     level_advice = "Tall block: LEFT/RIGHT, not JUMP." if options.buttons else "Tall: side swipe or Left/Right. No jump."
    if last_hit_kind == "bridge": level_advice = "All-lane gap: JUMP or Space." if options.buttons else "All-lane gap: swipe up or Space."
    if last_hit_kind == "ring":
-    level_advice = "Eclipse ring: all lanes.\nJUMP or Space as it nears." if options.buttons else "Eclipse ring: all lanes.\nSwipe up or Space as it nears."
+    level_advice = "Eclipse ring: all lanes.\nJUMP/Space at the shadow bar." if options.buttons else "Eclipse ring: all lanes.\nSwipe up/Space at the shadow bar."
    elif last_hit_kind == "bolt":
     level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP/Space as it nears." if options.buttons else "Bolt lock-on: side swipe/← →.\nOr swipe up/Space as it nears."
    var kept := checkpoint_pieces_text()

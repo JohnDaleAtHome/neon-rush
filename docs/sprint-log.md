@@ -6815,3 +6815,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Resuming the playable exit restores the same crossing cue as at entry: take the center and reach the far end to save the Pearl. It no longer falls back to a direction-only message.
 - Verdict: improved. Inspected the left lane at [320x568 swipe before](sprint-shots/c1413-320x568-before.png) / [after](sprint-shots/c1413-320x568-after.png) and [844x390 buttons before](sprint-shots/c1413-844x390-before.png) / [after](sprint-shots/c1413-844x390-after.png). The restored save line and directional prompt are readable together, without shifting the controls or losing progress.
 - Regression: targeted 4/4 (Pearl and Key, bridge payoffs, portrait framing, pause guard); crossing state and save timing are unchanged. Exact hourly native 107/107 verified at 13:18:53 SGT on 187bf7d5.
+
+### Cycle 1414 (Dec 21) - name what the Frost Crossing countdown leads to (9e954427)
+- Cadence: no delivered cycle or live push at the expected ~13:52 SGT slot. Resumed at 14:02; this entry counts only the current cycle.
+- What: The Frost HUD names the Guardian before the final three seconds, so a player can see what happens when the crossing timer ends. The final wake cue, timing, hazards and bar are unchanged.
+- Verdict: improved. Inspected the nine-seconds-left state at [320x568 swipe before](sprint-shots/c1414-320x568-before.png) / [after](sprint-shots/c1414-320x568-after.png) and [844x390 buttons before](sprint-shots/c1414-844x390-before.png) / [after](sprint-shots/c1414-844x390-after.png). Both views fit the Guardian cue on one line with the original hazard instructions and meter placement.
+- Regression: targeted 3/3 (systems, pause guard, portrait framing); checks the countdown on both sides of the three-second boundary and the unchanged phase transition. Prior exact hourly 107/107 verified at 13:18:53 SGT on 187bf7d5; next full run starts on this cycle.

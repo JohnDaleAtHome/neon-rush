@@ -64,6 +64,7 @@ func run():
  assert("One hit ends the run unless you have a shield." in help.SECTIONS[4][1].split("\n")[-1])
  assert("A same-day replay keeps your clear and streak, even if you crash." in mode_tips[-1])
  assert("You can still improve your best Daily score." in mode_tips[-1])
+ assert("MISSION: gather six mochi (jump low blocks) to open Frost Crossing. Slide under arches and jump low blocks until the 18s countdown ends and the Guardian wakes. Notices mark both halfway points." in mode_tips[-2])
  assert("REPLAY MISSION follows a clear; RETRY MISSION follows a defeat. Both start at the mochi phase." in mode_tips[-2])
  assert("Before your first clear, RETRY DAILY starts the same route again until midnight." in help.SECTIONS[4][1].split("\n")[-1])
  assert("While paused, tap TURN SOUND ON or TURN SOUND OFF to change audio." in help.SECTIONS[1][1])

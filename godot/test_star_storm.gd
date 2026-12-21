@@ -127,6 +127,14 @@ func run():
  for t in range(120):g._process(1.0/60)
  assert(g.star_storm.age==age and g.finale and g.finale_stars==stars_at_pause)
  assert(g.elapsed == run_clock and g.message.text == paused_copy)
+ for destination in ["menu", "restart"]:
+  g.request_discard(destination)
+  var retained := "Your Story checkpoint is kept." if destination == "menu" else "Earlier bridge pieces are kept."
+  assert(g.message.text.ends_with("This attempt ends before the Reunion.\n" + retained))
+  assert(g.paused and g.finale and g.star_storm.age == age and g.finale_stars == stars_at_pause)
+  g.on_action()
+  assert(not g.paused and g.finale and g.discard_pending == "" and g.star_storm.age == age)
+  g.toggle_pause()
  g.toggle_pause()
  # Storm completes into the reunion card.
  for t in range(400):g._process(1.0/60)

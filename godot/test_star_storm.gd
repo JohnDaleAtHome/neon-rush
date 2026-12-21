@@ -83,6 +83,7 @@ func run():
  assert(g.finale_stars==1 and g.score>=score_before+10 and g.score<=score_before+12)
  assert(g.pickup_feedback=="+10 STARLIGHT")
  assert(g.progress_label.text=="1 STAR CAUGHT · +10 PTS")
+ assert(g.hud.text.begins_with("STORY 6 / 6 · STARLIGHT\nBonus only  Pts ") and "\nTime " in g.hud.text and "Bridge" not in g.hud.text, "the live Story finale names Starlight instead of repeating the completed bridge tally")
  assert(g.pause_guardian_summary() == "Guardian calmed. Enjoy the starlight!\n1 star caught · +10 bonus pts · 5s left\nLEFT/RIGHT under stars. Safe to miss.")
  # Two on one frame are a double catch, separate from the running tally.
  var pair: Array = []

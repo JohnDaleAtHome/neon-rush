@@ -128,18 +128,18 @@ func run():
  g._process(0.016)
  assert(g.mission_phase == 1 and g.mission_time == 0.0)
  assert(g.hud.text.begins_with("MISSION 2/3 · FROST\n"))
- assert(g.message.text == "Arches: Down or SLIDE.\nLow blocks: Space or JUMP." and g.banner_time == 4.0, "the frost phase pairs both hazards with their controls for four seconds")
+ assert(g.message.text == "Arches: SLIDE or Down.\nLow blocks: JUMP or Space." and g.banner_time == 4.0, "the frost phase pairs both hazards with their controls for four seconds")
  g.toggle_pause(); g.toggle_pause()
- assert(g.message.text == "Arches: Down or SLIDE.\nLow blocks: Space or JUMP." and g.banner_time == 4.0, "resuming restores the opening controls without restarting the timer")
+ assert(g.message.text == "Arches: SLIDE or Down.\nLow blocks: JUMP or Space." and g.banner_time == 4.0, "resuming restores the opening controls without restarting the timer")
  g.banner_time = 0.01
  g._process(0.02)
- assert(g.message.text == "Arches: SLIDE/Down. Low: JUMP/Space.", "the frost hint keeps the button and keyboard inputs after its banner")
+ assert(g.message.text == "Arches: SLIDE or Down.\nLow blocks: JUMP or Space.", "the frost hint keeps the button and keyboard inputs after its banner")
  g.options.buttons = false
  g.update_hud()
  assert(g.message.text == "Arches: swipe down or Down key.\nLow blocks: swipe up or Space.", "gesture layout keeps the same swipe and keyboard hints after the opening banner")
  g.options.buttons = true
  g.update_hud()
- assert(g.message.text == "Arches: SLIDE/Down. Low: JUMP/Space.")
+ assert(g.message.text == "Arches: SLIDE or Down.\nLow blocks: JUMP or Space.")
  assert(g.status_label.text == "SIX MOCHI FOUND · CROSSING OPEN", "the handoff confirms the pickup goal and identifies the open crossing")
  g.pickup_feedback = ""
  g.pickup_feedback_time = 0.0

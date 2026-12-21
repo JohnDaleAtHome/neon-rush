@@ -3600,8 +3600,7 @@ func mission_guardian_intro() -> String:
 
 func mission_frost_controls() -> String:
  if not options.buttons: return "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."
- if banner_time > 0.0: return "Arches: Down or SLIDE.\nLow blocks: Space or JUMP."
- return "Arches: SLIDE/Down. Low: JUMP/Space."
+ return "Arches: SLIDE or Down.\nLow blocks: JUMP or Space."
 
 func crossing_seconds_left() -> int:
  return maxi(0, ceili(5.0 - unlock_time))

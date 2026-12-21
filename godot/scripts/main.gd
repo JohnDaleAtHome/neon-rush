@@ -5517,6 +5517,11 @@ func open_settings():
    movement_note.text = "Swipes still work with buttons off. FIRE stays in guardian fights."
    movement_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(movement_note)
+  if key == "large":
+   var size_note = Label.new()
+   size_note.text = "Makes the buttons easier to tap. FIRE gets taller even with Movement buttons off."
+   size_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(size_note)
   if key == "tap":
    var tap_note = Label.new()
    tap_note.text = "Tap the open play area to jump. Swipe up still works with this off."

@@ -113,13 +113,14 @@ func run():
  assert(g.progress_label.text == "LAST MOCHI OPENS FROST CROSSING" and g.status_label.text.is_empty())
  assert(g.chain_bar.position.y > g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()), "gathering meter is under its caption")
  g.mission_cores = 5
+ g.hearts = 1
  var sixth = g.box(Vector3.ONE, Vector3(0,1,0), Color.WHITE)
  sixth.set_meta("kind", "orb")
  g.entities.append(sixth)
  g._process(0.016)
  assert(g.mission_cores == 6 and g.mission_phase == 0)
  g.toggle_pause()
- assert("All six mochi found.\nFrost crossing starts on resume." in g.message.text)
+ assert("All six mochi found.\nFrost crossing starts on resume.\nLast heart ·" in g.message.text)
  assert(g.message.text.ends_with("Arches: SLIDE or Down.\nLow blocks: JUMP or Space."))
  g.on_action()
  g.options.buttons = false

@@ -7316,3 +7316,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: after today's clear, the replay opening names the saved score to beat on the same 300m route. If no positive record exists it keeps the original cleared-route line.
 - Verdict: improved. The opening turns a status reminder into a goal without losing the control cues or route length. The full `1,234,500` target fits at [320x568 before](sprint-shots/c1510-replay-start-320x568-before.png) / [after](sprint-shots/c1510-replay-start-320x568-after.png) and [844x390 before](sprint-shots/c1510-replay-start-844x390-before.png) / [after](sprint-shots/c1510-replay-start-844x390-after.png); both pairs inspected.
 - Regression: 5/5 targeted (Stats in Play, Daily Ritual, Portrait Framing, Opening Card, Browser Save), including exact launch copy with a score and with none. Last exact full 107/107 at 06:43:03 SGT.
+
+### Cycle 1511 (Dec 22) - show the score to beat before choosing Daily replay (eac3247a)
+- What: the replay preview presents the exact score to beat before the player commits to a run. If no score was saved, it confirms today's clear instead of prompting to beat an absent record.
+- Verdict: improved. The target and streak safety fit on one line before the unchanged route and midnight note at [320x568 before](sprint-shots/c1511-replay-menu-320x568-before.png) / [after](sprint-shots/c1511-replay-menu-320x568-after.png) and [844x390 before](sprint-shots/c1511-replay-menu-844x390-before.png) / [after](sprint-shots/c1511-replay-menu-844x390-after.png); both pairs inspected.
+- Regression: 5/5 targeted (Daily Ritual, Stats in Play, Portrait Framing, Opening Card, Browser Save); both saved-score and absent-score previews asserted. Last exact full 107/107 at 06:43:03 SGT.

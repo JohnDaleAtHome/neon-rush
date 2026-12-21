@@ -5524,7 +5524,7 @@ func open_settings():
    list.add_child(size_note)
   if key == "tap":
    var tap_note = Label.new()
-   tap_note.text = "Tap the open play area to jump. Swipe up still works with this off."
+   tap_note.text = "Tap and release in the middle of the play area, away from the top and bottom controls. Swipe up still jumps with this off."
    tap_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(tap_note)
  var hand = OptionButton.new()

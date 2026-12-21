@@ -36,7 +36,7 @@ func run():
  assert("launch pad sends Mochi" in g.message.text,"the automatic hop is described rather than framed as a control")
  assert(g.progress_label.text=="AUTO CROSSING · SAVES IN 3s" and is_equal_approx(g.chain_bar.size.x,90.0),"the rounded-up crossing time keeps the original bar")
  g.toggle_pause()
- assert("Bridge crossing: 3s left" in g.message.text and "No moves needed. Piece saves on arrival." in g.message.text)
+ assert("Bridge crossing: 3s left" in g.message.text and "No moves needed.\nMoon Dew Vial saves on arrival." in g.message.text)
  g.update_unlock(1.5)
  assert(g.unlock_time == 2.5, "pausing does not drain the crossing countdown")
  g.toggle_pause();g.update_unlock(1.51)

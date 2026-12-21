@@ -4,6 +4,7 @@ const ART_DATA = "iVBORw0KGgoAAAANSUhEUgAAAtAAAAIcCAMAAADoo2lhAAABgFBMVEX28Onq3L
 const REUNION_WORDS = "Chang'e: You came all this way. Sit. Share this mooncake with me.\nWu Gang joins them beneath the cinnamon tree."
 var title:Label
 var words:Label
+var starlight:Label
 var picture:TextureRect
 var actions:VBoxContainer
 var primary:Button
@@ -21,15 +22,15 @@ func _init(owner_game:Node):
  picture.texture=ImageTexture.create_from_image(image);picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;add_child(picture)
  title=Label.new();title.text="The Mooncake of Reunion";title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;title.add_theme_color_override("font_color",NeonHudTheme.ACCENT_TEXT);add_child(title)
  words=Label.new();words.text=REUNION_WORDS;words.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;words.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;words.add_theme_color_override("font_color",NeonHudTheme.TEXT_MAIN);add_child(words)
+ starlight=Label.new();starlight.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;starlight.add_theme_color_override("font_color",NeonHudTheme.ACCENT_TEXT);starlight.hide();add_child(starlight)
  actions=VBoxContainer.new();actions.add_theme_constant_override("separation",8);add_child(actions)
  primary=Button.new();primary.text="NEW JOURNEY";primary.custom_minimum_size.y=56;primary.pressed.connect(func():game.on_action());actions.add_child(primary)
  menu=Button.new();menu.text="MAIN MENU";menu.custom_minimum_size.y=44;menu.pressed.connect(func():game.return_menu());actions.add_child(menu)
  settings=Button.new();settings.text="SETTINGS";settings.custom_minimum_size.y=44;settings.pressed.connect(func():game.open_settings());actions.add_child(settings)
  NeonHudTheme.apply(actions,{"primary":primary})
 func show_starlight_bonus(catches: int, points: String):
- words.text = REUNION_WORDS
- if catches > 0:
-  words.text += "\n%d bonus %s · +%s pts" % [catches, "star" if catches == 1 else "stars", points]
+ starlight.visible = catches > 0
+ starlight.text = "Starlight · %d bonus %s · +%s pts" % [catches, "star" if catches == 1 else "stars", points] if catches > 0 else ""
 
 func arrange():
  var dims=get_viewport().get_visible_rect().size
@@ -45,3 +46,9 @@ func arrange():
   words.position=Vector2(margin,dims.y*.48);words.size=Vector2(dims.x-2*margin,dims.y*.20)
   actions.position=Vector2(margin,dims.y*.72);actions.size=Vector2(dims.x-2*margin,0)
  words.add_theme_font_size_override("font_size",18 if game.options.large else 16)
+ if starlight.visible:
+  starlight.add_theme_font_size_override("font_size",18 if game.options.large else 16)
+  var lines := words.get_line_count()
+  var dialogue_h := lines * words.get_line_height() + maxi(0, lines - 1) * words.get_theme_constant("line_spacing")
+  starlight.position = words.position + Vector2(0, dialogue_h + 8)
+  starlight.size = Vector2(words.size.x, starlight.get_combined_minimum_size().y)

@@ -8,7 +8,12 @@ func run():
    for large in [false,true]:
     g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.options.light=light;g.options.large=large;g.options.contrast=true;g.start_level();g.finale_stars=1 if light else 0;g.finish_story();await process_frame;g.adapt_layout();await process_frame
     var card=g.reunion_card
-    assert(card.words.text.ends_with("\n1 bonus star · +10 pts") if light else not "bonus star" in card.words.text)
+    assert(card.starlight.visible == light)
+    assert(card.starlight.text == "Starlight · 1 bonus star · +10 pts" if light else card.starlight.text.is_empty())
+    assert(not "bonus star" in card.words.text)
+    if light:
+     assert(card.starlight.position.y > card.words.position.y + card.words.get_line_count() * card.words.get_line_height())
+     assert(card.starlight.get_global_rect().end.y < card.primary.get_global_rect().position.y)
     assert("mooncake with me.\nWu Gang joins" in card.words.text)
     assert(card.picture.texture.get_size()==Vector2(720,540))
     assert(card.visible and not g.panel.visible and not g.message.visible and not g.running)

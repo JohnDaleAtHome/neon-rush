@@ -10,6 +10,7 @@ const LANES = [-2.2, 0.0, 2.2]
 const DAILY_GOAL = 300
 const LEVEL_NAMES = ["Neon Meadow", "Silver Dunes", "Cinnamon Grove", "Storm Sea", "Shadow Comet", "Guanghan Palace"]
 const PIECES = ["Moon Dew Vial", "Silver Lantern", "Cinnamon Blossom", "Tide Pearl", "Eclipse Key"]
+const CROSSING_PIECE_CUES = ["MOON DEW", "LANTERN", "BLOSSOM", "PEARL", "KEY"]
 # Story voice lines shown in the HUD, quoted from STORYLINE.md: the level
 # taglines open each story level, the spoken lines close it.
 const STORY_INTRO_LINES = ["Where the journey begins.", "A desert of moonlight.", "A forest that grows upside down.", "Where the sky meets the water.", "No time to stop and look around.", "Home, at last."]
@@ -3837,7 +3838,7 @@ func update_hud():
    elif lane == 2: route = "LEFT/← TO CENTER" if options.buttons else "SWIPE LEFT/← TO CENTER"
    progress_label.text = "CROSSING %d%% · %s" % [mini(100, int(unlock_time / 5 * 100)), route]
   else:
-   progress_label.text = "AUTO CROSSING · SAVES IN %ds" % crossing_seconds_left()
+   progress_label.text = "AUTO · %s SAVES IN %ds" % [CROSSING_PIECE_CUES[level], crossing_seconds_left()]
  else: progress_label.text = ""
  if ((mode=="story" and level==5) or finale) and running and not paused:
   if finale:

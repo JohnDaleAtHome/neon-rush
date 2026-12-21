@@ -21,6 +21,8 @@ func run():
  assert(g.footprints[1].position.z<g.footprints[0].position.z,'prints trail onward')
  # L2: the blossom gate crowns the crossing and opens during the walk.
  g.level=2;g.pieces=['a','a'];g.start_level();g.begin_unlock()
+ g.update_hud()
+ assert(g.progress_label.text=="AUTO · BLOSSOM SAVES IN 5s", "the crossing names the piece that will be saved")
  var gate=g.gate
  assert(gate.get_node_or_null('BlossomGate/Post0')!=null and gate.get_node_or_null('BlossomGate/Post1')!=null and gate.get_node_or_null('BlossomGate/Lintel')!=null and gate.get_node_or_null('BlossomGate/Bloom4')!=null,'blossom gate structure')
  var y0=gate.get_node('BlossomGate/Lintel').position.y
@@ -34,13 +36,13 @@ func run():
  assert(is_equal_approx(g.chain_bar.size.x,90.0),"the meadow meter still counts dew before crossing")
  g.dew=6;g.begin_unlock();g.update_unlock(2.5)
  assert("launch pad sends Mochi" in g.message.text,"the automatic hop is described rather than framed as a control")
- assert(g.progress_label.text=="AUTO CROSSING · SAVES IN 3s" and is_equal_approx(g.chain_bar.size.x,90.0),"the rounded-up crossing time keeps the original bar")
+ assert(g.progress_label.text=="AUTO · MOON DEW SAVES IN 3s" and is_equal_approx(g.chain_bar.size.x,90.0),"the rounded-up crossing time keeps the original bar")
  g.toggle_pause()
  assert("Bridge crossing: 3s left" in g.message.text and "No moves needed.\nMoon Dew Vial saves on arrival." in g.message.text)
  g.update_unlock(1.5)
  assert(g.unlock_time == 2.5, "pausing does not drain the crossing countdown")
  g.toggle_pause();g.update_unlock(1.51)
- assert(g.progress_label.text=="AUTO CROSSING · SAVES IN 1s" and g.level==0)
+ assert(g.progress_label.text=="AUTO · MOON DEW SAVES IN 1s" and g.level==0)
  assert("launch pad sends Mochi" in g.message.text, "resuming restores the scripted crossing message")
  assert(g.gate.get_node_or_null('BlossomGate')==null,'no blossom gate outside the grove')
  # L3: the tide pearl calms the storm - crossing slows and storm hazards calm.

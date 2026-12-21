@@ -5461,7 +5461,7 @@ func open_settings():
    list.add_child(sky_note)
   if key == "banners":
    var banner_note = Label.new()
-   banner_note.text = "Only affects the opening tip. Mid-run notices still show."
+   banner_note.text = "Off clears the opening tip sooner on your next run. Story lines and mid-run notices still show."
    banner_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(banner_note)
   if key == "cbsafe":

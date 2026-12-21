@@ -947,9 +947,14 @@ func toggle_pause():
     var mochi_goal := "Last mochi opens Frost Crossing." if mission_cores == 5 else "%d mochi left to open the crossing." % (6 - mission_cores)
     message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s pts · Time %s\n%s" % [mochi_goal, health, format_result_number(int(score)), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
   elif mode == "daily":
-   var retry := str(stats.get("daily_last_date", "")) == daily_date()
+   var last_clear := str(stats.get("daily_last_date", ""))
+   var retry := last_clear == daily_date()
+   var yesterday := date_days_ago(1)
+   var streak := int(stats.get("daily_streak", 0))
    var remaining := maxi(0, DAILY_GOAL - int(distance))
    var ritual := "Daily replay: %dm to finish" % remaining if retry else "Daily Ritual: %dm to clear" % remaining
+   if remaining > 0 and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and rng.seed == daily_seed():
+    ritual = "New streak: %dm to go" % remaining
    var best_pts := int(stats.get("daily", {}).get("best", 0))
    var totals := "%s pts - %d %s · Time %s" % [format_result_number(int(score)), collected, "treat" if collected == 1 else "treats", format_hud_elapsed(int(elapsed))]
    var protection := "Shield blocks 1 hit" if shield else "No shield"
@@ -967,8 +972,7 @@ func toggle_pause():
      message.text += "\n%s pts to beat Daily best" % format_result_number(1 - ahead)
     else:
      message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
-   elif not retry and str(stats.get("daily_last_date", "")) == date_days_ago(1):
-    var streak := int(stats.get("daily_streak", 0))
+   elif not retry and last_clear == yesterday:
     if streak == 1: message.text += "\nClear today for a 2-day streak."
     elif streak >= 2: message.text += "\nClear to reach day %s." % format_result_number(streak + 1)
   elif mode == "chase":

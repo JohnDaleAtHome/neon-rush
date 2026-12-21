@@ -205,7 +205,7 @@ func run():
    g.update_hud()
  assert(saw_mission_launch)
  assert(not g.running and g.hearts==0 and g.last_hit_kind=="ring" and g.action.text=="RETRY MISSION")
- assert("Guardian: 4 hits left.\nAll lanes: swipe up or Space near the ring." in g.message.text)
+ assert("Guardian: 4 hits left.\nAll lanes: swipe up/Space at the shadow bar." in g.message.text)
  assert(g.history[0].outcome.begins_with("An eclipse ring ended the mission."))
  g.stop_audio();g.queue_free();await process_frame
  print("ECLIPSE_RINGS_TEST_PASS cadence/telegraph/pause/launch/art/jumpclear/all-lane-hit/open-cancel/rearm/Mission SYNTHETIC")

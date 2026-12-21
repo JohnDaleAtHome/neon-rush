@@ -793,6 +793,10 @@ func live_starlight_cue() -> String:
  if finale_stars == 0: return "LEFT/RIGHT UNDER STARS · SAFE TO MISS" if options.buttons else "SWIPE/← → UNDER STARS · SAFE TO MISS"
  return "%d %s CAUGHT · +%s PTS" % [finale_stars, "STAR" if finale_stars == 1 else "STARS", format_result_number(starlight_points())]
 
+func guardian_closed_pause_text() -> String:
+ if lane == boss_lane: return "Shield closed: you're lined up"
+ return "Shield closed: line up in the %s lane" % ["left", "center", "right"][boss_lane]
+
 func pause_guardian_summary() -> String:
  if finale:
   var tally := "%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
@@ -821,6 +825,8 @@ func pause_guardian_summary() -> String:
     var opening := "Final hit" if boss_hp == 1 else "Shield open"
     var fire_step := "tap FIRE or press F" if lane == boss_lane else "move %s, then fire" % ["left", "to center", "right"][boss_lane]
     shield_text += "\n%s: %s" % [opening, fire_step]
+   elif not bolt_warning and not last_open and not guardian_bolt_blocks_lineup(bolt_lane):
+    shield_text += "\n" + guardian_closed_pause_text()
   if last_open and boss_hits >= 2:
    shield_text += "\n2 hits landed. Wait for next opening."
  elif last_open:
@@ -833,10 +839,7 @@ func pause_guardian_summary() -> String:
    else:
     shield_text = "%s: move %s.\nThen tap FIRE or press F." % [opening, ["left", "to center", "right"][boss_lane]]
  elif boss_clock > 0.0:
-  if lane == boss_lane:
-   shield_text = "Shield closed: you're lined up"
-  else:
-   shield_text = "Shield closed: line up in the %s lane" % ["left", "center", "right"][boss_lane]
+  shield_text = guardian_closed_pause_text()
  return "Guardian %d / %d · Hearts %d · Time %s\n%s" % [boss_hp, guardian_max_hp(), hearts, format_hud_elapsed(int(elapsed)), shield_text]
 
 func live_treat_count() -> String:

@@ -128,8 +128,20 @@ func run():
   assert(g.message.text==("BOLT IN LEFT - STAY CLEAR" if edge==0 else "BOLT IN RIGHT - STAY CLEAR"))
   g.boss_lane=edge;g.update_hud()
   assert(g.progress_label.text=="SHIELD CLOSED - WAIT", "a live bolt blocks lining up in its lane")
+  var bolt_name := "left" if edge == 0 else "right"
+  var safe_name := "right" if edge == 0 else "left"
+  g.toggle_pause()
+  assert(g.message.text.ends_with("Bolt in %s: stay clear" % bolt_name), "no instruction to enter the bolt lane")
+  g.toggle_pause()
   g.boss_lane=2-edge;g.update_hud()
   assert(g.progress_label.text==("SHIELD CLOSED - LINE UP RIGHT" if edge==0 else "SHIELD CLOSED - LINE UP LEFT"))
+  g.toggle_pause()
+  assert(g.message.text.ends_with("Bolt in %s: stay clear\nShield closed: line up in the %s lane" % [bolt_name, safe_name]))
+  g.toggle_pause()
+  g.lane=g.boss_lane
+  g.toggle_pause()
+  assert(g.message.text.ends_with("Bolt in %s: stay clear\nShield closed: you're lined up" % bolt_name))
+  g.toggle_pause()
   g.lane=edge;g.update_hud()
   assert(g.message.text==("BOLT IN LEFT - RIGHT OR JUMP" if edge==0 else "BOLT IN RIGHT - LEFT OR JUMP"))
   assert(g.progress_label.text=="SHIELD CLOSED · JUMP/SPACE NEAR BOLT")

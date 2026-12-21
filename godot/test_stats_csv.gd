@@ -24,6 +24,8 @@ func run():
   if child is HBoxContainer and child.get_child(0) is Button and child.get_child(0).text == "EXPORT JSON":
    row = child
  assert(row != null and row.get_child(1).text == "EXPORT CSV")
+ var export_note: Label = row.get_parent().get_child(row.get_index() - 1)
+ assert(export_note.text.contains("last 20 recorded attempts") and export_note.text.contains("same recent attempts"))
  for size in [Vector2i(320,568), Vector2i(844,390)]:
   root.size = size
   await process_frame
@@ -40,7 +42,18 @@ func run():
  row.get_child(1).pressed.emit()
  assert(status.text == "CSV export failed. No file saved." and status.get_theme_color("font_color") == NeonHudTheme.ACCENT)
  assert(DirAccess.remove_absolute(csv_path) == OK)
+ var attempts := []
+ for n in range(23, 0, -1):
+  attempts.append({"mode":"normal","score":n,"distance":100,"treats":0,"seconds":10})
+ assert(g.apply_stats_data({"records":{},"history":attempts}))
+ row.get_child(1).pressed.emit()
+ var exported_csv = FileAccess.get_file_as_string(csv_path).split("\n", false)
+ assert(exported_csv.size() == 21 and exported_csv[1].begins_with("normal,23,") and exported_csv[-1].begins_with("normal,4,"))
  row.get_child(0).pressed.emit()
+ var exported_json: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(data.path_join("neon-rush-stats.json")))
+ assert(exported_json.has("records") and exported_json.has("totals") and exported_json.history.size() == 20)
+ assert(int(exported_json.history.front().score) == 23 and int(exported_json.history.back().score) == 4)
+ assert(not exported_json.has("journey") and not exported_json.has("options"))
  assert(status.text.begins_with("Saved neon-rush-stats.json") and status.get_theme_color("font_color") == NeonHudTheme.TEXT_MAIN)
  print("PASS CSV story level/outcome, additive columns, numeric/empty cells, comma/quote/newline escaping and no mutation")
  quit()

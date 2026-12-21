@@ -913,7 +913,8 @@ func toggle_pause():
     if lane == 0: safe_lane = "RIGHT/→ to center" if options.buttons else "Swipe right/→ to center"
     elif lane == 2: safe_lane = "LEFT/← to center" if options.buttons else "Swipe left/← to center"
     crossing = "Crossing %d%% · %s" % [mini(100, int(unlock_time / 5 * 100)), safe_lane]
-   var hearts_note: String = " · Hearts %d" % hearts if playable_sea_exit() else ""
+   var hearts_note := ""
+   if playable_sea_exit(): hearts_note = " · Last heart" if hearts == 1 else " · Hearts %d" % hearts
    var paused_title := "PAUSED - Pearl saves at the exit." if playable_sea_exit() else "PAUSED - your run is frozen."
    message.text = "%s\n%s\nNext: %s%s" % [paused_title, crossing, LEVEL_NAMES[level + 1], hearts_note]
    if playable_sea_exit():

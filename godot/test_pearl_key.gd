@@ -51,6 +51,7 @@ func run():
  g.options.buttons=false
  sea();g.hearts=1;g.input_action(-1);var runs=g.totals.runs
  g.toggle_pause()
+ check("Next: Shadow Comet · Last heart" in g.message.text and "Hearts 1" not in g.message.text,"wave lane pause warns when one more hit would end the attempt")
  check("Swipe right/→ to center" in g.message.text and g.lane==0,"wave lane pause names the safe right gesture and key")
  g.toggle_pause();step(2.7)
  check(not g.unlock and not g.running and g.hearts==0 and g.pieces.size()==3 and g.action.text=="RETRY CHECKPOINT","fallible wave and no early pearl")
@@ -62,6 +63,7 @@ func run():
  g.options.buttons=true
  sea();g.hearts=1;g.input_action(1)
  g.toggle_pause()
+ check("Next: Shadow Comet · Last heart" in g.message.text,"arch lane pause keeps the same last-heart warning for buttons")
  check("LEFT/← to center" in g.message.text and g.lane==2,"arch lane pause names the safe left button and key")
  g.toggle_pause();step(4.2)
  check(g.pieces.size()==3 and g.action.text=="RETRY CHECKPOINT" and "Tide Pearl not saved.\nTake center to the far end.\nArches: SLIDE or Down." in g.message.text,"arch defeat retains checkpoint and gives the matching slide advice")

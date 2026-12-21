@@ -166,7 +166,7 @@ func run():
  g.lane=0;g.boss_lane=0
  g.boss_hits=2
  g.toggle_pause()
- assert(g.message.text.ends_with("Two hits per opening. Wait for the next."))
+ assert(g.message.text.ends_with("2 hits landed. Wait for the shield to reopen."))
  g.toggle_pause()
  g.start_level();g.spawn_time=999.0
  for t in range(210):

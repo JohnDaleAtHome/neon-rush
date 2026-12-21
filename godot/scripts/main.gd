@@ -3565,7 +3565,7 @@ func guardian_ready_cue(opening: String) -> String:
 func guardian_shield_cue() -> String:
  if not last_open:
   if guardian_combat() and boss_clock > 0.0:
-   if lane == boss_lane: return "SHIELD CLOSED - LINED UP"
+   if lane == boss_lane: return "LINED UP · WAIT TO FIRE"
    return "SHIELD CLOSED - LINE UP %s" % ["LEFT", "CENTER", "RIGHT"][boss_lane]
   return "SHIELD CLOSED - ALIGN AND WAIT"
  if boss_hits >= 2: return "WAIT FOR OPENING - %d HIT%s LEFT" % [boss_hp, "" if boss_hp == 1 else "S"]

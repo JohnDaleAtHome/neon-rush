@@ -9,7 +9,7 @@ func run():
  assert(g.guardian_shield_cue()=="SHIELD CLOSED - LINE UP LEFT", "the quiet Story cue names the Guardian lane")
  var original_lane: int = g.lane
  g.lane=g.boss_lane
- assert(g.guardian_shield_cue()=="SHIELD CLOSED - LINED UP", "the quiet Story cue confirms alignment")
+ assert(g.guardian_shield_cue()=="LINED UP · WAIT TO FIRE", "the quiet Story cue confirms alignment")
  g.lane=original_lane
  g.options.buttons=false;g.update_hud()
  assert(g.progress_label.text=="SHIELD CLOSED · SWIPE UP/SPACE NEAR BOLT")
@@ -32,7 +32,7 @@ func run():
  assert(not g.last_open and g.guardian_aim_event=="released" and g.approaching_guardian_bolt_lane()==1)
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD CLOSED - WAIT")
  g.lane=g.boss_lane;g.update_hud()
- assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD CLOSED - LINED UP")
+ assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="LINED UP · WAIT TO FIRE")
  g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - LEFT/RIGHT OR JUMP")
  assert(g.progress_label.text=="SHIELD CLOSED · JUMP/SPACE NEAR BOLT")
  var release_at_pause: float = g.boss_clock
@@ -233,7 +233,7 @@ func run():
  g.toggle_pause()
  assert(g.message.text.ends_with("Shield closed: line up in the left lane"))
  g.toggle_pause();g.input_action(-1);g.update_hud()
- assert(g.progress_label.text=="SHIELD CLOSED - LINED UP")
+ assert(g.progress_label.text=="LINED UP · WAIT TO FIRE")
  g.toggle_pause()
  assert(g.message.text.ends_with("Shield closed: you're lined up"))
  g.toggle_pause()

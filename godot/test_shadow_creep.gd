@@ -111,6 +111,19 @@ func run():
  assert(not g.running and g.shield and g.hearts == 1 and "Shadow caught you" in g.message.text, "the Shadow can end a run without consuming an equipped shield")
  assert("Shadow caught you: 1 heart left.\nShields won't stop it. Grab treats." in g.message.text)
  assert(g.action.text == "RETRY CHASE")
+ # Verify the player-visible recovery text, not the internal feedback key.
+ g.start_level();g.stop_audio();g.spawn_time=999
+ g.shadow_gap=5.5
+ g._process(0.01)
+ assert(g.running and g.shadow_gap < 6.0 and "TOO CLOSE!" in g.hud.text)
+ var rescue = g.box(Vector3.ONE, Vector3(g.LANES[g.lane],1.0,0.65), Color.WHITE)
+ rescue.set_meta("kind", "orb")
+ g.entities.append(rescue)
+ g._process(0.016)
+ assert(g.collected == 1 and g.shadow_gap >= 6.0 and not "TOO CLOSE!" in g.hud.text)
+ assert(g.status_label.text == "TREAT PUSHED THE SHADOW BACK")
+ var help = load("res://scripts/visuals/how_to_play.gd")
+ assert(g.status_label.text in help.SECTIONS[4][1].split("\n")[3])
  g.mode = "story"
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)

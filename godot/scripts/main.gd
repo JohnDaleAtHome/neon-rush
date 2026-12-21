@@ -928,6 +928,7 @@ func toggle_pause():
    var goal: String = "Launch pad: %d / 6 dew" % mini(dew, 6) if level == 0 else pause_story_piece_goal()
    if level == 0 and dew == 4: goal = "Launch pad: 2 dew drops left"
    elif level == 0 and dew == 5: goal = "1 dew drop left, then take the vial"
+   elif level == 0 and dew >= 6: goal = "Moon Dew Vial ready on resume"
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s pts" % format_result_number(int(score)) if level > 0 else ""]
   elif mode == "mission":
    if mission_phase == 1:

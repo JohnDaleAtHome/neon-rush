@@ -84,8 +84,18 @@ func run():
  g._process(0.2)
  assert(g.paused and g.elapsed == 0.0 and g.dew == 5 and g.pieces.is_empty())
  g.on_action()
- g.dew = 6
  g.spawn_time = 999.0
+ var sixth_dew = g.box(Vector3.ONE, Vector3(0, 1, 0), Color.WHITE)
+ sixth_dew.set_meta("kind", "orb")
+ g.entities.append(sixth_dew)
+ g._process(1.0 / 60.0)
+ assert(g.dew == 6 and not g.pending_advance)
+ g.toggle_pause()
+ assert("Moon Dew Vial ready on resume · Time 0s" in g.message.text)
+ assert_pause_back(g)
+ g._process(0.2)
+ assert(g.dew == 6 and not g.pending_advance and g.pieces.is_empty())
+ g.on_action()
  g._process(1.0 / 60.0)
  assert(g.pending_advance and g.action.text == "TAKE MOON DEW VIAL" and g.pieces.is_empty())
  g.level = 4

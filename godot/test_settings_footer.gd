@@ -5,17 +5,34 @@ func run():
  root.add_child(g)
  await process_frame
  g.set_process(false)
- var before = g.overlay_root.get_child_count()
- g.open_settings()
- var popup = g.overlay_root.get_child(-1)
- var list = popup.get_child(0).get_child(0)
- var found = false
- for child in list.get_children():
-  if child is Button and child.text == "DONE - CLOSE SETTINGS":
-   found = true
-   child.pressed.emit()
- assert(found)
- await process_frame
- assert(g.overlay_root.get_child_count() == before)
- print("PASS settings bottom footer closes only its popup")
+ for state in ["menu", "paused", "result"]:
+  if state == "paused":
+   g.mode = "normal"
+   g.start_level()
+   g.toggle_pause()
+   assert(g.running and g.paused and g.action.text == "RESUME RUN")
+  elif state == "result":
+   g.toggle_pause()
+   g.guard = 0.0
+   g.hurt()
+   assert(not g.running and not g.paused and g.action.text == "RETRY CLASSIC")
+  var expected := "BACK TO PAUSE MENU" if state == "paused" else "CLOSE SETTINGS"
+  var snapshot = [g.running, g.paused, g.action.text, g.elapsed]
+  for use_footer in [false, true]:
+   var before = g.overlay_root.get_child_count()
+   g.options_button.grab_focus()
+   g.open_settings()
+   var popup = g.overlay_root.get_child(-1)
+   var list = popup.get_child(0).get_child(0)
+   var top: Button = list.get_child(1)
+   var footer: Button = list.get_child(-2)
+   assert(top.text == expected and footer.text == expected)
+   var exit := footer if use_footer else top
+   exit.pressed.emit()
+   await process_frame
+   await process_frame
+   assert(g.overlay_root.get_child_count() == before)
+   assert(g.options_button.has_focus())
+   assert([g.running, g.paused, g.action.text, g.elapsed] == snapshot)
+ print("PASS settings exits name destination and preserve menu, pause and result states")
  quit()

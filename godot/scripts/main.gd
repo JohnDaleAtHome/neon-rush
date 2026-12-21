@@ -5422,6 +5422,8 @@ func popup_frame(title: String) -> VBoxContainer:
 
 func open_settings():
  var list = popup_frame("SETTINGS - THIS BROWSER")
+ var return_label := "BACK TO PAUSE MENU" if running and paused else "CLOSE SETTINGS"
+ list.get_child(1).text = return_label
  var apply_note = Label.new()
  apply_note.text = "No Save button needed. Run-start hints apply on your next run."
  apply_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -5590,7 +5592,7 @@ func open_settings():
   gold_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
   list.add_child(gold_note)
  var footer = Button.new()
- footer.text = "DONE - CLOSE SETTINGS"
+ footer.text = return_label
  footer.custom_minimum_size.y = 44
  footer.pressed.connect(func(): list.get_parent().get_parent().queue_free())
  list.add_child(footer)

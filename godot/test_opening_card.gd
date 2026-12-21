@@ -45,7 +45,7 @@ func run():
   await process_frame
   g.adapt_layout()
   await process_frame
-  assert("PB 123,456,789 · 410-day streak" in g.mode_select.get_item_text(daily_index))
+  assert("DAILY clear · PB 123,456,789 · 410d streak" in g.mode_select.get_item_text(daily_index))
   assert(g.mode_select.clip_text and not g.mode_select.fit_to_longest_item)
   for c in g.panel.get_children():
    if c.visible: assert(c.get_global_rect().end.x <= root.get_visible_rect().end.x - 8.0)

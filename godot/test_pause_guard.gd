@@ -253,7 +253,7 @@ func run():
  g.on_action()
  assert(g.running and not g.paused and g.mission_cores == 5 and g.elapsed == 67.9)
  g.toggle_pause()
- assert(g.message.text.ends_with("Phase 1 / 3: Gather mochi\n1 mochi left to open the crossing.\nHearts 1 · 1,284 pts · Time 1m 07s\nLow blocks: JUMP or Space."))
+ assert(g.message.text.ends_with("Phase 1 / 3: Gather mochi\nLast mochi opens Frost Crossing.\nHearts 1 · 1,284 pts · Time 1m 07s\nLow blocks: JUMP or Space."))
  assert_pause_back(g)
  g._process(2)
  assert(g.elapsed == 67.9)

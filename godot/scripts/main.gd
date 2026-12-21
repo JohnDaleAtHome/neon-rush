@@ -579,14 +579,14 @@ func _ready():
    message.text = illustrated_menu_text()
    adapt_layout()
   # Picking a mode leaves the current Story reset confirmation.
-  fresh_button.text = "NEW JOURNEY"
+  fresh_button.text = "NEW STORY JOURNEY"
   fresh_button.show()
  )
  mode_select.custom_minimum_size.y = 48
  panel.add_child(mode_select)
  fresh_button = Button.new()
  var fresh = fresh_button
- fresh.text = "NEW JOURNEY"
+ fresh.text = "NEW STORY JOURNEY"
  fresh.custom_minimum_size.y = 48
  fresh.pressed.connect(on_fresh_pressed)
  panel.add_child(fresh)
@@ -1005,7 +1005,7 @@ func toggle_pause():
 
 func reset_discard_prompt():
  discard_pending = ""
- fresh_button.text = "NEW JOURNEY"
+ fresh_button.text = "NEW STORY JOURNEY"
  menu_button.text = "DISCARD RUN / MAIN MENU"
 
 func on_fresh_pressed():

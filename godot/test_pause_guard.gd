@@ -53,7 +53,7 @@ func run():
  g.toggle_pause()
  g.request_discard("menu")
  g.request_discard("menu")
- assert(not g.running and not g.paused and g.fresh_button.text == "NEW JOURNEY")
+ assert(not g.running and not g.paused and g.fresh_button.text == "NEW STORY JOURNEY")
  assert(g.stats.story.runs == before+2)
  assert(g.level == 2 and g.pieces == g.PIECES.slice(0,2))
  g.level = 0

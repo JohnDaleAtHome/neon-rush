@@ -179,7 +179,12 @@ func run():
  g.toggle_pause();g.toggle_pause()
  assert(g.message.text.is_empty(), "resuming does not bring back expired Guardian instructions")
  g.update_hud()
- assert(g.chain_bar.visible and g.chain_bar.position == Vector2(101, 140), "the guardian keeps its existing HP slot")
+ assert(g.chain_bar.visible and g.hud.get_rect().encloses(g.chain_bar.get_rect()), "the guardian HP meter sits inside its numeric HUD chip")
+ assert(g.chain_bar.position.x == g.hud.position.x + 10.0 and is_equal_approx(g.chain_bar.size.x, 116.0))
+ g.boss_hp = 2
+ g.update_hud()
+ assert(g.hud.get_rect().encloses(g.chain_bar.get_rect()) and is_equal_approx(g.chain_bar.size.x, 58.0), "half HP shows half a bar in the same chip")
+ g.boss_hp = 4
  g.options.motion = true
  g.apply_options()
  assert(g.animator.speed_scale == 0)

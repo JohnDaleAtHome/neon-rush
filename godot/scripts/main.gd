@@ -3624,10 +3624,11 @@ func update_hud():
  var timer := format_hud_elapsed(int(elapsed))
  if running and not paused and mode == "story" and level == 5 and guardian_feedback_time > 0: message.text = ""
  var extra_metric := hud_has_extra_metrics()
+ var guardian_meter := guardian_combat() and not finale
  hud.add_theme_font_size_override("font_size",14 if options.compact or extra_metric else 17)
  var hud_chip=hud.get_theme_stylebox("normal")
  hud_chip.content_margin_top=3 if extra_metric else 5
- hud_chip.content_margin_bottom=3 if extra_metric else 5
+ hud_chip.content_margin_bottom=12 if guardian_meter else 3 if extra_metric else 5
  # Keep the warning readable when sound is off or motion is reduced.
  var hearts_line := "Last heart" if running and not finale and hearts == 1 else "Hearts %d" % hearts
  if finale: hearts_line = "Bonus only"
@@ -3715,7 +3716,7 @@ func update_hud():
   var boss_fight = (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)
   if boss_fight:
    chain_bar.visible = running and not paused and boss_hp > 0
-   chain_bar.size.x = 180.0 * clampf(float(boss_hp) / float(guardian_max_hp()), 0.0, 1.0)
+   chain_bar.size.x = 116.0 * clampf(float(boss_hp) / float(guardian_max_hp()), 0.0, 1.0)
    chain_bar.color = Color("7e2e3a") if options.light else Color("ff6a5e")
    # W26 cycle 74: the HP bar goes green while the shield is open - "fire
    # now" reads from the bar itself, not only the progress text.
@@ -3989,6 +3990,9 @@ func update_hud():
   chain_bar.position = progress_label.position + Vector2((progress_label.size.x - 180.0) * 0.5, ceilf(progress_line_h * 1.15) + 5.0)
  elif pickup_meter:
   chain_bar.position = status_label.position + Vector2((status_label.size.x - 180.0) * 0.5, strip_h + 4.0)
+ elif guardian_meter:
+  # Keep the HP bar under its numeric readout and off the center fight prompts.
+  chain_bar.position = hud.position + Vector2(hud_chip.content_margin_left, hud.get_minimum_size().y - 8.0)
  else:
   chain_bar.position = Vector2(101, 140)
  # Story text gets a quiet backing so it stays readable over busy scenery.

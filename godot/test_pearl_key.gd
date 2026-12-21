@@ -34,6 +34,7 @@ func run():
    g.toggle_pause();g._process(2)
    check("Crossing %d%% · Center lane clear" % int(t / 5 * 100) in g.message.text and "Next: Shadow Comet · Hearts 3" in g.message.text,"pause names the active crossing, safe lane, destination and hearts")
    check("Path to Tide Pearl" not in g.message.text,"pause does not show the finished chapter objective")
+   check(g.message.text.begins_with("PAUSED - Pearl saves at the exit.\n") and g.pieces.size()==3,"pause names the future save without claiming an early reward")
    var expected_controls := "Waves: JUMP/Space. Arches: SLIDE/Down." if g.options.buttons else "Waves: swipe up or Space.\nArches: swipe down or Down key."
    check(g.message.text.ends_with(expected_controls),"pause names the active inputs for both playable crossing hazards")
    g.input_action(-1)
@@ -69,7 +70,7 @@ func run():
  g.toggle_pause()
  # A scripted crossing has no hazard instructions.
  g.mode="story";g.level=0;g.pieces=[];g.start_level();g.begin_unlock();g.toggle_pause()
- check("Bridge crossing:" in g.message.text and g.message.text.ends_with("No moves needed.\nMoon Dew Vial saves on arrival.") and "Waves:" not in g.message.text,"scripted crossing says no input is needed")
+ check(g.message.text.begins_with("PAUSED - your run is frozen.\nBridge crossing:") and g.message.text.ends_with("No moves needed.\nMoon Dew Vial saves on arrival.") and "Waves:" not in g.message.text,"scripted crossing says no input is needed")
  g.toggle_pause();step(5.1)
  check(g.level==1 and not g.unlock,"scripted crossing advances without input")
  # Same ordinary jump and slide controls/thresholds. No bonus farm.

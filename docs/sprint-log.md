@@ -6650,3 +6650,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The replay restart confirmation now says whether the route stays the same, alongside the warning that the current attempt ends and the assurance that today's clear and streak stay. The route and restart behavior are unchanged.
 - Verdict: improved. Inspected [320px before](sprint-shots/c1380-320x568-before.png) / [after](sprint-shots/c1380-320x568-after.png) and [landscape before](sprint-shots/c1380-844x390-before.png) / [after](sprint-shots/c1380-844x390-after.png). The new line fits without moving or covering either Keep Run or Discard & Restart.
 - Regression: targeted 4/4, including same-day replay and the earlier-route restart case, clear and streak retention, and discard behavior. Latest exact native 107/107 at 07:55:30 SGT on 263b9694.
+
+### Cycle 1381 (Dec 21) - show the Gold goal before starting Chase (7a5ddf50)
+- What: Chase's menu states the existing 250m and 10-treat Gold goal before the player starts. It retains the Shadow and treat advice. No scoring, tuning or event changes.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1381-320x568-before.png) / [after](sprint-shots/c1381-320x568-after.png) and [landscape before](sprint-shots/c1381-844x390-before.png) / [after](sprint-shots/c1381-844x390-after.png). The two-line version preserves the art frame and Start Chase position in both sizes.
+- Regression: targeted 4/4 on the final copy. Latest exact native 107/107 at 07:55:30 SGT on 263b9694.

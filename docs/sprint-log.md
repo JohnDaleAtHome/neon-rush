@@ -6715,3 +6715,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: After two Guardian hits land in one opening, Pause now confirms those hits and says to wait for the shield to reopen. The hit cap, health and timing are unchanged.
 - Verdict: improved. Landed two hits with the Mission Guardian still at 2/4 HP and the shield still open. Inspected [320x568 large-text before](sprint-shots/c1393-320x568-before.png) / [after](sprint-shots/c1393-320x568-after.png) and [844x390 landscape before](sprint-shots/c1393-844x390-before.png) / [after](sprint-shots/c1393-844x390-after.png). The new cue fits on one line with no button movement.
 - Regression: fresh exact 107/107 on live fe6899dd at 10:16:31 SGT, batches 20/26/31/30, exact native filename inventory and 107 exit-zero verdicts. Post-copy change targeted 3/3: Guardian in-flight HUD, Star Storm, portrait framing.
+
+### Cycle 1394 (Dec 21) - name the route opened by the last Mission mochi (2b82c567)
+- What: At five of six mochi, Pause names Frost Crossing as the destination unlocked by the last pickup. Earlier counts, control reminders and the transition stay unchanged.
+- Verdict: improved. Collected five pickups, paused at 5/6 and inspected [320x568 button-mode large text before](sprint-shots/c1394-320x568-before.png) / [after](sprint-shots/c1394-320x568-after.png) and [844x390 swipe-mode before](sprint-shots/c1394-844x390-before.png) / [after](sprint-shots/c1394-844x390-after.png). The named destination fits on one line in the same panel; the button and swipe instructions remain visible.
+- Regression: targeted 3/3 (Pause guard, systems, portrait framing). Latest exact native 107/107 at 10:16:31 SGT on fe6899dd.

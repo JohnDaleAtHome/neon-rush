@@ -60,7 +60,7 @@ func run():
  assert("SHIELD: grab a mint bubble. SHIELD READY covers one hit. SHIELD HELD: spare bubbles don’t stack. SHIELD USED? Grab another bubble." in help.SECTIONS[4][1])
  assert("In the Shadow Comet, treats push the shadow back and hits bring it closer. If it catches you, retry the checkpoint." in help.SECTIONS[5][1])
  assert("JUMP: go over low obstacles. Stay above the block in its lane until it passes for +20 JUMP CLEAR. Jumping waves on the Storm Sea exit gives no jump bonus." in help.SECTIONS[5][1])
- assert("SLIDE: go under arches. A clean slide adds no points. Comfort settings can show CLEAN SLIDE instead of the LIMBO! pop-up." in help.SECTIONS[5][1])
+ assert("SLIDE: go under arches. A clean slide adds no points. Motion: reduced or Fewer visual effects can show a steady CLEAN SLIDE notice in the status strip instead of the moving LIMBO! pop-up." in help.SECTIONS[5][1])
  assert("One hit ends the run unless you have a shield." in help.SECTIONS[4][1].split("\n")[-1])
  assert("A same-day replay keeps your clear and streak, even if you crash." in mode_tips[-1])
  assert("You can still improve your best Daily score." in mode_tips[-1])

@@ -5486,7 +5486,7 @@ func open_settings():
  )
  list.add_child(motion_choice)
  var motion_note = Label.new()
- motion_note.text = "Reduced motion and Fewer visual effects each turn off camera shake and score count-up. In the browser, system preference follows your device’s reduced-motion setting."
+ motion_note.text = "In browsers, System follows your device's reduced-motion setting. Full still respects Fewer visual effects. Either Reduced or Fewer visual effects skips camera shake and score count-up."
  motion_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(motion_note)
  var stats_heading = Label.new()

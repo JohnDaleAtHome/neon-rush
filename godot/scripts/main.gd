@@ -5876,7 +5876,7 @@ func illustrated_menu_text() -> String:
   var streak := int(stats.get("daily_streak", 0))
   if last_clear == daily_date():
    if streak > 0:
-    return "Mochi and the Moon Bridge\n\nReplay keeps your %d-day streak.\nSame %dm route until local midnight." % [streak, DAILY_GOAL]
+    return "Mochi and the Moon Bridge\n\nBeat your best. %d-day streak safe.\nSame %dm route until local midnight." % [streak, DAILY_GOAL]
    return "Mochi and the Moon Bridge\n\nCleared today. Replay the same %dm route.\nA new route starts at local midnight." % DAILY_GOAL
   var goal := "Reach %dm to clear the Daily Ritual." % DAILY_GOAL
   var yesterday := date_days_ago(1)

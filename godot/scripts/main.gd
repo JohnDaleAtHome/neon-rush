@@ -981,6 +981,7 @@ func toggle_pause():
   panel.hide()
   refresh_touch_controls()
   message.text = crossing_message() if mode == "story" and unlock else ""
+  if mode == "mission" and mission_phase == 1: message.text = mission_frost_controls()
   story_back.hide()
   if options.sound: resume_music()
  for moon in moons: moon.visible = options.stars and running and not paused
@@ -2718,8 +2719,8 @@ func _process(dt):
     mission_time = 0
     # The countdown takes over as soon as the gather objective is done.
     # The frost route brings overhead arches and low blocks: say what to do, briefly.
-    message.text = "Arches: Down or SLIDE.\nLow blocks: Space or JUMP." if options.buttons else "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."
     banner_time = 4.0
+    message.text = mission_frost_controls()
     apply_world(1)
     apply_music()
     # W26 cycle 32: announce the phase shift - the world palette changes silently otherwise.
@@ -3577,6 +3578,11 @@ func guardian_max_hp() -> int:
 func playable_sea_exit() -> bool:
  return unlock and mode == "story" and level == 3
 
+func mission_frost_controls() -> String:
+ if not options.buttons: return "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."
+ if banner_time > 0.0: return "Arches: Down or SLIDE.\nLow blocks: Space or JUMP."
+ return "Arches: SLIDE/Down. Low: JUMP/Space."
+
 func crossing_seconds_left() -> int:
  return maxi(0, ceili(5.0 - unlock_time))
 
@@ -3808,7 +3814,7 @@ func update_hud():
    var left := mission_wake_seconds()
    progress_label.text = ("GUARDIAN WAKES IN %ds" if left <= 3 else "FROST CROSSING · GUARDIAN IN %ds") % left
   if mission_phase == 1 and not paused and banner_time <= 0.0:
-   message.text = "Arches: SLIDE/Down. Low: JUMP/Space." if options.buttons else "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."
+   message.text = mission_frost_controls()
  elif mode == "mission" and running and mission_phase == 2:
   progress_label.text = live_starlight_cue() if finale else ("ALL LANES: WAIT, THEN JUMP/SPACE" if options.buttons else "ALL LANES: WAIT → SWIPE UP/SPACE") if eclipse_ring_event=="telegraph" else ("ALL LANES: JUMP/SPACE AT SHADOW BAR" if options.buttons else "ALL LANES: SWIPE UP/SPACE AT SHADOW BAR") if eclipse_ring_event=="incoming" else guardian_shield_cue()
  elif running and mode == "daily":

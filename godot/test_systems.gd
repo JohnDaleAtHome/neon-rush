@@ -129,6 +129,8 @@ func run():
  assert(g.mission_phase == 1 and g.mission_time == 0.0)
  assert(g.hud.text.begins_with("MISSION 2/3 · FROST\n"))
  assert(g.message.text == "Arches: Down or SLIDE.\nLow blocks: Space or JUMP." and g.banner_time == 4.0, "the frost phase pairs both hazards with their controls for four seconds")
+ g.toggle_pause(); g.toggle_pause()
+ assert(g.message.text == "Arches: Down or SLIDE.\nLow blocks: Space or JUMP." and g.banner_time == 4.0, "resuming restores the opening controls without restarting the timer")
  g.banner_time = 0.01
  g._process(0.02)
  assert(g.message.text == "Arches: SLIDE/Down. Low: JUMP/Space.", "the frost hint keeps the button and keyboard inputs after its banner")

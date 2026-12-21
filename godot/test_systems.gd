@@ -171,7 +171,7 @@ func run():
   assert(g.mission_phase == 1 and g.progress_label.text == checkpoint[1], "the last three seconds name the next stage without starting it")
  g._process(18.1)
  assert(g.mission_phase == 2 and g.boss != null)
- assert(g.message.text == "Match its lane. Wait for the shield to open.\nPress F or tap FIRE. Two hits per opening." and g.banner_time == 5.0, "the Mission guardian wake teaches alignment, timing and the hit cap")
+ assert(g.message.text == "Match its lane: LEFT/RIGHT or ←/→.\nFIRE or F: 2 hits per shield opening." and g.banner_time == 5.0, "the Mission guardian wake teaches alignment, timing and the hit cap")
  var wake_instructions: String = g.message.text
  g.toggle_pause();g.toggle_pause()
  assert(g.message.text == wake_instructions and g.banner_time == 5.0, "resuming restores the active Guardian instructions without restarting the banner")
@@ -210,7 +210,7 @@ func run():
  g.mission_time = 18.0
  g._process(1.0/60.0)
  assert(g.mission_phase == 2 and g.banner_time == 5.0 and g.fire_button.visible)
- assert(g.message.text == "Side swipe/← → to match its lane.\nShield open: F/tap FIRE (max 2 hits).")
+ assert(g.message.text == "Match its lane: swipe left/right or ←/→.\nFIRE or F: 2 hits per shield opening.")
  g.options.buttons = true
  g.options.tap = saved_tap
  g.mode = "story"

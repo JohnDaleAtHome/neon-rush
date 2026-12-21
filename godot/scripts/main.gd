@@ -3596,7 +3596,7 @@ func playable_sea_exit() -> bool:
  return unlock and mode == "story" and level == 3
 
 func mission_guardian_intro() -> String:
- return "Match its lane. Wait for the shield to open.\nPress F or tap FIRE. Two hits per opening." if options.buttons else "Side swipe/← → to match its lane.\nShield open: F/tap FIRE (max 2 hits)."
+ return "Match its lane: LEFT/RIGHT or ←/→.\nFIRE or F: 2 hits per shield opening." if options.buttons else "Match its lane: swipe left/right or ←/→.\nFIRE or F: 2 hits per shield opening."
 
 func mission_frost_controls() -> String:
  if not options.buttons: return "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."

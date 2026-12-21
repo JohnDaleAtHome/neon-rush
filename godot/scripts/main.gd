@@ -5610,11 +5610,11 @@ func mode_records_text(key: String, record: Dictionary) -> String:
  # W26 cycle 165: the daily's last clear and streak only showed on the picker
  # and the clear beat - the stats record now names them too. Display only.
  if key == "story" and int(record.get("reunions",0)) > 0:
-  text += "\nJourneys completed: %d" % int(record.get("reunions",0))
+  text += "\nJourneys completed: %s" % format_result_number(int(record.get("reunions",0)))
  if key in ["easy","normal","hard","chase"] and int(record.get("golds",0)) > 0:
-  text += "\nGold goals met: %d" % int(record.get("golds",0))
+  text += "\nGold goals met: %s" % format_result_number(int(record.get("golds",0)))
  if key == "mission" and int(record.get("completions",0)) > 0:
-  text += "\nMissions completed: %d" % int(record.get("completions",0))
+  text += "\nMissions completed: %s" % format_result_number(int(record.get("completions",0)))
  if key == "daily":
   var last_clear := str(stats.get("daily_last_date", ""))
   if last_clear != "":

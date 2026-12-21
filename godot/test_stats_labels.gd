@@ -13,6 +13,11 @@ func run():
  assert("Longest distance: 23,456m" in large_record)
  assert("Most treats: 1,234" in large_record)
  assert("Recorded level attempts: 5,432" in large_record)
+ assert(g.mode_records_text("story", {"reunions":1234}).ends_with("Journeys completed: 1,234"))
+ assert(g.mode_records_text("mission", {"completions":5432}).ends_with("Missions completed: 5,432"))
+ for mode in ["easy", "normal", "hard", "chase"]:
+  assert(g.mode_records_text(mode, {"golds":1010}).ends_with("Gold goals met: 1,010"))
+  assert(g.mode_records_text(mode, {"golds":1}).ends_with("Gold goals met: 1"))
  assert(g.mode_records_text("mission", {}) == "MISSION: No records yet")
  assert(g.mode_records_text("story", {"best": 0, "runs": 0}) == "STORY: No records yet")
  assert("Recorded attempts: 1" in g.mode_records_text("normal", {"runs": 1}))

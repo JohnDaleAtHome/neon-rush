@@ -6705,3 +6705,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Button-mode Pause now tells Story and Mission players to use LEFT/RIGHT to get under stars, while keeping the assurance that missing is safe. Swipe guidance, scoring and the finale timer are unchanged.
 - Verdict: improved. Inspected [Story portrait before](sprint-shots/c1391-320x568-before.png) / [after](sprint-shots/c1391-320x568-after.png) after one catch and [Mission landscape before](sprint-shots/c1391-844x390-before.png) / [after](sprint-shots/c1391-844x390-after.png) after three catches. The instruction fits on the existing line without moving Resume Run.
 - Regression: targeted 3/3 (Star Storm, Pause guard and portrait framing), including button and swipe guidance and unchanged catch scoring. Latest exact native 107/107 at 09:27:43 SGT on d7b33eb3.
+
+### Cycle 1392 (Dec 21) - show the lane buttons before the first starlight catch (ed50e231)
+- What: The live zero-catch cue in button mode names LEFT/RIGHT and still says stars are safe to miss. Swipe-mode text and the tally after the first catch are unchanged.
+- Verdict: improved. Inspected [Story portrait before](sprint-shots/c1392-320x568-before.png) / [after](sprint-shots/c1392-320x568-after.png) and [Mission landscape before](sprint-shots/c1392-844x390-before.png) / [after](sprint-shots/c1392-844x390-after.png) at the start of bonus play. The cue fits the original live strip without moving other controls.
+- Regression: targeted 3/3 (Star Storm, Guardian in-flight HUD and portrait framing). Latest exact native 107/107 at 09:27:43 SGT on d7b33eb3.

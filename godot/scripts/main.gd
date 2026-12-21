@@ -980,7 +980,7 @@ func toggle_pause():
   dimmer.hide()
   panel.hide()
   refresh_touch_controls()
-  message.text = "Use the center lane." if playable_sea_exit() else crossing_message() if mode == "story" and unlock else ""
+  message.text = crossing_message() if mode == "story" and unlock else ""
   story_back.hide()
   if options.sound: resume_music()
  for moon in moons: moon.visible = options.stars and running and not paused

@@ -42,7 +42,7 @@ func run():
    root.size=Vector2i(844,390);await process_frame
    check(g.unlock_time==t,"resize does not advance exit")
    g.toggle_pause()
-   check("Use the center lane." in g.message.text,"resuming restores the playable crossing's safe lane hint")
+   check(g.message.text.ends_with("Use center. Pearl saves at the far end.") and g.pieces.size()==3,"resuming restores the safe lane and save-point cues without awarding the Pearl")
    step(3.1)
    check(g.level==4 and g.pieces==g.PIECES.slice(0,4) and not g.unlock,"clear lane completes once")
    check(g.totals.runs==runs+1,"one completion record")

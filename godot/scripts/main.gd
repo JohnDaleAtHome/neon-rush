@@ -970,7 +970,7 @@ func toggle_pause():
    elif not retry and str(stats.get("daily_last_date", "")) == date_days_ago(1):
     var streak := int(stats.get("daily_streak", 0))
     if streak == 1: message.text += "\nClear today for a 2-day streak."
-    elif streak >= 2: message.text += "\nClear to keep your %d-day streak." % streak
+    elif streak >= 2: message.text += "\nClear to reach day %s." % format_result_number(streak + 1)
   elif mode == "chase":
    var danger := "Last heart  /  %s" % pause_shadow_text() if hearts == 1 else "%s  /  Hearts %d" % [pause_shadow_text(), hearts]
    message.text = "PAUSED - your run is frozen.\n%s\n%s\nTime %s · %s" % [danger, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]

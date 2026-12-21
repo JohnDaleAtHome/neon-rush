@@ -165,7 +165,7 @@ func run():
  assert("\n1 treat to magnet (2.4s)\n" in g.message.text)
  g._process(0.5)
  assert(g.chain==2 and is_equal_approx(g.chain_time,2.4))
- assert(g.message.text.ends_with("Clear to keep your 7-day streak."))
+ assert(g.message.text.ends_with("Clear to reach day 8."))
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and g.elapsed == 1 and g.stats.daily_streak == 7)

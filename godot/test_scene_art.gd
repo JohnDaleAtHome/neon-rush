@@ -45,5 +45,27 @@ func run():
  for moon in g.moons: assert(not moon.visible)
  g.toggle_pause()
  for moon in g.moons: assert(moon.visible)
- print("PASS six themed shader skies/terrain/lunar relief and moon visibility preference")
+ g.apply_world(0)
+ g.options.stars = true
+ g.options.light = false
+ g.apply_options()
+ assert(g.sky_stars.visible)
+ for moon in g.moons: assert(moon.visible)
+ g.options.light = true
+ g.apply_options()
+ assert(not g.sky_stars.visible)
+ for moon in g.moons: assert(moon.visible)
+ g.options.stars = false
+ g.apply_options()
+ assert(not g.sky_stars.visible)
+ for moon in g.moons: assert(not moon.visible)
+ g.open_settings()
+ var list = g.popup_stack.back().get_child(0).get_child(0)
+ var sky_note := ""
+ for child in list.get_children():
+  if child is Label and child.text.contains("collectible stars"):
+   sky_note = child.text
+ assert(sky_note.begins_with("To keep moons but hide sky stars, leave this on and turn on Fewer visual effects."))
+ assert(sky_note.ends_with("Neither switch hides collectible stars in the Guardian bonus round."))
+ print("PASS six themed shader skies/terrain/lunar relief, independent moons and stars, and Settings guidance")
  quit()

@@ -808,10 +808,11 @@ func pause_guardian_summary() -> String:
   shield_text = "Ring charging (all lanes). Wait, then jump." if options.buttons else "Ring charging (all lanes).\nWait, then swipe up or Space."
  elif bolt_lane >= 0:
   var dodge := guardian_bolt_dodge_hint(bolt_lane).to_lower()
-  if lane == bolt_lane: dodge += " as it nears"
-  elif last_open and boss_hits < 2 and guardian_bolt_blocks_lineup(bolt_lane): dodge = "line up after it passes"
+  if lane != bolt_lane and last_open and boss_hits < 2 and guardian_bolt_blocks_lineup(bolt_lane): dodge = "line up after it passes"
   var bolt_place := "%s %s" % ["Bolt aims" if bolt_warning else "Bolt in", ["left", "center", "right"][bolt_lane]]
-  if lane == bolt_lane and not options.buttons:
+  if lane == bolt_lane and options.buttons:
+   shield_text = "%s. As it nears:\n%s or JUMP/Space." % [bolt_place, ["RIGHT/→", "LEFT/RIGHT (← →)", "LEFT/←"][bolt_lane]]
+  elif lane == bolt_lane:
    shield_text = "%s. As it nears:\n%s or swipe up/Space." % [bolt_place, ["Swipe right/→", "Side swipe/← →", "Swipe left/←"][bolt_lane]]
   else:
    shield_text = "%s: %s" % [bolt_place, dodge]

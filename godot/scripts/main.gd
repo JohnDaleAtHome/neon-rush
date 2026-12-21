@@ -5581,7 +5581,7 @@ func open_settings():
  list.add_child(gold)
  if not gold_unlocked:
   var gold_hint = Label.new()
-  gold_hint.text = "In one CHILL, CLASSIC, RUSH or CHASE run, reach 250m and collect 10 treats."
+  gold_hint.text = "In one CHILL, CLASSIC, RUSH or CHASE run, reach 250m and collect 10 treats. Gold turns on the first time you meet both goals."
   gold_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
   list.add_child(gold_hint)
  else:

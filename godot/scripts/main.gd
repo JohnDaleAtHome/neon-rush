@@ -5495,19 +5495,32 @@ func open_settings():
  stats_heading.text = "RUN STATS"
  stats_heading.add_theme_font_size_override("font_size", 18)
  list.add_child(stats_heading)
+ var stats_preview = Label.new()
+ stats_preview.name = "RunStatsPreview"
+ stats_preview.text = "Preview: CLASSIC  120 pts\n48 m  3 treats  12s"
+ stats_preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ var update_stats_preview := func():
+  stats_preview.add_theme_color_override("font_color",hud.get_theme_color("font_color"))
+  stats_preview.add_theme_font_size_override("font_size",14 if options.compact else 17)
  for entry in [["contrast","Yellow run stats text"],["compact","Smaller run stats text"]]:
   var key: String = entry[0]
   var button = CheckButton.new()
   button.text = entry[1]
   button.button_pressed = options[key]
   button.custom_minimum_size.y = 42
-  button.toggled.connect(func(on): options[key] = on; save_options(); apply_options())
+  button.toggled.connect(func(on):
+   options[key] = on
+   save_options()
+   apply_options()
+   update_stats_preview.call()
+  )
   list.add_child(button)
   if key == "contrast":
    var contrast_note = Label.new()
    contrast_note.text = "Switches the on-screen counters from white to pale yellow. Hazard colors and menus stay the same."
    contrast_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(contrast_note)
+ list.add_child(stats_preview)
  var stats_note = Label.new()
  stats_note.text = "Keeps all counters, but uses smaller text everywhere. Even with this off, Chase, Shadow Comet and Story or Mission Guardian fights use smaller text to fit the extra row."
  stats_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -5600,6 +5613,8 @@ func open_settings():
  safe_space.custom_minimum_size.y = 24
  list.add_child(safe_space)
  NeonHudTheme.style_popup(list)
+ NeonHudTheme.style_hud(stats_preview)
+ update_stats_preview.call()
 
 func mode_records_text(key: String, record: Dictionary) -> String:
  var text := "%s: No records yet" % display_mode(key)

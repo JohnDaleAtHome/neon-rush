@@ -27,6 +27,26 @@ func run():
   check(g.hud.get_theme_font_size("font_size")==17,"ordinaryfont restored")
   g.apply_options()
   check(g.hud.get_theme_font_size("font_size")==17,"ordinary layout keeps its regular font when applying settings")
+ g.mode="normal";g.options.contrast=false;g.options.compact=false;g.start_level();g.update_hud();g.apply_options()
+ var counters: String = g.hud.text
+ g.open_settings()
+ var list: VBoxContainer = g.popup_stack.back().get_child(0).get_child(0)
+ var preview: Label = list.get_node("RunStatsPreview")
+ var contrast: CheckButton
+ var compact: CheckButton
+ for child in list.get_children():
+  if child is CheckButton and child.text == "Yellow run stats text": contrast = child
+  if child is CheckButton and child.text == "Smaller run stats text": compact = child
+ for c in [false,true]:
+  for k in [false,true]:
+   contrast.button_pressed = c
+   compact.button_pressed = k
+   var color := Color("ffffb0") if c else Color.WHITE
+   var size := 14 if k else 17
+   check(preview.get_theme_color("font_color")==color and g.hud.get_theme_color("font_color")==color,"Settings preview matches live option color")
+   check(preview.get_theme_font_size("font_size")==size and g.hud.get_theme_font_size("font_size")==size,"Settings preview matches Classic size")
+   check(g.hud.text==counters and preview.text.begins_with("Preview: CLASSIC"),"Preview does not alter live run counters")
+ g.popup_stack.back().queue_free();await process_frame
  g.mode="chase";g.start_level();g.elapsed=15100;g.update_hud()
  check("4h 11m 40s" in g.hud.text,"live timer rolls into hours and still shows seconds")
  for time_case in [[59,"59s"],[60,"1m 00s"],[3599,"59m 59s"],[3600,"1h 00m 00s"],[3601,"1h 00m 01s"]]:

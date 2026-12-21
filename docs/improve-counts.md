@@ -19,6 +19,6 @@ TZ=Asia/Singapore git log --since='YYYY-MM-DD 00:00 +0800' --until='YYYY-MM-DD+1
 | Dec 18 | 137 | final; target met at 17:40 SGT |
 | Dec 19 | 136 | final; target met at 17:41 SGT |
 | Dec 20 | 138 | final; 137 validated after excluding c1252; target met at 17:36 SGT |
-| Dec 21 | 99 | day in progress; 99 validated |
+| Dec 21 | 100 | day in progress; 100 validated, target met at 17:35 SGT |
 
-Updated at each day's end and at report time; last update Dec 21 17:24 SGT.
+Updated at each day's end and at report time; last update Dec 21 17:35 SGT.

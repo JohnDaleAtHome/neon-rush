@@ -4635,7 +4635,7 @@ func refresh_mode_bests():
    var golds = int(rec.get("golds", 0)) if rec is Dictionary else 0
    if golds > 0:
     var gold_runs := "%s gold %s" % [format_result_number(golds), "run" if golds == 1 else "runs"]
-    label = "%s · best %s · %s" % [base[i], format_result_number(best), gold_runs] if best > 0 else "%s · %s" % [base[i], gold_runs]
+    label = "%s · PB %s · %s" % [base[i], format_result_number(best), gold_runs] if best > 0 else "%s · %s" % [base[i], gold_runs]
   # W26 cycle 193: a calmed guardian only showed as a score - name mission
   # completions on the picker (completions counted since c178).
   if mode_names[i] == "mission":

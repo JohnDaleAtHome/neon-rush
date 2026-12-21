@@ -49,5 +49,9 @@ func run():
   assert(g.mode_select.clip_text and not g.mode_select.fit_to_longest_item)
   for c in g.panel.get_children():
    if c.visible: assert(c.get_global_rect().end.x <= root.get_visible_rect().end.x - 8.0)
+ for entry in [["easy", "CHILL", 1, "1 gold run"], ["normal", "CLASSIC", 120, "120 gold runs"], ["hard", "RUSH", 2, "2 gold runs"], ["chase", "CHASE", 3, "3 gold runs"]]:
+  g.stats[entry[0]] = {"best": 1234500, "golds": entry[2]}
+  g.refresh_mode_bests()
+  assert(g.mode_select.get_item_text(g.mode_names.find(entry[0])) == "%s · PB 1,234,500 · %s" % [entry[1], entry[3]])
  print("PASS menu-only opening image, six modes, pause/retry/encounter isolation, popup and layout")
  g.stop_audio();g.queue_free();await process_frame;quit()

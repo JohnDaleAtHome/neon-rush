@@ -1015,16 +1015,16 @@ func request_discard(destination: String):
   pause_button.text = action.text
   fresh_button.text = "DISCARD & RESTART?" if destination == "restart" else "RESTART RUN"
   menu_button.text = "DISCARD & EXIT TO MENU?" if destination == "menu" else "DISCARD RUN / MAIN MENU"
+  var daily_replay: bool = mode == "daily" and str(stats.get("daily_last_date", "")) == daily_date()
   var prompt := "Return to the main menu?"
   if destination == "restart":
    prompt = "Restart Level %d: %s?" % [level + 1, LEVEL_NAMES[level]] if mode == "story" else "Restart from the beginning?"
    if mode == "daily":
     var route_note := "The course stays the same all day." if rng.seed == daily_seed() else "Restart uses today's new route."
-    prompt = "Restart the Daily run?\n" + route_note
+    var daily_title := "Restart the Daily replay?" if daily_replay else "Restart the Daily run?"
+    prompt = daily_title + "\n" + route_note
    if mode == "mission": prompt = "Restart the Mission?"
    if mode == "chase": prompt = "Restart the Chase?"
-  var daily_replay: bool = mode == "daily" and str(stats.get("daily_last_date", "")) == daily_date()
-  if daily_replay and destination == "restart": prompt = "Restart the Daily replay?"
   var cleared_mission: bool = mode == "mission" and finale and boss_hp <= 0
   message.text = prompt + ("\nThe starlight round will end." if cleared_mission else "\nYour current attempt will end.")
   if daily_replay: message.text += "\nToday's clear and streak are kept."

@@ -203,7 +203,7 @@ func run():
   assert(not g.running and g.stats.daily_streak == example[1])
  # Restart/exit confirmation should preserve the one-day streak goal.
  for destination in ["restart", "menu"]:
-  for sample in [[1, 1, "Clear today for a 2-day streak."], [1, 4, "Clear today to keep your 4-day streak."], [2, 1, ""], [1, 0, ""], [0, 1, "Today's clear and streak are kept."]]:
+  for sample in [[1, 1, "Clear today for a 2-day streak."], [1, 4, "Day 5 is still possible with a clear today."], [2, 1, ""], [1, 0, ""], [0, 1, "Today's clear and streak are kept."]]:
    g.stats["daily_last_date"] = g.date_days_ago(sample[0])
    g.stats["daily_streak"] = sample[1]
    g.start_level()

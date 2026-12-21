@@ -1058,7 +1058,7 @@ func request_discard(destination: String):
   elif mode == "daily" and str(stats.get("daily_last_date", "")) == date_days_ago(1):
    var streak := int(stats.get("daily_streak", 0))
    if streak == 1: message.text += "\nClear today for a 2-day streak."
-   elif streak >= 2: message.text += "\nClear today to keep your %d-day streak." % streak
+   elif streak >= 2: message.text += "\nDay %s is still possible with a clear today." % format_result_number(streak + 1)
   if run_goal and mode in ["easy", "normal", "hard", "chase"]:
    message.text += "\nThis Gold goal still counts."
   if destination == "restart" and mode == "mission":

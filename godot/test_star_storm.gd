@@ -84,7 +84,7 @@ func run():
  assert(g.pickup_feedback=="+10 STARLIGHT")
  assert(g.progress_label.text=="1 STAR CAUGHT · +10 PTS")
  assert(g.hud.text.begins_with("STORY 6 / 6 · STARLIGHT\nBonus only  Pts ") and "\nTime " in g.hud.text and "Bridge" not in g.hud.text, "the live Story finale names Starlight instead of repeating the completed bridge tally")
- assert(g.pause_guardian_summary() == "Guardian calmed. Enjoy the starlight!\n1 star caught · +10 bonus pts · 5s left\nLEFT/RIGHT under stars. Safe to miss.")
+ assert(g.pause_guardian_summary() == "Reunion begins after Starlight.\n1 star caught · +10 bonus pts · 5s left\nLEFT/RIGHT under stars. Safe to miss.")
  # Two on one frame are a double catch, separate from the running tally.
  var pair: Array = []
  for t in range(90):
@@ -119,7 +119,7 @@ func run():
  g.toggle_pause()
  var stars_at_pause: int = g.finale_stars
  var expected_tally := "%d %s caught" % [stars_at_pause, "star" if stars_at_pause == 1 else "stars"]
- assert("Guardian calmed. Enjoy the starlight!" in g.message.text and expected_tally in g.message.text)
+ assert("Reunion begins after Starlight." in g.message.text and expected_tally in g.message.text)
  var age=g.star_storm.age
  var run_clock: float = g.elapsed
  var paused_copy: String = g.message.text

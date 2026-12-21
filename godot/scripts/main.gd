@@ -803,7 +803,8 @@ func pause_guardian_summary() -> String:
   if finale_stars > 0: tally += " · +%s bonus pts" % format_result_number(starlight_points())
   var seconds_left := starlight_seconds_left()
   var advice := "LEFT/RIGHT under stars. Safe to miss." if options.buttons else "Swipe/← → for bonus stars. Safe to miss."
-  return "Guardian calmed. Enjoy the starlight!\n%s · %ds left\n%s" % [tally, seconds_left, advice]
+  var next := "Reunion begins after Starlight." if mode == "story" else "Guardian calmed. Enjoy the starlight!"
+  return "%s\n%s · %ds left\n%s" % [next, tally, seconds_left, advice]
  var shield_text := "Shield closed: wait"
  var bolt_warning: bool = guardian_aim_event == "warning"
  var bolt_lane: int = guardian_aim.target_lane if bolt_warning else approaching_guardian_bolt_lane()

@@ -35,8 +35,8 @@ func run():
    check("Crossing %d%% · Center lane clear" % int(t / 5 * 100) in g.message.text and "Next: Shadow Comet · Hearts 3" in g.message.text,"pause names the active crossing, safe lane, destination and hearts")
    check("Path to Tide Pearl" not in g.message.text,"pause does not show the finished chapter objective")
    check(g.message.text.begins_with("PAUSED - Pearl saves at the exit.\n") and g.pieces.size()==3,"pause names the future save without claiming an early reward")
-   var expected_controls := "Waves: JUMP/Space. Arches: SLIDE/Down." if g.options.buttons else "Waves: swipe up or Space.\nArches: swipe down or Down key."
-   check(g.message.text.ends_with(expected_controls),"pause names the active inputs for both playable crossing hazards")
+   var expected_controls := "Left wave: JUMP or Space.\nRight arch: SLIDE or Down." if g.options.buttons else "Left wave: swipe up or Space.\nRight arch: swipe down or Down key."
+   check(g.message.text.ends_with(expected_controls),"pause links both playable crossing hazards to their authored sides and active inputs")
    g.input_action(-1)
    check(g.entities[0].position.z==z and g.unlock_time==t and g.elapsed==elapsed and g.lane==1,"paused exit freezes input time hazards")
    root.size=Vector2i(844,390);await process_frame

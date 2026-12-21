@@ -179,8 +179,12 @@ func run():
  assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
  g.return_menu()
  var preview := "Reach %dm to clear the Daily Ritual.\nThe route changes at local midnight." % g.DAILY_GOAL
- var replay_preview := "Cleared today. Replay the same %dm route.\nA new route starts at local midnight." % g.DAILY_GOAL
+ var replay_preview := "Replay keeps your 1-day streak.\nSame %dm route until local midnight." % g.DAILY_GOAL
  assert(g.action.text == "REPLAY DAILY" and replay_preview in g.message.text and preview not in g.message.text)
+ g.stats["daily_streak"] = 7
+ assert("Replay keeps your 7-day streak." in g.illustrated_menu_text())
+ g.stats.erase("daily_streak")
+ assert("Cleared today. Replay the same %dm route." % g.DAILY_GOAL in g.illustrated_menu_text())
  g.stats.erase("daily_last_date")
  var daily_index: int = g.mode_names.find("daily")
  g.mode_select.select(0)

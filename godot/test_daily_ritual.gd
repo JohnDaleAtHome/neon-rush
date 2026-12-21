@@ -201,5 +201,21 @@ func run():
   assert(g.action.text == "START DAILY" and example[2] in g.message.text)
   assert(g.message.text.ends_with("The route changes at local midnight."))
   assert(not g.running and g.stats.daily_streak == example[1])
- print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear and same-day replay")
+ # Restart/exit confirmation should preserve the one-day streak goal.
+ for destination in ["restart", "menu"]:
+  for sample in [[1, 1, "Clear today for a 2-day streak."], [1, 4, "Clear today to keep your 4-day streak."], [2, 1, ""], [1, 0, ""], [0, 1, "Today's clear and streak are kept."]]:
+   g.stats["daily_last_date"] = g.date_days_ago(sample[0])
+   g.stats["daily_streak"] = sample[1]
+   g.start_level()
+   g.elapsed = 5.0
+   g.distance = 45.0
+   g.toggle_pause()
+   var totals_before = g.totals.duplicate()
+   g.request_discard(destination)
+   assert("Your current attempt will end." in g.message.text)
+   if sample[2] == "": assert(not "streak" in g.message.text)
+   else: assert(g.message.text.ends_with(sample[2]))
+   assert(g.action.text == "KEEP RUN" and g.running and g.paused and g.elapsed == 5.0)
+   assert(g.stats.daily_streak == sample[1] and g.totals == totals_before)
+ print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, same-day replay and discard guidance")
  quit()

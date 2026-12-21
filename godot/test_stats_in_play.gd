@@ -347,7 +347,7 @@ func run():
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.start_level()
- assert(g.message.text == "Clear 300m to keep your 7-day streak.\nLow: swipe up/Space. Tall: side swipe/← →.")
+ assert(g.message.text == "300m makes it 8 days in a row.\nLow: swipe up/Space. Tall: side swipe/← →.")
  g.options.buttons = daily_open_buttons
  assert(g.stats.daily_last_date == g.date_days_ago(1) and g.stats.daily_streak == 7)
  g.guard = 0.0

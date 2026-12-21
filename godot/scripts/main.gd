@@ -1341,7 +1341,7 @@ func start_level(play_start_cue: bool = true):
    daily_open = "Cleared today. Replay the same %dm route." % DAILY_GOAL
   elif last_clear == date_days_ago(1):
    if streak == 1: daily_open = "Clear %dm for a 2-day streak." % DAILY_GOAL
-   elif streak >= 2: daily_open = "Clear %dm to keep your %d-day streak." % [DAILY_GOAL, streak]
+   elif streak >= 2: daily_open = "%dm makes it %d days in a row." % [DAILY_GOAL, streak + 1]
   message.text = daily_open + "\n" + NeonHudTheme.block_input_hint(options.buttons)
  elif mode != "story": message.text = NeonHudTheme.mode_hint(mode, options.buttons)
  banner_time = 7.0 if options.banners else 0.1

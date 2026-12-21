@@ -9,7 +9,7 @@ func run():
  assert("the low-heart warning stays red without pulsing" in help.SECTIONS[-2][1])
  assert("Yellow run stats text in Settings" in help.SECTIONS[-2][1])
  assert("If stats take up too much space, try Smaller run stats text. It keeps the same counters. Chase, Shadow Comet and Guardian fights already use the smaller size." in help.SECTIONS[-2][1])
- assert("turn off Show moons and sky stars in Settings. Collectible stars still appear in the Guardian bonus round." in help.SECTIONS[-2][1])
+ assert("For a simpler sky, turn off Show moons and sky stars. To keep moons but hide sky stars, leave it on and choose Fewer visual effects. Neither setting hides collectible stars in the Guardian bonus round." in help.SECTIONS[-2][1])
  assert("Try Colorblind-friendly hazard colors in Settings. JUMP, SLIDE and DODGE labels stay the same in either palette." in help.SECTIONS[-2][1])
  assert("Turn off Run-start hints in Settings to dismiss the opening tip faster. Mid-run notices still show." in help.SECTIONS[-2][1])
  assert("Press just before landing to jump again as you touch down." in help.SECTIONS[0][1])

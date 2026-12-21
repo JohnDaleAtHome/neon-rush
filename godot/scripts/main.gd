@@ -5459,6 +5459,11 @@ func open_settings():
    sky_note.text = "Fewer visual effects hides sky stars even with this on. Neither switch hides the collectible stars in the Guardian bonus round."
    sky_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(sky_note)
+  if key == "guides":
+   var guide_note = Label.new()
+   guide_note.text = "Off hides the two lines between lanes. The road edges and lane changes stay the same."
+   guide_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(guide_note)
   if key == "banners":
    var banner_note = Label.new()
    banner_note.text = "Off clears the opening tip sooner on your next run. Story lines and mid-run notices still show."

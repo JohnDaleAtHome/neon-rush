@@ -33,5 +33,21 @@ func run():
   assert(("lanterns lit for" in ribbon.text) == (art.size.x >= 500.0))
   for c in g.panel.get_children():
    if c.visible:assert(c.get_global_rect().end.y<=root.get_visible_rect().end.y+1)
+ var daily_index: int = g.mode_names.find("daily")
+ g.stats["daily"] = {"best": 123456789}
+ g.stats["daily_last_date"] = g.daily_date()
+ g.stats["daily_streak"] = 410
+ g.refresh_mode_bests()
+ g.mode_select.select(daily_index)
+ g.mode_select.item_selected.emit(daily_index)
+ for dims in [Vector2i(390,844),Vector2i(844,500),Vector2i(1280,800)]:
+  root.size = dims
+  await process_frame
+  g.adapt_layout()
+  await process_frame
+  assert("PB 123,456,789 · 410-day streak" in g.mode_select.get_item_text(daily_index))
+  assert(g.mode_select.clip_text and not g.mode_select.fit_to_longest_item)
+  for c in g.panel.get_children():
+   if c.visible: assert(c.get_global_rect().end.x <= root.get_visible_rect().end.x - 8.0)
  print("PASS menu-only opening image, six modes, pause/retry/encounter isolation, popup and layout")
  g.stop_audio();g.queue_free();await process_frame;quit()

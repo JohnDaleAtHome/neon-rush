@@ -6157,11 +6157,12 @@ func adapt_layout():
  # On a short screen the live HUD can sit under the centered pause summary.
  if running: hud.visible = not (compact and paused)
  layout_moons(size)
- # Long record labels may size the landscape menu, but must not push the
- # portrait buttons offscreen. The popup item text itself is unchanged.
+ # The illustrated menu sits near the right edge in landscape. Let the
+ # dropdown show full labels without widening its closed button column.
  var narrow: bool = size.x < 480.0
- mode_select.fit_to_longest_item = not narrow
- mode_select.clip_text = narrow
+ var fixed_menu_width: bool = narrow or (is_instance_valid(opening_card) and opening_card.visible and size.x > size.y)
+ mode_select.fit_to_longest_item = not fixed_menu_width
+ mode_select.clip_text = fixed_menu_width
  var panel_width: float = minf(374.0, size.x - 16.0) if narrow else 340.0
  panel.size.x = panel_width
  panel.position = Vector2((size.x-panel_width)/2,size.y-90 if pending_advance else 155 if compact else 365)

@@ -23,8 +23,8 @@ func run():
  for t in range(6):
   g._process(1.0/60);sweep(g)
  assert(g.eclipse_ring_event=="telegraph" and g.eclipse_rings.telegraphing)
- assert(g.message.text=="RING COVERS ALL LANES")
- assert(g.progress_label.text=="WAIT FOR THE RING, THEN JUMP")
+ assert(g.message.text=="NO SAFE LANE")
+ assert(g.progress_label.text=="WAIT, THEN JUMP/SPACE")
  g.options.buttons=false;g.update_hud()
  assert(g.progress_label.text=="WAIT, THEN SWIPE UP/SPACE")
  g.toggle_pause()

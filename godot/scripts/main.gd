@@ -3843,8 +3843,8 @@ func update_hud():
    message.text = aim_cue if in_aim_lane else "SHIELD CLOSED - WAIT"
    progress_label.text = guardian_bolt_jump_cue("CLOSED") if in_aim_lane else aim_cue
   elif eclipse_ring_event=="telegraph":
-   message.text="RING COVERS ALL LANES"
-   progress_label.text="WAIT FOR THE RING, THEN JUMP" if options.buttons else "WAIT, THEN SWIPE UP/SPACE"
+   message.text="NO SAFE LANE"
+   progress_label.text="WAIT, THEN JUMP/SPACE" if options.buttons else "WAIT, THEN SWIPE UP/SPACE"
   elif eclipse_ring_event=="incoming":
    message.text="ECLIPSE RING - ALL LANES"
    progress_label.text = "JUMP/SPACE AT THE SHADOW BAR" if options.buttons else "SWIPE UP/SPACE AT THE SHADOW BAR"

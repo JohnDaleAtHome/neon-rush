@@ -6645,3 +6645,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The mode picker shows the first streak goal alongside the Daily personal best if yesterday was the first clear. Today's completed state, longer active streaks and older records keep their existing labels.
 - Verdict: improved. Inspected [320px before](sprint-shots/c1379-320x568-before.png) / [after](sprint-shots/c1379-320x568-after.png) and [landscape before](sprint-shots/c1379-844x390-before.png) / [after](sprint-shots/c1379-844x390-after.png). With Story still selected, the Daily row now shows both the 2-day streak goal and PB 3,450 without clipping or moving any row vertically.
 - Regression: targeted 4/4 after editing. Fresh exact native 107/107 on incoming verified remote 263b9694 at 07:55:30 SGT; all 107 inventory entries match unique pass lines and exit-zero logs. Streak logic and saves are unchanged.
+
+### Cycle 1380 (Dec 21) - keep the route note on Daily replay restart (34ffcc7d)
+- What: The replay restart confirmation now says whether the route stays the same, alongside the warning that the current attempt ends and the assurance that today's clear and streak stay. The route and restart behavior are unchanged.
+- Verdict: improved. Inspected [320px before](sprint-shots/c1380-320x568-before.png) / [after](sprint-shots/c1380-320x568-after.png) and [landscape before](sprint-shots/c1380-844x390-before.png) / [after](sprint-shots/c1380-844x390-after.png). The new line fits without moving or covering either Keep Run or Discard & Restart.
+- Regression: targeted 4/4, including same-day replay and the earlier-route restart case, clear and streak retention, and discard behavior. Latest exact native 107/107 at 07:55:30 SGT on 263b9694.

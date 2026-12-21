@@ -142,7 +142,7 @@ func run():
  var chase_index: int = g.mode_names.find("chase")
  g.mode_select.select(chase_index)
  g.mode_select.item_selected.emit(chase_index)
- assert(g.action.text == "START CHASE" and "Outrun the Shadow.\nCatch treats to push it back." in g.message.text)
+ assert(g.action.text == "START CHASE" and "Outrun the Shadow. Treats push it back.\nGold goal: 250m and 10 treats." in g.message.text)
  g.mode_select.select(0)
  g.mode_select.item_selected.emit(0)
  assert(g.action.text == "RESUME JOURNEY" and g.message.text == menu_default)

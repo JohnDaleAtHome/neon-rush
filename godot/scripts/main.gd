@@ -5725,7 +5725,7 @@ func illustrated_menu_text() -> String:
    elif streak > 1: goal = "Reach %dm to keep your %d-day streak." % [DAILY_GOAL, streak]
   return "Mochi and the Moon Bridge\n\n%s\nThe route changes at local midnight." % goal
  if mode == "chase":
-  return "Mochi and the Moon Bridge\n\nOutrun the Shadow.\nCatch treats to push it back."
+  return "Mochi and the Moon Bridge\n\nOutrun the Shadow. Treats push it back.\nGold goal: 250m and 10 treats."
  if mode in ["easy", "normal", "hard"]:
   var pace: String = {"easy": "gentle", "normal": "standard", "hard": "fast"}[mode]
   return "Mochi and the Moon Bridge\n\nEndless score run · %s pace\nOne unshielded hit ends the run." % pace

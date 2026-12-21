@@ -1509,7 +1509,7 @@ func hurt(side := 0.0):
    if last_hit_kind == "ring":
     level_advice = "Eclipse ring: all lanes.\nJUMP or Space as it nears." if options.buttons else "Eclipse ring: all lanes.\nSwipe up or Space as it nears."
    elif last_hit_kind == "bolt":
-    level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP as it nears." if options.buttons else "Bolt lock-on: side swipe/← →.\nOr swipe up/Space as it nears."
+    level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP/Space as it nears." if options.buttons else "Bolt lock-on: side swipe/← →.\nOr swipe up/Space as it nears."
    var kept := checkpoint_pieces_text()
    var short_button_hint: bool = options.buttons and ((last_hit_kind == "low" and level in [0, 1, 2, 4]) or (last_hit_kind == "tall" and level in [0, 1, 4]) or (last_hit_kind == "beam" and level == 4))
    var sea_hazard_hint := level == 3 and last_hit_kind in ["low", "beam"]

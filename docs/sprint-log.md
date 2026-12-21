@@ -6675,3 +6675,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Mission phase 2 Pause says to dodge until the Guardian wakes, with the same countdown. At three seconds or less it still says the Guardian wakes after resuming. Timings, control hints, hearts and score are unchanged.
 - Verdict: improved. Inspected [portrait swipe before](sprint-shots/c1385-320x568-before.png) / [after](sprint-shots/c1385-320x568-after.png) with 7 seconds left and [landscape buttons before](sprint-shots/c1385-844x390-before.png) / [after](sprint-shots/c1385-844x390-after.png) with 4 seconds left. The action and countdown share the original row without wrapping or moving Resume.
 - Regression: targeted 3/3 (Pause guard, Systems, portrait framing), including the 4s/3s wording cutoff and a frozen clock while paused.
+
+### Cycle 1386 (Dec 21) - show both changes to the Shadow gap in Pause (040f2f07)
+- What: Unshielded Story and Chase players who pause close to the Shadow learn that hits pull it closer as well as that treats push it back. The shield-specific warning, danger threshold and gameplay are unchanged.
+- Verdict: improved. Inspected [Story portrait swipe before](sprint-shots/c1386-320x568-before.png) / [after](sprint-shots/c1386-320x568-after.png) at 4.2m and [Chase landscape buttons before](sprint-shots/c1386-844x390-before.png) / [after](sprint-shots/c1386-844x390-after.png) at 5.9m. The advice fits in the existing line without moving Resume.
+- Regression: targeted 3/3 (Pause guard, Shadow creep, portrait framing), including safe and danger cases, and the existing shield-specific warning.

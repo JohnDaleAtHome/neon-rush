@@ -217,5 +217,16 @@ func run():
    else: assert(g.message.text.ends_with(sample[2]))
    assert(g.action.text == "KEEP RUN" and g.running and g.paused and g.elapsed == 5.0)
    assert(g.stats.daily_streak == sample[1] and g.totals == totals_before)
- print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, same-day replay and discard guidance")
+ # A real clear after a miss acknowledges the restart, not an extension.
+ for sample in [[3, 4, 1, "Streak restarted! New route tomorrow."], [3, 0, 1, "Streak started! New route tomorrow."], [1, 4, 5, "5 day streak"]]:
+  g.stats["daily_last_date"] = g.date_days_ago(sample[0])
+  g.stats["daily_streak"] = sample[1]
+  g.start_level()
+  g.spawn_time = 999.0
+  g.distance = g.DAILY_GOAL - 0.05
+  g._process(0.025)
+  assert(not g.running and g.action.text == "REPLAY DAILY")
+  assert(g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == sample[2])
+  assert(sample[3] in g.message.text and ("Streak restarted!" in g.message.text) == (sample[0] == 3 and sample[1] > 0))
+ print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

@@ -2280,8 +2280,10 @@ func _process(dt):
  if mode == "daily" and running and distance >= DAILY_GOAL:
   var prev_daily = str(stats.get("daily_last_date", ""))
   var today := daily_date()
-  var extends_streak: bool = prev_daily == date_days_ago(1)
+  var yesterday := date_days_ago(1)
+  var extends_streak: bool = prev_daily == yesterday
   var replaying_today: bool = prev_daily == today
+  var restarting_streak: bool = not prev_daily.is_empty() and prev_daily < yesterday and int(stats.get("daily_streak", 0)) > 0
   if not replaying_today:
    stats["daily_streak"] = int(stats.get("daily_streak", 0)) + 1 if extends_streak else 1
   stats["daily_last_date"] = today
@@ -2291,7 +2293,7 @@ func _process(dt):
   if replaying_today and streak >= 2:
    daily_note = "Today's clear and %d-day streak kept." % streak
   elif not replaying_today and streak == 1:
-   daily_note = "Streak started! New route tomorrow."
+   daily_note = "Streak restarted! New route tomorrow." if restarting_streak else "Streak started! New route tomorrow."
   finish_run(daily_note, daily_title, "Daily ritual cleared - a new seeded run arrives tomorrow")
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).

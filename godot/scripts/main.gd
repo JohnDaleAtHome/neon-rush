@@ -3729,8 +3729,11 @@ func update_hud():
    else:
     best_line = "Goal: reach %dm" % DAILY_GOAL
     var streak := int(stats.get("daily_streak", 0))
-    if last_clear == date_days_ago(1):
+    var yesterday := date_days_ago(1)
+    if last_clear == yesterday:
      if streak >= 1: best_line = "%dm → %d-day streak" % [DAILY_GOAL, streak + 1]
+    elif streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
+     best_line = "%dm → New streak" % DAILY_GOAL
   # Keep Chase health alongside the score so the danger row is only about the shadow.
   var top_line := "%s  %s pts" % [display_mode(mode), format_result_number(int(score))]
   if mode == "chase":

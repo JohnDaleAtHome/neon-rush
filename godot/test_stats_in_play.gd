@@ -76,14 +76,20 @@ func run():
  assert(g.hud.text.contains("300m → 2-day streak") and g.stats.daily_streak == 1)
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.start_level()
- assert(not "2-day streak" in g.message.text and g.hud.text.contains("Goal: reach 300m"))
+ assert(not "2-day streak" in g.message.text and g.hud.text.contains("300m → New streak"))
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.update_hud()
  assert(g.hud.text.contains("300m → 8-day streak") and g.stats.daily_streak == 7)
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.update_hud()
- assert(g.hud.text.contains("Goal: reach 300m"), "the HUD does not promise to keep an expired streak")
+ assert(g.hud.text.contains("300m → New streak") and g.stats.daily_streak == 7, "the HUD names a new streak without changing the expired record")
+ g.stats.erase("daily_last_date")
+ g.update_hud()
+ assert("Goal: reach 300m" in g.hud.text and not "New streak" in g.hud.text)
+ g.stats["daily_last_date"] = "9999-12-31"
+ g.update_hud()
+ assert("Goal: reach 300m" in g.hud.text and not "New streak" in g.hud.text)
  g.stats.erase("daily_streak")
  g.stats["daily_last_date"] = g.daily_date()
  g.running = true

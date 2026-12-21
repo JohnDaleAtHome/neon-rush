@@ -3807,7 +3807,7 @@ func update_hud():
   if mission_phase == 1 and not paused and banner_time <= 0.0:
    message.text = "Arches: SLIDE/Down. Low: JUMP/Space." if options.buttons else "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."
  elif mode == "mission" and running and mission_phase == 2:
-  progress_label.text = live_starlight_cue() if finale else ("ALL LANES - WAIT, THEN JUMP" if options.buttons else "ALL LANES: WAIT → SWIPE UP/SPACE") if eclipse_ring_event=="telegraph" else ("ALL LANES: JUMP/SPACE AS IT NEARS" if options.buttons else "ALL LANES: SWIPE UP/SPACE NEAR RING") if eclipse_ring_event=="incoming" else guardian_shield_cue()
+  progress_label.text = live_starlight_cue() if finale else ("ALL LANES - WAIT, THEN JUMP" if options.buttons else "ALL LANES: WAIT → SWIPE UP/SPACE") if eclipse_ring_event=="telegraph" else ("ALL LANES: JUMP/SPACE AT SHADOW BAR" if options.buttons else "ALL LANES: SWIPE UP/SPACE AT SHADOW BAR") if eclipse_ring_event=="incoming" else guardian_shield_cue()
  elif running and mode == "daily":
   progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
   var daily_left := DAILY_GOAL - int(distance)

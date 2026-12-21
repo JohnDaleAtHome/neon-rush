@@ -197,10 +197,10 @@ func run():
   if not g.running: break
   if g.eclipse_ring_event == "incoming":
    saw_mission_launch = true
-   assert(g.progress_label.text == "ALL LANES: SWIPE UP/SPACE NEAR RING", "the Mission ring names both controls without losing coverage or timing")
+   assert(g.progress_label.text == "ALL LANES: SWIPE UP/SPACE AT SHADOW BAR", "the Mission ring names both controls without losing coverage or timing")
    g.options.buttons = true
    g.update_hud()
-   assert(g.progress_label.text == "ALL LANES: JUMP/SPACE AS IT NEARS", "button mode names the touch and keyboard inputs")
+   assert(g.progress_label.text == "ALL LANES: JUMP/SPACE AT SHADOW BAR", "button mode names the touch and keyboard inputs")
    g.options.buttons = false
    g.update_hud()
  assert(saw_mission_launch)

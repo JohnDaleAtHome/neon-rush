@@ -3831,7 +3831,13 @@ func update_hud():
    var shadow_caption := "SHADOW CLOSE: %.1fm · GOLD EARNED" if shadow_gap < 6.0 else "GOLD EARNED · SHADOW %.1fm BACK"
    progress_label.text = shadow_caption % display_shadow_gap()
  elif unlock:
-  progress_label.text = "CROSSING %d%% · PEARL SAVES AT EXIT" % mini(100, int(unlock_time / 5 * 100)) if playable_sea_exit() else "AUTO CROSSING · SAVES IN %ds" % crossing_seconds_left()
+  if playable_sea_exit():
+   var route := "PEARL SAVES AT EXIT"
+   if lane == 0: route = "RIGHT/→ TO CENTER" if options.buttons else "SWIPE RIGHT/→ TO CENTER"
+   elif lane == 2: route = "LEFT/← TO CENTER" if options.buttons else "SWIPE LEFT/← TO CENTER"
+   progress_label.text = "CROSSING %d%% · %s" % [mini(100, int(unlock_time / 5 * 100)), route]
+  else:
+   progress_label.text = "AUTO CROSSING · SAVES IN %ds" % crossing_seconds_left()
  else: progress_label.text = ""
  if ((mode=="story" and level==5) or finale) and running and not paused:
   if finale:

@@ -6690,3 +6690,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: After today's clear, the menu says that a replay keeps the recorded streak and still states the same route length and local midnight rollover. Records without a streak count keep the previous copy. No replay, save or date logic changes.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1388-320x568-before.png) / [after](sprint-shots/c1388-320x568-after.png) for the first clear and [landscape before](sprint-shots/c1388-844x390-before.png) / [after](sprint-shots/c1388-844x390-after.png) for a seven-day streak. Both lines fit and preserve the illustration and Replay Daily position.
 - Regression: targeted 4/4, including same-day replay, streak retention, missing count fallback, and the new-route menu.
+
+### Cycle 1389 (Dec 21) - show the keyboard slide input on a Mission arch retry (cd5c601d)
+- What: If a crossing arch ends Mission just after the Guardian wakes, the swipe-mode results now name the Down key as well as the down swipe. Guardian hits left and the button-mode cue are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1389-320x568-before.png) / [after](sprint-shots/c1389-320x568-after.png) and [landscape before](sprint-shots/c1389-844x390-before.png) / [after](sprint-shots/c1389-844x390-after.png). A live arch hits on the frame that crosses into phase 3. The new cue fits on the old line without shifting Retry Mission or the scores.
+- Regression: targeted 3/3 on this edit. Fresh exact native 107/107 at 09:27:43 SGT on incoming verified remote d7b33eb3, with all suite names and exit-zero logs checked.

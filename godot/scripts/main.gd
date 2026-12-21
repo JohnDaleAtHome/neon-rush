@@ -3967,6 +3967,8 @@ func update_hud():
  # A visible story strip pushes the message and progress labels down so nothing overlaps,
  # in compact layouts (where their base positions collide with the strip) and whenever the
  # strip wraps to two lines.
+ # Leave the Guardian chip and its inset HP bar above the combat feedback strip.
+ status_label.position.y = maxf(112.0, hud.position.y + hud.get_minimum_size().y + 2.0) if guardian_meter else 112.0
  var strip_font = status_label.get_theme_default_font()
  var strip_fs = status_label.get_theme_default_font_size()
  var strip_h = 0.0 if status_label.text == "" else strip_font.get_multiline_string_size(status_label.text, HORIZONTAL_ALIGNMENT_LEFT, status_label.size.x, strip_fs).y

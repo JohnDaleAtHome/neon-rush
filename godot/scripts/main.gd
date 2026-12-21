@@ -5496,6 +5496,11 @@ func open_settings():
   button.custom_minimum_size.y = 42
   button.toggled.connect(func(on): options[key] = on; save_options(); apply_options())
   list.add_child(button)
+  if key == "contrast":
+   var contrast_note = Label.new()
+   contrast_note.text = "Switches the on-screen counters from white to pale yellow. Hazard colors and menus stay the same."
+   contrast_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(contrast_note)
  var stats_note = Label.new()
  stats_note.text = "Smaller text keeps the same counters. Chase, Shadow Comet and Guardian fights already use smaller text."
  stats_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

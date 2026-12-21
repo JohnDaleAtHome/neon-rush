@@ -3806,7 +3806,7 @@ func update_hud():
    elif mission_cores == 5: progress_label.text = "LAST MOCHI OPENS FROST CROSSING"
   else:
    var left := mission_wake_seconds()
-   progress_label.text = ("GUARDIAN WAKES IN %ds" if left <= 3 else "FROST CROSSING · SURVIVE %ds") % left
+   progress_label.text = ("GUARDIAN WAKES IN %ds" if left <= 3 else "FROST CROSSING · GUARDIAN IN %ds") % left
   if mission_phase == 1 and not paused and banner_time <= 0.0:
    message.text = "Arches: SLIDE/Down. Low: JUMP/Space." if options.buttons else "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."
  elif mode == "mission" and running and mission_phase == 2:

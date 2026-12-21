@@ -153,9 +153,9 @@ func run():
  assert(g.pickup_feedback != "HALFWAY TO THE GUARDIAN", "the frost midpoint notice fires once")
  g.mission_time = 9.0
  g.update_hud()
- assert(g.progress_label.text == "FROST CROSSING · SURVIVE 9s" and is_equal_approx(g.chain_bar.size.x, 90.0))
+ assert(g.progress_label.text == "FROST CROSSING · GUARDIAN IN 9s" and is_equal_approx(g.chain_bar.size.x, 90.0))
  assert(g.chain_bar.position.y > g.progress_label.position.y and g.story_back.get_rect().encloses(g.chain_bar.get_rect()), "survival meter is under its caption")
- for checkpoint in [[14.9, "FROST CROSSING · SURVIVE 4s"], [15.0, "GUARDIAN WAKES IN 3s"], [16.2, "GUARDIAN WAKES IN 2s"], [17.9, "GUARDIAN WAKES IN 1s"]]:
+ for checkpoint in [[14.9, "FROST CROSSING · GUARDIAN IN 4s"], [15.0, "GUARDIAN WAKES IN 3s"], [16.2, "GUARDIAN WAKES IN 2s"], [17.9, "GUARDIAN WAKES IN 1s"]]:
   g.mission_time = checkpoint[0]
   g.update_hud()
   assert(g.mission_phase == 1 and g.progress_label.text == checkpoint[1], "the last three seconds name the next stage without starting it")

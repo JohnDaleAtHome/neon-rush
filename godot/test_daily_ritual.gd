@@ -91,7 +91,7 @@ func run():
  assert(g.stats.get("story", null) == null, "daily run leaves story progress untouched")
 
  assert("DAILY RITUAL CLEARED" in g.message.text and g.stats.get("daily_streak") == 1)
- assert("Streak started! New route tomorrow." in g.message.text)
+ assert("Day 1! Clear tomorrow to reach day 2." in g.message.text)
  assert("First Daily score!" in g.message.text and "New Daily best score!" not in g.message.text)
  # Another successful run today is a replay, not a second streak day.
  g.set_process(false)
@@ -101,7 +101,7 @@ func run():
  g._process(0.025)
  assert(not g.running and g.stats.get("daily_streak") == 1)
  assert("DAILY REPLAY COMPLETE" in g.message.text and "Today's clear already counted." in g.message.text)
- assert("Streak started!" not in g.message.text)
+ assert("Clear tomorrow to reach day 2." not in g.message.text)
  assert(g.action.text == "REPLAY DAILY")
  assert("New Daily best score!" not in g.message.text, "an ordinary replay does not announce a record")
  assert("Daily best: %s pts" % g.format_result_number(int(g.stats.daily.best)) in g.message.text, "a completed replay shows the best score to beat")
@@ -218,7 +218,7 @@ func run():
    assert(g.action.text == "KEEP RUN" and g.running and g.paused and g.elapsed == 5.0)
    assert(g.stats.daily_streak == sample[1] and g.totals == totals_before)
  # A real clear after a miss acknowledges the restart, not an extension.
- for sample in [[3, 4, 1, "Streak restarted! New route tomorrow."], [3, 0, 1, "Streak started! New route tomorrow."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
+ for sample in [[3, 4, 1, "Back to day 1! Clear tomorrow for day 2."], [3, 0, 1, "Day 1! Clear tomorrow to reach day 2."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
   g.stats["daily_last_date"] = g.date_days_ago(sample[0])
   g.stats["daily_streak"] = sample[1]
   g.start_level()
@@ -227,6 +227,6 @@ func run():
   g._process(0.025)
   assert(not g.running and g.action.text == "REPLAY DAILY")
   assert(g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == sample[2])
-  assert(sample[3] in g.message.text and ("Streak restarted!" in g.message.text) == (sample[0] == 3 and sample[1] > 0))
+  assert(sample[3] in g.message.text and ("Back to day 1!" in g.message.text) == (sample[0] == 3 and sample[1] > 0))
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

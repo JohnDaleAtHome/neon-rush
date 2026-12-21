@@ -187,9 +187,15 @@ func run():
  assert(g.message.text=="NO SAFE LANE" and g.progress_label.text=="STAY GROUNDED · THEN SWIPE UP/SPACE")
  g.options.buttons=true;g.update_hud()
  assert(g.message.text=="NO SAFE LANE" and g.progress_label.text=="STAY GROUNDED · THEN JUMP/SPACE")
- g.toggle_pause()
- assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then JUMP/Space."))
- g.toggle_pause()
+ for remaining_hearts in [g.hearts, 1]:
+  var original_hearts: int = g.hearts
+  g.hearts = remaining_hearts
+  g.toggle_pause()
+  var health := "Last heart" if remaining_hearts == 1 else "Hearts %d" % remaining_hearts
+  assert(" · %s · Time " % health in g.message.text)
+  assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then JUMP/Space."))
+  g.toggle_pause()
+  g.hearts = original_hearts
  g.options.buttons=false;g.update_hud()
  assert(g.status_label.text=="ECLIPSE RING CHARGING")
  # A ring that takes the last heart gets its own actionable Mission retry tip.

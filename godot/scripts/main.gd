@@ -842,7 +842,8 @@ func pause_guardian_summary() -> String:
     shield_text = "%s: move %s.\nThen tap FIRE or press F." % [opening, ["left", "to center", "right"][boss_lane]]
  elif boss_clock > 0.0:
   shield_text = guardian_closed_pause_text()
- return "Guardian %d / %d · Hearts %d · Time %s\n%s" % [boss_hp, guardian_max_hp(), hearts, format_hud_elapsed(int(elapsed)), shield_text]
+ var health := "Last heart" if hearts == 1 else "Hearts %d" % hearts
+ return "Guardian %d / %d · %s · Time %s\n%s" % [boss_hp, guardian_max_hp(), health, format_hud_elapsed(int(elapsed)), shield_text]
 
 func live_treat_count() -> String:
  return "%s %s" % [format_result_number(collected), "treat" if collected == 1 else "treats"]

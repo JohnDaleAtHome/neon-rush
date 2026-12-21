@@ -143,7 +143,7 @@ func run():
   g.mode_select.select(idx)
   g.mode_select.item_selected.emit(idx)
   assert(g.action.text == "START " + endless[1])
-  assert("Gold: 250m + 10 treats · %s pace\nEndless run. One unshielded hit ends it." % endless[2] in g.message.text)
+  assert("Gold: 250m + 10 treats in one run.\n%s pace. One unshielded hit ends it." % endless[2].capitalize() in g.message.text)
  var chase_index: int = g.mode_names.find("chase")
  g.mode_select.select(chase_index)
  g.mode_select.item_selected.emit(chase_index)

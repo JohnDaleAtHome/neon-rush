@@ -76,7 +76,7 @@ func run():
  for buttons_enabled in [true, false]:
   g.options.buttons = buttons_enabled
   g.toggle_pause()
-  var ring_pause_hint := "Ring: all lanes. JUMP/Space as it nears." if buttons_enabled else "Ring: all lanes.\nSwipe up or Space as it nears."
+  var ring_pause_hint := "Ring: all lanes. JUMP/Space at the shadow bar." if buttons_enabled else "Ring: all lanes.\nSwipe up/Space at the shadow bar."
   assert(g.message.text.ends_with(ring_pause_hint))
   g.toggle_pause()
  g.options.buttons = ring_buttons

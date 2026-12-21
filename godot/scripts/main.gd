@@ -803,7 +803,7 @@ func pause_guardian_summary() -> String:
  var bolt_warning: bool = guardian_aim_event == "warning"
  var bolt_lane: int = guardian_aim.target_lane if bolt_warning else approaching_guardian_bolt_lane()
  if eclipse_ring_event == "incoming":
-  shield_text = "Ring: all lanes. JUMP/Space as it nears." if options.buttons else "Ring: all lanes.\nSwipe up or Space as it nears."
+  shield_text = "Ring: all lanes. JUMP/Space at the shadow bar." if options.buttons else "Ring: all lanes.\nSwipe up/Space at the shadow bar."
  elif eclipse_ring_event == "telegraph":
   shield_text = "Ring charging (all lanes). Wait, then jump." if options.buttons else "Ring charging (all lanes).\nWait, then swipe up or Space."
  elif bolt_lane >= 0:

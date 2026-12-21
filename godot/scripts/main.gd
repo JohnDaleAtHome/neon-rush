@@ -111,7 +111,7 @@ var dist_goal_announced = false
 var campaign_run_recorded = false
 var storage_warning = ""
 var storage_notice_shown = false
-const STORAGE_CAUTION = "Some data could not be saved.\nProgress or settings may reset on exit.\nExport from This Browser Stats to keep a copy of your records, not journey progress."
+const STORAGE_CAUTION = "Some data could not be saved.\nProgress or settings may reset on exit.\nIn This Browser Stats, use EXPORT JSON for records or EXPORT CSV for recent runs. Neither restores your journey or settings."
 var jump_scored: Dictionary = {}
 var overlay_root: Control
 var progress_label: Label

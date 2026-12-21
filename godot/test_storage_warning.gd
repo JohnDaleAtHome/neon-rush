@@ -10,7 +10,8 @@ func run():
  var notice=g.popup_stack[0]
  assert(g.storage_warning.begins_with("Some data could not be saved."))
  assert(g.storage_warning.contains("This Browser Stats"))
- assert(g.storage_warning.contains("not journey progress"))
+ assert(g.storage_warning.contains("EXPORT JSON for records or EXPORT CSV for recent runs"))
+ assert(g.storage_warning.contains("Neither restores your journey or settings."))
  var action: Button = notice.get_child(0).get_child(0).get_child(3)
  assert(action.text == "OPEN THIS BROWSER STATS" and action.custom_minimum_size.y >= 44)
  var state = [g.running, g.paused, g.elapsed, g.level]
@@ -19,6 +20,12 @@ func run():
  assert(g.popup_stack.size() == 2 and g.popup_stack[0] == notice)
  var stats_list = g.popup_stack.back().get_child(0).get_child(0)
  assert(stats_list.get_child(0).text == "THIS BROWSER STATS")
+ var export_labels: Array[String] = []
+ for row in stats_list.get_children():
+  if row is HBoxContainer:
+   for button in row.get_children():
+    if button is Button and button.text.begins_with("EXPORT "): export_labels.append(button.text)
+ assert(export_labels == ["EXPORT JSON", "EXPORT CSV"], "Save warning must match the buttons it sends the player to")
  assert(stats_list.get_child(1).has_focus() and [g.running, g.paused, g.elapsed, g.level] == state)
  stats_list.get_child(1).pressed.emit();await process_frame;await process_frame
  assert(g.popup_stack == [notice] and action.has_focus())

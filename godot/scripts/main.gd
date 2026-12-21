@@ -4496,9 +4496,13 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     beat_title = "DAILY NOT CLEARED"
     result_note = "%dm short of the ritual goal" % remaining if remaining > 0 else "Ritual not cleared"
     var active_streak := int(stats.get("daily_streak", 0))
-    if remaining > 0 and str(stats.get("daily_last_date", "")) == date_days_ago(1):
+    var last_clear := str(stats.get("daily_last_date", ""))
+    var yesterday := date_days_ago(1)
+    if remaining > 0 and last_clear == yesterday:
      if active_streak == 1: result_note = "%dm short · 2-day streak still possible" % remaining
      elif active_streak >= 2: result_note = "%dm short · %d-day streak still possible" % [remaining, active_streak + 1]
+    elif remaining > 0 and active_streak > 0 and not last_clear.is_empty() and last_clear < yesterday and rng.seed == daily_seed():
+     result_note = "%dm short of restarting your streak" % remaining
     if is_new_best: result_note += "\nNew Daily best score!"
    result_note += "\nSame route until local midnight." if rng.seed == daily_seed() else "\nNext run uses today's new route."
  var duration := format_hud_elapsed(int(elapsed))

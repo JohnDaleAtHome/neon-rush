@@ -347,7 +347,7 @@ func run():
  assert("at local midnight" in g.message.text, "fresh Daily explains when the route changes")
  g.distance = 280.2
  g.finish_run("OUT OF HEARTS")
- assert(g.message.text.contains("20m short of the ritual goal"), "Daily result shows the remaining distance")
+ assert(g.message.text.contains("20m short of restarting your streak"), "a returning player sees how close they came to restarting their streak")
  assert(g.message.text.begins_with("DAILY NOT CLEARED"), "a first Daily crash cannot read as a clear")
  assert(g.action.text == "RETRY DAILY", "an unfinished ritual offers retry")
  assert("Same route until local midnight." in g.message.text)
@@ -376,6 +376,7 @@ func run():
   g.hurt()
   assert(g.action.text == "RETRY DAILY" and g.stats.daily_streak == 1 and g.stats.daily_last_date == g.date_days_ago(days_ago))
   assert(("18m short · 2-day streak still possible" in g.message.text) == (days_ago == 1))
+  assert(("18m short of restarting your streak" in g.message.text) == (days_ago == 2))
  g.stats.erase("daily_last_date")
  g.stats.erase("daily_streak")
  g.start_level()
@@ -388,12 +389,15 @@ func run():
  assert(g.message.text.begins_with("DAILY NOT CLEARED") and g.action.text == "RETRY DAILY")
  assert(("Tall block: use LEFT/RIGHT, don't jump." if daily_open_buttons else "Tall: side swipe or Left/Right. No jump.") in g.message.text, "Daily explains how to dodge an unjumpable block")
  # Simulate a midnight crossing in an unfinished run: a retry uses the new seed.
+ g.stats["daily_last_date"] = g.date_days_ago(2)
+ g.stats["daily_streak"] = 4
  g.start_level()
  g.rng.seed = g.daily_seed() + 1
  g.distance = 282.0
  g.finish_run("Low block: jump as it gets close.")
  assert(not "Same route until local midnight." in g.message.text and g.action.text == "RETRY DAILY")
  assert("Next run uses today's new route." in g.message.text)
+ assert("18m short of the ritual goal" in g.message.text and not "restarting your streak" in g.message.text)
  var old_route_seed: int = g.rng.seed
  g.on_action()
  assert(g.running and g.rng.seed == g.daily_seed() and g.rng.seed != old_route_seed)

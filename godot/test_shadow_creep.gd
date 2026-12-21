@@ -60,7 +60,7 @@ func run():
  assert(g.progress_label.text=="GOLD EARNED" and g.status_label.text=="MAGNET 1.5s")
  assert(g.chain_bar.position.y<g.progress_label.position.y)
  g.shadow_gap=5.7;g.elapsed=69.9;g.toggle_pause()
- assert(g.message.text.ends_with("Time 1m 09s · Gold goal met!\nMagnet 1.5s\nCollect treats to push it back."))
+ assert(g.message.text.ends_with("Time 1m 09s · Gold goal met!\nMagnet 1.5s\nTreats push it back. Hits pull it closer."))
  assert("Shadow 5.7m (too close!)" in g.message.text)
  g._process(1.0)
  assert(g.magnet_time==1.5 and g.elapsed==69.9 and is_equal_approx(g.shadow_gap,5.7))
@@ -84,13 +84,13 @@ func run():
  g.toggle_pause()
  g.magnet_time=0.0;g.chain=2;g.chain_time=2.25
  g.toggle_pause()
- assert(g.message.text.ends_with("1 treat to magnet (%.1fs)\nCollect treats to push it back." % g.chain_time))
+ assert(g.message.text.ends_with("1 treat to magnet (%.1fs)\nTreats push it back. Hits pull it closer." % g.chain_time))
  g._process(1.0)
  assert(g.chain==2 and g.chain_time==2.25 and is_equal_approx(g.shadow_gap,5.7))
  g.toggle_pause()
  g.chain=0;g.chain_time=0.0
  g.toggle_pause()
- assert(not "1 treat to magnet" in g.message.text and g.message.text.ends_with("Collect treats to push it back."))
+ assert(not "1 treat to magnet" in g.message.text and g.message.text.ends_with("Treats push it back. Hits pull it closer."))
  g.toggle_pause()
  g.shield = true
  g.pickup_feedback_time = 0.0

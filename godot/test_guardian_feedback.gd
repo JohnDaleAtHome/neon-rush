@@ -85,7 +85,7 @@ func run():
  g.toggle_pause()
  g.lane = (g.boss_lane + 1) % 3
  g.toggle_pause()
- assert(g.message.text.ends_with("Final hit: move %s, then fire" % ["left", "to center", "right"][g.boss_lane]))
+ assert(g.message.text.ends_with("Final hit: move %s.\nThen tap FIRE or press F." % ["left", "to center", "right"][g.boss_lane]))
  g.toggle_pause()
  g.lane = g.boss_lane
  g.player.position.x = g.LANES[g.lane]

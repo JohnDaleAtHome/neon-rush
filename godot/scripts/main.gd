@@ -3567,6 +3567,9 @@ func guardian_bolt_approaching() -> bool:
 func guardian_ready_cue(opening: String) -> String:
  return "%s · FIRE NOW (F)" % opening
 
+func guardian_lineup_fire_cue(opening: String) -> String:
+ return "%s · MOVE %s, FIRE (F)" % [opening, ["LEFT", "TO CENTER", "RIGHT"][boss_lane]]
+
 func guardian_shield_cue() -> String:
  if not last_open:
   if guardian_combat() and boss_clock > 0.0:
@@ -3577,7 +3580,7 @@ func guardian_shield_cue() -> String:
  if guardian_combat() and boss_clock > 0.0:
   var opening := "FINAL HIT" if boss_hp == 1 else "SHIELD OPEN"
   if lane == boss_lane: return guardian_ready_cue(opening)
-  return "%s - MOVE %s, FIRE" % [opening, ["LEFT", "TO CENTER", "RIGHT"][boss_lane]]
+  return guardian_lineup_fire_cue(opening)
  if boss_hp == 1: return "FINAL HIT - ALIGN AND FIRE"
  return "SHIELD OPEN - ALIGN AND FIRE"
 
@@ -3897,7 +3900,7 @@ func update_hud():
    elif last_open and boss_hits < 2:
     if lane != boss_lane:
      var opening := "FINAL HIT" if boss_hp == 1 else "SHIELD OPEN"
-     progress_label.text = "%s - MOVE %s, FIRE" % [opening, ["LEFT", "TO CENTER", "RIGHT"][boss_lane]]
+     progress_label.text = guardian_lineup_fire_cue(opening)
     elif boss_hp == 1:
      progress_label.text = guardian_ready_cue("FINAL HIT")
  var chain_left: int = 3 - chain

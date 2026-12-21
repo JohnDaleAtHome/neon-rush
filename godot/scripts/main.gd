@@ -2294,6 +2294,8 @@ func _process(dt):
    daily_note = "Today's clear and %d-day streak kept." % streak
   elif not replaying_today and streak == 1:
    daily_note = "Streak restarted! New route tomorrow." if restarting_streak else "Streak started! New route tomorrow."
+  elif not replaying_today and streak >= 2:
+   daily_note = "%d days in a row! New route at local midnight." % streak
   finish_run(daily_note, daily_title, "Daily ritual cleared - a new seeded run arrives tomorrow")
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).
@@ -4473,10 +4475,6 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     result_note = "%s: %s pts" % [best_label, format_result_number(int(record.best))]
     if score_shortfall > 0 and score_shortfall * 10 <= run_best_at_start:
      result_note = "Daily best %s · %s %s shy" % [format_result_number(int(record.best)), format_result_number(score_shortfall), "pt" if score_shortfall == 1 else "pts"]
-   # W26 cycle 164: the clear beat never named the streak it just grew -
-   # the picker is the only place streaks show. Two or more days earns a line.
-   var streak := int(stats.get("daily_streak", 0))
-   if streak >= 2 and title_override != "DAILY REPLAY COMPLETE": result_note += " - %d day streak" % streak
   else:
    # W26 cycle 161: crashing on a same-day replay read "Nm short of the
    # ritual goal" though the goal is already cleared - name the replay.

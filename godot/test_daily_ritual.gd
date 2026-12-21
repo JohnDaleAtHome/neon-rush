@@ -131,7 +131,7 @@ func run():
  g._process(0.0125)
  assert(not g.running and g.stats.daily_streak == 5 and g.stats.daily.best == prior_best)
  assert("Today's clear and 5-day streak kept." in g.message.text)
- assert("Daily best 3,450 · 18 pts shy" in g.message.text and not "18 pts shy - 5 day streak" in g.message.text)
+ assert("Daily best 3,450 · 18 pts shy" in g.message.text and not "5 days in a row!" in g.message.text)
  g.stats["daily_streak"] = 1
  g.start_level()
  g.spawn_time = 999.0
@@ -218,7 +218,7 @@ func run():
    assert(g.action.text == "KEEP RUN" and g.running and g.paused and g.elapsed == 5.0)
    assert(g.stats.daily_streak == sample[1] and g.totals == totals_before)
  # A real clear after a miss acknowledges the restart, not an extension.
- for sample in [[3, 4, 1, "Streak restarted! New route tomorrow."], [3, 0, 1, "Streak started! New route tomorrow."], [1, 4, 5, "5 day streak"]]:
+ for sample in [[3, 4, 1, "Streak restarted! New route tomorrow."], [3, 0, 1, "Streak started! New route tomorrow."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
   g.stats["daily_last_date"] = g.date_days_ago(sample[0])
   g.stats["daily_streak"] = sample[1]
   g.start_level()

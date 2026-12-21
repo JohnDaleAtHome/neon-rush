@@ -1336,15 +1336,18 @@ func start_level(play_start_cue: bool = true):
   # A replay uses the same seed and still ends at the ritual goal.
   var last_clear := str(stats.get("daily_last_date", ""))
   var streak := int(stats.get("daily_streak", 0))
+  var yesterday := date_days_ago(1)
   var daily_open := "New route at local midnight. Goal: %dm." % DAILY_GOAL
   if last_clear == daily_date():
    if run_best_at_start > 0:
     daily_open = "Beat %s pts on the same %dm route." % [format_result_number(run_best_at_start), DAILY_GOAL]
    else:
     daily_open = "Cleared today. Replay the same %dm route." % DAILY_GOAL
-  elif last_clear == date_days_ago(1):
+  elif last_clear == yesterday:
    if streak == 1: daily_open = "Clear %dm for a 2-day streak." % DAILY_GOAL
    elif streak >= 2: daily_open = "%dm makes it %d days in a row." % [DAILY_GOAL, streak + 1]
+  elif streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
+   daily_open = "Clear %dm to start a new streak." % DAILY_GOAL
   message.text = daily_open + "\n" + NeonHudTheme.block_input_hint(options.buttons)
  elif mode != "story": message.text = NeonHudTheme.mode_hint(mode, options.buttons)
  banner_time = 7.0 if options.banners else 0.1

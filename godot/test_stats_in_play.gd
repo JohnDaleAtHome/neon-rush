@@ -343,8 +343,7 @@ func run():
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.stats["daily_streak"] = 7
  g.start_level()
- assert(g.message.text.contains("Goal: 300m.\nLow: swipe up/Space. Tall: side swipe/← →."), "fresh Daily names the goal and the dodge gesture")
- assert("at local midnight" in g.message.text, "fresh Daily explains when the route changes")
+ assert(g.message.text == "Clear 300m to start a new streak.\nLow: swipe up/Space. Tall: side swipe/← →.", "the expired-streak opening names the restart goal and controls")
  g.distance = 280.2
  g.finish_run("OUT OF HEARTS")
  assert(g.message.text.contains("20m short of restarting your streak"), "a returning player sees how close they came to restarting their streak")
@@ -380,6 +379,7 @@ func run():
  g.stats.erase("daily_last_date")
  g.stats.erase("daily_streak")
  g.start_level()
+ assert("New route at local midnight. Goal: 300m." in g.message.text, "first-time Daily still explains when the route changes")
  g.guard = 0.0
  g.distance = 280.2
  g.score = g.run_best_at_start + 150

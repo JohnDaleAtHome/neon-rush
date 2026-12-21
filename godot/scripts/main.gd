@@ -1019,7 +1019,7 @@ func on_fresh_pressed():
   fresh_button.text = "ERASE STORY SAVE & RESTART?"
   if is_instance_valid(opening_card) and opening_card.visible and level < LEVEL_NAMES.size():
    var piece_label := "piece" if pieces.size() == 1 else "pieces"
-   message.text = "Mochi and the Moon Bridge\n\nErase Story save at %s?\n%d saved bridge %s will be lost." % [LEVEL_NAMES[level], pieces.size(), piece_label]
+   message.text = "Mochi and the Moon Bridge\n\nErase Story save at %s?\n%d saved bridge %s will be lost.\nSwitch modes to cancel." % [LEVEL_NAMES[level], pieces.size(), piece_label]
    adapt_layout()
   return
  mode = "story"

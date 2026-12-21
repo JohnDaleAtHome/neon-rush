@@ -160,7 +160,7 @@ func run():
  g.fresh_button.pressed.emit()
  assert(g.mode == "chase" and g.action.text == "START CHASE")
  assert(g.fresh_button.text == "ERASE STORY SAVE & RESTART?" and g.level == 2 and g.pieces.size() == 2)
- assert("Erase Story save at Cinnamon Grove?\n2 saved bridge pieces will be lost." in g.message.text)
+ assert("Erase Story save at Cinnamon Grove?\n2 saved bridge pieces will be lost.\nSwitch modes to cancel." in g.message.text)
  g.load_checkpoint()
  assert(g.level == 2 and g.pieces.size() == 2)
  var daily_index: int = g.mode_names.find("daily")

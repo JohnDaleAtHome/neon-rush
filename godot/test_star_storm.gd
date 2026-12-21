@@ -58,7 +58,7 @@ func run():
  assert(g.finale and g.running and g.boss != null)
  assert(not g.boss.get_node("EclipseRing").visible and g.boss.get_node("EclipseMask").visible)
  assert(g.guardian_aim_event=="none" and g.eclipse_ring_event=="none")
- assert(g.message.text=="THE SKY CLEARS" and g.progress_label.text=="LEFT/RIGHT UNDER STARS · SAFE TO MISS")
+ assert(g.message.text=="THE SKY CLEARS · 5s LEFT" and g.progress_label.text=="LEFT/RIGHT UNDER STARS · SAFE TO MISS")
  assert(g.entities.is_empty())
  assert("0 stars caught · 5s left" in g.pause_guardian_summary())
  # Stars spawn during the storm with a steady position cue in reduced motion.
@@ -154,7 +154,7 @@ func run():
  land_hits(g,2)
  assert(g.finale and g.running)
  assert(g.progress_label.text == "SWIPE/← → UNDER STARS · SAFE TO MISS")
- assert(g.message.text == "THE SKY CLEARS")
+ assert(g.message.text == "THE SKY CLEARS · 5s LEFT")
  assert(g.hud.text.begins_with("MISSION 3/3 · STARLIGHT\n"))
  assert("Bonus only" in g.hud.text and not "heart" in g.hud.text.to_lower())
  g.toggle_pause()
@@ -169,10 +169,10 @@ func run():
   if g.finale:
    var seconds_left := maxi(1, ceili(g.star_storm.DURATION - g.star_storm.age))
    live_countdown[seconds_left] = true
-   assert(g.message.text == ("STARLIGHT · %ds LEFT" % seconds_left if seconds_left <= 3 else "THE SKY CLEARS"))
+   assert(g.message.text == (("STARLIGHT · %ds LEFT" if seconds_left <= 3 else "THE SKY CLEARS · %ds LEFT") % seconds_left))
    assert(g.progress_label.text == "SWIPE/← → UNDER STARS · SAFE TO MISS")
  assert(not g.finale and not g.running)
- assert(live_countdown.has(3) and live_countdown.has(2) and live_countdown.has(1))
+ assert(live_countdown.keys() == [5, 4, 3, 2, 1], "countdown starts when the sky clears, without skipping any displayed second")
  assert(g.finale_stars == 0 and "Guardian calmed. Bonus stars are optional." in g.message.text)
  assert(g.action.text=="REPLAY MISSION")
  var missions_recorded: int = g.history.size()

@@ -3859,7 +3859,7 @@ func update_hud():
  if ((mode=="story" and level==5) or finale) and running and not paused:
   if finale:
    var starlight_left := starlight_seconds_left()
-   message.text = "STARLIGHT · %ds LEFT" % starlight_left if starlight_left <= 3 else "THE SKY CLEARS"
+   message.text = ("STARLIGHT · %ds LEFT" if starlight_left <= 3 else "THE SKY CLEARS · %ds LEFT") % starlight_left
    progress_label.text=live_starlight_cue()
   elif guardian_aim_event=="warning":
    var in_aim_lane: bool = lane == guardian_aim.target_lane

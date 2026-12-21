@@ -205,7 +205,7 @@ func run():
  assert("\nMagnet 2.4s\n" in g.message.text)
  g._process(0.5)
  assert(is_equal_approx(g.magnet_time,2.4))
- assert("Daily replay: 1m to finish · Shield ready" in g.message.text)
+ assert("Daily replay: 1m to finish · Shield blocks 1 hit" in g.message.text)
  assert("\nToday's clear is kept.\n" in g.message.text)
  assert(g.message.text.ends_with("Daily best matched · 1 pt to beat it"))
  assert_pause_back(g)

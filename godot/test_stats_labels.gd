@@ -29,6 +29,7 @@ func run():
   assert(("Current streak: 4 days" if age <= 1 else "Streak at last clear: 4 days") in daily_record)
   assert(daily_record.contains("Last clear: ") and g.stats["daily_streak"] == 4)
   assert(daily_record.contains("to keep your streak") == (age == 1))
+  assert(daily_record.contains("to start a new streak") == (age == 3))
  g.stats["daily_streak"] = 1
  for age in [0, 1]:
   g.stats["daily_last_date"] = g.date_days_ago(age)
@@ -36,7 +37,11 @@ func run():
   assert(single_day.contains("Current streak: 1 day"))
   assert(single_day.contains("to keep your streak") == (age == 1))
  g.stats["daily_last_date"] = g.date_days_ago(3)
- assert(not g.mode_records_text("daily", {}).contains("streak") and not g.mode_records_text("daily", {}).contains("Streak"))
+ var expired_day: String = g.mode_records_text("daily", {})
+ assert(expired_day.contains("Streak at last clear: 1 day") and expired_day.contains("to start a new streak"))
+ assert(not expired_day.contains("Current streak") and g.stats["daily_streak"] == 1)
+ g.stats["daily_streak"] = 0
+ assert(not g.mode_records_text("daily", {}).to_lower().contains("streak"))
  assert(record == snapshot)
  g.stats.story = record
  g.totals = {"runs":1234,"distance":98765,"treats":12345,"seconds":100}

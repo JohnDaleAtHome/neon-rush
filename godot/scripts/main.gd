@@ -5870,16 +5870,18 @@ func illustrated_menu_text() -> String:
   return "Mochi and the Moon Bridge\n\nGather 6 mochi. Survive the Frost Crossing.\nThen face the Guardian."
  if mode == "daily":
   var last_clear := str(stats.get("daily_last_date", ""))
+  var streak := int(stats.get("daily_streak", 0))
   if last_clear == daily_date():
-   var streak := int(stats.get("daily_streak", 0))
    if streak > 0:
     return "Mochi and the Moon Bridge\n\nReplay keeps your %d-day streak.\nSame %dm route until local midnight." % [streak, DAILY_GOAL]
    return "Mochi and the Moon Bridge\n\nCleared today. Replay the same %dm route.\nA new route starts at local midnight." % DAILY_GOAL
   var goal := "Reach %dm to clear the Daily Ritual." % DAILY_GOAL
-  if last_clear == date_days_ago(1):
-   var streak := int(stats.get("daily_streak", 0))
+  var yesterday := date_days_ago(1)
+  if last_clear == yesterday:
    if streak == 1: goal = "Reach %dm for a 2-day streak." % DAILY_GOAL
    elif streak > 1: goal = "Reach %dm to keep your %d-day streak." % [DAILY_GOAL, streak]
+  elif streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
+   goal = "Reach %dm to start a new streak." % DAILY_GOAL
   return "Mochi and the Moon Bridge\n\n%s\nThe route changes at local midnight." % goal
  if mode == "chase":
   return "Mochi and the Moon Bridge\n\nOutrun the Shadow. Treats push it back.\nGold goal: 250m and 10 treats."

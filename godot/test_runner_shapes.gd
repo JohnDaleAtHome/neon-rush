@@ -5,12 +5,38 @@ func run():
  root.add_child(g)
  await process_frame
  g.set_process(false)
+ g.gold_unlocked = true
+ g.options.gold = false
+ g.options.color = "mint"
+ g.options.shape = "rabbit"
  g.open_settings()
  var list = g.overlay_root.get_child(-1).get_child(0).get_child(0)
  var picker: OptionButton
  for child in list.get_children():
   if child is OptionButton and child.get_item_text(0) == "Runner: Moon Rabbit": picker = child
  assert(picker != null)
+ var gold: CheckButton
+ var tint: OptionButton
+ for child in list.get_children():
+  if child is CheckButton and child.text == "Gold accents": gold = child
+  if child is OptionButton and child.get_item_text(0) == "Runner tint: pink": tint = child
+ assert(gold != null and tint != null)
+ var note: Label = list.get_node("GoldTintNote")
+ assert(not note.visible)
+ gold.button_pressed = true
+ assert(not note.visible)
+ picker.item_selected.emit(1)
+ assert(note.visible and "Gold accents hides this tint" in note.text)
+ tint.item_selected.emit(2)
+ assert(note.visible and g.options.color == "violet")
+ assert(g.runner_variant.material_override.albedo_color.is_equal_approx(Color("ffdc78")))
+ picker.item_selected.emit(2)
+ assert(note.visible)
+ gold.button_pressed = false
+ assert(not note.visible and g.runner_variant.material_override.albedo_color.is_equal_approx(Color("ba9cdd")))
+ gold.button_pressed = true
+ picker.item_selected.emit(0)
+ assert(not note.visible and g.options.gold and g.options.color == "violet")
  picker.item_selected.emit(1)
  assert(g.options.shape == "sphere" and g.runner_variant.visible)
  picker.item_selected.emit(2)

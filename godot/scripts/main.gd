@@ -5579,10 +5579,23 @@ func open_settings():
  colors.selected = ["pink","mint","violet"].find(options.color)
  colors.item_selected.connect(func(i): options.color = ["pink","mint","violet"][i]; save_options(); apply_options())
  list.add_child(colors)
+ var tint_note = Label.new()
+ tint_note.name = "GoldTintNote"
+ tint_note.text = "Gold accents hides this tint. Turn it off to see your selected color."
+ tint_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ var refresh_tint_note := func():
+  tint_note.visible = gold_unlocked and options.gold and options.shape in ["sphere", "diamond"]
+ refresh_tint_note.call()
+ list.add_child(tint_note)
  var shape_choice = OptionButton.new()
  for label in ["Runner: Moon Rabbit","Runner: Sphere","Runner: Diamond"]: shape_choice.add_item(label)
  shape_choice.selected = ["rabbit","sphere","diamond"].find(options.shape)
- shape_choice.item_selected.connect(func(i): options.shape = ["rabbit","sphere","diamond"][i]; save_options(); apply_options())
+ shape_choice.item_selected.connect(func(i):
+  options.shape = ["rabbit","sphere","diamond"][i]
+  save_options()
+  apply_options()
+  refresh_tint_note.call()
+ )
  list.add_child(shape_choice)
  var shape_note = Label.new()
  shape_note.text = "Runner shape changes the look, not how you move or take hits."
@@ -5592,7 +5605,12 @@ func open_settings():
  gold.text = "Gold accents" if gold_unlocked else "Gold accents (locked)"
  gold.disabled = not gold_unlocked
  gold.button_pressed = options.gold and gold_unlocked
- gold.toggled.connect(func(on): options.gold = on; save_options(); apply_options())
+ gold.toggled.connect(func(on):
+  options.gold = on
+  save_options()
+  apply_options()
+  refresh_tint_note.call()
+ )
  list.add_child(gold)
  if not gold_unlocked:
   var gold_hint = Label.new()
@@ -5601,7 +5619,7 @@ func open_settings():
   list.add_child(gold_hint)
  else:
   var gold_note = Label.new()
-  gold_note.text = "Gold changes the rabbit's eyes only. On Sphere and Diamond it replaces the runner tint. Turn it off to show your tint again."
+  gold_note.text = "Gold changes only the rabbit's eyes. On Sphere and Diamond it colors the whole runner."
   gold_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
   list.add_child(gold_note)
  var footer = Button.new()

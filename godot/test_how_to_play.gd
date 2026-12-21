@@ -100,7 +100,7 @@ func run():
   for key in [KEY_P,KEY_M,KEY_LEFT,KEY_SPACE]:
    var e=InputEventKey.new();e.keycode=key;e.pressed=true;g._unhandled_key_input(e)
   assert([g.level,g.pieces,g.options,g.stats,g.elapsed,g.running,g.paused]==state)
-  assert(list.get_child(-1).text=="DONE - CLOSE HELP");list.get_child(-1).pressed.emit();await process_frame;await process_frame
+  assert(list.get_child(-1).text=="BACK TO SETTINGS");list.get_child(-1).pressed.emit();await process_frame;await process_frame
   assert(g.popup_stack.size()==1 and button.has_focus())
   assert(g.get_viewport().size_changed.get_connections().size()==connections-1)
   for i in range(3):

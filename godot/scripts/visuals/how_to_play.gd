@@ -28,7 +28,7 @@ static func open(game):
   body.add_theme_font_size_override("font_size",15)
   list.add_child(body)
  var close = Button.new()
- close.text = "DONE - CLOSE HELP"
+ close.text = "BACK TO SETTINGS"
  close.custom_minimum_size.y = 44
  close.pressed.connect(func(): panel.queue_free())
  list.add_child(close)

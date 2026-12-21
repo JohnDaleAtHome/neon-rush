@@ -46,7 +46,7 @@ func run():
  assert("In Chill, Classic, Rush and Chase, passing close to a tall block while grounded can earn +15 NEAR MISS." in help.SECTIONS[5][1])
  assert("Show lane dividers in Settings" in help.SECTIONS[5][1])
  assert("Look for JUMP, SLIDE or DODGE on approaching obstacles." in help.SECTIONS[5][1])
- assert("The x-count is a streak, not a score multiplier." in help.SECTIONS[5][1])
+ assert("Get another less than 4 seconds later and the streak rises (x2, x3, and so on). Each block is still worth 15 points." in help.SECTIONS[5][1])
  assert("Gold checkered tape marks your best distance in Chill, Classic, Rush and Daily. It is safe to cross. Crossing it shows BEST DISTANCE! In Daily, 300m is still the clear goal." in help.SECTIONS[5][1])
  assert("If you survive a hit in Story, Chase or Mission, the notice names the hazard and shows how many hearts are left." in help.SECTIONS[5][1])
  assert("With sound on, you hear a short crack too. Wait for the drop, then jump" in help.SECTIONS[5][1])

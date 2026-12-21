@@ -29,6 +29,9 @@ func run():
  g._process(0.08)
  assert(g.near_miss_streak == 2 and g.pickup_feedback == "+15 NEAR MISS x2")
  assert(g.risk_bonus == 30)
+ var help = load("res://scripts/visuals/how_to_play.gd").SECTIONS[5][1]
+ assert(g.status_label.text.get_slice(" x", 0) in help)
+ assert(g.status_label.text.get_slice(" ", 3) in help)
  g.risk_bonus = 15
  g.collected = 2
  g.chain_bonus = 25

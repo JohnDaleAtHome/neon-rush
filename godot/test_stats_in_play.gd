@@ -355,7 +355,7 @@ func run():
  g.score = g.run_best_at_start
  g.last_hit_kind = "low"
  g.hurt()
- assert("18m short · 7-day streak still live" in g.message.text and g.action.text == "RETRY DAILY")
+ assert("18m short · 8-day streak still possible" in g.message.text and g.action.text == "RETRY DAILY")
  assert("Same route until local midnight." in g.message.text)
  assert(g.stats.daily_streak == 7 and g.stats.daily_last_date == g.date_days_ago(1))
  g.stats["daily_streak"] = 1

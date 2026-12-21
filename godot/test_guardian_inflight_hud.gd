@@ -5,7 +5,7 @@ func run():
  g.options.buttons=true
  g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.start_level();g.options.sound=false;g.stop_audio()
  g._process(1.0/60)
- assert(g.message.text=="BOLT AIM: CENTER - LEFT/RIGHT OR JUMP" and g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
+ assert(g.message.text=="BOLT AIM: CENTER - LEFT/RIGHT OR JUMP" and g.progress_label.text=="SHIELD CLOSED · JUMP/SPACE NEAR BOLT")
  assert(g.guardian_shield_cue()=="SHIELD CLOSED - LINE UP LEFT", "the quiet Story cue names the Guardian lane")
  var original_lane: int = g.lane
  g.lane=g.boss_lane
@@ -34,7 +34,7 @@ func run():
  g.lane=g.boss_lane;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD CLOSED - LINED UP")
  g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - LEFT/RIGHT OR JUMP")
- assert(g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
+ assert(g.progress_label.text=="SHIELD CLOSED · JUMP/SPACE NEAR BOLT")
  var release_at_pause: float = g.boss_clock
  g.toggle_pause()
  assert(g.message.text.ends_with("Bolt in center: left/right or jump as it nears"))
@@ -63,7 +63,7 @@ func run():
  g.toggle_pause()
  g.boss_hp=3
  g.lane=1;g.update_hud()
- assert(g.message.text=="BOLT IN CENTER - LEFT/RIGHT OR JUMP" and g.progress_label.text=="SHIELD OPEN · JUMP WHEN BOLT NEARS")
+ assert(g.message.text=="BOLT IN CENTER - LEFT/RIGHT OR JUMP" and g.progress_label.text=="SHIELD OPEN · JUMP/SPACE NEAR BOLT")
  g.options.buttons=false;g.update_hud()
  assert(g.progress_label.text=="SHIELD OPEN · SWIPE UP/SPACE NEAR BOLT")
  g.options.buttons=true;g.update_hud()
@@ -108,7 +108,7 @@ func run():
   g.start_level();g.lane=edge;g._process(1.0/60)
   assert(g.guardian_aim_event=="warning" and g.guardian_aim.target_lane==edge)
   assert(g.message.text==("BOLT AIM: LEFT - RIGHT OR JUMP" if edge==0 else "BOLT AIM: RIGHT - LEFT OR JUMP"))
-  assert(g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
+  assert(g.progress_label.text=="SHIELD CLOSED · JUMP/SPACE NEAR BOLT")
   g.options.buttons=false;g.toggle_pause()
   assert(g.message.text.ends_with("Swipe right/→ or swipe up/Space." if edge==0 else "Swipe left/← or swipe up/Space."))
   g.toggle_pause();g.options.buttons=true
@@ -123,7 +123,7 @@ func run():
   assert(g.progress_label.text==("SHIELD CLOSED - LINE UP RIGHT" if edge==0 else "SHIELD CLOSED - LINE UP LEFT"))
   g.lane=edge;g.update_hud()
   assert(g.message.text==("BOLT IN LEFT - RIGHT OR JUMP" if edge==0 else "BOLT IN RIGHT - LEFT OR JUMP"))
-  assert(g.progress_label.text=="SHIELD CLOSED · JUMP WHEN BOLT NEARS")
+  assert(g.progress_label.text=="SHIELD CLOSED · JUMP/SPACE NEAR BOLT")
  g.start_level();g.spawn_time=999.0
  g.input_action(-1)
  for t in range(39):g._process(1.0/60)

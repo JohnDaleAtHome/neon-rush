@@ -3542,7 +3542,7 @@ func guardian_bolt_blocks_lineup(bolt_lane: int) -> bool:
  return bolt_lane >= 0 and (boss_lane == bolt_lane or (lane - bolt_lane) * (boss_lane - bolt_lane) < 0)
 
 func guardian_bolt_jump_cue(shield_state: String) -> String:
- var input_hint := "JUMP WHEN BOLT NEARS" if options.buttons else "SWIPE UP/SPACE NEAR BOLT"
+ var input_hint := "JUMP/SPACE NEAR BOLT" if options.buttons else "SWIPE UP/SPACE NEAR BOLT"
  return "SHIELD %s · %s" % [shield_state, input_hint]
 
 func approaching_guardian_bolt_lane() -> int:

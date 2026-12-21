@@ -931,7 +931,7 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s pts" % format_result_number(int(score)) if level > 0 else ""]
   elif mode == "mission":
    if mission_phase == 1:
-    var crossing_controls := "Arch: SLIDE or Down.\nLow block: JUMP or Space." if options.buttons else "Arch: swipe down or Down key.\nLow block: swipe up or Space."
+    var crossing_controls := pause_frost_crossing_controls()
     var crossing_left := mission_wake_seconds()
     var crossing_goal := ("Guardian wakes %ds after resume." if crossing_left <= 3 else "Dodge until Guardian wakes: %ds") % crossing_left
     message.text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Moon Crossing\n%s\nHearts %d · %s pts · Elapsed %s\n%s" % [crossing_goal, hearts, format_result_number(int(score)), format_hud_elapsed(int(elapsed)), crossing_controls]
@@ -3603,6 +3603,22 @@ func playable_sea_exit() -> bool:
 
 func mission_guardian_intro() -> String:
  return "Match its lane: LEFT/RIGHT or ←/→.\nFIRE or F: 2 hits per shield opening." if options.buttons else "Match its lane: swipe left/right or ←/→.\nFIRE or F: 2 hits per shield opening."
+
+func pause_frost_crossing_controls() -> String:
+ var arch_input := "SLIDE or Down." if options.buttons else "swipe down or Down key."
+ var low_input := "JUMP or Space." if options.buttons else "swipe up or Space."
+ # Highlight only a nearby obstacle ahead in the current lane. This does not predict a collision.
+ var nearest_z := -8.0
+ var nearest := ""
+ for item in entities:
+  var kind: String = item.get_meta("kind", "")
+  var z: float = item.position.z
+  if kind not in ["beam", "low"] or item.get_meta("lane", -1) != lane or z < nearest_z or z >= 0.0: continue
+  nearest = kind
+  nearest_z = z
+ if nearest == "low": return "Low block ahead: %s\nArch: %s" % [low_input, arch_input]
+ if nearest == "beam": return "Arch ahead: %s\nLow block: %s" % [arch_input, low_input]
+ return "Arch: %s\nLow block: %s" % [arch_input, low_input]
 
 func mission_frost_controls() -> String:
  if not options.buttons: return "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."

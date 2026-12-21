@@ -285,7 +285,26 @@ func run():
  assert(g.mission_time == 11.0 and g.elapsed == 67.9)
  g.on_action()
  assert(not g.paused and g.mission_time == 11.0 and g.score == 1284)
+ var frost_obstacles := []
+ for fixture in [["beam", g.lane, -6.0], ["low", g.lane, -3.0], ["beam", (g.lane + 1) % 3, -1.0], ["beam", g.lane, 0.5]]:
+  var obstacle = g.box(Vector3.ONE, Vector3(g.LANES[fixture[1]], 0.6, fixture[2]), Color.WHITE)
+  obstacle.set_meta("kind", fixture[0])
+  obstacle.set_meta("lane", fixture[1])
+  frost_obstacles.append(obstacle)
+  g.entities.append(obstacle)
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Low block ahead: JUMP or Space.\nArch: SLIDE or Down."))
+ g._process(1.0)
+ assert(frost_obstacles[1].position.z == -3.0 and g.mission_time == 11.0)
+ g.on_action()
+ frost_obstacles[1].position.z = -9.0
  g.options.buttons = false
+ g.toggle_pause()
+ assert(g.message.text.ends_with("Arch ahead: swipe down or Down key.\nLow block: swipe up or Space."))
+ g.on_action()
+ for obstacle in frost_obstacles:
+  g.entities.erase(obstacle)
+  obstacle.queue_free()
  for crossing in [[14.9, "Dodge until Guardian wakes: 4s"], [15.0, "Guardian wakes 3s after resume."], [17.2, "Guardian wakes 1s after resume."]]:
   g.mission_time = crossing[0]
   g.toggle_pause()

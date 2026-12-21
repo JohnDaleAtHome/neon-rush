@@ -34,6 +34,8 @@ func run():
  g._process(0.005)
  g._process(0.03)
  assert(g.jump_bonus == 20)
+ var help = load("res://scripts/visuals/how_to_play.gd").SECTIONS[5][1]
+ assert(g.status_label.text == "+20 JUMP CLEAR" and g.status_label.text in help)
  g._process(0.03)
  assert(g.jump_bonus == 20)
  print("PASS 120ms landing jump buffer, expired buffer, lane-specific jump clear and one-time award")

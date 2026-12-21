@@ -6760,3 +6760,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Mission's button-mode charging cue now names Space alongside JUMP while keeping the all-lanes warning and wait instruction. Swipe mode, the moving-ring cue, and attack behavior are unchanged.
 - Verdict: improved. Inspected the same frame at 0.15s into a real Mission charge in [320x568 large text before](sprint-shots/c1402-320x568-before.png) / [after](sprint-shots/c1402-320x568-after.png) and [844x390 before](sprint-shots/c1402-844x390-before.png) / [after](sprint-shots/c1402-844x390-after.png). Both new lines fit the original strip, separate from the charge status, without moving controls.
 - Regression: fresh exact native 107/107 at 11:48:16 SGT on verified live 6e77cb81, batches 20/26/31/30, with exact native and log inventories and 107 exit-zero verdicts. Targeted post-edit 3/3 (Eclipse Rings, portrait framing, Guardian in-flight HUD).
+
+### Cycle 1403 (Dec 21) - name Space in the Story Guardian bolt cue (b9cfa2a9)
+- What: The in-lane button-mode hint names Space and keeps jump timing and shield state visible before and after bolt launch. The swipe-mode hint, safe-lane suggestions, and bolt behavior are unchanged.
+- Verdict: improved. Inspected matching frames 0.65s into Story Palace with the Guardian aiming at the player in center lane, shield closed, and three hearts: [320x568 large text before](sprint-shots/c1403-320x568-before.png) / [after](sprint-shots/c1403-320x568-after.png) and [844x390 before](sprint-shots/c1403-844x390-before.png) / [after](sprint-shots/c1403-844x390-after.png). The keyboard hint fits the existing line in both views.
+- Regression: 3/3 (Guardian in-flight HUD, Guardian Aim, portrait framing). Hourly full 107/107 at 11:48:16 SGT.

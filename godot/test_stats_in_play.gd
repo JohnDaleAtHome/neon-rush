@@ -495,7 +495,7 @@ func run():
  g.distance = 282.0
  g.finish_run("Low block: jump as it gets close.")
  assert("Prior route · 18m short" in g.message.text and not "streak day 8" in g.message.text)
- assert("Next run uses today's new route." in g.message.text and g.action.text == "RETRY DAILY" and g.stats.daily_streak == 7)
+ assert("Next run uses today's new route." in g.message.text and g.action.text == "START TODAY'S DAILY" and g.stats.daily_streak == 7)
  g.stats["daily_streak"] = 1
  for days_ago in [1, 2]:
   g.stats["daily_last_date"] = g.date_days_ago(days_ago)
@@ -527,7 +527,7 @@ func run():
  g.rng.seed = g.daily_seed() + 1
  g.distance = 282.0
  g.finish_run("Low block: jump as it gets close.")
- assert(not "Same route until local midnight." in g.message.text and g.action.text == "RETRY DAILY")
+ assert(not "Same route until local midnight." in g.message.text and g.action.text == "START TODAY'S DAILY")
  assert("Next run uses today's new route." in g.message.text)
  assert("Prior route · 18m short" in g.message.text and not "streak day 1" in g.message.text)
  var old_route_seed: int = g.rng.seed

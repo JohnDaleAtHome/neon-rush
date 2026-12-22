@@ -4636,7 +4636,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # CHECKPOINT / RETRY DAILY - mission and chase no longer read as a generic run.
  var retry_label := "RETRY %s" % display_mode(mode) if mode in ["easy", "normal", "hard", "mission", "chase"] else "RETRY RUN"
  if mode == "mission" and boss_hp <= 0: retry_label = "REPLAY MISSION"
- if mode == "daily": retry_label = "REPLAY DAILY" if str(stats.get("daily_last_date", "")) == daily_date() else "RETRY DAILY"
+ if mode == "daily":
+  if str(stats.get("daily_last_date", "")) == daily_date(): retry_label = "REPLAY DAILY"
+  else: retry_label = "RETRY DAILY" if rng.seed == daily_seed() else "START TODAY'S DAILY"
  show_beat(beat_title, format_run_result(beat_args), retry_label)
  if count_up:
   beat_countup_target = int(score)

@@ -6020,7 +6020,7 @@ func illustrated_menu_text() -> String:
   return "Mochi and the Moon Bridge\n\nTreats repel Shadow. Lost hearts draw it in.\nFull hearts or a shield won't stop it.\nGold goal: 250m and 10 treats."
  if mode in ["easy", "normal", "hard"]:
   var pace: String = {"easy": "gentle", "normal": "standard", "hard": "fast"}[mode]
-  return "Mochi and the Moon Bridge\n\nGold: 250m + 10 treats in one run.\n%s pace. One unshielded hit ends it." % pace.capitalize()
+  return "Mochi and the Moon Bridge\n\nGold: 250m + 10 treats in one run.\n%s pace. One unshielded hit ends it.\nMint bubbles block one hit." % pace.capitalize()
  return illustrated_menu_default
 
 func start_action_label() -> String:

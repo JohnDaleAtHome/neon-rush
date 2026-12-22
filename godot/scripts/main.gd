@@ -1069,7 +1069,7 @@ func request_discard(destination: String):
     if streak == 1: message.text += "\nClear today for a 2-day streak."
     elif streak >= 2: message.text += "\nDay %s is still possible with a clear today." % format_result_number(streak + 1)
    elif streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
-    message.text += "\nA clear today starts a new streak."
+    message.text += "\nClear today to restart at day 1."
    elif last_clear.is_empty() and streak == 0:
     message.text += "\nDay 1 is still possible with a clear today."
   if run_goal and mode in ["easy", "normal", "hard", "chase"]:

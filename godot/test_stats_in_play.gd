@@ -631,8 +631,21 @@ func run():
  g.options.buttons = retry_original_buttons
  g.mode = "easy"
 
- # A fatal hit states why Chase ended and is distinct from being caught.
+ # Shielded Chase hits identify the hazard without losing a heart.
  g.mode = "chase"
+ for hit_name in [["low", "LOW BLOCK"], ["beam", "ARCH"], ["tall", "TALL BLOCK"]]:
+  g.start_level()
+  g.guard = 0.0
+  g.hearts = 3
+  g.shield = true
+  g.last_hit_kind = hit_name[0]
+  g.hurt()
+  g.update_hud()
+  assert(g.running and not g.shield and g.hearts == 3)
+  var defense := "BLOCKED" if hit_name[0] == "beam" else "STOPPED"
+  assert(g.status_label.text == "%s %s · SHIELD USED" % [hit_name[1], defense])
+
+ # A fatal hit states why Chase ended and is distinct from being caught.
  for chase_hit in [["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up or Space as it nears."], ["beam", true, "Arch: SLIDE or Down as it nears."], ["beam", false, "Arch: swipe down or Down as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: side swipe or Left/Right. No jump."], ["bridge", true, "All-lane gap: JUMP/Space as bridge falls."], ["bridge", false, "All-lane gap: swipe up/Space as bridge falls."]]:
   g.options.buttons = chase_hit[1]
   g.start_level()

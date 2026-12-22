@@ -1467,6 +1467,7 @@ func hurt(side := 0.0):
   # save text never actually displayed.
   pickup_feedback = "RING BLOCKED - SHIELD USED" if last_hit_kind == "ring" else "BOLT BLOCKED - SHIELD USED" if last_hit_kind == "bolt" else "SHIELD SAVED YOU"
   var named_hazard := story_hit_name()
+  if mode == "chase": named_hazard = {"low": "LOW BLOCK", "beam": "ARCH", "tall": "TALL BLOCK"}.get(last_hit_kind, "")
   if not named_hazard.is_empty(): pickup_feedback = named_hazard + " BLOCKED · SHIELD USED"
   elif last_hit_kind == "bridge": pickup_feedback = "GAP HIT BLOCKED · SHIELD USED"
   pickup_feedback_time = 1.2
@@ -4068,6 +4069,8 @@ func update_hud():
   elif shield: pickup_status = "SHIELD READY · CHAIN LOST"
   else: pickup_status = "CHAIN EXPIRED · 1 TREAT SHORT"
  if pickup_feedback == "SHIELD SAVED YOU": pickup_status = "HIT BLOCKED · SHIELD USED"
+ if pickup_feedback in ["LOW BLOCK BLOCKED · SHIELD USED", "TALL BLOCK BLOCKED · SHIELD USED"]:
+  pickup_status = pickup_feedback.replace("BLOCK BLOCKED", "BLOCK STOPPED")
  if pickup_feedback == "SHIELD HELD": pickup_status = "SHIELD HELD · NO EXTRA CHARGE"
  if pickup_feedback == "SHIELD UP": pickup_status = "SHIELD UP · BLOCKS 1 HIT"
  if pickup_feedback == "BREATHING ROOM": pickup_status = "TREAT REPELLED SHADOW · GAP SAFE"

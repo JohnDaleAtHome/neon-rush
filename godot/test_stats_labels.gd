@@ -42,6 +42,9 @@ func run():
  assert(not expired_day.contains("Current streak") and g.stats["daily_streak"] == 1)
  g.stats["daily_streak"] = 0
  assert(not g.mode_records_text("daily", {}).to_lower().contains("streak"))
+ g.stats.erase("daily_last_date")
+ assert(g.mode_records_text("daily", record).ends_with("No clear yet. Reach 300m for day 1."))
+ assert(g.mode_records_text("daily", {}) == "DAILY: No records yet")
  assert(record == snapshot)
  g.stats.story = record
  g.totals = {"runs":1234,"distance":98765,"treats":12345,"seconds":100}

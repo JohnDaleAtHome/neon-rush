@@ -5693,6 +5693,8 @@ func mode_records_text(key: String, record: Dictionary) -> String:
      text += "\nClear %dm today to start a new streak." % DAILY_GOAL
     elif last_clear == yesterday:
      text += "\nClear today to reach day %s." % format_result_number(streak + 1)
+  elif int(stats.get("daily_streak", 0)) == 0 and int(record.get("runs", 0)) > 0:
+   text += "\nNo clear yet. Reach %dm for day 1." % DAILY_GOAL
  return text
 
 # W26 cycle 104: tracked playtime read as raw seconds ("152340 seconds")

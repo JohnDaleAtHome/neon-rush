@@ -155,14 +155,14 @@ func run():
  assert(g.progress_label.text.ends_with("1m TO FINISH") and g.hud.text.contains("Cleared"), "replays have a finish, not a second clear")
  g.distance = float(g.DAILY_GOAL) / 2.0 - 1.0
  g._process(0.016)
- assert(g.pickup_feedback != "HALFWAY TO 300m", "no halfway notice before the midpoint")
+ assert(not g.pickup_feedback.begins_with("HALFWAY"), "no halfway notice before the midpoint")
  g.distance = float(g.DAILY_GOAL) / 2.0 + 1.0
  g._process(0.016)
- assert(g.pickup_feedback == "HALFWAY TO 300m" and g.path_half_announced, "Daily names its halfway point")
+ assert(g.pickup_feedback == "HALFWAY · BEST: 100 PTS" and g.path_half_announced, "the replay midpoint names the best to beat")
  g.pickup_feedback = ""
  g.pickup_feedback_time = 0.0
  g._process(0.016)
- assert(g.pickup_feedback != "HALFWAY TO 300m", "Daily halfway notice fires once")
+ assert(not g.pickup_feedback.begins_with("HALFWAY"), "Daily halfway notice fires once")
  # The first-clear cue uses the live label and never claims a saved streak.
  g.stats.erase("daily_last_date")
  g.stats.erase("daily_streak")
@@ -190,9 +190,11 @@ func run():
   g._process(0.016)
   assert(not g.status_label.text.begins_with("HALFWAY"))
  # Midpoint stakes are specific to today's route and the saved clear.
- for example in [[3, true, "HALFWAY TO A NEW STREAK", 4], [3, false, "HALFWAY TO 300m", 4], [1, true, "HALFWAY TO A 5-DAY STREAK", 4], [1, true, "HALFWAY TO A 2-DAY STREAK", 1], [1, false, "HALFWAY TO 300m", 4], [0, true, "HALFWAY TO 300m", 4]]:
+ var midpoint_fixture_best: int = g.stats.daily.best
+ for example in [[3, true, "HALFWAY TO A NEW STREAK", 4], [3, false, "HALFWAY TO 300m", 4], [1, true, "HALFWAY TO A 5-DAY STREAK", 4], [1, true, "HALFWAY TO A 2-DAY STREAK", 1], [1, false, "HALFWAY TO 300m", 4], [0, true, "HALFWAY · BEST: 100 PTS", 4], [0, false, "HALFWAY TO 300m", 4], [0, true, "HALFWAY THROUGH REPLAY", 4]]:
   g.stats["daily_last_date"] = g.date_days_ago(example[0])
   g.stats["daily_streak"] = example[3]
+  g.stats.daily.best = 0 if example[2] == "HALFWAY THROUGH REPLAY" else 100
   g.start_level()
   if not example[1]: g.rng.seed = g.daily_seed() + 1
   g.spawn_time = 999.0
@@ -215,6 +217,7 @@ func run():
    g.update_hud()
    assert(g.progress_label.text.ends_with("%dm TO %s" % [ceili(remaining), ending]))
    assert(g.stats.daily_streak == example[3])
+ g.stats.daily.best = midpoint_fixture_best
  g.mode = "story"
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)

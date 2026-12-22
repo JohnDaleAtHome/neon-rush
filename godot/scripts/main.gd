@@ -4617,7 +4617,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     var last_clear := str(stats.get("daily_last_date", ""))
     var yesterday := date_days_ago(1)
     if remaining > 0 and not current_route:
-     result_note = "Prior route · %dm short" % remaining
+     result_note = "Prior route · %dm short of today's clear" % remaining
     elif remaining > 0 and last_clear == yesterday and active_streak > 0:
      result_note = "%dm short of streak day %s" % [remaining, format_result_number(active_streak + 1)]
     elif remaining > 0 and active_streak > 0 and not last_clear.is_empty() and last_clear < yesterday:

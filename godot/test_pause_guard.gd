@@ -474,11 +474,31 @@ func run():
  assert_pause_back(g)
  g.on_action()
  assert(g.hearts == 1 and not g.paused)
+ for buffs in [[true, 1.4, "Exit loses shield and magnet."], [true, 0.0, "Exit loses your shield."], [false, 1.4, "Exit loses your magnet."], [false, 0.0, "Your current attempt will end."]]:
+  g.shield = buffs[0]
+  g.magnet_time = buffs[1]
+  g.toggle_pause()
+  g.request_discard("menu")
+  assert(g.message.text.ends_with(buffs[2]))
+  assert_pause_back(g)
+  g.on_action()
+  assert(not g.paused and g.shield == buffs[0] and is_equal_approx(g.magnet_time, buffs[1]))
+ g.shield = true
+ g.magnet_time = 1.4
  g.toggle_pause()
  g.on_fresh_pressed()
  g.on_fresh_pressed()
  assert(g.hearts == g.STARTING_HEARTS)
  assert(not g.paused and g.running and g.mode == "chase" and g.shadow_gap == 20.0 and g.elapsed == 0.0)
  assert(not g.shield and g.magnet_time == 0.0, "Confirmed restart clears both pickups")
+ g.shield = true
+ g.magnet_time = 1.4
+ g.elapsed = 12.0
+ g.toggle_pause()
+ g.request_discard("menu")
+ g.request_discard("menu")
+ assert(not g.running and not g.paused and g.mode == "chase")
+ g.on_action()
+ assert(g.running and g.mode == "chase" and not g.shield and g.magnet_time == 0.0)
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

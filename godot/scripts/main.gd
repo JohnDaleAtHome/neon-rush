@@ -1097,6 +1097,10 @@ func request_discard(destination: String):
    elif shield: message.text += "\nRestart loses your shield."
    elif magnet_time > 0.0: message.text += "\nRestart loses your magnet."
    if hearts < STARTING_HEARTS: message.text += "\nRestart refills to %d hearts." % STARTING_HEARTS
+  if destination == "menu" and mode == "chase":
+   if shield and magnet_time > 0.0: message.text += "\nExit loses shield and magnet."
+   elif shield: message.text += "\nExit loses your shield."
+   elif magnet_time > 0.0: message.text += "\nExit loses your magnet."
   if destination == "menu" and mode == "story":
    message.text += ("\nCheckpoint kept: %s.\n%d of %d bridge pieces kept." % [LEVEL_NAMES[level], pieces.size(), PIECES.size()]) if level > 0 else "\nNo Story checkpoint yet."
   if destination == "restart" and mode == "story" and not pieces.is_empty():

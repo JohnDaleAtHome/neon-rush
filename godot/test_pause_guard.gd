@@ -228,9 +228,13 @@ func run():
  assert_pause_back(g)
  g.on_action()
  g.score = 3000.0
- g.toggle_pause()
- assert(g.message.text.ends_with("Best Daily score: 3,450 pts"))
- g.on_action()
+ for sample in [[274.9, true, "Best Daily score: 3,450 pts"], [275.0, true, "451 pts to beat Daily best"], [299.8, false, "Best Daily score: 3,450 pts"]]:
+  g.distance = sample[0]
+  g.rng.seed = g.daily_seed() if sample[1] else g.daily_seed() + 1
+  g.toggle_pause()
+  assert(g.message.text.ends_with(sample[2]), "pause replay score context at %s: %s" % [sample, g.message.text])
+  g.on_action()
+ g.rng.seed = g.daily_seed()
  g.score = 3451.0
  g.toggle_pause()
  assert(g.message.text.ends_with("1 pt over Daily best.") and int(g.stats.daily.best) == 3450)

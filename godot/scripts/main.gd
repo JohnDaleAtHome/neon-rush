@@ -972,7 +972,7 @@ func toggle_pause():
      message.text += "\n%s %s over Daily best." % [format_result_number(ahead), "pt" if ahead == 1 else "pts"]
     elif ahead == 0:
      message.text += "\nDaily best matched · 1 pt to beat it"
-    elif -ahead * 10 <= best_pts:
+    elif -ahead * 10 <= best_pts or (remaining > 0 and remaining <= 25 and rng.seed == daily_seed()):
      message.text += "\n%s pts to beat Daily best" % format_result_number(1 - ahead)
     else:
      message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)

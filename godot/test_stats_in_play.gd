@@ -427,7 +427,7 @@ func run():
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 4)
   var bridge_cue := "All-lane gap: JUMP/Space as bridge falls." if buttons_enabled else "All-lane gap: swipe up/Space as bridge falls."
-  assert(("4 of 5 bridge pieces safe.\n" + bridge_cue) in g.message.text)
+  assert(("The gap took your last heart.\n4 of 5 bridge pieces safe.\n" + bridge_cue) in g.message.text)
  g.options.buttons = bridge_original_buttons
  g.pieces = []
  g.level = 0

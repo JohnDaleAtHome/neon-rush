@@ -4536,7 +4536,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     result_note = "Clear still counts · New Daily best!" if is_new_best else "Today's clear still counts."
     if not is_new_best and int(record.best) > 0:
      result_note = "Clear kept · Best matched" if score_shortfall == 0 and run_best_at_start > 0 else "Clear kept · Best: %s pts" % format_result_number(int(record.best))
-     if score_shortfall > 0 and score_shortfall * 10 <= run_best_at_start:
+     if score_shortfall > 0 and int(score) > 0:
       result_note = "Clear kept · %s %s shy of best" % [format_result_number(score_shortfall), "pt" if score_shortfall == 1 else "pts"]
    else:
     beat_title = "DAILY NOT CLEARED"

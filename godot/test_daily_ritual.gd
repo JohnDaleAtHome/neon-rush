@@ -184,6 +184,17 @@ func run():
  g.hurt()
  assert(not g.running and "Clear kept · Best: %s pts" % g.format_result_number(recorded_best) in g.message.text)
  assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
+ g.start_level()
+ g.distance = 242.0
+ g.score = float(recorded_best / 2.0)
+ g.guard = 0.0
+ g.last_hit_kind = "low"
+ g.hurt()
+ var crash_gap: int = recorded_best - int(g.score)
+ assert(not g.running and crash_gap * 10 > recorded_best)
+ assert(("Clear kept · %s pts shy of best" % g.format_result_number(crash_gap)) in g.message.text)
+ assert("Same route until local midnight." in g.message.text and g.action.text == "REPLAY DAILY")
+ assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
  g.return_menu()
  var preview := "Reach %dm to clear the Daily Ritual.\nThe route changes at local midnight." % g.DAILY_GOAL
  var first_preview := "Reach %dm for day 1 of your streak.\nThe route changes at local midnight." % g.DAILY_GOAL

@@ -4524,7 +4524,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
    if title_override == "DAILY REPLAY COMPLETE" and not is_new_best:
     var best_label := "Matched Daily best" if score_shortfall == 0 and run_best_at_start > 0 else "Daily best"
     result_note = "%s: %s pts" % [best_label, format_result_number(int(record.best))]
-    if score_shortfall > 0 and score_shortfall * 10 <= run_best_at_start:
+    if score_shortfall > 0 and int(score) > 0:
      result_note = "Daily best %s · %s %s shy" % [format_result_number(int(record.best)), format_result_number(score_shortfall), "pt" if score_shortfall == 1 else "pts"]
   else:
    # W26 cycle 161: crashing on a same-day replay read "Nm short of the

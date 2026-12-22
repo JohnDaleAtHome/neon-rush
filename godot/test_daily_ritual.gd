@@ -123,6 +123,13 @@ func run():
  g._process(0.0125)
  assert(not g.running and g.stats.daily.best == prior_best and g.stats.daily_streak == 1)
  assert("Daily best 3,450 · 18 pts shy" in g.message.text and "Day 1 kept. New route at local midnight." in g.message.text)
+ g.start_level()
+ g.spawn_time = 999.0
+ g.distance = g.DAILY_GOAL - 0.05
+ g.score = 1900.0
+ g._process(0.0125)
+ assert(not g.running and g.stats.daily.best == prior_best and g.stats.daily_streak == 1)
+ assert("Daily best 3,450 · 1,550 pts shy" in g.message.text, "a completed replay gives the exact gap even outside the narrow miss window")
  g.stats["daily_streak"] = 5
  g.start_level()
  g.spawn_time = 999.0

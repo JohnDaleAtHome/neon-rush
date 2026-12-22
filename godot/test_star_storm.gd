@@ -129,7 +129,8 @@ func run():
  assert(g.elapsed == run_clock and g.message.text == paused_copy)
  for destination in ["menu", "restart"]:
   g.request_discard(destination)
-  var retained := ("Checkpoint kept: %s." % g.LEVEL_NAMES[g.level]) if destination == "menu" else ("%d of %d bridge pieces kept." % [g.pieces.size(), g.PIECES.size()])
+  var retained := "%d of %d bridge pieces kept." % [g.pieces.size(), g.PIECES.size()]
+  if destination == "menu": retained = "Checkpoint kept: %s.\n" % g.LEVEL_NAMES[g.level] + retained
   assert(g.message.text.ends_with("This attempt ends before the Reunion.\n" + retained))
   assert(g.paused and g.finale and g.star_storm.age == age and g.finale_stars == stars_at_pause)
   g.on_action()

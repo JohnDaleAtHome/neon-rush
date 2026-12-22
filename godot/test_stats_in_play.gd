@@ -424,7 +424,7 @@ func run():
   g.last_hit_kind = "bridge"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 4)
-  var bridge_cue := "All-lane gap: JUMP/Space after drop." if buttons_enabled else "All-lane gap: swipe up/Space after drop."
+  var bridge_cue := "All-lane gap: JUMP/Space as bridge falls." if buttons_enabled else "All-lane gap: swipe up/Space as bridge falls."
   assert(("4 of 5 bridge pieces safe.\n" + bridge_cue) in g.message.text)
  g.options.buttons = bridge_original_buttons
  g.pieces = []
@@ -631,7 +631,7 @@ func run():
 
  # A fatal hit states why Chase ended and is distinct from being caught.
  g.mode = "chase"
- for chase_hit in [["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up or Space as it nears."], ["beam", true, "Arch: SLIDE or Down as it nears."], ["beam", false, "Arch: swipe down or Down as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: side swipe or Left/Right. No jump."], ["bridge", true, "All-lane gap: JUMP/Space after drop."], ["bridge", false, "All-lane gap: swipe up/Space after drop."]]:
+ for chase_hit in [["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up or Space as it nears."], ["beam", true, "Arch: SLIDE or Down as it nears."], ["beam", false, "Arch: swipe down or Down as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: side swipe or Left/Right. No jump."], ["bridge", true, "All-lane gap: JUMP/Space as bridge falls."], ["bridge", false, "All-lane gap: swipe up/Space as bridge falls."]]:
   g.options.buttons = chase_hit[1]
   g.start_level()
   g.guard = 0.0

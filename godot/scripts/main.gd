@@ -1450,6 +1450,9 @@ func story_hit_name() -> String:
    if last_hit_kind == "beam": return "RIGHT ARCH" if playable_sea_exit() else "LIGHTNING GATE"
  return ""
 
+func bridge_retry_tip() -> String:
+ return "All-lane gap: JUMP/Space as bridge falls." if options.buttons else "All-lane gap: swipe up/Space as bridge falls."
+
 func hurt(side := 0.0):
  if not running or paused or guard > 0: return
  # Keep the impact clear if a ground shuffle is still playing.
@@ -1578,7 +1581,7 @@ func hurt(side := 0.0):
     level_advice = "Arch: SLIDE or Down as it nears." if options.buttons else "Arch: swipe down or Down as it nears."
    if level == 4 and last_hit_kind == "tall":
     level_advice = "Tall block: LEFT/RIGHT, not JUMP." if options.buttons else "Tall: side swipe or Left/Right. No jump."
-   if last_hit_kind == "bridge": level_advice = "All-lane gap: JUMP/Space after drop." if options.buttons else "All-lane gap: swipe up/Space after drop."
+   if last_hit_kind == "bridge": level_advice = bridge_retry_tip()
    if last_hit_kind == "ring":
     level_advice = "Eclipse ring: all lanes.\nJUMP/Space at the shadow bar." if options.buttons else "Eclipse ring: all lanes.\nSwipe up/Space at the shadow bar."
    elif last_hit_kind == "bolt":
@@ -1644,11 +1647,11 @@ func hurt(side := 0.0):
      retry_advice = hits_left + " " + retry_advice
    finish_run(retry_advice, "", reason)
   elif mode == "chase":
-   var chase_fix: String = {"beam": "Arch: SLIDE or Down as it nears.", "low": "Low block: JUMP or Space as it nears.", "tall": "Tall block: use LEFT/RIGHT, don't jump.", "bridge": "All-lane gap: JUMP/Space after drop."}.get(last_hit_kind, "")
+   var chase_fix: String = {"beam": "Arch: SLIDE or Down as it nears.", "low": "Low block: JUMP or Space as it nears.", "tall": "Tall block: use LEFT/RIGHT, don't jump."}.get(last_hit_kind, "")
    if last_hit_kind == "low" and not options.buttons: chase_fix = "Low block: swipe up or Space as it nears."
    if last_hit_kind == "beam" and not options.buttons: chase_fix = "Arch: swipe down or Down as it nears."
    if last_hit_kind == "tall" and not options.buttons: chase_fix = "Tall: side swipe or Left/Right. No jump."
-   if last_hit_kind == "bridge" and not options.buttons: chase_fix = "All-lane gap: swipe up/Space after drop."
+   if last_hit_kind == "bridge": chase_fix = bridge_retry_tip()
    finish_run("Out of hearts. Grab a shield to block a hit." + ("\n" + chase_fix if chase_fix != "" else ""), "", "Three hits ended the chase. Each hit also pulled the shadow closer.")
   else: finish_run("Three hits ended this journey. Try a new route.")
   # Play after the results card has stopped the run audio. Story keeps its bell.

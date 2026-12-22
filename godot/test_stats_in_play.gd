@@ -451,9 +451,15 @@ func run():
  g.score = g.run_best_at_start
  g.last_hit_kind = "low"
  g.hurt()
- assert("18m short · 8-day streak still possible" in g.message.text and g.action.text == "RETRY DAILY")
+ assert("18m short of streak day 8" in g.message.text and g.action.text == "RETRY DAILY")
  assert("Same route until local midnight." in g.message.text)
  assert(g.stats.daily_streak == 7 and g.stats.daily_last_date == g.date_days_ago(1))
+ g.start_level()
+ g.rng.seed = g.daily_seed() + 1
+ g.distance = 282.0
+ g.finish_run("Low block: jump as it gets close.")
+ assert("18m short of the ritual goal" in g.message.text and not "streak day 8" in g.message.text)
+ assert("Next run uses today's new route." in g.message.text and g.action.text == "RETRY DAILY" and g.stats.daily_streak == 7)
  g.stats["daily_streak"] = 1
  for days_ago in [1, 2]:
   g.stats["daily_last_date"] = g.date_days_ago(days_ago)
@@ -464,7 +470,7 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.action.text == "RETRY DAILY" and g.stats.daily_streak == 1 and g.stats.daily_last_date == g.date_days_ago(days_ago))
-  assert(("18m short · 2-day streak still possible" in g.message.text) == (days_ago == 1))
+  assert(("18m short of streak day 2" in g.message.text) == (days_ago == 1))
   assert(("18m short of streak day 1" in g.message.text) == (days_ago == 2))
  g.stats.erase("daily_last_date")
  g.stats.erase("daily_streak")

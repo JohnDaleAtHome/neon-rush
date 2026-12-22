@@ -4519,9 +4519,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   var remaining := DAILY_GOAL - int(distance)
   if not title_override.is_empty():
    result_note = "New Daily best score!" if is_new_best else "Ritual goal reached: %dm" % DAILY_GOAL
-   if title_override == "DAILY RITUAL CLEARED" and run_best_at_start <= 0 and int(score) > 0:
+   if title_override in ["DAILY RITUAL CLEARED", "DAILY REPLAY COMPLETE"] and run_best_at_start <= 0 and int(score) > 0:
     result_note = "First Daily score!"
-   if title_override == "DAILY REPLAY COMPLETE" and not is_new_best:
+   elif title_override == "DAILY REPLAY COMPLETE" and not is_new_best:
     var best_label := "Matched Daily best" if score_shortfall == 0 and run_best_at_start > 0 else "Daily best"
     result_note = "%s: %s pts" % [best_label, format_result_number(int(record.best))]
     if score_shortfall > 0 and int(score) > 0:
@@ -4534,7 +4534,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     # say when it beats the day's best score.
     beat_title = "DAILY REPLAY ENDED"
     result_note = "Clear still counts · New Daily best!" if is_new_best else "Today's clear still counts."
-    if not is_new_best and int(record.best) > 0:
+    if run_best_at_start <= 0 and int(score) > 0:
+     result_note = "Clear kept · First Daily score!"
+    elif not is_new_best and int(record.best) > 0:
      result_note = "Clear kept · Best matched" if score_shortfall == 0 and run_best_at_start > 0 else "Clear kept · Best: %s pts" % format_result_number(int(record.best))
      if score_shortfall > 0 and int(score) > 0:
       result_note = "Clear kept · %s %s shy of best" % [format_result_number(score_shortfall), "pt" if score_shortfall == 1 else "pts"]

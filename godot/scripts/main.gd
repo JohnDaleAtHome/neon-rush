@@ -3791,7 +3791,7 @@ func update_hud():
   hud.text = "%s\n%s m  %s  %s\n%s" % [top_line, format_result_number(int(distance)), live_treat_count(), timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4):
   var shadow_close: bool = shadow_gap < 6.0 and running
-  hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), " - TOO CLOSE!" if shadow_close else ""]
+  hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), " - TOO CLOSE!" if shadow_close else " back"]
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).
  # W26 cycle 186: the fight is won once the finale starts - stop printing

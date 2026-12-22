@@ -4528,6 +4528,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
    result_note += "\nGold: %dm and %d %s short" % [250 - int(distance), missing, "treat" if missing == 1 else "treats"]
  if mode == "daily":
   var remaining := DAILY_GOAL - int(distance)
+  var current_route: bool = rng.seed == daily_seed()
   if not title_override.is_empty():
    result_note = "New Daily best score!" if is_new_best else "Ritual goal reached: %dm" % DAILY_GOAL
    if title_override in ["DAILY RITUAL CLEARED", "DAILY REPLAY COMPLETE"] and run_best_at_start <= 0 and int(score) > 0:
@@ -4561,14 +4562,16 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     var active_streak := int(stats.get("daily_streak", 0))
     var last_clear := str(stats.get("daily_last_date", ""))
     var yesterday := date_days_ago(1)
-    if remaining > 0 and last_clear == yesterday and active_streak > 0 and rng.seed == daily_seed():
+    if remaining > 0 and not current_route:
+     result_note = "Prior route · %dm short" % remaining
+    elif remaining > 0 and last_clear == yesterday and active_streak > 0:
      result_note = "%dm short of streak day %s" % [remaining, format_result_number(active_streak + 1)]
-    elif remaining > 0 and active_streak > 0 and not last_clear.is_empty() and last_clear < yesterday and rng.seed == daily_seed():
+    elif remaining > 0 and active_streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
      result_note = "%dm short of streak day 1" % remaining
-    elif remaining > 0 and last_clear.is_empty() and active_streak == 0 and rng.seed == daily_seed():
+    elif remaining > 0 and last_clear.is_empty() and active_streak == 0:
      result_note = "%dm short of your first Daily clear" % remaining
     if is_new_best: result_note += "\nNew Daily best score!"
-   result_note += "\nSame route until local midnight." if rng.seed == daily_seed() else "\nNext run uses today's new route."
+   result_note += "\nSame route until local midnight." if current_route else "\nNext run uses today's new route."
  var duration := format_hud_elapsed(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat

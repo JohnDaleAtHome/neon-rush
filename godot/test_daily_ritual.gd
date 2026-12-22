@@ -198,7 +198,7 @@ func run():
  g.mode_select.select(daily_index)
  g.mode_select.item_selected.emit(daily_index)
  assert(g.action.text == "START DAILY" and first_preview in g.message.text and replay_preview not in g.message.text)
- var restart_preview := "Reach %dm to start a new streak." % g.DAILY_GOAL
+ var restart_preview := "Reach %dm to restart at streak day 1." % g.DAILY_GOAL
  for example in [[1, 1, "Reach 300m for a 2-day streak."], [1, 7, "Reach 300m to make it 8 days in a row."], [2, 7, restart_preview], [2, 1, restart_preview], [2, 0, preview], [1, 0, preview], [-1, 7, preview]]:
   g.stats["daily_last_date"] = g.date_days_ago(example[0])
   g.stats["daily_streak"] = example[1]

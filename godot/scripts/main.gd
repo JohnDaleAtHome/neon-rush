@@ -5933,7 +5933,7 @@ func illustrated_menu_text() -> String:
    if streak == 1: goal = "Reach %dm for a 2-day streak." % DAILY_GOAL
    elif streak > 1: goal = "Reach %dm to make it %d days in a row." % [DAILY_GOAL, streak + 1]
   elif streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
-   goal = "Reach %dm to start a new streak." % DAILY_GOAL
+   goal = "Reach %dm to restart at streak day 1." % DAILY_GOAL
   elif last_clear.is_empty() and streak == 0:
    goal = "Reach %dm for day 1 of your streak." % DAILY_GOAL
   return "Mochi and the Moon Bridge\n\n%s\nThe route changes at local midnight." % goal

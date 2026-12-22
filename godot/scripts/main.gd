@@ -1436,10 +1436,18 @@ func spawn_wave():
   orb.set_meta("kind", "orb")
   entities.append(orb)
 
-func early_story_hit_name() -> String:
- if mode != "story" or level not in [0, 1]: return ""
- if last_hit_kind == "low": return "HAY BALE" if level == 0 else "CRATER"
- if last_hit_kind == "tall": return "BEE SWARM" if level == 0 else "SERPENT"
+func story_hit_name() -> String:
+ if mode != "story": return ""
+ match level:
+  0, 1:
+   if last_hit_kind == "low": return "HAY BALE" if level == 0 else "CRATER"
+   if last_hit_kind == "tall": return "BEE SWARM" if level == 0 else "SERPENT"
+  2:
+   if last_hit_kind == "low": return "ICE PATCH"
+   if last_hit_kind == "beam": return "BRANCH"
+  3:
+   if last_hit_kind == "low": return "LEFT WAVE" if playable_sea_exit() else "WHIRLPOOL"
+   if last_hit_kind == "beam": return "RIGHT ARCH" if playable_sea_exit() else "LIGHTNING GATE"
  return ""
 
 func hurt(side := 0.0):
@@ -1455,11 +1463,8 @@ func hurt(side := 0.0):
   # status_label write was recomputed by update_hud within a frame, so the
   # save text never actually displayed.
   pickup_feedback = "RING BLOCKED - SHIELD USED" if last_hit_kind == "ring" else "BOLT BLOCKED - SHIELD USED" if last_hit_kind == "bolt" else "SHIELD SAVED YOU"
-  var early_hazard := early_story_hit_name()
-  if not early_hazard.is_empty(): pickup_feedback = early_hazard + " BLOCKED · SHIELD USED"
-  elif playable_sea_exit():
-   if last_hit_kind == "low": pickup_feedback = "LEFT WAVE BLOCKED · SHIELD USED"
-   elif last_hit_kind == "beam": pickup_feedback = "RIGHT ARCH BLOCKED · SHIELD USED"
+  var named_hazard := story_hit_name()
+  if not named_hazard.is_empty(): pickup_feedback = named_hazard + " BLOCKED · SHIELD USED"
   pickup_feedback_time = 1.2
   # Distinguish the shield absorbing a hit from a pickup or lost heart.
   sound("shield_absorb", 1.28 if hearts == 1 else 1.0) # A brighter cue for a last-heart save.
@@ -1534,14 +1539,8 @@ func hurt(side := 0.0):
  if hearts > 0:
   var heart_loss := "-1 HEART - %d LEFT" % hearts
   var hit_source: String = {"ring": "RING", "bolt": "BOLT", "tall": "TALL BLOCK", "low": "LOW BLOCK", "beam": "ARCH", "bridge": "BRIDGE"}.get(last_hit_kind, "")
-  var early_hazard := early_story_hit_name()
-  if not early_hazard.is_empty(): hit_source = early_hazard
-  elif mode == "story" and level == 2:
-   if last_hit_kind == "low": hit_source = "ICE PATCH"
-   elif last_hit_kind == "beam": hit_source = "BRANCH"
-  elif mode == "story" and level == 3:
-   if last_hit_kind == "low": hit_source = "LEFT WAVE" if playable_sea_exit() else "WHIRLPOOL"
-   elif last_hit_kind == "beam": hit_source = "RIGHT ARCH" if playable_sea_exit() else "LIGHTNING GATE"
+  var named_hazard := story_hit_name()
+  if not named_hazard.is_empty(): hit_source = named_hazard
   pickup_feedback = "%s HIT: -1 HEART (%d LEFT)" % [hit_source, hearts] if hit_source != "" else heart_loss
   pickup_feedback_time = 1.2
  else:

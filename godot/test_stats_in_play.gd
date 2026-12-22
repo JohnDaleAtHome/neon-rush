@@ -388,16 +388,15 @@ func run():
   g.hurt()
   g.update_hud()
   assert(g.running and g.hearts == 2 and g.status_label.text == hit_case[2] + " HIT: -1 HEART (2 LEFT)", "a surviving hit names the chapter hazard and remaining hearts")
-  if hit_case[0] < 2:
-   g.start_level()
-   g.guard = 0.0
-   g.hearts = 3
-   g.shield = true
-   g.last_hit_kind = hit_case[1]
-   g.hurt()
-   g.update_hud()
-   var shield_notice: String = "HIT BLOCKED · SHIELD USED" if hit_case[1] == "beam" else hit_case[2] + " BLOCKED · SHIELD USED"
-   assert(g.running and g.hearts == 3 and not g.shield and g.status_label.text == shield_notice, "early shield feedback names authored hazards and leaves generic arches alone")
+  g.start_level()
+  g.guard = 0.0
+  g.hearts = 3
+  g.shield = true
+  g.last_hit_kind = hit_case[1]
+  g.hurt()
+  g.update_hud()
+  var shield_notice: String = "HIT BLOCKED · SHIELD USED" if hit_case[2] == "ARCH" else hit_case[2] + " BLOCKED · SHIELD USED"
+  assert(g.running and g.hearts == 3 and not g.shield and g.status_label.text == shield_notice, "Story shield feedback names authored hazards and leaves generic arches alone")
  g.level = 5
  g.pieces = g.PIECES.duplicate()
  g.start_level()

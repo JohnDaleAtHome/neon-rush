@@ -179,6 +179,15 @@ func run():
   g.distance = float(g.DAILY_GOAL) / 2.0
   g._process(0.016)
   assert(g.status_label.text == example[2] and g.stats.daily_streak == 4)
+  g.distance = float(g.DAILY_GOAL) - 25.1
+  g.update_hud()
+  assert(g.progress_label.text.ends_with("274 / 300m"))
+  var ending := "STREAK DAY 1" if example[0] > 1 and example[1] else "CLEAR"
+  for remaining in [25.0, 0.1]:
+   g.distance = float(g.DAILY_GOAL) - remaining
+   g.update_hud()
+   assert(g.progress_label.text.ends_with("%dm TO %s" % [ceili(remaining), ending]))
+   assert(g.stats.daily_streak == 4)
  g.mode = "story"
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)

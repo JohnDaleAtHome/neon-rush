@@ -1539,7 +1539,7 @@ func hurt(side := 0.0):
  # parity). Only while the run continues; the death beat owns zero hearts.
  if hearts > 0:
   var heart_loss := "-1 HEART - %d LEFT" % hearts
-  var hit_source: String = {"ring": "RING", "bolt": "BOLT", "tall": "TALL BLOCK", "low": "LOW BLOCK", "beam": "ARCH", "bridge": "BRIDGE"}.get(last_hit_kind, "")
+  var hit_source: String = {"ring": "RING", "bolt": "BOLT", "tall": "TALL BLOCK", "low": "LOW BLOCK", "beam": "ARCH", "bridge": "GAP"}.get(last_hit_kind, "")
   var named_hazard := story_hit_name()
   if not named_hazard.is_empty(): hit_source = named_hazard
   pickup_feedback = "%s HIT: -1 HEART (%d LEFT)" % [hit_source, hearts] if hit_source != "" else heart_loss

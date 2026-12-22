@@ -68,6 +68,7 @@ func run():
  g.decorate_hazard(h2b,'bridge');h2b.set_meta('kind','bridge');h2b.set_meta('lane',1);h2b.set_meta('collapsed',false);h2b.set_meta('warned',false);g.entities.append(h2b)
  for i in 30: g._process(1./60)
  assert(g.hearts==2,'collapsed bridge catches a grounded runner in any lane')
+ assert(g.status_label.text=='GAP HIT: -1 HEART (2 LEFT)','surviving gap impact names the gap and the lost heart')
  # A timed jump clears the gap even after the collapse.
  clear(g);g.start_level();g.spawn_time=999;g.guard=0;g.hearts=3;g.lane=0;g.player.position.x=-2.2;g.height=1.0;g.velocity=0;g.slide_time=0
  var h3=g.box(Vector3(5.6,0.14,1.6),Vector3(0,0.07,-0.05),Color.WHITE)
@@ -89,5 +90,10 @@ func run():
   g._process(1./60)
   assert(g.last_hit_kind=='bridge' and g.running and g.hearts==3 and not g.shield,'both modes spend the shield, not a heart')
   assert(g.status_label.text=='GAP HIT BLOCKED · SHIELD USED','gap notice names the hit and the spent shield')
+  g.guard=0;g.hearts=3
+  var next_gap=g.box(Vector3(5.6,0.14,1.6),Vector3(0,0.07,-0.05),Color.WHITE)
+  g.decorate_hazard(next_gap,'bridge');next_gap.set_meta('kind','bridge');next_gap.set_meta('lane',1);next_gap.set_meta('collapsed',true);next_gap.set_meta('warned',true);g.entities.append(next_gap)
+  g._process(1./60)
+  assert(g.running and g.hearts==2 and g.status_label.text=='GAP HIT: -1 HEART (2 LEFT)','both modes name the gap after an unshielded hit')
  print('OK')
  quit()

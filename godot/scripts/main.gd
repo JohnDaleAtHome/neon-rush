@@ -957,6 +957,8 @@ func toggle_pause():
     ritual = "%dm to streak day 1" % remaining
    elif remaining > 0 and last_clear.is_empty() and streak == 0 and rng.seed == daily_seed():
     ritual = "%dm to day 1" % remaining
+   elif remaining > 0 and last_clear == yesterday and streak > 0 and rng.seed == daily_seed():
+    ritual = "%dm to streak day %s" % [remaining, format_result_number(streak + 1)]
    var best_pts := int(stats.get("daily", {}).get("best", 0))
    var totals := "%s pts - %d %s · Time %s" % [format_result_number(int(score)), collected, "treat" if collected == 1 else "treats", format_hud_elapsed(int(elapsed))]
    var protection := "Shield blocks 1 hit" if shield else "No shield"
@@ -974,9 +976,6 @@ func toggle_pause():
      message.text += "\n%s pts to beat Daily best" % format_result_number(1 - ahead)
     else:
      message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
-   elif not retry and last_clear == yesterday:
-    if streak == 1: message.text += "\nClear today for a 2-day streak."
-    elif streak >= 2: message.text += "\nClear to reach day %s." % format_result_number(streak + 1)
   elif mode == "chase":
    var danger := "Last heart  /  %s" % pause_shadow_text() if hearts == 1 else "%s  /  Hearts %d" % [pause_shadow_text(), hearts]
    message.text = "PAUSED - your run is frozen.\n%s\n%s\nTime %s · %s" % [danger, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]

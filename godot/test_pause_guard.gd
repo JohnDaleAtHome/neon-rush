@@ -156,7 +156,7 @@ func run():
  for days_ago in [1,2]:
   g.stats["daily_last_date"] = g.date_days_ago(days_ago)
   g.toggle_pause()
-  assert(("Clear today for a 2-day streak." in g.message.text) == (days_ago == 1))
+  assert(("17m to streak day 2 · No shield" in g.message.text) == (days_ago == 1))
   assert(("17m to streak day 1 · No shield" in g.message.text) == (days_ago == 2))
   assert_pause_back(g)
   g.on_action()
@@ -165,15 +165,19 @@ func run():
  g.toggle_pause()
  assert("Daily Ritual: 17m to clear · No shield" in g.message.text, "a previous route cannot promise to start a new streak today")
  g.on_action()
- g.rng.seed = current_daily_seed
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
+ g.toggle_pause()
+ assert("Daily Ritual: 17m to clear · No shield" in g.message.text and not "day 8" in g.message.text)
+ assert_pause_back(g)
+ g.on_action()
+ g.rng.seed = current_daily_seed
  g.chain=2;g.chain_time=2.4
  g.toggle_pause()
- assert("\n1 treat to magnet (2.4s)\n" in g.message.text)
+ assert(g.message.text.ends_with("\n1 treat to magnet (2.4s)"))
  g._process(0.5)
  assert(g.chain==2 and is_equal_approx(g.chain_time,2.4))
- assert(g.message.text.ends_with("Clear to reach day 8."))
+ assert("17m to streak day 8 · No shield" in g.message.text)
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and g.elapsed == 1 and g.stats.daily_streak == 7)

@@ -2274,6 +2274,8 @@ func _process(dt):
     pickup_feedback = "HALFWAY TO YOUR FIRST CLEAR"
    elif not last_clear.is_empty() and last_clear < date_days_ago(1) and streak > 0:
     pickup_feedback = "HALFWAY TO A NEW STREAK"
+   elif last_clear == date_days_ago(1) and streak > 0:
+    pickup_feedback = "HALFWAY TO A %d-DAY STREAK" % (streak + 1)
   pickup_feedback_time = 1.8
  var big_distance_mark := false
  if mode in ["easy","normal","hard","chase","daily"] and int(distance) / 100 > dist_mark:

@@ -178,26 +178,30 @@ func run():
   g.pickup_feedback_time = 0.0
   g._process(0.016)
   assert(not g.status_label.text.begins_with("HALFWAY"))
- # A lapsed streak gets the restart cue only on today's route.
- for example in [[3, true, "HALFWAY TO A NEW STREAK"], [3, false, "HALFWAY TO 300m"], [1, true, "HALFWAY TO 300m"]]:
+ # Midpoint stakes are specific to today's route and the saved clear.
+ for example in [[3, true, "HALFWAY TO A NEW STREAK", 4], [3, false, "HALFWAY TO 300m", 4], [1, true, "HALFWAY TO A 5-DAY STREAK", 4], [1, true, "HALFWAY TO A 2-DAY STREAK", 1], [1, false, "HALFWAY TO 300m", 4], [0, true, "HALFWAY TO 300m", 4]]:
   g.stats["daily_last_date"] = g.date_days_ago(example[0])
-  g.stats["daily_streak"] = 4
+  g.stats["daily_streak"] = example[3]
   g.start_level()
   if not example[1]: g.rng.seed = g.daily_seed() + 1
   g.spawn_time = 999.0
   g.dist_mark = 1
   g.distance = float(g.DAILY_GOAL) / 2.0
   g._process(0.016)
-  assert(g.status_label.text == example[2] and g.stats.daily_streak == 4)
+  assert(g.status_label.text == example[2] and g.stats.daily_streak == example[3])
+  g.pickup_feedback = ""
+  g.pickup_feedback_time = 0.0
+  g._process(0.016)
+  assert(g.path_half_announced and not g.status_label.text.begins_with("HALFWAY"))
   g.distance = float(g.DAILY_GOAL) - 25.1
   g.update_hud()
   assert(g.progress_label.text.ends_with("274 / 300m"))
-  var ending := "STREAK DAY 1" if example[0] > 1 and example[1] else "CLEAR"
+  var ending := "STREAK DAY 1" if example[0] > 1 and example[1] else ("FINISH" if example[0] == 0 else "CLEAR")
   for remaining in [25.0, 0.1]:
    g.distance = float(g.DAILY_GOAL) - remaining
    g.update_hud()
    assert(g.progress_label.text.ends_with("%dm TO %s" % [ceili(remaining), ending]))
-   assert(g.stats.daily_streak == 4)
+   assert(g.stats.daily_streak == example[3])
  g.mode = "story"
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)

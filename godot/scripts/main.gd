@@ -1546,7 +1546,7 @@ func hurt(side := 0.0):
    if level == 1 and last_hit_kind == "tall":
     level_advice = "Serpent: LEFT/RIGHT to dodge." if options.buttons else "Serpent: side swipe or Left/Right."
    if level == 2 and last_hit_kind == "low":
-    level_advice = "Ice patch: JUMP or Space." if options.buttons else "Ice patch: swipe up or press Space."
+    level_advice = "Ice patch: JUMP/Space as it nears." if options.buttons else "Ice patch: swipe up/Space as it nears."
    if level == 2 and last_hit_kind == "beam":
     level_advice = "Branch: SLIDE or Down as it nears." if options.buttons else "Branch: swipe down/Down as it nears."
    if level == 3 and last_hit_kind == "low":

@@ -2763,7 +2763,7 @@ func _process(dt):
    var catch_result := "Shadow caught you: %d %s left." % [hearts, "heart" if hearts == 1 else "hearts"]
    if mode == "story":
     record_story_attempt("shadow checkpoint retry")
-    var advice := "Grab treats. Shields don't stop Shadow." if shield else "Treats repel Shadow. Hits draw it in."
+    var advice := "Shield blocks 1 hit. Treats repel Shadow." if shield else "Treats repel Shadow. Hits draw it in."
     show_beat("The silver bell rings", catch_result + "\n" + advice + "\n" + checkpoint_pieces_text(), "RETRY CHECKPOINT")
     sound("bell")
    else:

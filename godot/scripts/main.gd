@@ -1059,10 +1059,15 @@ func request_discard(destination: String):
   elif mode == "story" and finale: ending = "This attempt ends before the Reunion."
   message.text = prompt + "\n" + ending
   if daily_replay: message.text += "\nToday's clear and streak are kept."
-  elif mode == "daily" and str(stats.get("daily_last_date", "")) == date_days_ago(1):
+  elif mode == "daily":
+   var last_clear := str(stats.get("daily_last_date", ""))
+   var yesterday := date_days_ago(1)
    var streak := int(stats.get("daily_streak", 0))
-   if streak == 1: message.text += "\nClear today for a 2-day streak."
-   elif streak >= 2: message.text += "\nDay %s is still possible with a clear today." % format_result_number(streak + 1)
+   if last_clear == yesterday:
+    if streak == 1: message.text += "\nClear today for a 2-day streak."
+    elif streak >= 2: message.text += "\nDay %s is still possible with a clear today." % format_result_number(streak + 1)
+   elif streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
+    message.text += "\nA clear today starts a new streak."
   if run_goal and mode in ["easy", "normal", "hard", "chase"]:
    message.text += "\nThis Gold goal still counts."
   if destination == "restart" and mode == "mission":

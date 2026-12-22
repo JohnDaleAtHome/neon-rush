@@ -218,18 +218,18 @@ func run():
  var preview := "Reach %dm to clear the Daily Ritual.\nOne unshielded hit ends the run.\nThe route changes at local midnight." % g.DAILY_GOAL
  var first_preview := "Reach %dm for day 1 of your streak.\nOne unshielded hit ends the run.\nThe route changes at local midnight." % g.DAILY_GOAL
  var target: String = g.format_result_number(recorded_best)
- var replay_preview := "Beat %s pts · 1-day streak safe.\nA crash won’t erase today’s clear.\nSame %dm route until local midnight." % [target, g.DAILY_GOAL]
+ var replay_preview := "Beat %s pts · 1-day streak safe.\nA crash won’t erase today’s clear.\nReplay today's %dm route until midnight." % [target, g.DAILY_GOAL]
  assert(g.action.text == "REPLAY DAILY" and replay_preview in g.message.text and preview not in g.message.text)
  g.stats["daily_streak"] = 7
  assert(("Beat %s pts · 7-day streak safe." % target) in g.illustrated_menu_text())
  g.stats.daily.best = 0
- assert("Set a score · 7-day streak safe.\nA crash won’t erase today’s clear.\nSame %dm route until local midnight." % g.DAILY_GOAL in g.illustrated_menu_text())
+ assert("Set a score · 7-day streak safe.\nA crash won’t erase today’s clear.\nReplay today's %dm route until midnight." % g.DAILY_GOAL in g.illustrated_menu_text())
  g.stats.daily.best = recorded_best
  g.stats.erase("daily_streak")
- assert("Replay goal: beat %s pts.\nA crash won’t erase today’s clear.\nSame %dm route until local midnight." % [target, g.DAILY_GOAL] in g.illustrated_menu_text())
+ assert("Replay goal: beat %s pts.\nA crash won’t erase today’s clear.\nReplay today's %dm route until midnight." % [target, g.DAILY_GOAL] in g.illustrated_menu_text())
  assert("streak" not in g.illustrated_menu_text() and g.start_action_label() == "REPLAY DAILY")
  g.stats.daily.best = 0
- assert("Replay goal: set your first score.\nA crash won’t erase today’s clear.\nSame %dm route until local midnight." % g.DAILY_GOAL in g.illustrated_menu_text())
+ assert("Replay goal: set your first score.\nA crash won’t erase today’s clear.\nReplay today's %dm route until midnight." % g.DAILY_GOAL in g.illustrated_menu_text())
  assert("streak" not in g.illustrated_menu_text() and g.start_action_label() == "REPLAY DAILY")
  g.stats.daily.best = recorded_best
  g.stats.erase("daily_last_date")
@@ -306,5 +306,9 @@ func run():
  assert(not g.running and g.stats.daily_streak == 1 and g.stats.daily_last_date == g.daily_date())
  assert("Cleared on the prior route." in g.message.text and "Clear again tomorrow for day 2." in g.message.text)
  assert("Next run uses today's new route." in g.message.text and g.action.text == "REPLAY DAILY")
+ g.return_menu()
+ assert("Replay today's %dm route until midnight." % g.DAILY_GOAL in g.message.text and g.action.text == "REPLAY DAILY")
+ g.on_action()
+ assert(g.running and g.rng.seed == g.daily_seed() and g.stats.daily_streak == 1)
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

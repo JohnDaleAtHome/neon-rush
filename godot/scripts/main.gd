@@ -1574,9 +1574,9 @@ func hurt(side := 0.0):
    if lost_sea_crossing:
     var sea_retry := "Use the center lane on the crossing."
     if last_hit_kind == "low":
-     sea_retry = "Take center to the far end.\nWaves: JUMP or Space." if options.buttons else "Take center to the far end.\nWaves: swipe up or Space."
+     sea_retry = "Take center to the far end.\nLeft wave: JUMP or Space." if options.buttons else "Take center to the far end.\nLeft wave: swipe up or Space."
     elif last_hit_kind == "beam":
-     sea_retry = "Take center to the far end.\nArches: SLIDE or Down." if options.buttons else "Take center to the far end.\nArches: swipe down or Down key."
+     sea_retry = "Take center to the far end.\nRight arch: SLIDE or Down." if options.buttons else "Take center to the far end.\nRight arch: swipe down or Down key."
     level_advice = "Tide Pearl not saved.\n" + sea_retry
     retry_separator = "\n"
    show_beat("The silver bell rings", kept + retry_separator + level_advice, "RETRY CHECKPOINT")

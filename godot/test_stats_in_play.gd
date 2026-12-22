@@ -665,7 +665,7 @@ func run():
   else:
    g.last_hit_kind = chase_hit[0]
    g.hurt()
-  assert("Out of hearts. Hits draw the shadow closer." in g.message.text and g.action.text == "RETRY CHASE")
+  assert("Out of hearts. Grab a shield to block a hit." in g.message.text and g.action.text == "RETRY CHASE")
   assert(g.history[0].outcome.begins_with("Three hits ended the chase."))
   assert(chase_hit[2] in g.message.text, "chase result names the input for the hazard that ended it")
  g.options.buttons = retry_original_buttons

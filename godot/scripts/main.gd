@@ -5994,7 +5994,7 @@ func illustrated_menu_text() -> String:
  if mode == "story" and level > 0 and level < LEVEL_NAMES.size():
   return "Mochi and the Moon Bridge\n\nResume at %s.\n%d of %d bridge pieces saved." % [LEVEL_NAMES[level], pieces.size(), PIECES.size()]
  if mode == "mission":
-  return "Mochi and the Moon Bridge\n\nGather 6 mochi to open Frost Crossing.\nFinish the crossing to face the Guardian."
+  return "Mochi and the Moon Bridge\n\nGather 6 mochi to open Frost Crossing.\nJump low blocks; slide under arches.\nFinish the crossing to face the Guardian."
  if mode == "daily":
   var last_clear := str(stats.get("daily_last_date", ""))
   var streak := int(stats.get("daily_streak", 0))

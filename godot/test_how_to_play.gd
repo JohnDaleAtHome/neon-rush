@@ -135,7 +135,7 @@ func run():
  g.mode_select.select(mission_index)
  g.mode_select.item_selected.emit(mission_index)
  assert(g.action.text == "START MISSION" and g.opening_card.visible)
- assert("Gather 6 mochi to open Frost Crossing.\nFinish the crossing to face the Guardian." in g.message.text)
+ assert("Gather 6 mochi to open Frost Crossing.\nJump low blocks; slide under arches.\nFinish the crossing to face the Guardian." in g.message.text)
  g.return_menu()
  assert("Finish the crossing to face the Guardian." in g.message.text)
  g.mode_select.select(0)

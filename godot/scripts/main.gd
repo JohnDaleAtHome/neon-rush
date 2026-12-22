@@ -1603,6 +1603,9 @@ func hurt(side := 0.0):
     level_advice = "Tide Pearl not saved.\n" + sea_retry
     retry_separator = "\n"
    var retry_cause := "The gap took your last heart.\n" if last_hit_kind == "bridge" else ""
+   if comet_hazard_hint:
+    var comet_hazard: String = {"low": "A low block", "beam": "An arch", "tall": "A tall block"}[last_hit_kind]
+    retry_cause = comet_hazard + " took your last heart.\n"
    show_beat("The silver bell rings", retry_cause + kept + retry_separator + level_advice, "RETRY CHECKPOINT")
    sound("bell")
   # W26 cycle 108: a chase ending on three hits read as a generic journey

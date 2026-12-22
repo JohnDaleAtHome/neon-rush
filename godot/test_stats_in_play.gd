@@ -428,6 +428,14 @@ func run():
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 4)
   var bridge_cue := "All-lane gap: JUMP/Space as bridge falls." if buttons_enabled else "All-lane gap: swipe up/Space as bridge falls."
   assert(("The gap took your last heart.\n4 of 5 bridge pieces safe.\n" + bridge_cue) in g.message.text)
+  for comet_hit in [["low", "A low block"], ["beam", "An arch"], ["tall", "A tall block"]]:
+   g.start_level()
+   g.guard = 0.0
+   g.hearts = 1
+   g.last_hit_kind = comet_hit[0]
+   g.hurt()
+   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 4)
+   assert((comet_hit[1] + " took your last heart.\n4 of 5 bridge pieces safe.\n") in g.message.text)
  g.options.buttons = bridge_original_buttons
  g.pieces = []
  g.level = 0

@@ -70,14 +70,14 @@ func run():
  assert("Missed a day? Your next clear starts a new streak at day 1." in mode_tips[-1])
  assert("MISSION: gather six mochi (jump low blocks) to open Frost Crossing. Slide under arches and jump low blocks until the 18s countdown ends and the Guardian wakes. Notices mark both halfway points." in mode_tips[-2])
  assert("REPLAY MISSION follows a clear; RETRY MISSION follows a defeat. Both start at the mochi phase." in mode_tips[-2])
- assert("Before your first clear, RETRY DAILY starts the same route again until midnight." in help.SECTIONS[4][1].split("\n")[-1])
+ assert("Before today’s clear, RETRY DAILY repeats the route. If an uncleared run ends after the route changes, START TODAY'S DAILY opens the new route." in help.SECTIONS[4][1].split("\n")[-1])
  assert("While paused, tap TURN SOUND ON or TURN SOUND OFF to change audio." in help.SECTIONS[1][1])
  assert("Changed your mind about restarting or leaving? Tap KEEP RUN to resume. To end the attempt, confirm DISCARD & RESTART? or DISCARD & EXIT TO MENU?" in help.SECTIONS[1][1])
  assert("your clear and the bonus points you earned still count" in guardian_steps[6])
  assert(guardian_steps[5] == "STORY ENDING: Stay until Starlight ends to see the Reunion. Leaving or restarting skips the Reunion in this attempt.")
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
- for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","After a clear, REPLAY DAILY runs the same route.","not bridge pieces","current level again","not a restorable journey save","After two hits in one opening, WAIT FOR OPENING","BOLT AIM marks the lane to avoid","it covers every lane","DODGE: change lanes"]:assert(required in text)
+ for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Touch buttons to Left or Right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","REPLAY DAILY runs today’s route again after a clear.","not bridge pieces","current level again","not a restorable journey save","After two hits in one opening, WAIT FOR OPENING","BOLT AIM marks the lane to avoid","it covers every lane","DODGE: change lanes"]:assert(required in text)
  for paused in [false,true]:
   if paused:
    g.start_level();g.toggle_pause()

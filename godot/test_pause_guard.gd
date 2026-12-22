@@ -42,7 +42,7 @@ func run():
  g.on_fresh_pressed()
  assert(g.running and g.paused and g.fresh_button.text == "DISCARD & RESTART?")
  assert(g.pause_button.text == "KEEP RUN")
- assert(g.message.text == "Restart Level 3: Cinnamon Grove?\nYour current attempt will end.\nEarlier bridge pieces are kept.")
+ assert(g.message.text == "Restart Level 3: Cinnamon Grove?\nYour current attempt will end.\n2 of 5 bridge pieces kept.")
  assert_pause_back(g)
  g.on_fresh_pressed()
  assert(g.running and not g.paused and g.elapsed == 0 and g.level == 2 and g.pieces.size() == 2)

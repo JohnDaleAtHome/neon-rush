@@ -5676,7 +5676,14 @@ func open_settings():
   button.text = entry[1]
   button.button_pressed = options[key]
   button.custom_minimum_size.y = 42
-  button.toggled.connect(func(on): options[key] = on; save_options(); apply_options())
+  button.toggled.connect(func(on):
+   options[key] = on
+   save_options()
+   apply_options()
+   if key == "buttons" and mode == "mission" and not running and opening_card.visible:
+    message.text = illustrated_menu_text()
+    adapt_layout()
+  )
   list.add_child(button)
   if key == "buttons":
    var movement_note = Label.new()
@@ -6011,7 +6018,8 @@ func illustrated_menu_text() -> String:
  if mode == "story" and level > 0 and level < LEVEL_NAMES.size():
   return "Mochi and the Moon Bridge\n\nResume at %s.\n%d of %d bridge pieces saved." % [LEVEL_NAMES[level], pieces.size(), PIECES.size()]
  if mode == "mission":
-  return "Mochi and the Moon Bridge\n\nGather 6 mochi to open Frost Crossing.\nJump low blocks. Slide under Frost arches.\nFinish the crossing to face the Guardian."
+  var obstacle_input := "Low block: JUMP. Arch: SLIDE." if options.buttons else "Low block: swipe up. Arch: swipe down."
+  return "Mochi and the Moon Bridge\n\nGather 6 mochi to open Frost Crossing.\n%s\nFinish the crossing to face the Guardian." % obstacle_input
  if mode == "daily":
   var last_clear := str(stats.get("daily_last_date", ""))
   var streak := int(stats.get("daily_streak", 0))

@@ -135,7 +135,21 @@ func run():
  g.mode_select.select(mission_index)
  g.mode_select.item_selected.emit(mission_index)
  assert(g.action.text == "START MISSION" and g.opening_card.visible)
- assert("Gather 6 mochi to open Frost Crossing.\nJump low blocks. Slide under Frost arches.\nFinish the crossing to face the Guardian." in g.message.text)
+ g.options.buttons = false
+ g.return_menu()
+ assert("Gather 6 mochi to open Frost Crossing.\nLow block: swipe up. Arch: swipe down.\nFinish the crossing to face the Guardian." in g.message.text)
+ g.open_settings()
+ var mission_settings = g.overlay_root.get_child(-1).get_child(0).get_child(0)
+ var movement: CheckButton
+ for child in mission_settings.get_children():
+  if child is CheckButton and child.text == "Movement buttons": movement = child
+ assert(movement != null)
+ movement.button_pressed = true
+ assert("Gather 6 mochi to open Frost Crossing.\nLow block: JUMP. Arch: SLIDE.\nFinish the crossing to face the Guardian." in g.message.text)
+ movement.button_pressed = false
+ assert("Low block: swipe up. Arch: swipe down." in g.message.text)
+ mission_settings.get_child(1).pressed.emit()
+ await process_frame
  g.return_menu()
  assert("Finish the crossing to face the Guardian." in g.message.text)
  g.mode_select.select(0)

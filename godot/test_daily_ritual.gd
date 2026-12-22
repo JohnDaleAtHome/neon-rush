@@ -295,6 +295,15 @@ func run():
   assert(g.message.text.begins_with("DAILY REPLAY ENDED") and g.action.text == "REPLAY DAILY")
   var route_message := "%dm short of finish · Same route today" % missed if missed <= 25 else "Same route until local midnight."
   assert(route_message in g.message.text and g.stats.daily_streak == 7)
+ for missed in [18, 26]:
+  g.start_level()
+  g.rng.seed = hash(g.date_days_ago(1)) & 0x7fffffff
+  g.distance = g.DAILY_GOAL - missed
+  g.guard = 0.0
+  g.last_hit_kind = "low"
+  g.hurt()
+  var route_message := "%dm short of finish · New route next" % missed if missed <= 25 else "Next run uses today's new route."
+  assert(g.message.text.begins_with("DAILY REPLAY ENDED") and route_message in g.message.text and g.stats.daily_streak == 7)
  # A finish on the prior layout distinguishes the clear just earned from the fresh route on retry.
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7

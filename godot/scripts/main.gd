@@ -965,7 +965,9 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s" % [ritual, protection, totals]
    if magnet_time > 0.0: message.text += "\n" + pause_magnet_status()
    elif chain > 0 and chain_time > 0.0: message.text += "\n" + pause_chain_status()
-   if retry: message.text += "\nToday's clear is kept."
+   if retry:
+    var needs_first_score: bool = best_pts <= 0 and int(score) <= 0 and rng.seed == daily_seed()
+    message.text += "\nClear kept · Set your first score." if needs_first_score else "\nToday's clear is kept."
    if retry and best_pts > 0:
     var ahead := int(score) - best_pts
     if ahead > 0:

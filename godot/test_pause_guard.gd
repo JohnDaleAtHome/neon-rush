@@ -235,6 +235,16 @@ func run():
   assert(g.message.text.ends_with(sample[2]), "pause replay score context at %s: %s" % [sample, g.message.text])
   g.on_action()
  g.rng.seed = g.daily_seed()
+ g.stats.daily.best = 0
+ for sample in [[0.0, true, "Clear kept · Set your first score."], [1.0, true, "Today's clear is kept."], [0.0, false, "Today's clear is kept."]]:
+  g.score = sample[0]
+  g.rng.seed = g.daily_seed() if sample[1] else g.daily_seed() + 1
+  g.toggle_pause()
+  assert(g.message.text.ends_with(sample[2]) and g.stats.daily.best == 0)
+  assert_pause_back(g)
+  g.on_action()
+ g.stats.daily.best = 3450
+ g.rng.seed = g.daily_seed()
  g.score = 3451.0
  g.toggle_pause()
  assert(g.message.text.ends_with("1 pt over Daily best.") and int(g.stats.daily.best) == 3450)

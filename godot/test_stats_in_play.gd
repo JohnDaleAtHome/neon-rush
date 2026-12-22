@@ -283,7 +283,7 @@ func run():
   g._process(1.0 / 60.0)
   assert(not g.running and g.hearts == hearts_left, "a shadow catch does not use a heart")
   var why := "Shadow caught you: %d %s left." % [hearts_left, "heart" if hearts_left == 1 else "hearts"]
-  assert(why + "\nTreats push it back; hits pull it closer.\n4 of 5 bridge pieces safe." in g.message.text)
+  assert(why + "\nTreats repel Shadow. Hits draw it in.\n4 of 5 bridge pieces safe." in g.message.text)
   assert(g.pieces.size() == 4 and g.action.text == "RETRY CHECKPOINT")
  g.on_action()
  assert(g.running and g.pieces.size() == 4 and g.level == 4 and g.shadow_gap > 2.5)
@@ -675,7 +675,7 @@ func run():
   g.shadow_gap = 2.5
   g._process(1.0 / 60.0)
   assert(not g.running and g.hearts == chase_catch[0] and g.action.text == "RETRY CHASE")
-  assert((chase_catch[1] + "\nTreats push it back; hits pull it closer.") in g.message.text and "Out of hearts" not in g.message.text)
+  assert((chase_catch[1] + "\nTreats repel Shadow. Hits draw it in.") in g.message.text and "Out of hearts" not in g.message.text)
   assert(g.history[0].outcome == "The shadow caught up. Treats push it back.")
  g.mode = "easy"
 

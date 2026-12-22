@@ -2763,14 +2763,14 @@ func _process(dt):
    var catch_result := "Shadow caught you: %d %s left." % [hearts, "heart" if hearts == 1 else "hearts"]
    if mode == "story":
     record_story_attempt("shadow checkpoint retry")
-    var advice := "Grab treats. Shields don't stop Shadow." if shield else "Treats push it back; hits pull it closer."
+    var advice := "Grab treats. Shields don't stop Shadow." if shield else "Treats repel Shadow. Hits draw it in."
     show_beat("The silver bell rings", catch_result + "\n" + advice + "\n" + checkpoint_pieces_text(), "RETRY CHECKPOINT")
     sound("bell")
    else:
     # W26 cycle 201: the story shadow-catch rings the bell; the chase-mode
     # catch ended the run in silence. Sound the defeat like a hazard death.
     if hearts == STARTING_HEARTS: catch_result = "Shadow caught you at full health."
-    catch_result += "\nShield blocks 1 hit. Treats repel Shadow." if shield else "\nTreats push it back; hits pull it closer."
+    catch_result += "\nShield blocks 1 hit. Treats repel Shadow." if shield else "\nTreats repel Shadow. Hits draw it in."
     finish_run(catch_result, "", "The shadow caught up. Treats push it back.")
     sound("hurt", 0.65) # The shadow reaching you sounds lower than a collision.
    return

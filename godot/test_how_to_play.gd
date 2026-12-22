@@ -56,7 +56,7 @@ func run():
  assert(mode_tips[1].begins_with("MAGNET") and mode_tips[2].begins_with("SHIELD:"))
  assert("1 TREAT TO +25 means the next catch scores 25 bonus points but won’t refill the magnet timer." in mode_tips[1])
  assert("It shrinks over time. Unblocked hits pull the Shadow closer; treats push it back." in mode_tips[3])
- assert("TREAT PUSHED THE SHADOW BACK means you’re clear of the TOO CLOSE! warning." in mode_tips[3])
+ assert("TREAT REPELLED SHADOW · GAP SAFE means you’re clear of the TOO CLOSE! warning." in mode_tips[3])
  assert("A shield won’t save you if it catches up, even with hearts left." in mode_tips[3])
  assert("SHIELD: grab a mint bubble. SHIELD READY covers one hit. SHIELD HELD: spare bubbles don’t stack. SHIELD USED? Grab another bubble." in help.SECTIONS[4][1])
  assert("In the Shadow Comet, treats push the shadow back and hits bring it closer. If it catches you, retry the checkpoint." in help.SECTIONS[5][1])

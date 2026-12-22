@@ -121,7 +121,7 @@ func run():
  g.entities.append(rescue)
  g._process(0.016)
  assert(g.collected == 1 and g.shadow_gap >= 6.0 and not "TOO CLOSE!" in g.hud.text)
- assert(g.status_label.text == "TREAT PUSHED THE SHADOW BACK")
+ assert(g.status_label.text == "TREAT REPELLED SHADOW · GAP SAFE")
  var help = load("res://scripts/visuals/how_to_play.gd")
  assert(g.status_label.text in help.SECTIONS[4][1].split("\n")[3])
  g.mode = "story"

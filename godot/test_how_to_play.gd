@@ -67,6 +67,7 @@ func run():
  assert("You can still improve your best Daily score." in mode_tips[-1])
  assert("Reach 300m to clear it. Your first clear starts day 1 of your streak." in mode_tips[-1])
  assert("On a first-clear attempt, HALFWAY TO YOUR FIRST CLEAR appears at 150m." in mode_tips[-1])
+ assert("Missed a day? Your next clear starts a new streak at day 1." in mode_tips[-1])
  assert("MISSION: gather six mochi (jump low blocks) to open Frost Crossing. Slide under arches and jump low blocks until the 18s countdown ends and the Guardian wakes. Notices mark both halfway points." in mode_tips[-2])
  assert("REPLAY MISSION follows a clear; RETRY MISSION follows a defeat. Both start at the mochi phase." in mode_tips[-2])
  assert("Before your first clear, RETRY DAILY starts the same route again until midnight." in help.SECTIONS[4][1].split("\n")[-1])

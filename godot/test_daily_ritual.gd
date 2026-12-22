@@ -283,5 +283,17 @@ func run():
   assert(not g.running and g.action.text == "REPLAY DAILY")
   assert(g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == sample[2])
   assert(sample[3] in g.message.text and ("Back to day 1!" in g.message.text) == (sample[0] == 3 and sample[1] > 0))
+ # A finish on the prior layout distinguishes the clear just earned from the fresh route on retry.
+ g.stats["daily_last_date"] = g.date_days_ago(1)
+ g.stats["daily_streak"] = 7
+ g.start_level()
+ g.rng.seed = hash(g.date_days_ago(1)) & 0x7fffffff
+ assert(g.rng.seed != g.daily_seed())
+ g.spawn_time = 999.0
+ g.distance = g.DAILY_GOAL - 0.05
+ g._process(0.025)
+ assert(not g.running and g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == 8)
+ assert("8 days in a row! Cleared on the prior route." in g.message.text and "New route at local midnight." not in g.message.text)
+ assert("Next run uses today's new route." in g.message.text and g.action.text == "REPLAY DAILY")
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

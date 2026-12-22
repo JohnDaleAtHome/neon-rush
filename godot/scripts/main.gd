@@ -2326,16 +2326,21 @@ func _process(dt):
    stats["daily_streak"] = int(stats.get("daily_streak", 0)) + 1 if extends_streak else 1
   stats["daily_last_date"] = today
   var daily_title := "DAILY REPLAY COMPLETE" if replaying_today else "DAILY RITUAL CLEARED"
+  var current_route: bool = rng.seed == daily_seed()
+  var route_caption := "New route at local midnight." if current_route else "Cleared on the prior route."
   var daily_note := "Today's clear already counted." if replaying_today else "A new seeded run arrives tomorrow"
+  if not current_route:
+   daily_note = "Today's clear already counted. Prior route finished." if replaying_today else route_caption
   var streak := int(stats.get("daily_streak", 0))
   if replaying_today and streak >= 2:
-   daily_note = "Your %d-day streak is safe.\nNew route at local midnight." % streak
+   daily_note = "Your %d-day streak is safe.\n%s" % [streak, route_caption]
   elif replaying_today and streak == 1:
-   daily_note = "Day 1 kept. New route at local midnight."
+   daily_note = "Day 1 kept. " + route_caption
   elif not replaying_today and streak == 1:
-   daily_note = "Back to day 1! New route at local midnight.\nClear it to reach day 2." if restarting_streak else "Day 1! New route at local midnight.\nClear it to reach day 2."
+   var day_one := "Back to day 1!" if restarting_streak else "Day 1!"
+   daily_note = "%s %s\nClear it to reach day 2." % [day_one, route_caption]
   elif not replaying_today and streak >= 2:
-   daily_note = "%d days in a row! New route at local midnight." % streak
+   daily_note = "%d days in a row! %s" % [streak, route_caption]
   finish_run(daily_note, daily_title, "Daily ritual cleared - a new seeded run arrives tomorrow")
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).
@@ -4571,7 +4576,8 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     elif remaining > 0 and last_clear.is_empty() and active_streak == 0:
      result_note = "%dm short of your first Daily clear" % remaining
     if is_new_best: result_note += "\nNew Daily best score!"
-   result_note += "\nSame route until local midnight." if current_route else "\nNext run uses today's new route."
+   if current_route: result_note += "\nSame route until local midnight."
+  if not current_route: result_note += "\nNext run uses today's new route."
  var duration := format_hud_elapsed(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat

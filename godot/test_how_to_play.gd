@@ -150,7 +150,7 @@ func run():
  var chase_index: int = g.mode_names.find("chase")
  g.mode_select.select(chase_index)
  g.mode_select.item_selected.emit(chase_index)
- assert(g.action.text == "START CHASE" and "Treats repel Shadow. Hits draw it in.\nGold goal: 250m and 10 treats." in g.message.text)
+ assert(g.action.text == "START CHASE" and "Treats repel Shadow. Hits draw it in.\nIt can catch you at full health.\nGold goal: 250m and 10 treats." in g.message.text)
  assert(g.fresh_button.text == "NEW STORY JOURNEY")
  g.mode_select.select(0)
  g.mode_select.item_selected.emit(0)

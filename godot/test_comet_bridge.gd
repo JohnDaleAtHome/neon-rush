@@ -81,5 +81,13 @@ func run():
   clear(g);g.spawn_wave()
   if g.entities[0].get_meta('kind')=='bridge': chase_bridge=true
  assert(chase_bridge,'chase mode spawns bridges')
+ # A shield blocks the impact without implying the bridge stayed whole.
+ for mode in ['story','chase']:
+  clear(g);g.mode=mode;g.level=4;g.start_level();g.spawn_time=999;g.guard=0;g.hearts=3;g.shield=true;g.lane=0;g.player.position.x=-2.2;g.height=0;g.velocity=0;g.slide_time=0
+  var gap=g.box(Vector3(5.6,0.14,1.6),Vector3(0,0.07,-0.05),Color.WHITE)
+  g.decorate_hazard(gap,'bridge');gap.set_meta('kind','bridge');gap.set_meta('lane',1);gap.set_meta('collapsed',true);gap.set_meta('warned',true);g.entities.append(gap)
+  g._process(1./60)
+  assert(g.last_hit_kind=='bridge' and g.running and g.hearts==3 and not g.shield,'both modes spend the shield, not a heart')
+  assert(g.status_label.text=='GAP HIT BLOCKED · SHIELD USED','gap notice names the hit and the spent shield')
  print('OK')
  quit()

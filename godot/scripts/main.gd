@@ -1465,6 +1465,7 @@ func hurt(side := 0.0):
   pickup_feedback = "RING BLOCKED - SHIELD USED" if last_hit_kind == "ring" else "BOLT BLOCKED - SHIELD USED" if last_hit_kind == "bolt" else "SHIELD SAVED YOU"
   var named_hazard := story_hit_name()
   if not named_hazard.is_empty(): pickup_feedback = named_hazard + " BLOCKED · SHIELD USED"
+  elif last_hit_kind == "bridge": pickup_feedback = "GAP HIT BLOCKED · SHIELD USED"
   pickup_feedback_time = 1.2
   # Distinguish the shield absorbing a hit from a pickup or lost heart.
   sound("shield_absorb", 1.28 if hearts == 1 else 1.0) # A brighter cue for a last-heart save.

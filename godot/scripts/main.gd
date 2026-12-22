@@ -2266,8 +2266,14 @@ func _process(dt):
  # The Daily ritual ends at a fixed distance; say so at the halfway point.
  if mode == "daily" and not path_half_announced and distance >= DAILY_GOAL / 2.0 and distance < DAILY_GOAL:
   path_half_announced = true
-  var first_clear_pending: bool = str(stats.get("daily_last_date", "")).is_empty() and int(stats.get("daily_streak", 0)) == 0 and rng.seed == daily_seed()
-  pickup_feedback = "HALFWAY TO YOUR FIRST CLEAR" if first_clear_pending else "HALFWAY TO %dm" % DAILY_GOAL
+  var last_clear := str(stats.get("daily_last_date", ""))
+  var streak := int(stats.get("daily_streak", 0))
+  pickup_feedback = "HALFWAY TO %dm" % DAILY_GOAL
+  if rng.seed == daily_seed():
+   if last_clear.is_empty() and streak == 0:
+    pickup_feedback = "HALFWAY TO YOUR FIRST CLEAR"
+   elif not last_clear.is_empty() and last_clear < date_days_ago(1) and streak > 0:
+    pickup_feedback = "HALFWAY TO A NEW STREAK"
   pickup_feedback_time = 1.8
  var big_distance_mark := false
  if mode in ["easy","normal","hard","chase","daily"] and int(distance) / 100 > dist_mark:

@@ -179,6 +179,7 @@ func run():
  assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
  g.return_menu()
  var preview := "Reach %dm to clear the Daily Ritual.\nThe route changes at local midnight." % g.DAILY_GOAL
+ var first_preview := "Reach %dm for day 1 of your streak.\nThe route changes at local midnight." % g.DAILY_GOAL
  var target: String = g.format_result_number(recorded_best)
  var replay_preview := "Beat %s pts · 1-day streak safe.\nSame %dm route until local midnight." % [target, g.DAILY_GOAL]
  assert(g.action.text == "REPLAY DAILY" and replay_preview in g.message.text and preview not in g.message.text)
@@ -196,7 +197,7 @@ func run():
  assert(preview not in g.message.text)
  g.mode_select.select(daily_index)
  g.mode_select.item_selected.emit(daily_index)
- assert(g.action.text == "START DAILY" and preview in g.message.text and replay_preview not in g.message.text)
+ assert(g.action.text == "START DAILY" and first_preview in g.message.text and replay_preview not in g.message.text)
  var restart_preview := "Reach %dm to start a new streak." % g.DAILY_GOAL
  for example in [[1, 1, "Reach 300m for a 2-day streak."], [1, 7, "Reach 300m to make it 8 days in a row."], [2, 7, restart_preview], [2, 1, restart_preview], [2, 0, preview], [1, 0, preview], [-1, 7, preview]]:
   g.stats["daily_last_date"] = g.date_days_ago(example[0])

@@ -208,6 +208,14 @@ func run():
   assert(not g.running and g.stats.daily_streak == example[1])
  # Restart/exit confirmation explains which streak goal is still possible.
  for destination in ["restart", "menu"]:
+  g.stats.erase("daily_last_date")
+  g.stats.erase("daily_streak")
+  g.start_level()
+  g.toggle_pause()
+  g.request_discard(destination)
+  assert(g.message.text.ends_with("Your current attempt will end.\nDay 1 is still possible with a clear today."))
+  assert(g.action.text == "KEEP RUN" and g.running and g.paused and not g.stats.has("daily_last_date"))
+  g.on_action()
   for sample in [[1, 1, "Clear today for a 2-day streak."], [1, 4, "Day 5 is still possible with a clear today."], [2, 1, "A clear today starts a new streak."], [3, 7, "A clear today starts a new streak."], [2, 0, ""], [1, 0, ""], [-1, 7, ""], [0, 1, "Today's clear and streak are kept."]]:
    g.stats["daily_last_date"] = g.date_days_ago(sample[0])
    g.stats["daily_streak"] = sample[1]

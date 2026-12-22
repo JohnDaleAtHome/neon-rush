@@ -148,7 +148,7 @@ func run():
  assert(not "Today's clear is kept." in g.message.text)
  assert_pause_back(g)
  g.on_fresh_pressed()
- assert(g.message.text == "Restart the Daily run?\nThe course stays the same all day.\nYour current attempt will end.")
+ assert(g.message.text == "Restart the Daily run?\nThe course stays the same all day.\nYour current attempt will end.\nDay 1 is still possible with a clear today.")
  assert(g.running and g.paused and g.elapsed == 1)
  g.on_action()
  assert(g.running and not g.paused and g.elapsed == 1 and not g.shield)

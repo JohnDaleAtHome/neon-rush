@@ -378,7 +378,7 @@ func run():
   assert("3 of 5 bridge pieces safe.\n" + ("Lightning gate: SLIDE/Down as it nears." if buttons_enabled else "Lightning gate: swipe down/↓ as it nears.") in g.message.text)
   assert("whirlpool" not in g.message.text)
  g.options.buttons = buttons_before_branch
- for hit_case in [[0, "low", "HAY BALE"], [0, "tall", "BEE SWARM"], [1, "low", "CRATER"], [1, "tall", "SERPENT"], [1, "beam", "ARCH"]]:
+ for hit_case in [[0, "low", "HAY BALE"], [0, "tall", "BEE SWARM"], [1, "low", "CRATER"], [1, "tall", "SERPENT"], [1, "beam", "ARCH"], [2, "low", "ICE PATCH"], [2, "beam", "BRANCH"], [3, "low", "WHIRLPOOL"], [3, "beam", "LIGHTNING GATE"]]:
   g.level = hit_case[0]
   g.pieces = g.PIECES.slice(0, g.level)
   g.start_level()

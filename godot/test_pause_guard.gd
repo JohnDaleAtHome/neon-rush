@@ -461,9 +461,18 @@ func run():
   g.on_action()
  g.shield = true
  g.magnet_time = 1.4
+ g.hearts = 1
+ g.toggle_pause()
+ g.on_fresh_pressed()
+ assert(g.message.text.ends_with("Restart loses shield and magnet.\nRestart refills to 3 hearts."))
+ assert(g.hearts == 1)
+ assert_pause_back(g)
+ g.on_action()
+ assert(g.hearts == 1 and not g.paused)
  g.toggle_pause()
  g.on_fresh_pressed()
  g.on_fresh_pressed()
+ assert(g.hearts == g.STARTING_HEARTS)
  assert(not g.paused and g.running and g.mode == "chase" and g.shadow_gap == 20.0 and g.elapsed == 0.0)
  assert(not g.shield and g.magnet_time == 0.0, "Confirmed restart clears both pickups")
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")

@@ -142,6 +142,25 @@ func run():
  g.pickup_feedback_time = 0.0
  g._process(0.016)
  assert(g.pickup_feedback != "HALFWAY TO 300m", "Daily halfway notice fires once")
+ # The first-clear cue uses the live label and never claims a saved streak.
+ g.stats.erase("daily_last_date")
+ g.stats.erase("daily_streak")
+ for current_route in [true, false]:
+  g.start_level()
+  if not current_route: g.rng.seed = g.daily_seed() + 1
+  g.spawn_time = 999.0
+  g.dist_mark = 1
+  g.distance = float(g.DAILY_GOAL) / 2.0 - 1.0
+  g._process(0.016)
+  assert(not g.path_half_announced)
+  g.distance = float(g.DAILY_GOAL) / 2.0 + 1.0
+  g._process(0.016)
+  assert(g.status_label.text == ("HALFWAY TO YOUR FIRST CLEAR" if current_route else "HALFWAY TO 300m"))
+  assert(g.path_half_announced and not g.stats.has("daily_streak"))
+  g.pickup_feedback = ""
+  g.pickup_feedback_time = 0.0
+  g._process(0.016)
+  assert(not g.status_label.text.begins_with("HALFWAY"))
  g.mode = "story"
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)

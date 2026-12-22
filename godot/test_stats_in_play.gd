@@ -669,7 +669,7 @@ func run():
   else:
    g.last_hit_kind = chase_hit[0]
    g.hurt()
-  var expected_loss := "The gap took your last heart." if chase_hit[0] == "bridge" else "Out of hearts. Grab a shield to block a hit."
+  var expected_loss: String = {"bridge": "The gap", "low": "A low block", "beam": "An arch", "tall": "A tall block"}[chase_hit[0]] + " took your last heart."
   assert(expected_loss in g.message.text and g.action.text == "RETRY CHASE")
   assert(g.history[0].outcome.begins_with("Three hits ended the chase."))
   assert(chase_hit[2] in g.message.text, "chase result names the input for the hazard that ended it")

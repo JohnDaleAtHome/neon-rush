@@ -1654,8 +1654,8 @@ func hurt(side := 0.0):
    if last_hit_kind == "beam" and not options.buttons: chase_fix = "Arch: swipe down or Down as it nears."
    if last_hit_kind == "tall" and not options.buttons: chase_fix = "Tall: side swipe or Left/Right. No jump."
    if last_hit_kind == "bridge": chase_fix = bridge_retry_tip()
-   var chase_loss := "Out of hearts. Grab a shield to block a hit."
-   if last_hit_kind == "bridge": chase_loss = "The gap took your last heart."
+   var chase_hazard: String = {"bridge": "The gap", "low": "A low block", "beam": "An arch", "tall": "A tall block"}.get(last_hit_kind, "")
+   var chase_loss := chase_hazard + " took your last heart." if not chase_hazard.is_empty() else "Out of hearts. Grab a shield to block a hit."
    finish_run(chase_loss + ("\n" + chase_fix if chase_fix != "" else ""), "", "Three hits ended the chase. Each hit also pulled the shadow closer.")
   else: finish_run("Three hits ended this journey. Try a new route.")
   # Play after the results card has stopped the run audio. Story keeps its bell.

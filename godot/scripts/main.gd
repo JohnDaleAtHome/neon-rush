@@ -4525,6 +4525,8 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
    result_note = "New Daily best score!" if is_new_best else "Ritual goal reached: %dm" % DAILY_GOAL
    if title_override in ["DAILY RITUAL CLEARED", "DAILY REPLAY COMPLETE"] and run_best_at_start <= 0 and int(score) > 0:
     result_note = "First Daily score!"
+   elif title_override == "DAILY REPLAY COMPLETE" and int(record.best) <= 0 and int(score) <= 0:
+    result_note = "Replay to set your first score."
    elif title_override == "DAILY REPLAY COMPLETE" and not is_new_best:
     var best_label := "Matched Daily best" if score_shortfall == 0 and run_best_at_start > 0 else "Daily best"
     result_note = "%s: %s pts" % [best_label, format_result_number(int(record.best))]

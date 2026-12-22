@@ -195,7 +195,7 @@ func run():
  assert(("Clear kept · %s pts shy of best" % g.format_result_number(crash_gap)) in g.message.text)
  assert("Same route until local midnight." in g.message.text and g.action.text == "REPLAY DAILY")
  assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
- for example in [[false, 0, "Today's clear still counts."], [false, 1450, "Clear kept · First Daily score!"], [true, 1450, "First Daily score!"]]:
+ for example in [[false, 0, "Today's clear still counts."], [false, 1450, "Clear kept · First Daily score!"], [true, 0, "Replay to set your first score."], [true, 1450, "First Daily score!"]]:
   g.stats.daily.best = 0
   g.start_level()
   g.spawn_time = 999.0
@@ -209,6 +209,8 @@ func run():
    g.hurt()
   assert(not g.running and g.stats.daily.best == example[1] and g.stats.daily_streak == 1)
   assert(example[2] in g.message.text and "New Daily best" not in g.message.text and g.action.text == "REPLAY DAILY")
+  if example[0] and example[1] == 0:
+   assert("DAILY REPLAY COMPLETE" in g.message.text and "Daily best: 0 pts" not in g.message.text)
  g.stats.daily.best = recorded_best
  g.return_menu()
  var preview := "Reach %dm to clear the Daily Ritual.\nThe route changes at local midnight." % g.DAILY_GOAL

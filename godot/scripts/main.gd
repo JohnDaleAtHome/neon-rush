@@ -952,12 +952,15 @@ func toggle_pause():
    var yesterday := date_days_ago(1)
    var streak := int(stats.get("daily_streak", 0))
    var remaining := maxi(0, DAILY_GOAL - int(distance))
+   var current_route: bool = rng.seed == daily_seed()
    var ritual := "Daily replay: %dm to finish" % remaining if retry else "Daily Ritual: %dm to clear" % remaining
-   if remaining > 0 and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and rng.seed == daily_seed():
+   if not current_route:
+    ritual = "Prior Daily: %dm to %s" % [remaining, "finish" if retry else "clear"]
+   if remaining > 0 and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and current_route:
     ritual = "%dm to streak day 1" % remaining
-   elif remaining > 0 and last_clear.is_empty() and streak == 0 and rng.seed == daily_seed():
+   elif remaining > 0 and last_clear.is_empty() and streak == 0 and current_route:
     ritual = "%dm to day 1" % remaining
-   elif remaining > 0 and last_clear == yesterday and streak > 0 and rng.seed == daily_seed():
+   elif remaining > 0 and last_clear == yesterday and streak > 0 and current_route:
     ritual = "%dm to streak day %s" % [remaining, format_result_number(streak + 1)]
    var best_pts := int(stats.get("daily", {}).get("best", 0))
    var totals := "%s pts - %d %s · Time %s" % [format_result_number(int(score)), collected, "treat" if collected == 1 else "treats", format_hud_elapsed(int(elapsed))]
@@ -966,7 +969,7 @@ func toggle_pause():
    if magnet_time > 0.0: message.text += "\n" + pause_magnet_status()
    elif chain > 0 and chain_time > 0.0: message.text += "\n" + pause_chain_status()
    if retry:
-    var needs_first_score: bool = best_pts <= 0 and int(score) <= 0 and rng.seed == daily_seed()
+    var needs_first_score: bool = best_pts <= 0 and int(score) <= 0 and current_route
     message.text += "\nClear kept · Set your first score." if needs_first_score else "\nToday's clear is kept."
    if retry and best_pts > 0:
     var ahead := int(score) - best_pts
@@ -974,7 +977,7 @@ func toggle_pause():
      message.text += "\n%s %s over Daily best." % [format_result_number(ahead), "pt" if ahead == 1 else "pts"]
     elif ahead == 0:
      message.text += "\nDaily best matched · 1 pt to beat it"
-    elif -ahead * 10 <= best_pts or (remaining > 0 and remaining <= 25 and rng.seed == daily_seed()):
+    elif -ahead * 10 <= best_pts or (remaining > 0 and remaining <= 25 and current_route):
      message.text += "\n%s pts to beat Daily best" % format_result_number(1 - ahead)
     else:
      message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)

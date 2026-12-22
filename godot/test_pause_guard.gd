@@ -163,12 +163,12 @@ func run():
  var current_daily_seed: int = g.rng.seed
  g.rng.seed = current_daily_seed + 1
  g.toggle_pause()
- assert("Daily Ritual: 17m to clear · No shield" in g.message.text, "a previous route cannot promise to start a new streak today")
+ assert("Prior Daily: 17m to clear · No shield" in g.message.text, "a previous route cannot promise to start a new streak today")
  g.on_action()
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.toggle_pause()
- assert("Daily Ritual: 17m to clear · No shield" in g.message.text and not "day 8" in g.message.text)
+ assert("Prior Daily: 17m to clear · No shield" in g.message.text and not "day 8" in g.message.text)
  assert_pause_back(g)
  g.on_action()
  g.rng.seed = current_daily_seed

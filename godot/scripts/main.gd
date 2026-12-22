@@ -785,7 +785,7 @@ func pause_shadow_text() -> String:
 
 func pause_shadow_advice() -> String:
  if shadow_gap >= 6.0: return ""
- return "\nGrab treats. Shield won't stop Shadow." if shield else "\nTreats repel Shadow. Hits draw it in."
+ return "\nGrab treats. Shield won't stop Shadow." if shield else "\nGrab treats to push Shadow back."
 
 func starlight_seconds_left() -> int:
  return maxi(1, ceili(star_storm.DURATION - star_storm.age))

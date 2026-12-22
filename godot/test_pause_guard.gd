@@ -110,7 +110,7 @@ func run():
  g.update_hud()
  assert("Last heart   Bridge 4 / 5" in g.hud.text and "Shadow 4.2m" in g.hud.text)
  g.toggle_pause()
- assert(g.message.text.ends_with("14s to Eclipse Key · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\nTreats repel Shadow. Hits draw it in."), g.message.text)
+ assert(g.message.text.ends_with("14s to Eclipse Key · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\nGrab treats to push Shadow back."), g.message.text)
  assert_pause_back(g)
  g._process(2)
  assert(g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2))
@@ -417,7 +417,7 @@ func run():
  for gap in [5.99, 6.0]:
   g.shadow_gap = gap
   g.toggle_pause()
-  assert(g.message.text.ends_with("Treats repel Shadow. Hits draw it in.") == (gap < 6.0))
+  assert(g.message.text.ends_with("Grab treats to push Shadow back.") == (gap < 6.0))
   assert_pause_back(g)
   g.on_action()
   assert(g.shadow_gap == gap)

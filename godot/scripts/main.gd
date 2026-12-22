@@ -3921,8 +3921,11 @@ func update_hud():
   var daily_left := DAILY_GOAL - int(distance)
   if daily_left > 0 and daily_left <= 25:
    var today := daily_date()
-   var goal_verb := "FINISH" if str(stats.get("daily_last_date", "")) == today else "CLEAR"
-   progress_label.text = "DAILY %s · %dm TO %s" % [today.substr(5,5), daily_left, goal_verb]
+   var last_clear := str(stats.get("daily_last_date", ""))
+   var goal_label := "FINISH" if last_clear == today else "CLEAR"
+   if last_clear.is_empty() and int(stats.get("daily_streak", 0)) == 0 and rng.seed == daily_seed():
+    goal_label = "FIRST CLEAR"
+   progress_label.text = "DAILY %s · %dm TO %s" % [today.substr(5,5), daily_left, goal_label]
  elif running and mode in ["easy","normal","hard","chase"]:
   progress_label.text = "GOLD EARNED" if run_goal else "EARN GOLD: %d / 250m + %d / 10 TREATS" % [mini(250,int(distance)),mini(10,collected)]
   if not run_goal:

@@ -148,6 +148,13 @@ func run():
  for current_route in [true, false]:
   g.start_level()
   if not current_route: g.rng.seed = g.daily_seed() + 1
+  g.distance = float(g.DAILY_GOAL) - 25.1
+  g.update_hud()
+  assert(g.progress_label.text.ends_with("274 / 300m"))
+  for remaining in [25.0, 0.1]:
+   g.distance = float(g.DAILY_GOAL) - remaining
+   g.update_hud()
+   assert(g.progress_label.text.ends_with("%dm TO %s" % [ceili(remaining), "FIRST CLEAR" if current_route else "CLEAR"]))
   g.spawn_time = 999.0
   g.dist_mark = 1
   g.distance = float(g.DAILY_GOAL) / 2.0 - 1.0

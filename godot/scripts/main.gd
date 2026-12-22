@@ -3936,21 +3936,23 @@ func update_hud():
    if not paused and message.text in ["NO SAFE LANE", "ECLIPSE RING - ALL LANES"]:
     message.text = mission_guardian_intro() if banner_time > 0.0 else ""
  elif running and mode == "daily":
-  progress_label.text = "DAILY %s - %d / %dm" % [daily_date().substr(5,5), mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
+  var today := daily_date()
+  var current_route: bool = rng.seed == daily_seed()
+  var route_label := "DAILY %s" % today.substr(5,5) if current_route else "PRIOR DAILY"
+  progress_label.text = "%s - %d / %dm" % [route_label, mini(DAILY_GOAL,int(distance)), DAILY_GOAL]
   var daily_left := DAILY_GOAL - int(distance)
   if daily_left > 0 and daily_left <= 25:
-   var today := daily_date()
    var last_clear := str(stats.get("daily_last_date", ""))
    var goal_label := "FINISH" if last_clear == today else "CLEAR"
    var streak := int(stats.get("daily_streak", 0))
-   if rng.seed == daily_seed():
+   if current_route:
     if last_clear.is_empty() and streak == 0:
      goal_label = "FIRST CLEAR"
     elif not last_clear.is_empty() and last_clear < date_days_ago(1) and streak > 0:
      goal_label = "STREAK DAY 1"
     elif last_clear == date_days_ago(1) and streak > 0:
      goal_label = "STREAK DAY %d" % (streak + 1)
-   progress_label.text = "DAILY %s · %dm TO %s" % [today.substr(5,5), daily_left, goal_label]
+   progress_label.text = "%s · %dm TO %s" % [route_label, daily_left, goal_label]
  elif running and mode in ["easy","normal","hard","chase"]:
   progress_label.text = "GOLD EARNED" if run_goal else "EARN GOLD: %d / 250m + %d / 10 TREATS" % [mini(250,int(distance)),mini(10,collected)]
   if not run_goal:

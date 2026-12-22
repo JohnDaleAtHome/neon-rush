@@ -101,7 +101,7 @@ func run():
  assert(g.status_label.text == "SHIELD READY · BLOCKS 1 HIT")
  g.shadow_gap = 5.7
  g.update_hud()
- assert(g.status_label.text == "GRAB TREATS · SHIELD CAN'T STOP SHADOW")
+ assert(g.status_label.text == "TREATS REPEL SHADOW · SHIELD WON'T")
  g.pickup_feedback = "SHIELD UP"
  g.pickup_feedback_time = 1.0
  g.update_hud()
@@ -135,7 +135,7 @@ func run():
  assert(g.status_label.text == "SHIELD READY · BLOCKS 1 HIT")
  g.shadow_gap = 5.9
  g.update_hud()
- assert(g.status_label.text == "GRAB TREATS · SHIELD CAN'T STOP SHADOW")
+ assert(g.status_label.text == "TREATS REPEL SHADOW · SHIELD WON'T")
  g.magnet_time = 1.5
  g.update_hud()
  assert(g.status_label.text == "SHIELD + MAGNET 1.5s")

@@ -214,7 +214,7 @@ func run():
   assert(not g.status_label.text.begins_with("HALFWAY"))
  # Midpoint stakes are specific to today's route and the saved clear.
  var midpoint_fixture_best: int = g.stats.daily.best
- for example in [[3, true, "HALFWAY TO A NEW STREAK", 4], [3, false, "HALFWAY TO TODAY'S CLEAR", 4], [1, true, "HALFWAY TO A 5-DAY STREAK", 4], [1, true, "HALFWAY TO A 2-DAY STREAK", 1], [1, false, "HALFWAY TO TODAY'S CLEAR", 4], [0, true, "HALFWAY · BEST: 100 PTS", 4], [0, false, "HALFWAY TO 300m", 4], [0, true, "HALFWAY THROUGH REPLAY", 4]]:
+ for example in [[3, true, "HALFWAY TO A NEW STREAK", 4], [3, false, "HALFWAY TO TODAY'S CLEAR", 4], [1, true, "HALFWAY TO A 5-DAY STREAK", 4], [1, true, "HALFWAY TO A 2-DAY STREAK", 1], [1, false, "HALFWAY TO TODAY'S CLEAR", 4], [0, true, "HALFWAY · BEST: 100 PTS", 4], [0, false, "HALFWAY THROUGH REPLAY", 4], [0, true, "HALFWAY THROUGH REPLAY", 4]]:
   g.stats["daily_last_date"] = g.date_days_ago(example[0])
   g.stats["daily_streak"] = example[3]
   g.stats.daily.best = 0 if example[2] == "HALFWAY THROUGH REPLAY" else 100

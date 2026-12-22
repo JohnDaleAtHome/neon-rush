@@ -3753,8 +3753,8 @@ func update_hud():
     best_line = "Goal: reach %dm" % DAILY_GOAL
     var streak := int(stats.get("daily_streak", 0))
     var yesterday := date_days_ago(1)
-    if last_clear == yesterday:
-     if streak >= 1: best_line = "%dm → %d-day streak" % [DAILY_GOAL, streak + 1]
+    if running and last_clear == yesterday and streak >= 1 and distance < DAILY_GOAL and rng.seed == daily_seed():
+     best_line = "%dm to streak day %s" % [DAILY_GOAL - int(distance), format_result_number(streak + 1)]
     elif running and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and distance < DAILY_GOAL and rng.seed == daily_seed():
      best_line = "%dm to streak day 1" % (DAILY_GOAL - int(distance))
     elif running and last_clear.is_empty() and streak == 0 and distance < DAILY_GOAL and rng.seed == daily_seed():

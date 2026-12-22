@@ -73,14 +73,24 @@ func run():
  g.stats["daily_streak"] = 1
  g.start_level()
  assert(g.message.text.begins_with("Clear 300m for a 2-day streak."))
- assert(g.hud.text.contains("300m → 2-day streak") and g.stats.daily_streak == 1)
+ assert(g.hud.text.contains("300m to streak day 2") and g.stats.daily_streak == 1)
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.start_level()
  assert(not "2-day streak" in g.message.text and g.hud.text.contains("300m to streak day 1"))
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.update_hud()
- assert(g.hud.text.contains("300m → 8-day streak") and g.stats.daily_streak == 7)
+ assert(g.hud.text.contains("300m to streak day 8") and g.stats.daily_streak == 7)
+ var active_seed: int = g.rng.seed
+ for sample in [[184.2, 116], [299.9, 1]]:
+  g.distance = sample[0]
+  g.update_hud()
+  assert("%dm to streak day 8" % sample[1] in g.hud.text and g.stats.daily_streak == 7)
+ g.rng.seed = active_seed + 1
+ g.update_hud()
+ assert("Goal: reach 300m" in g.hud.text and not "streak day 8" in g.hud.text)
+ g.rng.seed = active_seed
+ g.distance = 0.0
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.update_hud()
  assert(g.hud.text.contains("300m to streak day 1") and g.stats.daily_streak == 7, "the HUD names day 1 without changing the expired record")

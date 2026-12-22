@@ -2321,6 +2321,8 @@ func _process(dt):
     pickup_feedback = "HALFWAY TO A %d-DAY STREAK" % (streak + 1)
    elif last_clear == daily_date():
     pickup_feedback = "HALFWAY · BEST: %s PTS" % format_result_number(run_best_at_start) if run_best_at_start > 0 else "HALFWAY THROUGH REPLAY"
+  elif last_clear != daily_date():
+   pickup_feedback = "HALFWAY TO TODAY'S CLEAR"
   pickup_feedback_time = 1.8
  var big_distance_mark := false
  if mode in ["easy","normal","hard","chase","daily"] and int(distance) / 100 > dist_mark:

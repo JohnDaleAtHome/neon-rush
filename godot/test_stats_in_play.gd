@@ -127,6 +127,13 @@ func run():
  g.score = 75
  g.update_hud()
  assert(g.hud.text.contains("Cleared · Best 100 pts"), "the replay HUD shows the stored best outside the near-record window")
+ for sample in [[274.9, true, "Best 100 pts"], [275.0, true, "26 pts to beat best"], [299.9, true, "26 pts to beat best"], [275.0, false, "Best 100 pts"]]:
+  g.distance = sample[0]
+  g.rng.seed = g.daily_seed() if sample[1] else g.daily_seed() + 1
+  g.update_hud()
+  assert(g.hud.text.contains("Cleared · " + sample[2]), "Daily replay HUD case %s: %s" % [sample, g.hud.text])
+ g.distance = 0.0
+ g.rng.seed = g.daily_seed()
  g.score = 76
  g.update_hud()
  assert(g.hud.text.contains("Cleared · 25 pts to beat best"))

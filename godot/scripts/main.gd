@@ -4066,7 +4066,7 @@ func update_hud():
  if (mode == "chase" or (mode == "story" and level == 4 and not unlock)) and running and not paused and shield and shadow_gap < 6.0 and pickup_feedback_time <= 0.0 and magnet_time <= 0.0 and chain == 0:
   status_label.text = "GRAB TREATS · SHIELD CAN'T STOP SHADOW"
  if status_label.text.is_empty() and running and not paused and shadow_gap < 6.0 and (mode == "chase" or (mode == "story" and level == 4 and not unlock)):
-  status_label.text = "COLLECT TREATS TO PUSH IT BACK"
+  status_label.text = "GRAB TREATS TO REPEL SHADOW"
  # A visible story strip pushes the message and progress labels down so nothing overlaps,
  # in compact layouts (where their base positions collide with the strip) and whenever the
  # strip wraps to two lines.

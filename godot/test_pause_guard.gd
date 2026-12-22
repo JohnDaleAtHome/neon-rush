@@ -138,11 +138,12 @@ func run():
  assert(g.pending_advance and g.action.text == "OFFER A MOCHI" and g.pieces.size() == 4)
  g.mode = "daily"
  g.stats.erase("daily_last_date")
+ g.stats.erase("daily_streak")
  g.start_level()
  g._process(1)
  g.distance = 283.1
  g.toggle_pause()
- assert("Daily Ritual: 17m to clear · No shield" in g.message.text)
+ assert("17m to day 1 · No shield" in g.message.text, "a first Daily pause shows what the remaining distance earns")
  assert("Time 1s" in g.message.text and not "Best Daily score" in g.message.text)
  assert(not "Today's clear is kept." in g.message.text)
  assert_pause_back(g)

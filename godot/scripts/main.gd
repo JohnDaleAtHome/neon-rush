@@ -1467,7 +1467,7 @@ func hurt(side := 0.0):
   # save text never actually displayed.
   pickup_feedback = "RING BLOCKED - SHIELD USED" if last_hit_kind == "ring" else "BOLT BLOCKED - SHIELD USED" if last_hit_kind == "bolt" else "SHIELD SAVED YOU"
   var named_hazard := story_hit_name()
-  if mode == "chase": named_hazard = {"low": "LOW BLOCK", "beam": "ARCH", "tall": "TALL BLOCK"}.get(last_hit_kind, "")
+  if mode == "chase" or (mode == "story" and level == 4): named_hazard = {"low": "LOW BLOCK", "beam": "ARCH", "tall": "TALL BLOCK"}.get(last_hit_kind, "")
   if not named_hazard.is_empty(): pickup_feedback = named_hazard + " BLOCKED · SHIELD USED"
   elif last_hit_kind == "bridge": pickup_feedback = "GAP HIT BLOCKED · SHIELD USED"
   pickup_feedback_time = 1.2

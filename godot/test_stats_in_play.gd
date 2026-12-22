@@ -417,6 +417,16 @@ func run():
  assert("lightning gate" in g.message.text.to_lower() and "collapsing" not in g.message.text, "Storm Sea retry names its own hazards")
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)
+ for hit_name in [["low", "LOW BLOCK STOPPED"], ["beam", "ARCH BLOCKED"], ["tall", "TALL BLOCK STOPPED"]]:
+  g.start_level()
+  g.guard = 0.0
+  g.hearts = 3
+  g.shield = true
+  g.last_hit_kind = hit_name[0]
+  g.hurt()
+  g.update_hud()
+  assert(g.running and not g.shield and g.hearts == 3)
+  assert(g.status_label.text == hit_name[1] + " · SHIELD USED")
  var bridge_original_buttons: bool = g.options.buttons
  for buttons_enabled in [false, true]:
   g.options.buttons = buttons_enabled

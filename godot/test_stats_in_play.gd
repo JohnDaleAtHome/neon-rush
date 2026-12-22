@@ -307,7 +307,7 @@ func run():
   g.last_hit_kind = "tall"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.is_empty())
-  var bee_hint := "Bee swarm: LEFT/RIGHT to dodge." if buttons_enabled else "Bee swarm: side swipe or Left/Right."
+  var bee_hint := "Bee swarm: LEFT/RIGHT. No jump." if buttons_enabled else "Bee swarm: side swipe/← →. No jump."
   assert("No bridge pieces to lose yet.\n" + bee_hint in g.message.text)
   assert("Hay bale" not in g.message.text)
  g.options.buttons = meadow_original_buttons
@@ -331,7 +331,7 @@ func run():
   g.last_hit_kind = "tall"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 1)
-  var serpent_hint := "Serpent: LEFT/RIGHT to dodge." if buttons_enabled else "Serpent: side swipe or Left/Right."
+  var serpent_hint := "Serpent: LEFT/RIGHT. No jump." if buttons_enabled else "Serpent: side swipe/← →. No jump."
   assert("1 of 5 bridge pieces safe.\n" + serpent_hint in g.message.text)
   assert("Jump low blocks." not in g.message.text)
  g.options.buttons = dunes_original_buttons

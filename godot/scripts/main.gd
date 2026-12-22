@@ -1540,11 +1540,11 @@ func hurt(side := 0.0):
    if level == 0 and last_hit_kind == "low":
     level_advice = "Hay bale: JUMP/Space as it nears." if options.buttons else "Hay bale: swipe up/Space as it nears."
    if level == 0 and last_hit_kind == "tall":
-    level_advice = "Bee swarm: LEFT/RIGHT to dodge." if options.buttons else "Bee swarm: side swipe or Left/Right."
+    level_advice = "Bee swarm: LEFT/RIGHT. No jump." if options.buttons else "Bee swarm: side swipe/← →. No jump."
    if level == 1 and last_hit_kind == "low":
     level_advice = "Crater: JUMP/Space as it nears." if options.buttons else "Crater: swipe up/Space as it nears."
    if level == 1 and last_hit_kind == "tall":
-    level_advice = "Serpent: LEFT/RIGHT to dodge." if options.buttons else "Serpent: side swipe or Left/Right."
+    level_advice = "Serpent: LEFT/RIGHT. No jump." if options.buttons else "Serpent: side swipe/← →. No jump."
    if level == 2 and last_hit_kind == "low":
     level_advice = "Ice patch: JUMP/Space as it nears." if options.buttons else "Ice patch: swipe up/Space as it nears."
    if level == 2 and last_hit_kind == "beam":

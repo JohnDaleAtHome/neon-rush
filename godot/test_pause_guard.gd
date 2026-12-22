@@ -31,7 +31,7 @@ func run():
  assert(g.running and g.paused and g.elapsed == 1 and g.action.text == "KEEP RUN")
  assert(g.pause_button.text == "KEEP RUN")
  assert(is_equal_approx(g.pause_button.get_rect().end.x, g.get_viewport().get_visible_rect().size.x - 12.0))
- assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nYour Story checkpoint is kept.")
+ assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nCheckpoint kept: Cinnamon Grove.")
  g.pause_button.pressed.emit()
  assert(g.running and not g.paused and g.discard_pending == "" and g.elapsed == 1)
  assert(g.pause_button.text == "PAUSE" and g.pause_button.size.x == 92.0)

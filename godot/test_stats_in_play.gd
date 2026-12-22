@@ -378,36 +378,16 @@ func run():
   assert("3 of 5 bridge pieces safe.\n" + ("Lightning gate: SLIDE/Down as it nears." if buttons_enabled else "Lightning gate: swipe down/↓ as it nears.") in g.message.text)
   assert("whirlpool" not in g.message.text)
  g.options.buttons = buttons_before_branch
- g.level = 1
- g.pieces = g.PIECES.slice(0,1)
- g.start_level()
- g.running = true
- g.guard = 0.0
- g.hearts = 3
- g.last_hit_kind = "tall"
- g.hurt()
- g.update_hud()
- assert(g.status_label.text == "TALL BLOCK HIT: -1 HEART (2 LEFT)", "a surviving tall hit names the hazard")
- g.level = 1
- g.pieces = g.PIECES.slice(0,1)
- g.start_level()
- g.running = true
- g.guard = 0.0
- g.hearts = 3
- g.last_hit_kind = "low"
- g.hurt()
- g.update_hud()
- assert(g.status_label.text == "LOW BLOCK HIT: -1 HEART (2 LEFT)", "a surviving low hit names the hazard")
- g.level = 1
- g.pieces = g.PIECES.slice(0,1)
- g.start_level()
- g.running = true
- g.guard = 0.0
- g.hearts = 3
- g.last_hit_kind = "beam"
- g.hurt()
- g.update_hud()
- assert(g.status_label.text == "ARCH HIT: -1 HEART (2 LEFT)", "a surviving beam hit names the hazard")
+ for hit_case in [[0, "low", "HAY BALE"], [0, "tall", "BEE SWARM"], [1, "low", "CRATER"], [1, "tall", "SERPENT"], [1, "beam", "ARCH"]]:
+  g.level = hit_case[0]
+  g.pieces = g.PIECES.slice(0, g.level)
+  g.start_level()
+  g.guard = 0.0
+  g.hearts = 3
+  g.last_hit_kind = hit_case[1]
+  g.hurt()
+  g.update_hud()
+  assert(g.running and g.hearts == 2 and g.status_label.text == hit_case[2] + " HIT: -1 HEART (2 LEFT)", "a surviving hit names the chapter hazard and remaining hearts")
  g.level = 5
  g.pieces = g.PIECES.duplicate()
  g.start_level()

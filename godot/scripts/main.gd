@@ -1523,6 +1523,9 @@ func hurt(side := 0.0):
  if hearts > 0:
   var heart_loss := "-1 HEART - %d LEFT" % hearts
   var hit_source: String = {"ring": "RING", "bolt": "BOLT", "tall": "TALL BLOCK", "low": "LOW BLOCK", "beam": "ARCH", "bridge": "BRIDGE"}.get(last_hit_kind, "")
+  if mode == "story" and level in [0, 1]:
+   if last_hit_kind == "low": hit_source = "HAY BALE" if level == 0 else "CRATER"
+   elif last_hit_kind == "tall": hit_source = "BEE SWARM" if level == 0 else "SERPENT"
   pickup_feedback = "%s HIT: -1 HEART (%d LEFT)" % [hit_source, hearts] if hit_source != "" else heart_loss
   pickup_feedback_time = 1.2
  else:

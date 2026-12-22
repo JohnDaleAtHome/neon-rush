@@ -21,7 +21,7 @@ func run():
   g.toggle_pause()
   g.request_discard("restart")
   if mode == "mission":
-   assert(g.message.text == "Restart the Mission?\nYour current attempt will end.\nYou'll start back at Phase 1: Gather mochi.")
+   assert(g.message.text == "Restart the Mission?\nYour current attempt will end.\nRestart at 0 of 6 mochi.")
    assert(g.mission_phase == 1 and g.mission_cores == 6 and g.running and g.paused)
   assert(not "Gold goal still counts" in g.message.text)
   assert(not g.stats.has(mode))

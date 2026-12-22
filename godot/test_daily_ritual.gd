@@ -231,7 +231,7 @@ func run():
    assert(g.action.text == "KEEP RUN" and g.running and g.paused and g.elapsed == 5.0)
    assert(g.stats.daily_streak == sample[1] and g.totals == totals_before)
  # A real clear after a miss acknowledges the restart, not an extension.
- for sample in [[3, 4, 1, "Back to day 1! Clear tomorrow for day 2."], [3, 0, 1, "Day 1! New route at local midnight.\nClear it to reach day 2."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
+ for sample in [[3, 4, 1, "Back to day 1! New route at local midnight.\nClear it to reach day 2."], [3, 0, 1, "Day 1! New route at local midnight.\nClear it to reach day 2."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
   g.stats["daily_last_date"] = g.date_days_ago(sample[0])
   g.stats["daily_streak"] = sample[1]
   g.start_level()

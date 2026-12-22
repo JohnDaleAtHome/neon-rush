@@ -2316,7 +2316,7 @@ func _process(dt):
   elif replaying_today and streak == 1:
    daily_note = "Day 1 kept. New route at local midnight."
   elif not replaying_today and streak == 1:
-   daily_note = "Back to day 1! Clear tomorrow for day 2." if restarting_streak else "Day 1! New route at local midnight.\nClear it to reach day 2."
+   daily_note = "Back to day 1! New route at local midnight.\nClear it to reach day 2." if restarting_streak else "Day 1! New route at local midnight.\nClear it to reach day 2."
   elif not replaying_today and streak >= 2:
    daily_note = "%d days in a row! New route at local midnight." % streak
   finish_run(daily_note, daily_title, "Daily ritual cleared - a new seeded run arrives tomorrow")

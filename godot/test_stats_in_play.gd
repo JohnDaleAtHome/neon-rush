@@ -278,14 +278,15 @@ func run():
   assert("4 of 5 bridge pieces safe." in g.message.text and g.pieces.size() == 4 and g.action.text == "RETRY CHECKPOINT")
  g.options.buttons = comet_original_buttons
  g.start_level()
- for hearts_left in [1, 2]:
+ for hearts_left in [1, 2, 3]:
   g.start_level()
   g.hearts = hearts_left
   g.shadow_gap = 2.5
   g._process(1.0 / 60.0)
   assert(not g.running and g.hearts == hearts_left, "a shadow catch does not use a heart")
   var why := "Shadow caught you: %d %s left." % [hearts_left, "heart" if hearts_left == 1 else "hearts"]
-  assert(why + "\nTreats repel Shadow. Hits draw it in.\n4 of 5 bridge pieces safe." in g.message.text)
+  var advice := "Shadow gains over time. Grab treats." if hearts_left == 3 else "Treats repel Shadow. Hits draw it in."
+  assert(why + "\n" + advice + "\n4 of 5 bridge pieces safe." in g.message.text)
   assert(g.pieces.size() == 4 and g.action.text == "RETRY CHECKPOINT")
  g.on_action()
  assert(g.running and g.pieces.size() == 4 and g.level == 4 and g.shadow_gap > 2.5)
@@ -698,7 +699,8 @@ func run():
   g.shadow_gap = 2.5
   g._process(1.0 / 60.0)
   assert(not g.running and g.hearts == chase_catch[0] and g.action.text == "RETRY CHASE")
-  assert((chase_catch[1] + "\nTreats repel Shadow. Hits draw it in.") in g.message.text and "Out of hearts" not in g.message.text)
+  var advice := "Shadow gains over time. Grab treats." if chase_catch[0] == 3 else "Treats repel Shadow. Hits draw it in."
+  assert((chase_catch[1] + "\n" + advice) in g.message.text and "Out of hearts" not in g.message.text)
   assert(g.history[0].outcome == "The shadow caught up. Treats push it back.")
  g.mode = "easy"
 

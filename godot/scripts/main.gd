@@ -6013,7 +6013,7 @@ func illustrated_menu_text() -> String:
    goal = "Reach %dm to restart at streak day 1." % DAILY_GOAL
   elif last_clear.is_empty() and streak == 0:
    goal = "Reach %dm for day 1 of your streak." % DAILY_GOAL
-  return "Mochi and the Moon Bridge\n\n%s\nThe route changes at local midnight." % goal
+  return "Mochi and the Moon Bridge\n\n%s\nOne unshielded hit ends the run.\nThe route changes at local midnight." % goal
  if mode == "chase":
   return "Mochi and the Moon Bridge\n\nTreats repel Shadow. Hits draw it in.\nFull hearts or a shield won't stop it.\nGold goal: 250m and 10 treats."
  if mode in ["easy", "normal", "hard"]:

@@ -215,8 +215,8 @@ func run():
    assert("DAILY REPLAY ENDED" in g.message.text and "Same route until local midnight." in g.message.text)
  g.stats.daily.best = recorded_best
  g.return_menu()
- var preview := "Reach %dm to clear the Daily Ritual.\nThe route changes at local midnight." % g.DAILY_GOAL
- var first_preview := "Reach %dm for day 1 of your streak.\nThe route changes at local midnight." % g.DAILY_GOAL
+ var preview := "Reach %dm to clear the Daily Ritual.\nOne unshielded hit ends the run.\nThe route changes at local midnight." % g.DAILY_GOAL
+ var first_preview := "Reach %dm for day 1 of your streak.\nOne unshielded hit ends the run.\nThe route changes at local midnight." % g.DAILY_GOAL
  var target: String = g.format_result_number(recorded_best)
  var replay_preview := "Beat %s pts · 1-day streak safe.\nSame %dm route until local midnight." % [target, g.DAILY_GOAL]
  assert(g.action.text == "REPLAY DAILY" and replay_preview in g.message.text and preview not in g.message.text)
@@ -246,7 +246,7 @@ func run():
   g.stats["daily_streak"] = example[1]
   g.mode_select.item_selected.emit(daily_index)
   assert(g.action.text == "START DAILY" and example[2] in g.message.text)
-  assert(g.message.text.ends_with("The route changes at local midnight."))
+  assert(g.message.text.ends_with("One unshielded hit ends the run.\nThe route changes at local midnight."))
   assert(not g.running and g.stats.daily_streak == example[1])
  # Restart/exit confirmation explains which streak goal is still possible.
  for destination in ["restart", "menu"]:

@@ -1449,6 +1449,9 @@ func hurt(side := 0.0):
   # status_label write was recomputed by update_hud within a frame, so the
   # save text never actually displayed.
   pickup_feedback = "RING BLOCKED - SHIELD USED" if last_hit_kind == "ring" else "BOLT BLOCKED - SHIELD USED" if last_hit_kind == "bolt" else "SHIELD SAVED YOU"
+  if playable_sea_exit():
+   if last_hit_kind == "low": pickup_feedback = "LEFT WAVE BLOCKED · SHIELD USED"
+   elif last_hit_kind == "beam": pickup_feedback = "RIGHT ARCH BLOCKED · SHIELD USED"
   pickup_feedback_time = 1.2
   # Distinguish the shield absorbing a hit from a pickup or lost heart.
   sound("shield_absorb", 1.28 if hearts == 1 else 1.0) # A brighter cue for a last-heart save.
@@ -3311,7 +3314,7 @@ func _process(dt):
   if equipped_shield:
    duck_lane_shuffle()
    # A newly equipped shield should show SHIELD READY over older save or speed text.
-   if pickup_feedback in ["FASTER!", "TOP SPEED!"] or (not contact_impact and pickup_feedback in ["SHIELD SAVED YOU", "RING BLOCKED - SHIELD USED", "BOLT BLOCKED - SHIELD USED"]):
+   if pickup_feedback in ["FASTER!", "TOP SPEED!"] or (not contact_impact and (pickup_feedback == "SHIELD SAVED YOU" or pickup_feedback.ends_with("BLOCKED · SHIELD USED") or pickup_feedback.ends_with("BLOCKED - SHIELD USED"))):
     pickup_feedback = ""
     pickup_feedback_time = 0.0
   var equip_gain: float = minf(shield_pickup_gain, -17.0) if warn_shadow_now else shield_pickup_gain
@@ -3582,7 +3585,7 @@ func begin_finale():
  guardian_feedback=""
  guardian_feedback_time=0.0
  # Drop the encounter's damage notice, but keep a score-record cue if it just fired.
- if pickup_feedback.begins_with("-1 HEART") or "HIT: -1 HEART" in pickup_feedback or pickup_feedback in ["SHIELD SAVED YOU", "RING BLOCKED - SHIELD USED", "BOLT BLOCKED - SHIELD USED"]:
+ if pickup_feedback.begins_with("-1 HEART") or "HIT: -1 HEART" in pickup_feedback or (pickup_feedback == "SHIELD SAVED YOU" or pickup_feedback.ends_with("BLOCKED · SHIELD USED") or pickup_feedback.ends_with("BLOCKED - SHIELD USED")):
   pickup_feedback = ""
   pickup_feedback_time = 0.0
  sound("finale_start")

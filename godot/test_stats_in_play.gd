@@ -298,7 +298,7 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.is_empty())
-  var bale_hint := "Hay bale: JUMP or Space." if buttons_enabled else "Hay bale: swipe up or press Space."
+  var bale_hint := "Hay bale: JUMP/Space as it nears." if buttons_enabled else "Hay bale: swipe up/Space as it nears."
   assert("No bridge pieces to lose yet.\n" + bale_hint in g.message.text)
   assert("Bee swarm" not in g.message.text)
   g.start_level()
@@ -322,7 +322,7 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 1)
-  var crater_hint := "Crater: JUMP or Space." if buttons_enabled else "Crater: swipe up or press Space."
+  var crater_hint := "Crater: JUMP/Space as it nears." if buttons_enabled else "Crater: swipe up/Space as it nears."
   assert("1 of 5 bridge pieces safe.\n" + crater_hint in g.message.text)
   assert("Switch lanes" not in g.message.text)
   g.start_level()

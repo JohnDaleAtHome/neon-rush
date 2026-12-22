@@ -1548,7 +1548,7 @@ func hurt(side := 0.0):
    if level == 2 and last_hit_kind == "low":
     level_advice = "Ice patch: JUMP or Space." if options.buttons else "Ice patch: swipe up or press Space."
    if level == 2 and last_hit_kind == "beam":
-    level_advice = "Branch: SLIDE or Down as it nears." if options.buttons else "Branch: swipe down or press Down."
+    level_advice = "Branch: SLIDE or Down as it nears." if options.buttons else "Branch: swipe down/Down as it nears."
    if level == 3 and last_hit_kind == "low":
     level_advice = "Whirlpool: JUMP or Space as it nears." if options.buttons else "Whirlpool: swipe up or Space as it nears."
    if level == 3 and last_hit_kind == "beam":

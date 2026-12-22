@@ -391,7 +391,7 @@ func run():
  g.score = g.run_best_at_start + 150
  g.last_hit_kind = "tall"
  g.hurt()
- assert("New Daily best score!" in g.message.text and "20m short of the ritual goal" in g.message.text)
+ assert("New Daily best score!" in g.message.text and "20m short of your first Daily clear" in g.message.text)
  assert(g.message.text.begins_with("DAILY NOT CLEARED") and g.action.text == "RETRY DAILY")
  assert(("Tall block: use LEFT/RIGHT, don't jump." if daily_open_buttons else "Tall: side swipe or Left/Right. No jump.") in g.message.text, "Daily explains how to dodge an unjumpable block")
  # Simulate a midnight crossing in an unfinished run: a retry uses the new seed.

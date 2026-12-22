@@ -436,14 +436,26 @@ func run():
  g.toggle_pause()
  assert("Treat +25 pts" not in g.message.text)
  g.on_fresh_pressed()
- assert(g.message.text == "Restart the Chase?\nYour current attempt will end.\nShadow: 4.2m now, 20m on restart.")
+ assert(g.message.text == "Restart the Chase?\nYour current attempt will end.\nShadow: 4.2m now, 20m on restart.\nRestart loses shield and magnet.")
  assert(is_equal_approx(g.shadow_gap, 4.2) and g.elapsed == 14.0)
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and is_equal_approx(g.shadow_gap, 4.2) and g.elapsed == 14.0)
+ assert(g.shield and is_equal_approx(g.magnet_time, 1.4), "Keep Run retains both pickups")
+ for buffs in [[true, 0.0, "Restart loses your shield."], [false, 1.4, "Restart loses your magnet."], [false, 0.0, "Shadow: 4.2m now, 20m on restart."]]:
+  g.shield = buffs[0]
+  g.magnet_time = buffs[1]
+  g.toggle_pause()
+  g.on_fresh_pressed()
+  assert(g.message.text.ends_with(buffs[2]))
+  assert_pause_back(g)
+  g.on_action()
+ g.shield = true
+ g.magnet_time = 1.4
  g.toggle_pause()
  g.on_fresh_pressed()
  g.on_fresh_pressed()
  assert(not g.paused and g.running and g.mode == "chase" and g.shadow_gap == 20.0 and g.elapsed == 0.0)
+ assert(not g.shield and g.magnet_time == 0.0, "Confirmed restart clears both pickups")
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

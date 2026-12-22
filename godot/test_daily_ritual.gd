@@ -130,7 +130,7 @@ func run():
  g.score = 3432.0
  g._process(0.0125)
  assert(not g.running and g.stats.daily_streak == 5 and g.stats.daily.best == prior_best)
- assert("Today's clear and 5-day streak kept." in g.message.text)
+ assert("Your 5-day streak is safe.\nNew route at local midnight." in g.message.text)
  assert("Daily best 3,450 · 18 pts shy" in g.message.text and not "5 days in a row!" in g.message.text)
  g.stats["daily_streak"] = 1
  g.start_level()

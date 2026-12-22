@@ -2312,7 +2312,7 @@ func _process(dt):
   var daily_note := "Today's clear already counted." if replaying_today else "A new seeded run arrives tomorrow"
   var streak := int(stats.get("daily_streak", 0))
   if replaying_today and streak >= 2:
-   daily_note = "Today's clear and %d-day streak kept." % streak
+   daily_note = "Your %d-day streak is safe.\nNew route at local midnight." % streak
   elif replaying_today and streak == 1:
    daily_note = "Day 1 kept. New route at local midnight."
   elif not replaying_today and streak == 1:

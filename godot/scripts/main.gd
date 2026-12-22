@@ -3747,6 +3747,8 @@ func update_hud():
      if streak >= 1: best_line = "%dm → %d-day streak" % [DAILY_GOAL, streak + 1]
     elif streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
      best_line = "%dm → New streak" % DAILY_GOAL
+    elif running and last_clear.is_empty() and streak == 0 and distance < DAILY_GOAL and rng.seed == daily_seed():
+     best_line = "%dm to day 1" % (DAILY_GOAL - int(distance))
   # Keep Chase health alongside the score so the danger row is only about the shadow.
   var top_line := "%s  %s pts" % [display_mode(mode), format_result_number(int(score))]
   if mode == "chase":

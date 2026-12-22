@@ -91,6 +91,17 @@ func run():
  g.update_hud()
  assert("Goal: reach 300m" in g.hud.text and not "New streak" in g.hud.text)
  g.stats.erase("daily_streak")
+ g.stats.erase("daily_last_date")
+ g.start_level()
+ for sample in [[0.0, 300], [184.2, 116], [299.9, 1]]:
+  g.distance = sample[0]
+  g.update_hud()
+  assert("%dm to day 1" % sample[1] in g.hud.text)
+ g.rng.seed = g.daily_seed() + 1
+ g.update_hud()
+ assert("Goal: reach 300m" in g.hud.text and not "to day 1" in g.hud.text)
+ g.rng.seed = g.daily_seed()
+ g.distance = 0.0
  g.stats["daily_last_date"] = g.daily_date()
  g.running = true
  g.score = 75

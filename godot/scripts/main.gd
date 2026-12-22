@@ -6016,7 +6016,7 @@ func shown_average(rows: Array) -> String:
 # a saved checkpoint read "START STORY".
 func illustrated_menu_text() -> String:
  if mode == "story" and level > 0 and level < LEVEL_NAMES.size():
-  return "Mochi and the Moon Bridge\n\nResume at %s.\n%d of %d bridge pieces saved." % [LEVEL_NAMES[level], pieces.size(), PIECES.size()]
+  return "Mochi and the Moon Bridge\n\nResume Level %d of %d: %s.\n%d of %d bridge pieces saved." % [level + 1, LEVEL_NAMES.size(), LEVEL_NAMES[level], pieces.size(), PIECES.size()]
  if mode == "mission":
   var obstacle_input := "Low block: JUMP. Arch: SLIDE." if options.buttons else "Low block: swipe up. Arch: swipe down."
   return "Mochi and the Moon Bridge\n\nGather 6 mochi to open Frost Crossing.\n%s\nFinish the crossing to face the Guardian." % obstacle_input

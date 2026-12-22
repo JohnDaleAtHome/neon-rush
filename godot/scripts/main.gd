@@ -1436,6 +1436,12 @@ func spawn_wave():
   orb.set_meta("kind", "orb")
   entities.append(orb)
 
+func early_story_hit_name() -> String:
+ if mode != "story" or level not in [0, 1]: return ""
+ if last_hit_kind == "low": return "HAY BALE" if level == 0 else "CRATER"
+ if last_hit_kind == "tall": return "BEE SWARM" if level == 0 else "SERPENT"
+ return ""
+
 func hurt(side := 0.0):
  if not running or paused or guard > 0: return
  # Keep the impact clear if a ground shuffle is still playing.
@@ -1449,7 +1455,9 @@ func hurt(side := 0.0):
   # status_label write was recomputed by update_hud within a frame, so the
   # save text never actually displayed.
   pickup_feedback = "RING BLOCKED - SHIELD USED" if last_hit_kind == "ring" else "BOLT BLOCKED - SHIELD USED" if last_hit_kind == "bolt" else "SHIELD SAVED YOU"
-  if playable_sea_exit():
+  var early_hazard := early_story_hit_name()
+  if not early_hazard.is_empty(): pickup_feedback = early_hazard + " BLOCKED · SHIELD USED"
+  elif playable_sea_exit():
    if last_hit_kind == "low": pickup_feedback = "LEFT WAVE BLOCKED · SHIELD USED"
    elif last_hit_kind == "beam": pickup_feedback = "RIGHT ARCH BLOCKED · SHIELD USED"
   pickup_feedback_time = 1.2
@@ -1526,9 +1534,8 @@ func hurt(side := 0.0):
  if hearts > 0:
   var heart_loss := "-1 HEART - %d LEFT" % hearts
   var hit_source: String = {"ring": "RING", "bolt": "BOLT", "tall": "TALL BLOCK", "low": "LOW BLOCK", "beam": "ARCH", "bridge": "BRIDGE"}.get(last_hit_kind, "")
-  if mode == "story" and level in [0, 1]:
-   if last_hit_kind == "low": hit_source = "HAY BALE" if level == 0 else "CRATER"
-   elif last_hit_kind == "tall": hit_source = "BEE SWARM" if level == 0 else "SERPENT"
+  var early_hazard := early_story_hit_name()
+  if not early_hazard.is_empty(): hit_source = early_hazard
   elif mode == "story" and level == 2:
    if last_hit_kind == "low": hit_source = "ICE PATCH"
    elif last_hit_kind == "beam": hit_source = "BRANCH"

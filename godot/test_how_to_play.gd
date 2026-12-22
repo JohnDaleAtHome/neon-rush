@@ -59,7 +59,7 @@ func run():
  assert("TREAT REPELLED SHADOW · GAP SAFE means you’re clear of the TOO CLOSE! warning." in mode_tips[3])
  assert("A shield won’t save you if it catches up, even with hearts left." in mode_tips[3])
  assert("SHIELD: grab a mint bubble. SHIELD READY covers one hit. SHIELD HELD: spare bubbles don’t stack. SHIELD USED? Grab another bubble." in help.SECTIONS[4][1])
- assert("In the Shadow Comet, treats push the shadow back and hits bring it closer. If it catches you, retry the checkpoint." in help.SECTIONS[5][1])
+ assert("SHADOW COMET: treats push Shadow back. Unblocked hits draw it closer. Shields don't stop a catch; retry the checkpoint if caught." in help.SECTIONS[5][1])
  assert("JUMP: go over low obstacles. Stay above the block in its lane until it passes for +20 JUMP CLEAR. Jumping waves on the Storm Sea exit gives no jump bonus." in help.SECTIONS[5][1])
  assert("SLIDE: go under arches. A clean slide adds no points. Motion: reduced or Fewer visual effects can show a steady CLEAN SLIDE notice in the status strip instead of the moving LIMBO! pop-up." in help.SECTIONS[5][1])
  assert("One hit ends the run unless you have a shield." in help.SECTIONS[4][1].split("\n")[-1])

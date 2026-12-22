@@ -4788,8 +4788,7 @@ func refresh_mode_bests():
    elif cleared_today and streak >= 2:
     label += " - %d day streak" % streak
    elif streak >= 1 and not last_clear.is_empty() and last_clear <= yesterday:
-    var goal_day := streak + 1 if last_clear == yesterday else 1
-    label = "DAILY · Day %s goal" % format_result_number(goal_day)
+    label = "DAILY · Day %s goal" % format_result_number(streak + 1) if last_clear == yesterday else "DAILY · New streak"
     if best > 0: label += " · PB %s" % format_result_number(best)
   mode_select.set_item_text(i, label)
 

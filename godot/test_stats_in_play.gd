@@ -250,8 +250,8 @@ func run():
  assert("switch lanes for tall ones, slide under arches" in g.message.text and "comet strikes" not in g.message.text, "Shadow Comet fallback names the actual hazards")
  var comet_original_buttons: bool = g.options.buttons
  var comet_cases := [
-  ["low", true, "4 of 5 bridge pieces safe.\nLow block: JUMP or Space as it nears."], ["low", false, "4 of 5 bridge pieces safe.\nLow block: swipe up or Space."],
-  ["beam", true, "4 of 5 bridge pieces safe.\nArch: SLIDE or Down as it nears."], ["beam", false, "4 of 5 bridge pieces safe.\nArch: swipe down or Down key."],
+  ["low", true, "4 of 5 bridge pieces safe.\nLow block: JUMP or Space as it nears."], ["low", false, "4 of 5 bridge pieces safe.\nLow block: swipe up/Space as it nears."],
+  ["beam", true, "4 of 5 bridge pieces safe.\nArch: SLIDE or Down as it nears."], ["beam", false, "4 of 5 bridge pieces safe.\nArch: swipe down or Down as it nears."],
   ["tall", true, "4 of 5 bridge pieces safe.\nTall block: LEFT/RIGHT, not JUMP."], ["tall", false, "4 of 5 bridge pieces safe.\nTall: side swipe or Left/Right. No jump."]
  ]
  for comet_case in comet_cases:

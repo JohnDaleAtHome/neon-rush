@@ -1554,9 +1554,9 @@ func hurt(side := 0.0):
    if level == 3 and last_hit_kind == "beam":
     level_advice = "Lightning gate: SLIDE/Down as it nears." if options.buttons else "Lightning gate: swipe down/↓ as it nears."
    if level == 4 and last_hit_kind == "low":
-    level_advice = "Low block: JUMP or Space as it nears." if options.buttons else "Low block: swipe up or Space."
+    level_advice = "Low block: JUMP or Space as it nears." if options.buttons else "Low block: swipe up/Space as it nears."
    if level == 4 and last_hit_kind == "beam":
-    level_advice = "Arch: SLIDE or Down as it nears." if options.buttons else "Arch: swipe down or Down key."
+    level_advice = "Arch: SLIDE or Down as it nears." if options.buttons else "Arch: swipe down or Down as it nears."
    if level == 4 and last_hit_kind == "tall":
     level_advice = "Tall block: LEFT/RIGHT, not JUMP." if options.buttons else "Tall: side swipe or Left/Right. No jump."
    if last_hit_kind == "bridge": level_advice = "All-lane gap: JUMP/Space after drop." if options.buttons else "All-lane gap: swipe up/Space after drop."

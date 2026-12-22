@@ -198,7 +198,7 @@ func run():
   for remaining in [25.0, 0.1]:
    g.distance = float(g.DAILY_GOAL) - remaining
    g.update_hud()
-   assert(g.progress_label.text == "%s · %dm TO %s" % [route_prefix, ceili(remaining), "FIRST CLEAR" if current_route else "CLEAR"])
+   assert(g.progress_label.text == "%s · %dm TO %s" % [route_prefix, ceili(remaining), "FIRST CLEAR" if current_route else "TODAY'S CLEAR"])
   g.spawn_time = 999.0
   g.dist_mark = 1
   g.distance = float(g.DAILY_GOAL) / 2.0 - 1.0
@@ -233,7 +233,8 @@ func run():
   g.update_hud()
   assert(g.progress_label.text.ends_with("274 / 300m"))
   var ending := "FINISH" if example[0] == 0 else "CLEAR"
-  if example[1] and example[0] == 1: ending = "STREAK DAY %d" % (example[3] + 1)
+  if not example[1] and example[0] != 0: ending = "TODAY'S CLEAR"
+  elif example[1] and example[0] == 1: ending = "STREAK DAY %d" % (example[3] + 1)
   elif example[1] and example[0] > 1: ending = "STREAK DAY 1"
   for remaining in [25.0, 0.1]:
    g.distance = float(g.DAILY_GOAL) - remaining

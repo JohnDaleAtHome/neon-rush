@@ -3992,6 +3992,8 @@ func update_hud():
   if daily_left > 0 and daily_left <= 25:
    var last_clear := str(stats.get("daily_last_date", ""))
    var goal_label := "FINISH" if last_clear == today else "CLEAR"
+   if not current_route and last_clear != today:
+    goal_label = "TODAY'S CLEAR"
    var streak := int(stats.get("daily_streak", 0))
    if current_route:
     if last_clear.is_empty() and streak == 0:

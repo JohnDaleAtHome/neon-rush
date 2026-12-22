@@ -4621,7 +4621,11 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     elif remaining > 0 and last_clear.is_empty() and active_streak == 0:
      result_note = "%dm short of your first Daily clear" % remaining
     if is_new_best: result_note += "\nNew Daily best score!"
-   if current_route: result_note += "\nSame route until local midnight."
+   if current_route:
+    if beat_title == "DAILY REPLAY ENDED" and remaining > 0 and remaining <= 25:
+     result_note += "\n%dm short of finish · Same route today" % remaining
+    else:
+     result_note += "\nSame route until local midnight."
   if not current_route: result_note += "\nNext run uses today's new route."
  var duration := format_hud_elapsed(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]

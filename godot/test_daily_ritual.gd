@@ -283,6 +283,18 @@ func run():
   assert(not g.running and g.action.text == "REPLAY DAILY")
   assert(g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == sample[2])
   assert(sample[3] in g.message.text and ("Back to day 1!" in g.message.text) == (sample[0] == 3 and sample[1] > 0))
+ # Near-finish replay crashes distinguish coming close to the finish from losing the clear.
+ g.stats["daily_last_date"] = g.daily_date()
+ g.stats["daily_streak"] = 7
+ for missed in [18, 26]:
+  g.start_level()
+  g.distance = g.DAILY_GOAL - missed
+  g.guard = 0.0
+  g.last_hit_kind = "low"
+  g.hurt()
+  assert(g.message.text.begins_with("DAILY REPLAY ENDED") and g.action.text == "REPLAY DAILY")
+  var route_message := "%dm short of finish · Same route today" % missed if missed <= 25 else "Same route until local midnight."
+  assert(route_message in g.message.text and g.stats.daily_streak == 7)
  # A finish on the prior layout distinguishes the clear just earned from the fresh route on retry.
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7

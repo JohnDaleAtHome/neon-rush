@@ -157,7 +157,7 @@ func run():
   g.stats["daily_last_date"] = g.date_days_ago(days_ago)
   g.toggle_pause()
   assert(("Clear today for a 2-day streak." in g.message.text) == (days_ago == 1))
-  assert(("New streak: 17m to go · No shield" in g.message.text) == (days_ago == 2))
+  assert(("17m to streak day 1 · No shield" in g.message.text) == (days_ago == 2))
   assert_pause_back(g)
   g.on_action()
  var current_daily_seed: int = g.rng.seed

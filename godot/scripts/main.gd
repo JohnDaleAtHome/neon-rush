@@ -954,7 +954,7 @@ func toggle_pause():
    var remaining := maxi(0, DAILY_GOAL - int(distance))
    var ritual := "Daily replay: %dm to finish" % remaining if retry else "Daily Ritual: %dm to clear" % remaining
    if remaining > 0 and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and rng.seed == daily_seed():
-    ritual = "New streak: %dm to go" % remaining
+    ritual = "%dm to streak day 1" % remaining
    elif remaining > 0 and last_clear.is_empty() and streak == 0 and rng.seed == daily_seed():
     ritual = "%dm to day 1" % remaining
    var best_pts := int(stats.get("daily", {}).get("best", 0))

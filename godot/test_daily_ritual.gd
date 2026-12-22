@@ -222,7 +222,11 @@ func run():
  assert("Cleared today · 7-day streak safe." in g.illustrated_menu_text())
  g.stats.daily.best = recorded_best
  g.stats.erase("daily_streak")
+ assert("Replay goal: beat %s pts.\nSame %dm route until local midnight." % [target, g.DAILY_GOAL] in g.illustrated_menu_text())
+ assert("streak" not in g.illustrated_menu_text() and g.start_action_label() == "REPLAY DAILY")
+ g.stats.daily.best = 0
  assert("Cleared today. Replay the same %dm route." % g.DAILY_GOAL in g.illustrated_menu_text())
+ g.stats.daily.best = recorded_best
  g.stats.erase("daily_last_date")
  var daily_index: int = g.mode_names.find("daily")
  g.mode_select.select(0)

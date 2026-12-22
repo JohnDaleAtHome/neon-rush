@@ -293,7 +293,7 @@ func run():
  g.elapsed = 67.9
  g.toggle_pause()
  g.request_discard("menu")
- assert(g.message.text.ends_with("Your current attempt will end.\nLose 5 mochi. Next Mission starts at 0."))
+ assert(g.message.text.ends_with("Your current attempt will end.\nLose 5 mochi. Next Mission starts at 0 of 6."))
  assert_pause_back(g)
  g.on_action()
  assert(g.running and not g.paused and g.mission_cores == 5 and g.elapsed == 67.9)

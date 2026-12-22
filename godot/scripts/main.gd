@@ -1090,7 +1090,7 @@ func request_discard(destination: String):
    message.text += "\nMission clear and +%s bonus pts count." % format_result_number(starlight_points()) if finale_stars > 0 else "\nMission completion still counts."
   elif destination == "menu" and mode == "mission":
    if mission_phase > 0: message.text += "\nYour next Mission starts at 0 of 6 mochi."
-   elif mission_cores > 0: message.text += "\nLose %d mochi. Next Mission starts at 0." % mission_cores
+   elif mission_cores > 0: message.text += "\nLose %d mochi. Next Mission starts at 0 of 6." % mission_cores
   if destination == "restart" and mode == "chase":
    message.text += "\nShadow: %.1fm now, %dm on restart." % [display_shadow_gap(), int(SHADOW_INITIAL_GAP)]
    if shield and magnet_time > 0.0: message.text += "\nRestart loses shield and magnet."

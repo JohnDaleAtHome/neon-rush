@@ -143,6 +143,19 @@ func run():
  g.score = 101
  g.update_hud()
  assert(g.hud.text.contains("Cleared · Best beaten") and int(g.stats.daily.best) == 100, "the replay names a live best without changing the saved record")
+ g.stats.daily.best = 0
+ g.distance = 182.0
+ g.score = 0
+ g.update_hud()
+ assert("Cleared · Set a score" in g.hud.text, "the first-score reminder stays after the opening banner")
+ g.rng.seed = g.daily_seed() + 1
+ g.update_hud()
+ assert(g.hud.text.ends_with("Cleared"), "a stale route does not get the first-score goal")
+ g.rng.seed = g.daily_seed()
+ g.score = 1
+ g.update_hud()
+ assert(g.hud.text.ends_with("Cleared") and g.stats.daily.best == 0, "one point retires the goal without saving a live score")
+ g.stats.daily.best = 100
  g.mode = "daily"
  g.start_level()
  g.running = true

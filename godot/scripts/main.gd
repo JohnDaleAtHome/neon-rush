@@ -3753,6 +3753,8 @@ func update_hud():
       best_line = "Cleared · %s %s to beat best" % [format_result_number(points_left), "pt" if points_left == 1 else "pts"]
      else:
       best_line = "Cleared · Best %s pts" % format_result_number(best_pts)
+    elif running and best_pts <= 0 and int(score) <= 0 and rng.seed == daily_seed():
+     best_line = "Cleared · Set a score"
     else:
      best_line = "Cleared" + (" · Best %s pts" % format_result_number(best_pts) if best_pts > 0 else "")
    else:

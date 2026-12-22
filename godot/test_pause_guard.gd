@@ -180,6 +180,11 @@ func run():
  assert("Prior route: 17m to today's clear · No shield" in g.message.text and not "day 8" in g.message.text)
  assert_pause_back(g)
  g.on_action()
+ g.stats["daily_last_date"] = g.daily_date()
+ g.toggle_pause()
+ assert("Prior replay: 17m to finish · No shield" in g.message.text and "Today's clear is kept." in g.message.text)
+ g.on_action()
+ g.stats["daily_last_date"] = g.date_days_ago(1)
  g.rng.seed = current_daily_seed
  g.chain=2;g.chain_time=2.4
  g.toggle_pause()

@@ -956,7 +956,7 @@ func toggle_pause():
    var current_route: bool = rng.seed == daily_seed()
    var ritual := "Daily replay: %dm to finish" % remaining if retry else "Daily Ritual: %dm to clear" % remaining
    if not current_route:
-    ritual = "Prior Daily: %dm to finish" % remaining if retry else "Prior route: %dm to today's clear" % remaining
+    ritual = "Prior replay: %dm to finish" % remaining if retry else "Prior route: %dm to today's clear" % remaining
    if remaining > 0 and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and current_route:
     ritual = "%dm to streak day 1" % remaining
    elif remaining > 0 and last_clear.is_empty() and streak == 0 and current_route:

@@ -1529,9 +1529,9 @@ func hurt(side := 0.0):
   elif mode == "story" and level == 2:
    if last_hit_kind == "low": hit_source = "ICE PATCH"
    elif last_hit_kind == "beam": hit_source = "BRANCH"
-  elif mode == "story" and level == 3 and not playable_sea_exit():
-   if last_hit_kind == "low": hit_source = "WHIRLPOOL"
-   elif last_hit_kind == "beam": hit_source = "LIGHTNING GATE"
+  elif mode == "story" and level == 3:
+   if last_hit_kind == "low": hit_source = "LEFT WAVE" if playable_sea_exit() else "WHIRLPOOL"
+   elif last_hit_kind == "beam": hit_source = "RIGHT ARCH" if playable_sea_exit() else "LIGHTNING GATE"
   pickup_feedback = "%s HIT: -1 HEART (%d LEFT)" % [hit_source, hearts] if hit_source != "" else heart_loss
   pickup_feedback_time = 1.2
  else:

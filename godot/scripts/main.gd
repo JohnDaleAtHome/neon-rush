@@ -4105,10 +4105,13 @@ func update_hud():
  var pickup_meter: bool = chain_bar.visible and mode in ["easy", "normal", "hard", "chase"] and (chain > 0 or magnet_time > 0.0)
  if strip_h > 0.0:
   message.position.y = maxf(base_message_y, status_label.position.y + strip_h + (18.0 if pickup_meter else 6.0))
+ else:
+  message.position.y = base_message_y
+ # Chase's longer opening tip needs space even when the story strip is empty.
+ if strip_h > 0.0 or (running and mode == "chase" and message.text.count("\n") >= 2):
   var msg_h = message.get_theme_default_font().get_multiline_string_size(message.text, HORIZONTAL_ALIGNMENT_LEFT, message.size.x, message.get_theme_font_size("font_size")).y
   progress_label.position.y = maxf(base_progress_y, message.position.y + msg_h + 10.0)
  else:
-  message.position.y = base_message_y
   progress_label.position.y = base_progress_y
  # Keep objective meters below their captions, not in the status strip.
  var distance_meter: bool = mode == "daily" or (mode in ["easy", "normal", "hard", "chase"] and not pickup_meter and not run_goal)

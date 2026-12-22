@@ -2366,7 +2366,9 @@ func _process(dt):
   stats["daily_last_date"] = today
   var daily_title := "DAILY REPLAY COMPLETE" if replaying_today else "DAILY RITUAL CLEARED"
   var current_route: bool = rng.seed == daily_seed()
-  var route_caption := "New route at local midnight." if current_route else "Cleared on the prior route."
+  var route_caption := "New route at local midnight."
+  if not current_route:
+   route_caption = "Prior route finished." if replaying_today else "Cleared on the prior route."
   var daily_note := "Today's clear already counted." if replaying_today else "A new seeded run arrives tomorrow"
   if not current_route:
    daily_note = "Today's clear already counted. Prior route finished." if replaying_today else route_caption

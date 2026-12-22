@@ -322,5 +322,16 @@ func run():
  assert("Replay today's %dm route until midnight." % g.DAILY_GOAL in g.message.text and g.action.text == "REPLAY DAILY")
  g.on_action()
  assert(g.running and g.rng.seed == g.daily_seed() and g.stats.daily_streak == 1)
+ for replay_streak in [1, 8]:
+  g.stats["daily_last_date"] = g.daily_date()
+  g.stats["daily_streak"] = replay_streak
+  g.start_level()
+  g.rng.seed = hash(g.date_days_ago(1)) & 0x7fffffff
+  g.spawn_time = 999.0
+  g.distance = g.DAILY_GOAL - 0.05
+  g._process(0.025)
+  assert(not g.running and g.stats.daily_streak == replay_streak and g.stats.daily_last_date == g.daily_date())
+  assert("DAILY REPLAY COMPLETE" in g.message.text and "Prior route finished." in g.message.text)
+  assert(not "Cleared on the prior route." in g.message.text and "Next run uses today's new route." in g.message.text)
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

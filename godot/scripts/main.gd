@@ -4539,7 +4539,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
      if active_streak == 1: result_note = "%dm short · 2-day streak still possible" % remaining
      elif active_streak >= 2: result_note = "%dm short · %d-day streak still possible" % [remaining, active_streak + 1]
     elif remaining > 0 and active_streak > 0 and not last_clear.is_empty() and last_clear < yesterday and rng.seed == daily_seed():
-     result_note = "%dm short of restarting your streak" % remaining
+     result_note = "%dm short of streak day 1" % remaining
     elif remaining > 0 and last_clear.is_empty() and active_streak == 0 and rng.seed == daily_seed():
      result_note = "%dm short of your first Daily clear" % remaining
     if is_new_best: result_note += "\nNew Daily best score!"

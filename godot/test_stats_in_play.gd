@@ -409,7 +409,7 @@ func run():
  assert(g.message.text == "Clear 300m to restart at streak day 1.\nLow: swipe up/Space. Tall: side swipe/← →.", "the expired-streak opening names the restart goal and controls")
  g.distance = 280.2
  g.finish_run("OUT OF HEARTS")
- assert(g.message.text.contains("20m short of restarting your streak"), "a returning player sees how close they came to restarting their streak")
+ assert(g.message.text.contains("20m short of streak day 1"), "a returning player sees how close they came to reaching streak day 1")
  assert(g.message.text.begins_with("DAILY NOT CLEARED"), "a first Daily crash cannot read as a clear")
  assert(g.action.text == "RETRY DAILY", "an unfinished ritual offers retry")
  assert("Same route until local midnight." in g.message.text)
@@ -438,7 +438,7 @@ func run():
   g.hurt()
   assert(g.action.text == "RETRY DAILY" and g.stats.daily_streak == 1 and g.stats.daily_last_date == g.date_days_ago(days_ago))
   assert(("18m short · 2-day streak still possible" in g.message.text) == (days_ago == 1))
-  assert(("18m short of restarting your streak" in g.message.text) == (days_ago == 2))
+  assert(("18m short of streak day 1" in g.message.text) == (days_ago == 2))
  g.stats.erase("daily_last_date")
  g.stats.erase("daily_streak")
  g.start_level()

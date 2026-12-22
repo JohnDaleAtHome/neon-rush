@@ -437,9 +437,11 @@ func run():
  assert(g.message.text == "Beat 1,234,500 pts on the same 300m route.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the score to beat and the lane buttons")
  g.stats.daily.best = 0
  g.start_level()
- assert(g.message.text == "Cleared today. Replay the same 300m route.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the lane buttons")
- g.stats.daily.best = saved_daily_best
+ assert(g.message.text == "Set a score on the same 300m route.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the first score goal and lane buttons")
  g.options.buttons = false
+ g.start_level()
+ assert(g.message.text == "Set a score on the same 300m route.\nLow: swipe up/Space. Tall: side swipe/← →.", "Daily replay explains the same goal with swipe controls")
+ g.stats.daily.best = saved_daily_best
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.stats["daily_streak"] = 7
  g.start_level()

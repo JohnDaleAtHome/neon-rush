@@ -1080,7 +1080,7 @@ func request_discard(destination: String):
    elif last_clear.is_empty() and streak == 0:
     message.text += "\nDay 1 is still possible with a clear today."
   if run_goal and mode in ["easy", "normal", "hard", "chase"]:
-   message.text += "\nThis Gold goal still counts."
+   message.text += "\nYour Gold will count in Browser Stats."
   if destination == "restart" and mode == "mission":
    if mission_phase > 0: message.text += "\nRestart at 0 of 6 mochi."
    elif mission_cores > 0: message.text += "\nLose %d mochi. Restart at 0 of 6." % mission_cores

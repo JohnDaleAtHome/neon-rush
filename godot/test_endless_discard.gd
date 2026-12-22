@@ -23,7 +23,7 @@ func run():
   if mode == "mission":
    assert(g.message.text == "Restart the Mission?\nYour current attempt will end.\nRestart at 0 of 6 mochi.")
    assert(g.mission_phase == 1 and g.mission_cores == 6 and g.running and g.paused)
-  assert(not "Gold goal still counts" in g.message.text)
+  assert(not "Your Gold will count" in g.message.text)
   assert(not g.stats.has(mode))
   g.request_discard("restart")
   assert(g.stats[mode].runs == 1 and g.stats[mode].best == 800)
@@ -56,7 +56,7 @@ func run():
   var prior_golds: int = int(g.stats.normal.get("golds", 0))
   g.toggle_pause()
   g.request_discard(destination)
-  assert(g.message.text.ends_with("Your current attempt will end.\nThis Gold goal still counts."))
+  assert(g.message.text.ends_with("Your current attempt will end.\nYour Gold will count in Browser Stats."))
   assert(g.stats.normal.get("golds", 0) == prior_golds)
   g.request_discard(destination)
   assert(g.stats.normal.golds == prior_golds + 1 and g.gold_unlocked)

@@ -669,13 +669,13 @@ func run():
   assert(g.history[0].outcome.begins_with("Three hits ended the chase."))
   assert(chase_hit[2] in g.message.text, "chase result names the input for the hazard that ended it")
  g.options.buttons = retry_original_buttons
- for chase_catch in [[1, "1 heart left"], [2, "2 hearts left"]]:
+ for chase_catch in [[1, "Shadow caught you: 1 heart left."], [2, "Shadow caught you: 2 hearts left."], [3, "Shadow caught you at full health."]]:
   g.start_level()
   g.hearts = chase_catch[0]
   g.shadow_gap = 2.5
   g._process(1.0 / 60.0)
   assert(not g.running and g.hearts == chase_catch[0] and g.action.text == "RETRY CHASE")
-  assert(("Shadow caught you: %s.\nTreats push it back; hits pull it closer." % chase_catch[1]) in g.message.text and "Out of hearts" not in g.message.text)
+  assert((chase_catch[1] + "\nTreats push it back; hits pull it closer.") in g.message.text and "Out of hearts" not in g.message.text)
   assert(g.history[0].outcome == "The shadow caught up. Treats push it back.")
  g.mode = "easy"
 

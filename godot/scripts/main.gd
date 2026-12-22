@@ -8,6 +8,7 @@ var meadow_bale_material: StandardMaterial3D
 
 const LANES = [-2.2, 0.0, 2.2]
 const DAILY_GOAL = 300
+const STARTING_HEARTS = 3
 const LEVEL_NAMES = ["Neon Meadow", "Silver Dunes", "Cinnamon Grove", "Storm Sea", "Shadow Comet", "Guanghan Palace"]
 const PIECES = ["Moon Dew Vial", "Silver Lantern", "Cinnamon Blossom", "Tide Pearl", "Eclipse Key"]
 const CROSSING_PIECE_CUES = ["MOON DEW", "LANTERN", "BLOSSOM", "PEARL", "KEY"]
@@ -158,7 +159,7 @@ var early_bee_done = false
 # l4_bridge_second (default off): the collapsing star bridge (a mechanic seen
 # nowhere else) never opens L4 - the first wave is always a familiar hazard.
 var l4_first_wave_done = false
-var hearts = 3
+var hearts = STARTING_HEARTS
 var near_miss_streak = 0
 var near_miss_last = -99.0
 var dew = 0
@@ -1304,7 +1305,7 @@ func start_level(play_start_cue: bool = true):
  mission_cores = 0
  mission_time = 0
  spawn_time = 1.5
- hearts = 3
+ hearts = STARTING_HEARTS
  near_miss_streak = 0
  near_miss_last = -99.0
  dew = 0
@@ -2765,6 +2766,7 @@ func _process(dt):
    else:
     # W26 cycle 201: the story shadow-catch rings the bell; the chase-mode
     # catch ended the run in silence. Sound the defeat like a hazard death.
+    if hearts == STARTING_HEARTS: catch_result = "Shadow caught you at full health."
     catch_result += "\nShields won't stop it. Grab treats." if shield else "\nTreats push it back; hits pull it closer."
     finish_run(catch_result, "", "The shadow caught up. Treats push it back.")
     sound("hurt", 0.65) # The shadow reaching you sounds lower than a collision.

@@ -72,6 +72,15 @@ func run():
  assert(not g.running and g.level == 0 and g.pieces.is_empty() and g.action.text == "BEGIN JOURNEY")
  g.on_action()
  assert(g.running and g.level == 0 and g.elapsed == 0)
+ g.begin_unlock()
+ g.toggle_pause()
+ g.request_discard("menu")
+ assert(g.message.text.ends_with("You lose the unsaved Moon Dew Vial."))
+ g.request_discard("restart")
+ assert(g.message.text.ends_with("You lose the unsaved Moon Dew Vial."))
+ g.on_action()
+ assert(g.running and not g.paused and g.unlock and g.pieces.is_empty())
+ g.start_level()
  for dew_case in [[3, "Launch pad: 3 / 6 dew"], [4, "Launch pad: 2 dew drops left"], [5, "1 dew drop left, then take the vial"]]:
   g.dew = dew_case[0]
   g.toggle_pause()

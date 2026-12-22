@@ -1101,7 +1101,7 @@ func request_discard(destination: String):
   if destination == "restart" and mode == "story" and not pieces.is_empty():
    message.text += ("\n%d of %d bridge pieces kept." % [pieces.size(), PIECES.size()])
   if mode == "story" and unlock:
-   message.text += "\nFinish crossing to save this piece."
+   message.text += "\nYou lose the unsaved %s." % PIECES[level]
   adapt_layout()
   return
  if destination == "restart":

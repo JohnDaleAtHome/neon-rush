@@ -91,7 +91,7 @@ func run():
  assert(g.stats.get("story", null) == null, "daily run leaves story progress untouched")
 
  assert("DAILY RITUAL CLEARED" in g.message.text and g.stats.get("daily_streak") == 1)
- assert("Day 1! New route at local midnight.\nClear it to reach day 2." in g.message.text)
+ assert("Day 1! New route at local midnight.\nClear again tomorrow for day 2." in g.message.text)
  assert("First Daily score!" in g.message.text and "New Daily best score!" not in g.message.text)
  # Another successful run today is a replay, not a second streak day.
  g.set_process(false)
@@ -273,7 +273,7 @@ func run():
    assert(g.action.text == "KEEP RUN" and g.running and g.paused and g.elapsed == 5.0)
    assert(g.stats.daily_streak == sample[1] and g.totals == totals_before)
  # A real clear after a miss acknowledges the restart, not an extension.
- for sample in [[3, 4, 1, "Back to day 1! New route at local midnight.\nClear it to reach day 2."], [3, 0, 1, "Day 1! New route at local midnight.\nClear it to reach day 2."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
+ for sample in [[3, 4, 1, "Back to day 1! New route at local midnight.\nClear again tomorrow for day 2."], [3, 0, 1, "Day 1! New route at local midnight.\nClear again tomorrow for day 2."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
   g.stats["daily_last_date"] = g.date_days_ago(sample[0])
   g.stats["daily_streak"] = sample[1]
   g.start_level()
@@ -294,6 +294,17 @@ func run():
  g._process(0.025)
  assert(not g.running and g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == 8)
  assert("8 days in a row! Cleared on the prior route." in g.message.text and "New route at local midnight." not in g.message.text)
+ assert("Next run uses today's new route." in g.message.text and g.action.text == "REPLAY DAILY")
+ # A first clear on the prior route still counts today. The fresh route is a replay, not day 2.
+ g.stats.erase("daily_last_date")
+ g.stats.erase("daily_streak")
+ g.start_level()
+ g.rng.seed = hash(g.date_days_ago(1)) & 0x7fffffff
+ g.spawn_time = 999.0
+ g.distance = g.DAILY_GOAL - 0.05
+ g._process(0.025)
+ assert(not g.running and g.stats.daily_streak == 1 and g.stats.daily_last_date == g.daily_date())
+ assert("Cleared on the prior route." in g.message.text and "Clear again tomorrow for day 2." in g.message.text)
  assert("Next run uses today's new route." in g.message.text and g.action.text == "REPLAY DAILY")
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

@@ -100,7 +100,7 @@ func run():
  g.distance = g.DAILY_GOAL - 0.05
  g._process(0.025)
  assert(not g.running and g.stats.get("daily_streak") == 1)
- assert("DAILY REPLAY COMPLETE" in g.message.text and "Day 1 is safe. Clear tomorrow for day 2." in g.message.text)
+ assert("DAILY REPLAY COMPLETE" in g.message.text and "Day 1 kept. New route at local midnight." in g.message.text)
  assert("Day 1!" not in g.message.text, "a replay does not celebrate a new streak day")
  assert(g.action.text == "REPLAY DAILY")
  assert("New Daily best score!" not in g.message.text, "an ordinary replay does not announce a record")
@@ -122,7 +122,7 @@ func run():
  g.score = 3432.0
  g._process(0.0125)
  assert(not g.running and g.stats.daily.best == prior_best and g.stats.daily_streak == 1)
- assert("Daily best 3,450 · 18 pts shy" in g.message.text and "Day 1 is safe. Clear tomorrow for day 2." in g.message.text)
+ assert("Daily best 3,450 · 18 pts shy" in g.message.text and "Day 1 kept. New route at local midnight." in g.message.text)
  g.stats["daily_streak"] = 5
  g.start_level()
  g.spawn_time = 999.0

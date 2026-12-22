@@ -2314,7 +2314,7 @@ func _process(dt):
   if replaying_today and streak >= 2:
    daily_note = "Today's clear and %d-day streak kept." % streak
   elif replaying_today and streak == 1:
-   daily_note = "Day 1 is safe. Clear tomorrow for day 2."
+   daily_note = "Day 1 kept. New route at local midnight."
   elif not replaying_today and streak == 1:
    daily_note = "Back to day 1! Clear tomorrow for day 2." if restarting_streak else "Day 1! New route at local midnight.\nClear it to reach day 2."
   elif not replaying_today and streak >= 2:

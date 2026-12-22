@@ -1061,7 +1061,9 @@ func request_discard(destination: String):
   if cleared_mission: ending = "The starlight round will end."
   elif mode == "story" and finale: ending = "This attempt ends before the Reunion."
   message.text = prompt + "\n" + ending
-  if daily_replay: message.text += "\nToday's clear and streak are kept."
+  if daily_replay:
+   var has_streak := int(stats.get("daily_streak", 0)) > 0
+   message.text += "\nToday's clear and streak are kept." if has_streak else "\nToday's clear is kept."
   elif mode == "daily":
    var last_clear := str(stats.get("daily_last_date", ""))
    var yesterday := date_days_ago(1)

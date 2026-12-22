@@ -130,6 +130,7 @@ func run():
  g.start_level()
  g.running = true
  g.stats["daily_last_date"] = g.date_days_ago(1)
+ g.stats.erase("daily_streak")
  g.distance = float(g.DAILY_GOAL) - 25.1
  g.update_hud()
  assert(g.progress_label.text.ends_with("274 / 300m"), "ordinary Daily progress retains both distances")
@@ -196,7 +197,9 @@ func run():
   g.distance = float(g.DAILY_GOAL) - 25.1
   g.update_hud()
   assert(g.progress_label.text.ends_with("274 / 300m"))
-  var ending := "STREAK DAY 1" if example[0] > 1 and example[1] else ("FINISH" if example[0] == 0 else "CLEAR")
+  var ending := "FINISH" if example[0] == 0 else "CLEAR"
+  if example[1] and example[0] == 1: ending = "STREAK DAY %d" % (example[3] + 1)
+  elif example[1] and example[0] > 1: ending = "STREAK DAY 1"
   for remaining in [25.0, 0.1]:
    g.distance = float(g.DAILY_GOAL) - remaining
    g.update_hud()

@@ -3937,6 +3937,8 @@ func update_hud():
      goal_label = "FIRST CLEAR"
     elif not last_clear.is_empty() and last_clear < date_days_ago(1) and streak > 0:
      goal_label = "STREAK DAY 1"
+    elif last_clear == date_days_ago(1) and streak > 0:
+     goal_label = "STREAK DAY %d" % (streak + 1)
    progress_label.text = "DAILY %s · %dm TO %s" % [today.substr(5,5), daily_left, goal_label]
  elif running and mode in ["easy","normal","hard","chase"]:
   progress_label.text = "GOLD EARNED" if run_goal else "EARN GOLD: %d / 250m + %d / 10 TREATS" % [mini(250,int(distance)),mini(10,collected)]

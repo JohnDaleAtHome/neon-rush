@@ -4669,16 +4669,18 @@ func refresh_mode_bests():
   if mode_names[i] == "daily":
    var last_clear := str(stats.get("daily_last_date", ""))
    var cleared_today := last_clear == daily_date()
+   var yesterday := date_days_ago(1)
    if cleared_today:
     label = "DAILY - done today" + ("" if best <= 0 else " (best %s)" % format_result_number(best))
-   var streak = int(stats.get("daily_streak", 0))
+   var streak := int(stats.get("daily_streak", 0))
    if cleared_today and best > 0 and streak >= 2:
     # Keep today's state, score and streak visible together on a phone.
     label = "DAILY clear · PB %s · %dd streak" % [format_result_number(best), streak]
    elif cleared_today and streak >= 2:
     label += " - %d day streak" % streak
-   elif streak >= 1 and last_clear == date_days_ago(1):
-    label = "DAILY · Day %s goal" % format_result_number(streak + 1)
+   elif streak >= 1 and not last_clear.is_empty() and last_clear <= yesterday:
+    var goal_day := streak + 1 if last_clear == yesterday else 1
+    label = "DAILY · Day %s goal" % format_result_number(goal_day)
     if best > 0: label += " · PB %s" % format_result_number(best)
   mode_select.set_item_text(i, label)
 

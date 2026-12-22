@@ -109,7 +109,7 @@ func run():
  g.shadow_gap = 2.5
  g._process(0.01)
  assert(not g.running and g.shield and g.hearts == 1 and "Shadow caught you" in g.message.text, "the Shadow can end a run without consuming an equipped shield")
- assert("Shadow caught you: 1 heart left.\nShields won't stop it. Grab treats." in g.message.text)
+ assert("Shadow caught you: 1 heart left.\nShield blocks 1 hit. Treats repel Shadow." in g.message.text)
  assert(g.action.text == "RETRY CHASE")
  # Verify the player-visible recovery text, not the internal feedback key.
  g.start_level();g.stop_audio();g.spawn_time=999

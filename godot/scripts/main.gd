@@ -2767,7 +2767,7 @@ func _process(dt):
     # W26 cycle 201: the story shadow-catch rings the bell; the chase-mode
     # catch ended the run in silence. Sound the defeat like a hazard death.
     if hearts == STARTING_HEARTS: catch_result = "Shadow caught you at full health."
-    catch_result += "\nShields won't stop it. Grab treats." if shield else "\nTreats push it back; hits pull it closer."
+    catch_result += "\nShield blocks 1 hit. Treats repel Shadow." if shield else "\nTreats push it back; hits pull it closer."
     finish_run(catch_result, "", "The shadow caught up. Treats push it back.")
     sound("hurt", 0.65) # The shadow reaching you sounds lower than a collision.
    return

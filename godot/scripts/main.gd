@@ -1357,6 +1357,8 @@ func start_level(play_start_cue: bool = true):
    elif streak >= 2: daily_open = "%dm makes it %d days in a row." % [DAILY_GOAL, streak + 1]
   elif streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
    daily_open = "Clear %dm to start a new streak." % DAILY_GOAL
+  elif last_clear.is_empty() and streak == 0:
+   daily_open = "%dm starts day 1. New route at midnight." % DAILY_GOAL
   message.text = daily_open + "\n" + NeonHudTheme.block_input_hint(options.buttons)
  elif mode != "story": message.text = NeonHudTheme.mode_hint(mode, options.buttons)
  banner_time = 7.0 if options.banners else 0.1

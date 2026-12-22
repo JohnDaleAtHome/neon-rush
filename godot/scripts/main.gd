@@ -5706,7 +5706,7 @@ func mode_records_text(key: String, record: Dictionary) -> String:
     var days_text := "1 day" if streak == 1 else "%d days" % streak
     text += "\n%s: %s" % ["Current streak" if active_streak else "Streak at last clear", days_text]
     if last_clear < yesterday:
-     text += "\nClear %dm today to start a new streak." % DAILY_GOAL
+     text += "\nClear %dm today to restart at day 1." % DAILY_GOAL
     elif last_clear == yesterday:
      text += "\nClear today to reach day %s." % format_result_number(streak + 1)
   elif int(stats.get("daily_streak", 0)) == 0 and int(record.get("runs", 0)) > 0:

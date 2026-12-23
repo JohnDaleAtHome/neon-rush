@@ -371,7 +371,7 @@ func run():
  g.hearts = 1
  g.options.buttons = true
  g.request_discard("menu")
- assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nYour next Mission starts at 0 of 6 mochi.")
+ assert(g.message.text == "Return to the main menu?\nFrost Crossing progress will be lost.\nYour next Mission starts at 0 of 6 mochi.")
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and g.mission_phase == 1 and g.mission_time == 11.0)

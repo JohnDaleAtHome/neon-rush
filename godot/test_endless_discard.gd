@@ -25,7 +25,7 @@ func run():
    assert(g.message.text == "Restart %s at 0m?\nYour current attempt will end." % name)
    assert(g.running and g.paused and g.distance == 50.0 and g.collected == 3)
   if mode == "mission":
-   assert(g.message.text == "Restart the Mission?\nYour current attempt will end.\nRestart at 0 of 6 mochi.")
+   assert(g.message.text == "Restart the Mission?\nFrost Crossing progress will be lost.\nRestart at 0 of 6 mochi.")
    assert(g.mission_phase == 1 and g.mission_cores == 6 and g.running and g.paused)
   assert(not "Your Gold will count" in g.message.text)
   assert(not g.stats.has(mode))
@@ -77,6 +77,12 @@ func run():
   g._process(1.0 / 60.0)
   for i in range(1081): g._process(1.0 / 60.0)
   assert(g.mission_phase == 2 and not g.finale)
+  g.toggle_pause()
+  g.request_discard(destination)
+  assert("Guardian fight progress will be lost." in g.message.text)
+  assert(g.paused and g.mission_phase == 2 and g.mission_cores == 6 and g.boss_hp > 0)
+  g.on_action()
+  assert(not g.paused and g.mission_phase == 2 and g.mission_cores == 6)
   g.boss_hp = 1
   g.boss_clock = 2.39
   g._process(0.02)

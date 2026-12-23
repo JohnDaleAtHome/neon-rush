@@ -1079,7 +1079,7 @@ func request_discard(destination: String):
     ending = ("Keep Run: %dm to finish the replay." if daily_replay else "Keep Run: %dm to clear today.") % left
   if mode in ["easy", "normal", "hard", "chase"] and chain == 2 and chain_time > 0.0 and magnet_time <= 0.0:
    ending = "Keep Run: 1 treat to a magnet."
-  if mode == "chase" and shadow_gap < 6.0:
+  if (mode == "chase" or (mode == "story" and level == 4 and not unlock)) and shadow_gap < 6.0:
    ending = "Keep Run: Shadow close. Grab treats."
   if mode in ["easy", "normal", "hard", "chase"] and not run_goal:
    var gold_meters_left := maxi(0, 250 - int(distance))

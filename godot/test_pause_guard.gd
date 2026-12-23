@@ -139,15 +139,24 @@ func run():
  g.on_action()
  assert(not g.paused and g.shield)
  g.shield = false
- for edge in [[24.9, "Your current attempt will end."], [25.0, "Keep Run: 3s to mochi offer."]]:
-  g.elapsed = edge[0]
-  g.toggle_pause()
-  g.request_discard("menu")
-  assert(g.message.text.split("\n")[1] == edge[1])
-  assert(g.message.text.ends_with("4 of 5 bridge pieces kept."))
-  assert_pause_back(g)
-  g.on_action()
-  assert(not g.paused and g.elapsed == edge[0] and not g.pending_advance)
+ for edge in [[24.9, 6.0, "Your current attempt will end."], [24.9, 5.99, "Keep Run: Shadow close. Grab treats."], [25.0, 4.2, "Keep Run: 3s to mochi offer."]]:
+  g.elapsed = edge[0];g.shadow_gap = edge[1]
+  for destination in ["menu", "restart"]:
+   g.toggle_pause()
+   g.request_discard(destination)
+   assert(g.message.text.split("\n")[1] == edge[2])
+   assert(g.message.text.ends_with("4 of 5 bridge pieces kept."))
+   assert_pause_back(g)
+   g._process(0.3)
+   assert(g.elapsed == edge[0] and g.shadow_gap == edge[1] and g.pieces.size() == 4)
+   g.on_action()
+   assert(not g.paused and g.elapsed == edge[0] and not g.pending_advance)
+ g.spawn_time = 999.0
+ g.shadow_gap = 5.7
+ var comet_rescue = g.box(Vector3.ONE, Vector3(g.LANES[g.lane],1.0,0.65), Color.WHITE)
+ comet_rescue.set_meta("kind", "orb")
+ g.entities.append(comet_rescue);g._process(0.016)
+ assert(g.shadow_gap >= 6.0 and g.running and g.pieces.size() == 4)
  g.elapsed = 27.9
  g.toggle_pause()
  assert("1s to mochi offer · Time 27s" in g.message.text)

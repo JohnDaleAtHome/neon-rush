@@ -981,6 +981,8 @@ func toggle_pause():
    if not retry and best_pts > 0 and int(score) > best_pts:
     var lead := int(score) - best_pts
     message.text += "\n%s %s over Daily best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
+   elif not retry and best_pts > 0 and int(score) == best_pts:
+    message.text += "\nDaily best matched · 1 pt to beat it"
    if retry and best_pts > 0:
     var ahead := int(score) - best_pts
     if ahead > 0:

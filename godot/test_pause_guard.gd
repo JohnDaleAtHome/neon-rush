@@ -732,5 +732,21 @@ func run():
    assert(("%d pts to beat best." % int(101 - points) in g.message.text) == (points >= 90.0) and not "over best" in g.message.text and g.stats[near_mode].best == 100)
    assert(("Best: 100 pts." in g.message.text) == (points < 90.0))
    g.toggle_pause()
+ # Starlight scores already include the star bonus, so the pause names the same lead.
+ for starlight_mode in ["story", "mission"]:
+  g.mode = starlight_mode
+  g.stats[starlight_mode] = {"best": 20, "distance": 300, "treats": 20, "seconds": 18, "runs": 1}
+  g.level = 5
+  g.start_level()
+  g.set_process(false)
+  g.finale = true
+  g.boss_hp = 0
+  g.finale_stars = 2
+  if starlight_mode == "mission": g.mission_phase = 2
+  for points in [19.0, 20.0, 25.0]:
+   g.score = points
+   g.toggle_pause()
+   assert(("Best matched · 1 pt to beat it" in g.message.text) == (points == 20.0) and ("5 pts over best." in g.message.text) == (points == 25.0) and "2 stars caught" in g.message.text and g.stats[starlight_mode].best == 20)
+   g.toggle_pause()
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

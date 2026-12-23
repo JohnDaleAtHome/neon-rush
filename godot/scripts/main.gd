@@ -5807,7 +5807,7 @@ func open_settings():
   list.add_child(button)
   if key == "contrast":
    var contrast_note = Label.new()
-   contrast_note.text = "Switches the on-screen counters from white to pale yellow. Hazard colors and menus stay the same."
+   contrast_note.text = "Off: white. On: pale yellow.\nOnly the run stats change."
    contrast_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(contrast_note)
  list.add_child(stats_preview)

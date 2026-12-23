@@ -309,6 +309,20 @@ func run():
    assert(not g.running)
    g.on_action()
   assert(g.running and not g.paused and not g.shield and g.stats.daily_streak == 4)
+ # A Daily best uses the stored whole-point score, never the clear or streak state.
+ for destination in ["menu", "restart"]:
+  g.start_level()
+  g.elapsed = 6.0
+  g.distance = 104.0
+  var old_best := int(g.stats.daily.best)
+  for bump in [0.0, 0.9, 1.0]:
+   g.score = float(old_best) + bump
+   g.toggle_pause(); g.request_discard(destination)
+   assert(("New Daily best:" in g.message.text) == (bump >= 1.0))
+   assert(int(g.stats.daily.best) == old_best)
+   g.on_action()
+  g.toggle_pause(); g.request_discard(destination); g.request_discard(destination)
+  assert(int(g.stats.daily.best) == old_best + 1 and g.stats.daily_streak == 4 and g.stats.daily_last_date == g.daily_date())
  # A real clear after a miss acknowledges the restart, not an extension.
  for sample in [[3, 4, 1, "Back to day 1! New route at local midnight.\nClear again tomorrow for day 2."], [3, 0, 1, "Day 1! New route at local midnight.\nClear again tomorrow for day 2."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
   g.stats["daily_last_date"] = g.date_days_ago(sample[0])

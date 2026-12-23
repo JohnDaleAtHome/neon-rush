@@ -201,13 +201,14 @@ func run():
  g.start_level()
  g._process(1)
  g.distance = 283.1
+ g.score = 21.0
  g.toggle_pause()
  assert("17m to day 1 · No shield" in g.message.text, "a first Daily pause shows what the remaining distance earns")
  assert("Time 1s" in g.message.text and not "Best Daily score" in g.message.text)
  assert(not "Today's clear is kept." in g.message.text)
  assert_pause_back(g)
  g.on_fresh_pressed()
- assert(g.message.text == "Restart the Daily run?\nRestart at 0m on the same route.\nKeep Run: 17m to clear today.\nDay 1 is still possible with a clear today.")
+ assert(g.message.text == "Restart the Daily run?\nRestart at 0m on the same route.\nKeep Run: 17m to clear today.\nDay 1 is still possible with a clear today.\nFirst Daily score: 21 pts.")
  assert(g.running and g.paused and g.elapsed == 1)
  g.on_action()
  assert(g.running and not g.paused and g.elapsed == 1 and not g.shield)
@@ -259,7 +260,7 @@ func run():
  g.rng.seed = previous_daily_seed
  g.toggle_pause()
  g.on_fresh_pressed()
- assert(g.message.text == "Restart the Daily run?\nRestart at 0m on today's new route.\nPrior route: 1m to today's clear.\nDay 8 is still possible with a clear today.")
+ assert(g.message.text == "Restart the Daily run?\nRestart at 0m on today's new route.\nPrior route: 1m to today's clear.\nDay 8 is still possible with a clear today.\nFirst Daily score: 21 pts.")
  assert(g.rng.seed == previous_daily_seed and g.paused)
  assert_pause_back(g)
  g.on_fresh_pressed()
@@ -272,6 +273,7 @@ func run():
  g.on_fresh_pressed()
  assert(not g.paused and g.elapsed == 0 and g.stats.daily_streak == 7 and g.stats.daily_last_date == g.date_days_ago(1))
  g._process(1)
+ g.score = 21.0
  g.toggle_pause()
  g.request_discard("menu")
  assert(g.message.text == "Exit Daily run to menu?\nKeep Run: %dm to clear today.\nDay 8 is still possible with a clear today." % (300 - int(g.distance)))
@@ -324,15 +326,16 @@ func run():
  g.on_action()
  assert(not g.paused and g.score == 3451.0 and g.distance == 299.8 and g.shield)
  g.score = 4129.0
+ g.elapsed = 12.0
  g.toggle_pause()
  assert(g.message.text.ends_with("679 pts over Daily best."))
  assert_pause_back(g)
  g.stats["daily_streak"] = 4
  g.on_fresh_pressed()
- assert(g.message.text == "Restart the Daily replay?\nRestart at 0m on the same route.\nKeep Run: 1m to finish the replay.\nToday's clear and 4-day streak are kept.\nRestart loses your mint shield.")
+ assert(g.message.text == "Restart the Daily replay?\nRestart at 0m on the same route.\nKeep Run: 1m to finish the replay.\nToday's clear and 4-day streak are kept.\nNew Daily best: 4,129 pts.\nRestart loses your mint shield.")
  assert_pause_back(g)
  g.on_fresh_pressed()
- assert(not g.paused and g.elapsed == 0 and g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == 4)
+ assert(not g.paused and g.elapsed == 0 and g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == 4 and int(g.stats.daily.best) == 4129)
  g._process(1)
  g.toggle_pause()
  g.request_discard("menu")

@@ -1079,7 +1079,9 @@ func request_discard(destination: String):
    if gold_meters_left <= 25 and gold_treats_left <= 1 and gold_meters_left + gold_treats_left > 0:
     ending = "Keep Run: %s to Gold." % gold_remaining_text(gold_meters_left, gold_treats_left)
   if cleared_mission: ending = "Keep Run: results in %ds." % starlight_seconds_left()
-  elif mode == "mission" and mission_phase == 1: ending = "Frost Crossing progress will be lost."
+  elif mode == "mission" and mission_phase == 1:
+   var crossing_left := mission_wake_seconds()
+   ending = "Keep Run: Guardian wakes in %ds." % crossing_left if crossing_left <= 3 else "Frost Crossing progress will be lost."
   elif mode == "mission" and mission_phase == 2: ending = "Guardian fight progress will be lost."
   elif mode == "mission" and mission_phase == 0 and mission_cores == 5: ending = "Keep Run: 1 mochi to Frost Crossing."
   elif mode == "story" and finale: ending = "Keep Run: %ds to Reunion." % starlight_seconds_left()

@@ -378,7 +378,17 @@ func run():
   assert_pause_back(g)
   g._process(2)
   assert(g.mission_phase == 1 and g.mission_time == crossing[0])
+  for destination in ["menu", "restart"]:
+   g.request_discard(destination)
+   var crossing_left: int = g.mission_wake_seconds()
+   var expected := "Keep Run: Guardian wakes in %ds." % crossing_left if crossing[0] >= 15.0 else "Frost Crossing progress will be lost."
+   assert(g.message.text.split("\n")[1] == expected, g.message.text)
+   assert(g.message.text.ends_with("Restart at 0 of 6 mochi." if destination == "restart" else "Your next Mission starts at 0 of 6 mochi."))
+   assert_pause_back(g)
+  g._process(2)
+  assert(g.mission_phase == 1 and g.mission_time == crossing[0])
   g.on_action()
+  assert(not g.paused and g.mission_time == crossing[0])
  g.mission_time = 11.0
  g.hearts = 2
  g.toggle_pause()

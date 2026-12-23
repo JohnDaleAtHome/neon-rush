@@ -8415,3 +8415,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Hourly full regression (Dec 23, 23:40:16 SGT)
 - Full 107/107 on clean main 9cd7b3a3 (20/26/31/30; exact root inventory, one PASS per suite). No improve commit this entry.
+
+### Cycle 1734 (Dec 23) - Make lane swipe choices easier to compare (0814b4ef)
+- What: The lane swipe setting now labels the short and long tradeoff separately from how to stop after one lane and which gestures stay unchanged. No input thresholds changed.
+- Verdict: improved. [Portrait before](sprint-shots/c1734-swipe-settings-320x568-exit-before.png) / [after](sprint-shots/c1734-swipe-settings-320x568-exit-after.png) and [landscape before](sprint-shots/c1734-swipe-settings-844x390-restart-before.png) / [after](sprint-shots/c1734-swipe-settings-844x390-restart-after.png) show the clearer split without adding lines or moving the next section. The [fixture](sprint-probes/c1734-swipe-settings.gd) checks the note is in view and keeps standard selected.
+- Regression: 7/7 targeted (How to Play, Settings Footer, Systems, Popup Focus, Portrait Framing, Control Options, Touch Cancel). Latest full 107/107 at 23:40:16 SGT; next due Dec 24 00:40. No gameplay change.

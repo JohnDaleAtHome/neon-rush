@@ -8369,3 +8369,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Hourly full regression (Dec 23, 20:08:50 SGT)
 - Full 107/107 on clean main ea0ce7a6 (20/26/31/30; exact root inventory, one PASS per suite). No improve commit this entry. Next due 21:08.
+
+### Hourly full regression (Dec 23, 21:09:31 SGT)
+- Full 107/107 on clean main 7f11f53a (20/26/31/30; exact root inventory, one PASS per suite). No improve commit this entry. Next due 22:08. Wakes at about 20:42 and 20:53 slipped without a commit because the candidate polish changes needed broad exact-text test rewrites that would have weakened coverage; one such experiment was reverted unpushed.

@@ -538,5 +538,24 @@ func run():
  assert(not g.running and not g.paused and g.mode == "chase")
  g.on_action()
  assert(g.running and g.mode == "chase" and not g.shield and g.magnet_time == 0.0)
+ g.mode = "story"
+ g.level = 5
+ g.pieces = g.PIECES.duplicate()
+ g.start_level()
+ g.elapsed = 30.0
+ g.boss_clock = 2.39
+ for hp in [2, 1]:
+  g.boss_hp = hp
+  for destination in ["menu", "restart"]:
+   g.toggle_pause()
+   g.request_discard(destination)
+   assert(g.message.text.split("\n")[1] == ("Keep Run: 1 hit to beat the Guardian." if hp == 1 else "Your current attempt will end."))
+   assert(("Checkpoint kept: Guanghan Palace." in g.message.text) == (destination == "menu"))
+   assert(g.message.text.ends_with("5 of 5 bridge pieces kept."))
+   assert_pause_back(g)
+   g._process(0.5)
+   assert(g.boss_clock == 2.39 and g.boss_hp == hp)
+   g.on_action()
+   assert(not g.paused and g.level == 5 and g.pieces == g.PIECES and g.boss_hp == hp)
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

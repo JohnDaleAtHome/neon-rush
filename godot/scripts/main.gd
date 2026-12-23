@@ -1086,6 +1086,7 @@ func request_discard(destination: String):
    ending = "Keep Run: 1 hit to beat the Guardian." if boss_hp == 1 else "Guardian fight progress will be lost."
   elif mode == "mission" and mission_phase == 0 and mission_cores == 5: ending = "Keep Run: 1 mochi to Frost Crossing."
   elif mode == "story" and finale: ending = "Keep Run: %ds to Reunion." % starlight_seconds_left()
+  elif mode == "story" and level == 5 and boss_hp == 1: ending = "Keep Run: 1 hit to beat the Guardian."
   var crossing_unsaved: bool = mode == "story" and unlock
   message.text = prompt if crossing_unsaved else prompt + "\n" + ending
   if daily_replay:

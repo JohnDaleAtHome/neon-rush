@@ -8561,3 +8561,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Story Help says crossings marked AUTO need no input, directly before the separate instructions for the playable Storm Sea exit.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1762-auto-crossings-320x568-help-before.png) / [after](sprint-shots/c1762-auto-crossings-320x568-help-after.png) and [landscape before](sprint-shots/c1762-auto-crossings-844x390-help-before.png) / [after](sprint-shots/c1762-auto-crossings-844x390-help-after.png). The [fixture](sprint-probes/c1762-auto-crossings.gd) checks the live AUTO cue and byte-level checkpoint timing across all four automatic crossings, letting each complete hands-free, and confirms the Storm Sea exit is not marked AUTO.
 - Regression: 4/4 targeted (How To Play, Bridge Payoffs, Pearl/Key, Portrait Framing); latest full 107/107 at 04:10:09 SGT. Help copy only.
+
+### Cycle 1763 (Dec 24) - Tell players how to leave the Meadow (fb9f7bd1)
+- What: Story Help names the TAKE MOON DEW VIAL action that follows the six dew drops, so a first-time player knows what to do when the Meadow encounter appears.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1763-meadow-vial-320x568-help-before.png) / [after](sprint-shots/c1763-meadow-vial-320x568-help-after.png) and [landscape before](sprint-shots/c1763-meadow-vial-844x390-help-before.png) / [after](sprint-shots/c1763-meadow-vial-844x390-help-after.png). The [fixture](sprint-probes/c1763-meadow-vial.gd) collects six pickups, matches the Help text to the actual encounter button and verifies choosing it starts the crossing.
+- Regression: 4/4 targeted (How To Play, Systems, Campaign, Portrait Framing); latest full 107/107 at 04:10:09 SGT. Help copy only.

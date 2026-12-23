@@ -186,5 +186,19 @@ func run():
   assert("loses shield and magnet." in g.message.text and g.stats.chase.best == old_best)
   g.request_discard(destination)
   assert(g.stats.chase.best == old_best + 25)
+ for sample in [["easy", true, 0.0, "your shield."], ["normal", true, 1.4, "shield and magnet."], ["hard", false, 1.4, "your magnet."], ["hard", false, 0.0, ""]]:
+  for destination in ["restart", "menu"]:
+   g.mode = sample[0]
+   g.start_level()
+   g.shield = sample[1]
+   g.magnet_time = sample[2]
+   g.toggle_pause(); g.request_discard(destination)
+   if sample[3] == "": assert(" loses " not in g.message.text)
+   else: assert(g.message.text.ends_with("%s loses %s" % ["Restart" if destination == "restart" else "Exit", sample[3]]))
+   g.on_action()
+   assert(g.running and not g.paused and g.shield == sample[1] and g.magnet_time == sample[2])
+   g.toggle_pause(); g.request_discard(destination); g.request_discard(destination)
+   if destination == "menu": g.on_action()
+   assert(g.running and not g.paused and not g.shield and g.magnet_time == 0.0)
  print("PASS five endless-mode confirmed discards, restart/menu, totals and no duplicate accounting")
  quit()

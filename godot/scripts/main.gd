@@ -1153,16 +1153,16 @@ func request_discard(destination: String):
    if frost_crossing_open: message.text += "\nNext Mission: gather all 6 mochi again."
    elif mission_phase > 0: message.text += "\nYour next Mission starts at 0 of 6 mochi."
    elif mission_cores > 0: message.text += "\nLose %d mochi. Next Mission starts at 0 of 6." % mission_cores
-  if destination == "restart" and mode == "chase":
+  var restarting_chase: bool = destination == "restart" and mode == "chase"
+  if restarting_chase:
    message.text += "\nShadow: %.1fm now, %dm on restart." % [display_shadow_gap(), int(SHADOW_INITIAL_GAP)]
-   if shield and magnet_time > 0.0: message.text += "\nRestart loses shield and magnet."
-   elif shield: message.text += "\nRestart loses your shield."
-   elif magnet_time > 0.0: message.text += "\nRestart loses your magnet."
-   if hearts < STARTING_HEARTS: message.text += "\nRestart refills to %d hearts." % STARTING_HEARTS
-  if destination == "menu" and mode == "chase":
-   if shield and magnet_time > 0.0: message.text += "\nExit loses shield and magnet."
-   elif shield: message.text += "\nExit loses your shield."
-   elif magnet_time > 0.0: message.text += "\nExit loses your magnet."
+  if mode in ["easy", "normal", "hard", "chase"]:
+   var depart := "Restart" if destination == "restart" else "Exit"
+   if shield and magnet_time > 0.0: message.text += "\n%s loses shield and magnet." % depart
+   elif shield: message.text += "\n%s loses your shield." % depart
+   elif magnet_time > 0.0: message.text += "\n%s loses your magnet." % depart
+  if restarting_chase and hearts < STARTING_HEARTS:
+   message.text += "\nRestart refills to %d hearts." % STARTING_HEARTS
   if destination == "menu" and mode == "story":
    message.text += ("\nCheckpoint kept: %s.\n%d of %d bridge pieces kept." % [LEVEL_NAMES[level], pieces.size(), PIECES.size()]) if level > 0 else "\nNo Story checkpoint yet."
   if destination == "restart" and mode == "story" and not pieces.is_empty():

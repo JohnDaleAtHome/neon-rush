@@ -398,7 +398,7 @@ func run():
  for obstacle in frost_obstacles:
   g.entities.erase(obstacle)
   obstacle.queue_free()
- for crossing in [[14.9, "Dodge until Guardian wakes: 4s"], [15.0, "Guardian wakes 3s after resume."], [17.2, "Guardian wakes 1s after resume."]]:
+ for crossing in [[0.0, "Dodge until Guardian wakes: 18s", 18], [14.9, "Dodge until Guardian wakes: 4s", 4], [15.0, "Guardian wakes 3s after resume.", 3], [17.2, "Guardian wakes 1s after resume.", 1]]:
   g.mission_time = crossing[0]
   g.toggle_pause()
   assert(crossing[1] in g.message.text)
@@ -408,8 +408,7 @@ func run():
   assert(g.mission_phase == 1 and g.mission_time == crossing[0])
   for destination in ["menu", "restart"]:
    g.request_discard(destination)
-   var crossing_left: int = g.mission_wake_seconds()
-   var expected := "Keep Run: Guardian wakes in %ds." % crossing_left if crossing[0] >= 15.0 else "Frost Crossing progress will be lost."
+   var expected := "Keep Run: Guardian wakes in %ds." % crossing[2]
    assert(g.message.text.split("\n")[1] == expected, g.message.text)
    assert(g.message.text.ends_with("Restart at 0 of 6 mochi." if destination == "restart" else "Your next Mission starts at 0 of 6 mochi."))
    assert_pause_back(g)
@@ -424,7 +423,7 @@ func run():
  g.hearts = 1
  g.options.buttons = true
  g.request_discard("menu")
- assert(g.message.text == "Return to the main menu?\nFrost Crossing progress will be lost.\nYour next Mission starts at 0 of 6 mochi.")
+ assert(g.message.text == "Return to the main menu?\nKeep Run: Guardian wakes in 7s.\nYour next Mission starts at 0 of 6 mochi.")
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and g.mission_phase == 1 and g.mission_time == 11.0)

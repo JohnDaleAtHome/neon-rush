@@ -1089,7 +1089,7 @@ func request_discard(destination: String):
   if cleared_mission: ending = "Keep Run: results in %ds." % starlight_seconds_left()
   elif mode == "mission" and mission_phase == 1:
    var crossing_left := mission_wake_seconds()
-   ending = "Keep Run: Guardian wakes in %ds." % crossing_left if crossing_left <= 3 else "Frost Crossing progress will be lost."
+   ending = "Keep Run: Guardian wakes in %ds." % crossing_left
   elif mode == "mission" and mission_phase == 2:
    ending = "Keep Run: 1 hit to beat the Guardian." if boss_hp == 1 else "Guardian fight progress will be lost."
   elif mode == "mission" and mission_phase == 0 and mission_cores == 5: ending = "Keep Run: 1 mochi to Frost Crossing."

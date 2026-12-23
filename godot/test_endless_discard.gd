@@ -25,7 +25,7 @@ func run():
    assert(g.message.text == "Restart %s at 0m?\nYour current attempt will end." % name)
    assert(g.running and g.paused and g.distance == 50.0 and g.collected == 3)
   if mode == "mission":
-   assert(g.message.text == "Restart the Mission?\nFrost Crossing progress will be lost.\nRestart at 0 of 6 mochi.")
+   assert(g.message.text == "Restart the Mission?\nKeep Run: Guardian wakes in 18s.\nRestart at 0 of 6 mochi.")
    assert(g.mission_phase == 1 and g.mission_cores == 6 and g.running and g.paused)
   assert(not "Your Gold will count" in g.message.text)
   assert(not g.stats.has(mode))

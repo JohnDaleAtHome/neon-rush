@@ -415,6 +415,7 @@ func run():
  g.update_hud()
  assert("Last heart  Pts 1,284" in g.hud.text)
  g.options.buttons = true
+ g.stats["mission"] = {"best": 5000, "distance": 300, "treats": 20, "seconds": 18, "runs": 1}
  g.toggle_pause()
  assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nDodge until Guardian wakes: 7s\nLast heart · 1,284 pts · Elapsed 1m 07s\nArch: SLIDE or Down.\nLow block: JUMP or Space."))
  assert_pause_back(g)
@@ -646,7 +647,7 @@ func run():
  # Endless pauses name a lead over the saved best only above the whole-point best.
  for endless_mode in ["easy", "normal", "hard", "chase"]:
   g.mode = endless_mode
-  g.stats[endless_mode] = {"best": 20, "runs": 1}
+  g.stats[endless_mode] = {"best": 20, "distance": 300, "treats": 20, "seconds": 18, "runs": 1}
   g.start_level()
   g.set_process(false)
   for points in [20.0, 20.99, 21.0, 25.0]:
@@ -659,6 +660,16 @@ func run():
   g.score = 25.0
   g.toggle_pause()
   assert(not "over best" in g.message.text)
+  g.toggle_pause()
+ # Mission pauses outside the Guardian fight name a lead over the saved best too.
+ g.mode = "mission"
+ g.stats["mission"] = {"best": 20, "distance": 300, "treats": 20, "seconds": 18, "runs": 1}
+ g.start_level()
+ g.set_process(false)
+ for points in [20.0, 21.0, 25.0]:
+  g.score = points
+  g.toggle_pause()
+  assert(("Best matched · 1 pt to beat it" in g.message.text) == (points == 20.0) and ("1 pt over best." in g.message.text) == (points == 21.0) and ("5 pts over best." in g.message.text) == (points == 25.0) and g.stats.mission.best == 20)
   g.toggle_pause()
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

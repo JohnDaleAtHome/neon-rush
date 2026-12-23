@@ -854,7 +854,7 @@ func pause_run_totals() -> String:
 
 func pause_best_lead() -> String:
  var saved_best := int(stats.get(mode, {}).get("best", 0))
- if mode not in ["easy", "normal", "hard", "chase"] or saved_best <= 0 or int(score) < saved_best: return ""
+ if mode not in ["easy", "normal", "hard", "chase", "mission"] or saved_best <= 0 or int(score) < saved_best: return ""
  if int(score) == saved_best: return "\nBest matched · 1 pt to beat it"
  var lead := int(score) - saved_best
  return "\n%s %s over best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
@@ -952,14 +952,17 @@ func toggle_pause():
     var crossing_left := mission_wake_seconds()
     var crossing_goal := ("Guardian wakes %ds after resume." if crossing_left <= 3 else "Dodge until Guardian wakes: %ds") % crossing_left
     message.text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Moon Crossing\n%s\n%s · %s pts · Elapsed %s\n%s" % [crossing_goal, health, format_result_number(int(score)), format_hud_elapsed(int(elapsed)), crossing_controls]
+    message.text += pause_best_lead()
    elif mission_phase == 2:
     message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
    elif mission_cores >= 6:
     message.text = "PAUSED - your run is frozen.\nAll six mochi found.\nFrost crossing starts on resume.\n%s · %s pts · Time %s" % [health, format_result_number(int(score)), format_hud_elapsed(int(elapsed))]
     message.text += "\n" + mission_frost_controls()
+    message.text += pause_best_lead()
    else:
     var mochi_goal := "Last mochi opens Frost Crossing." if mission_cores == 5 else "%d mochi left to open the crossing." % (6 - mission_cores)
     message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s pts · Time %s\n%s" % [mochi_goal, health, format_result_number(int(score)), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
+    message.text += pause_best_lead()
   elif mode == "daily":
    var last_clear := str(stats.get("daily_last_date", ""))
    var retry := last_clear == daily_date()

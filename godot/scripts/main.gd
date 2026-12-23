@@ -1071,7 +1071,8 @@ func request_discard(destination: String):
   elif mode == "mission" and mission_phase == 1: ending = "Frost Crossing progress will be lost."
   elif mode == "mission" and mission_phase == 2: ending = "Guardian fight progress will be lost."
   elif mode == "story" and finale: ending = "This attempt ends before the Reunion."
-  message.text = prompt + "\n" + ending
+  var crossing_unsaved: bool = mode == "story" and unlock
+  message.text = prompt if crossing_unsaved else prompt + "\n" + ending
   if daily_replay:
    var saved_streak := int(stats.get("daily_streak", 0))
    message.text += "\nToday's clear and %s-day streak are kept." % format_result_number(saved_streak) if saved_streak > 0 else "\nToday's clear is kept."
@@ -1117,8 +1118,8 @@ func request_discard(destination: String):
    message.text += ("\nCheckpoint kept: %s.\n%d of %d bridge pieces kept." % [LEVEL_NAMES[level], pieces.size(), PIECES.size()]) if level > 0 else "\nNo Story checkpoint yet."
   if destination == "restart" and mode == "story" and not pieces.is_empty():
    message.text += ("\n%d of %d bridge pieces kept." % [pieces.size(), PIECES.size()])
-  if mode == "story" and unlock:
-   message.text += "\nYou lose the unsaved %s." % PIECES[level]
+  if crossing_unsaved:
+   message.text += "\nYou lose the unsaved %s.\nFinish the crossing to save it." % PIECES[level]
   adapt_layout()
   return
  if destination == "restart":

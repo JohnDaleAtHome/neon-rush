@@ -27,7 +27,7 @@ func run():
  g.level=2;g.pieces=g.PIECES.slice(0,2);g.start_level();g.begin_unlock();var bridge=g.gate
  for destination in ["restart", "menu"]:
   g.toggle_pause();g.request_discard(destination)
-  check(g.message.text.ends_with("You lose the unsaved Cinnamon Blossom."), "crossing confirmation names the unsaved piece")
+  check(g.message.text.ends_with("You lose the unsaved Cinnamon Blossom.\nFinish the crossing to save it."), "crossing confirmation names the unsaved piece")
   check(g.unlock and g.pieces.size()==2 and g.action.text=="KEEP RUN", "confirmation keeps the crossing open and earlier pieces intact")
   g.on_action()
  g.toggle_pause();g.request_discard("menu");g.request_discard("menu");await process_frame

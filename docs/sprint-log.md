@@ -8366,3 +8366,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Story and Mission pause cards now read "1 pt" for a one-point score, completing the singular fix from C1717 and C1718. Other scores keep "pts".
 - Verdict: improved. [Mission portrait before](sprint-shots/c1719-one-point-campaign-320x568-exit-before.png) / [after](sprint-shots/c1719-one-point-campaign-320x568-exit-after.png) and [Story landscape before](sprint-shots/c1719-one-point-campaign-844x390-restart-before.png) / [after](sprint-shots/c1719-one-point-campaign-844x390-restart-after.png) show only the grammar change, with no layout shift. [Fixture](sprint-probes/c1719-one-point-campaign.gd) verifies nothing is saved at pause.
 - Regression: 7/7 targeted (Pause Guard, Endless Discard, Stats In Play, Portrait Framing, Systems, Star Storm, Story Voice); Pause Guard now covers one-point Mission and Story pauses. Latest full 107/107 at 19:11:50 SGT (next due 20:11). Copy only.
+
+### Hourly full regression (Dec 23, 20:08:50 SGT)
+- Full 107/107 on clean main ea0ce7a6 (20/26/31/30; exact root inventory, one PASS per suite). No improve commit this entry. Next due 21:08.

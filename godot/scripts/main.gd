@@ -5740,8 +5740,30 @@ func open_settings():
    banner_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(banner_note)
   if key == "cbsafe":
+   var palette_preview := HBoxContainer.new()
+   palette_preview.name = "HazardColorPreview"
+   palette_preview.alignment = BoxContainer.ALIGNMENT_CENTER
+   palette_preview.add_theme_constant_override("separation", 12)
+   var chips: Dictionary = {}
+   for cue in [["low", "JUMP"], ["beam", "SLIDE"], ["tall", "DODGE"]]:
+    var pair := HBoxContainer.new()
+    var chip := ColorRect.new()
+    chip.custom_minimum_size = Vector2(8, 8)
+    chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+    chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    pair.add_child(chip)
+    chips[cue[0]] = chip
+    var word := Label.new()
+    word.text = cue[1]
+    pair.add_child(word)
+    palette_preview.add_child(pair)
+   var refresh_palette := func():
+    for kind in chips: chips[kind].color = hazard_color(kind)
+   refresh_palette.call()
+   button.toggled.connect(func(_on): refresh_palette.call())
+   list.add_child(palette_preview)
    var palette_note = Label.new()
-   palette_note.text = "Look for JUMP, SLIDE and DODGE on hazards in either palette."
+   palette_note.text = "Hazard words stay the same."
    palette_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(palette_note)
  var motion_choice = OptionButton.new()

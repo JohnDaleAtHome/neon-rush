@@ -420,7 +420,8 @@ func run():
    g.request_discard(destination)
    var expected := "Keep Run: Guardian wakes in %ds." % crossing[2]
    assert(g.message.text.split("\n")[1] == expected, g.message.text)
-   assert(g.message.text.ends_with("Restart at 0 of 6 mochi." if destination == "restart" else "Your next Mission starts at 0 of 6 mochi."))
+   assert(g.message.text.begins_with("Restart Mission from the mochi hunt?" if destination == "restart" else "Exit Frost Crossing to the menu?"))
+   assert(g.message.text.ends_with("Gather all 6 mochi again." if destination == "restart" else "Next Mission: gather all 6 mochi again."))
    assert_pause_back(g)
   g._process(2)
   assert(g.mission_phase == 1 and g.mission_time == crossing[0])
@@ -433,7 +434,7 @@ func run():
  g.hearts = 1
  g.options.buttons = true
  g.request_discard("menu")
- assert(g.message.text == "Return to the main menu?\nKeep Run: Guardian wakes in 7s.\nYour next Mission starts at 0 of 6 mochi.")
+ assert(g.message.text == "Exit Frost Crossing to the menu?\nKeep Run: Guardian wakes in 7s.\nNext Mission: gather all 6 mochi again.")
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and g.mission_phase == 1 and g.mission_time == 11.0)

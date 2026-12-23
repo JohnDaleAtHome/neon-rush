@@ -1074,6 +1074,9 @@ func request_discard(destination: String):
    if mode in ["easy", "normal", "hard"]: prompt = "Restart %s at 0m?" % display_mode(mode).capitalize()
    if mode == "mission": prompt = "Restart the Mission?"
    if mode == "chase": prompt = "Restart the Chase?"
+  var frost_crossing_open: bool = mode == "mission" and mission_phase == 1
+  if frost_crossing_open:
+   prompt = "Restart Mission from the mochi hunt?" if destination == "restart" else "Exit Frost Crossing to the menu?"
   var cleared_mission: bool = mode == "mission" and finale and boss_hp <= 0
   var ending := "Your current attempt will end."
   if mode == "daily" and rng.seed == daily_seed():
@@ -1090,7 +1093,7 @@ func request_discard(destination: String):
    if gold_meters_left <= 25 and gold_treats_left <= 2 and gold_meters_left + gold_treats_left > 0:
     ending = "Keep Run: %s to Gold." % gold_remaining_text(gold_meters_left, gold_treats_left)
   if cleared_mission: ending = "Keep Run: results in %ds." % starlight_seconds_left()
-  elif mode == "mission" and mission_phase == 1:
+  elif frost_crossing_open:
    var crossing_left := mission_wake_seconds()
    ending = "Keep Run: Guardian wakes in %ds." % crossing_left
   elif mode == "mission" and mission_phase == 2:
@@ -1128,7 +1131,8 @@ func request_discard(destination: String):
     var score_note := "%s pts will set your first record." if saved_best == 0 else "%s pts will count as a new best."
     message.text += "\n" + (score_note % format_result_number(int(score)))
   if destination == "restart" and mode == "mission":
-   if mission_phase > 0: message.text += "\nRestart at 0 of 6 mochi."
+   if frost_crossing_open: message.text += "\nGather all 6 mochi again."
+   elif mission_phase > 0: message.text += "\nRestart at 0 of 6 mochi."
    elif mission_cores > 0: message.text += "\nLose %d mochi. Restart at 0 of 6." % mission_cores
   var story_starlight: bool = mode == "story" and finale
   if cleared_mission or story_starlight:
@@ -1140,7 +1144,8 @@ func request_discard(destination: String):
    if finale_stars > 0:
     message.text += "\nScore keeps %d %s (+%s pts)." % [finale_stars, "star" if finale_stars == 1 else "stars", format_result_number(starlight_points())]
   elif destination == "menu" and mode == "mission":
-   if mission_phase > 0: message.text += "\nYour next Mission starts at 0 of 6 mochi."
+   if frost_crossing_open: message.text += "\nNext Mission: gather all 6 mochi again."
+   elif mission_phase > 0: message.text += "\nYour next Mission starts at 0 of 6 mochi."
    elif mission_cores > 0: message.text += "\nLose %d mochi. Next Mission starts at 0 of 6." % mission_cores
   if destination == "restart" and mode == "chase":
    message.text += "\nShadow: %.1fm now, %dm on restart." % [display_shadow_gap(), int(SHADOW_INITIAL_GAP)]

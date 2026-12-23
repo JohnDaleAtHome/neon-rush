@@ -27,7 +27,7 @@ func run():
   if mode == "chase":
    assert("800 pts will set your first record." in g.message.text and "20m on restart." in g.message.text)
   if mode == "mission":
-   assert(g.message.text == "Restart the Mission?\nKeep Run: Guardian wakes in 18s.\nRestart at 0 of 6 mochi.")
+   assert(g.message.text == "Restart Mission from the mochi hunt?\nKeep Run: Guardian wakes in 18s.\nGather all 6 mochi again.")
    assert(g.mission_phase == 1 and g.mission_cores == 6 and g.running and g.paused)
   assert(not "Your Gold will count" in g.message.text)
   assert(not g.stats.has(mode))

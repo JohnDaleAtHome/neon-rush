@@ -1003,7 +1003,12 @@ func toggle_pause():
    elif chain > 0 and chain_time > 0.0: message.text += "\n" + pause_chain_status()
    if retry:
     var needs_first_score: bool = best_pts <= 0 and int(score) <= 0 and current_route
-    message.text += "\nClear kept · Set your first score." if needs_first_score else "\nToday's clear is kept."
+    if needs_first_score:
+     message.text += "\nClear kept · Set your first score."
+    elif streak > 1:
+     message.text += "\nToday's clear and %s-day streak are kept." % format_result_number(streak)
+    else:
+     message.text += "\nToday's clear is kept."
    if not retry and best_pts > 0 and int(score) > best_pts:
     var lead := int(score) - best_pts
     message.text += "\n%s %s over Daily best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]

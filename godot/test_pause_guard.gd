@@ -256,7 +256,7 @@ func run():
  g.on_action()
  g.stats["daily_last_date"] = g.daily_date()
  g.toggle_pause()
- assert("Prior replay: 17m to finish · No shield" in g.message.text and "Today's clear is kept." in g.message.text)
+ assert("Prior replay: 17m to finish · No shield" in g.message.text and "Today's clear and 7-day streak are kept." in g.message.text)
  g.on_action()
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.rng.seed = current_daily_seed
@@ -315,7 +315,7 @@ func run():
  g._process(0.5)
  assert(is_equal_approx(g.magnet_time,2.4))
  assert("Daily replay: 1m to finish · Shield blocks 1 hit" in g.message.text)
- assert("\nToday's clear is kept.\n" in g.message.text)
+ assert("\nToday's clear and 7-day streak are kept.\n" in g.message.text)
  assert(g.message.text.ends_with("Daily best matched · 1 pt to beat it"))
  assert_pause_back(g)
  g.on_action()
@@ -333,7 +333,7 @@ func run():
   g.on_action()
  g.rng.seed = g.daily_seed()
  g.stats.daily.best = 0
- for sample in [[0.0, true, "Clear kept · Set your first score."], [1.0, true, "Today's clear is kept."], [0.0, false, "Today's clear is kept."]]:
+ for sample in [[0.0, true, "Clear kept · Set your first score."], [1.0, true, "Today's clear and 7-day streak are kept."], [0.0, false, "Today's clear and 7-day streak are kept."]]:
   g.score = sample[0]
   g.rng.seed = g.daily_seed() if sample[1] else g.daily_seed() + 1
   g.toggle_pause()

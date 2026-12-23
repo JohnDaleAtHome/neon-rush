@@ -608,7 +608,7 @@ func _ready():
  stats_button.pressed.connect(show_stats)
  panel.add_child(stats_button)
  menu_button = Button.new()
- menu_button.text = "DISCARD RUN / MAIN MENU"
+ menu_button.text = "DISCARD RUN & GO TO MENU"
  menu_button.custom_minimum_size.y = 44
  menu_button.pressed.connect(func(): request_discard("menu"))
  panel.add_child(menu_button)
@@ -1065,7 +1065,7 @@ func toggle_pause():
 func reset_discard_prompt():
  discard_pending = ""
  fresh_button.text = "NEW STORY JOURNEY"
- menu_button.text = "DISCARD RUN / MAIN MENU"
+ menu_button.text = "DISCARD RUN & GO TO MENU"
 
 func on_fresh_pressed():
  if paused:
@@ -1100,7 +1100,7 @@ func request_discard(destination: String):
   action.text = "KEEP RUN"
   pause_button.text = action.text
   fresh_button.text = "DISCARD & RESTART?" if destination == "restart" else "RESTART RUN"
-  menu_button.text = "DISCARD & EXIT TO MENU?" if destination == "menu" else "DISCARD RUN / MAIN MENU"
+  menu_button.text = "DISCARD & EXIT TO MENU?" if destination == "menu" else "DISCARD RUN & GO TO MENU"
   var daily_replay: bool = mode == "daily" and str(stats.get("daily_last_date", "")) == daily_date()
   var prompt := "Return to the main menu?"
   if destination == "menu" and mode == "daily":

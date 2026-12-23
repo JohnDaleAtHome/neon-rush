@@ -8581,3 +8581,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Guardian Help says to stay out of the marked lane until the bolt passes when STAY CLEAR appears. It retains the jump fallback and Story scope.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1766-bolt-stay-clear-320x568-help-before.png) / [after](sprint-shots/c1766-bolt-stay-clear-320x568-help-after.png) and [landscape before](sprint-shots/c1766-bolt-stay-clear-844x390-help-before.png) / [after](sprint-shots/c1766-bolt-stay-clear-844x390-help-after.png). The [fixture](sprint-probes/c1766-bolt-stay-clear.gd) finds STAY CLEAR while aiming and after launch, alongside the wait cue when re-aligning would cross the bolt.
 - Regression: 4/4 targeted (How To Play, Guardian Inflight HUD, Pause Guard, Portrait Framing); latest full 107/107 at 05:00:36 SGT. Help copy only.
+
+### Cycle 1767 (Dec 24) - Explain when lined-up Guardian players should fire (81ccac1e)
+- What: Guardian Help distinguishes LINE UP from LINED UP and says to wait for FIRE NOW once aligned. The two-hit opening guidance is unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1767-guardian-lined-up-320x568-help-before.png) / [after](sprint-shots/c1767-guardian-lined-up-320x568-help-after.png) and [landscape before](sprint-shots/c1767-guardian-lined-up-844x390-help-before.png) / [after](sprint-shots/c1767-guardian-lined-up-844x390-help-after.png). The [fixture](sprint-probes/c1767-guardian-lined-up.gd) reaches the Mission Guardian, follows LINE UP LEFT and observes LINED UP before FIRE NOW.
+- Regression: 4/4 targeted (How To Play, Guardian Inflight HUD, Pause Guard, Portrait Framing); latest full 107/107 at 05:00:36 SGT. Help copy only.

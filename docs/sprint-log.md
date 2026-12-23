@@ -8412,3 +8412,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: The Movement buttons note now says swipes and keyboard inputs still work with the setting off, and gives both FIRE and F for Guardian combat. No input behavior changed.
 - Verdict: improved. [Portrait before](sprint-shots/c1733-movement-settings-320x568-exit-before.png) / [after](sprint-shots/c1733-movement-settings-320x568-exit-after.png) and [landscape before](sprint-shots/c1733-movement-settings-844x390-restart-before.png) / [after](sprint-shots/c1733-movement-settings-844x390-restart-after.png) show both alternatives in the same two lines, with controls unmoved. The [fixture](sprint-probes/c1733-movement-settings.gd) verifies that the note is fully visible and the switch state is unmodified.
 - Regression: 7/7 targeted (How to Play, Settings Footer, Systems, Popup Focus, Portrait Framing, Control Options, Touch Cancel). Latest full 107/107 at 22:48:50 SGT; next due 23:48. Copy only.
+
+### Hourly full regression (Dec 23, 23:40:16 SGT)
+- Full 107/107 on clean main 9cd7b3a3 (20/26/31/30; exact root inventory, one PASS per suite). No improve commit this entry.

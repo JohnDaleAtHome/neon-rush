@@ -31,7 +31,7 @@ func run():
  assert(g.running and g.paused and g.elapsed == 1 and g.action.text == "KEEP RUN")
  assert(g.pause_button.text == "KEEP RUN")
  assert(is_equal_approx(g.pause_button.get_rect().end.x, g.get_viewport().get_visible_rect().size.x - 12.0))
- assert(g.message.text == "Return to the main menu?\nKeep Run: 25s to Cinnamon Blossom.\nCheckpoint kept: Cinnamon Grove.\n2 of 5 bridge pieces kept.")
+ assert(g.message.text == "Exit Story Level 3 to the main menu?\nKeep Run: 25s to Cinnamon Blossom.\nCheckpoint kept: Cinnamon Grove.\n2 of 5 bridge pieces kept.")
  g.pause_button.pressed.emit()
  assert(g.running and not g.paused and g.discard_pending == "" and g.elapsed == 1)
  assert(g.pause_button.text == "PAUSE" and g.pause_button.size.x == 92.0)
@@ -77,7 +77,7 @@ func run():
  g.elapsed = 8.0
  g.toggle_pause()
  g.request_discard("menu")
- assert(g.message.text == "Return to the main menu?\nKeep Run: 6 dew drops, then take the vial.\nNo Story checkpoint yet.")
+ assert(g.message.text == "Exit Story Level 1 to the main menu?\nKeep Run: 6 dew drops, then take the vial.\nNo Story checkpoint yet.")
  assert_pause_back(g)
  g.on_action()
  assert(g.running and not g.paused and g.elapsed == 8.0)

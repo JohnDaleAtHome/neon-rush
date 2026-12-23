@@ -44,6 +44,8 @@ func run():
    var name := str({"easy": "Chill", "normal": "Classic", "hard": "Rush"}[mode])
    assert(g.message.text == "Exit %s to the main menu?\nKeep Run: 240m and 10 treats to Gold." % name)
    assert(g.running and g.paused and g.distance == 10.0 and g.stats[mode].runs == 1)
+  if mode in ["mission", "chase"]:
+   assert(g.message.text.begins_with("Exit %s to the main menu?\n" % g.display_mode(mode).capitalize()))
   g.request_discard("menu")
   assert(g.stats[mode].runs == 2)
   g.return_menu()

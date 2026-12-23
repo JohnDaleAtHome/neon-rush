@@ -1063,8 +1063,10 @@ func request_discard(destination: String):
   var prompt := "Return to the main menu?"
   if destination == "menu" and mode == "daily":
    prompt = "Exit Daily replay to menu?" if daily_replay else "Exit Daily run to menu?"
-  if destination == "menu" and mode in ["easy", "normal", "hard"]:
+  if destination == "menu" and mode in ["easy", "normal", "hard", "mission", "chase"]:
    prompt = "Exit %s to the main menu?" % display_mode(mode).capitalize()
+  if destination == "menu" and mode == "story":
+   prompt = "Exit Story Level %d to the main menu?" % (level + 1)
   if destination == "restart":
    prompt = "Restart Level %d: %s?" % [level + 1, LEVEL_NAMES[level]] if mode == "story" else "Restart from the beginning?"
    if mode == "daily":

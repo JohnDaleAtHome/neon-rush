@@ -1134,7 +1134,7 @@ func request_discard(destination: String):
    message.text += "\nRestart loses your mint shield." if destination == "restart" else "\nExit loses your mint shield."
   if run_goal and mode in ["easy", "normal", "hard", "chase"]:
    message.text += "\nYour Gold will count in Browser Stats."
-  if mode in ["easy", "normal", "hard", "chase"] and elapsed > 0.0:
+  if (mode in ["easy", "normal", "hard", "chase"] or (mode == "mission" and not cleared_mission)) and elapsed > 0.0:
    var saved_best := int(stats.get(mode, {}).get("best", 0))
    if int(score) > saved_best:
     var score_note := "%s pts will set your first record." if saved_best == 0 else "%s pts will count as a new best."

@@ -27,7 +27,7 @@ func run():
   if mode == "chase":
    assert("800 pts will set your first record." in g.message.text and "20m on restart." in g.message.text)
   if mode == "mission":
-   assert(g.message.text == "Restart Mission from the mochi hunt?\nKeep Run: Guardian wakes in 18s.\nGather all 6 mochi again.")
+   assert(g.message.text == "Restart Mission from the mochi hunt?\nKeep Run: Guardian wakes in 18s.\n800 pts will set your first record.\nGather all 6 mochi again.")
    assert(g.mission_phase == 1 and g.mission_cores == 6 and g.running and g.paused)
   assert(not "Your Gold will count" in g.message.text)
   assert(not g.stats.has(mode))
@@ -188,6 +188,19 @@ func run():
   assert("loses shield and magnet." in g.message.text and g.stats.chase.best == old_best)
   g.request_discard(destination)
   assert(g.stats.chase.best == old_best + 25)
+ for destination in ["restart", "menu"]:
+  g.mode = "mission"
+  g.start_level()
+  g.elapsed = 10.0
+  var mission_best := int(g.stats.mission.best)
+  for offset in [-1.0, 0.9, 1.0]:
+   g.score = float(mission_best) + offset
+   g.toggle_pause(); g.request_discard(destination)
+   assert(("pts will count as a new best." in g.message.text) == (offset >= 1.0))
+   assert(int(g.stats.mission.best) == mission_best)
+   g.on_action()
+  g.toggle_pause(); g.request_discard(destination); g.request_discard(destination)
+  assert(int(g.stats.mission.best) == mission_best + 1)
  for sample in [["easy", true, 0.0, "your shield."], ["normal", true, 1.4, "shield and magnet."], ["hard", false, 1.4, "your magnet."], ["hard", false, 0.0, ""]]:
   for destination in ["restart", "menu"]:
    g.mode = sample[0]

@@ -48,6 +48,7 @@ func run():
  assert("MAGNET (Chill, Classic, Rush, Chase): catch three treats, less than 4 seconds apart. The HUD shows how many are left and the time to catch the next one. MAGNET counts down while it pulls in treats." in help.SECTIONS[4][1])
  assert("DODGE: change lanes to avoid tall obstacles. They are too tall to jump over." in help.SECTIONS[5][1])
  assert("In Chill, Classic, Rush and Chase, passing close to a tall block while grounded can earn +15 NEAR MISS." in help.SECTIONS[5][1])
+ assert("Losing a heart in Chase resets the streak." in help.SECTIONS[5][1])
  assert("Show lane dividers in Settings" in help.SECTIONS[5][1])
  assert("Look for JUMP, SLIDE or DODGE on approaching obstacles." in help.SECTIONS[5][1])
  assert("Get another less than 4 seconds later and the streak rises (x2, x3, and so on). Each block is still worth 15 points." in help.SECTIONS[5][1])

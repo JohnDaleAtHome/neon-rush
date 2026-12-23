@@ -103,13 +103,14 @@ func run():
   g.input_action(3)
   for i in range(18): g._process(1.0 / 60.0)
   assert(g.finale and g.boss_hp == 0)
-  if destination == "menu":
+  var stars := 1 if destination == "menu" else 2
+  var previous_score := int(g.score)
+  for n in range(stars):
    var star = g.box(Vector3.ONE * 0.5, Vector3(g.player.position.x, 1.0, 0.0), Color.GOLD)
    star.set_meta("kind", "star")
    g.entities.append(star)
-   var previous_score := int(g.score)
-   g._process(0.001)
-   assert(g.finale_stars == 1 and int(g.score) == previous_score + 10)
+  g._process(0.001)
+  assert(g.finale_stars == stars and int(g.score) == previous_score + stars * 10)
   var final_score := int(g.score)
   var prior_completions := int(g.stats.mission.get("completions", 0))
   g.toggle_pause()
@@ -117,7 +118,8 @@ func run():
   assert(g.fresh_button.text == "END STARLIGHT & RESTART?" if destination == "restart" else g.menu_button.text == "END STARLIGHT & EXIT?")
   var result_wait: int = maxi(1, ceili(g.star_storm.DURATION - g.star_storm.age))
   assert(g.message.text.split("\n")[1] == "Keep Run: results in %ds." % result_wait)
-  assert(g.message.text.ends_with("Mission clear counts in Browser Stats.\nRun score keeps +10 bonus pts." if destination == "menu" else "Mission clear counts in Browser Stats."))
+  var expected_stars := "Score keeps 1 star (+10 pts)." if destination == "menu" else "Score keeps 2 stars (+20 pts)."
+  assert(g.message.text.ends_with("Mission clear counts in Browser Stats.\n" + expected_stars))
   assert(g.stats.mission.get("completions", 0) == prior_completions)
   g.request_discard(destination)
   assert(g.stats.mission.completions == prior_completions + 1)

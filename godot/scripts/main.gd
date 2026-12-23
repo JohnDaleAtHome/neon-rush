@@ -1137,7 +1137,8 @@ func request_discard(destination: String):
   if story_starlight: message.text += "\nEnding now skips the Reunion."
   if cleared_mission:
    message.text += "\nMission clear counts in Browser Stats."
-   if finale_stars > 0: message.text += "\nRun score keeps +%s bonus pts." % format_result_number(starlight_points())
+   if finale_stars > 0:
+    message.text += "\nScore keeps %d %s (+%s pts)." % [finale_stars, "star" if finale_stars == 1 else "stars", format_result_number(starlight_points())]
   elif destination == "menu" and mode == "mission":
    if mission_phase > 0: message.text += "\nYour next Mission starts at 0 of 6 mochi."
    elif mission_cores > 0: message.text += "\nLose %d mochi. Next Mission starts at 0 of 6." % mission_cores

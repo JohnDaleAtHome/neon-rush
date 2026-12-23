@@ -4734,6 +4734,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     if is_new_best: result_note += "\nNew Daily best score!"
     elif run_best_at_start <= 0 and int(score) > 0: result_note += "\nFirst Daily score!"
     elif run_best_at_start > 0 and score_shortfall == 0: result_note += "\nMatched Daily best!"
+    elif score_shortfall > 0 and score_shortfall * 10 <= run_best_at_start: result_note += "\n%s %s shy of Daily best" % [format_result_number(score_shortfall), "pt" if score_shortfall == 1 else "pts"]
    if current_route:
     if beat_title == "DAILY REPLAY ENDED" and remaining > 0 and remaining <= 25:
      result_note += "\n%dm short of finish · Same route today" % remaining

@@ -8607,3 +8607,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Shield Help now explains SHIELD + MAGNET and says the shield remains when the magnet fades.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1771-shield-magnet-320x568-help-before.png) / [after](sprint-shots/c1771-shield-magnet-320x568-help-after.png) and [landscape before](sprint-shots/c1771-shield-magnet-844x390-help-before.png) / [after](sprint-shots/c1771-shield-magnet-844x390-help-after.png). The [fixture](sprint-probes/c1771-shield-magnet.gd) collects a shield and three treats, checks SHIELD + MAGNET, then confirms MAGNET FADED · SHIELD READY and the remaining one-hit protection cue.
 - Regression: 4/4 targeted (How To Play, Systems, Stats in Play, Portrait Framing); latest full 107/107 at 06:00:51 SGT. Help copy only.
+
+### Cycle 1772 (Dec 24) - Name the jump inputs for the falling Star Bridge (a38bb3e3)
+- What: Star Bridge Help says to stay grounded during the crack, then tap JUMP, press Space or swipe up on the drop. The sound cue and all-lane warning are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1772-star-bridge-input-320x568-help-before.png) / [after](sprint-shots/c1772-star-bridge-input-320x568-help-after.png) and [landscape before](sprint-shots/c1772-star-bridge-input-844x390-help-before.png) / [after](sprint-shots/c1772-star-bridge-input-844x390-help-after.png). The [fixture](sprint-probes/c1772-star-bridge-input.gd) waits through an actual Chase bridge crack and invokes the shared jump action on collapse, clearing it without losing a heart.
+- Regression: 4/4 targeted (How To Play, Comet Bridge, Comet Fairness, Portrait Framing); latest full 107/107 at 06:00:51 SGT. Help copy only.

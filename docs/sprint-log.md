@@ -8586,3 +8586,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Guardian Help distinguishes LINE UP from LINED UP and says to wait for FIRE NOW once aligned. The two-hit opening guidance is unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1767-guardian-lined-up-320x568-help-before.png) / [after](sprint-shots/c1767-guardian-lined-up-320x568-help-after.png) and [landscape before](sprint-shots/c1767-guardian-lined-up-844x390-help-before.png) / [after](sprint-shots/c1767-guardian-lined-up-844x390-help-after.png). The [fixture](sprint-probes/c1767-guardian-lined-up.gd) reaches the Mission Guardian, follows LINE UP LEFT and observes LINED UP before FIRE NOW.
 - Regression: 4/4 targeted (How To Play, Guardian Inflight HUD, Pause Guard, Portrait Framing); latest full 107/107 at 05:00:36 SGT. Help copy only.
+
+### Cycle 1768 (Dec 24) - Explain the Chase near-miss streak reset (50535677)
+- What: Read the Track now explains that losing a heart in Chase resets the near-miss streak even when the next dodge is quick. The four-second interval and +15 reward are unchanged.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1768-near-miss-heart-320x568-help-before.png) / [after](sprint-shots/c1768-near-miss-heart-320x568-help-after.png) and [landscape before](sprint-shots/c1768-near-miss-heart-844x390-help-before.png) / [after](sprint-shots/c1768-near-miss-heart-844x390-help-after.png). The [fixture](sprint-probes/c1768-near-miss-heart.gd) earns x2, loses one heart to a low block, and gets the plain +15 NEAR MISS next while still inside four seconds.
+- Regression: 4/4 targeted (How To Play, Near Miss, Shadow Creep, Portrait Framing); latest full 107/107 at 05:00:36 SGT. Help copy only.

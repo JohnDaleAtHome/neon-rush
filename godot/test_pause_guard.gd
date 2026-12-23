@@ -600,7 +600,7 @@ func run():
   for destination in ["menu", "restart"]:
    g.toggle_pause()
    g.request_discard(destination)
-   var expected: String = {3: "Your current attempt will end.", 2: "Keep Run: 2 hits to beat the Guardian.", 1: "Keep Run: 1 hit to beat the Guardian."}[hp]
+   var expected: String = {3: "Keep Run: 3 hits to beat the Guardian.", 2: "Keep Run: 2 hits to beat the Guardian.", 1: "Keep Run: 1 hit to beat the Guardian."}[hp]
    assert(g.message.text.split("\n")[1] == expected)
    assert(("Checkpoint kept: Guanghan Palace." in g.message.text) == (destination == "menu"))
    assert(g.message.text.ends_with("5 of 5 bridge pieces kept."))

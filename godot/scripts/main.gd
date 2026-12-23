@@ -1095,7 +1095,8 @@ func request_discard(destination: String):
    ending = "Keep Run: Guardian wakes in %ds." % crossing_left
   elif mode == "mission" and mission_phase == 2:
    ending = discard_guardian_goal() if boss_hp in [1, 2] else "Guardian fight progress will be lost."
-  elif mode == "mission" and mission_phase == 0 and mission_cores == 5: ending = "Keep Run: 1 mochi to Frost Crossing."
+  elif mode == "mission" and mission_phase == 0 and mission_cores in [4, 5]:
+   ending = "Keep Run: %d mochi to Frost Crossing." % (6 - mission_cores)
   elif mode == "story" and finale: ending = "Keep Run: %ds to Reunion." % starlight_seconds_left()
   elif mode == "story" and level == 5 and boss_hp in [1, 2]: ending = discard_guardian_goal()
   elif mode == "story" and level in [1, 2, 3, 4] and story_piece_seconds_left() <= 3:

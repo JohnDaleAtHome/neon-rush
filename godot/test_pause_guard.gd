@@ -326,13 +326,19 @@ func run():
  g.on_action()
  g.options.buttons = true
  assert(not g.paused and g.mission_cores == 0)
- g.mission_cores = 4
- g.toggle_pause()
- g.request_discard("menu")
- assert(g.message.text.ends_with("Your current attempt will end.\nLose 4 mochi. Next Mission starts at 0 of 6."))
- assert_pause_back(g)
- g.on_action()
- assert(not g.paused and g.mission_cores == 4)
+ for mochi in [3, 4]:
+  g.mission_cores = mochi
+  for destination in ["menu", "restart"]:
+   g.toggle_pause()
+   g.request_discard(destination)
+   var expect_goal := "Keep Run: 2 mochi to Frost Crossing." if mochi == 4 else "Your current attempt will end."
+   var reset_note := "Restart at 0 of 6." if destination == "restart" else "Next Mission starts at 0 of 6."
+   assert(g.message.text.ends_with("%s\nLose %d mochi. %s" % [expect_goal, mochi, reset_note]))
+   assert_pause_back(g)
+   g._process(1.0)
+   assert(g.paused and g.mission_cores == mochi and g.mission_phase == 0)
+   g.on_action()
+   assert(not g.paused and g.mission_cores == mochi and g.mission_phase == 0)
  g.mission_cores = 5
  g.hearts = 1
  g.update_hud()

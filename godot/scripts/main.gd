@@ -852,6 +852,12 @@ func live_treat_count() -> String:
 func pause_run_totals() -> String:
  return "%s pts - %sm - %s" % [format_result_number(int(score)), format_result_number(int(distance)), live_treat_count()]
 
+func pause_best_lead() -> String:
+ var saved_best := int(stats.get(mode, {}).get("best", 0))
+ if mode not in ["easy", "normal", "hard", "chase"] or saved_best <= 0 or int(score) <= saved_best: return ""
+ var lead := int(score) - saved_best
+ return "\n%s %s over best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
+
 func pause_shield_status() -> String:
  # Daily and the standard endless modes end on the first unshielded collision.
  return "Shield ready" if shield else "No shield"
@@ -1003,12 +1009,14 @@ func toggle_pause():
    if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: power_ups.append("Next treat +25 pts")
    if not power_ups.is_empty(): message.text += "\n" + " · ".join(power_ups)
    message.text += pause_shadow_advice()
+   message.text += pause_best_lead()
   else:
    var power_ups := pause_shield_status()
    if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()
    elif chain > 0 and chain_time > 0.0: power_ups += " · " + pause_chain_status()
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\nTime %s · %s" % [display_mode(mode), power_ups, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
    if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: message.text += "\nNext treat: +25 bonus pts."
+   message.text += pause_best_lead()
  else:
   progress_label.show()
   status_label.show()

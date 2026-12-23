@@ -643,5 +643,21 @@ func run():
    assert(g.boss_clock == 2.39 and g.boss_hp == hp)
    g.on_action()
    assert(not g.paused and g.level == 5 and g.pieces == g.PIECES and g.boss_hp == hp)
+ # Endless pauses name a lead over the saved best only above the whole-point best.
+ for endless_mode in ["easy", "normal", "hard", "chase"]:
+  g.mode = endless_mode
+  g.stats[endless_mode] = {"best": 20, "runs": 1}
+  g.start_level()
+  g.set_process(false)
+  for points in [20.0, 20.99, 21.0, 25.0]:
+   g.score = points
+   g.toggle_pause()
+   assert(("1 pt over best." in g.message.text) == (points == 21.0) and ("5 pts over best." in g.message.text) == (points == 25.0) and g.stats[endless_mode].best == 20)
+   g.toggle_pause()
+  g.stats[endless_mode].best = 0
+  g.score = 25.0
+  g.toggle_pause()
+  assert(not "over best" in g.message.text)
+  g.toggle_pause()
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

@@ -5766,6 +5766,11 @@ func open_settings():
    palette_note.text = "Hazard words stay the same."
    palette_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(palette_note)
+  if key == "light":
+   var effects_note = Label.new()
+   effects_note.text = "Skips camera shake and score count-up."
+   effects_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+   list.add_child(effects_note)
  var motion_choice = OptionButton.new()
  for label in ["Motion: system preference","Motion: full","Motion: reduced"]: motion_choice.add_item(label)
  motion_choice.selected = 0 if options.motion_system else 2 if options.motion else 1
@@ -5778,7 +5783,7 @@ func open_settings():
  )
  list.add_child(motion_choice)
  var motion_note = Label.new()
- motion_note.text = "System follows your device's reduced-motion setting in a browser.\nTo skip camera shake and score count-up, choose Reduced or turn on Fewer visual effects (even on Full)."
+ motion_note.text = "System follows your device's reduced-motion setting in a browser.\nReduced also skips shake and count-up."
  motion_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(motion_note)
  var stats_heading = Label.new()

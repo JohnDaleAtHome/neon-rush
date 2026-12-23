@@ -47,7 +47,7 @@ func run():
  assert("The gold look turns on when first unlocked. Toggle it under Gold accents in Settings. It only changes how your runner looks." in help.SECTIONS[4][1])
  assert("MAGNET (Chill, Classic, Rush, Chase): catch three treats, less than 4 seconds apart. The HUD shows how many are left and the time to catch the next one. CHAIN EXPIRED means start a new chain of three. MAGNET counts down while it pulls in treats." in help.SECTIONS[4][1])
  assert("MAGNET ENDING means it is still pulling; MAGNET FADED means the pull has stopped." in help.SECTIONS[4][1])
- assert("DODGE: change lanes to avoid tall obstacles. They are too tall to jump over." in help.SECTIONS[5][1])
+ assert("DODGE: When a tall obstacle nears, switch lanes. Tap LEFT or RIGHT, use the left or right arrow, or swipe sideways. Jumping won’t clear it." in help.SECTIONS[5][1])
  assert("In Chill, Classic, Rush and Chase, passing close to a tall block while grounded can earn +15 NEAR MISS." in help.SECTIONS[5][1])
  assert("Losing a heart in Chase resets the streak." in help.SECTIONS[5][1])
  assert("Show lane dividers in Settings" in help.SECTIONS[5][1])
@@ -84,7 +84,7 @@ func run():
  assert(guardian_steps[5] == "STORY ENDING: Stay until Starlight ends to see the Reunion. Leaving or restarting skips the Reunion in this attempt. If you opened a restart or exit prompt, choose KEEP RUN.")
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
- for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Button position to left or right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","REPLAY DAILY runs today’s route again after a clear.","not bridge pieces","current level again","not a restorable journey save","After two hits in one opening, WAIT FOR OPENING","BOLT AIM marks the lane to avoid","it covers every lane","DODGE: change lanes"]:assert(required in text)
+ for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Button position to left or right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","REPLAY DAILY runs today’s route again after a clear.","not bridge pieces","current level again","not a restorable journey save","After two hits in one opening, WAIT FOR OPENING","BOLT AIM marks the lane to avoid","it covers every lane","When a tall obstacle nears, switch lanes"]:assert(required in text)
  for paused in [false,true]:
   if paused:
    g.start_level();g.toggle_pause()

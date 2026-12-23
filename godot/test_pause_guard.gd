@@ -652,6 +652,7 @@ func run():
   for points in [20.0, 20.99, 21.0, 25.0]:
    g.score = points
    g.toggle_pause()
+   assert(("Best matched · 1 pt to beat it" in g.message.text) == (points < 21.0))
    assert(("1 pt over best." in g.message.text) == (points == 21.0) and ("5 pts over best." in g.message.text) == (points == 25.0) and g.stats[endless_mode].best == 20)
    g.toggle_pause()
   g.stats[endless_mode].best = 0

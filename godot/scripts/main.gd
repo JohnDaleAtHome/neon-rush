@@ -854,7 +854,8 @@ func pause_run_totals() -> String:
 
 func pause_best_lead() -> String:
  var saved_best := int(stats.get(mode, {}).get("best", 0))
- if mode not in ["easy", "normal", "hard", "chase"] or saved_best <= 0 or int(score) <= saved_best: return ""
+ if mode not in ["easy", "normal", "hard", "chase"] or saved_best <= 0 or int(score) < saved_best: return ""
+ if int(score) == saved_best: return "\nBest matched · 1 pt to beat it"
  var lead := int(score) - saved_best
  return "\n%s %s over best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
 

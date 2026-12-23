@@ -459,7 +459,7 @@ func run():
   assert_pause_back(g)
   g.on_action()
   assert(not g.paused and g.distance == gold_case[1] and g.collected == gold_case[2] and g.shield == (g.mode == "hard"))
- for gold_discard in [["normal", 224.9, 9, "Your current attempt will end."], ["normal", 225.0, 9, "Keep Run: 25m and 1 treat to Gold."], ["easy", 249.9, 10, "Keep Run: 1m to Gold."], ["hard", 260.0, 8, "Your current attempt will end."], ["chase", 272.0, 9, "Keep Run: 1 treat to Gold."]]:
+ for gold_discard in [["normal", 224.9, 9, "Your current attempt will end."], ["normal", 225.0, 9, "Keep Run: 25m and 1 treat to Gold."], ["easy", 249.9, 10, "Keep Run: 1m to Gold."], ["hard", 260.0, 7, "Your current attempt will end."], ["hard", 260.0, 8, "Keep Run: 2 treats to Gold."], ["normal", 225.0, 8, "Keep Run: 25m and 2 treats to Gold."], ["normal", 224.9, 8, "Your current attempt will end."], ["chase", 272.0, 9, "Keep Run: 1 treat to Gold."]]:
   g.mode = gold_discard[0]
   g.start_level()
   g.distance = gold_discard[1]

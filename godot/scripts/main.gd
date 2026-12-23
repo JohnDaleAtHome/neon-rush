@@ -1080,7 +1080,7 @@ func request_discard(destination: String):
   if mode in ["easy", "normal", "hard", "chase"] and not run_goal:
    var gold_meters_left := maxi(0, 250 - int(distance))
    var gold_treats_left := maxi(0, 10 - collected)
-   if gold_meters_left <= 25 and gold_treats_left <= 1 and gold_meters_left + gold_treats_left > 0:
+   if gold_meters_left <= 25 and gold_treats_left <= 2 and gold_meters_left + gold_treats_left > 0:
     ending = "Keep Run: %s to Gold." % gold_remaining_text(gold_meters_left, gold_treats_left)
   if cleared_mission: ending = "Keep Run: results in %ds." % starlight_seconds_left()
   elif mode == "mission" and mission_phase == 1:

@@ -1070,7 +1070,7 @@ func request_discard(destination: String):
   if cleared_mission: ending = "The starlight round will end."
   elif mode == "mission" and mission_phase == 1: ending = "Frost Crossing progress will be lost."
   elif mode == "mission" and mission_phase == 2: ending = "Guardian fight progress will be lost."
-  elif mode == "story" and finale: ending = "This attempt ends before the Reunion."
+  elif mode == "story" and finale: ending = "Keep Run: %ds to Reunion." % starlight_seconds_left()
   var crossing_unsaved: bool = mode == "story" and unlock
   message.text = prompt if crossing_unsaved else prompt + "\n" + ending
   if daily_replay:

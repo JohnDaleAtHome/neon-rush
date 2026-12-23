@@ -978,6 +978,9 @@ func toggle_pause():
    if retry:
     var needs_first_score: bool = best_pts <= 0 and int(score) <= 0 and current_route
     message.text += "\nClear kept · Set your first score." if needs_first_score else "\nToday's clear is kept."
+   if not retry and best_pts > 0 and int(score) > best_pts:
+    var lead := int(score) - best_pts
+    message.text += "\n%s %s over Daily best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
    if retry and best_pts > 0:
     var ahead := int(score) - best_pts
     if ahead > 0:

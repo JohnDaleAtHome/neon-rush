@@ -205,7 +205,17 @@ func run():
  g.toggle_pause()
  assert("17m to day 1 · No shield" in g.message.text, "a first Daily pause shows what the remaining distance earns")
  assert("Time 1s" in g.message.text and not "Best Daily score" in g.message.text)
- assert(not "Today's clear is kept." in g.message.text)
+ assert(not "Today's clear is kept." in g.message.text and not "over Daily best" in g.message.text)
+ g.stats["daily"] = {"best": 20, "runs": 1}
+ for points in [20.0, 20.99, 21.0]:
+  g.toggle_pause()
+  g.score = points
+  g.toggle_pause()
+  assert(("1 pt over Daily best." in g.message.text) == (points == 21.0) and g.stats.daily.best == 20)
+ g.toggle_pause()
+ g.score = 21.0
+ g.stats.erase("daily")
+ g.toggle_pause()
  assert_pause_back(g)
  g.on_fresh_pressed()
  assert(g.message.text == "Restart the Daily run?\nRestart at 0m on the same route.\nKeep Run: 17m to clear today.\nDay 1 is still possible with a clear today.\nFirst Daily score: 21 pts.")

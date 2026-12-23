@@ -40,7 +40,7 @@ func run():
   assert(guardian_steps[i].begins_with(["SHIELD:", "STORY:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:", "STORY ENDING:", "MISSION:"][i]))
  assert(guardian_steps[0] == "SHIELD: in Story and Mission, LINE UP names the Guardian’s lane. When you see FIRE NOW, press F or tap FIRE. After two hits in one opening, WAIT FOR OPENING means hold fire until the shield opens again.")
  assert(guardian_steps[1] == "STORY: the Eclipse Key breaks one Guardian light before the fight.")
- assert(guardian_steps[2] == "AIMED BOLT: in Story, BOLT AIM marks the lane to avoid. STAY CLEAR means you are already out of that lane. If you stay in its path, jump as the bolt reaches you.")
+ assert(guardian_steps[2] == "AIMED BOLT: in Story, BOLT AIM marks the lane to avoid. If you see STAY CLEAR, stay out of that lane until the bolt passes. If you stay in its path, jump as the bolt reaches you.")
  assert("THE SKY CLEARS starts the bonus round." in guardian_steps[4])
  assert("STARLIGHT counts down the final three seconds." in guardian_steps[4])
  assert("Move under falling stars for +10 bonus points each." in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])

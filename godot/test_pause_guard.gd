@@ -159,7 +159,7 @@ func run():
  g.on_action()
  assert(not g.paused and g.shield)
  g.shield = false
- for edge in [[24.9, 6.0, "Your current attempt will end."], [24.9, 5.99, "Keep Run: Shadow close. Grab treats."], [25.0, 4.2, "Keep Run: 3s to mochi offer."]]:
+ for edge in [[14.0, 6.0, "Keep Run: 14s to Eclipse Key."], [24.9, 6.0, "Keep Run: 4s to mochi offer."], [24.9, 5.99, "Keep Run: Shadow close. Grab treats."], [25.0, 4.2, "Keep Run: 3s to mochi offer."]]:
   g.elapsed = edge[0];g.shadow_gap = edge[1]
   for destination in ["menu", "restart"]:
    g.toggle_pause()

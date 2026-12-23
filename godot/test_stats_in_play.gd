@@ -631,6 +631,8 @@ func run():
   if near_case[0] == near_case[1]:
    assert("NEW BEST" not in g.message.text)
    assert(("matched!" in g.message.text) == (near_case[0] > 0))
+  if near_case[0] == 0 and near_case[1] == 0:
+   assert("No best score yet." in g.message.text and "Best 0" not in g.message.text)
 
  # Mission result advice stays tied to the failed phase without changing its saved outcome.
  var retry_original_buttons: bool = g.options.buttons

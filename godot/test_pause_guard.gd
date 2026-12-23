@@ -671,5 +671,16 @@ func run():
   g.toggle_pause()
   assert(("Best matched · 1 pt to beat it" in g.message.text) == (points == 20.0) and ("1 pt over best." in g.message.text) == (points == 21.0) and ("5 pts over best." in g.message.text) == (points == 25.0) and g.stats.mission.best == 20)
   g.toggle_pause()
+ # Story levels after the first compare the live score with the saved Story best.
+ g.mode = "story"
+ g.stats["story"] = {"best": 20, "distance": 300, "treats": 20, "seconds": 18, "runs": 1}
+ g.level = 1
+ g.start_level()
+ g.set_process(false)
+ for points in [19.0, 20.0, 21.0, 25.0]:
+  g.score = points
+  g.toggle_pause()
+  assert(("Best matched · 1 pt to beat it" in g.message.text) == (points == 20.0) and ("1 pt over best." in g.message.text) == (points == 21.0) and ("5 pts over best." in g.message.text) == (points == 25.0) and g.stats.story.best == 20)
+  g.toggle_pause()
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

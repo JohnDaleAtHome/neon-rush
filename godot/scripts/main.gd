@@ -854,7 +854,7 @@ func pause_run_totals() -> String:
 
 func pause_best_lead() -> String:
  var saved_best := int(stats.get(mode, {}).get("best", 0))
- if mode not in ["easy", "normal", "hard", "chase", "mission"] or saved_best <= 0 or int(score) < saved_best: return ""
+ if mode not in ["easy", "normal", "hard", "chase", "mission", "story"] or saved_best <= 0 or int(score) < saved_best: return ""
  if int(score) == saved_best: return "\nBest matched · 1 pt to beat it"
  var lead := int(score) - saved_best
  return "\n%s %s over best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
@@ -945,6 +945,7 @@ func toggle_pause():
    elif level == 0 and dew == 5: goal = "1 dew drop left, then take the vial"
    elif level == 0 and dew >= 6: goal = "Moon Dew Vial ready on resume"
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s pts" % format_result_number(int(score)) if level > 0 else ""]
+   if level > 0: message.text += pause_best_lead()
   elif mode == "mission":
    var health := "Last heart" if hearts == 1 else "Hearts %d" % hearts
    if mission_phase == 1:

@@ -1087,7 +1087,8 @@ func request_discard(destination: String):
   if cleared_mission:
    if destination == "restart": fresh_button.text = "END STARLIGHT & RESTART?"
    else: menu_button.text = "END STARLIGHT & EXIT?"
-   message.text += "\nMission clear and +%s bonus pts count." % format_result_number(starlight_points()) if finale_stars > 0 else "\nMission completion still counts."
+   message.text += "\nMission clear counts in Browser Stats."
+   if finale_stars > 0: message.text += "\nRun score keeps +%s bonus pts." % format_result_number(starlight_points())
   elif destination == "menu" and mode == "mission":
    if mission_phase > 0: message.text += "\nYour next Mission starts at 0 of 6 mochi."
    elif mission_cores > 0: message.text += "\nLose %d mochi. Next Mission starts at 0 of 6." % mission_cores

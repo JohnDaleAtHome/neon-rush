@@ -90,7 +90,7 @@ func run():
   g.request_discard(destination)
   assert(g.fresh_button.text == "END STARLIGHT & RESTART?" if destination == "restart" else g.menu_button.text == "END STARLIGHT & EXIT?")
   assert("The starlight round will end." in g.message.text and "Your current attempt will end." not in g.message.text)
-  assert(g.message.text.ends_with("Mission clear and +10 bonus pts count." if destination == "menu" else "Mission completion still counts."))
+  assert(g.message.text.ends_with("Mission clear counts in Browser Stats.\nRun score keeps +10 bonus pts." if destination == "menu" else "Mission clear counts in Browser Stats."))
   assert(g.stats.mission.get("completions", 0) == prior_completions)
   g.request_discard(destination)
   assert(g.stats.mission.completions == prior_completions + 1)

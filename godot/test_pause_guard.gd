@@ -716,5 +716,17 @@ func run():
    g.toggle_pause()
    assert(("Best matched · 1 pt to beat it" in g.message.text) == (points == 20.0) and ("1 pt over best." in g.message.text) == (points == 21.0) and ("5 pts over best." in g.message.text) == (points == 25.0) and g.stats[guardian_mode].best == 20)
    g.toggle_pause()
+ # Within 10% below the saved best, every pause lead mode names the gap.
+ for near_mode in ["easy", "normal", "hard", "chase", "mission", "story"]:
+  g.mode = near_mode
+  g.stats[near_mode] = {"best": 100, "distance": 300, "treats": 20, "seconds": 18, "runs": 1}
+  g.level = 1 if near_mode == "story" else 0
+  g.start_level()
+  g.set_process(false)
+  for points in [89.0, 90.0, 99.0]:
+   g.score = points
+   g.toggle_pause()
+   assert(("%d pts to beat best." % int(101 - points) in g.message.text) == (points >= 90.0) and not "over best" in g.message.text and g.stats[near_mode].best == 100)
+   g.toggle_pause()
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

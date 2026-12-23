@@ -8566,3 +8566,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Story Help names the TAKE MOON DEW VIAL action that follows the six dew drops, so a first-time player knows what to do when the Meadow encounter appears.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1763-meadow-vial-320x568-help-before.png) / [after](sprint-shots/c1763-meadow-vial-320x568-help-after.png) and [landscape before](sprint-shots/c1763-meadow-vial-844x390-help-before.png) / [after](sprint-shots/c1763-meadow-vial-844x390-help-after.png). The [fixture](sprint-probes/c1763-meadow-vial.gd) collects six pickups, matches the Help text to the actual encounter button and verifies choosing it starts the crossing.
 - Regression: 4/4 targeted (How To Play, Systems, Campaign, Portrait Framing); latest full 107/107 at 04:10:09 SGT. Help copy only.
+
+### Cycle 1764 (Dec 24) - Name the actions that start timed Story crossings (d389014c)
+- What: Story Help now explains what to do after the timer and lists the exact four encounter actions players can choose to start those crossings.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1764-crossing-actions-320x568-help-before.png) / [after](sprint-shots/c1764-crossing-actions-320x568-help-after.png) and [landscape before](sprint-shots/c1764-crossing-actions-844x390-help-before.png) / [after](sprint-shots/c1764-crossing-actions-844x390-help-after.png). The [fixture](sprint-probes/c1764-crossing-actions.gd) takes each timed Story chapter through its end, checks the actual encounter label and confirms choosing it starts the crossing.
+- Regression: 4/4 targeted (How To Play, Story Voice, Campaign, Portrait Framing); latest full 107/107 at 04:10:09 SGT. Help copy only.

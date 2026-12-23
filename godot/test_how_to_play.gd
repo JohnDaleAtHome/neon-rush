@@ -76,7 +76,7 @@ func run():
  assert("While paused, tap TURN SOUND ON or TURN SOUND OFF to change audio." in help.SECTIONS[1][1])
  assert("Tap RESTART RUN or DISCARD RUN & GO TO MENU to open a confirmation. Confirm with DISCARD & RESTART? or DISCARD & EXIT TO MENU? Tap KEEP RUN to resume instead." in help.SECTIONS[1][1])
  assert("your clear and the bonus points you earned still count" in guardian_steps[6])
- assert(guardian_steps[5] == "STORY ENDING: Stay until Starlight ends to see the Reunion. Leaving or restarting skips the Reunion in this attempt.")
+ assert(guardian_steps[5] == "STORY ENDING: Stay until Starlight ends to see the Reunion. Leaving or restarting skips the Reunion in this attempt. If you opened a restart or exit prompt, choose KEEP RUN.")
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
  for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Button position to left or right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","REPLAY DAILY runs today’s route again after a clear.","not bridge pieces","current level again","not a restorable journey save","After two hits in one opening, WAIT FOR OPENING","BOLT AIM marks the lane to avoid","it covers every lane","DODGE: change lanes"]:assert(required in text)

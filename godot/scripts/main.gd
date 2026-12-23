@@ -5828,12 +5828,12 @@ func open_settings():
    tap_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(tap_note)
  var hand = OptionButton.new()
- for title in ["Touch buttons: centered","Touch buttons: left","Touch buttons: right"]: hand.add_item(title)
+ for title in ["Button position: centered","Button position: left","Button position: right"]: hand.add_item(title)
  hand.selected = ["center","left","right"].find(options.hand)
  hand.item_selected.connect(func(i): options.hand = ["center","left","right"][i]; save_options(); apply_options())
  list.add_child(hand)
  var hand_note = Label.new()
- hand_note.text = "Choose the side you tap with. This moves FIRE even when it is the only button on screen."
+ hand_note.text = "Bring buttons to either side.\nFIRE follows with Movement buttons off."
  hand_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(hand_note)
  var sensitivity = OptionButton.new()

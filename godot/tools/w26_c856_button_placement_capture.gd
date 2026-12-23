@@ -12,7 +12,7 @@ func run():
  var sc = g.popup_stack.back().get_child(0) as ScrollContainer
  var list = sc.get_child(0)
  for row in list.get_children():
-  if not row is OptionButton or not row.get_item_text(0) in ["Controls: center", "Touch buttons: centered"]: continue
+  if not row is OptionButton or not row.get_item_text(0) in ["Controls: center", "Touch buttons: centered", "Button position: centered"]: continue
   sc.scroll_vertical = int(row.position.y) - 25
   for i in range(4): await process_frame
   row.show_popup()

@@ -4845,7 +4845,8 @@ func score_breakdown_parts() -> Array:
  return [travel, collected * 50, chain_bonus, jump_bonus, risk_bonus, starlight]
 
 func format_breakdown_parts(parts: Array) -> String:
- var base := "Distance: %s pts · Treats: %s pts" % [format_result_number(int(parts[0])), format_result_number(int(parts[1]))]
+ var travel_points := int(parts[0])
+ var base := "Distance: %s %s · Treats: %s pts" % [format_result_number(travel_points), "pt" if travel_points == 1 else "pts", format_result_number(int(parts[1]))]
  var bonuses := PackedStringArray()
  if parts[2] > 0: bonuses.append("+%s chain" % format_result_number(int(parts[2])))
  if parts[3] > 0: bonuses.append("+%s jump" % format_result_number(int(parts[3])))

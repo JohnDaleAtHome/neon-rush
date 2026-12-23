@@ -33,4 +33,19 @@ func run():
  g.toggle_pause();g.request_discard("menu");g.request_discard("menu");await process_frame
  check(not g.running and g.level==2 and g.pieces.size()==2, "exiting mid-crossing keeps the old checkpoint only")
  check(g.gate==null and not is_instance_valid(bridge),"menu cleans temporary bridge")
+ g.level=2;g.pieces=g.PIECES.slice(0,2);g.start_level();g.begin_unlock()
+ g.update_unlock(2.99);g.toggle_pause();g.request_discard("menu")
+ check(g.message.text.ends_with("Finish the crossing to save it."), "no countdown at three seconds")
+ g.on_action();g.update_unlock(0.01)
+ for destination in ["menu", "restart"]:
+  g.toggle_pause();g.request_discard(destination)
+  check(g.message.text.ends_with("You lose the unsaved Cinnamon Blossom.\nKeep Run: saves in 2s."), "both confirmations show the imminent save")
+  var frozen:float=g.unlock_time
+  g.update_unlock(2.5)
+  check(g.unlock_time==frozen and g.pieces.size()==2, "confirmation freezes the save countdown")
+  g.on_action()
+ g.update_unlock(2.01)
+ check(g.level==3 and g.pieces.size()==3 and g.pieces.back()==g.PIECES[2], "Keep Run allows the piece to save on arrival")
+ g.begin_unlock();g.update_unlock(4.5);g.toggle_pause();g.request_discard("restart")
+ check(g.crossing_seconds_left()==1 and g.message.text.ends_with("Finish the crossing to save it."), "active Pearl crossing retains its instruction instead of promising an automatic save")
  print("CROSSING_VISUAL failures=",failures);quit(failures)

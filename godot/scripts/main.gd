@@ -1142,7 +1142,9 @@ func request_discard(destination: String):
   if destination == "restart" and mode == "story" and not pieces.is_empty():
    message.text += ("\n%d of %d bridge pieces kept." % [pieces.size(), PIECES.size()])
   if crossing_unsaved:
-   message.text += "\nYou lose the unsaved %s.\nFinish the crossing to save it." % PIECES[level]
+   var crossing_left := crossing_seconds_left()
+   var save_note := "Keep Run: saves in %ds." % crossing_left if not playable_sea_exit() and crossing_left in [1, 2] else "Finish the crossing to save it."
+   message.text += "\nYou lose the unsaved %s.\n%s" % [PIECES[level], save_note]
   adapt_layout()
   return
  if destination == "restart":

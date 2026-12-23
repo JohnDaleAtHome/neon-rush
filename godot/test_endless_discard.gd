@@ -226,6 +226,8 @@ func run():
   g.toggle_pause()
   g.request_discard("menu")
   assert(("First Daily score: 1 pt." if singular_mode == "daily" else "1 pt will set your first record.") in g.message.text and not "1 pts" in g.message.text)
+  g.update_hud()
+  assert(("%s  1 pt" % g.display_mode(singular_mode)) in g.hud.text and not "1 pts" in g.hud.text, g.hud.text)
   g.request_discard("menu")
  print("PASS five endless-mode confirmed discards, restart/menu, totals and no duplicate accounting")
  quit()

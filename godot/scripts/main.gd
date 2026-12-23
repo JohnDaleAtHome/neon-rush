@@ -850,7 +850,7 @@ func live_treat_count() -> String:
  return "%s %s" % [format_result_number(collected), "treat" if collected == 1 else "treats"]
 
 func pause_run_totals() -> String:
- return "%s pts - %sm - %s" % [format_result_number(int(score)), format_result_number(int(distance)), live_treat_count()]
+ return "%s %s - %sm - %s" % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts", format_result_number(int(distance)), live_treat_count()]
 
 func pause_best_lead() -> String:
  var saved_best := int(stats.get(mode, {}).get("best", 0))
@@ -3932,7 +3932,7 @@ func update_hud():
     elif running and last_clear.is_empty() and streak == 0 and distance < DAILY_GOAL and rng.seed == daily_seed():
      best_line = "%dm to day 1" % (DAILY_GOAL - int(distance))
   # Keep Chase health alongside the score so the danger row is only about the shadow.
-  var top_line := "%s  %s pts" % [display_mode(mode), format_result_number(int(score))]
+  var top_line := "%s  %s %s" % [display_mode(mode), format_result_number(int(score)), "pt" if int(score) == 1 else "pts"]
   if mode == "chase":
    top_line += "  /  " + ("LAST HEART" if running and hearts == 1 else "%d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"])
   hud.text = "%s\n%s m  %s  %s\n%s" % [top_line, format_result_number(int(distance)), live_treat_count(), timer, best_line]

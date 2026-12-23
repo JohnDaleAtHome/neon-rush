@@ -138,6 +138,7 @@ func run():
  assert(g.pending_advance and g.action.text == "TAKE MOON DEW VIAL" and g.pieces.is_empty())
  g.level = 4
  g.pieces = g.PIECES.slice(0, 4)
+ g.stats["story"] = {"best": 0, "distance": 0, "treats": 0, "seconds": 0, "runs": 0}
  g.start_level()
  g.elapsed = 14.0
  g.shadow_gap = 4.2
@@ -148,7 +149,7 @@ func run():
  g.update_hud()
  assert("Last heart   Bridge 4 / 5" in g.hud.text and "Shadow 4.2m" in g.hud.text)
  g.toggle_pause()
- assert(g.message.text.ends_with("14s to Eclipse Key · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\nGrab treats to push Shadow back."), g.message.text)
+ assert("14s to Eclipse Key · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\nGrab treats to push Shadow back." in g.message.text, g.message.text)
  assert_pause_back(g)
  g._process(2)
  assert(g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2))
@@ -425,7 +426,7 @@ func run():
  g.update_hud()
  assert("Last heart  Pts 1,284" in g.hud.text)
  g.options.buttons = true
- g.stats["mission"] = {"best": 5000, "distance": 300, "treats": 20, "seconds": 18, "runs": 1}
+ g.stats["mission"] = {"best": 0, "distance": 300, "treats": 20, "seconds": 18, "runs": 1}
  g.toggle_pause()
  assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nDodge until Guardian wakes: 7s\nLast heart · 1,284 pts · Elapsed 1m 07s\nArch: SLIDE or Down.\nLow block: JUMP or Space."))
  assert_pause_back(g)
@@ -474,8 +475,9 @@ func run():
   assert(not g.paused and g.mission_time == crossing[0])
  g.mission_time = 11.0
  g.hearts = 2
+ g.stats["mission"] = {"best": 1500, "distance": 0, "treats": 0, "seconds": 0, "runs": 0}
  g.toggle_pause()
- assert(g.message.text.ends_with("Hearts 2 · 1,284 pts · Elapsed 1m 07s\nArch: swipe down or Down key.\nLow block: swipe up or Space."))
+ assert("Hearts 2 · 1,284 pts · Elapsed 1m 07s\nArch: swipe down or Down key.\nLow block: swipe up or Space." in g.message.text)
  g.hearts = 1
  g.options.buttons = true
  g.request_discard("menu")
@@ -727,6 +729,7 @@ func run():
    g.score = points
    g.toggle_pause()
    assert(("%d pts to beat best." % int(101 - points) in g.message.text) == (points >= 90.0) and not "over best" in g.message.text and g.stats[near_mode].best == 100)
+   assert(("Best: 100 pts." in g.message.text) == (points < 90.0))
    g.toggle_pause()
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

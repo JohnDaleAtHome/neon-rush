@@ -87,10 +87,14 @@ func run():
   assert((dew_case[1] + " · Time 0s") in g.message.text)
   assert("Hearts %d  /  Bridge 0 of 5" % g.hearts in g.message.text)
   assert_pause_back(g)
-  g.request_discard("menu")
-  assert(g.message.text.split("\n")[1] == ("Keep Run: 1 dew drop to the vial." if dew_case[0] == 5 else "Your current attempt will end."))
-  assert(g.message.text.ends_with("No Story checkpoint yet."))
-  assert_pause_back(g)
+  var expected: String = {3: "Your current attempt will end.", 4: "Keep Run: 2 dew drops, then take the vial.", 5: "Keep Run: 1 dew drop, then take the vial."}[dew_case[0]]
+  for destination in ["menu", "restart"]:
+   g.request_discard(destination)
+   assert(g.message.text.split("\n")[1] == expected)
+   assert(g.message.text.ends_with("No Story checkpoint yet.") == (destination == "menu"))
+   assert_pause_back(g)
+   g._process(0.2)
+   assert(g.paused and g.dew == dew_case[0] and g.pieces.is_empty())
   g.on_action()
   assert(not g.paused and g.dew == dew_case[0])
  g.toggle_pause()

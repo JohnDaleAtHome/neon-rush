@@ -1101,8 +1101,9 @@ func request_discard(destination: String):
   elif mode == "story" and level == 5 and boss_hp in [1, 2]: ending = discard_guardian_goal()
   elif mode == "story" and level in [1, 2, 3, 4] and story_piece_seconds_left() <= 3:
    ending = "Keep Run: %s." % pause_story_piece_goal()
-  elif mode == "story" and level == 0 and dew >= 5:
-   ending = "Keep Run: Moon Dew Vial ready." if dew >= 6 else "Keep Run: 1 dew drop to the vial."
+  elif mode == "story" and level == 0 and dew >= 4:
+   var dew_needed: int = 6 - dew
+   ending = "Keep Run: Moon Dew Vial ready." if dew_needed <= 0 else "Keep Run: %d dew %s, then take the vial." % [dew_needed, "drop" if dew_needed == 1 else "drops"]
   var crossing_unsaved: bool = mode == "story" and unlock
   message.text = prompt if crossing_unsaved else prompt + "\n" + ending
   if daily_replay:

@@ -483,6 +483,19 @@ func run():
  g._process(0.4)
  assert(g.magnet_time == 1.7 and g.chain_time == 3.5)
  g.on_action()
+ for destination in ["menu", "restart"]:
+  g.mode = "normal";g.start_level();g.spawn_time = 999.0
+  for example in [[1, 2.4, 0.0, "Your current attempt will end."], [2, 0.0, 0.0, "Your current attempt will end."], [2, 2.4, 1.7, "Your current attempt will end."], [2, 2.4, 0.0, "Keep Run: 1 treat to a magnet."]]:
+   g.chain = example[0];g.chain_time = example[1];g.magnet_time = example[2]
+   g.toggle_pause();g.request_discard(destination)
+   assert(g.message.text.split("\n")[1] == example[3])
+   g._process(0.2)
+   assert(g.chain == example[0] and g.chain_time == example[1] and g.magnet_time == example[2])
+   g.on_action()
+  var third = g.box(Vector3.ONE, Vector3(g.LANES[g.lane],1.0,0.65), Color.WHITE)
+  third.set_meta("kind", "orb")
+  g.entities.append(third);g._process(0.016)
+  assert(g.chain == 0 and g.magnet_time > 0.0 and g.chain_bonus == 25)
  g.mode = "chase"
  g.start_level()
  for gap in [5.99, 6.0]:

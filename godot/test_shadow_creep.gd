@@ -117,7 +117,7 @@ func run():
  g._process(0.01)
  assert(g.running and g.shadow_gap < 6.0 and "TOO CLOSE!" in g.hud.text)
  for destination in ["menu", "restart"]:
-  for example in [[6.0, 120.0, 5, "Your current attempt will end."], [5.99, 120.0, 5, "Keep Run: Shadow close. Grab treats."], [5.5, 120.0, 5, "Keep Run: Shadow close. Grab treats."], [5.5, 252.0, 9, "Keep Run: 1 treat to Gold."]]:
+  for example in [[6.0, 120.0, 5, "Keep Run: 130m and 5 treats to Gold."], [5.99, 120.0, 5, "Keep Run: Shadow close. Grab treats."], [5.5, 120.0, 5, "Keep Run: Shadow close. Grab treats."], [5.5, 252.0, 9, "Keep Run: 1 treat to Gold."]]:
    g.shadow_gap = example[0];g.distance = example[1];g.collected = example[2]
    g.toggle_pause();g.request_discard(destination)
    assert(g.message.text.split("\n")[1] == example[3])

@@ -22,7 +22,7 @@ func run():
   g.request_discard("restart")
   if mode in ["easy", "normal", "hard"]:
    var name := str({"easy": "Chill", "normal": "Classic", "hard": "Rush"}[mode])
-   assert(g.message.text == "Restart %s at 0m?\nYour current attempt will end.\n800 pts will set your first record." % name)
+   assert(g.message.text == "Restart %s at 0m?\nKeep Run: 200m and 7 treats to Gold.\n800 pts will set your first record." % name)
    assert(g.running and g.paused and g.distance == 50.0 and g.collected == 3)
   if mode == "chase":
    assert("800 pts will set your first record." in g.message.text and "20m on restart." in g.message.text)
@@ -42,7 +42,7 @@ func run():
   g.request_discard("menu")
   if mode in ["easy", "normal", "hard"]:
    var name := str({"easy": "Chill", "normal": "Classic", "hard": "Rush"}[mode])
-   assert(g.message.text == "Exit %s to the main menu?\nYour current attempt will end." % name)
+   assert(g.message.text == "Exit %s to the main menu?\nKeep Run: 240m and 10 treats to Gold." % name)
    assert(g.running and g.paused and g.distance == 10.0 and g.stats[mode].runs == 1)
   g.request_discard("menu")
   assert(g.stats[mode].runs == 2)

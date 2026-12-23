@@ -875,8 +875,11 @@ func gold_remaining_text(meters_left: int, treats_left: int) -> String:
  if treats_left > 0: remaining.append("%d %s" % [treats_left, "treat" if treats_left == 1 else "treats"])
  return " and ".join(remaining)
 
+func story_piece_seconds_left() -> int:
+ return maxi(1, ceili([24, 25, 26, 27, 28][level] - elapsed))
+
 func pause_story_piece_goal() -> String:
- var remaining := maxi(1, ceili([24, 25, 26, 27, 28][level] - elapsed))
+ var remaining := story_piece_seconds_left()
  if remaining <= 5:
   if level == 1: return "%ds to lift the lantern" % remaining
   if level == 2: return "%ds to help the firefly" % remaining
@@ -1087,6 +1090,8 @@ func request_discard(destination: String):
   elif mode == "mission" and mission_phase == 0 and mission_cores == 5: ending = "Keep Run: 1 mochi to Frost Crossing."
   elif mode == "story" and finale: ending = "Keep Run: %ds to Reunion." % starlight_seconds_left()
   elif mode == "story" and level == 5 and boss_hp == 1: ending = "Keep Run: 1 hit to beat the Guardian."
+  elif mode == "story" and level in [1, 2, 3, 4] and story_piece_seconds_left() <= 3:
+   ending = "Keep Run: %s." % pause_story_piece_goal()
   var crossing_unsaved: bool = mode == "story" and unlock
   message.text = prompt if crossing_unsaved else prompt + "\n" + ending
   if daily_replay:

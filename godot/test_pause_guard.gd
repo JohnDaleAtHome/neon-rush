@@ -132,11 +132,23 @@ func run():
  g.on_action()
  assert(not g.paused and g.shield)
  g.shield = false
+ for edge in [[24.9, "Your current attempt will end."], [25.0, "Keep Run: 3s to mochi offer."]]:
+  g.elapsed = edge[0]
+  g.toggle_pause()
+  g.request_discard("menu")
+  assert(g.message.text.split("\n")[1] == edge[1])
+  assert(g.message.text.ends_with("4 of 5 bridge pieces kept."))
+  assert_pause_back(g)
+  g.on_action()
+  assert(not g.paused and g.elapsed == edge[0] and not g.pending_advance)
  g.elapsed = 27.9
  g.toggle_pause()
  assert("1s to mochi offer · Time 27s" in g.message.text)
  g._process(1.0)
  assert(g.elapsed == 27.9 and g.pieces.size() == 4 and not g.pending_advance)
+ g.request_discard("restart")
+ assert(g.message.text.split("\n")[1] == "Keep Run: 1s to mochi offer.")
+ assert(g.message.text.ends_with("4 of 5 bridge pieces kept."))
  assert_pause_back(g)
  g.on_action()
  g.update_hud()

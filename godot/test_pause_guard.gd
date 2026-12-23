@@ -31,7 +31,7 @@ func run():
  assert(g.running and g.paused and g.elapsed == 1 and g.action.text == "KEEP RUN")
  assert(g.pause_button.text == "KEEP RUN")
  assert(is_equal_approx(g.pause_button.get_rect().end.x, g.get_viewport().get_visible_rect().size.x - 12.0))
- assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nCheckpoint kept: Cinnamon Grove.\n2 of 5 bridge pieces kept.")
+ assert(g.message.text == "Return to the main menu?\nKeep Run: 25s to Cinnamon Blossom.\nCheckpoint kept: Cinnamon Grove.\n2 of 5 bridge pieces kept.")
  g.pause_button.pressed.emit()
  assert(g.running and not g.paused and g.discard_pending == "" and g.elapsed == 1)
  assert(g.pause_button.text == "PAUSE" and g.pause_button.size.x == 92.0)
@@ -42,7 +42,7 @@ func run():
  g.on_fresh_pressed()
  assert(g.running and g.paused and g.fresh_button.text == "DISCARD & RESTART?")
  assert(g.pause_button.text == "KEEP RUN")
- assert(g.message.text == "Restart Level 3: Cinnamon Grove?\nYour current attempt will end.\n2 of 5 bridge pieces kept.")
+ assert(g.message.text == "Restart Level 3: Cinnamon Grove?\nKeep Run: 25s to Cinnamon Blossom.\n2 of 5 bridge pieces kept.")
  assert_pause_back(g)
  g.on_fresh_pressed()
  assert(g.running and not g.paused and g.elapsed == 0 and g.level == 2 and g.pieces.size() == 2)
@@ -56,6 +56,21 @@ func run():
  assert(not g.running and not g.paused and g.fresh_button.text == "NEW STORY JOURNEY")
  assert(g.stats.story.runs == before+2)
  assert(g.level == 2 and g.pieces == g.PIECES.slice(0,2))
+ for early in [[1, 19.0, "Keep Run: 6s to Silver Lantern."], [3, 22.1, "Keep Run: 5s to meet the turtle."]]:
+  g.level = early[0]
+  g.pieces = g.PIECES.slice(0, g.level)
+  g.start_level()
+  g.elapsed = early[1]
+  g.toggle_pause()
+  for destination in ["menu", "restart"]:
+   g.request_discard(destination)
+   assert(g.message.text.split("\n")[1] == early[2], g.message.text)
+   assert(g.message.text.ends_with("%d of 5 bridge pieces kept." % g.level))
+   assert_pause_back(g)
+   g._process(0.2)
+   assert(g.paused and g.elapsed == early[1] and not g.unlock)
+  g.on_action()
+  assert(not g.paused and g.elapsed == early[1])
  g.level = 0
  g.pieces = []
  g.start_level()

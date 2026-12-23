@@ -1102,7 +1102,7 @@ func request_discard(destination: String):
    ending = "Keep Run: %d mochi to Frost Crossing." % (6 - mission_cores)
   elif mode == "story" and finale: ending = "Keep Run: %ds to Reunion." % starlight_seconds_left()
   elif mode == "story" and level == 5 and boss_hp > 0: ending = discard_guardian_goal()
-  elif mode == "story" and level in [1, 2, 3, 4] and story_piece_seconds_left() <= 3:
+  elif mode == "story" and (level in [1, 2, 3] or (level == 4 and story_piece_seconds_left() <= 3)):
    ending = "Keep Run: %s." % pause_story_piece_goal()
   elif mode == "story" and level == 0:
    var dew_needed: int = 6 - dew

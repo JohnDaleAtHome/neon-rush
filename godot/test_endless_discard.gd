@@ -24,6 +24,8 @@ func run():
    var name := str({"easy": "Chill", "normal": "Classic", "hard": "Rush"}[mode])
    assert(g.message.text == "Restart %s at 0m?\nYour current attempt will end.\n800 pts will set your first record." % name)
    assert(g.running and g.paused and g.distance == 50.0 and g.collected == 3)
+  if mode == "chase":
+   assert("800 pts will set your first record." in g.message.text and "20m on restart." in g.message.text)
   if mode == "mission":
    assert(g.message.text == "Restart the Mission?\nKeep Run: Guardian wakes in 18s.\nRestart at 0 of 6 mochi.")
    assert(g.mission_phase == 1 and g.mission_cores == 6 and g.running and g.paused)
@@ -160,5 +162,27 @@ func run():
   assert(g.stats.hard.best == saved_best)
   g.request_discard(destination)
   assert(g.stats.hard.best == saved_best + 1010)
+ for destination in ["menu", "restart"]:
+  g.mode = "chase"
+  g.start_level()
+  var old_best: int = int(g.stats.chase.best)
+  g.elapsed = 12.0
+  g.shadow_gap = 4.2
+  g.shield = true
+  g.magnet_time = 1.4
+  g.score = float(old_best) + 0.5
+  g.toggle_pause()
+  g.request_discard(destination)
+  assert(not "will count as a new best" in g.message.text)
+  g.on_action()
+  assert(g.stats.chase.best == old_best and g.shield and g.magnet_time == 1.4)
+  g.score = float(old_best + 25)
+  g.toggle_pause()
+  g.request_discard(destination)
+  assert("Keep Run: Shadow close. Grab treats." in g.message.text)
+  assert("%s pts will count as a new best." % g.format_result_number(old_best + 25) in g.message.text)
+  assert("loses shield and magnet." in g.message.text and g.stats.chase.best == old_best)
+  g.request_discard(destination)
+  assert(g.stats.chase.best == old_best + 25)
  print("PASS five endless-mode confirmed discards, restart/menu, totals and no duplicate accounting")
  quit()

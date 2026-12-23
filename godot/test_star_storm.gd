@@ -132,13 +132,18 @@ func run():
   var retained := "%d of %d bridge pieces kept." % [g.pieces.size(), g.PIECES.size()]
   if destination == "menu": retained = "Checkpoint kept: %s.\n" % g.LEVEL_NAMES[g.level] + retained
   var seconds_to_reunion: int = maxi(1, ceili(g.star_storm.DURATION - age))
-  assert(g.message.text.ends_with("Keep Run: %ds to Reunion.\nEnding now skips the Reunion.\n%s" % [seconds_to_reunion, retained]))
+  var score_note := "Score keeps %d %s (+%s pts)." % [stars_at_pause, "star" if stars_at_pause == 1 else "stars", g.format_result_number(g.starlight_points())]
+  assert(g.message.text.ends_with("Keep Run: %ds to Reunion.\nEnding now skips the Reunion.\n%s\n%s" % [seconds_to_reunion, score_note, retained]))
   assert(g.fresh_button.text == "END STARLIGHT & RESTART?" if destination == "restart" else g.menu_button.text == "END STARLIGHT & EXIT?")
   assert(g.paused and g.finale and g.star_storm.age == age and g.finale_stars == stars_at_pause)
   g.on_action()
   assert(not g.paused and g.finale and g.discard_pending == "" and g.star_storm.age == age)
   g.toggle_pause()
- g.toggle_pause()
+ g.finale_stars = 0
+ g.request_discard("menu")
+ assert("Score keeps" not in g.message.text and "Ending now skips the Reunion." in g.message.text)
+ g.finale_stars = stars_at_pause
+ g.on_action()
  # Storm completes into the reunion card.
  for t in range(400):g._process(1.0/60)
  assert(not g.finale and g.action.text=="NEW JOURNEY" and g.boss==null)

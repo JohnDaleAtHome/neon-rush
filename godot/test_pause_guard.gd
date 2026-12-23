@@ -157,7 +157,7 @@ func run():
  assert(not "Today's clear is kept." in g.message.text)
  assert_pause_back(g)
  g.on_fresh_pressed()
- assert(g.message.text == "Restart the Daily run?\nRestart at 0m on the same route.\nYour current attempt will end.\nDay 1 is still possible with a clear today.")
+ assert(g.message.text == "Restart the Daily run?\nRestart at 0m on the same route.\nKeep Run: 17m to clear today.\nDay 1 is still possible with a clear today.")
  assert(g.running and g.paused and g.elapsed == 1)
  g.on_action()
  assert(g.running and not g.paused and g.elapsed == 1 and not g.shield)
@@ -195,6 +195,14 @@ func run():
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and g.elapsed == 1 and g.stats.daily_streak == 7)
+ for edge in [[274.9, "Your current attempt will end."], [275.0, "Keep Run: 25m to clear today."], [299.8, "Keep Run: 1m to clear today."]]:
+  g.distance = edge[0]
+  g.toggle_pause()
+  g.request_discard("menu")
+  assert(g.message.text.split("\n")[1] == edge[1])
+  assert_pause_back(g)
+  g.on_action()
+  assert(not g.paused and g.distance == edge[0] and g.stats.daily_streak == 7)
  # Simulate pausing a run begun on the previous date, then restarting it.
  var previous_daily_seed := hash(g.date_days_ago(1)) & 0x7fffffff
  assert(previous_daily_seed != g.daily_seed())

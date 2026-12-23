@@ -849,6 +849,9 @@ func pause_guardian_summary() -> String:
 func live_treat_count() -> String:
  return "%s %s" % [format_result_number(collected), "treat" if collected == 1 else "treats"]
 
+func score_pts_text() -> String:
+ return "%s %s" % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts"]
+
 func pause_run_totals() -> String:
  return "%s %s - %sm - %s" % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts", format_result_number(int(distance)), live_treat_count()]
 
@@ -949,7 +952,7 @@ func toggle_pause():
    if level == 0 and dew == 4: goal = "Launch pad: 2 dew drops left"
    elif level == 0 and dew == 5: goal = "1 dew drop left, then take the vial"
    elif level == 0 and dew >= 6: goal = "Moon Dew Vial ready on resume"
-   message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s pts" % format_result_number(int(score)) if level > 0 else ""]
+   message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s" % score_pts_text() if level > 0 else ""]
    if level > 0: message.text += pause_best_lead()
   elif mode == "mission":
    var health := "Last heart" if hearts == 1 else "Hearts %d" % hearts
@@ -957,18 +960,18 @@ func toggle_pause():
     var crossing_controls := pause_frost_crossing_controls()
     var crossing_left := mission_wake_seconds()
     var crossing_goal := ("Guardian wakes %ds after resume." if crossing_left <= 3 else "Dodge until Guardian wakes: %ds") % crossing_left
-    message.text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Moon Crossing\n%s\n%s · %s pts · Elapsed %s\n%s" % [crossing_goal, health, format_result_number(int(score)), format_hud_elapsed(int(elapsed)), crossing_controls]
+    message.text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Moon Crossing\n%s\n%s · %s · Elapsed %s\n%s" % [crossing_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), crossing_controls]
     message.text += pause_best_lead()
    elif mission_phase == 2:
     message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
     message.text += pause_best_lead()
    elif mission_cores >= 6:
-    message.text = "PAUSED - your run is frozen.\nAll six mochi found.\nFrost crossing starts on resume.\n%s · %s pts · Time %s" % [health, format_result_number(int(score)), format_hud_elapsed(int(elapsed))]
+    message.text = "PAUSED - your run is frozen.\nAll six mochi found.\nFrost crossing starts on resume.\n%s · %s · Time %s" % [health, score_pts_text(), format_hud_elapsed(int(elapsed))]
     message.text += "\n" + mission_frost_controls()
     message.text += pause_best_lead()
    else:
     var mochi_goal := "Last mochi opens Frost Crossing." if mission_cores == 5 else "%d mochi left to open the crossing." % (6 - mission_cores)
-    message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s pts · Time %s\n%s" % [mochi_goal, health, format_result_number(int(score)), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
+    message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s · Time %s\n%s" % [mochi_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
     message.text += pause_best_lead()
   elif mode == "daily":
    var last_clear := str(stats.get("daily_last_date", ""))

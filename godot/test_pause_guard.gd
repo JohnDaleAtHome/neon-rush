@@ -748,5 +748,16 @@ func run():
    g.toggle_pause()
    assert(("Best matched · 1 pt to beat it" in g.message.text) == (points == 20.0) and ("5 pts over best." in g.message.text) == (points == 25.0) and "2 stars caught" in g.message.text and g.stats[starlight_mode].best == 20)
    g.toggle_pause()
+ # One-point campaign pauses use singular grammar.
+ for singular_mode in ["mission", "story"]:
+  g.mode = singular_mode
+  g.stats.erase(singular_mode)
+  g.level = 1 if singular_mode == "story" else 0
+  g.start_level()
+  g.set_process(false)
+  g.score = 1.0
+  g.toggle_pause()
+  assert("1 pt" in g.message.text and not "1 pts" in g.message.text, g.message.text)
+  g.toggle_pause()
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

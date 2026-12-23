@@ -5694,7 +5694,7 @@ func open_settings():
  list.get_child(1).text = return_label
  storage_warning_label(list)
  var apply_note = Label.new()
- apply_note.text = "No Save button needed. Run-start hints apply on your next run."
+ apply_note.text = "Settings save as you go.\nRun-start hints take effect next run."
  apply_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(apply_note)
  var help = Button.new()

@@ -5731,7 +5731,7 @@ func open_settings():
    list.add_child(sky_note)
   if key == "guides":
    var guide_note = Label.new()
-   guide_note.text = "Off hides the two lines between lanes. The road edges and lane changes stay the same."
+   guide_note.text = "Off: hides the two inner lines.\nRoad edges and controls stay."
    guide_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(guide_note)
   if key == "banners":

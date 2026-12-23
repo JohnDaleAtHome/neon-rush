@@ -1079,10 +1079,13 @@ func request_discard(destination: String):
    prompt = "Restart Mission from the mochi hunt?" if destination == "restart" else "Exit Frost Crossing to the menu?"
   var cleared_mission: bool = mode == "mission" and finale and boss_hp <= 0
   var ending := "Your current attempt will end."
-  if mode == "daily" and rng.seed == daily_seed():
+  if mode == "daily":
    var left := DAILY_GOAL - int(distance)
    if left > 0:
-    ending = ("Keep Run: %dm to finish the replay." if daily_replay else "Keep Run: %dm to clear today.") % left
+    if rng.seed == daily_seed():
+     ending = ("Keep Run: %dm to finish the replay." if daily_replay else "Keep Run: %dm to clear today.") % left
+    else:
+     ending = ("Prior replay: %dm to finish." if daily_replay else "Prior route: %dm to today's clear.") % left
   if mode in ["easy", "normal", "hard", "chase"] and chain == 2 and chain_time > 0.0 and magnet_time <= 0.0:
    ending = "Keep Run: 1 treat to a magnet."
   if (mode == "chase" or (mode == "story" and level == 4 and not unlock)) and shadow_gap < 6.0:

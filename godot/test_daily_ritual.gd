@@ -291,7 +291,7 @@ func run():
   g.rng.seed = g.daily_seed() + 1
   g.distance = 299.8
   g.toggle_pause();g.request_discard(destination)
-  assert(g.message.text.ends_with("Your current attempt will end.\nToday's clear and 4-day streak are kept."))
+  assert(g.message.text.ends_with("Prior replay: 1m to finish.\nToday's clear and 4-day streak are kept."))
   g.on_action()
  # A real clear after a miss acknowledges the restart, not an extension.
  for sample in [[3, 4, 1, "Back to day 1! New route at local midnight.\nClear again tomorrow for day 2."], [3, 0, 1, "Day 1! New route at local midnight.\nClear again tomorrow for day 2."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:

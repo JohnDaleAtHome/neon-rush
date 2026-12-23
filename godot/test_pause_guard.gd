@@ -257,7 +257,7 @@ func run():
  g.rng.seed = previous_daily_seed
  g.toggle_pause()
  g.on_fresh_pressed()
- assert(g.message.text == "Restart the Daily run?\nRestart at 0m on today's new route.\nYour current attempt will end.\nDay 8 is still possible with a clear today.")
+ assert(g.message.text == "Restart the Daily run?\nRestart at 0m on today's new route.\nPrior route: 1m to today's clear.\nDay 8 is still possible with a clear today.")
  assert(g.rng.seed == previous_daily_seed and g.paused)
  assert_pause_back(g)
  g.on_fresh_pressed()

@@ -104,5 +104,24 @@ func run():
   g.request_discard(destination)
   assert(g.stats.mission.completions == prior_completions + 1)
   assert(g.history[0].score == final_score and g.history[0].mode == "mission")
+ for destination in ["restart", "menu"]:
+  g.mode = "hard"
+  g.start_level()
+  var saved_best: int = int(g.stats.hard.best)
+  g.elapsed = 10.0
+  for sample in [float(saved_best - 1), float(saved_best) + 0.8]:
+   g.score = sample
+   g.toggle_pause()
+   g.request_discard(destination)
+   assert(not "will count as a new best" in g.message.text)
+   g.on_action()
+   assert(g.stats.hard.best == saved_best)
+  g.score = float(saved_best + 1010)
+  g.toggle_pause()
+  g.request_discard(destination)
+  assert(g.message.text.ends_with("%s pts will count as a new best." % g.format_result_number(saved_best + 1010)))
+  assert(g.stats.hard.best == saved_best)
+  g.request_discard(destination)
+  assert(g.stats.hard.best == saved_best + 1010)
  print("PASS five endless-mode confirmed discards, restart/menu, totals and no duplicate accounting")
  quit()

@@ -1084,6 +1084,10 @@ func request_discard(destination: String):
     message.text += "\nDay 1 is still possible with a clear today."
   if run_goal and mode in ["easy", "normal", "hard", "chase"]:
    message.text += "\nYour Gold will count in Browser Stats."
+  if mode in ["easy", "normal", "hard"] and elapsed > 0.0:
+   var saved_best := int(stats.get(mode, {}).get("best", 0))
+   if saved_best > 0 and int(score) > saved_best:
+    message.text += "\n%s pts will count as a new best." % format_result_number(int(score))
   if destination == "restart" and mode == "mission":
    if mission_phase > 0: message.text += "\nRestart at 0 of 6 mochi."
    elif mission_cores > 0: message.text += "\nLose %d mochi. Restart at 0 of 6." % mission_cores

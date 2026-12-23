@@ -204,7 +204,7 @@ func run():
  g.distance = 283.1
  g.score = 21.0
  g.toggle_pause()
- assert("17m to day 1 · No shield" in g.message.text, "a first Daily pause shows what the remaining distance earns")
+ assert("17m to start a streak · No shield" in g.message.text, "a first Daily pause shows what the remaining distance earns")
  assert("Time 1s" in g.message.text and not "Best Daily score" in g.message.text)
  assert(not "Today's clear is kept." in g.message.text and not "over Daily best" in g.message.text)
  g.stats["daily"] = {"best": 20, "runs": 1}

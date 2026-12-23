@@ -992,7 +992,7 @@ func toggle_pause():
    if remaining > 0 and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and current_route:
     ritual = "%dm to streak day 1" % remaining
    elif remaining > 0 and last_clear.is_empty() and streak == 0 and current_route:
-    ritual = "%dm to day 1" % remaining
+    ritual = "%dm to start a streak" % remaining
    elif remaining > 0 and last_clear == yesterday and streak > 0 and current_route:
     ritual = "%dm to streak day %s" % [remaining, format_result_number(streak + 1)]
    var best_pts := int(stats.get("daily", {}).get("best", 0))
@@ -3944,7 +3944,7 @@ func update_hud():
     elif running and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and distance < DAILY_GOAL and rng.seed == daily_seed():
      best_line = "%dm to streak day 1" % (DAILY_GOAL - int(distance))
     elif running and last_clear.is_empty() and streak == 0 and distance < DAILY_GOAL and rng.seed == daily_seed():
-     best_line = "%dm to day 1" % (DAILY_GOAL - int(distance))
+     best_line = "%dm to start a streak" % (DAILY_GOAL - int(distance))
   # Keep Chase health alongside the score so the danger row is only about the shadow.
   var top_line := "%s  %s %s" % [display_mode(mode), format_result_number(int(score)), "pt" if int(score) == 1 else "pts"]
   if mode == "chase":

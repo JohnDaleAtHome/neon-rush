@@ -373,6 +373,19 @@ func run():
    assert(not g.stats.has("daily_last_date") and not g.stats.has("daily_streak"))
    assert(g.action.text == ("START TODAY'S DAILY" if old_route else "RETRY DAILY"))
    assert(("Prior route · 40m short" if old_route else "40m short of your first Daily clear") in g.message.text)
+ # Match the existing score only at its whole-point threshold, even without a clear.
+ for points in [1318.99, 1319.0, 1319.99, 1320.0]:
+  g.stats.daily.best = 1319
+  g.start_level()
+  g.distance = 260.0
+  g.score = points
+  g.guard = 0.0
+  g.last_hit_kind = "low"
+  g.hurt()
+  assert(g.message.text.begins_with("DAILY NOT CLEARED") and g.stats.daily.best == maxi(1319, int(points)))
+  assert(("Matched Daily best!" in g.message.text) == (int(points) == 1319))
+  assert(("New Daily best score!" in g.message.text) == (int(points) == 1320))
+  assert(not g.stats.has("daily_last_date") and not g.stats.has("daily_streak"))
  # A finish on the prior layout distinguishes the clear just earned from the fresh route on retry.
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7

@@ -5,6 +5,7 @@ func run():
  root.add_child(g)
  await process_frame
  g.set_process(false)
+ g.gold_unlocked = false
  for state in ["menu", "paused", "result"]:
   if state == "paused":
    g.mode = "normal"
@@ -27,6 +28,10 @@ func run():
    var top: Button = list.get_child(1)
    var footer: Button = list.get_child(-2)
    assert(top.text == expected and footer.text == expected)
+   var gold: CheckButton = list.get_child(-4)
+   var hint: Label = list.get_child(-3)
+   assert(gold.disabled and gold.text == "Gold accents (locked)")
+   assert("250m and collect 10 treats" in hint.text and "while you're still running" in hint.text and "turn it off here after unlocking it" in hint.text)
    var exit := footer if use_footer else top
    exit.pressed.emit()
    await process_frame

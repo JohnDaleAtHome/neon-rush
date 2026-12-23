@@ -220,6 +220,7 @@ func run():
   g.score = points
   g.toggle_pause()
   assert(("%d pts to beat Daily best" % (101 - points) in g.message.text) == (points >= 90.0) and not "over Daily best" in g.message.text and g.stats.daily.best == 100)
+  assert(("Best Daily score: 100 pts" in g.message.text) == (points < 90.0))
  g.stats["daily"] = {"best": 20, "runs": 1}
  g.toggle_pause()
  g.score = 21.0

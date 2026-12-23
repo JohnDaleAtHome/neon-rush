@@ -996,7 +996,7 @@ func toggle_pause():
    elif remaining > 0 and last_clear == yesterday and streak > 0 and current_route:
     ritual = "%dm to streak day %s" % [remaining, format_result_number(streak + 1)]
    var best_pts := int(stats.get("daily", {}).get("best", 0))
-   var totals := "%s pts - %d %s · Time %s" % [format_result_number(int(score)), collected, "treat" if collected == 1 else "treats", format_hud_elapsed(int(elapsed))]
+   var totals := "%s - %d %s · Time %s" % [score_pts_text(), collected, "treat" if collected == 1 else "treats", format_hud_elapsed(int(elapsed))]
    var protection := "Shield blocks 1 hit" if shield else "No shield"
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s" % [ritual, protection, totals]
    if magnet_time > 0.0: message.text += "\n" + pause_magnet_status()

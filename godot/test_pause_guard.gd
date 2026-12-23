@@ -759,5 +759,20 @@ func run():
   g.toggle_pause()
   assert("1 pt" in g.message.text and not "1 pts" in g.message.text, g.message.text)
   g.toggle_pause()
+ # The Daily pause totals use the same units on new runs and replays.
+ g.mode = "daily"
+ g.stats.erase("daily")
+ for replay in [false, true]:
+  g.stats["daily_last_date"] = g.daily_date() if replay else ""
+  g.stats["daily_streak"] = 1 if replay else 0
+  g.start_level()
+  g.set_process(false)
+  g.collected = 0
+  for points in [0, 1, 2]:
+   g.score = float(points)
+   g.toggle_pause()
+   assert("%d %s - 0 treats" % [points, "pt" if points == 1 else "pts"] in g.message.text, g.message.text)
+   assert(g.running and g.paused and not g.stats.has("daily"))
+   g.toggle_pause()
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

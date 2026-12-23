@@ -680,8 +680,14 @@ func _ready():
  refresh_mode_bests()
  apply_options()
  apply_world(level if mode == "story" else -1)
- show_beat("Mochi and the Moon Bridge", NeonHudTheme.INTRO_WORDS, start_action_label(), true)
+ show_beat("Mochi and the Moon Bridge", opening_words(), start_action_label(), true)
  print("GODOT_READY ", Engine.get_version_info().string, " animations=", animation_names)
+
+func opening_words() -> String:
+ # A player who already reunited Mochi with the Moon should not get the first-launch pitch again.
+ var reunited := int(stats.get("story", {}).get("reunions", 0)) > 0
+ if mode == "story" and level == 0 and reunited: return "The Moon Bridge is whole again.\nBegin another journey whenever you like."
+ return NeonHudTheme.INTRO_WORDS
 
 func hide_carrot(node: Node):
  if node is GeometryInstance3D and String(node.name).begins_with("Carrot"): node.hide()

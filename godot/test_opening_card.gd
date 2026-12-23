@@ -53,5 +53,18 @@ func run():
   g.stats[entry[0]] = {"best": 1234500, "golds": entry[2]}
   g.refresh_mode_bests()
   assert(g.mode_select.get_item_text(g.mode_names.find(entry[0])) == "%s · PB 1,234,500 · %s" % [entry[1], entry[3]])
+ # A returning Story player whose journey is finished does not get the first-launch pitch.
+ var first_pitch: String = load("res://scripts/visuals/hud_theme.gd").INTRO_WORDS
+ g.mode = "story"
+ g.level = 0
+ g.stats["story"] = {"best": 10, "reunions": 0}
+ assert(g.opening_words() == first_pitch)
+ g.stats["story"] = {"best": 10, "reunions": 1}
+ assert(g.opening_words() == "The Moon Bridge is whole again.\nBegin another journey whenever you like.")
+ g.level = 2
+ assert(g.opening_words() == first_pitch)
+ g.level = 0
+ g.mode = "normal"
+ assert(g.opening_words() == first_pitch)
  print("PASS menu-only opening image, six modes, pause/retry/encounter isolation, popup and layout")
  g.stop_audio();g.queue_free();await process_frame;quit()

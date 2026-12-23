@@ -40,7 +40,7 @@ func run():
  assert(guardian_steps[2] == "AIMED BOLT: in Story, BOLT AIM marks the lane to avoid. STAY CLEAR means you are already out of that lane. If you stay in its path, jump as the bolt reaches you.")
  assert("THE SKY CLEARS starts the bonus round." in guardian_steps[4])
  assert("STARLIGHT counts down the final three seconds." in guardian_steps[4])
- assert("bonus points" in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])
+ assert("Move under falling stars for +10 bonus points each." in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])
  assert("The gold look turns on when first unlocked. Toggle it under Gold accents in Settings. It only changes how your runner looks." in help.SECTIONS[4][1])
  assert("MAGNET (Chill, Classic, Rush, Chase): catch three treats, less than 4 seconds apart. The HUD shows how many are left and the time to catch the next one. MAGNET counts down while it pulls in treats." in help.SECTIONS[4][1])
  assert("DODGE: change lanes to avoid tall obstacles. They are too tall to jump over." in help.SECTIONS[5][1])

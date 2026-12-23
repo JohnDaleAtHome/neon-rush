@@ -116,6 +116,15 @@ func run():
  g.shadow_gap=5.5
  g._process(0.01)
  assert(g.running and g.shadow_gap < 6.0 and "TOO CLOSE!" in g.hud.text)
+ for destination in ["menu", "restart"]:
+  for example in [[6.0, 120.0, 5, "Your current attempt will end."], [5.99, 120.0, 5, "Keep Run: Shadow close. Grab treats."], [5.5, 120.0, 5, "Keep Run: Shadow close. Grab treats."], [5.5, 252.0, 9, "Keep Run: 1 treat to Gold."]]:
+   g.shadow_gap = example[0];g.distance = example[1];g.collected = example[2]
+   g.toggle_pause();g.request_discard(destination)
+   assert(g.message.text.split("\n")[1] == example[3])
+   g._process(0.3)
+   assert(g.shadow_gap == example[0] and g.distance == example[1] and g.collected == example[2])
+   g.on_action()
+ g.shadow_gap=5.5;g.distance=120.0;g.collected=0
  var rescue = g.box(Vector3.ONE, Vector3(g.LANES[g.lane],1.0,0.65), Color.WHITE)
  rescue.set_meta("kind", "orb")
  g.entities.append(rescue)

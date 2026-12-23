@@ -507,7 +507,7 @@ func run():
  g.toggle_pause()
  assert("Next treat +25 pts" not in g.message.text)
  g.on_fresh_pressed()
- assert(g.message.text == "Restart the Chase?\nYour current attempt will end.\nShadow: 4.2m now, 20m on restart.\nRestart loses shield and magnet.")
+ assert(g.message.text == "Restart the Chase?\nKeep Run: Shadow close. Grab treats.\nShadow: 4.2m now, 20m on restart.\nRestart loses shield and magnet.")
  assert(is_equal_approx(g.shadow_gap, 4.2) and g.elapsed == 14.0)
  assert_pause_back(g)
  g.on_action()
@@ -531,7 +531,7 @@ func run():
  assert_pause_back(g)
  g.on_action()
  assert(g.hearts == 1 and not g.paused)
- for buffs in [[true, 1.4, "Exit loses shield and magnet."], [true, 0.0, "Exit loses your shield."], [false, 1.4, "Exit loses your magnet."], [false, 0.0, "Your current attempt will end."]]:
+ for buffs in [[true, 1.4, "Exit loses shield and magnet."], [true, 0.0, "Exit loses your shield."], [false, 1.4, "Exit loses your magnet."], [false, 0.0, "Keep Run: Shadow close. Grab treats."]]:
   g.shield = buffs[0]
   g.magnet_time = buffs[1]
   g.toggle_pause()

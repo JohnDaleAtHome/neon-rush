@@ -298,6 +298,13 @@ func run():
  g.on_action()
  g.options.buttons = true
  assert(not g.paused and g.mission_cores == 0)
+ g.mission_cores = 4
+ g.toggle_pause()
+ g.request_discard("menu")
+ assert(g.message.text.ends_with("Your current attempt will end.\nLose 4 mochi. Next Mission starts at 0 of 6."))
+ assert_pause_back(g)
+ g.on_action()
+ assert(not g.paused and g.mission_cores == 4)
  g.mission_cores = 5
  g.hearts = 1
  g.update_hud()
@@ -306,7 +313,7 @@ func run():
  g.elapsed = 67.9
  g.toggle_pause()
  g.request_discard("menu")
- assert(g.message.text.ends_with("Your current attempt will end.\nLose 5 mochi. Next Mission starts at 0 of 6."))
+ assert(g.message.text.ends_with("Keep Run: 1 mochi to Frost Crossing.\nLose 5 mochi. Next Mission starts at 0 of 6."))
  assert_pause_back(g)
  g.on_action()
  assert(g.running and not g.paused and g.mission_cores == 5 and g.elapsed == 67.9)
@@ -319,7 +326,7 @@ func run():
  assert(not g.paused and g.mission_phase == 0 and g.mission_cores == 5 and g.hearts == 1 and g.score == 1284)
  g.toggle_pause()
  g.on_fresh_pressed()
- assert(g.message.text.ends_with("Your current attempt will end.\nLose 5 mochi. Restart at 0 of 6."))
+ assert(g.message.text.ends_with("Keep Run: 1 mochi to Frost Crossing.\nLose 5 mochi. Restart at 0 of 6."))
  assert_pause_back(g)
  assert(g.mission_cores == 5)
  g.on_action()

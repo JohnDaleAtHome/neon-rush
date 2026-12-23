@@ -1128,6 +1128,8 @@ func request_discard(destination: String):
     message.text += "\nClear today to restart at day 1."
    elif last_clear.is_empty() and streak == 0:
     message.text += "\nDay 1 is still possible with a clear today."
+  if mode == "daily" and shield:
+   message.text += "\nRestart loses your mint shield." if destination == "restart" else "\nExit loses your mint shield."
   if run_goal and mode in ["easy", "normal", "hard", "chase"]:
    message.text += "\nYour Gold will count in Browser Stats."
   if mode in ["easy", "normal", "hard", "chase"] and elapsed > 0.0:

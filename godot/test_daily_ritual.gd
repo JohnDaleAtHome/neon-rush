@@ -293,6 +293,22 @@ func run():
   g.toggle_pause();g.request_discard(destination)
   assert(g.message.text.ends_with("Prior replay: 1m to finish.\nToday's clear and 4-day streak are kept."))
   g.on_action()
+ # Paused Daily confirmations distinguish the held shield from saved streak credit.
+ for destination in ["restart", "menu"]:
+  g.start_level()
+  g.elapsed = 10.0
+  g.distance = 120.0
+  g.shield = true
+  g.toggle_pause();g.request_discard(destination)
+  assert("Today's clear and 4-day streak are kept." in g.message.text)
+  assert(g.message.text.ends_with("Restart loses your mint shield." if destination == "restart" else "Exit loses your mint shield."))
+  g.on_action()
+  assert(g.running and not g.paused and g.shield and g.distance == 120.0)
+  g.toggle_pause();g.request_discard(destination);g.request_discard(destination)
+  if destination == "menu":
+   assert(not g.running)
+   g.on_action()
+  assert(g.running and not g.paused and not g.shield and g.stats.daily_streak == 4)
  # A real clear after a miss acknowledges the restart, not an extension.
  for sample in [[3, 4, 1, "Back to day 1! New route at local midnight.\nClear again tomorrow for day 2."], [3, 0, 1, "Day 1! New route at local midnight.\nClear again tomorrow for day 2."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
   g.stats["daily_last_date"] = g.date_days_ago(sample[0])

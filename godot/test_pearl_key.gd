@@ -37,6 +37,18 @@ func run():
    check(g.message.text.begins_with("PAUSED - Pearl saves at the exit.\n") and g.pieces.size()==3,"pause names the future save without claiming an early reward")
    var expected_controls := "Left wave: JUMP or Space.\nRight arch: SLIDE or Down." if g.options.buttons else "Left wave: swipe up or Space.\nRight arch: swipe down or Down key."
    check(g.message.text.ends_with(expected_controls),"pause links both playable crossing hazards to their authored sides and active inputs")
+   for move in [-1, 0, 1]:
+    g.toggle_pause()
+    if move != 0: g.input_action(move)
+    g.toggle_pause()
+    for destination in ["menu", "restart"]:
+     g.request_discard(destination)
+     var hint: String = ["move right to center.", "stay in the center.", "move left to center."][move+1]
+     check(g.message.text.ends_with("You lose the unsaved Tide Pearl.\nKeep Run: " + hint), "Pearl discard names the right safe route and unsaved piece for every lane")
+     check(g.unlock_time==t and g.pieces.size()==3 and g.lane==move+1, "confirmation preserves lane, freeze and old checkpoint")
+    g.on_action()
+    if move != 0: g.input_action(-move)
+    g.toggle_pause()
    g.input_action(-1)
    check(g.entities[0].position.z==z and g.unlock_time==t and g.elapsed==elapsed and g.lane==1,"paused exit freezes input time hazards")
    root.size=Vector2i(844,390);await process_frame

@@ -47,5 +47,7 @@ func run():
  g.update_unlock(2.01)
  check(g.level==3 and g.pieces.size()==3 and g.pieces.back()==g.PIECES[2], "Keep Run allows the piece to save on arrival")
  g.begin_unlock();g.update_unlock(4.5);g.toggle_pause();g.request_discard("restart")
- check(g.crossing_seconds_left()==1 and g.message.text.ends_with("Finish the crossing to save it."), "active Pearl crossing retains its instruction instead of promising an automatic save")
+ check(g.crossing_seconds_left()==1 and g.message.text.ends_with("You lose the unsaved Tide Pearl.\nKeep Run: stay in the center."), "active Pearl crossing names the safe route instead of promising an automatic save")
+ g.on_action();g.update_unlock(0.51)
+ check(g.level==4 and g.pieces.back()==g.PIECES[3], "keeping the center-lane run saves the Pearl only on arrival")
  print("CROSSING_VISUAL failures=",failures);quit(failures)

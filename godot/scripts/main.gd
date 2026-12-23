@@ -1143,7 +1143,11 @@ func request_discard(destination: String):
    message.text += ("\n%d of %d bridge pieces kept." % [pieces.size(), PIECES.size()])
   if crossing_unsaved:
    var crossing_left := crossing_seconds_left()
-   var save_note := "Keep Run: saves in %ds." % crossing_left if not playable_sea_exit() and crossing_left in [1, 2] else "Finish the crossing to save it."
+   var save_note := "Finish the crossing to save it."
+   if playable_sea_exit():
+    save_note = ["Keep Run: move right to center.", "Keep Run: stay in the center.", "Keep Run: move left to center."][lane]
+   elif crossing_left in [1, 2]:
+    save_note = "Keep Run: saves in %ds." % crossing_left
    message.text += "\nYou lose the unsaved %s.\n%s" % [PIECES[level], save_note]
   adapt_layout()
   return

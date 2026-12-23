@@ -1490,8 +1490,7 @@ func start_level(play_start_cue: bool = true):
    else:
     daily_open = "Same route. Set your first score."
   elif last_clear == yesterday:
-   if streak == 1: daily_open = "Clear %dm for a 2-day streak." % DAILY_GOAL
-   elif streak >= 2: daily_open = "%dm makes it %d days in a row." % [DAILY_GOAL, streak + 1]
+   if streak > 0: daily_open = "Clear again: %dm for streak day %s." % [DAILY_GOAL, format_result_number(streak + 1)]
   elif streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
    daily_open = "Missed a day. %dm starts a new streak." % DAILY_GOAL
   elif last_clear.is_empty() and streak == 0:

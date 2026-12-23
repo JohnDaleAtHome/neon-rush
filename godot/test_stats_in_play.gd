@@ -74,11 +74,11 @@ func run():
  assert(g.hud.text.contains("Goal: reach 300m"), "yesterday's clear does not count today")
  g.stats["daily_streak"] = 1
  g.start_level()
- assert(g.message.text.begins_with("Clear 300m for a 2-day streak."))
+ assert(g.message.text.begins_with("Clear again: 300m for streak day 2."))
  assert(g.hud.text.contains("300m to streak day 2") and g.stats.daily_streak == 1)
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.start_level()
- assert(not "2-day streak" in g.message.text and g.hud.text.contains("300m to streak day 1"))
+ assert(not "streak day 2" in g.message.text and g.hud.text.contains("300m to streak day 1"))
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.update_hud()
@@ -480,7 +480,7 @@ func run():
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.start_level()
- assert(g.message.text == "300m makes it 8 days in a row.\nLow: swipe up/Space. Tall: side swipe/← →.")
+ assert(g.message.text == "Clear again: 300m for streak day 8.\nLow: swipe up/Space. Tall: side swipe/← →.")
  g.options.buttons = daily_open_buttons
  assert(g.stats.daily_last_date == g.date_days_ago(1) and g.stats.daily_streak == 7)
  g.guard = 0.0

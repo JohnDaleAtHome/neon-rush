@@ -8657,3 +8657,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the Story Guardian Help now explains what BOLT IN means after BOLT AIM names the lane. The advice to stay out of that lane until the bolt passes is unchanged.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1781-bolt-in-320x568-help-before.png) / [after](sprint-shots/c1781-bolt-in-320x568-help-after.png) and [landscape before](sprint-shots/c1781-bolt-in-844x390-help-before.png) / [after](sprint-shots/c1781-bolt-in-844x390-help-after.png). The [fixture](sprint-probes/c1781-bolt-in.gd) follows a real Palace bolt from BOLT AIM: CENTER to BOLT IN CENTER, checking the center lane and STAY CLEAR cue in both phases.
 - Regression: 3/3 targeted (How To Play, Guardian In-flight HUD, Portrait Framing); latest 107/107 full at 07:41:44 SGT. Help copy only.
+
+### Cycle 1782 (Dec 24) - Tie Eclipse Ring jump timing to the HUD cues (b5e45fc2)
+- What: Guardian Help names the charging and all-lanes messages, and says to wait for the shadow bar rather than jumping immediately when the notice changes.
+- Verdict: improved. Inspected [portrait before](sprint-shots/c1782-ring-cues-320x568-help-before.png) / [after](sprint-shots/c1782-ring-cues-320x568-help-after.png) and [landscape before](sprint-shots/c1782-ring-cues-844x390-help-before.png) / [after](sprint-shots/c1782-ring-cues-844x390-help-after.png). The [fixture](sprint-probes/c1782-ring-cues.gd) steps through a Palace ring charge and launch, verifies the exact notices and checks the shadow bar prompt with and without movement buttons.
+- Regression: 4/4 targeted (How To Play, Eclipse Rings, Guardian In-flight HUD, Portrait Framing); latest 107/107 full at 07:41:44 SGT. Help copy only.

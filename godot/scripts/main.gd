@@ -1052,6 +1052,8 @@ func request_discard(destination: String):
   menu_button.text = "DISCARD & EXIT TO MENU?" if destination == "menu" else "DISCARD RUN / MAIN MENU"
   var daily_replay: bool = mode == "daily" and str(stats.get("daily_last_date", "")) == daily_date()
   var prompt := "Return to the main menu?"
+  if destination == "menu" and mode == "daily":
+   prompt = "Exit Daily replay to menu?" if daily_replay else "Exit Daily run to menu?"
   if destination == "menu" and mode in ["easy", "normal", "hard"]:
    prompt = "Exit %s to the main menu?" % display_mode(mode).capitalize()
   if destination == "restart":

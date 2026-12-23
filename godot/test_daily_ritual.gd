@@ -255,7 +255,7 @@ func run():
   g.start_level()
   g.toggle_pause()
   g.request_discard(destination)
-  assert(g.message.text.ends_with("Your current attempt will end.\nDay 1 is still possible with a clear today."))
+  assert(g.message.text.ends_with("Keep Run: 300m to clear today.\nDay 1 is still possible with a clear today."))
   assert(g.action.text == "KEEP RUN" and g.running and g.paused and not g.stats.has("daily_last_date"))
   g.on_action()
   for sample in [[1, 1, "Clear today for a 2-day streak."], [1, 4, "Day 5 is still possible with a clear today."], [2, 1, "Clear today to restart at day 1."], [3, 7, "Clear today to restart at day 1."], [2, 0, ""], [1, 0, ""], [-1, 7, ""], [0, 1, "Today's clear and 1-day streak are kept."], [0, 0, "Today's clear is kept."]]:
@@ -267,7 +267,7 @@ func run():
    g.toggle_pause()
    var totals_before = g.totals.duplicate()
    g.request_discard(destination)
-   assert("Your current attempt will end." in g.message.text)
+   assert(("Keep Run: 255m to finish the replay." if sample[0] == 0 else "Keep Run: 255m to clear today.") in g.message.text)
    if sample[2] == "": assert(not "streak" in g.message.text)
    else: assert(g.message.text.ends_with(sample[2]))
    assert(g.action.text == "KEEP RUN" and g.running and g.paused and g.elapsed == 5.0)
@@ -278,7 +278,7 @@ func run():
   g.stats["daily_streak"] = 4
   g.start_level()
   g.spawn_time = 999.0
-  for sample in [[274.9, "Your current attempt will end."], [275.0, "Keep Run: 25m to finish the replay."], [299.8, "Keep Run: 1m to finish the replay."]]:
+  for sample in [[274.9, "Keep Run: 26m to finish the replay."], [275.0, "Keep Run: 25m to finish the replay."], [299.8, "Keep Run: 1m to finish the replay."]]:
    g.distance = sample[0]
    g.toggle_pause();g.request_discard(destination)
    assert(g.message.text.ends_with(sample[1] + "\nToday's clear and 4-day streak are kept."))

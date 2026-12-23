@@ -5790,7 +5790,7 @@ func open_settings():
    list.add_child(contrast_note)
  list.add_child(stats_preview)
  var stats_note = Label.new()
- stats_note.text = "Keeps all counters, but uses smaller text everywhere. Even with this off, Chase, Shadow Comet and Story or Mission Guardian fights use smaller text to fit the extra row."
+ stats_note.text = "The same counters, in smaller text.\nChase, Shadow Comet and Guardian fights already use the smaller size."
  stats_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(stats_note)
  var touch_heading = Label.new()

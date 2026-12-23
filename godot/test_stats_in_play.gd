@@ -470,7 +470,7 @@ func run():
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.stats["daily_streak"] = 7
  g.start_level()
- assert(g.message.text == "Clear 300m to restart at streak day 1.\nLow: swipe up/Space. Tall: side swipe/← →.", "the expired-streak opening names the restart goal and controls")
+ assert(g.message.text == "Missed a day. 300m starts a new streak.\nLow: swipe up/Space. Tall: side swipe/← →.", "the expired-streak opening names the restart goal and controls")
  g.distance = 280.2
  g.finish_run("OUT OF HEARTS")
  assert(g.message.text.contains("20m short of streak day 1"), "a returning player sees how close they came to reaching streak day 1")

@@ -1493,7 +1493,7 @@ func start_level(play_start_cue: bool = true):
    if streak == 1: daily_open = "Clear %dm for a 2-day streak." % DAILY_GOAL
    elif streak >= 2: daily_open = "%dm makes it %d days in a row." % [DAILY_GOAL, streak + 1]
   elif streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
-   daily_open = "Clear %dm to restart at streak day 1." % DAILY_GOAL
+   daily_open = "Missed a day. %dm starts a new streak." % DAILY_GOAL
   elif last_clear.is_empty() and streak == 0:
    daily_open = "Daily route changes at local midnight."
   message.text = daily_open + "\n" + NeonHudTheme.block_input_hint(options.buttons)

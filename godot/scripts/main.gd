@@ -867,10 +867,13 @@ func pause_gold_goal() -> String:
  var meters_left := maxi(0, 250 - int(distance))
  var treats_left := maxi(0, 10 - collected)
  if run_goal or (meters_left == 0 and treats_left == 0): return "Gold goal met!"
+ return "Gold: %s to go" % gold_remaining_text(meters_left, treats_left)
+
+func gold_remaining_text(meters_left: int, treats_left: int) -> String:
  var remaining := PackedStringArray()
  if meters_left > 0: remaining.append("%dm" % meters_left)
  if treats_left > 0: remaining.append("%d %s" % [treats_left, "treat" if treats_left == 1 else "treats"])
- return "Gold: %s to go" % " and ".join(remaining)
+ return " and ".join(remaining)
 
 func pause_story_piece_goal() -> String:
  var remaining := maxi(1, ceili([24, 25, 26, 27, 28][level] - elapsed))
@@ -1070,6 +1073,11 @@ func request_discard(destination: String):
   if mode == "daily" and not daily_replay and rng.seed == daily_seed():
    var left := DAILY_GOAL - int(distance)
    if left > 0 and left <= 25: ending = "Keep Run: %dm to clear today." % left
+  if mode in ["easy", "normal", "hard", "chase"] and not run_goal:
+   var gold_meters_left := maxi(0, 250 - int(distance))
+   var gold_treats_left := maxi(0, 10 - collected)
+   if gold_meters_left <= 25 and gold_treats_left <= 1 and gold_meters_left + gold_treats_left > 0:
+    ending = "Keep Run: %s to Gold." % gold_remaining_text(gold_meters_left, gold_treats_left)
   if cleared_mission: ending = "Keep Run: results in %ds." % starlight_seconds_left()
   elif mode == "mission" and mission_phase == 1: ending = "Frost Crossing progress will be lost."
   elif mode == "mission" and mission_phase == 2: ending = "Guardian fight progress will be lost."

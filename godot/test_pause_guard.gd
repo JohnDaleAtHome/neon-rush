@@ -423,6 +423,19 @@ func run():
   assert_pause_back(g)
   g.on_action()
   assert(not g.paused and g.distance == gold_case[1] and g.collected == gold_case[2] and g.shield == (g.mode == "hard"))
+ for gold_discard in [["normal", 224.9, 9, "Your current attempt will end."], ["normal", 225.0, 9, "Keep Run: 25m and 1 treat to Gold."], ["easy", 249.9, 10, "Keep Run: 1m to Gold."], ["hard", 260.0, 8, "Your current attempt will end."], ["chase", 272.0, 9, "Keep Run: 1 treat to Gold."]]:
+  g.mode = gold_discard[0]
+  g.start_level()
+  g.distance = gold_discard[1]
+  g.collected = gold_discard[2]
+  for destination in ["menu", "restart"]:
+   g.toggle_pause()
+   g.request_discard(destination)
+   assert(g.message.text.split("\n")[1] == gold_discard[3], g.message.text)
+   assert("Your Gold will count" not in g.message.text)
+   assert_pause_back(g)
+   g.on_action()
+   assert(g.distance == gold_discard[1] and g.collected == gold_discard[2] and not g.run_goal)
  g.mode = "normal"
  g.start_level()
  g.magnet_time = 1.7

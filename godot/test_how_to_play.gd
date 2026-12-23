@@ -72,7 +72,7 @@ func run():
  assert("REPLAY MISSION follows a clear; RETRY MISSION follows a defeat. Both start at the mochi phase." in mode_tips[-2])
  assert("Before today’s clear, RETRY DAILY repeats the route. If an uncleared run ends after the route changes, START TODAY'S DAILY opens the new route." in help.SECTIONS[4][1].split("\n")[-1])
  assert("While paused, tap TURN SOUND ON or TURN SOUND OFF to change audio." in help.SECTIONS[1][1])
- assert("Changed your mind about restarting or leaving? Tap KEEP RUN to resume. To end the attempt, confirm DISCARD & RESTART? or DISCARD & EXIT TO MENU?" in help.SECTIONS[1][1])
+ assert("Tap RESTART RUN or DISCARD RUN & GO TO MENU to open a confirmation. Confirm with DISCARD & RESTART? or DISCARD & EXIT TO MENU? Tap KEEP RUN to resume instead." in help.SECTIONS[1][1])
  assert("your clear and the bonus points you earned still count" in guardian_steps[6])
  assert(guardian_steps[5] == "STORY ENDING: Stay until Starlight ends to see the Reunion. Leaving or restarting skips the Reunion in this attempt.")
  var text=""

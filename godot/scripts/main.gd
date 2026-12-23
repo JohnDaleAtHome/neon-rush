@@ -5692,6 +5692,7 @@ func open_settings():
  var list = popup_frame("SETTINGS - THIS BROWSER")
  var return_label := "BACK TO PAUSE MENU" if running and paused else "CLOSE SETTINGS"
  list.get_child(1).text = return_label
+ storage_warning_label(list)
  var apply_note = Label.new()
  apply_note.text = "No Save button needed. Run-start hints apply on your next run."
  apply_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -5706,7 +5707,6 @@ func open_settings():
  credits.custom_minimum_size.y = 44
  credits.pressed.connect(func(): load("res://scripts/visuals/art_credits.gd").open(self))
  list.add_child(credits)
- storage_warning_label(list)
  var display_heading = Label.new()
  display_heading.text = "RUN CUES AND SCENERY"
  display_heading.add_theme_font_size_override("font_size", 18)

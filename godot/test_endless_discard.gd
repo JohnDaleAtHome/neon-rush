@@ -38,6 +38,10 @@ func run():
   g.distance = 10.0
   g.toggle_pause()
   g.request_discard("menu")
+  if mode in ["easy", "normal", "hard"]:
+   var name := str({"easy": "Chill", "normal": "Classic", "hard": "Rush"}[mode])
+   assert(g.message.text == "Exit %s to the main menu?\nYour current attempt will end." % name)
+   assert(g.running and g.paused and g.distance == 10.0 and g.stats[mode].runs == 1)
   g.request_discard("menu")
   assert(g.stats[mode].runs == 2)
   g.return_menu()

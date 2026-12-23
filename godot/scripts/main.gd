@@ -940,6 +940,7 @@ func toggle_pause():
    message.text += pause_best_lead()
   elif mode == "story" and level == 5:
    message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
+   if not finale: message.text += pause_best_lead()
   elif mode == "story":
    var goal: String = "Launch pad: %d / 6 dew" % mini(dew, 6) if level == 0 else pause_story_piece_goal()
    if level == 0 and dew == 4: goal = "Launch pad: 2 dew drops left"
@@ -957,6 +958,7 @@ func toggle_pause():
     message.text += pause_best_lead()
    elif mission_phase == 2:
     message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
+    if not finale: message.text += pause_best_lead()
    elif mission_cores >= 6:
     message.text = "PAUSED - your run is frozen.\nAll six mochi found.\nFrost crossing starts on resume.\n%s · %s pts · Time %s" % [health, format_result_number(int(score)), format_hud_elapsed(int(elapsed))]
     message.text += "\n" + mission_frost_controls()

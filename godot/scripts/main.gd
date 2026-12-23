@@ -5726,7 +5726,7 @@ func open_settings():
   list.add_child(button)
   if key == "stars":
    var sky_note = Label.new()
-   sky_note.text = "To keep moons but hide sky stars, leave this on and turn on Fewer visual effects. Neither switch hides collectible stars in the Guardian bonus round."
+   sky_note.text = "Off: hides moons and sky stars.\nMoons only: leave on and turn on Fewer visual effects.\nGuardian bonus stars still appear."
    sky_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(sky_note)
   if key == "guides":

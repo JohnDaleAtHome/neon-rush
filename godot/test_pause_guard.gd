@@ -584,12 +584,13 @@ func run():
  g.start_level()
  g.elapsed = 30.0
  g.boss_clock = 2.39
- for hp in [2, 1]:
+ for hp in [3, 2, 1]:
   g.boss_hp = hp
   for destination in ["menu", "restart"]:
    g.toggle_pause()
    g.request_discard(destination)
-   assert(g.message.text.split("\n")[1] == ("Keep Run: 1 hit to beat the Guardian." if hp == 1 else "Your current attempt will end."))
+   var expected: String = {3: "Your current attempt will end.", 2: "Keep Run: 2 hits to beat the Guardian.", 1: "Keep Run: 1 hit to beat the Guardian."}[hp]
+   assert(g.message.text.split("\n")[1] == expected)
    assert(("Checkpoint kept: Guanghan Palace." in g.message.text) == (destination == "menu"))
    assert(g.message.text.ends_with("5 of 5 bridge pieces kept."))
    assert_pause_back(g)

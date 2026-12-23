@@ -1048,6 +1048,9 @@ func on_fresh_pressed():
  stop_audio() # A new journey starts without the previous card sound.
  start_level()
 
+func discard_guardian_goal() -> String:
+ return "Keep Run: %d %s to beat the Guardian." % [boss_hp, "hit" if boss_hp == 1 else "hits"]
+
 func request_discard(destination: String):
  if not running or not paused: return
  if discard_pending != destination:
@@ -1091,10 +1094,10 @@ func request_discard(destination: String):
    var crossing_left := mission_wake_seconds()
    ending = "Keep Run: Guardian wakes in %ds." % crossing_left
   elif mode == "mission" and mission_phase == 2:
-   ending = "Keep Run: 1 hit to beat the Guardian." if boss_hp == 1 else "Guardian fight progress will be lost."
+   ending = discard_guardian_goal() if boss_hp in [1, 2] else "Guardian fight progress will be lost."
   elif mode == "mission" and mission_phase == 0 and mission_cores == 5: ending = "Keep Run: 1 mochi to Frost Crossing."
   elif mode == "story" and finale: ending = "Keep Run: %ds to Reunion." % starlight_seconds_left()
-  elif mode == "story" and level == 5 and boss_hp == 1: ending = "Keep Run: 1 hit to beat the Guardian."
+  elif mode == "story" and level == 5 and boss_hp in [1, 2]: ending = discard_guardian_goal()
   elif mode == "story" and level in [1, 2, 3, 4] and story_piece_seconds_left() <= 3:
    ending = "Keep Run: %s." % pause_story_piece_goal()
   elif mode == "story" and level == 0 and dew >= 5:

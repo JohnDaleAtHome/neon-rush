@@ -83,16 +83,17 @@ func run():
   assert(g.paused and g.mission_phase == 2 and g.mission_cores == 6 and g.boss_hp > 0)
   g.on_action()
   assert(not g.paused and g.mission_phase == 2 and g.mission_cores == 6)
-  g.boss_hp = 1
   g.boss_clock = 2.39
-  g.toggle_pause()
-  g.request_discard(destination)
-  assert(g.message.text.split("\n")[1] == "Keep Run: 1 hit to beat the Guardian.")
-  assert(g.message.text.ends_with("Restart at 0 of 6 mochi." if destination == "restart" else "Your next Mission starts at 0 of 6 mochi."))
-  g._process(0.5)
-  assert(g.paused and g.boss_hp == 1 and g.boss_clock == 2.39 and not g.finale)
-  g.on_action()
-  assert(not g.paused and g.boss_hp == 1 and g.boss_clock == 2.39)
+  for hp in [2, 1]:
+   g.boss_hp = hp
+   g.toggle_pause()
+   g.request_discard(destination)
+   assert(g.message.text.split("\n")[1] == ("Keep Run: 2 hits to beat the Guardian." if hp == 2 else "Keep Run: 1 hit to beat the Guardian."))
+   assert(g.message.text.ends_with("Restart at 0 of 6 mochi." if destination == "restart" else "Your next Mission starts at 0 of 6 mochi."))
+   g._process(0.5)
+   assert(g.paused and g.boss_hp == hp and g.boss_clock == 2.39 and not g.finale)
+   g.on_action()
+   assert(not g.paused and g.boss_hp == hp and g.boss_clock == 2.39)
   g._process(0.02)
   g.lane = g.boss_lane
   g.player.position.x = g.LANES[g.lane]

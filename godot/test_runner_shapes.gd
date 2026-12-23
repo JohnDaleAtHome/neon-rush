@@ -26,7 +26,7 @@ func run():
  gold.button_pressed = true
  assert(not note.visible)
  picker.item_selected.emit(1)
- assert(note.visible and "Gold accents hides this tint" in note.text)
+ assert(note.visible and "Your tint stays selected under Gold." in note.text and "Turn off Gold accents to see it." in note.text)
  tint.item_selected.emit(2)
  assert(note.visible and g.options.color == "violet")
  assert(g.runner_variant.material_override.albedo_color.is_equal_approx(Color("ffdc78")))

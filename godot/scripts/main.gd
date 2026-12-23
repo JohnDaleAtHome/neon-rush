@@ -5856,7 +5856,7 @@ func open_settings():
  list.add_child(colors)
  var tint_note = Label.new()
  tint_note.name = "GoldTintNote"
- tint_note.text = "Gold accents hides this tint. Turn it off to see your selected color."
+ tint_note.text = "Your tint stays selected under Gold. Turn off Gold accents to see it."
  tint_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  var refresh_tint_note := func():
   tint_note.visible = gold_unlocked and options.gold and options.shape in ["sphere", "diamond"]

@@ -151,6 +151,8 @@ func run():
  for child in mission_settings.get_children():
   if child is CheckButton and child.text == "Movement buttons": movement = child
  assert(movement != null)
+ var movement_hint: Label = mission_settings.get_child(movement.get_index() + 1)
+ assert("swipes and keys still work" in movement_hint.text and "tap FIRE or press F" in movement_hint.text)
  movement.button_pressed = true
  assert("Gather 6 mochi to open Frost Crossing.\nLow block: JUMP. Arch: SLIDE.\nFinish the crossing to face the Guardian." in g.message.text)
  movement.button_pressed = false

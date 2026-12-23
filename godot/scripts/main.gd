@@ -5814,7 +5814,7 @@ func open_settings():
   list.add_child(button)
   if key == "buttons":
    var movement_note = Label.new()
-   movement_note.text = "Swipes still work with buttons off. FIRE stays in guardian fights."
+   movement_note.text = "Off: swipes and keys still work.\nGuardian fights: tap FIRE or press F."
    movement_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(movement_note)
   if key == "large":

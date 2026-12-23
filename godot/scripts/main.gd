@@ -1067,7 +1067,7 @@ func request_discard(destination: String):
    if mode == "chase": prompt = "Restart the Chase?"
   var cleared_mission: bool = mode == "mission" and finale and boss_hp <= 0
   var ending := "Your current attempt will end."
-  if cleared_mission: ending = "The starlight round will end."
+  if cleared_mission: ending = "Keep Run: results in %ds." % starlight_seconds_left()
   elif mode == "mission" and mission_phase == 1: ending = "Frost Crossing progress will be lost."
   elif mode == "mission" and mission_phase == 2: ending = "Guardian fight progress will be lost."
   elif mode == "story" and finale: ending = "Keep Run: %ds to Reunion." % starlight_seconds_left()

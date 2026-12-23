@@ -1161,8 +1161,8 @@ func request_discard(destination: String):
   if mode == "daily" and elapsed > 0.0:
    var best_daily := int(stats.get("daily", {}).get("best", 0))
    if int(score) > best_daily:
-    var daily_record := "First Daily score: %s pts." if best_daily == 0 else "New Daily best: %s pts."
-    message.text += "\n" + (daily_record % format_result_number(int(score)))
+    var daily_record := "First Daily score: %s %s." if best_daily == 0 else "New Daily best: %s %s."
+    message.text += "\n" + (daily_record % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts"])
   if mode == "daily" and shield:
    message.text += "\nRestart loses your mint shield." if destination == "restart" else "\nExit loses your mint shield."
   if run_goal and mode in ["easy", "normal", "hard", "chase"]:
@@ -1171,8 +1171,8 @@ func request_discard(destination: String):
   if record_preview and elapsed > 0.0:
    var saved_best := int(stats.get(mode, {}).get("best", 0))
    if int(score) > saved_best:
-    var score_note := "%s pts will set your first record." if saved_best == 0 else "%s pts will count as a new best."
-    message.text += "\n" + (score_note % format_result_number(int(score)))
+    var score_note := "%s %s will set your first record." if saved_best == 0 else "%s %s will count as a new best."
+    message.text += "\n" + (score_note % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts"])
   if destination == "restart" and mode == "mission":
    if frost_crossing_open: message.text += "\nGather all 6 mochi again."
    elif mission_phase > 0: message.text += "\nRestart at 0 of 6 mochi."

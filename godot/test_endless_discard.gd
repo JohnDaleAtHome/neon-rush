@@ -215,5 +215,17 @@ func run():
    g.toggle_pause(); g.request_discard(destination); g.request_discard(destination)
    if destination == "menu": g.on_action()
    assert(g.running and not g.paused and not g.shield and g.magnet_time == 0.0)
+ # A one-point record keeps singular grammar for endless and Daily confirmations.
+ for singular_mode in ["normal", "daily"]:
+  g.mode = singular_mode
+  g.stats.erase(singular_mode)
+  g.start_level()
+  g.set_process(false)
+  g.elapsed = 6.0
+  g.score = 1.0
+  g.toggle_pause()
+  g.request_discard("menu")
+  assert(("First Daily score: 1 pt." if singular_mode == "daily" else "1 pt will set your first record.") in g.message.text and not "1 pts" in g.message.text)
+  g.request_discard("menu")
  print("PASS five endless-mode confirmed discards, restart/menu, totals and no duplicate accounting")
  quit()

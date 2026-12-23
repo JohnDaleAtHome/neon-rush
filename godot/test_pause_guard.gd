@@ -298,7 +298,7 @@ func run():
  assert_pause_back(g)
  g.stats["daily_streak"] = 4
  g.on_fresh_pressed()
- assert(g.message.text == "Restart the Daily replay?\nRestart at 0m on the same route.\nYour current attempt will end.\nToday's clear and 4-day streak are kept.")
+ assert(g.message.text == "Restart the Daily replay?\nRestart at 0m on the same route.\nKeep Run: 1m to finish the replay.\nToday's clear and 4-day streak are kept.")
  assert_pause_back(g)
  g.on_fresh_pressed()
  assert(not g.paused and g.elapsed == 0 and g.stats.daily_last_date == g.daily_date() and g.stats.daily_streak == 4)

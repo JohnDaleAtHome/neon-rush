@@ -1073,9 +1073,10 @@ func request_discard(destination: String):
    if mode == "chase": prompt = "Restart the Chase?"
   var cleared_mission: bool = mode == "mission" and finale and boss_hp <= 0
   var ending := "Your current attempt will end."
-  if mode == "daily" and not daily_replay and rng.seed == daily_seed():
+  if mode == "daily" and rng.seed == daily_seed():
    var left := DAILY_GOAL - int(distance)
-   if left > 0 and left <= 25: ending = "Keep Run: %dm to clear today." % left
+   if left > 0 and left <= 25:
+    ending = ("Keep Run: %dm to finish the replay." if daily_replay else "Keep Run: %dm to clear today.") % left
   if mode in ["easy", "normal", "hard", "chase"] and not run_goal:
    var gold_meters_left := maxi(0, 250 - int(distance))
    var gold_treats_left := maxi(0, 10 - collected)

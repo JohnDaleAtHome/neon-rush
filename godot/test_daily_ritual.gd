@@ -272,6 +272,27 @@ func run():
    else: assert(g.message.text.ends_with(sample[2]))
    assert(g.action.text == "KEEP RUN" and g.running and g.paused and g.elapsed == 5.0)
    assert(g.stats.daily_streak == sample[1] and g.totals == totals_before)
+ # The saved clear and an unfinished replay are separate decisions.
+ for destination in ["restart", "menu"]:
+  g.stats["daily_last_date"] = g.daily_date()
+  g.stats["daily_streak"] = 4
+  g.start_level()
+  g.spawn_time = 999.0
+  for sample in [[274.9, "Your current attempt will end."], [275.0, "Keep Run: 25m to finish the replay."], [299.8, "Keep Run: 1m to finish the replay."]]:
+   g.distance = sample[0]
+   g.toggle_pause();g.request_discard(destination)
+   assert(g.message.text.ends_with(sample[1] + "\nToday's clear and 4-day streak are kept."))
+   g._process(0.4)
+   assert(g.distance == sample[0] and g.running and g.paused and g.stats.daily_streak == 4)
+   g.on_action()
+  g._process(0.05)
+  assert(not g.running and "DAILY REPLAY COMPLETE" in g.message.text and g.stats.daily_streak == 4)
+  g.start_level()
+  g.rng.seed = g.daily_seed() + 1
+  g.distance = 299.8
+  g.toggle_pause();g.request_discard(destination)
+  assert(g.message.text.ends_with("Your current attempt will end.\nToday's clear and 4-day streak are kept."))
+  g.on_action()
  # A real clear after a miss acknowledges the restart, not an extension.
  for sample in [[3, 4, 1, "Back to day 1! New route at local midnight.\nClear again tomorrow for day 2."], [3, 0, 1, "Day 1! New route at local midnight.\nClear again tomorrow for day 2."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
   g.stats["daily_last_date"] = g.date_days_ago(sample[0])

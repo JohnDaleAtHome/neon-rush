@@ -1058,6 +1058,7 @@ func request_discard(destination: String):
     var route_note := "Restart at 0m on the same route." if rng.seed == daily_seed() else "Restart at 0m on today's new route."
     var daily_title := "Restart the Daily replay?" if daily_replay else "Restart the Daily run?"
     prompt = daily_title + "\n" + route_note
+   if mode in ["easy", "normal", "hard"]: prompt = "Restart %s at 0m?" % display_mode(mode).capitalize()
    if mode == "mission": prompt = "Restart the Mission?"
    if mode == "chase": prompt = "Restart the Chase?"
   var cleared_mission: bool = mode == "mission" and finale and boss_hp <= 0

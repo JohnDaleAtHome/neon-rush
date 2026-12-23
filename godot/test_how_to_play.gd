@@ -153,6 +153,13 @@ func run():
  assert(movement != null)
  var movement_hint: Label = mission_settings.get_child(movement.get_index() + 1)
  assert("swipes and keys still work" in movement_hint.text and "tap FIRE or press F" in movement_hint.text)
+ var swipe_picker: OptionButton
+ for child in mission_settings.get_children():
+  if child is OptionButton and child.get_item_text(0) == "Lane change: short swipe": swipe_picker = child
+ assert(swipe_picker != null)
+ var swipe_hint: Label = mission_settings.get_child(swipe_picker.get_index() + 1)
+ assert("Short: less finger travel. Long: fewer accidental lane changes." in swipe_hint.text)
+ assert("Lift your finger after one lane. Jump and slide swipes stay the same." in swipe_hint.text)
  movement.button_pressed = true
  assert("Gather 6 mochi to open Frost Crossing.\nLow block: JUMP. Arch: SLIDE.\nFinish the crossing to face the Guardian." in g.message.text)
  movement.button_pressed = false

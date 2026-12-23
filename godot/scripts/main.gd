@@ -1066,8 +1066,8 @@ func request_discard(destination: String):
   elif mode == "story" and finale: ending = "This attempt ends before the Reunion."
   message.text = prompt + "\n" + ending
   if daily_replay:
-   var has_streak := int(stats.get("daily_streak", 0)) > 0
-   message.text += "\nToday's clear and streak are kept." if has_streak else "\nToday's clear is kept."
+   var saved_streak := int(stats.get("daily_streak", 0))
+   message.text += "\nToday's clear and %s-day streak are kept." % format_result_number(saved_streak) if saved_streak > 0 else "\nToday's clear is kept."
   elif mode == "daily":
    var last_clear := str(stats.get("daily_last_date", ""))
    var yesterday := date_days_ago(1)

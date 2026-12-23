@@ -937,6 +937,7 @@ func toggle_pause():
   elif mode == "story" and level == 4:
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), format_hud_elapsed(int(elapsed)), pause_shadow_text(), hearts]
    message.text += pause_shadow_advice()
+   message.text += pause_best_lead()
   elif mode == "story" and level == 5:
    message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
   elif mode == "story":

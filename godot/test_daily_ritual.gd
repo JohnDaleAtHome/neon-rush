@@ -355,6 +355,24 @@ func run():
   g.hurt()
   var route_message := "%dm short of finish · New route next" % missed if missed <= 25 else "Next run uses today's new route."
   assert(g.message.text.begins_with("DAILY REPLAY ENDED") and route_message in g.message.text and g.stats.daily_streak == 7)
+ # A crash can bank a first score without clearing the ritual. Zero is not a record.
+ g.stats.erase("daily_last_date")
+ g.stats.erase("daily_streak")
+ for old_route in [false, true]:
+  for points in [0.0, 1319.0]:
+   g.stats.erase("daily")
+   g.start_level()
+   if old_route: g.rng.seed = hash(g.date_days_ago(1)) & 0x7fffffff
+   g.distance = 260.0
+   g.score = points
+   g.guard = 0.0
+   g.last_hit_kind = "low"
+   g.hurt()
+   assert(g.message.text.begins_with("DAILY NOT CLEARED") and g.stats.daily.best == int(points))
+   assert(("First Daily score!" in g.message.text) == (points > 0))
+   assert(not g.stats.has("daily_last_date") and not g.stats.has("daily_streak"))
+   assert(g.action.text == ("START TODAY'S DAILY" if old_route else "RETRY DAILY"))
+   assert(("Prior route · 40m short" if old_route else "40m short of your first Daily clear") in g.message.text)
  # A finish on the prior layout distinguishes the clear just earned from the fresh route on retry.
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7

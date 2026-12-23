@@ -4707,6 +4707,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     elif remaining > 0 and last_clear.is_empty() and active_streak == 0:
      result_note = "%dm short of your first Daily clear" % remaining
     if is_new_best: result_note += "\nNew Daily best score!"
+    elif run_best_at_start <= 0 and int(score) > 0: result_note += "\nFirst Daily score!"
    if current_route:
     if beat_title == "DAILY REPLAY ENDED" and remaining > 0 and remaining <= 25:
      result_note += "\n%dm short of finish · Same route today" % remaining

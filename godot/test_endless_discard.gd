@@ -22,7 +22,7 @@ func run():
   g.request_discard("restart")
   if mode in ["easy", "normal", "hard"]:
    var name := str({"easy": "Chill", "normal": "Classic", "hard": "Rush"}[mode])
-   assert(g.message.text == "Restart %s at 0m?\nYour current attempt will end." % name)
+   assert(g.message.text == "Restart %s at 0m?\nYour current attempt will end.\n800 pts will set your first record." % name)
    assert(g.running and g.paused and g.distance == 50.0 and g.collected == 3)
   if mode == "mission":
    assert(g.message.text == "Restart the Mission?\nKeep Run: Guardian wakes in 18s.\nRestart at 0 of 6 mochi.")
@@ -120,6 +120,27 @@ func run():
   g.request_discard(destination)
   assert(g.stats.mission.completions == prior_completions + 1)
   assert(g.history[0].score == final_score and g.history[0].mode == "mission")
+ for example in [["easy", "menu", 0.0, 284.0], ["normal", "restart", 0.8, 1326.0]]:
+  g.mode = example[0]
+  g.stats.erase(g.mode)
+  g.start_level()
+  g.elapsed = 12.0
+  g.score = example[2]
+  g.toggle_pause()
+  g.request_discard(example[1])
+  assert(not "first record" in g.message.text)
+  g.on_action()
+  assert(not g.stats.has(g.mode))
+  g.score = example[3]
+  g.toggle_pause()
+  g.request_discard(example[1])
+  assert(g.message.text.ends_with("%s pts will set your first record." % g.format_result_number(int(example[3]))))
+  g.on_action()
+  assert(not g.stats.has(g.mode) and g.running and g.score == example[3])
+  g.toggle_pause()
+  g.request_discard(example[1])
+  g.request_discard(example[1])
+  assert(g.stats[g.mode].best == int(example[3]) and g.stats[g.mode].runs == 1)
  for destination in ["restart", "menu"]:
   g.mode = "hard"
   g.start_level()

@@ -62,7 +62,7 @@ func run():
  g.elapsed = 8.0
  g.toggle_pause()
  g.request_discard("menu")
- assert(g.message.text == "Return to the main menu?\nYour current attempt will end.\nNo Story checkpoint yet.")
+ assert(g.message.text == "Return to the main menu?\nKeep Run: 6 dew drops, then take the vial.\nNo Story checkpoint yet.")
  assert_pause_back(g)
  g.on_action()
  assert(g.running and not g.paused and g.elapsed == 8.0)
@@ -81,13 +81,14 @@ func run():
  g.on_action()
  assert(g.running and not g.paused and g.unlock and g.pieces.is_empty())
  g.start_level()
- for dew_case in [[3, "Launch pad: 3 / 6 dew"], [4, "Launch pad: 2 dew drops left"], [5, "1 dew drop left, then take the vial"]]:
+ for dew_case in [[0, "Launch pad: 0 / 6 dew"], [1, "Launch pad: 1 / 6 dew"], [2, "Launch pad: 2 / 6 dew"], [3, "Launch pad: 3 / 6 dew"], [4, "Launch pad: 2 dew drops left"], [5, "1 dew drop left, then take the vial"]]:
   g.dew = dew_case[0]
   g.toggle_pause()
   assert((dew_case[1] + " · Time 0s") in g.message.text)
   assert("Hearts %d  /  Bridge 0 of 5" % g.hearts in g.message.text)
   assert_pause_back(g)
-  var expected: String = {3: "Your current attempt will end.", 4: "Keep Run: 2 dew drops, then take the vial.", 5: "Keep Run: 1 dew drop, then take the vial."}[dew_case[0]]
+  var drops: int = 6 - dew_case[0]
+  var expected := "Keep Run: %d dew %s, then take the vial." % [drops, "drop" if drops == 1 else "drops"]
   for destination in ["menu", "restart"]:
    g.request_discard(destination)
    assert(g.message.text.split("\n")[1] == expected)

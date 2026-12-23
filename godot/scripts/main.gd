@@ -5841,7 +5841,7 @@ func open_settings():
    list.add_child(movement_note)
   if key == "large":
    var size_note = Label.new()
-   size_note.text = "Makes the buttons easier to tap. FIRE gets taller even with Movement buttons off."
+   size_note.text = "Buttons get taller, not wider.\nFIRE gets taller on its own too."
    size_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(size_note)
   if key == "tap":

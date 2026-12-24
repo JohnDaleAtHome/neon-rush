@@ -1,0 +1,114 @@
+extends SceneTree
+# C1892-C1897: a ScrollContainer ignores PageUp, PageDown, Home and End, so a
+# keyboard player could focus the summary or open How to Play and still not
+# read past the first window. This locks in the keys, the line snapping, the
+# focus handoff when the cue hides, and the popup paging.
+func _init(): call_deferred("run")
+func key(k: int) -> void:
+ var down := InputEventKey.new()
+ down.keycode = k
+ down.physical_keycode = k
+ down.pressed = true
+ root.push_input(down)
+ var up := InputEventKey.new()
+ up.keycode = k
+ up.physical_keycode = k
+ up.pressed = false
+ root.push_input(up)
+func dense_card(g) -> void:
+ g.stats["chase"] = {"best": 4200, "distance": 640, "treats": 40, "seconds": 300, "runs": 9, "golds": 1}
+ g.mode = "chase"
+ g.start_level()
+ g.spawn_time = 999.0
+ g.score = 3120
+ g.distance = 512.0
+ g.collected = 14
+ g.elapsed = 241.0
+ g.shadow_gap = 7.2
+ g.closest_shadow_gap = 6.1
+ g.shadow_reliefs = 5
+ g.near_miss_total = 12
+ g.best_near_miss_streak = 4
+ g.hearts = 2
+ g.finish_run("A tall block caught you.", "RUN OVER", "Tall block. Switch lanes.")
+func run():
+ var g = load("res://scenes/main.tscn").instantiate()
+ root.add_child(g)
+ await process_frame
+ g.set_process(false)
+ g.options.sound = false
+ g.options.motion = true
+ g.options.light = false
+ root.size = Vector2i(1082, 500)
+ for i in range(3): await process_frame
+ dense_card(g)
+ for i in range(8): await process_frame
+ var scroll: ScrollContainer = g.summary_scroll
+ assert(g.summary_scrolls() and scroll.visible)
+ var bar := scroll.get_v_scroll_bar()
+ var reach: float = bar.max_value - bar.page
+ assert(reach > 0.0, "the card must overflow for this test")
+ # Page keys with the summary focused.
+ scroll.grab_focus()
+ await process_frame
+ key(KEY_PAGEDOWN)
+ for i in range(3): await process_frame
+ assert(scroll.scroll_vertical > 0, "PageDown must page the focused summary")
+ key(KEY_END)
+ for i in range(3): await process_frame
+ assert(is_equal_approx(float(scroll.scroll_vertical), reach), "End must reach the bottom")
+ assert(not g.summary_cue.visible, "the cue must clear at the bottom")
+ key(KEY_HOME)
+ for i in range(3): await process_frame
+ assert(scroll.scroll_vertical == 0, "Home must return to the top")
+ assert(g.summary_cue.visible, "the cue must come back at the top")
+ # The same keys work with focus on one of the card's buttons.
+ var target: Button = null
+ for child in g.panel.get_children():
+  if child is Button and child.visible:
+   target = child
+   break
+ assert(target != null)
+ target.grab_focus()
+ await process_frame
+ key(KEY_PAGEDOWN)
+ for i in range(3): await process_frame
+ assert(scroll.scroll_vertical > 0, "PageDown must page with focus on a button")
+ assert(root.gui_get_focus_owner() == target, "paging must not move focus")
+ # Wheel turns land on whole text lines.
+ var line: float = g.summary_line_height()
+ assert(line > 1.0)
+ var whole: bool = is_equal_approx(fmod(float(scroll.scroll_vertical), line), 0.0)
+ assert(whole, "a wheel or page must land on a line edge")
+ # Hiding the cue while it holds focus hands focus to the summary, not nowhere.
+ scroll.scroll_vertical = 0
+ for i in range(3): await process_frame
+ g.summary_cue.grab_focus()
+ await process_frame
+ assert(g.summary_cue.has_focus())
+ key(KEY_END)
+ for i in range(3): await process_frame
+ assert(not g.summary_cue.visible)
+ assert(root.gui_get_focus_owner() != null, "focus must not be lost when the cue hides")
+ assert(root.gui_get_focus_owner() == scroll, "focus must land on the summary")
+ # A popup pages the same way.
+ var help = load("res://scripts/visuals/how_to_play.gd")
+ help.open(g)
+ for i in range(6): await process_frame
+ var popup_scroll: ScrollContainer = null
+ for child in g.popup_stack.back().get_children():
+  if child is ScrollContainer:
+   popup_scroll = child
+ assert(popup_scroll != null)
+ assert(popup_scroll.get_v_scroll_bar().max_value - popup_scroll.get_v_scroll_bar().page > 0.0)
+ key(KEY_PAGEDOWN)
+ for i in range(3): await process_frame
+ assert(popup_scroll.scroll_vertical > 0, "PageDown must page an open popup")
+ key(KEY_END)
+ for i in range(3): await process_frame
+ assert(is_equal_approx(float(popup_scroll.scroll_vertical), popup_scroll.get_v_scroll_bar().max_value - popup_scroll.get_v_scroll_bar().page), "End must reach the bottom of a popup")
+ key(KEY_HOME)
+ for i in range(3): await process_frame
+ assert(popup_scroll.scroll_vertical == 0, "Home must return a popup to the top")
+ print("SCROLL KEYS OK")
+ quit()

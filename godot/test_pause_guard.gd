@@ -150,7 +150,7 @@ func run():
  assert("Last heart   Bridge 4 / 5" in g.hud.text and "Shadow 4.2m" in g.hud.text)
  g.toggle_pause()
  # C1851: Shadow Comet names the treats that clear the TOO CLOSE band too.
- assert("14s to Eclipse Key · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\n2 more treats to clear TOO CLOSE.\nGrab treats to push Shadow back." in g.message.text, g.message.text)
+ assert("14s to Eclipse Key · 0 pts · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\n2 more treats to clear TOO CLOSE.\nGrab treats to push Shadow back." in g.message.text, g.message.text)
  assert_pause_back(g)
  g._process(2)
  assert(g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2))
@@ -183,7 +183,7 @@ func run():
  assert(g.shadow_gap >= 6.0 and g.running and g.pieces.size() == 4)
  g.elapsed = 27.9
  g.toggle_pause()
- assert("1s to offer a mochi · Time 27s" in g.message.text)
+ assert("1s to offer a mochi" in g.message.text and "· Time 27s" in g.message.text, g.message.text)
  g._process(1.0)
  assert(g.elapsed == 27.9 and g.pieces.size() == 4 and not g.pending_advance)
  g.request_discard("restart")

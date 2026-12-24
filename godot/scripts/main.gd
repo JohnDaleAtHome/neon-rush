@@ -1041,7 +1041,10 @@ func toggle_pause():
     message.text += "\nLeft wave: JUMP or Space.\nRight arch: SLIDE or Down." if options.buttons else "\nLeft wave: swipe up or Space.\nRight arch: swipe down or Down key."
    else: message.text += "\nNo moves needed.\n%s saves on arrival." % PIECES[level]
   elif mode == "story" and level == 4:
-   message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), format_hud_elapsed(int(elapsed)), pause_shadow_text(), hearts]
+   # C1866: Shadow Comet was the one story pause that never named the run's
+   # points, though its HUD shows them and the other story levels pause with
+   # the score on the card.
+   message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · %s · Time %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), score_pts_text(), format_hud_elapsed(int(elapsed)), pause_shadow_text(), hearts]
    message.text += pause_closest_shadow_line()
    # C1851: Chase names the treats that clear TOO CLOSE (c1822); Shadow Comet
    # runs the same Shadow and the same 1.4m a treat, and never did.

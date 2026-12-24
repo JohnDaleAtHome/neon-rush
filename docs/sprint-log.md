@@ -9363,3 +9363,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 ### Note (Dec 25) - HUD label boxes are taller than the text they draw
 - A label-rect sweep across mission, daily, easy, hard, chase and story 1-5 at 1082x500 and 1200x800 reports the banner box overlapping the progress line (34px) and the story line (27px) even after cycle 1906. That is box overlap, not drawn overlap: the banner label reserves 120px (170px on a tall screen) while its three lines draw 72px, and cycle 1906 puts the progress line 10px under the drawn text. Judge these with banner_text_height() or the rendered pixels, never the raw label rect, before treating one as a defect.
 - The same sweep surfaced no drawn-text collision in any mode or size.
+
+### Verification (Dec 25) - Short-landscape results card still fits
+- Re-checked the parent's Dec 24 short-landscape requirement after cycle 1906: at 844x390 the results card with the mode dropdown up (7 controls) lays out panel 179-489 in a 500-tall logical canvas and the last button ends at 483, so every action button stays on screen and the summary does not need to scroll. Probe: docs/sprint-probes/c1907-results-card-fit.gd, shot: docs/sprint-shots/c1907-results-844x390.png.
+- No cycle commit this wake: the HUD label sweep and the card check both came back clean, so there was no improvement to make without changing Vic's taste.

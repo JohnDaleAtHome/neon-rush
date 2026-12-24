@@ -9460,7 +9460,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Regression: HUD Telemetry, Stats Labels, Endless Discard, Game Feel, Stats In Play, Banner Clearance, Shadow Readouts, Systems all pass.
 - Notes: test_hud_telemetry's hour-rollover check still passes ("4h 11m 40s" stays a substring); no other test asserts the bare timer cell.
 
-### Cycle 1920 (Dec 25) - Start the shadow creep below the HUD text
+### Cycle 1920 (Dec 25) - Start the shadow creep below the HUD text (e79c9ab3)
 - What: the danger vignette's gradient began at the very top of the screen, so it also dimmed the HUD block - at 3.2m the gold objective line lost a third of its brightness, exactly when a player needs to read it. The gradient now starts at 44% of the screen height, below the chip, banner and objective line.
 - Verdict: improved. Probe /tmp/c1920-creep.gd at 844x390 with the creep at the same alpha (~0.81): gold objective line peak luminance 150 -> 207 (216 in the safe state at 13.5m), banner text 172 -> 208, bottom band 78 -> 87 (still 87 vs 196 safe, so the vignette keeps its weight). Before/after: docs/sprint-shots/c1920-shadow-creep-hud-before-after-844x390.png.
 - Regression: Shadow Creep, HUD Telemetry, Stats In Play, Game Feel, Systems, Banner Clearance all pass.

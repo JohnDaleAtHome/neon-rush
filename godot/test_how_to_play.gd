@@ -42,7 +42,7 @@ func run():
  assert(guardian_steps[1] == "STORY: the Eclipse Key breaks one Guardian light before the fight.")
  assert(guardian_steps[2] == "AIMED BOLT: in Story, BOLT AIM marks the lane to avoid. BOLT IN means the bolt is already moving down that lane. If you see STAY CLEAR, stay out of that lane until the bolt passes. If you stay in its path, jump as the bolt reaches you.")
  assert("THE SKY CLEARS starts the bonus round." in guardian_steps[4])
- assert("STARLIGHT counts down the final three seconds." in guardian_steps[4])
+ assert("Look for seconds left next to THE SKY CLEARS. The countdown label changes to STARLIGHT for the final three seconds." in guardian_steps[4])
  assert("Move under falling stars for +10 bonus points each." in guardian_steps[4] and "Missing stars is safe." in guardian_steps[4])
  assert("The GOLD tracker shows the distance, treats or both still needed." in help.SECTIONS[4][1])
  assert("The gold look turns on when first unlocked. Toggle it under Gold accents in Settings. It only changes how your runner looks." in help.SECTIONS[4][1])

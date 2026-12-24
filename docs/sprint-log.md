@@ -9556,3 +9556,19 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   opens with its cycle id (`C1916 ...`); re-running it leaves every earlier day
   unchanged (Dec 11-24: 123/134/137/136/138/135/134/125/148) and gives Dec 25
   raw 41 validated 41, matching `docs/improve-counts.md`.
+
+## C1931 - date each recent run in the stats popup (Dec 25 06:48 SGT)
+- Change: every row of the compact RECENT RUNS list ends with
+  `friendly_run_date()` - "today" / "yesterday" / "3 days ago", the plain date
+  beyond a week. Rows with no saved timestamp keep the old line. Before this the
+  list showed mode, points, distance, treats and playtime only, so a fresh run
+  and a two-week-old one read identically and the date existed only in the full
+  Run History popup.
+- Verified: probe `/tmp/c1931-recent.gd` with five seeded runs (today, yesterday,
+  3 days ago, 40 days ago, no timestamp) at 844x390 - widest row 314 -> 404px of
+  the 512px available, no wrapping; the undated row gained nothing. Before/after:
+  `docs/sprint-shots/c1931-recent-before.png`, `-after.png`.
+- Tests: 7/7 - test_run_history_filters, test_stats_labels, test_browser_save,
+  test_stats_csv, test_popup_focus, test_run_history_navigation,
+  test_run_history_sort.
+- Commit: cd25d47c

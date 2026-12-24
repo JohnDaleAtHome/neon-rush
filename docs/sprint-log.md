@@ -9627,3 +9627,18 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Tests: 5/5 - test_stats_labels, test_stats_csv, test_popup_focus,
   test_card_scroll_fit, test_browser_save.
 - Commit: 837844a5
+
+## C1935 - fit a run history row on two lines (Dec 25 07:37 SGT)
+- Change: each saved run in the stats popup's history section took three lines
+  (score/distance, treats/time, when) plus a blank separator, so five runs filled
+  595px and pushed the records and export notes far down the scroll. The four
+  metrics now share one line, which the widened popup has room for; the second
+  line keeps the story level/outcome and the friendly date.
+- Verified: probe `/tmp/c1935-history.gd` with seven seeded runs at 844x390 -
+  history block 595 -> 480px, whole popup 1,535 -> 1,420px, rows still 2 lines
+  each with every field present. Before/after:
+  `docs/sprint-shots/c1935-history-before.png`, `-after.png`.
+- Tests: 8/8 - test_run_history_sort, test_history_average,
+  test_run_history_filters, test_run_history_navigation, test_stats_labels,
+  test_card_scroll_fit, test_scroll_keys, test_stats_csv.
+- Commit: 4ab24ea7

@@ -9007,3 +9007,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 ### Full regression 108/108 (Dec 24 18:05 SGT)
 - Full native suite: 108/108 passed in 3 batches (all green, 0 failed), run after cycles C1842-C1849. Covers the hourly gate (previous full green 17:27 SGT).
 - Logs: /tmp/c1850-full (one log per suite).
+
+### Cycle 1850 (Dec 24) - Endless results name the distance record they fell short of (bcd4ab6d)
+- What: Chase named the distance record a run fell short of (C1841), but Chill, Classic and Rush marked the same record with a gold tape in the HUD and then said nothing about it once the run ended. The results card now adds "Best distance Nm" for those modes too.
+- Verdict: improved. The [probe](sprint-probes/c1850-endless-best-distance.gd) ends a Classic run at 240m against a saved 900m record: the card gains "Best distance 900m" between the score best and the near-miss line, and the run's own numbers are unchanged. Inspected [portrait before](sprint-shots/c1850-endless-best-distance-320x568-before.png) / [after](sprint-shots/c1850-endless-best-distance-320x568-after.png) and [landscape before](sprint-shots/c1850-endless-best-distance-844x390-before.png) / [after](sprint-shots/c1850-endless-best-distance-844x390-after.png); the card is one row taller and still clears RETRY CLASSIC at 320px with no clipping.
+- Regression: Stats In Play, Game Feel, Pause Guard and How To Play 4/4. Display only, no balance change.

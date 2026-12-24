@@ -78,7 +78,7 @@ func run():
  var fight_time: float = g.elapsed
  var fight_clock: float = g.boss_clock
  g.toggle_pause()
- assert("Guardian 1 / 3 · Hearts %d · Time %s" % [g.hearts, g.format_hud_elapsed(int(fight_time))] in g.message.text)
+ assert("Guardian 1 / 3 · Hearts %d · %s · Time\u00a0%s" % [g.hearts, g.score_pts_text(), g.format_hud_elapsed(int(fight_time)).replace(" ", "\u00a0")] in g.message.text, g.message.text)
  assert(g.message.text.ends_with("Final hit: lined up. Tap FIRE or press F."))
  g._process(2)
  assert(g.elapsed == fight_time and g.boss_clock == fight_clock)

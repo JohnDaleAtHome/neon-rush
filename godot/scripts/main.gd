@@ -876,7 +876,12 @@ func pause_guardian_summary() -> String:
  elif boss_clock > 0.0:
   shield_text = guardian_closed_pause_text()
  var health := "Last heart" if hearts == 1 else "Hearts %d" % hearts
- return "Guardian %d / %d · %s · Time %s\n%s" % [boss_hp, guardian_max_hp(), health, format_hud_elapsed(int(elapsed)), shield_text]
+ # C1867: the fight summary named the boss, the hearts and the clock but not
+ # the run's points, though the HUD beside it does (C1866 did the same for
+ # the Shadow Comet card).
+ # Keep the clock in one piece when the longer header wraps on a phone.
+ var fight_clock := format_hud_elapsed(int(elapsed)).replace(" ", "\u00a0")
+ return "Guardian %d / %d · %s · %s · Time\u00a0%s\n%s" % [boss_hp, guardian_max_hp(), health, score_pts_text(), fight_clock, shield_text]
 
 func live_treat_count() -> String:
  return "%s %s" % [format_result_number(collected), "treat" if collected == 1 else "treats"]

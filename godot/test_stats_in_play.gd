@@ -59,7 +59,7 @@ func run():
  g.stats["easy"] = {"best": 1240, "distance": 380, "treats": 0, "seconds": 0, "runs": 3}
  g.mode = "easy"
  g.update_hud()
- assert(g.hud.text.contains("Best 1,240 - 380m"), "HUD shows score and distance best: %s" % g.hud.text.replace("\n", " | "))
+ assert(g.hud.text.contains("Best 1,240 pts - 380m"), "HUD shows score and distance best: %s" % g.hud.text.replace("\n", " | "))
  for count in [0, 1, 2]:
   g.collected = count
   g.update_hud()

@@ -349,9 +349,9 @@ func run():
  g.start_level();g.stop_audio()
  await process_frame
  g.update_hud()
- assert(g.hud.text.contains("Best 1,234 - 312m"),"below the best the HUD keeps the stored record")
+ assert(g.hud.text.contains("Best 1,234 pts - 312m"),"below the best the HUD keeps the stored record")
  g.score=1209.0;g.update_hud()
- assert(g.hud.text.contains("Best 1,234 - 312m"), "26 points needed is outside the near-record cue")
+ assert(g.hud.text.contains("Best 1,234 pts - 312m"), "26 points needed is outside the near-record cue")
  g.score=1210.0;g.update_hud()
  assert(g.hud.text.contains("25 pts to beat best"))
  g.score=1234.75;g.update_hud()
@@ -365,7 +365,7 @@ func run():
  g.score=1200.0;g.distance=350.0;g.update_hud()
  assert(g.hud.text.contains("Distance record · Best 1,234"),"a distance record keeps the higher stored score")
  g.distance=312.0;g.update_hud()
- assert(g.hud.text.contains("Best 1,234 - 312m"),"tying distance does not claim a new record")
+ assert(g.hud.text.contains("Best 1,234 pts - 312m"),"tying distance does not claim a new record")
  g.stats["normal"]={"best":1234,"distance":312,"treats":4,"seconds":30,"runs":1}
  g.distance=350.0;g.guard=0.0;g.hurt()
  assert(g.message.text.begins_with("CLASSIC DISTANCE RECORD") and g.message.text.contains("34 points short!"),"results keep the distance record and the score comparison")

@@ -4068,7 +4068,9 @@ func update_hud():
   # C1835: a profile with a score but no recorded distance read "Best 1,234 -
   # 0m"; name only the record it actually has.
   var best_line := "First run - set a record!"
-  if best_pts > 0 and best_m > 0: best_line = "Best %s - %sm" % [format_result_number(best_pts), format_result_number(best_m)]
+  # C1855: "Best 1,234 - 312m" left the first number unlabelled next to a
+  # distance - name the unit so the two records read apart at a glance.
+  if best_pts > 0 and best_m > 0: best_line = "Best %s pts - %sm" % [format_result_number(best_pts), format_result_number(best_m)]
   elif best_pts > 0: best_line = "Best %s" % format_result_number(best_pts)
   elif best_m > 0: best_line = "Best %sm" % format_result_number(best_m)
   # W26 cycle 723: once the live run passes the stored best, the pinned old

@@ -1036,6 +1036,9 @@ func toggle_pause():
   elif mode == "story" and level == 4:
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), format_hud_elapsed(int(elapsed)), pause_shadow_text(), hearts]
    message.text += pause_closest_shadow_line()
+   # C1851: Chase names the treats that clear TOO CLOSE (c1822); Shadow Comet
+   # runs the same Shadow and the same 1.4m a treat, and never did.
+   message.text += pause_shadow_escape_line()
    message.text += pause_shadow_advice()
    message.text += pause_best_lead()
   elif mode == "story" and level == 5:

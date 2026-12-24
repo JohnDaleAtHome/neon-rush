@@ -149,7 +149,8 @@ func run():
  g.update_hud()
  assert("Last heart   Bridge 4 / 5" in g.hud.text and "Shadow 4.2m" in g.hud.text)
  g.toggle_pause()
- assert("14s to Eclipse Key · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\nGrab treats to push Shadow back." in g.message.text, g.message.text)
+ # C1851: Shadow Comet names the treats that clear the TOO CLOSE band too.
+ assert("14s to Eclipse Key · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\n2 more treats to clear TOO CLOSE.\nGrab treats to push Shadow back." in g.message.text, g.message.text)
  assert_pause_back(g)
  g._process(2)
  assert(g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2))

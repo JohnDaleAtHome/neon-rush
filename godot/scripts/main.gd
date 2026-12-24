@@ -146,6 +146,9 @@ var spawn_time = 1.5
 # old elapsed>7 clear ran later in the same _process frame as the daily-goal
 # finish and the gold-unlock message, wiping both before they could display.
 var banner_time = 0.0
+# W26 cycle 1810: pausing while the run-start banner showed wiped it - the
+# pause card takes the message slot and resume cleared the text.
+var saved_banner_text = ""
 # Opt-in tuning variants (W26 step 15): default = shipped behaviour, only set
 # by tooling/debug. l4_ease = wider L4 hazard spacing; l5_intense = denser
 # Guardian attacks (shorter bolt warning, rings every 2nd closed window).
@@ -932,6 +935,7 @@ func toggle_pause():
  reset_discard_prompt()
  if animator: animator.speed_scale = 0.0 if paused or reduced_motion() else 1.0
  if paused:
+  saved_banner_text = message.text if banner_time > 0.0 else ""
   progress_label.hide()
   status_label.hide()
   status_back.hide()
@@ -1079,6 +1083,9 @@ func toggle_pause():
   panel.hide()
   refresh_touch_controls()
   message.text = crossing_message() if mode == "story" and unlock else ""
+  if message.text == "" and saved_banner_text != "":
+   message.text = saved_banner_text
+  saved_banner_text = ""
   if mode == "mission" and mission_phase == 1: message.text = mission_frost_controls()
   elif mode == "mission" and mission_phase == 2 and not finale and banner_time > 0.0: message.text = mission_guardian_intro()
   story_back.hide()

@@ -9290,3 +9290,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe measured the popup bar at 8px wide with the default look before and 10px with the gold styling after. Inspected the pair on How to Play at a short landscape screen: [before](sprint-shots/c1896-help-before-844x390.png) / [after](sprint-shots/c1896-help-after-844x390.png). The pale strip is gone and the text reflows inside the same panel.
 - Regression: How to Play, Popup Focus, Settings Footer, Ink & Jade UI, Card Scroll Fit 5/5.
 - Notes: styling only. The 2px width change moves the wrap of long help lines, which the pair shows.
+
+### Cycle 1897 (Dec 25) - Let the page keys read an open popup (108e660a)
+- What: a popup's ScrollContainer ignores PageUp, PageDown, Home and End just as the card summary did, so How to Play - mostly long body text - could only be read by tabbing between its two buttons. The open popup now pages with the page keys and jumps with Home and End.
+- Verdict: improved. Probe on How to Play over a 6971px range: before, PageDown, End and Home all left the scroll at 0; after, PageDown 0 to 377 to 754, End to 6971 and Home back to 0. Escape still closes the popup.
+- Regression: How to Play, Popup Focus, Settings Footer, Control Options, Systems 5/5.
+- Notes: keyboard only. The wheel, touch drag and focus-following behaviour inside popups are unchanged, and the keys do nothing when no popup is open.

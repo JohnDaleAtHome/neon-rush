@@ -2285,6 +2285,13 @@ func spawn_whoosh(side: float, y_base := 0.5):
   add_child(w)
   whooshes.append({"node": w, "age": 0.0, "life": 0.38})
 
+func hud_text_ceiling() -> float:
+ # C1908: screen y a floating callout must stay below - the bottom of the
+ # objective line, which also clears the opening banner above it.
+ if progress_label == null or not is_instance_valid(progress_label): return 0.0
+ if not progress_label.is_visible_in_tree() or progress_label.text.strip_edges() == "": return 0.0
+ return progress_label.get_global_rect().end.y + 6.0
+
 func spawn_score_pop(at: Vector3, text: String, tint: Color):
  if score_pops.size() >= 4: return
  # W26 cycle 71: never stack pops - a new pop rises above any live pop
@@ -2295,15 +2302,24 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color):
  # free slot in two short rows, so each callout keeps its own space.
  var pos = at
  var offsets := [Vector3.ZERO, Vector3(0, 1.0, 0), Vector3(0, 2.0, 0), Vector3(0, 3.0, 0)]
+ # C1908: the top of the ladder could reach the objective line and the
+ # opening banner, so a busy moment printed a callout over the HUD text.
+ # Slots that would land above the HUD stay closed; the oldest pop retires
+ # instead, so the newest callout is the one that reads.
+ var ceiling := hud_text_ceiling()
+ var anchor_capped: bool = ceiling > 0.0 and camera != null and camera.unproject_position(at).y < ceiling
  var placed := false
  for attempt in range(2):
   for offset in offsets:
    pos = at + offset
    var clear := true
-   for pop in score_pops:
-    if is_instance_valid(pop.node) and absf(pop.node.position.y - pos.y) < 0.95 and absf(pop.node.position.x - pos.x) < 1.5 and absf(pop.node.position.z - pos.z) < 1.5:
-     clear = false
-     break
+   if ceiling > 0.0 and not anchor_capped and camera != null and camera.unproject_position(pos).y < ceiling:
+    clear = false
+   if clear:
+    for pop in score_pops:
+     if is_instance_valid(pop.node) and absf(pop.node.position.y - pos.y) < 0.95 and absf(pop.node.position.x - pos.x) < 1.5 and absf(pop.node.position.z - pos.z) < 1.5:
+      clear = false
+      break
    if clear:
     placed = true
     break

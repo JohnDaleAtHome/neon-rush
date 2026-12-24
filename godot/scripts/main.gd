@@ -149,6 +149,10 @@ var banner_time = 0.0
 # W26 cycle 1810: pausing while the run-start banner showed wiped it - the
 # pause card takes the message slot and resume cleared the text.
 var saved_banner_text = ""
+# W26 cycle 1815: the live meter hid for the pause card and came back a frame
+# late on resume - remember what it showed so it returns with the card.
+var saved_bar_visible = false
+var saved_bar_x = 0.0
 # Opt-in tuning variants (W26 step 15): default = shipped behaviour, only set
 # by tooling/debug. l4_ease = wider L4 hazard spacing; l5_intense = denser
 # Guardian attacks (shorter bolt warning, rings every 2nd closed window).
@@ -939,7 +943,10 @@ func toggle_pause():
   progress_label.hide()
   status_label.hide()
   status_back.hide()
-  if chain_bar != null: chain_bar.hide()
+  if chain_bar != null:
+   saved_bar_visible = chain_bar.visible
+   saved_bar_x = chain_bar.size.x
+   chain_bar.hide()
   dimmer.show()
   # Resume this phrase rather than replaying the track opening.
   if music_player.playing: saved_music_position = music_player.get_playback_position()
@@ -1089,6 +1096,9 @@ func toggle_pause():
   if mode == "mission" and mission_phase == 1: message.text = mission_frost_controls()
   elif mode == "mission" and mission_phase == 2 and not finale and banner_time > 0.0: message.text = mission_guardian_intro()
   story_back.hide()
+  if chain_bar != null and saved_bar_visible:
+   chain_bar.size.x = saved_bar_x
+   chain_bar.show()
   if options.sound: resume_music()
  for moon in moons: moon.visible = options.stars and running and not paused
  pause_button.text = "RESUME" if paused else "PAUSE"

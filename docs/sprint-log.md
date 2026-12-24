@@ -9486,3 +9486,17 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe /tmp/c1923-chipclose.gd: at 844x390 the chip goes 196 -> 245px with the row "Shadow 8.9m back · closes in 2.7s" at 9.0m and "closes in 1.2s" at 7.3m; the banner keeps its 406px and stays 77px clear. At 889 layout units (667x375) the chip is 245 and the banner narrows 441 -> 343, wrapping the intro line to two rows - accepted trade for the live countdown. Before/after: docs/sprint-shots/c1923-hud-shadow-countdown-before-after-844x390.png.
 - Regression: Shadow Readouts (updated), HUD Telemetry, Pause Guard, Stats In Play, Banner Clearance, Game Feel, Systems all pass.
 - Notes: the first attempt failed the old lock test by timing out on the assertion; the lock now names the countdown so a later change cannot drop it silently.
+
+### Cycle 1924 (Dec 25) - Scroll the summary by its real line pitch (bbea0379)
+- What: summary_line_height() returned the font height alone (22px) while the card's lines sit on a 25px pitch (22 + 3 line spacing), so a wheel notch or a page landed 3px into a line. It now returns the pitch, which is also the constant the scroll tests check against.
+- Verdict: improved. Probe /tmp/c1924-wheel.gd at 844x390: a wheel notch moves 22 -> 25px, and the stray descender pixel above the first line (row 18, 1 px) is gone - the window opens on a whole line. Shots: docs/sprint-shots/c1924-wheel-slice-before-844x390.png, c1924-wheel-slice-after-844x390.png.
+- Regression: Scroll Keys, Card Scroll Fit, Shadow Creep, Pause Guard, Stats In Play all pass.
+- Notes: a page press at the end of a summary is still clamped to the scroll range, so the last page can land off a line edge by design.
+
+### Cycle 1925 (Dec 25) - Only name the Shadow countdown once it reads 0.1s (5bc7cdd7)
+- What: C1923 printed "closes in 0.0s" for gaps between 6.00 and 6.10m, a countdown that had not started yet. The row keeps the plain "back" wording until the figure rounds to 0.1s.
+- Verdict: improved. test_shadow_creep's exact row check at 6.01m reads "Shadow 6.0m back" again (it had become "back · closes in 0.0s"), and the countdown still appears from 6.11m up.
+- Regression: Shadow Creep, Shadow Readouts, Pause Guard, Stats In Play, Scroll Keys, Card Scroll Fit all pass.
+
+### Verification (Dec 25) - The dense pause card already scrolls
+- The Dec 24 finding "dense pause cards running off a 390px landscape screen ... needs a decision" is closed: with eight summary lines at 844x390 the card scrolls (window 125px = five whole lines), the "more below" cue is visible, and all six buttons stay on screen (last bottom 492 of 500). No design decision needed; the C1873/C1875 machinery covers the pause card too.

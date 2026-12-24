@@ -4532,9 +4532,13 @@ func update_hud():
   message.position.y = maxf(base_message_y, status_label.position.y + strip_h + (18.0 if pickup_meter else 6.0))
  else:
   message.position.y = base_message_y
- # Chase's longer opening tip needs space even when the story strip is empty.
- if strip_h > 0.0 or (running and mode == "chase" and message.text.count("\n") >= 2):
-  var msg_h = message.get_theme_default_font().get_multiline_string_size(message.text, HORIZONTAL_ALIGNMENT_LEFT, message.size.x, message.get_theme_font_size("font_size")).y
+ # C1906: the opening banner is two or three lines tall, and it used to draw
+ # straight through the progress line (34px of overlap at 1082x500) because
+ # this reflow only ran when a story strip was up. Measure the banner from the
+ # label's own rendered lines - the old font-metric estimate read 66px for a
+ # banner the label draws 120px tall - and keep the progress line under it.
+ var msg_h := banner_text_height()
+ if strip_h > 0.0 or (running and msg_h > 0.0):
   progress_label.position.y = maxf(base_progress_y, message.position.y + msg_h + 10.0)
  else:
   progress_label.position.y = base_progress_y
@@ -4565,7 +4569,7 @@ func update_hud():
  var back_bottom = 0.0
  var back_any = false
  if message.text != "" and running:
-  var msg_h2 = message.get_theme_default_font().get_multiline_string_size(message.text, HORIZONTAL_ALIGNMENT_LEFT, message.size.x, message.get_theme_font_size("font_size")).y
+  var msg_h2 = banner_text_height()
   back_top = minf(back_top, message.position.y - 4.0) if back_any else message.position.y - 4.0
   back_bottom = maxf(back_bottom, message.position.y + msg_h2 + 4.0) if back_any else message.position.y + msg_h2 + 4.0
   back_any = true
@@ -7028,6 +7032,20 @@ func hide_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  message.position = Vector2(x, top)
  message.size = Vector2(w, maxf(h, 24.0))
  summary_rect = Rect2(Vector2(x, top), Vector2(w, maxf(h, 24.0)))
+
+func banner_text_height() -> float:
+ # C1906: the font-metric estimate used for the banner missed the line spacing
+ # (66px for a banner the label draws 72px tall), so the progress line and the
+ # card backing both came up short. Ask the label itself.
+ if message == null or message.text == "":
+  return 0.0
+ # The label's own minimum height is the text height it will draw, line
+ # spacing included (72px for the three-line mission banner).
+ var min_h := message.get_minimum_size().y
+ var lh := float(message.get_line_height())
+ var count := maxi(1, message.get_line_count())
+ var metrics_h := lh * float(count) + float(message.get_theme_constant("line_spacing")) * float(count - 1)
+ return maxf(min_h, metrics_h)
 
 func adapt_layout():
  var size = get_viewport().get_visible_rect().size

@@ -9276,3 +9276,5 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe measured 16, 33, 49 before and 22, 44, 66 after, exactly 1.0, 2.0 and 3.0 lines, and the same snapping on the card buttons' wheel and the cue. Inspected the pair at the same card: [old wheel position 33, last line sliced](sprint-shots/c1894-old-wheel-33-844x390.png) / [new position 44, six whole lines](sprint-shots/c1894-new-wheel-44-844x390.png).
 - Regression: Card Scroll Fit, Pause Guard, Control Options, Ink & Jade UI, Systems 5/5, plus Portrait Framing 1/1.
 - Notes: dragging the scrollbar and a touch drag stay continuous, since those are free-position gestures. Home and End still go to the top and bottom of the text.
+
+- Full regression: 109/109 on e20c249e at 01:06 SGT (44/22/22/21 batches, one PASS per suite, exact root inventory), covering the C1892-C1894 input changes.

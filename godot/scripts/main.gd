@@ -7144,6 +7144,19 @@ func adapt_layout():
     line_width = maxf(line_width, ceilf(result_font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, result_font_size).x) + 4.0)
    message.size.x = minf(line_width, 470.0)
    message.position.x = (size.x - message.size.x) * 0.5
+ elif compact and size.x >= 640.0:
+  message.remove_theme_constant_override("line_spacing")
+  # C1916: the in-run banner kept the 354px column on a short landscape
+  # screen, so a sentence wrapped mid-phrase ("Treats push it / back 1.4m")
+  # and the extra line crowded the gold line below it. Use the spare width
+  # first, the same way the result card does, before wrapping.
+  var banner_font := message.get_theme_default_font()
+  var banner_size := message.get_theme_font_size("font_size")
+  var widest := 354.0
+  for line in message.text.split("\n"):
+   widest = maxf(widest, ceilf(banner_font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, banner_size).x) + 4.0)
+  message.size.x = minf(widest, 470.0)
+  message.position.x = (size.x - message.size.x) * 0.5
  else:
   message.remove_theme_constant_override("line_spacing")
  if text_result or paused:

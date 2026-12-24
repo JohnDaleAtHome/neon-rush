@@ -9240,3 +9240,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Measured on the dense Chase results card at 1082x500: the grabber goes from 8px to 10px, the message keeps its nine lines and its 395px width, and [the inspected frame](sprint-shots/c1888-bar10-1082x500.png) shows no text under the bar. [Before](sprint-shots/c1888-bar8-before-1082x500.png) for comparison.
 - Regression: Card Scroll Fit, Pause Guard, Ink & Jade UI 3/3.
 - Notes: tried and rejected in the same cycle: a touch drag over the card buttons to scroll the summary. It scrolled, but releasing the finger on a button still fired it, so a drag could restart the run. Reverted, no commit. The wheel over buttons from cycle 1887 stays, since a wheel turn never activates a button.
+
+### Cycle 1889 (Dec 25) - Keep the Settings dropdowns on screen too (6a1ec69d)
+- What: the mode list on the menu was pulled inside a short screen in cycle 1880, but the five dropdowns in Settings still opened past the bottom edge, so their last choice sat under the screen edge. Every dropdown inside a popup now gets the same clamp.
+- Verdict: improved. [Probe](sprint-probes/c1889-settings-dropdown-fit.gd) at 1082x500: all six dropdowns now open with a bottom of 496 on a 500px screen; the five Settings ones were at 512 before. Inspected [the open Motion dropdown](sprint-shots/c1889-settings-dropdown-1082x500.png): all three choices are fully on screen.
+- Regression: How To Play, Popup Focus, Card Scroll Fit, Pause Guard 4/4.
+- Notes: only the dropdown's position moves; no option text or ordering changed.

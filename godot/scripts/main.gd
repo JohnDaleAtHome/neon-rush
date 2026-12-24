@@ -2284,18 +2284,33 @@ func spawn_whoosh(side: float, y_base := 0.5):
   whooshes.append({"node": w, "age": 0.0, "life": 0.38})
 
 func spawn_score_pop(at: Vector3, text: String, tint: Color):
- if score_pops.size() >= 6: return
+ if score_pops.size() >= 4: return
  # W26 cycle 71: never stack pops - a new pop rises above any live pop
  # crowding its slot so simultaneous callouts both stay readable.
+ # C1902: the old rule only ever pushed a new pop straight up in 0.8 steps,
+ # which is less than the height of the text, so a busy moment stacked five
+ # half-overlapping lines over the runner. The pops now fan out: the first
+ # free slot in two short rows, so each callout keeps its own space.
  var pos = at
- var clear = false
- while not clear:
-  clear = true
-  for pop in score_pops:
-   if is_instance_valid(pop.node) and absf(pop.node.position.y - pos.y) < 0.7 and absf(pop.node.position.x - pos.x) < 1.5 and absf(pop.node.position.z - pos.z) < 1.5:
-    pos.y += 0.8
-    clear = false
+ var offsets := [Vector3.ZERO, Vector3(0, 1.0, 0), Vector3(0, 2.0, 0), Vector3(0, 3.0, 0)]
+ var placed := false
+ for attempt in range(2):
+  for offset in offsets:
+   pos = at + offset
+   var clear := true
+   for pop in score_pops:
+    if is_instance_valid(pop.node) and absf(pop.node.position.y - pos.y) < 0.95 and absf(pop.node.position.x - pos.x) < 1.5 and absf(pop.node.position.z - pos.z) < 1.5:
+     clear = false
+     break
+   if clear:
+    placed = true
     break
+  if placed: break
+  # Every slot taken: retire the oldest callout so the newest still reads.
+  if score_pops.is_empty(): break
+  var oldest = score_pops.pop_front()
+  if is_instance_valid(oldest.node): oldest.node.queue_free()
+ if not placed: return
  var label = Label3D.new()
  label.text = text
  label.font_size = 72

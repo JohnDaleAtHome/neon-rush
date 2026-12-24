@@ -6421,7 +6421,9 @@ func fmt_playtime(sec: int) -> String:
  return "%dh %02dm" % [sec / 3600, (sec % 3600) / 60]
 
 func open_stats():
- var list = popup_frame("THIS BROWSER STATS")
+ # C1930: the stats popup is all wrapped paragraphs (recent runs, records,
+ # export note); the wide frame keeps those lines from wrapping.
+ var list = popup_frame("THIS BROWSER STATS", true)
  var history_jump: Button
  var scroll := list.get_parent() as ScrollContainer
  var close := list.get_child(1) as Button

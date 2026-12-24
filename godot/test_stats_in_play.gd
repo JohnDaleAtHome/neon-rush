@@ -559,7 +559,7 @@ func run():
    g.options.buttons = buttons_enabled
    g.start_level()
    var hazards := "Low: JUMP/Space. Tall: LEFT/RIGHT." if buttons_enabled else "Low: swipe up/Space. Tall: side swipe/← →."
-   assert(g.message.text == hazards + "\nThree quick treats trigger a magnet.")
+   assert(g.message.text == hazards + "\nMint bubble blocks 1 hit.\nThree quick treats trigger a magnet.")
   g.options.buttons = classic_buttons
   g.start_level()
   g.guard = 0.0

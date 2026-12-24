@@ -85,7 +85,9 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 		"mission":
 			return "Gather 6 mochi to open the Frost Crossing.\n" + ("Low blocks: JUMP or Space." if buttons else "Lanes: swipe/← → · Low: swipe up/Space")
 		_:
-			return block_input_hint(buttons) + "\nThree quick treats trigger a magnet."
+			# C1859: the endless banner named the magnet but not the shield, so a
+			# mint bubble read as decoration; the menu and Help both explain it.
+			return block_input_hint(buttons) + "\nMint bubble blocks 1 hit.\nThree quick treats trigger a magnet."
 
 
 static func block_input_hint(buttons: bool) -> String:

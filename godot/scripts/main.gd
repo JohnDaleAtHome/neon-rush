@@ -4911,6 +4911,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     result_note += "\n%dm short of finish · New route next" % remaining
    else:
     result_note += "\nNext run uses today's new route."
+ # C1841: Chase is won by surviving, so the card names the distance record the
+ # run fell short of - the score best above it is a different measure.
+ if mode == "chase" and previous_distance > 0 and int(distance) < previous_distance:
+  result_note += "\nBest distance %sm" % format_result_number(previous_distance)
  # C1824: name how often a treat pulled the run back out of TOO CLOSE.
  if mode == "chase" and shadow_reliefs > 0:
   result_note += "\nBreathing room earned %d %s" % [shadow_reliefs, "time" if shadow_reliefs == 1 else "times"]

@@ -4051,7 +4051,13 @@ func update_hud():
   hud.text = "%s\n%s m  %s  %s\n%s" % [top_line, format_result_number(int(distance)), live_treat_count(), timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4):
   var shadow_close: bool = shadow_gap < 6.0 and running
-  hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), " - TOO CLOSE!" if shadow_close else " back"]
+  # C1826: inside the band, name the treats that clear it - the live HUD is
+  # where the player is, and pausing to read the card costs time.
+  var close_note := " - TOO CLOSE!" if shadow_close else " back"
+  if shadow_close:
+   var needed := ceili((6.0 - shadow_gap) / 1.4)
+   close_note += " %d treat%s" % [needed, "" if needed == 1 else "s"]
+  hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), close_note]
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).
  # W26 cycle 186: the fight is won once the finale starts - stop printing

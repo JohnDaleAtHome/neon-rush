@@ -764,7 +764,7 @@ func run():
  assert("4h\u00a011m\u00a040s" in g.message.text, "the duration is an unbroken unit in the result row")
  assert("254,123\u00a0points / 54,321m / 1,432\u00a0treats" in g.message.text)
  assert("Best 254,123" in g.message.text)
- assert("CHASE - best 254,123" == g.mode_select.get_item_text(4))
+ assert("CHASE - best 254,123 pts" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
  assert("Distance: 115,743 pts · Treats: 71,600 pts" in g.message.text)
  assert("+15,735\u00a0near\u00a0miss" in g.message.text)
  assert(g.format_result_number(12345678) == "12,345,678")

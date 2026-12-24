@@ -36,7 +36,7 @@ func run():
  assert(g.mode_select.get_item_text(daily_index) == "DAILY · New streak")
  assert(g.apply_stats_data({"records":{"daily_last_date":g.date_days_ago(-1),"daily_streak":7,"daily":{"best":3450}},"history":[]}))
  g.refresh_mode_bests()
- assert(g.mode_select.get_item_text(daily_index) == "DAILY - best 3,450")
+ assert(g.mode_select.get_item_text(daily_index) == "DAILY - best 3,450 pts")
  assert(g.apply_stats_data({"records":{"daily_last_date":today,"daily_streak":2.5},"history":[]}))
  assert(g.stats.get("daily_last_date") == today and not g.stats.has("daily_streak"))
  assert(g.apply_stats_data({"records":{"daily_last_date":"not a date","daily_streak":3},"history":[]}))

@@ -6868,6 +6868,25 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   summary_scroll.focus_entered.connect(func(): summary_scroll.add_theme_stylebox_override("panel", scroll_ring))
   summary_scroll.focus_exited.connect(func(): summary_scroll.add_theme_stylebox_override("panel", plain_scroll))
   summary_scroll.get_v_scroll_bar().value_changed.connect(func(_v): refresh_summary_cue())
+  # C1892: a focused ScrollContainer ignores the page keys and Home/End, so a
+  # keyboard player could focus the summary and still not read past the window.
+  # Up and Down stay with focus navigation, which is what they are for.
+  summary_scroll.gui_input.connect(func(event):
+   if event is InputEventKey and event.pressed and not event.echo:
+    var bar := summary_scroll.get_v_scroll_bar()
+    var step: float = maxf(24.0, summary_scroll.size.y * 0.85)
+    if event.keycode == KEY_PAGEDOWN:
+     summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + step)
+    elif event.keycode == KEY_PAGEUP:
+     summary_scroll.scroll_vertical = int(maxf(0.0, summary_scroll.scroll_vertical - step))
+    elif event.keycode == KEY_HOME:
+     summary_scroll.scroll_vertical = 0
+    elif event.keycode == KEY_END:
+     summary_scroll.scroll_vertical = int(bar.max_value)
+    else:
+     return
+    summary_scroll.accept_event()
+    refresh_summary_cue.call_deferred())
  if summary_cue == null or not is_instance_valid(summary_cue):
   # C1882: a button, so a controller player can also reach it and press it.
   summary_cue = Button.new()

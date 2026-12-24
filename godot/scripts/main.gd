@@ -6581,7 +6581,10 @@ func open_stats():
    # section formats playtime (c104) - same clock, same format.
    # W26 cycle 121: rows printed the raw save timestamp ("2026-12-11T20:41:00");
    # recent runs read better as "today" / "yesterday" / "N days ago".
-   history_label.text += "%s %d pts / %dm\n%d treats / %s\n%s%s\n\n" % [display_mode(r.mode),r.score,r.distance,r.treats,fmt_playtime(int(r.seconds)),details,friendly_run_date(str(r.get("completed_at","")))]
+   # C1935: a run took three lines (score/distance, treats/time, when) - four
+   # with the blank separator - so five runs pushed everything else far down the
+   # scroll. The metrics share one line now that the popup is wide.
+   history_label.text += "%s %d pts / %dm / %d treats / %s\n%s%s\n\n" % [display_mode(r.mode),r.score,r.distance,r.treats,fmt_playtime(int(r.seconds)),details,friendly_run_date(str(r.get("completed_at","")))]
   clear_filter.visible = rows.is_empty() and filter.selected > 0 and not history.is_empty()
   if rows.is_empty():
    history_label.text += "No saved runs for %s." % display_mode(mode_names[filter.selected-1]) if clear_filter.visible else "No saved runs yet."

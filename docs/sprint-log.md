@@ -9379,3 +9379,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe sampled a second-slot callout across its life: before it climbed from 243 to 212.2, crossing the ceiling at 222 while at ~50% opacity; after it tops out at 224.2 and never enters the band. Evidence is the probe (docs/sprint-probes/c1909-callout-rise-cap.gd) rather than a screenshot pair - the difference is a 7px drift at 20-50% opacity, which a still cannot show fairly.
 - Regression: Game Feel, Near Miss, Systems, Cue Pass, Banner Clearance, Stats In Play, Control Options 7/7.
 - Notes: pops anchored above the ceiling are left uncapped, so an item pop high on screen still rises normally.
+
+### Regression sweep (Dec 25, 02:45 SGT)
+- Full 111-suite run green in five batches after cycles 1908-1909: 23/23, 22/22, 22/22, 22/22, 22/22.

@@ -3307,7 +3307,9 @@ func _process(dt):
      # the eye is on - carry the multiplier on the score pop too.
      var dodge_text := "+15" if near_miss_streak < 2 else "+15 x%d" % near_miss_streak
      if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), dodge_text, Color("9fd8ff")); spawn_whoosh(signf(item.position.x - player.position.x))
-     pickup_feedback_time = 0.9
+     # C1828: a multiplier is more to read than a bare callout, so the streak
+     # notice stays up longer than the first dodge's.
+     pickup_feedback_time = 1.2 if near_miss_streak >= 2 else 0.9
   if kind == "low" and absf(item.position.z) < 1.1 and height > 0.65 and absf(item.position.x - player.position.x) < 1.0:
    item.set_meta("jump_clear",true)
   if not playable_sea_exit() and item.position.z > 1.1 and kind == "low" and item.get_meta("jump_clear",false) and height > 0.65 and absf(item.position.x - player.position.x) < 1.0 and not jump_scored.has(item.get_instance_id()):

@@ -9480,3 +9480,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Regression sweep (Dec 25, 04:48 SGT)
 - Full 112-suite run green in nine batches after cycles 1919-1922: 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 16/16.
+
+### Cycle 1923 (Dec 25) - Name the seconds until the Shadow closes in the live HUD (577b307c)
+- What: inside the 6-14m band the pause card has named the time left since C1853, but the live HUD only said "back". The shadow row now reads "Shadow 7.3m back · closes in 1.2s", the same number in the same words. test_shadow_readouts' locked string moves with it.
+- Verdict: improved. Probe /tmp/c1923-chipclose.gd: at 844x390 the chip goes 196 -> 245px with the row "Shadow 8.9m back · closes in 2.7s" at 9.0m and "closes in 1.2s" at 7.3m; the banner keeps its 406px and stays 77px clear. At 889 layout units (667x375) the chip is 245 and the banner narrows 441 -> 343, wrapping the intro line to two rows - accepted trade for the live countdown. Before/after: docs/sprint-shots/c1923-hud-shadow-countdown-before-after-844x390.png.
+- Regression: Shadow Readouts (updated), HUD Telemetry, Pause Guard, Stats In Play, Banner Clearance, Game Feel, Systems all pass.
+- Notes: the first attempt failed the old lock test by timing out on the assertion; the lock now names the countdown so a later change cannot drop it silently.

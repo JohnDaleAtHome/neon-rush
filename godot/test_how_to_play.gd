@@ -72,7 +72,7 @@ func run():
  assert("TREAT REPELLED SHADOW · GAP SAFE means you’re clear of the TOO CLOSE! warning." in mode_tips[3])
  assert("A shield won’t save you if it catches up, even with hearts left." in mode_tips[3])
  assert("SHIELD: grab a mint bubble. SHIELD UP · BLOCKS 1 HIT confirms your shield is ready. SHIELD HELD · NO EXTRA CHARGE means spare bubbles don’t stack. SHIELD USED? Grab another bubble. SHIELD + MAGNET means both are active. When the magnet fades, you still have the shield." in help.SECTIONS[4][1])
- assert("SHADOW COMET: At TOO CLOSE!, grab treats to push Shadow back. Unblocked hits draw it closer. Shields don't stop a catch. If caught, choose RETRY CHECKPOINT to restart Shadow Comet." in help.SECTIONS[5][1])
+ assert("SHADOW COMET: At TOO CLOSE!, grab treats to push Shadow back. The shadow creeps in over time. Unblocked hits draw it closer. Shields don't stop a catch. If caught, choose RETRY CHECKPOINT to restart Shadow Comet." in help.SECTIONS[5][1])
  assert("JUMP: When a low block nears, tap JUMP, press Space, Up or W, or swipe up. Stay above it in the same lane until you see +20 JUMP CLEAR. Switching lanes avoids the block but skips the bonus. Jumping waves on the Storm Sea exit gives no jump bonus." in help.SECTIONS[5][1])
  assert("SLIDE: As an arch nears, tap SLIDE, press Down or S, or swipe down. If you slid too early, slide again before the arch reaches you to stay low. A clean slide adds no points. Motion: reduced or Fewer visual effects can show a steady CLEAN SLIDE notice in the status strip instead of the moving LIMBO! pop-up." in help.SECTIONS[5][1])
  assert("One hit ends the run unless you have a shield." in help.SECTIONS[4][1].split("\n")[-1])

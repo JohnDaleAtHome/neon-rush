@@ -41,7 +41,10 @@ func run():
  assert("TOO CLOSE! 1 treat" in g.hud.text, g.hud.text)
  g.shadow_gap = 7.5
  g.update_hud()
- assert(g.hud.text.ends_with("Shadow 7.5m back"), g.hud.text)
+ # C1923: inside the 6-14m band the live HUD also names the seconds until the
+ # gap turns dangerous, the same number the pause card gives.
+ assert(g.hud.text.ends_with("Shadow 7.5m back \u00b7 closes in 1.4s"), g.hud.text)
+ assert(g.hud.text.count("Shadow") == 1, "the countdown stays on the shadow line")
  # One treat out of the band counts one breathing room and names the new gap.
  g.shadow_gap = 5.0
  g._process(0.01)

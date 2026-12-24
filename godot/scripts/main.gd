@@ -4301,6 +4301,11 @@ func update_hud():
   if shadow_close:
    var needed := ceili((6.0 - shadow_gap) / 1.4)
    close_note += " %d treat%s" % [needed, "" if needed == 1 else "s"]
+  elif running and shadow_gap < 14.0:
+   # C1923: the pause card names the seconds until the gap turns dangerous
+   # (C1853); the live HUD, where the player actually is, only said "back".
+   # Same wording, so the two read as one voice.
+   close_note = " back \u00b7 closes in %.1fs" % ((shadow_gap - 6.0) / 1.1)
   hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), close_note]
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).

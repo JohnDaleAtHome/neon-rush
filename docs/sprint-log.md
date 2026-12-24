@@ -9432,3 +9432,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Regression sweep (Dec 25, 03:38 SGT)
 - Full 112-suite run green in five batches after cycle 1914: 24/24, 22/22, 22/22, 22/22, 22/22.
+
+### Cycle 1916 (Dec 25) - Use the spare width for the in-run banner on short landscape (da1ba832)
+- What: at 844x390 the chase banner kept its 354px column, so "Shadow closes 1.1m a second. Treats push it back 1.4m." wrapped mid-phrase and the block drew 97px tall above a gold line starting at 182. The banner now widens to its longest line, up to 470px, and recentres - the same rule the result card already uses (C1875 lane).
+- Verdict: improved. Probe /tmp/c1916-measure.gd at 844x390: width 354 -> 406, line count 4 -> 3, text height 97 -> 72px, banner bottom 172 with the gold line at 182 (10px clear). Shots: docs/sprint-shots/c1916-banner-wrap-before-844x390.png, c1916-banner-wrap-after-844x390.png.
+- Regression: Stats In Play, Banner Clearance, Pause Guard, Story Voice, Game Feel, Opening Card, Daily Ritual, Shadow Creep, How To Play, Settings Footer, Callout Ceiling all pass.
+- Notes: portrait (390x844 -> 500px logical width) and non-compact screens keep the 354px column, so the result-card width asserts are untouched.

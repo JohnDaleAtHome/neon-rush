@@ -2540,7 +2540,11 @@ func update_feel(dt: float):
    score_pops.erase(pop)
    continue
   lnode.position.y = minf(lnode.position.y + dt * 1.2, float(pop.get("cap_y", 1.0e9)))
-  lnode.modulate.a = 1.0 - pop.age / pop.life
+  # C1913: hold the callout at full strength for the first part of its life
+  # and fade only at the end, so the words are crisp when they appear instead
+  # of already a third transparent.
+  var t: float = pop.age / pop.life
+  lnode.modulate.a = 1.0 if t < 0.45 else 1.0 - (t - 0.45) / 0.55
 
 func _process(dt):
  if OS.has_feature("web") and OS.has_feature("debug"):

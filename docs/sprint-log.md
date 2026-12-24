@@ -9210,3 +9210,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Inspected the dense Chase results card at 1082x500 [before](sprint-shots/c1883-scrollbar-before-1082x500.png), with the grey default bar, and [after](sprint-shots/c1883-scrollbar-after-1082x500.png), with a gold grabber on a dark track that reads as part of the card.
 - Regression: Card Scroll Fit, Ink & Jade UI, Pause Guard, Stats In Play 4/4, and the fit sweep (six of six cards with no control past the screen edge).
 - Notes: cosmetic only; the bar's hit area and scroll behaviour are unchanged.
+
+### Cycle 1884 (Dec 24) - End the scrolling summary between lines, not through them (02ba0d65)
+- What: the summary window's bottom edge landed mid-line, so a dense card showed glyphs sliced through the middle (the Chase results card cut the "Closest Shadow" line in half). The window height now snaps to a whole number of text lines, so the card ends on a complete line with the scroll cue underneath.
+- Verdict: improved. Inspected the dense Chase results card at 1082x500 [before](sprint-shots/c1884-line-cut-before-1082x500.png), where the seventh line is cut through its glyphs, and [after](sprint-shots/c1884-line-cut-after-1082x500.png), where the window ends after "Best distance 640m" with the cue below and the rest a scroll away.
+- Regression: Card Scroll Fit, Pause Guard, Stats In Play, Ink & Jade UI 4/4, and the fit sweep (six of six cards with no control past the screen edge).
+- Notes: the window can show one line fewer than before; that line was the half-visible fragment. Portrait cards, which never scroll, are unchanged.

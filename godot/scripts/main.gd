@@ -6816,7 +6816,7 @@ func style_summary_scrollbar() -> void:
  bar.add_theme_stylebox_override("grabber", grab)
  bar.add_theme_stylebox_override("grabber_highlight", grab_hot)
  bar.add_theme_stylebox_override("grabber_pressed", grab_hot)
- bar.custom_minimum_size.x = 8.0
+ bar.custom_minimum_size.x = 10.0
 
 func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  # C1877: a card opens at the top of its summary. Without this the window kept
@@ -6889,7 +6889,7 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   message.position = Vector2.ZERO
   message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
   # Reserve the scrollbar width so the text wraps the same before and after.
-  message.custom_minimum_size = Vector2(maxf(40.0, w - 14.0), 0)
+  message.custom_minimum_size = Vector2(maxf(40.0, w - 16.0), 0)
  summary_scroll.visible = true
  summary_scroll.position = Vector2(x, top)
  summary_scroll.size = Vector2(w, maxf(h, 24.0))

@@ -6808,6 +6808,10 @@ func refresh_summary_cue() -> void:
  # wheeled and pressed with a controller, so name none of them.
  summary_cue.text = "more below"
  var show_cue := summary_scrolls() and summary_scroll.visible and not summary_at_end()
+ # C1895: hiding the cue while it held focus left the player with no focus at
+ # all - Tab did not bring it back. Hand it to the summary they were reading.
+ if not show_cue and summary_cue.visible and summary_cue.has_focus() and summary_scrolls():
+  summary_scroll.grab_focus()
  summary_cue.visible = show_cue
  if not show_cue: return
  var w: float = summary_cue.get_combined_minimum_size().x

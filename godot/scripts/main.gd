@@ -6995,8 +6995,13 @@ func style_summary_scrollbar() -> void:
 # top line came back sliced in half. Wheel turns and paging now land on a line
 # edge, so every line in the window is whole.
 func summary_line_height() -> float:
+ # C1924: this returned the font height alone (22px) while the card's lines sit
+ # on a 25px pitch (22 + 3 line spacing), so a wheel notch or a page landed 3px
+ # into a line and left a sliver of the previous line at the window's edge.
+ # Return the pitch the text actually uses.
  var fs: int = message.get_theme_font_size("font_size")
- return maxf(8.0, message.get_theme_default_font().get_height(fs))
+ var lh: float = message.get_theme_default_font().get_height(fs)
+ return maxf(8.0, lh + float(message.get_theme_constant("line_spacing")))
 
 func summary_scroll_lines(dir: int) -> void:
  if not summary_scrolls(): return

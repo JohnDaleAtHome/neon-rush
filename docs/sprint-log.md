@@ -9192,3 +9192,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. [Probe](sprint-probes/c1880-mode-popup-fit.gd) at 1082x500 (844x390 physical): the list opened at y 259 with a bottom of 512, past the 500px screen; it now opens at y 243 with a bottom of 496. Inspected the open list in [this capture](sprint-shots/c1880-mode-popup-1082x500.png): all seven modes, STORY through DAILY, are fully on screen.
 - Regression: Opening Card, How To Play, Card Scroll Fit, Pause Guard 4/4.
 - Notes: only the dropdown's own position moves; no item text or ordering changed.
+
+### Cycle 1881 (Dec 24) - Show the same bright focus ring on the in-play controls (62fad235)
+- What: the card buttons carry a 2px focus ring, but the controls a player reaches during a run (PAUSE, FIRE and the four movement buttons) still used the theme's hairline, which reads as nothing against the button's own border. They now draw the same ring, so a keyboard or controller player can see which in-play control is selected.
+- Verdict: improved. [Probe](sprint-probes/c1881-hud-focus-ring.gd) focuses PAUSE mid-run: the ring is 2px instead of 1px and 268 pixels change inside the button's 100x57 region. Inspected the [before](sprint-shots/c1881-hud-ring-before-1082x500.png) and [after](sprint-shots/c1881-hud-ring-after-1082x500.png) frames, and at 4x zoom: [before](sprint-shots/c1881-hud-ring-before-zoom.png) is a hairline, [after](sprint-shots/c1881-hud-ring-after-zoom.png) a clear gold ring.
+- Regression: Ink & Jade UI, Card Scroll Fit, Popup Focus, Game Feel, Pause Guard 5/5. Full run 109/109 at 22:58 (logs /tmp/full-2255).
+- Notes: visual only; the ring appears only while a control is focused, and no motion or timing changed.

@@ -9642,3 +9642,16 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   test_run_history_filters, test_run_history_navigation, test_stats_labels,
   test_card_scroll_fit, test_scroll_keys, test_stats_csv.
 - Commit: 4ab24ea7
+
+## C1936 - stop repeating the totals scope on the run-time line (Dec 25 07:49 SGT)
+- Change: the totals block opened with "Totals tracked since the game update" and
+  closed with "Run time since the game update: 8m 00s" - the same scope phrase
+  twice in four lines. The last line is now "Run time: 8m 00s"; the header still
+  names the scope, including the migrated "Includes totals from before the game
+  update" case. `test_stats_labels` locks the shorter line.
+- Verified: probe `/tmp/c1936-totals.gd` with 9 recorded attempts at 844x390 -
+  block still 4 lines (101px), last line 8 words shorter. Before/after:
+  `docs/sprint-shots/c1936-totals-before.png`, `-after.png`.
+- Tests: 4/4 - test_stats_labels, test_stats_csv, test_browser_save,
+  test_popup_focus.
+- Commit: 4ab61ba7

@@ -925,6 +925,17 @@ func pause_best_lead() -> String:
  else:
   var lead := int(score) - saved_best
   line = "\n%s %s over best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
+ # C1832: Chase is won by surviving, and the pause card named only the score
+ # record. Name the distance record too, with the gap when it is close.
+ if mode == "chase":
+  var best_m := int(stats.get(mode, {}).get("distance", 0))
+  if best_m > 0:
+   if int(distance) >= best_m:
+    line += "\nDistance record · best %sm." % format_result_number(best_m)
+   elif (best_m - int(distance)) * 10 <= best_m:
+    line += "\n%sm to beat best distance." % format_result_number(best_m - int(distance))
+   else:
+    line += "\nBest distance %sm." % format_result_number(best_m)
  return pause_tape_line() + line
 
 func pause_shield_status() -> String:

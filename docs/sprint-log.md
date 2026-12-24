@@ -9429,3 +9429,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe spawned LIMBO! then three +20s: before, the name was gone by the first routine spawn; after, it survives all three.
 - Regression: Callout Ceiling, Comfort Options, Game Feel, Near Miss, Systems 5/5.
 - Notes: two important callouts still retire by age, so nothing can wedge the list.
+
+### Regression sweep (Dec 25, 03:38 SGT)
+- Full 112-suite run green in five batches after cycle 1914: 24/24, 22/22, 22/22, 22/22, 22/22.

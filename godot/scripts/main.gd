@@ -818,7 +818,9 @@ func input_action(code: int):
 
 func _unhandled_key_input(event):
  if not popup_stack.is_empty():
-  if event.is_pressed() and not event.is_echo() and event.keycode == KEY_ESCAPE: popup_stack.back().queue_free()
+  if event.is_pressed() and not event.is_echo():
+   if event.keycode == KEY_ESCAPE: popup_stack.back().queue_free()
+   else: popup_page_key(event.keycode)
   get_viewport().set_input_as_handled()
   return
  if not event.is_pressed() or event.is_echo(): return
@@ -5914,6 +5916,26 @@ func suspend_popup_focus(node: Node, saved: Array):
   saved.append([node,node.focus_mode])
   node.focus_mode = Control.FOCUS_NONE
  for child in node.get_children(): suspend_popup_focus(child,saved)
+
+# C1897: a popup's ScrollContainer ignores the page keys the same way the card
+# summary did, so How to Play could only be read by tabbing between its two
+# buttons. Page and Home/End now read the open popup.
+func popup_page_key(k: int) -> bool:
+ if popup_stack.is_empty(): return false
+ var scroll: ScrollContainer = null
+ for c in popup_stack.back().get_children():
+  if c is ScrollContainer:
+   scroll = c
+   break
+ if scroll == null: return false
+ var step: float = maxf(24.0, scroll.size.y * 0.85)
+ match k:
+  KEY_PAGEDOWN: scroll.scroll_vertical = int(scroll.scroll_vertical + step)
+  KEY_PAGEUP: scroll.scroll_vertical = int(maxf(0.0, scroll.scroll_vertical - step))
+  KEY_HOME: scroll.scroll_vertical = 0
+  KEY_END: scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
+  _: return false
+ return true
 
 func popup_frame(title: String) -> VBoxContainer:
  var previous_focus = get_viewport().gui_get_focus_owner()

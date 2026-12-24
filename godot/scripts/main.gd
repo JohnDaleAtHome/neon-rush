@@ -697,7 +697,20 @@ func _ready():
  # border hides, so a keyboard or controller player could not see which card
  # control was focused. Draw a bright ring instead.
  for node in panel.get_children():
-  if node is Button: node.add_theme_stylebox_override("focus", card_focus_style())
+  if node is Button:
+   node.add_theme_stylebox_override("focus", card_focus_style())
+   # C1887: the buttons cover most of a short card, and a wheel turn over one
+   # of them did nothing. Pass it to the summary window instead.
+   node.gui_input.connect(func(event):
+    if event is InputEventMouseButton and event.pressed and summary_scrolls():
+     if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+      summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + 48)
+     elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
+      summary_scroll.scroll_vertical = int(maxf(0.0, summary_scroll.scroll_vertical - 48))
+     else:
+      return
+     refresh_summary_cue.call_deferred()
+     get_viewport().set_input_as_handled())
  # C1881: the same ring on the controls a player reaches during a run, so the
  # focused control reads the same in play as it does on a card.
  for holder in [controls, hud]:

@@ -80,6 +80,16 @@ func run():
  root.push_input(wheel)
  for i in range(3): await process_frame
  assert(g.summary_scroll.scroll_vertical > 0, "the wheel over the cue scrolls the summary")
+ # C1887: a wheel turn over a card button reaches the summary too.
+ g.summary_scroll.scroll_vertical = 0
+ for i in range(3): await process_frame
+ var btn_wheel := InputEventMouseButton.new()
+ btn_wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+ btn_wheel.pressed = true
+ btn_wheel.position = g.action.get_global_rect().get_center()
+ root.push_input(btn_wheel)
+ for i in range(3): await process_frame
+ assert(g.summary_scroll.scroll_vertical > 0, "the wheel over a card button scrolls the summary")
  var bar: VScrollBar = g.summary_scroll.get_v_scroll_bar()
  assert(bar.max_value - bar.page > 1.0, "the summary has somewhere to scroll: %s / %s" % [bar.max_value, bar.page])
  g.summary_scroll.scroll_vertical = 100000

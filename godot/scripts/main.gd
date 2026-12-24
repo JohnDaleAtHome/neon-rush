@@ -4078,7 +4078,9 @@ func update_hud():
   # C1855: "Best 1,234 - 312m" left the first number unlabelled next to a
   # distance - name the unit so the two records read apart at a glance.
   if best_pts > 0 and best_m > 0: best_line = "Best %s pts - %sm" % [format_result_number(best_pts), format_result_number(best_m)]
-  elif best_pts > 0: best_line = "Best %s" % format_result_number(best_pts)
+  # C1865: the score-only record was the last HUD best line without its unit
+  # ("Best 1,240" beside a run row of points); name the unit like the others.
+  elif best_pts > 0: best_line = "Best %s pts" % format_result_number(best_pts)
   elif best_m > 0: best_line = "Best %sm" % format_result_number(best_m)
   # W26 cycle 723: once the live run passes the stored best, the pinned old
   # record reads stale for the rest of the run - the HUD keeps saying

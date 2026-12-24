@@ -60,6 +60,11 @@ func run():
  g.mode = "easy"
  g.update_hud()
  assert(g.hud.text.contains("Best 1,240 pts - 380m"), "HUD shows score and distance best: %s" % g.hud.text.replace("\n", " | "))
+ # C1865: a saved score with no recorded distance keeps its unit too.
+ g.stats["easy"] = {"best": 1240, "distance": 0, "treats": 0, "seconds": 0, "runs": 3}
+ g.update_hud()
+ assert(g.hud.text.contains("Best 1,240 pts") and not g.hud.text.contains("Best 1,240 -"), "score-only best names its unit: %s" % g.hud.text.replace("\n", " | "))
+ g.stats["easy"] = {"best": 1240, "distance": 380, "treats": 0, "seconds": 0, "runs": 3}
  for count in [0, 1, 2]:
   g.collected = count
   g.update_hud()

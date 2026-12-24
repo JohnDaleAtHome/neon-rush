@@ -9186,3 +9186,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. [Probe](sprint-probes/c1879-menu-hint-fit.gd) at 1082x500 (844x390 physical): before, the column sat at y 155 and covered the fifth hint line, [before](sprint-shots/c1879-menu-hint-before-844x390.png); after, the Chase menu sits at y 177 with all five hint lines clear and the last button still inside the screen, [after](sprint-shots/c1879-menu-hint-after-844x390.png). Mission (five lines) and Story (four lines) menus stay at 155 because their hints already fit.
 - Regression: How To Play, Opening Card, Daily Ritual, Story Voice, Pause Guard, Card Scroll Fit, Game Feel, Ink & Jade UI 8/8. Full run 109/109 at 22:27 (logs /tmp/full-2224).
 - Notes: layout only; the hint text and every button label are unchanged.
+
+### Cycle 1880 (Dec 24) - Keep the mode list on screen when it opens on a short screen (7bbbbbbf)
+- What: the mode dropdown is taller than a short landscape screen, so its last entry, DAILY, hung past the bottom edge. The popup now pulls itself up inside the viewport when it opens, so every mode stays reachable.
+- Verdict: improved. [Probe](sprint-probes/c1880-mode-popup-fit.gd) at 1082x500 (844x390 physical): the list opened at y 259 with a bottom of 512, past the 500px screen; it now opens at y 243 with a bottom of 496. Inspected the open list in [this capture](sprint-shots/c1880-mode-popup-1082x500.png): all seven modes, STORY through DAILY, are fully on screen.
+- Regression: Opening Card, How To Play, Card Scroll Fit, Pause Guard 4/4.
+- Notes: only the dropdown's own position moves; no item text or ordering changed.

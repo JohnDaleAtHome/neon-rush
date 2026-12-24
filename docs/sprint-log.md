@@ -9423,3 +9423,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Tried to give scrollable popups the card's "more below" cue: a Button in the overlay that pages the list, plus a reserved strip under the scroll window. The cue itself worked (visible only while content remains, paged 0 -> 380 on press, hid at the end, scroll window grew back).
 - Reverted, not committed: the third overlay child broke test_popup_focus's footprint assertion (fixable), and reserving the strip by swapping the panel stylebox made test_how_to_play and test_settings_footer time out - a layout feedback loop between the stylebox change, scroll.resized and the refresh. Both pass again on the reverted tree.
 - Next attempt should reserve the strip structurally (build the popup body and a fixed footer row in a VBox) rather than by swapping the panel style mid-layout. Popups already carry a gold scrollbar, so this is polish, not a defect.
+
+### Cycle 1914 (Dec 25) - Keep a dodge name on screen when the points pop arrives (eea04b5d)
+- What: a dodge spawns its name and its +20 in the same frame, and a third routine pop retired the older of the two - usually the name. Callouts now carry an important flag (dodge names, SO CLOSE!, BEST DISTANCE!, the two story announcements) and a routine pop gives up its slot before an important one does. This replaces the cycle 1912 length heuristic with an explicit rule.
+- Verdict: improved. Probe spawned LIMBO! then three +20s: before, the name was gone by the first routine spawn; after, it survives all three.
+- Regression: Callout Ceiling, Comfort Options, Game Feel, Near Miss, Systems 5/5.
+- Notes: two important callouts still retire by age, so nothing can wedge the list.

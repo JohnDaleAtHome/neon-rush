@@ -9359,3 +9359,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Suite addition (Dec 25) - test_banner_clearance.gd
 - New suite guards cycle 1906: banner bottom stays above the progress line with 4px or more to spare, at 1082x500, 1200x800 and 590x844, in mission, daily and endless openings. Suite count 111; batch b1 now carries it.
+
+### Note (Dec 25) - HUD label boxes are taller than the text they draw
+- A label-rect sweep across mission, daily, easy, hard, chase and story 1-5 at 1082x500 and 1200x800 reports the banner box overlapping the progress line (34px) and the story line (27px) even after cycle 1906. That is box overlap, not drawn overlap: the banner label reserves 120px (170px on a tall screen) while its three lines draw 72px, and cycle 1906 puts the progress line 10px under the drawn text. Judge these with banner_text_height() or the rendered pixels, never the raw label rect, before treating one as a defect.
+- The same sweep surfaced no drawn-text collision in any mode or size.

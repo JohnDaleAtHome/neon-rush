@@ -58,7 +58,9 @@ const LEVEL_HINTS := [
 
 static func story_hint(level: int, buttons: bool) -> String:
 	if level == 0:
-		return "Get 6 dew drops. " + ("Bales: JUMP/Space.\nBees: LEFT/RIGHT to dodge." if buttons else "Bales: swipe up/Space.\nBees: swipe sideways or Left/Right.")
+		# C1863: the first chapter is where a new player meets the mint bubble,
+		# and the banner named only the hazards - say what the shield does.
+		return "Get 6 dew drops. " + ("Bales: JUMP/Space.\nBees: LEFT/RIGHT to dodge.\nA mint shield blocks 1 hit." if buttons else "Bales: swipe up/Space.\nBees: swipe sideways or Left/Right.\nA mint shield blocks 1 hit.")
 	if level == 1:
 		return "Craters: " + ("JUMP or Space.\nSerpents: use LEFT/RIGHT." if buttons else "swipe up or Space.\nSerpents: swipe sideways or Left/Right.")
 	if level == 2:

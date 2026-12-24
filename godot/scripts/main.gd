@@ -3607,7 +3607,7 @@ func _process(dt):
       pickup_feedback_time = 0.0
      if chain == 2 and feel_allowed():
       # W26 cycle 29: telegraph the chain payoff - one pickup left.
-      spawn_score_pop(player.position + Vector3(0, 1.0, 0), "1 MORE!", Color("ffe9a8"))
+      spawn_score_pop(player.position + Vector3(0, 1.8, 0), "1 MORE!", Color("ffe9a8"))
      if chain >= 3:
       chain = 0
       score += 25
@@ -3618,7 +3618,7 @@ func _process(dt):
       for pop in score_pops.duplicate():
        if is_instance_valid(pop.node) and pop.node.text == "1 MORE!":
         pop.node.queue_free(); score_pops.erase(pop)
-      if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+25 CHAIN", Color("ffe9a8"))
+      if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.8, 0), "+25 CHAIN", Color("ffe9a8"))
       # W26 cycle 46: gold burst punctuates the chain payoff.
       spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 10, 2.6, 3.0)
       if magnet_time <= 0:

@@ -9222,3 +9222,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. [Probe](sprint-probes/c1885-summary-focus-ring.gd) on the dense Chase results card at 1082x500: with focus on the summary its panel stylebox went from empty to a 2px ACCENT border. Inspected [focused before](sprint-shots/c1885-summary-focus-before-1082x500.png), with no indication, and [focused after](sprint-shots/c1885-summary-focus-after-1082x500.png), with a clear ring and the text unmoved.
 - Regression: Card Scroll Fit (new ring assert), Pause Guard, Ink & Jade UI 3/3.
 - Notes: the ring has zero content margins, so arriving focus does not nudge a single line; the cue and scrollbar are unchanged.
+
+### Cycle 1886 (Dec 24) - Make the scroll cue big enough to read on a phone (b5aa5850)
+- What: at 11px the "scroll for more" cue rendered under nine physical pixels on a 844x390 screen, which is hard to read on a phone. It is now 13px in a taller pill, with the reserved strip under the summary grown to match so nothing overlaps.
+- Verdict: improved. Measured on the dense Chase results card at 1082x500: the pill goes from 88x18 to 103x22 and still sits clear of the summary text. Inspected [before](sprint-shots/c1886-cue-before-1082x500.png) and [after](sprint-shots/c1886-cue-bigger-1082x500.png); the card keeps the same six summary lines and all six controls.
+- Regression: Card Scroll Fit, Pause Guard, Stats In Play, Ink & Jade UI 4/4, and the fit sweep (six of six cards with no control past the screen edge).
+- Notes: also re-checked two older findings before touching them, and left both alone: the endless "RUN COMPLETE" title on a crash is recorded art direction from cycle 274, and a results card already names the finished mode when the dropdown moves on (cycle 3513). No change made to either.

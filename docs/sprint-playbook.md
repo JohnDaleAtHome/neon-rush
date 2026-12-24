@@ -56,3 +56,17 @@ Vic's taste: report findings, don't change them.
 - Background shell jobs are killed when the bash call ends: run the full
   suite in foreground chunks (tools/run_tests.py --resume skips finished
   tests, so re-issuing a killed batch continues where it stopped).
+
+## Idea queue (append as found; newest at the bottom)
+- HUD chip best line freezes at "First run - set a record!" on the results
+  screen while the card below says "Best 168 pts - first record!" - update_hud()
+  only runs while running (main.gd:3961). Refreshing it at the end of finish_run
+  would sync them, but update_hud also writes message.text in mission/boss paths
+  (main.gd:4461-4536), so it needs a guard or a chip-only refresh. Not attempted
+  yet (C1936 skipped it for that reason).
+- A CLASSIC-mode results card still offers "NEW STORY JOURNEY" in its button
+  stack. Menu composition, not a bug - Vic's call before changing it.
+- Guard for probes: mode strings are internal ("easy"/"normal"/"hard"), not
+  "chill"/"classic"/"rush". A probe that sets g.mode = "classic" silently falls
+  through every mode branch (the gold-goal bar parks at the 101,140 fallback and
+  looks like a bug). Use mode_names values.

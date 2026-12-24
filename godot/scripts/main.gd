@@ -1084,7 +1084,9 @@ func toggle_pause():
     message.text += "\n" + mission_frost_controls()
     message.text += pause_best_lead()
    else:
-    var mochi_goal := "Last mochi opens Frost Crossing." if mission_cores == 5 else "%d mochi left to open the crossing." % (6 - mission_cores)
+    # C1869: the HUD names the count as found / total ("Mochi 4 / 6"); the pause
+    # card named only what was left, so a paused player read a different number.
+    var mochi_goal := "Mochi 5 / 6 · last one opens Frost Crossing." if mission_cores == 5 else "Mochi %d / 6 · %d left to open the crossing." % [mission_cores, 6 - mission_cores]
     message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s · Time %s\n%s" % [mochi_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
     message.text += pause_best_lead()
   elif mode == "daily":

@@ -334,6 +334,8 @@ var panel: VBoxContainer
 # column instead of pushing the last controls off the screen.
 var summary_scroll: ScrollContainer = null
 var summary_cue: Label = null
+var summary_scroll_last_text := ""
+var summary_top_pending := true
 var summary_rect := Rect2()
 var action: Button
 var controls: HBoxContainer
@@ -6770,6 +6772,10 @@ func refresh_summary_cue() -> void:
  summary_cue.position = Vector2(summary_rect.end.x - w - 6.0, summary_rect.end.y + 2.0)
 
 func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
+ # C1877: a card opens at the top of its summary. Without this the window kept
+ # the previous card's scroll offset and the new card started part way down.
+ var fresh := summary_top_pending or summary_scroll == null or not summary_scroll.visible or message.text != summary_scroll_last_text
+ summary_scroll_last_text = message.text
  if summary_scroll == null:
   summary_scroll = ScrollContainer.new()
   summary_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -6806,6 +6812,9 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  summary_scroll.position = Vector2(x, top)
  summary_scroll.size = Vector2(w, maxf(h, 24.0))
  summary_rect = Rect2(Vector2(x, top), Vector2(w, maxf(h, 24.0)))
+ if fresh:
+  summary_scroll.scroll_vertical = 0
+  summary_top_pending = false
  refresh_summary_cue()
  call_deferred("refresh_summary_cue")
 
@@ -6825,6 +6834,7 @@ func adapt_layout():
  var size = get_viewport().get_visible_rect().size
  if not is_instance_valid(panel): return
  var compact = size.y < 650
+ if not panel.visible: summary_top_pending = true
  # Leaving a short screen puts the summary back in the plain card flow.
  if not compact and summary_scrolls():
   hide_summary_scroll(summary_rect.position.x, summary_rect.position.y, summary_rect.size.x, message.size.y)

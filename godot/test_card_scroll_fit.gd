@@ -53,6 +53,13 @@ func run():
  g.summary_scroll.scroll_vertical = 9999
  for i in range(4): await process_frame
  assert(not g.summary_cue.visible, "the cue goes away at the end of the summary")
+ # C1877: the next card opens at the top of its own summary, not where the last
+ # card was left.
+ g.summary_top_pending = true
+ g.show_summary_scroll(g.summary_rect.position.x, g.summary_rect.position.y, g.summary_rect.size.x, g.summary_rect.size.y)
+ for i in range(4): await process_frame
+ assert(g.summary_scroll.scroll_vertical == 0, "a fresh card starts its summary at the top")
+ assert(g.summary_cue.visible, "the fresh card shows its scroll cue again")
  var bar: VScrollBar = g.summary_scroll.get_v_scroll_bar()
  assert(bar.max_value - bar.page > 1.0, "the summary has somewhere to scroll: %s / %s" % [bar.max_value, bar.page])
  g.summary_scroll.scroll_vertical = 100000

@@ -133,9 +133,10 @@ func run():
  g.entities.append(rescue)
  g._process(0.016)
  assert(g.collected == 1 and g.shadow_gap >= 6.0 and not "TOO CLOSE!" in g.hud.text)
- assert(g.status_label.text == "TREAT REPELLED SHADOW · GAP SAFE")
+ # C1825: the strip names the gap the treat bought, so only the phrase is fixed.
+ assert(g.status_label.text.begins_with("TREAT REPELLED SHADOW · ") and g.status_label.text.ends_with("m"))
  var help = load("res://scripts/visuals/how_to_play.gd")
- assert(g.status_label.text in help.SECTIONS[4][1].split("\n")[3])
+ assert("TREAT REPELLED SHADOW" in help.SECTIONS[4][1].split("\n")[3])
  g.mode = "story"
  g.level = 4
  g.pieces = g.PIECES.slice(0,4)

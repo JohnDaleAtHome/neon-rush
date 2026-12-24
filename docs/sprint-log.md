@@ -9091,3 +9091,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. The [probe](sprint-probes/c1864-help-streak-lost.gd) reads the READ THE TRACK section: the sentence is present and the reset, pop and pause/results sentences still read correctly. Inspected [portrait before](sprint-shots/c1864-help-streak-lost-320x568-before.png) / [after](sprint-shots/c1864-help-streak-lost-320x568-after.png) and [landscape before](sprint-shots/c1864-help-streak-lost-844x390-before.png) / [after](sprint-shots/c1864-help-streak-lost-844x390-after.png); the DODGE paragraph reflows inside the popup at both sizes.
 - Regression: How To Play 1/1, with its DODGE assert updated.
 - Also tried this cycle: a fix for dense pause cards running off a 390px landscape screen. Reverted - the geometry cannot fit a 12-line summary plus six 44px buttons in 500 units, so the fix needs a decision (scroll the card or drop a button in landscape). Logged as a finding for the next report.
+
+### Full regression 108/108 (Dec 24 20:52 SGT)
+- `python3 godot/tools/run_tests.py --godot <bin> --timeout 90 --logs /tmp/full-2050` over all 108 root suites, on main at `79f76f81` (post-C1864): 108/108 passed, 0 failed.

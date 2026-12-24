@@ -9296,3 +9296,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe on How to Play over a 6971px range: before, PageDown, End and Home all left the scroll at 0; after, PageDown 0 to 377 to 754, End to 6971 and Home back to 0. Escape still closes the popup.
 - Regression: How to Play, Popup Focus, Settings Footer, Control Options, Systems 5/5.
 - Notes: keyboard only. The wheel, touch drag and focus-following behaviour inside popups are unchanged, and the keys do nothing when no popup is open.
+
+### Cycle 1898 (Dec 25) - Tell players in Help how to read a long card (5105c5b3)
+- What: the Keyboard section of How to Play listed every key except the ones that read a long results card or popup. It now has its own line: PageUp and PageDown page the text, Home and End jump to the top or bottom, which is what those keys do since cycles 1892 and 1897.
+- Verdict: improved. Inspected the Keyboard section at a short landscape screen before and after: [before](sprint-shots/c1898-help-before-844x390.png) / [after](sprint-shots/c1898-help-after-844x390.png). The new line sits on its own row under Pause / resume, wraps to three lines and clips nothing.
+- Regression: How to Play, Popup Focus, Control Options, Settings Footer 4/4.
+- Notes: copy only. The first attempt ran the sentence onto the Pause / resume line, which read as one long control; the inspected shot showed it and it was split onto its own line before committing.

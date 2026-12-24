@@ -39,6 +39,7 @@ func run():
  for i in range(guardian_steps.size()):
   assert(guardian_steps[i].begins_with(["SHIELD:", "STORY:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:", "STORY ENDING:", "MISSION:"][i]))
  assert(guardian_steps[0] == "SHIELD: in Story and Mission, LINE UP names the Guardian’s lane. LINED UP means you are in the right lane; wait for FIRE NOW, then press F or tap FIRE. After two hits in one opening, WAIT FOR OPENING means hold fire until the shield opens again.")
+ assert(guardian_steps[6] == "MISSION: Let Starlight finish to see your results. If you choose END STARLIGHT & EXIT? or END STARLIGHT & RESTART?, your clear and earned bonus points still count.")
  assert(guardian_steps[1] == "STORY: the Eclipse Key breaks one Guardian light before the fight.")
  assert(guardian_steps[2] == "AIMED BOLT: in Story, BOLT AIM marks the lane to avoid. BOLT IN means the bolt is already moving down that lane. If you see STAY CLEAR, stay out of that lane until the bolt passes. If you stay in its path, jump as the bolt reaches you.")
  assert("THE SKY CLEARS starts the bonus round." in guardian_steps[4])
@@ -81,7 +82,6 @@ func run():
  assert("Before today’s clear, RETRY DAILY repeats the route. If an uncleared run ends after the route changes, START TODAY'S DAILY opens the new route." in help.SECTIONS[4][1].split("\n")[-1])
  assert("While paused, tap TURN SOUND ON or TURN SOUND OFF to change audio." in help.SECTIONS[1][1])
  assert("Tap RESTART RUN or DISCARD RUN & GO TO MENU to open a confirmation. Confirm with DISCARD & RESTART? or DISCARD & EXIT TO MENU? Tap KEEP RUN to resume instead." in help.SECTIONS[1][1])
- assert("your clear and the bonus points you earned still count" in guardian_steps[6])
  assert(guardian_steps[5] == "STORY ENDING: Stay until Starlight ends to see the Reunion. Leaving or restarting skips the Reunion in this attempt. If you opened a restart or exit prompt, choose KEEP RUN.")
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]

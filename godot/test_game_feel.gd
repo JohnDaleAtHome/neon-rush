@@ -304,11 +304,17 @@ func run():
  var tick_f: float = clampf(g.beat_countup_t, 0.0, 1.0)
  var tick_e: float = 1.0 - (1.0 - tick_f) * (1.0 - tick_f)
  var expected_time: String = g.format_hud_elapsed(int(round(47 * tick_e)))
- assert(g.message.text.split("\n")[3].ends_with("/ " + expected_time), "the run time ticks with the count-up")
+ # C1834: the card now opens with the cause, so find the totals row by its
+ # content instead of a fixed line index.
  var mid_lines: PackedStringArray = g.message.text.split("\n")
- var shown_pts: int = int(mid_lines[3].split(" ")[0].replace(",", ""))
+ var pts_idx := -1
+ for i in range(mid_lines.size()):
+  if "points /" in mid_lines[i] or " point /" in mid_lines[i]: pts_idx = i
+ assert(pts_idx >= 0, "the results card names the run totals")
+ assert(mid_lines[pts_idx].ends_with("/ " + expected_time), "the run time ticks with the count-up")
+ var shown_pts: int = int(mid_lines[pts_idx].split(" ")[0].replace(",", ""))
  var parts_sum := 0
- for ln in [mid_lines[5], mid_lines[6]]:
+ for ln in [mid_lines[pts_idx + 2], mid_lines[pts_idx + 3]]:
   for tok in ln.replace("\u00a0", " ").replace(",", "").split(" "):
    if tok.is_valid_int(): parts_sum += int(tok)
  assert(parts_sum==shown_pts,"the count-up breakdown adds up mid-count")

@@ -1738,7 +1738,10 @@ func hurt(side := 0.0):
   if last_hit_kind == "beam" and not options.buttons: advice = "Overhead arch: swipe down to slide."
   if last_hit_kind == "low" and not options.buttons: advice = "Low: swipe up or press Space as it nears."
   if last_hit_kind == "tall" and not options.buttons: advice = "Tall: side swipe or Left/Right. No jump."
-  finish_run(advice)
+  # C1834: every other mode named what ended the run; these four jumped
+  # straight to the remedy, so the card never said what hit you.
+  var cause: String = {"beam": "An arch", "low": "A low block", "tall": "A tall block", "bridge": "The gap", "ring": "An eclipse ring"}.get(last_hit_kind, "A hit")
+  finish_run(cause + " ended the run.\n" + advice)
   sound("hurt", 0.82) # Match the deeper run-ending impact in other modes.
   return
  hearts -= 1

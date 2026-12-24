@@ -9169,7 +9169,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Regression: Card Scroll Fit, Ink & Jade UI, Pause Guard, Stats In Play 4/4.
 - Notes: the cue is the only control that takes the press; the wheel and drag still work over the summary itself.
 
-### Cycle 1877 (Dec 24) - Open each card at the top of its own summary
+### Cycle 1877 (Dec 24) - Open each card at the top of its own summary (7ace9e88)
 - What: on a short screen the summary window kept the previous card's scroll offset, so the next result or pause card opened part way down with its title and score line already hidden and no cue showing. A fresh card now starts at scroll 0 and shows the cue again. The reset happens only when a card opens (the card was closed, or its text changed), so it never fights a player who is scrolling.
 - Verdict: improved. [Probe](sprint-probes/c1877-fresh-card-top.gd) on the dense Chase results card at 1082x500: before the fix the second card opened at scroll 55 of 77 with the cue hidden; after it opens at 0 with the cue visible. A player who scrolls a card and stays on it keeps their position.
 - Regression: full run 109/109 (logs /tmp/full-2224), including new Card Scroll Fit asserts for the fresh-card reset and cue.

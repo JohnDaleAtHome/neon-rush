@@ -8901,3 +8901,5 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the near-miss notice stayed up 0.9s whether it read "+15 NEAR MISS" or "+15 NEAR MISS x2", so the multiplier - the part that actually needs reading - got the same time as the bare callout. From x2 the notice now holds 1.2s; the first dodge is unchanged.
 - Verdict: improved. The [probe](sprint-probes/c1828-streak-callout-time.gd) takes two close dodges inside the window: the notice timer read 0.9s for the first dodge and 0.9s for the x2 callout, and now reads 0.9s then 1.2s. A timer change, so the stills are identical; the evidence is the state read.
 - Regression: Near Miss, Stats In Play, Game Feel, Systems and Pause Guard 5/5. Display timing only, no gameplay or balance change.
+
+- Full regression 108/108 at 15:18 SGT (fresh logs, 108 root suites including the new test_shadow_readouts.gd, one exit-0 PASS verdict per log). The suite count in older entries (107) predates this test.

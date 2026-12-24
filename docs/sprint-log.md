@@ -9453,3 +9453,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Regression sweep (Dec 25, 04:00 SGT)
 - Full 112-suite run green in nine batches after cycle 1918: 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 15/15, 1/1.
+
+### Cycle 1919 (Dec 25) - Name the run clock in the endless and chase HUD chip
+- What: the chip's third cell was a bare duration ("20 m  0 treats  1s") - the last HUD number without a label, while Story and Mission both print "Time 16s". It now reads "Time 2s". C1918's banner cap floor also drops from 354 to 240 so a wider chip can never push the banner into it.
+- Verdict: improved. Probe /tmp/c1919-chip.gd at 844x390: chip text "20 m  0 treats  1s" -> "33 m  0 treats  Time 2s", chip still 196px wide, banner still 406px at 844x390 and 441px at 667x375. Before/after: docs/sprint-shots/c1919-hud-time-label-before-after-844x390.png.
+- Regression: HUD Telemetry, Stats Labels, Endless Discard, Game Feel, Stats In Play, Banner Clearance, Shadow Readouts, Systems all pass.
+- Notes: test_hud_telemetry's hour-rollover check still passes ("4h 11m 40s" stays a substring); no other test asserts the bare timer cell.

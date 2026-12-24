@@ -9542,4 +9542,17 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Tests: 7/7 - test_browser_save, test_stats_csv, test_stats_labels,
   test_run_history_filters, test_run_history_navigation, test_popup_focus,
   test_settings_footer.
-- Commit: 1a092df5
+- Commit: 1a092df5 (subject reads "C1930 widen..." - the `[improve]` prefix
+  was left off this one; the count audit below now recognises either form).
+
+## Count audit moved into the repo (Dec 25 06:38 SGT)
+- `docs/tools/sprint-count-audit.py` is the script behind every verified count
+  quoted in this log: it reads the live remote main (`git ls-remote`), asserts it
+  equals HEAD, then tallies `[improve]` cycle commits per SGT date with the
+  exclusion list. Previously it only lived in a scratch path, so the weekly proof
+  could not be re-run by anyone else.
+- One cycle commit (C1930, 1a092df5) shipped without the `[improve]` prefix, so
+  the audit undercounted Dec 25 by one. The script now also accepts a subject that
+  opens with its cycle id (`C1916 ...`); re-running it leaves every earlier day
+  unchanged (Dec 11-24: 123/134/137/136/138/135/134/125/148) and gives Dec 25
+  raw 41 validated 41, matching `docs/improve-counts.md`.

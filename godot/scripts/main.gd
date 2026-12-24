@@ -6471,8 +6471,20 @@ func open_stats():
  var records = Label.new()
  records.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  records.text = "Independent records, not one attempt.\nStory counts level attempts, not full journeys.\n\n"
+ # C1933: on a fresh browser every mode printed its own "No records yet", seven
+ # near-identical lines (447px of panel) saying nothing. One line says it once;
+ # the per-mode breakdown comes back the moment any mode has a record.
+ var record_blocks: PackedStringArray = []
+ var any_record_detail := false
  for key in mode_names:
-  records.text += mode_records_text(key, stats.get(key,{})) + "\n\n"
+  var block := mode_records_text(key, stats.get(key,{}))
+  record_blocks.append(block)
+  if block != "%s: No records yet" % display_mode(key): any_record_detail = true
+ if any_record_detail:
+  for block in record_blocks:
+   records.text += block + "\n\n"
+ else:
+  records.text += "No records yet in any mode. Finish a run to set your first.\n\n"
  records.add_theme_font_size_override("font_size",15)
  list.add_child(records)
  var export_note = Label.new()

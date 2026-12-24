@@ -4301,7 +4301,9 @@ func update_hud():
   if shadow_close:
    var needed := ceili((6.0 - shadow_gap) / 1.4)
    close_note += " %d treat%s" % [needed, "" if needed == 1 else "s"]
-  elif running and shadow_gap < 14.0:
+  elif running and shadow_gap >= 6.11 and shadow_gap < 14.0:
+   # 6.11m is the first gap whose countdown rounds to 0.1s; closer than that
+   # the row would read "closes in 0.0s" right before the band starts.
    # C1923: the pause card names the seconds until the gap turns dangerous
    # (C1853); the live HUD, where the player actually is, only said "back".
    # Same wording, so the two read as one voice.

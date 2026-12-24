@@ -6340,7 +6340,9 @@ func illustrated_menu_text() -> String:
   return "Mochi and the Moon Bridge\n\nTreats repel Shadow. It gains over time.\nLost hearts draw it in.\nShield blocks a hit, not Shadow.\nGold goal: 250m and 10 treats."
  if mode in ["easy", "normal", "hard"]:
   var pace: String = {"easy": "gentle", "normal": "standard", "hard": "fast"}[mode]
-  return "Mochi and the Moon Bridge\n\nGold: 250m + 10 treats in one run.\n%s pace. One unshielded hit ends it.\nGrab a mint bubble to block one hit." % pace.capitalize()
+  # C1831: close dodges are the mode's second scoring route and the picker
+  # never named them (Help did).
+  return "Mochi and the Moon Bridge\n\nGold: 250m + 10 treats in one run.\n%s pace. One unshielded hit ends it.\nGrab a mint bubble to block one hit.\nClose dodges earn +15." % pace.capitalize()
  return illustrated_menu_default
 
 func start_action_label() -> String:

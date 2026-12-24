@@ -9341,3 +9341,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe measured a +20 pop centred exactly on the head (0.0px clearance) at 1.0 and 28.4px above it at 1.8. Inspected the pair: [pop on the runner](sprint-shots/c1904-jump-low-844x390.png) / [pop clear of the runner](sprint-shots/c1904-jump-high-844x390.png).
 - Regression: Game Feel, Near Miss, Systems, Shadow Creep, Cue Pass, Jump Buffer, Control Options 7/7.
 - Notes: the two story announcements move from 1.6 to 2.2, the jump and slide pops from 1.0 to 1.8, SO CLOSE from 1.4 to 2.0. Pops that anchor to an item rather than the player are unchanged.
+
+### Cycle 1905 (Dec 25) - Lift the chain callouts off the runner too (c449eb1b)
+- What: 1 MORE and +25 CHAIN still spawned at 1.0 units, at the runner's head, so the chain text covered the character at the exact moment of the payoff. Both now spawn at 1.8, matching the other player-anchored callouts.
+- Verdict: improved. Probe measured the +25 CHAIN pop centred on the head (0.0px clearance) at 1.0 and 28.4px above it at 1.8. Inspected the pair: [chain pop on the runner](sprint-shots/c1905-chain-low-1082x500.png) / [chain pop clear of the runner](sprint-shots/c1905-chain-high-1082x500.png).
+- Regression: Game Feel, Systems, Near Miss, Stats In Play, Shadow Creep, Control Options 6/6.
+- Notes: item-anchored pops (+10, +50, SKY TREAT) stay where they are, since they mark the item rather than the player.

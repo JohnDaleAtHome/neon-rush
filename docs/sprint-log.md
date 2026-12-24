@@ -9572,3 +9572,19 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   test_stats_csv, test_popup_focus, test_run_history_navigation,
   test_run_history_sort.
 - Commit: cd25d47c
+
+## C1932 - name the recent-runs cut in the stats heading (Dec 25 06:59 SGT)
+- Change: the compact RECENT RUNS list stops at five rows and said nothing about
+  the rest, so a player with twelve saved runs could read those five as the whole
+  history. With more than five the heading now reads "RECENT RUNS - 5 of 12", the
+  way the full history popup says "Showing 5 of 12"; at five or fewer it stays a
+  plain "RECENT RUNS". Rows are built into a list first, so a malformed entry
+  cannot make the heading overstate the rows it printed.
+- Verified: probe `/tmp/c1932-recent.gd` with twelve seeded runs at 844x390 -
+  heading "RECENT RUNS" -> "RECENT RUNS - 5 of 12" (101 -> 161px), widest row
+  unchanged at 404px of 512, five rows still shown. Before/after:
+  `docs/sprint-shots/c1932-recent-before.png`, `-after.png`.
+- Tests: 7/7 - test_stats_labels, test_run_history_filters, test_browser_save,
+  test_stats_csv, test_popup_focus, test_run_history_sort,
+  test_run_history_navigation.
+- Commit: (see [improve] commit above this entry)

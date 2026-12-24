@@ -2348,7 +2348,10 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color):
   if sy0 > ceiling + 2.0:
    var px_per_unit := maxf(1.0, sy0 - camera.unproject_position(pos + Vector3(0, 1.0, 0)).y)
    cap_y = pos.y + (sy0 - ceiling - 2.0) / px_per_unit
- score_pops.append({"node": label, "age": 0.0, "life": 0.7, "cap_y": cap_y})
+ # C1910: a long announcement needs longer on screen than a two-letter pop.
+ # Reading time scales with the words, from 0.7s up to 1.15s.
+ var life := clampf(0.7 + 0.035 * float(text.length() - 10), 0.7, 1.15)
+ score_pops.append({"node": label, "age": 0.0, "life": life, "cap_y": cap_y})
 
 func spawn_collect_spark(world_pos: Vector3):
  if not feel_allowed(): return

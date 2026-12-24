@@ -6821,6 +6821,23 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   overlay_root.add_child(summary_scroll)
   overlay_root.move_child(summary_scroll, panel.get_index())
   style_summary_scrollbar()
+  # C1885: show where focus is when a controller or keyboard player lands on
+  # the scrolling summary itself, which otherwise draws nothing.
+  var plain_scroll := StyleBoxEmpty.new()
+  var scroll_ring := StyleBoxFlat.new()
+  scroll_ring.bg_color = Color(0, 0, 0, 0)
+  scroll_ring.border_color = NeonHudTheme.ACCENT
+  scroll_ring.set_border_width_all(2)
+  scroll_ring.set_corner_radius_all(4)
+  scroll_ring.draw_center = false
+  # No content margins: the ring must not nudge the text when focus arrives.
+  scroll_ring.content_margin_left = 0.0
+  scroll_ring.content_margin_right = 0.0
+  scroll_ring.content_margin_top = 0.0
+  scroll_ring.content_margin_bottom = 0.0
+  summary_scroll.add_theme_stylebox_override("panel", plain_scroll)
+  summary_scroll.focus_entered.connect(func(): summary_scroll.add_theme_stylebox_override("panel", scroll_ring))
+  summary_scroll.focus_exited.connect(func(): summary_scroll.add_theme_stylebox_override("panel", plain_scroll))
   summary_scroll.get_v_scroll_bar().value_changed.connect(func(_v): refresh_summary_cue())
  if summary_cue == null or not is_instance_valid(summary_cue):
   # C1882: a button, so a controller player can also reach it and press it.

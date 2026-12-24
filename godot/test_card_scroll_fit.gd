@@ -56,6 +56,11 @@ func run():
  assert(g.summary_scroll.scroll_vertical > 0, "pressing the cue pages the summary")
  g.summary_scroll.scroll_vertical = 0
  for i in range(3): await process_frame
+ # C1885: landing on the scrolling summary shows where focus is.
+ g.summary_scroll.grab_focus()
+ for i in range(3): await process_frame
+ var ring = g.summary_scroll.get_theme_stylebox("panel")
+ assert(ring is StyleBoxFlat and ring.border_width_left >= 2, "the focused summary draws a ring")
  assert(g.summary_cue.get_global_rect().position.y >= g.summary_rect.end.y, "the cue sits clear of the summary text")
  g.summary_scroll.scroll_vertical = 9999
  for i in range(4): await process_frame

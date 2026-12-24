@@ -6785,6 +6785,26 @@ func refresh_summary_cue() -> void:
  # Sits in the reserved strip just under the scroll window, clear of the text.
  summary_cue.position = Vector2(summary_rect.end.x - w - 6.0, summary_rect.end.y + 2.0)
 
+func style_summary_scrollbar() -> void:
+ # C1883: the default scrollbar is a pale grey bar that fights the ink and gold
+ # card. Give it the card's own colours.
+ var bar := summary_scroll.get_v_scroll_bar()
+ if bar == null: return
+ var track := StyleBoxFlat.new()
+ track.bg_color = Color(0.04, 0.06, 0.05, 0.55)
+ track.set_corner_radius_all(3)
+ var grab := StyleBoxFlat.new()
+ grab.bg_color = Color(NeonHudTheme.ACCENT, 0.72)
+ grab.set_corner_radius_all(3)
+ var grab_hot := StyleBoxFlat.new()
+ grab_hot.bg_color = NeonHudTheme.ACCENT
+ grab_hot.set_corner_radius_all(3)
+ bar.add_theme_stylebox_override("scroll", track)
+ bar.add_theme_stylebox_override("grabber", grab)
+ bar.add_theme_stylebox_override("grabber_highlight", grab_hot)
+ bar.add_theme_stylebox_override("grabber_pressed", grab_hot)
+ bar.custom_minimum_size.x = 8.0
+
 func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  # C1877: a card opens at the top of its summary. Without this the window kept
  # the previous card's scroll offset and the new card started part way down.
@@ -6800,6 +6820,7 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   summary_scroll.focus_mode = Control.FOCUS_ALL
   overlay_root.add_child(summary_scroll)
   overlay_root.move_child(summary_scroll, panel.get_index())
+  style_summary_scrollbar()
   summary_scroll.get_v_scroll_bar().value_changed.connect(func(_v): refresh_summary_cue())
  if summary_cue == null or not is_instance_valid(summary_cue):
   # C1882: a button, so a controller player can also reach it and press it.

@@ -2655,7 +2655,10 @@ func _process(dt):
   # so the big milestones read in the audio channel like every other payoff.
   big_distance_mark = big
   if feel_allowed():
-   spawn_score_pop(player.position + Vector3(0, 1.4, 0), "%dm!" % [dist_mark * 100] if big else "%dm" % [dist_mark * 100], Color("ffe9a8") if big else Color("d8ccff"))
+   # C1900: at 1.4 the pop landed on the runner's head and hid the character
+   # at the moment the player is dodging. 2.2 clears the head and stays well
+   # under the HUD bars.
+   spawn_score_pop(player.position + Vector3(0, 2.2, 0), "%dm!" % [dist_mark * 100] if big else "%dm" % [dist_mark * 100], Color("ffe9a8") if big else Color("d8ccff"))
   # W26 cycle 604: text parity for the big marks (c174/c175) - a feel-gated
   # pop and a chime leave reduced-motion players no word on the milestone.
   if big:

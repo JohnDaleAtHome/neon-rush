@@ -687,6 +687,11 @@ func _ready():
  get_viewport().size_changed.connect(refresh_hazard_cues)
  adapt_layout()
  NeonHudTheme.apply(root, {"primary": action, "pad": controls, "pause": pause_button, "hud": hud, "title": message, "status": status_label, "progress": progress_label, "dimmer": dimmer})
+ # C1874: the theme's focus ring is a hairline that the primary button's own
+ # border hides, so a keyboard or controller player could not see which card
+ # control was focused. Draw a bright ring instead.
+ for node in panel.get_children():
+  if node is Button: node.add_theme_stylebox_override("focus", card_focus_style())
  var had_engine_options = FileAccess.file_exists("user://options.json") or browser_options_exist()
  load_stats()
  refresh_mode_bests()
@@ -1193,6 +1198,9 @@ func toggle_pause():
  for moon in moons: moon.visible = options.stars and running and not paused
  pause_button.text = "RESUME" if paused else "PAUSE"
  adapt_layout()
+ # C1874: a card opens with its primary action focused, so a keyboard or
+ # controller player can move through the buttons without a mouse first.
+ if paused: action.grab_focus()
  if paused: show_storage_notice.call_deferred()
 
 func reset_discard_prompt():
@@ -1432,6 +1440,9 @@ func show_beat(title: String, words: String, label: String, illustrated_menu: bo
  else:
   panel.modulate.a = 1.0
  play_animation("Idle")
+ # C1874: focus the primary action so the card is usable from a keyboard or
+ # controller without clicking first.
+ action.grab_focus()
  show_storage_notice.call_deferred()
 
 func on_action():
@@ -6714,6 +6725,15 @@ func build_stars():
  m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
  sky_stars.material_override = m
  add_child(sky_stars)
+
+func card_focus_style() -> StyleBoxFlat:
+ var ring := StyleBoxFlat.new()
+ ring.bg_color = Color(0, 0, 0, 0)
+ ring.border_color = NeonHudTheme.ACCENT
+ ring.set_border_width_all(2)
+ ring.set_corner_radius_all(4)
+ ring.draw_center = false
+ return ring
 
 func summary_scrolls() -> bool:
  return summary_scroll != null and is_instance_valid(message) and message.get_parent() == summary_scroll

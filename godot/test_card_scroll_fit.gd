@@ -43,6 +43,10 @@ func run():
  for i in range(3): await process_frame
  assert(buttons_inside(g), "every result action stays on a short screen")
  assert(g.summary_scrolls() and g.summary_scroll.visible, "the dense result summary scrolls")
+ # C1874: a card opens with its primary action focused and a visible ring, so
+ # a keyboard or controller player can move through the buttons.
+ assert(g.action.has_focus(), "the result card focuses its primary action")
+ assert(g.action.get_theme_stylebox("focus").border_width_left >= 2, "the focused control draws a visible ring")
  var bar: VScrollBar = g.summary_scroll.get_v_scroll_bar()
  assert(bar.max_value - bar.page > 1.0, "the summary has somewhere to scroll: %s / %s" % [bar.max_value, bar.page])
  g.summary_scroll.scroll_vertical = 100000

@@ -880,6 +880,14 @@ func pause_near_miss_line() -> String:
  if near_miss_streak < 2 or elapsed - near_miss_last >= 4.0: return ""
  return "\nNear-miss streak x%d · %.1fs left." % [near_miss_streak, 4.0 - (elapsed - near_miss_last)]
 
+func pause_shadow_escape_line() -> String:
+ # C1822: pausing inside TOO CLOSE told the player to grab treats but not how
+ # many it takes; each treat buys 1.4m and the danger band ends at 6m.
+ if not (mode == "chase" or (mode == "story" and level == 4)): return ""
+ if shadow_gap >= 6.0: return ""
+ var needed := ceili((6.0 - shadow_gap) / 1.4)
+ return "\n%d more treat%s to clear TOO CLOSE." % [needed, "" if needed == 1 else "s"]
+
 func pause_closest_shadow_line() -> String:
  # C1820: treats push the Shadow back, so the current gap can look comfortable
  # after a close call. Name the run's closest gap beside it.
@@ -1087,6 +1095,7 @@ func toggle_pause():
    var danger := "Last heart  /  %s" % pause_shadow_text() if hearts == 1 else "%s  /  Hearts %d" % [pause_shadow_text(), hearts]
    message.text = "PAUSED - your run is frozen.\n%s\n%s\nTime %s · %s" % [danger, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
    message.text += pause_closest_shadow_line()
+   message.text += pause_shadow_escape_line()
    var power_ups := PackedStringArray()
    if shield: power_ups.append(pause_shield_status())
    if magnet_time > 0.0: power_ups.append(pause_magnet_status())

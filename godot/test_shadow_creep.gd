@@ -62,7 +62,8 @@ func run():
  g.shadow_gap=5.7;g.elapsed=69.9;g.toggle_pause()
  # C1820: the pause card names the run's closest Shadow gap when it differs
  # from the current one, between the gold line and the power-up line.
- assert(g.message.text.ends_with("Time 1m 09s · Gold goal met!\nClosest Shadow %.1fm.\nMagnet 1.5s\nGrab treats to push Shadow back." % g.closest_shadow_gap))
+ # C1822: inside the TOO CLOSE band the card also names how many treats clear it.
+ assert(g.message.text.ends_with("Time 1m 09s · Gold goal met!\nClosest Shadow %.1fm.\n1 more treat to clear TOO CLOSE.\nMagnet 1.5s\nGrab treats to push Shadow back." % g.closest_shadow_gap))
  assert("Shadow 5.7m (too close!)" in g.message.text)
  g._process(1.0)
  assert(g.magnet_time==1.5 and g.elapsed==69.9 and is_equal_approx(g.shadow_gap,5.7))

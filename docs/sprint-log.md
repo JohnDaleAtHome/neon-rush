@@ -9527,3 +9527,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe /tmp/c1929-credits.gd at 844x390: the column goes 342 -> 532px, the licence URL sits on one line, and the document 3,243 -> 2,593px (-20%), so the CC0 art note is on the first screen. Before/after: docs/sprint-shots/c1929-credits-wide-844x390-before.png, -after.png.
 - Regression: Art Credits, Popup Focus, Settings Footer, How To Play all pass.
 - Notes: portrait keeps the 370px column, same as C1928.
+
+### Regression sweep (Dec 25, 06:30 SGT)
+- Full 112-suite run green in nine batches after cycles 1926-1929: 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 16/16.

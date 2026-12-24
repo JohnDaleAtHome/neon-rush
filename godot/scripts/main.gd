@@ -878,6 +878,14 @@ func pause_near_miss_line() -> String:
  if near_miss_streak < 2 or elapsed - near_miss_last >= 4.0: return ""
  return "\nNear-miss streak x%d · %.1fs left." % [near_miss_streak, 4.0 - (elapsed - near_miss_last)]
 
+func pause_best_streak_line() -> String:
+ # C1804 names a live streak inside its four-second window; once that closes
+ # the run's best close dodging had no pause readout (the results card only
+ # arrives at the end). Show the run's best when it beats what is on screen.
+ if best_near_miss_streak < 2: return ""
+ if near_miss_streak >= 2 and elapsed - near_miss_last < 4.0 and near_miss_streak >= best_near_miss_streak: return ""
+ return "\nBest near-miss streak x%d." % best_near_miss_streak
+
 func pause_tape_line() -> String:
  # The gold tape marks the saved best distance; name where it sits.
  if mode not in ["easy", "normal", "hard", "daily"]: return ""
@@ -1074,6 +1082,7 @@ func toggle_pause():
    if not power_ups.is_empty(): message.text += "\n" + " · ".join(power_ups)
    message.text += pause_shadow_advice()
    message.text += pause_near_miss_line()
+   message.text += pause_best_streak_line()
    message.text += pause_best_lead()
   else:
    var power_ups := pause_shield_status()
@@ -1082,6 +1091,7 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\nTime %s · %s" % [display_mode(mode), power_ups, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
    if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: message.text += "\nNext treat: +25 bonus pts."
    message.text += pause_near_miss_line()
+   message.text += pause_best_streak_line()
    message.text += pause_best_lead()
  else:
   progress_label.show()

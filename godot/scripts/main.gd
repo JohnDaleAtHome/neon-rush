@@ -6104,7 +6104,7 @@ func popup_frame(title: String, wide: bool = false) -> VBoxContainer:
   # C1926: a text-heavy popup (How To Play) kept the 370px column on a wide
   # landscape screen, so its reference sections wrapped to 15-25 lines and the
   # document ran 7,490px tall. Wide popups may use up to 560px.
-  var width = minf(560 if wide else 370,viewport_size.x-(40 if wide else 20))
+  var width = minf(560 if wide else 370,viewport_size.x-20)
   bg.position = Vector2((viewport_size.x-width)/2,20 if viewport_size.y < 650 else 70)
   scroll.custom_minimum_size = Vector2(width-32,minf(650,viewport_size.y-(80 if viewport_size.y < 650 else 130)))
   bg.size = Vector2(width,minf(690,viewport_size.y-(40 if viewport_size.y < 650 else 90)))
@@ -6130,7 +6130,10 @@ func popup_frame(title: String, wide: bool = false) -> VBoxContainer:
  return list
 
 func open_settings():
- var list = popup_frame("SETTINGS - THIS BROWSER")
+ # C1928: the settings rows carry a label and a description line; in the 370px
+ # column those descriptions wrap to two or three lines and the list ran
+ # 2,540px tall. Use the wide frame the help popup uses (C1926).
+ var list = popup_frame("SETTINGS - THIS BROWSER", true)
  var return_label := "BACK TO PAUSE MENU" if running and paused else "CLOSE SETTINGS"
  list.get_child(1).text = return_label
  storage_warning_label(list)

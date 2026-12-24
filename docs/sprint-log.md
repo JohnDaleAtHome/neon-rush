@@ -9094,3 +9094,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Full regression 108/108 (Dec 24 20:52 SGT)
 - `python3 godot/tools/run_tests.py --godot <bin> --timeout 90 --logs /tmp/full-2050` over all 108 root suites, on main at `79f76f81` (post-C1864): 108/108 passed, 0 failed.
+
+### Cycle 1865 (Dec 24) - HUD names pts on a score-only best (c5c1ec15)
+- What: C1855 gave the HUD best line its unit when both records exist, and C1862 did the same on the results card, but a profile saved with a score and no recorded distance still read a bare "Best 1,240" next to a run row of points. It now reads "Best 1,240 pts".
+- Verdict: improved. The [probe](sprint-probes/c1865-hud-best-pts.gd) reads the live HUD for three saved profiles: score-only (before "Best 1,240", after "Best 1,240 pts"), both records ("Best 1,240 pts - 380m", unchanged), distance-only ("Best 380m", unchanged). Inspected [portrait before](sprint-shots/c1865-hud-best-pts-320x568-before.png) / [after](sprint-shots/c1865-hud-best-pts-320x568-after.png) and [landscape before](sprint-shots/c1865-hud-best-pts-844x390-before.png) / [after](sprint-shots/c1865-hud-best-pts-844x390-after.png); the longer line still fits the HUD chip on one row at both sizes.
+- Regression: Stats In Play, Game Feel and HUD Telemetry 3/3, with a new score-only assert in Stats In Play.

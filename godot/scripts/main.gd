@@ -6843,7 +6843,10 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   # C1882: a button, so a controller player can also reach it and press it.
   summary_cue = Button.new()
   summary_cue.text = "scroll for more"
-  summary_cue.add_theme_font_size_override("font_size", 11)
+  # C1886: at 11px the cue rendered under 9 physical pixels on a 844x390
+  # screen, which is too small to read comfortably on a phone.
+  summary_cue.add_theme_font_size_override("font_size", 13)
+  summary_cue.custom_minimum_size.y = 22.0
   summary_cue.add_theme_color_override("font_color", Color(NeonHudTheme.ACCENT, 0.92))
   summary_cue.add_theme_stylebox_override("normal", summary_cue_style())
   summary_cue.add_theme_stylebox_override("hover", summary_cue_style())
@@ -6968,7 +6971,7 @@ func adapt_layout():
     # C1884: land the window's edge between lines, so the cut text is a whole
     # line rather than glyphs sliced through the middle.
     var pitch: float = line_h + message.get_theme_constant("line_spacing")
-    var window_h: float = maxf(room - 22.0, 24.0)
+    var window_h: float = maxf(room - 26.0, 24.0)
     if pitch > 1.0:
      var whole: float = floorf(window_h / pitch) * pitch
      if whole >= pitch: window_h = whole

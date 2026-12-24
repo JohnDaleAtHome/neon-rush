@@ -3111,7 +3111,9 @@ func _process(dt):
    var choice = ["TAKE MOON DEW VIAL", "LIFT SILVER LANTERN", "HELP THE FIREFLY", "SPEAK KINDLY TO THE TURTLE", "OFFER A MOCHI"][level]
    var words = ["The vial is full. Moon Dew lights the launch pad. Bell's ringing louder. That way, toward the Moon.", "Chang'e's lantern lies in the dunes. Her footprints. I'm on the right path.", "A firefly is caught in crystal vines. Free it before asking Wu Gang for the blossom.", "A sleepy moon-turtle guards the pearl. Wake a friend with a kind word.", "The shadow corners Mochi. You don't have to be dark alone. Have a mochi."][level]
    if music_player.playing: saved_music_position = music_player.get_playback_position()
-   show_beat(LEVEL_NAMES[level], words, choice)
+   # C1837: the clear card's title was just the place name - say the level is
+   # cleared, the way Daily, Mission and the endless modes title their beats.
+   show_beat("%s CLEARED" % LEVEL_NAMES[level].to_upper(), words, choice)
    show_story_encounter(level)
    # A soft bell marks discovering the silver lantern, after the beat stops run audio.
    if level == 1: sound("bell", 1.52, -18.0)

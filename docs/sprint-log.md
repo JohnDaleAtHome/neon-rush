@@ -9234,3 +9234,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. [Probe](sprint-probes/c1887-wheel-over-buttons.gd) on the dense Chase results card at 1082x500: a notch with the pointer over RETRY CHASE moved the summary from 0 to 48, where it stayed at 0 before the change.
 - Regression: Card Scroll Fit (new assert), Pause Guard, Ink & Jade UI, Stats In Play 4/4.
 - Notes: the mode dropdown is a button too and takes the same path; a wheel over it scrolls the summary instead of opening the list, which it never did before.
+
+### Cycle 1888 (Dec 25) - Give the summary scrollbar a wider grip (56406392)
+- What: the gold grabber was 8px wide, a narrow target for a finger on a phone. It is now 10px, with the text reserve grown to match so no line runs under it.
+- Verdict: improved. Measured on the dense Chase results card at 1082x500: the grabber goes from 8px to 10px, the message keeps its nine lines and its 395px width, and [the inspected frame](sprint-shots/c1888-bar10-1082x500.png) shows no text under the bar. [Before](sprint-shots/c1888-bar8-before-1082x500.png) for comparison.
+- Regression: Card Scroll Fit, Pause Guard, Ink & Jade UI 3/3.
+- Notes: tried and rejected in the same cycle: a touch drag over the card buttons to scroll the summary. It scrolled, but releasing the finger on a button still fired it, so a drag could restart the run. Reverted, no commit. The wheel over buttons from cycle 1887 stays, since a wheel turn never activates a button.

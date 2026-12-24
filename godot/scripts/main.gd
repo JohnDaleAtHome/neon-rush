@@ -970,7 +970,9 @@ func pause_story_piece_goal() -> String:
   if level == 1: return "%ds to lift the lantern" % remaining
   if level == 2: return "%ds to help the firefly" % remaining
   if level == 3: return "%ds to meet the turtle" % remaining
-  if level == 4: return "%ds to mochi offer" % remaining
+  # C1840: "4s to mochi offer" was not a sentence - match the other levels'
+  # verb phrasing (and the OFFER A MOCHI button).
+  if level == 4: return "%ds to offer a mochi" % remaining
  return "%ds to %s" % [remaining, PIECES[level]]
 
 func toggle_pause():

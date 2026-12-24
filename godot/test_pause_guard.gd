@@ -162,7 +162,7 @@ func run():
  g.on_action()
  assert(not g.paused and g.shield)
  g.shield = false
- for edge in [[14.0, 6.0, "Keep Run: 14s to Eclipse Key."], [24.9, 6.0, "Keep Run: 4s to mochi offer."], [24.9, 5.99, "Keep Run: Shadow close. Grab treats."], [25.0, 4.2, "Keep Run: 3s to mochi offer."]]:
+ for edge in [[14.0, 6.0, "Keep Run: 14s to Eclipse Key."], [24.9, 6.0, "Keep Run: 4s to offer a mochi."], [24.9, 5.99, "Keep Run: Shadow close. Grab treats."], [25.0, 4.2, "Keep Run: 3s to offer a mochi."]]:
   g.elapsed = edge[0];g.shadow_gap = edge[1]
   for destination in ["menu", "restart"]:
    g.toggle_pause()
@@ -182,11 +182,11 @@ func run():
  assert(g.shadow_gap >= 6.0 and g.running and g.pieces.size() == 4)
  g.elapsed = 27.9
  g.toggle_pause()
- assert("1s to mochi offer · Time 27s" in g.message.text)
+ assert("1s to offer a mochi · Time 27s" in g.message.text)
  g._process(1.0)
  assert(g.elapsed == 27.9 and g.pieces.size() == 4 and not g.pending_advance)
  g.request_discard("restart")
- assert(g.message.text.split("\n")[1] == "Keep Run: 1s to mochi offer.")
+ assert(g.message.text.split("\n")[1] == "Keep Run: 1s to offer a mochi.")
  assert(g.message.text.ends_with("4 of 5 bridge pieces kept."))
  assert_pause_back(g)
  g.on_action()

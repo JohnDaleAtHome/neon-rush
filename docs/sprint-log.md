@@ -9471,3 +9471,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe /tmp/c1921-both.gd at 844x390: paused in the danger band the card's bottom row went 78 -> 201 peak luminance (mid 166 -> 193); on the caught card the bottom row went 54 -> 187 (mid 170 -> 197). Creep visible again with alpha 0.87 after resume. Before/after: docs/sprint-shots/c1921-creep-over-cards-before-after-844x390.png.
 - Regression: Shadow Creep, Pause Guard, Stats In Play, Game Feel, Daily Ritual, Systems, Banner Clearance, HUD Telemetry all pass.
 - Notes: this also explains the "dim last button" seen on the earlier caught-card capture - it was the leftover creep, not a fade artifact.
+
+### Cycle 1922 (Dec 25) - Clear the hit flash when the run pauses (766c16c7)
+- What: the hit flash, the side band and the gold/phase flashes decay in update_feel, which stops while paused, so pausing within a third of a second of a hit froze a red wash over the pause card for the whole pause. Pausing now clears the one-shot feedback.
+- Verdict: improved. Probe /tmp/c1922-flash.gd at 844x390: before, flash alpha 0.19 with the screen mean at 66/27/25 (red); after, the flash is hidden and the screen mean is 20/28/21 with the card's text peak at 196 instead of 172. Before/after: docs/sprint-shots/c1922-pause-hit-flash-before-after-844x390.png.
+- Regression: Game Feel, Pause Guard, Shadow Creep, Systems, Stats In Play, Daily Ritual all pass.
+- Notes: only the frozen-pause path clears them; the live flashes and their timings are untouched.

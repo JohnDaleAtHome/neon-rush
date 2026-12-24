@@ -9500,3 +9500,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Verification (Dec 25) - The dense pause card already scrolls
 - The Dec 24 finding "dense pause cards running off a 390px landscape screen ... needs a decision" is closed: with eight summary lines at 844x390 the card scrolls (window 125px = five whole lines), the "more below" cue is visible, and all six buttons stay on screen (last bottom 492 of 500). No design decision needed; the C1873/C1875 machinery covers the pause card too.
+
+### Regression sweep (Dec 25, 05:40 SGT)
+- Full 112-suite run green in nine batches after cycles 1923-1925: 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 16/16.

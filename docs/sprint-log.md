@@ -9327,3 +9327,5 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe spawned the same four callouts: before they sat at 4.0, 4.8, 5.6 and 6.4 (32px apart with 34px text), after at 2.4, 3.4, 4.4 and 5.4 (39px apart, clear of each other), with the fourth callout now placed where before it printed on top of the third. Inspected 2x crops of the same spawn: [before](sprint-shots/c1902-callouts-before-crop.png) / [after](sprint-shots/c1902-callouts-after-crop.png); full frames [before](sprint-shots/c1902-callouts-before-844x390.png) / [after](sprint-shots/c1902-callouts-after-844x390.png). Both crops sit over the opening tip panel, which the probe leaves on screen; the pop-to-pop separation is what changed.
 - Regression: Game Feel, Near Miss, Shadow Creep, Systems, Control Options, Jump Buffer, Cue Pass, Guardian Feedback 8/8.
 - Notes: at most four callouts are live at once, and a fifth retires the oldest. No text, colour or timing changed.
+
+- Full regression: 110/110 on 1a761e99 at 01:52 SGT (44/22/22/22 batches, one PASS per suite, including the new test_scroll_keys suite).

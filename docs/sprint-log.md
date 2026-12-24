@@ -9335,3 +9335,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe measured the pop anchor 21.2px above the head at 1.6 and 50.3px at 2.4 at the same player position, in a live Frost Crossing. Inspected the pair: [pop on the runner](sprint-shots/c1903-heart-low-844x390.png) / [pop clear of the runner](sprint-shots/c1903-heart-high-844x390.png).
 - Regression: Game Feel, Shadow Creep, Systems, Near Miss, Control Options, Bridge Payoffs 6/6.
 - Notes: the pop stays feel-gated as before, so reduced-motion and light players still get the text strip instead. No timing or colour changed.
+
+### Cycle 1904 (Dec 25) - Keep every run callout above the runner's head (170d4dc8)
+- What: the jump and slide pops, the dodge name, SO CLOSE, TOP SPEED, FASTER and the two story announcements all spawned between 1.0 and 1.6 units, which is at or below the runner's head, so the words sat on the character. Every player-anchored callout now spawns at least 1.8 units up.
+- Verdict: improved. Probe measured a +20 pop centred exactly on the head (0.0px clearance) at 1.0 and 28.4px above it at 1.8. Inspected the pair: [pop on the runner](sprint-shots/c1904-jump-low-844x390.png) / [pop clear of the runner](sprint-shots/c1904-jump-high-844x390.png).
+- Regression: Game Feel, Near Miss, Systems, Shadow Creep, Cue Pass, Jump Buffer, Control Options 7/7.
+- Notes: the two story announcements move from 1.6 to 2.2, the jump and slide pops from 1.0 to 1.8, SO CLOSE from 1.4 to 2.0. Pops that anchor to an item rather than the player are unchanged.

@@ -9596,3 +9596,19 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Note for the next sweeps: test_difficulty_matrix alone needs ~60s, so a single
   14-file batch that includes it blows the 118s command cap. Keep it in its own
   chunk.
+
+## C1933 - one "no records yet" line instead of seven (Dec 25 07:18 SGT)
+- Change: on a fresh browser the stats popup printed "STORY: No records yet",
+  "CHILL: No records yet" ... for all seven modes - a 447px block of identical
+  lines. The section now compares each mode's block against its own "No records
+  yet" form and, when none has a record, prints one line: "No records yet in any
+  mode. Finish a run to set your first." The per-mode breakdown returns as soon
+  as any mode has a record (or the daily has a streak line), so nothing is hidden.
+  `mode_records_text()` is untouched, so its unit assertions still hold.
+- Verified: probe `/tmp/c1933-records.gd`, empty profile, 844x390 - records block
+  447 -> 147px, popup content 886 -> 586px (page window 444), so a new player now
+  sees the export note and both export buttons without scrolling. Before/after:
+  `docs/sprint-shots/c1933-records-before.png`, `-after.png`.
+- Tests: 6/6 - test_stats_labels, test_stats_csv, test_browser_save,
+  test_popup_focus, test_run_history_filters, test_card_scroll_fit.
+- Commit: see the [improve] commit directly above.

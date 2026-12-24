@@ -6222,6 +6222,7 @@ func open_settings():
  NeonHudTheme.style_popup(list)
  NeonHudTheme.style_hud(stats_preview)
  update_stats_preview.call()
+ watch_popup_fit(list)
 
 func mode_records_text(key: String, record: Dictionary) -> String:
  var text := "%s: No records yet" % display_mode(key)
@@ -6455,6 +6456,16 @@ func shown_average(rows: Array) -> String:
 # saved checkpoint is RESUME, endless modes START their mode. Before, a
 # first-ever launch read "BEGIN / RESUME JOURNEY" and re-picking Story with
 # a saved checkpoint read "START STORY".
+# C1889: every dropdown in a popup should stay inside a short screen, not just
+# the mode list on the menu.
+func watch_popup_fit(node: Node) -> void:
+ for child in node.get_children():
+  if child is OptionButton:
+   var pm: PopupMenu = child.get_popup()
+   if pm != null:
+    pm.about_to_popup.connect(func(): clamp_popup_on_screen.call_deferred(pm))
+  watch_popup_fit(child)
+
 func clamp_popup_on_screen(pm: PopupMenu) -> void:
  if pm == null or not is_instance_valid(pm) or not pm.visible: return
  var screen: Vector2 = get_viewport().get_visible_rect().size

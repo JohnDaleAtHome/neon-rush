@@ -698,6 +698,12 @@ func _ready():
  # control was focused. Draw a bright ring instead.
  for node in panel.get_children():
   if node is Button: node.add_theme_stylebox_override("focus", card_focus_style())
+ # C1881: the same ring on the controls a player reaches during a run, so the
+ # focused control reads the same in play as it does on a card.
+ for holder in [controls, hud]:
+  for node in holder.get_children():
+   if node is Button: node.add_theme_stylebox_override("focus", card_focus_style())
+ if pause_button is Button: pause_button.add_theme_stylebox_override("focus", card_focus_style())
  var had_engine_options = FileAccess.file_exists("user://options.json") or browser_options_exist()
  load_stats()
  refresh_mode_bests()

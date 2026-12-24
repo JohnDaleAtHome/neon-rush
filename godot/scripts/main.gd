@@ -4929,7 +4929,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     result_note += "\nNext run uses today's new route."
  # C1841: Chase is won by surviving, so the card names the distance record the
  # run fell short of - the score best above it is a different measure.
- if mode == "chase" and previous_distance > 0 and int(distance) < previous_distance:
+ # C1850: Chase names the distance record it fell short of (c1841); the
+ # endless modes mark the same record with a gold tape in the HUD and then
+ # never name it once the run ends.
+ if mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) < previous_distance:
   result_note += "\nBest distance %sm" % format_result_number(previous_distance)
  # C1824: name how often a treat pulled the run back out of TOO CLOSE.
  if mode == "chase" and shadow_reliefs > 0:

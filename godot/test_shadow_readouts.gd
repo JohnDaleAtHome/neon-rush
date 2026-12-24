@@ -1,0 +1,78 @@
+extends SceneTree
+# C1829: locks the Shadow readouts added today - the tracked closest gap, the
+# breathing-room count, the HUD treat count in the danger band and the longer
+# streak callout - so a later text change cannot quietly drop them.
+func _init(): call_deferred("run")
+func treat(g):
+ var orb = g.box(Vector3.ONE, Vector3(0,1,0), Color.WHITE)
+ orb.set_meta("kind","orb")
+ g.entities.append(orb)
+ g._process(0.01)
+func near(g, x):
+ var h = g.box(Vector3.ONE, Vector3(x,0,0), Color.WHITE)
+ h.set_meta("kind","tall")
+ g.entities.append(h)
+ g._process(0.08)
+func run():
+ var g = load("res://scenes/main.tscn").instantiate()
+ root.add_child(g)
+ await process_frame
+ g.set_process(false)
+ g.options.sound = false
+ g.options.reduced_motion = true
+ g.mode = "chase"
+ g.start_level()
+ g.spawn_time = 999.0
+ # The closest gap tracks the minimum and starts fresh each run.
+ assert(g.closest_shadow_gap == g.SHADOW_INITIAL_GAP and g.shadow_reliefs == 0)
+ g.shadow_gap = 8.4
+ g._process(0.01)
+ assert(g.closest_shadow_gap < 8.4 and g.closest_shadow_gap > 8.3)
+ g.shadow_gap = 12.6
+ g._process(0.01)
+ assert(g.closest_shadow_gap < 8.4, "a wider gap never overwrites the closest one")
+ # The danger row names the treats that clear the band.
+ g.shadow_gap = 4.2
+ g._process(0.01)
+ g.update_hud()
+ assert("TOO CLOSE! 2 treats" in g.hud.text, g.hud.text)
+ g.shadow_gap = 5.9
+ g.update_hud()
+ assert("TOO CLOSE! 1 treat" in g.hud.text, g.hud.text)
+ g.shadow_gap = 7.5
+ g.update_hud()
+ assert(g.hud.text.ends_with("Shadow 7.5m back"), g.hud.text)
+ # One treat out of the band counts one breathing room and names the new gap.
+ g.shadow_gap = 5.0
+ g._process(0.01)
+ treat(g)
+ assert(g.shadow_reliefs == 1 and g.shadow_gap >= 6.0)
+ g.update_hud()
+ assert(g.status_label.text.begins_with("TREAT REPELLED SHADOW · ") and g.status_label.text.ends_with("m"), g.status_label.text)
+ # The pause card carries both the closest gap and the treat count.
+ g.shadow_gap = 4.4
+ g._process(0.01)
+ g.toggle_pause()
+ assert("Closest Shadow 4.2m." in g.message.text, g.message.text)
+ assert("2 more treats to clear TOO CLOSE." in g.message.text, g.message.text)
+ g.toggle_pause()
+ # The results card names the closest gap and the breathing rooms.
+ g.hearts = 1
+ g.score = 300
+ g.distance = 90.0
+ g.collected = 4
+ g.elapsed = 18.0
+ g.finish_run("A tall block took your last heart.")
+ var card: String = g.message.text
+ assert("Closest Shadow 4.2m" in card, card)
+ assert("Breathing room earned 1 time" in card, card)
+ # The streak callout holds longer than the first dodge's.
+ g.mode = "normal"
+ g.start_level()
+ g.spawn_time = 999.0
+ near(g, 1.4)
+ assert(g.pickup_feedback == "+15 NEAR MISS" and is_equal_approx(g.pickup_feedback_time, 0.9))
+ near(g, 1.4)
+ assert(g.pickup_feedback == "+15 NEAR MISS x2" and is_equal_approx(g.pickup_feedback_time, 1.2))
+ print("PASS shadow readouts: closest gap, breathing rooms, HUD treat count, streak callout")
+ quit()

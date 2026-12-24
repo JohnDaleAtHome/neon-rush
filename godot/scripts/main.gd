@@ -4842,6 +4842,11 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # run's best near-miss streak on the results card (display only).
  if best_near_miss_streak >= 2 and mode in ["easy", "normal", "hard", "chase"]:
   result_note += "\nNear misses %d · best streak x%d" % [near_miss_total, best_near_miss_streak]
+ # C1818: close dodges spaced more than four seconds apart never build a
+ # streak, so the card above stayed silent about them even when the run was
+ # full of them. Name the count on its own when there was no streak.
+ elif near_miss_total > 0 and mode in ["easy", "normal", "hard", "chase"]:
+  result_note += "\nNear misses %d" % near_miss_total
  var duration := format_hud_elapsed(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat

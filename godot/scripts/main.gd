@@ -6797,9 +6797,18 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   # has a target to press instead of guessing that the window scrolls.
   summary_cue.mouse_filter = Control.MOUSE_FILTER_STOP
   summary_cue.gui_input.connect(func(event):
-   if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-    summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + summary_scroll.size.y * 0.85)
-    refresh_summary_cue.call_deferred())
+   if event is InputEventMouseButton and event.pressed:
+    if event.button_index == MOUSE_BUTTON_LEFT:
+     summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + summary_scroll.size.y * 0.85)
+     refresh_summary_cue.call_deferred()
+    elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+     # C1878: the cue takes the pointer, so it passes the wheel on to the
+     # summary instead of swallowing it.
+     summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + 48)
+     refresh_summary_cue.call_deferred()
+    elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
+     summary_scroll.scroll_vertical = int(maxf(0.0, summary_scroll.scroll_vertical - 48))
+     refresh_summary_cue.call_deferred())
   overlay_root.add_child(summary_cue)
   overlay_root.move_child(summary_cue, panel.get_index())
  if message.get_parent() != summary_scroll:

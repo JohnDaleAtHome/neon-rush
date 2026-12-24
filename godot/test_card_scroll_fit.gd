@@ -60,6 +60,14 @@ func run():
  for i in range(4): await process_frame
  assert(g.summary_scroll.scroll_vertical == 0, "a fresh card starts its summary at the top")
  assert(g.summary_cue.visible, "the fresh card shows its scroll cue again")
+ # C1878: the cue takes the pointer, so it passes the wheel on to the summary.
+ var wheel := InputEventMouseButton.new()
+ wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+ wheel.pressed = true
+ wheel.position = g.summary_cue.get_global_rect().get_center()
+ root.push_input(wheel)
+ for i in range(3): await process_frame
+ assert(g.summary_scroll.scroll_vertical > 0, "the wheel over the cue scrolls the summary")
  var bar: VScrollBar = g.summary_scroll.get_v_scroll_bar()
  assert(bar.max_value - bar.page > 1.0, "the summary has somewhere to scroll: %s / %s" % [bar.max_value, bar.page])
  g.summary_scroll.scroll_vertical = 100000

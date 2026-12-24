@@ -3187,7 +3187,12 @@ func _process(dt):
    grad.set_color(1, Color(0.02, 0.0, 0.05, 0.85))
    var gtex = GradientTexture2D.new()
    gtex.gradient = grad
-   gtex.fill_from = Vector2(0.5, 0.0)
+   # C1920: the gradient started at the very top of the screen, so the creep
+   # also dimmed the HUD block - at 3.2m the gold objective line lost a third
+   # of its brightness (measured 214 -> 143) exactly when the player needs to
+   # read it. Start the gradient below the HUD text; the bottom of the screen
+   # keeps the same weight.
+   gtex.fill_from = Vector2(0.5, 0.44)
    gtex.fill_to = Vector2(0.5, 1.0)
    shadow_creep.texture = gtex
    shadow_creep.mouse_filter = Control.MOUSE_FILTER_IGNORE

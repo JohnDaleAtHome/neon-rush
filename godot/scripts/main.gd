@@ -335,6 +335,8 @@ var current_action = ""
 var guard = 0.0
 const SHADOW_INITIAL_GAP := 20.0
 var shadow_gap = SHADOW_INITIAL_GAP
+# C1819: the closest the Shadow ever got this run - the results card names it.
+var closest_shadow_gap = SHADOW_INITIAL_GAP
 var shadow_warning_active := false
 var story_line = ""
 var story_line_time = 0.0
@@ -1503,6 +1505,7 @@ func start_level(play_start_cue: bool = true):
  top_speed_announced = false
  guard = 0
  shadow_gap = SHADOW_INITIAL_GAP
+ closest_shadow_gap = SHADOW_INITIAL_GAP
  shadow_warning_active = false
  boss_hp = guardian_max_hp()
  guardian_waver_announced = false
@@ -2954,6 +2957,7 @@ func _process(dt):
  var shadow_mode: bool = mode == "chase" or (mode == "story" and level == 4)
  if shadow_mode:
   shadow_gap -= dt * 1.1
+  if running and shadow_gap < closest_shadow_gap: closest_shadow_gap = shadow_gap
   # W26 cycle 43: the shadow was only a HUD number - now it looms on screen.
   # W26 cycle 696: reduced motion gets the same looming vignette, held
   # steady instead of pulsing (c687's lane-paint rule) - the creation gate
@@ -4838,6 +4842,11 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     result_note += "\n%dm short of finish · New route next" % remaining
    else:
     result_note += "\nNext run uses today's new route."
+ # C1819: a Chase run that ended on a hazard never said how close the Shadow
+ # came - the gap only lived in the live HUD. Name the run's closest gap, but
+ # not on a catch (that card already says the Shadow reached you).
+ if mode == "chase" and title_override != "CAUGHT" and closest_shadow_gap <= 14.0:
+  result_note += "\nClosest Shadow %.1fm" % closest_shadow_gap
  # W26 cycle 1806: a x3 callout flashes for a second and is gone - keep the
  # run's best near-miss streak on the results card (display only).
  if best_near_miss_streak >= 2 and mode in ["easy", "normal", "hard", "chase"]:

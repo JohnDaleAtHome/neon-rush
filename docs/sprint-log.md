@@ -8949,3 +8949,5 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Regression: Story Voice, Stats In Play, Systems and Shadow Readouts 4/4. Title copy only, no gameplay or balance change.
 
 - Full regression 108/108 at 16:55 SGT (fresh logs, 108 root suites, one exit-0 PASS verdict per log) - covers C1835-C1837 (the HUD best-line fix, the meadow dew cell and the Story clear title).
+
+- Suite coverage (Dec 24): test_shadow_readouts now also asserts the three Chase distance-record shapes C1832 added to the pause card (gap, record, record beaten), so that copy cannot silently regress.

@@ -848,6 +848,14 @@ func display_shadow_gap() -> float:
  # Do not round a dangerous gap up to the safe threshold.
  return minf(shadow_gap, 5.9) if shadow_gap < 6.0 else shadow_gap
 
+func rest_shadow_creep() -> void:
+ # C1921: the creep's gradient covers the lower half of the screen, which is
+ # where the pause and result cards put their buttons - paused in the danger
+ # band, the bottom row dropped from 208 to 78 luminance, and a caught run
+ # left the catch card's bottom buttons at 54. The run is frozen or over, so
+ # the live danger tint rests; the shadow block brings it back on resume.
+ if shadow_creep != null and is_instance_valid(shadow_creep): shadow_creep.hide()
+
 func pause_shadow_text() -> String:
  return "Shadow %.1fm%s" % [display_shadow_gap(), " (too close!)" if shadow_gap < 6.0 else " behind"]
 
@@ -1061,6 +1069,7 @@ func toggle_pause():
    saved_bar_x = chain_bar.size.x
    chain_bar.hide()
   dimmer.show()
+  rest_shadow_creep()
   # Resume this phrase rather than replaying the track opening.
   if music_player.playing: saved_music_position = music_player.get_playback_position()
   stop_audio()
@@ -3200,6 +3209,7 @@ func _process(dt):
    shadow_creep.modulate.a = 0.0
    overlay_root.add_child(shadow_creep)
   if shadow_creep != null and is_instance_valid(shadow_creep):
+   if not shadow_creep.visible: shadow_creep.show()
    var ck = clampf((14.0 - shadow_gap) / 11.5, 0.0, 1.0)
    shadow_creep.modulate.a = ck * (0.85 + 0.15 * sin(elapsed * 5.0)) if feel_allowed() else ck * 0.85
    # W26 cycle 83: inside the TOO CLOSE! window the creep flushes red and
@@ -5017,6 +5027,7 @@ func format_run_result(args: Array) -> String:
  return "%s\n%s\u00a0%s / %sm / %s\u00a0%s / %s\n%s\n%s" % [args[0], format_result_number(points), "point" if points == 1 else "points", format_result_number(int(args[2])), format_result_number(treats), "treat" if treats == 1 else "treats", duration, args[5], args[6]]
 
 func finish_run(reason: String, title_override: String = "", history_outcome: String = ""):
+ rest_shadow_creep()
  var previous_distance := int(stats.get(mode, {}).get("distance", 0))
  record_endless_attempt(reason if history_outcome.is_empty() else history_outcome)
  var record: Dictionary = stats.get(mode,{"best":0})

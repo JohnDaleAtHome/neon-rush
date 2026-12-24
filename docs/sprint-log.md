@@ -9612,3 +9612,18 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Tests: 6/6 - test_stats_labels, test_stats_csv, test_browser_save,
   test_popup_focus, test_run_history_filters, test_card_scroll_fit.
 - Commit: b0ddf172
+
+## C1934 - group the modes with no record on one line (Dec 25 07:29 SGT)
+- Change: with two modes recorded and five empty, the stats popup printed the real
+  record blocks interleaved with five separate "No records yet" panels, splitting
+  the numbers a player opened the popup for. Modes that have a record now print
+  first, then one line names the rest ("No records yet: CHILL, RUSH, CHASE,
+  MISSION, DAILY."). The all-empty case keeps C1933's single line.
+  `mode_records_text()` unchanged; `test_stats_labels` now locks the new summary
+  line instead of the per-mode "MISSION: No records yet" text.
+- Verified: probe `/tmp/c1934-records.gd` with story and classic recorded at
+  844x390 - records block 697 -> 497px, popup content 1,214 -> 1,014px.
+  Before/after: `docs/sprint-shots/c1934-records-before.png`, `-after.png`.
+- Tests: 5/5 - test_stats_labels, test_stats_csv, test_popup_focus,
+  test_card_scroll_fit, test_browser_save.
+- Commit: 837844a5

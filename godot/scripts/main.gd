@@ -2542,7 +2542,7 @@ func _process(dt):
   dist_goal_announced = true
   if collected < 10 and not run_goal:
    distance_goal_feedback_due = true
-   pickup_feedback = "250M DONE - %d TREATS TO GO" % [10 - collected]
+   pickup_feedback = "250M DONE - %d %s TO GO" % [10 - collected, "TREAT" if 10 - collected == 1 else "TREATS"]
    # Leave the chime to the personal best if both land on this frame.
    if not best_just_announced and (best_tape_dist <= 0 or distance < best_tape_dist):
     sound("star", 0.84)
@@ -3424,7 +3424,7 @@ func _process(dt):
  # Keep the visible distance-goal count accurate after this frame's pickups.
  if running and treats_this_frame > 0 and pickup_feedback_time > 0.0 and pickup_feedback.begins_with("250M DONE - "):
   if collected < 10:
-   pickup_feedback = "250M DONE - %d TREATS TO GO" % [10 - collected]
+   pickup_feedback = "250M DONE - %d %s TO GO" % [10 - collected, "TREAT" if 10 - collected == 1 else "TREATS"]
   else:
    pickup_feedback = ""
    pickup_feedback_time = 0.0

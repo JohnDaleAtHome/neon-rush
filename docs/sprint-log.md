@@ -9118,3 +9118,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 ### Full regression 108/108 (Dec 24 21:13 SGT)
 - `python3 godot/tools/run_tests.py --godot <bin> --timeout 45 --logs /tmp/full-2105` over all 108 root suites, on main at `cd2a0138` (post-C1868): 108/108 passed, 0 failed.
 - Caught on the way: `test_eclipse_rings.gd` asserted the old Guardian pause header (" · Hearts N · Time ") and hung on the assertion until timeout after C1867 added the points; its assert now matches the new header. No player-facing change.
+
+### Cycle 1869 (Dec 24) - Mission pause matches the HUD mochi count (a65be074)
+- What: the HUD names the mochi count as found / total ("Mochi 4 / 6"), but the phase 1 pause card named only what was left, so a paused player read a different number from the one on screen. The card now reads "Mochi 4 / 6 · 2 left to open the crossing." (and "Mochi 5 / 6 · last one opens Frost Crossing." on the last one).
+- Verdict: improved. The [probe](sprint-probes/c1869-mission-mochi-count.gd) pauses a mission at 4 of 6 mochi: the HUD says "Mochi 4 / 6" and the card said only "2 mochi left to open the crossing"; after, both name 4 of 6 and the remainder. Inspected [portrait before](sprint-shots/c1869-mission-mochi-count-320x568-before.png) / [after](sprint-shots/c1869-mission-mochi-count-320x568-after.png) and [landscape before](sprint-shots/c1869-mission-mochi-count-844x390-before.png) / [after](sprint-shots/c1869-mission-mochi-count-844x390-after.png); the card fits all six buttons at 320x568.
+- Regression: Pause Guard, Systems, Stats In Play and Guardian Feedback 4/4, with two pause asserts updated.

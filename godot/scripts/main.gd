@@ -861,15 +861,25 @@ func score_pts_text() -> String:
 func pause_run_totals() -> String:
  return "%s %s - %sm - %s" % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts", format_result_number(int(distance)), live_treat_count()]
 
+func pause_tape_line() -> String:
+ # The gold tape marks the saved best distance; name where it sits.
+ if mode not in ["easy", "normal", "hard", "daily"]: return ""
+ var best_m := int(stats.get(mode, {}).get("distance", 0))
+ if best_m <= 0: return ""
+ return "\nGold tape at %sm%s." % [format_result_number(best_m), " · passed" if int(distance) > best_m else ""]
+
 func pause_best_lead() -> String:
  var saved_best := int(stats.get(mode, {}).get("best", 0))
  if mode not in ["easy", "normal", "hard", "chase", "mission", "story"] or saved_best <= 0: return ""
+ var line := ""
  if int(score) < saved_best:
-  if (saved_best - int(score)) * 10 <= saved_best: return "\n%s pts to beat best." % format_result_number(saved_best - int(score) + 1)
-  return "\nBest: %s pts." % format_result_number(saved_best)
- if int(score) == saved_best: return "\nBest matched · 1 pt to beat it"
- var lead := int(score) - saved_best
- return "\n%s %s over best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
+  if (saved_best - int(score)) * 10 <= saved_best: line = "\n%s pts to beat best." % format_result_number(saved_best - int(score) + 1)
+  else: line = "\nBest: %s pts." % format_result_number(saved_best)
+ elif int(score) == saved_best: line = "\nBest matched · 1 pt to beat it"
+ else:
+  var lead := int(score) - saved_best
+  line = "\n%s %s over best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
+ return pause_tape_line() + line
 
 func pause_shield_status() -> String:
  # Daily and the standard endless modes end on the first unshielded collision.
@@ -1001,6 +1011,7 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s" % [ritual, protection, totals]
    if magnet_time > 0.0: message.text += "\n" + pause_magnet_status()
    elif chain > 0 and chain_time > 0.0: message.text += "\n" + pause_chain_status()
+   message.text += pause_tape_line()
    if retry:
     var needs_first_score: bool = best_pts <= 0 and int(score) <= 0 and current_route
     if needs_first_score:

@@ -159,7 +159,10 @@ func run():
  var recorded_best: int = g.stats.daily.best
  g.toggle_pause()
  assert(g.message.text.contains("Shield blocks 1 hit"))
- assert("1,284 pts - 1 treat · Time 1m 08s\nToday's clear is kept.\nBest Daily score: %s pts" % g.format_result_number(recorded_best) in g.message.text)
+ var tape_line := ""
+ if int(g.stats.get("daily", {}).get("distance", 0)) > 0:
+  tape_line = "\nGold tape at %sm." % g.format_result_number(int(g.stats.daily.distance))
+ assert(("1,284 pts - 1 treat · Time 1m 08s" + tape_line + "\nToday's clear is kept.\nBest Daily score: %s pts" % g.format_result_number(recorded_best)) in g.message.text)
  g._process(2.0)
  assert(g.elapsed == 68.9)
  assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)

@@ -9444,3 +9444,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe /tmp/c1917-tablet.gd at 844x390: backing 358 -> 414px wide (334..748), banner 338..744, text overhang 24px per side -> 0. Before/after pair: docs/sprint-shots/c1917-banner-backing-before-after-844x390.png.
 - Regression: Stats In Play, Banner Clearance, Shadow Creep, Systems, Story Voice, Pause Guard, Game Feel, Callout Ceiling, Daily Ritual, Opening Card, How To Play all pass.
 - Notes: the backing still starts below the status strip (test_stats_in_play:33), and its vertical extent is unchanged, so the clearance asserts are untouched.
+
+### Cycle 1918 (Dec 25) - Keep the widened banner clear of the HUD chip
+- What: C1916's widening could reach the 470px cap on a narrow landscape screen, and the banner panel then started inside the HUD chip's column. The cap now keeps 12px clear of the chip and of the pause button (never below the 354px column).
+- Verdict: improved. Probe /tmp/c1918-probe.gd at 667x375 (889 layout units): banner 470 -> 441px, left edge 209.5 -> 224, backing 205.5 -> 220; the chip ends at 212, so a 5-unit overlap became a 12-unit gap. At 844x390 the 406px banner is unchanged. Before/after: docs/sprint-shots/c1918-banner-chip-clear-667x375-before-after.png.
+- Regression: Banner Clearance, Stats In Play, Systems, Shadow Creep, Story Voice, Pause Guard, How To Play, Callout Ceiling all pass.
+- Notes: the guard only applies while the HUD chip is on screen, so card and pause layouts keep the plain 470 cap.

@@ -9611,4 +9611,4 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   `docs/sprint-shots/c1933-records-before.png`, `-after.png`.
 - Tests: 6/6 - test_stats_labels, test_stats_csv, test_browser_save,
   test_popup_focus, test_run_history_filters, test_card_scroll_fit.
-- Commit: see the [improve] commit directly above.
+- Commit: b0ddf172

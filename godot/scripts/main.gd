@@ -333,6 +333,7 @@ var panel: VBoxContainer
 # once, so the summary scrolls inside a fixed window above a whole action
 # column instead of pushing the last controls off the screen.
 var summary_scroll: ScrollContainer = null
+var summary_cue: Label = null
 var summary_rect := Rect2()
 var action: Button
 var controls: HBoxContainer
@@ -6738,6 +6739,36 @@ func card_focus_style() -> StyleBoxFlat:
 func summary_scrolls() -> bool:
  return summary_scroll != null and is_instance_valid(message) and message.get_parent() == summary_scroll
 
+func summary_cue_style() -> StyleBoxFlat:
+ var box := StyleBoxFlat.new()
+ box.bg_color = Color(0.04, 0.06, 0.05, 0.88)
+ box.border_color = Color(NeonHudTheme.PANEL_BORDER, 0.55)
+ box.set_border_width_all(1)
+ box.set_corner_radius_all(4)
+ box.content_margin_left = 5.0
+ box.content_margin_right = 5.0
+ box.content_margin_top = 1.0
+ box.content_margin_bottom = 1.0
+ return box
+
+func summary_at_end() -> bool:
+ if not summary_scrolls(): return true
+ var bar := summary_scroll.get_v_scroll_bar()
+ if bar == null: return true
+ return bar.value >= bar.max_value - bar.page - 1.0
+
+# C1875: a short screen scrolls the summary, so say so while there is more
+# below. Static text, so it needs no motion gate.
+func refresh_summary_cue() -> void:
+ if summary_cue == null or not is_instance_valid(summary_cue): return
+ var show_cue := summary_scrolls() and summary_scroll.visible and not summary_at_end()
+ summary_cue.visible = show_cue
+ if not show_cue: return
+ var w: float = summary_cue.get_combined_minimum_size().x
+ var h: float = summary_cue.get_combined_minimum_size().y
+ # Sits in the reserved strip just under the scroll window, clear of the text.
+ summary_cue.position = Vector2(summary_rect.end.x - w - 6.0, summary_rect.end.y + 2.0)
+
 func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  if summary_scroll == null:
   summary_scroll = ScrollContainer.new()
@@ -6749,6 +6780,16 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   summary_scroll.focus_mode = Control.FOCUS_ALL
   overlay_root.add_child(summary_scroll)
   overlay_root.move_child(summary_scroll, panel.get_index())
+  summary_scroll.get_v_scroll_bar().value_changed.connect(func(_v): refresh_summary_cue())
+ if summary_cue == null or not is_instance_valid(summary_cue):
+  summary_cue = Label.new()
+  summary_cue.text = "scroll for more"
+  summary_cue.add_theme_font_size_override("font_size", 11)
+  summary_cue.add_theme_color_override("font_color", Color(NeonHudTheme.ACCENT, 0.92))
+  summary_cue.add_theme_stylebox_override("normal", summary_cue_style())
+  summary_cue.mouse_filter = Control.MOUSE_FILTER_IGNORE
+  overlay_root.add_child(summary_cue)
+  overlay_root.move_child(summary_cue, panel.get_index())
  if message.get_parent() != summary_scroll:
   message.reparent(summary_scroll, false)
   message.position = Vector2.ZERO
@@ -6759,6 +6800,8 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  summary_scroll.position = Vector2(x, top)
  summary_scroll.size = Vector2(w, maxf(h, 24.0))
  summary_rect = Rect2(Vector2(x, top), Vector2(w, maxf(h, 24.0)))
+ refresh_summary_cue()
+ call_deferred("refresh_summary_cue")
 
 func hide_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  if summary_scrolls():
@@ -6767,6 +6810,7 @@ func hide_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   message.size_flags_horizontal = Control.SIZE_FILL
   message.custom_minimum_size = Vector2.ZERO
  if summary_scroll != null and is_instance_valid(summary_scroll): summary_scroll.visible = false
+ if summary_cue != null and is_instance_valid(summary_cue): summary_cue.visible = false
  message.position = Vector2(x, top)
  message.size = Vector2(w, maxf(h, 24.0))
  summary_rect = Rect2(Vector2(x, top), Vector2(w, maxf(h, 24.0)))
@@ -6838,7 +6882,8 @@ func adapt_layout():
    panel.position.y = panel_top
    var room: float = panel.position.y - message.position.y - 8.0
    if text_height + spacing > room + 0.5:
-    show_summary_scroll(message.position.x, message.position.y, message.size.x, room)
+    # C1875: reserve a strip under the window for the "scroll for more" cue.
+    show_summary_scroll(message.position.x, message.position.y, message.size.x, maxf(room - 22.0, 24.0))
    else:
     hide_summary_scroll(message.position.x, message.position.y, message.size.x, text_height + spacing)
    if text_result and panel.position.y + panel_h + 8.0 > size.y + 0.5:

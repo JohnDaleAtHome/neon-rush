@@ -47,6 +47,12 @@ func run():
  # a keyboard or controller player can move through the buttons.
  assert(g.action.has_focus(), "the result card focuses its primary action")
  assert(g.action.get_theme_stylebox("focus").border_width_left >= 2, "the focused control draws a visible ring")
+ # C1875: while there is more text below, a cue says so, and it clears at the end.
+ assert(g.summary_cue != null and g.summary_cue.visible, "the scrolled summary shows its scroll cue")
+ assert(g.summary_cue.get_global_rect().position.y >= g.summary_rect.end.y, "the cue sits clear of the summary text")
+ g.summary_scroll.scroll_vertical = 9999
+ for i in range(4): await process_frame
+ assert(not g.summary_cue.visible, "the cue goes away at the end of the summary")
  var bar: VScrollBar = g.summary_scroll.get_v_scroll_bar()
  assert(bar.max_value - bar.page > 1.0, "the summary has somewhere to scroll: %s / %s" % [bar.max_value, bar.page])
  g.summary_scroll.scroll_vertical = 100000

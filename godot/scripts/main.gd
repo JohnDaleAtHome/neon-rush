@@ -830,6 +830,7 @@ func _unhandled_key_input(event):
   KEY_F: input_action(3)
   KEY_M: toggle_sound()
   KEY_P, KEY_ESCAPE: toggle_pause()
+  KEY_PAGEDOWN, KEY_PAGEUP, KEY_HOME, KEY_END: summary_page_key(event.keycode)
 
 func mission_wake_seconds() -> int:
  return maxi(1, int(ceil(18.0 - mission_time)))
@@ -6834,6 +6835,22 @@ func style_summary_scrollbar() -> void:
  bar.add_theme_stylebox_override("grabber_pressed", grab_hot)
  bar.custom_minimum_size.x = 10.0
 
+# C1893: the page keys work wherever focus is, so a keyboard player who has
+# tabbed onto one of the card's buttons still pages the summary instead of
+# having to find the scroll window first.
+func summary_page_key(k: int) -> bool:
+ if not summary_scrolls(): return false
+ var bar := summary_scroll.get_v_scroll_bar()
+ var step: float = maxf(24.0, summary_scroll.size.y * 0.85)
+ match k:
+  KEY_PAGEDOWN: summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + step)
+  KEY_PAGEUP: summary_scroll.scroll_vertical = int(maxf(0.0, summary_scroll.scroll_vertical - step))
+  KEY_HOME: summary_scroll.scroll_vertical = 0
+  KEY_END: summary_scroll.scroll_vertical = int(bar.max_value)
+  _: return false
+ refresh_summary_cue.call_deferred()
+ return true
+
 func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  # C1877: a card opens at the top of its summary. Without this the window kept
  # the previous card's scroll offset and the new card started part way down.
@@ -6872,21 +6889,8 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   # keyboard player could focus the summary and still not read past the window.
   # Up and Down stay with focus navigation, which is what they are for.
   summary_scroll.gui_input.connect(func(event):
-   if event is InputEventKey and event.pressed and not event.echo:
-    var bar := summary_scroll.get_v_scroll_bar()
-    var step: float = maxf(24.0, summary_scroll.size.y * 0.85)
-    if event.keycode == KEY_PAGEDOWN:
-     summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + step)
-    elif event.keycode == KEY_PAGEUP:
-     summary_scroll.scroll_vertical = int(maxf(0.0, summary_scroll.scroll_vertical - step))
-    elif event.keycode == KEY_HOME:
-     summary_scroll.scroll_vertical = 0
-    elif event.keycode == KEY_END:
-     summary_scroll.scroll_vertical = int(bar.max_value)
-    else:
-     return
-    summary_scroll.accept_event()
-    refresh_summary_cue.call_deferred())
+   if event is InputEventKey and event.pressed and not event.echo and summary_page_key(event.keycode):
+    summary_scroll.accept_event())
  if summary_cue == null or not is_instance_valid(summary_cue):
   # C1882: a button, so a controller player can also reach it and press it.
   summary_cue = Button.new()

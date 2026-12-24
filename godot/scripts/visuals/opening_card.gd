@@ -37,7 +37,23 @@ func arrange(game):
   position=Vector2(24,d.y*.16);size=Vector2(minf(d.x*.53,d.x-414),d.y*.72)
   game.message.position=Vector2(d.x-374,20 if d.y<650 else 110)
   game.message.size=Vector2(354,120 if d.y<650 else 170)
-  game.panel.position=Vector2(d.x-367,155 if d.y<650 else 300)
+  # C1879: on a short screen the hint above the buttons is five lines tall,
+  # so sit the button column as low as it fits instead of covering the last
+  # line.
+  var menu_top := 155.0
+  if d.y < 650:
+   # C1879: give the hint exactly the room it needs, never more, so a short
+   # hint keeps its usual spacing and a five-line one is not covered.
+   var room: float = float(d.y) - game.panel.get_combined_minimum_size().y - 8.0
+   var hint_bottom: float = game.message.position.y + game.message.size.y
+   var lines: int = game.message.get_line_count()
+   if lines > 0:
+    var font: Font = game.message.get_theme_default_font()
+    var font_size: int = game.message.get_theme_font_size("font_size")
+    var spacing: int = game.message.get_theme_constant("line_spacing")
+    hint_bottom = game.message.position.y + font.get_height(font_size) * lines + spacing * maxi(0, lines - 1)
+   menu_top = clampf(hint_bottom + 10.0, menu_top, maxf(room, menu_top))
+  game.panel.position=Vector2(d.x-367,menu_top if d.y<650 else 300)
  else:
   game.message.position=Vector2((d.x-354)/2,22);game.message.size=Vector2(354,110)
   var art_top=maxf(136,game.message.position.y+game.message.size.y+8)

@@ -911,6 +911,16 @@ func pause_best_streak_line() -> String:
  if near_miss_streak >= 2 and elapsed - near_miss_last < 4.0 and near_miss_streak >= best_near_miss_streak: return ""
  return "\nBest near-miss streak x%d." % best_near_miss_streak
 
+func pause_near_miss_total_line() -> String:
+ # C1848: close dodges spaced more than four seconds apart never chain, so the
+ # pause card said nothing about them even though the results card counts
+ # them (c1818). Name the run total when no streak line already does.
+ if not mode in ["easy", "normal", "hard", "chase"]: return ""
+ if near_miss_total <= 0: return ""
+ if near_miss_streak >= 2 and elapsed - near_miss_last < 4.0: return ""
+ if best_near_miss_streak >= 2: return ""
+ return "\nNear misses %d." % near_miss_total
+
 func pause_tape_line() -> String:
  # The gold tape marks the saved best distance; name where it sits.
  if mode not in ["easy", "normal", "hard", "daily"]: return ""
@@ -1124,6 +1134,7 @@ func toggle_pause():
    message.text += pause_shadow_advice()
    message.text += pause_near_miss_line()
    message.text += pause_best_streak_line()
+   message.text += pause_near_miss_total_line()
    message.text += pause_best_lead()
   else:
    var power_ups := pause_shield_status()
@@ -1133,6 +1144,7 @@ func toggle_pause():
    if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: message.text += "\nNext treat: +25 bonus pts."
    message.text += pause_near_miss_line()
    message.text += pause_best_streak_line()
+   message.text += pause_near_miss_total_line()
    message.text += pause_best_lead()
  else:
   progress_label.show()

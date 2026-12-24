@@ -9521,3 +9521,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved, modest. Probe /tmp/c1928-settings.gd at 844x390: the column goes 342 -> 532px and the list 2,540 -> 2,358px (-7%), with descriptions fitting their natural lines; at 390x844 the popup is unchanged at 342px. Before/after: docs/sprint-shots/c1928-settings-wide-844x390-before.png, -after.png.
 - Regression: Settings Footer, How To Play, Popup Focus, Scroll Keys, Card Scroll Fit, Touch Cancel, Art Credits all pass.
 - Notes: the toggle now sits further from its label on a wide screen; the row is still one line and the panel is wider overall, so the trade reads fine in the render.
+
+### Cycle 1929 (Dec 25) - Let Art Credits use the wide popup frame (0c61678c)
+- What: the CC BY-SA licence URL wrapped mid-address in the 370px column, which reads badly in an attribution notice. Art Credits now uses the wide frame (C1926).
+- Verdict: improved. Probe /tmp/c1929-credits.gd at 844x390: the column goes 342 -> 532px, the licence URL sits on one line, and the document 3,243 -> 2,593px (-20%), so the CC0 art note is on the first screen. Before/after: docs/sprint-shots/c1929-credits-wide-844x390-before.png, -after.png.
+- Regression: Art Credits, Popup Focus, Settings Footer, How To Play all pass.
+- Notes: portrait keeps the 370px column, same as C1928.

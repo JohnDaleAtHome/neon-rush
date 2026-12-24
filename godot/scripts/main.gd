@@ -2348,6 +2348,12 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color):
   if sy0 > ceiling + 2.0:
    var px_per_unit := maxf(1.0, sy0 - camera.unproject_position(pos + Vector3(0, 1.0, 0)).y)
    cap_y = pos.y + (sy0 - ceiling - 2.0) / px_per_unit
+   # C1911: the camera is perspective, so one linear step lands a few pixels
+   # high on a tall screen. Correct against the real projection.
+   for _pass in range(2):
+    var sy := camera.unproject_position(Vector3(pos.x, cap_y, pos.z)).y
+    if sy < ceiling + 2.0:
+     cap_y -= (ceiling + 2.0 - sy) / px_per_unit
  # C1910: a long announcement needs longer on screen than a two-letter pop.
  # Reading time scales with the words, from 0.7s up to 1.15s.
  var life := clampf(0.7 + 0.035 * float(text.length() - 10), 0.7, 1.15)

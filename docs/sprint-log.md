@@ -9415,3 +9415,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Regression sweep (Dec 25, 03:19 SGT)
 - Full 112-suite run green in five batches after cycle 1913: 24/24, 22/22, 22/22, 22/22, 22/22.
+
+### Note (Dec 25) - The finale capture tool leaves the guardian bar up
+- tools/w25_finale_capture.gd calls begin_finale() directly, so boss_hp is still 3 there and the boss HP bar (chain_bar in its guardian colour) draws at the default slot under the HUD chip with no label. In real play begin_finale() only runs when boss_hp <= 0 (main.gd:3449-3453), and the bar's visibility test (running and not paused and boss_hp > 0) then hides it. Not a defect: zero boss_hp before capturing if the bar should be absent.

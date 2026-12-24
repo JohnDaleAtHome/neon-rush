@@ -66,6 +66,31 @@ func run():
  var card: String = g.message.text
  assert("Closest Shadow 4.2m" in card, card)
  assert("Breathing room earned 1 time" in card, card)
+ # C1832: the pause card names the Chase distance record, with the gap when
+ # the run is within a tenth of it and the record once it passes.
+ g.mode = "chase"
+ g.start_level()
+ g.spawn_time = 999.0
+ g.stats["chase"] = {"best": 900, "distance": 200, "runs": 4}
+ g.score = 400
+ g.collected = 4
+ g.elapsed = 20.0
+ g.shadow_gap = 12.0
+ g.distance = 190.0
+ g._process(0.01)
+ g.toggle_pause()
+ assert("10m to beat best distance." in g.message.text, g.message.text)
+ g.toggle_pause()
+ g.distance = 30.0
+ g._process(0.01)
+ g.toggle_pause()
+ assert("Best distance 200m." in g.message.text, g.message.text)
+ g.toggle_pause()
+ g.distance = 240.0
+ g._process(0.01)
+ g.toggle_pause()
+ assert("Distance record · best 200m." in g.message.text, g.message.text)
+ g.toggle_pause()
  # The streak callout holds longer than the first dodge's.
  g.mode = "normal"
  g.start_level()

@@ -6453,7 +6453,10 @@ func open_stats():
   recent.text = "RECENT RUNS\n"
   for entry in history.slice(0, 5):
    if not entry is Dictionary: continue
-   recent.text += "%s  %d pts / %dm / %d treats / %s\n" % [display_mode(str(entry.get("mode",""))), int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0")]
+   # C1931: the compact recent-runs list dropped when each run happened, so a
+   # player had to open the full history to tell a fresh run from an old one.
+   var when := friendly_run_date(str(entry.get("completed_at","")))
+   recent.text += "%s  %d pts / %dm / %d treats / %s%s\n" % [display_mode(str(entry.get("mode",""))), int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), (" \u00b7 " + when) if when != "" else ""]
   list.add_child(recent)
   history_jump = Button.new()
   history_jump.text = "VIEW FULL RUN HISTORY"

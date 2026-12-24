@@ -9252,3 +9252,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. [Probe](sprint-probes/c1890-cue-hover.gd) on the dense Chase results card at 1082x500: the hover stylebox goes from a 0.55-alpha panel border on a near-black pill to a full accent border on the lighter button background. Inspected [the hovered cue](sprint-shots/c1890-cue-hover-1082x500.png).
 - Regression: Card Scroll Fit, Ink & Jade UI, Pause Guard 3/3.
 - Notes: rest, focus and press behaviour are unchanged; only the hover and pressed looks differ.
+
+### Cycle 1891 (Dec 25) - Say what is true on the scroll cue, not one gesture (2800989c)
+- What: the cue said "scroll for more", but it is tapped on a phone, clicked, wheeled and pressed with a controller, and the default layout shows movement buttons, so a gesture word was often wrong for the player. It now reads "more below", true in every case.
+- Verdict: improved. Probe measured the pill going from 103x22 to 85x22 with the shorter wording; inspected [the card with the new cue](sprint-shots/c1891-cue-more-below-1082x500.png). The probe in sprint-probes/c1891-cue-wording.gd also confirms the text follows the same show/hide rules as before.
+- Regression: Card Scroll Fit, Ink & Jade UI, Pause Guard, Stats In Play 4/4.
+- Notes: wording only; the cue's place, focus ring, press, wheel and hover behaviour are unchanged.

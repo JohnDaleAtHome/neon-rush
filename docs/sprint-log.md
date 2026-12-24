@@ -9061,3 +9061,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Chill, Classic and Rush open with a banner that explains the magnet but never the mint bubble, so the shield read as scenery even though one unshielded hit ends the run. It now reads "Mint bubble blocks 1 hit." between the control line and the magnet line.
 - Verdict: improved. The [probe](sprint-probes/c1859-endless-banner-shield.gd) starts a Classic run with banners on: the banner carries the shield line and keeps the magnet line. Inspected [portrait before](sprint-shots/c1859-endless-banner-shield-320x568-before.png) / [after](sprint-shots/c1859-endless-banner-shield-320x568-after.png) and [landscape before](sprint-shots/c1859-endless-banner-shield-844x390-before.png) / [after](sprint-shots/c1859-endless-banner-shield-844x390-after.png); three rows still clear the gold tracker at 320px.
 - Regression: Stats In Play, How To Play and Game Feel 3/3, with the banner assert updated.
+
+### Full regression 108/108 (Dec 24 20:05 SGT)
+- Full native suite: 108/108 passed in 3 batches (all green, 0 failed), run after cycles C1855-C1859. Covers the hourly gate (previous full green 19:05 SGT).
+- Logs: /tmp/c1860-full (one log per suite).

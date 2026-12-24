@@ -805,7 +805,11 @@ func pause_shadow_text() -> String:
  return "Shadow %.1fm%s" % [display_shadow_gap(), " (too close!)" if shadow_gap < 6.0 else " behind"]
 
 func pause_shadow_advice() -> String:
- if shadow_gap >= 6.0: return ""
+ # C1843: between 6m and the creep's 14m start the card showed the gap and
+ # said nothing about the clock behind it - the Shadow closes 1.1m a second
+ # (shadow_gap -= dt * 1.1) and a treat buys 1.4m. Name both.
+ if shadow_gap >= 14.0: return ""
+ if shadow_gap >= 6.0: return "\nShadow closes 1.1m a second. A treat buys 1.4m."
  return "\nGrab treats. Shield won't stop Shadow." if shield else "\nGrab treats to push Shadow back."
 
 func starlight_seconds_left() -> int:

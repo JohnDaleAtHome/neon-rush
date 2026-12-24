@@ -6948,7 +6948,14 @@ func adapt_layout():
    var room: float = panel.position.y - message.position.y - 8.0
    if text_height + spacing > room + 0.5:
     # C1875: reserve a strip under the window for the "scroll for more" cue.
-    show_summary_scroll(message.position.x, message.position.y, message.size.x, maxf(room - 22.0, 24.0))
+    # C1884: land the window's edge between lines, so the cut text is a whole
+    # line rather than glyphs sliced through the middle.
+    var pitch: float = line_h + message.get_theme_constant("line_spacing")
+    var window_h: float = maxf(room - 22.0, 24.0)
+    if pitch > 1.0:
+     var whole: float = floorf(window_h / pitch) * pitch
+     if whole >= pitch: window_h = whole
+    show_summary_scroll(message.position.x, message.position.y, message.size.x, window_h)
    else:
     hide_summary_scroll(message.position.x, message.position.y, message.size.x, text_height + spacing)
    if text_result and panel.position.y + panel_h + 8.0 > size.y + 0.5:

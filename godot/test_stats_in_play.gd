@@ -43,7 +43,7 @@ func run():
  for buttons_enabled in [true, false]:
   g.options.buttons = buttons_enabled
   g.start_level()
-  var hazard_hint := "Arch: SLIDE/Down.\nAll-lane gap: JUMP/Space as bridge falls." if buttons_enabled else "Arch: swipe down/Down.\nAll-lane gap: swipe up/Space as bridge falls."
+  var hazard_hint := "A shield won't stop it.\nArch: SLIDE/Down · gap: JUMP/Space." if buttons_enabled else "A shield won't stop it.\nArch: swipe down · gap: swipe up/Space."
   assert(g.message.text == "Shadow closes 1.1m a second. Treats push it back 1.4m.\n" + hazard_hint)
   var opening_text_h: float = g.message.get_theme_default_font().get_multiline_string_size(g.message.text, HORIZONTAL_ALIGNMENT_LEFT, g.message.size.x, g.message.get_theme_font_size("font_size")).y
   assert(g.progress_label.position.y >= g.message.position.y + opening_text_h, "Chase goal sits below the three-line opening tip")

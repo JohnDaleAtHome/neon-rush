@@ -9503,3 +9503,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Regression sweep (Dec 25, 05:40 SGT)
 - Full 112-suite run green in nine batches after cycles 1923-1925: 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 16/16.
+
+### Cycle 1926 (Dec 25) - Let the How To Play popup use a wide screen (80cf0c75)
+- What: popup_frame() hardcoded a 370px column, so the help reference wrapped its sections to 15-25 lines and ran 7,490px tall on an 844x390 landscape screen. Wide popups may now use up to 560px and How To Play asks for it; Settings and the other popups keep 370px.
+- Verdict: improved. Probe /tmp/c1926-help.gd at 844x390: the text column goes 342 -> 532px and the document's scrollable height 7,490 -> 5,140px (-31%), so the KEYBOARD section nearly fits one screen. Shot: docs/sprint-shots/c1926-help-wide-844x390-after.png.
+- Regression: How To Play, Popup Focus, Settings Footer, Card Scroll Fit, Scroll Keys, Retry Inputs, Touch Cancel, Opening Card all pass.
+- Notes: the popup still scrolls on a narrow portrait screen (min(560, width-40)), so no content is lost.

@@ -5,7 +5,9 @@ const CONTRIBUTORS="Other reused art (CC0)\nQuaternius: bunny rig/animations, St
 static func text() -> String:
  return "Han house / 0 A.D.\nOriginal author: Wildfire Games\nhttps://www.wildfiregames.com/\nCC BY-SA 3.0\nhttps://creativecommons.org/licenses/by-sa/3.0/\n\nAdapted for this game: static DAE converted to GLB, coordinate transform applied, texture reduced and alpha removed. The adapted model remains CC BY-SA 3.0. This notice does not relicense independent game code or imply endorsement.\n\n"+CONTRIBUTORS+"Full Han house source and license notice:\n\n"+FileAccess.get_file_as_string(NOTICE_PATH)
 static func open(game):
- var list=game.popup_frame("ART CREDITS")
+ # C1929: the licence URL wrapped mid-address in the 370px column; the wide
+ # frame (C1926) keeps it on one line.
+ var list=game.popup_frame("ART CREDITS", true)
  var panel=list.get_parent().get_parent() as PanelContainer
  list.get_child(1).text="BACK TO SETTINGS"
  var body=Label.new()

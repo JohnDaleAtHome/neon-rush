@@ -4262,7 +4262,10 @@ func update_hud():
   var top_line := "%s  %s %s" % [display_mode(mode), format_result_number(int(score)), "pt" if int(score) == 1 else "pts"]
   if mode == "chase":
    top_line += "  /  " + ("LAST HEART" if running and hearts == 1 else "%d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"])
-  hud.text = "%s\n%s m  %s  %s\n%s" % [top_line, format_result_number(int(distance)), live_treat_count(), timer, best_line]
+  # C1919: the third cell was a bare clock ("26 m  0 treats  16s"), the last
+  # HUD number with no label, while Story and Mission both say "Time 16s".
+  # Name it here too so the cell reads as the run clock at a glance.
+  hud.text = "%s\n%s m  %s  Time %s\n%s" % [top_line, format_result_number(int(distance)), live_treat_count(), timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4):
   var shadow_close: bool = shadow_gap < 6.0 and running
   # C1826: inside the band, name the treats that clear it - the live HUD is
@@ -7173,7 +7176,7 @@ func adapt_layout():
    var chip_right: float = hud.position.x + hud.size.x + 12.0
    var pause_left: float = pause_button.position.x - 12.0
    banner_cap = minf(banner_cap, 2.0 * minf(size.x * 0.5 - chip_right, pause_left - size.x * 0.5))
-   banner_cap = maxf(banner_cap, 354.0)
+   banner_cap = maxf(banner_cap, 240.0)
   message.size.x = minf(widest, banner_cap)
   message.position.x = (size.x - message.size.x) * 0.5
  else:

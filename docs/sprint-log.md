@@ -9174,3 +9174,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. [Probe](sprint-probes/c1877-fresh-card-top.gd) on the dense Chase results card at 1082x500: before the fix the second card opened at scroll 55 of 77 with the cue hidden; after it opens at 0 with the cue visible. A player who scrolls a card and stays on it keeps their position.
 - Regression: full run 109/109 (logs /tmp/full-2224), including new Card Scroll Fit asserts for the fresh-card reset and cue.
 - Notes: layout-only change; no gameplay numbers touched.
+
+### Cycle 1878 (Dec 24) - Let the wheel scroll the summary when it is over the cue (c894391e)
+- What: the "scroll for more" cue takes the pointer, so a wheel turn over it did nothing while the same turn over the summary moved it. The cue now passes wheel up and down to the summary and keeps its click for paging down.
+- Verdict: improved. [Probe](sprint-probes/c1878-cue-wheel.gd) on the dense Chase results card at 1082x500: a wheel notch over the cue moved the window from 0 to 48 where it stayed at 0 before, and a notch over the summary body still scrolls (65). The cue stays visible until the last line.
+- Regression: Card Scroll Fit (new wheel-over-cue assert), Ink & Jade UI, Pause Guard, Stats In Play 4/4. Full run 109/109 at 22:27 (logs /tmp/full-2224).
+- Notes: layout and input only; no gameplay numbers touched.

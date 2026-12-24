@@ -9347,3 +9347,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe measured the +25 CHAIN pop centred on the head (0.0px clearance) at 1.0 and 28.4px above it at 1.8. Inspected the pair: [chain pop on the runner](sprint-shots/c1905-chain-low-1082x500.png) / [chain pop clear of the runner](sprint-shots/c1905-chain-high-1082x500.png).
 - Regression: Game Feel, Systems, Near Miss, Stats In Play, Shadow Creep, Control Options 6/6.
 - Notes: item-anchored pops (+10, +50, SKY TREAT) stay where they are, since they mark the item rather than the player.
+
+### Cycle 1906 (Dec 25) - Stop the opening banner drawing through the progress line (f594fed3)
+- What: for the first 7s of every run the three-line opening banner and the progress line were drawn on top of each other (34px overlap at 1082x500): the reflow that separates them only ran when a story strip was up, and its font-metric height estimate also missed the line spacing (66px for a banner the label draws 72px tall). The progress line now sits below the banner in every mode, and the card backing behind the banner covers all three lines.
+- Verdict: improved. Probe measured the banner bottom at 172 and the progress line at 155 (overlap 17px) before, 182 after (10px clearance), in endless, daily and mission. Inspected the pair: [progress line through the banner](sprint-shots/c1906-banner-overlap-1082x500.png) / [banner clear](sprint-shots/c1906-banner-clear-1082x500.png), plus [endless](sprint-shots/c1906-banner-clear-endless-1082x500.png).
+- Regression: Card Scroll Fit, Compact Moon Layout, HUD Telemetry, Opening Card, How To Play, Stats In Play, Pause Guard, Game Feel, Daily Ritual 9/9.
+- Notes: the banner box itself is unchanged at 120px; only the progress line and the backing follow the real text height. Cards and pause screens are unaffected (the reflow is gated on a running level).

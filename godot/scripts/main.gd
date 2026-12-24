@@ -6803,6 +6803,9 @@ func summary_at_end() -> bool:
 # below. Static text, so it needs no motion gate.
 func refresh_summary_cue() -> void:
  if summary_cue == null or not is_instance_valid(summary_cue): return
+ # C1891: state the fact, not one gesture: the cue is tapped, clicked,
+ # wheeled and pressed with a controller, so name none of them.
+ summary_cue.text = "more below"
  var show_cue := summary_scrolls() and summary_scroll.visible and not summary_at_end()
  summary_cue.visible = show_cue
  if not show_cue: return

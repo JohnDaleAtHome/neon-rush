@@ -9397,3 +9397,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Regression sweep (Dec 25, 02:57 SGT)
 - Full 112-suite run green in five batches after cycles 1910-1911: 24/24, 22/22, 22/22, 22/22, 22/22.
+
+### Cycle 1912 (Dec 25) - Let a routine pop give up its slot before an announcement does (96a6ef32)
+- What: with both callout slots full the oldest retired, so a routine +20 landing a moment after THE GUARDIAN WAKES cut the announcement short. A routine pop now gives up its slot first; only an all-announcement screen retires by age.
+- Verdict: improved. Probe spawned the announcement then three +20s: before, the announcement was gone by the second short spawn; after, it survives all three and the +20s retire among themselves.
+- Regression: Game Feel, Comfort Options, Stats In Play, Callout Ceiling, Banner Clearance, Near Miss, Systems 7/7.
+- Notes: routine means fewer than 12 characters, so GO!, +20, LIMBO! and SO CLOSE! yield first while SO CLOSE! CHAIN LOST style lines keep their time.

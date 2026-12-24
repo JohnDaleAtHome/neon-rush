@@ -4985,13 +4985,17 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  if mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) < previous_distance:
   result_note += "\nBest distance %sm" % format_result_number(previous_distance)
  # C1824: name how often a treat pulled the run back out of TOO CLOSE.
- if mode == "chase" and shadow_reliefs > 0:
-  result_note += "\nBreathing room earned %d %s" % [shadow_reliefs, "time" if shadow_reliefs == 1 else "times"]
  # C1819: a Chase run that ended on a hazard never said how close the Shadow
  # came - the gap only lived in the live HUD. Name the run's closest gap, but
  # not on a catch (that card already says the Shadow reached you).
- if mode == "chase" and title_override != "CAUGHT" and closest_shadow_gap <= 14.0:
-  result_note += "\nClosest Shadow %.1fm" % closest_shadow_gap
+ # C1872: the two facts share one line so a dense Chase card stays shorter.
+ if mode == "chase":
+  var shadow_bits := PackedStringArray()
+  if title_override != "CAUGHT" and closest_shadow_gap <= 14.0:
+   shadow_bits.append("Closest Shadow %.1fm" % closest_shadow_gap)
+  if shadow_reliefs > 0:
+   shadow_bits.append("breathing room earned %d %s" % [shadow_reliefs, "time" if shadow_reliefs == 1 else "times"])
+  if not shadow_bits.is_empty(): result_note += "\n" + " · ".join(shadow_bits)
  # W26 cycle 1806: a x3 callout flashes for a second and is gone - keep the
  # run's best near-miss streak on the results card (display only).
  if best_near_miss_streak >= 2 and mode in ["easy", "normal", "hard", "chase"]:

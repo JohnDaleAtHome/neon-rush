@@ -65,7 +65,7 @@ func run():
  g.finish_run("A tall block took your last heart.")
  var card: String = g.message.text
  assert("Closest Shadow 4.2m" in card, card)
- assert("Breathing room earned 1 time" in card, card)
+ assert("Closest Shadow 4.2m · breathing room earned 1 time" in card, card)
  # C1832: the pause card names the Chase distance record, with the gap when
  # the run is within a tenth of it and the record once it passes.
  g.mode = "chase"

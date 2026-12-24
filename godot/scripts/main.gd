@@ -2324,10 +2324,18 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color):
     placed = true
     break
   if placed: break
-  # Every slot taken: retire the oldest callout so the newest still reads.
+  # Every slot taken: retire a routine pop so the newest still reads.
+  # C1912: retiring strictly by age could cut a long announcement short a
+  # moment after it appeared because a routine +20 wanted the slot.
   if score_pops.is_empty(): break
-  var oldest = score_pops.pop_front()
-  if is_instance_valid(oldest.node): oldest.node.queue_free()
+  var victim = null
+  for pop in score_pops:
+   if is_instance_valid(pop.node) and pop.node.text.length() < 12:
+    victim = pop
+    break
+  if victim == null: victim = score_pops[0]
+  score_pops.erase(victim)
+  if is_instance_valid(victim.node): victim.node.queue_free()
  if not placed: return
  var label = Label3D.new()
  label.text = text

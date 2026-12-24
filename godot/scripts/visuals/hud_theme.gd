@@ -68,7 +68,9 @@ static func story_hint(level: int, buttons: bool) -> String:
 	if level == 3:
 		return "Whirlpools: " + ("JUMP or Space.\nLightning arches: SLIDE or Down." if buttons else "swipe up or Space.\nLightning arches: swipe down or Down key.")
 	if level == 4:
-		return "Shadow closes 1.1m a second. Treats push it back 1.4m.\n" + ("All-lane gap: JUMP/Space as bridge falls." if buttons else "All-lane gap: swipe up/Space as bridge falls.")
+		# C1858: the chapter runs the same Shadow as Chase - say the same caveat
+		# about the shield that the Chase banner and Help now carry.
+		return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA shield won't stop it.\n" + ("All-lane gap: JUMP/Space as bridge falls." if buttons else "All-lane gap: swipe up/Space as bridge falls.")
 	return LEVEL_HINTS[level]
 
 

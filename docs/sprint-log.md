@@ -9394,3 +9394,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe measured the cap's screen position against the ceiling: in portrait the first slot capped at 262.5 with a 270 ceiling (7.5px inside the HUD text) before; after, every slot stops 2-3px below the ceiling at both 390x844 and 1082x500.
 - Regression: Game Feel, Comfort Options, Stats In Play, Banner Clearance, Near Miss, Systems 6/6.
 - Suite: new test_callout_ceiling.gd pins the ceiling, the rise cap and the long-text life; suite count 112, batch b1 carries it.
+
+### Regression sweep (Dec 25, 02:57 SGT)
+- Full 112-suite run green in five batches after cycles 1910-1911: 24/24, 22/22, 22/22, 22/22, 22/22.

@@ -9382,3 +9382,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Regression sweep (Dec 25, 02:45 SGT)
 - Full 111-suite run green in five batches after cycles 1908-1909: 23/23, 22/22, 22/22, 22/22, 22/22.
+
+### Cycle 1910 (Dec 25) - Give a long announcement time to be read (27010406)
+- What: every callout lived exactly 0.7s, so an eighteen-letter announcement was gone before it could be read. Reading time now scales with the text, 0.7s up to 1.15s; GO!, +20, SO CLOSE! and 250M DONE! keep 0.7s.
+- Verdict: improved. Probe: at age 0.76 the long announcement was already freed before, and is still on screen at age 0.78 (20% opacity) after. Inspected the pair: [callout gone at 0.76s](sprint-shots/c1910-long-callout-gone-1082x500.png) / [callout still up](sprint-shots/c1910-long-callout-still-up-1082x500.png).
+- Regression: Game Feel, Comfort Options, Stats In Play, Systems, Near Miss, Cue Pass, Banner Clearance, Bridge Payoffs 8/8.
+- Notes: the rise cap from cycle 1909 means a longer life cannot walk a callout into the objective line, so the two changes hold together.

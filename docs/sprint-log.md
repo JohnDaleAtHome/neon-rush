@@ -9588,3 +9588,11 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   test_stats_csv, test_popup_focus, test_run_history_sort,
   test_run_history_navigation.
 - Commit: 0f018c65
+
+## Full 112-suite sweep - Dec 25 07:12 SGT (after C1932)
+- 112/112 passed, 0 failed (`/tmp/logs-sweep1`). Slowest: test_difficulty_matrix
+  58.9s, test_session_proxies 13.2s, test_eclipse_mask 5.0s, test_reunion_card
+  4.4s. Everything else under 3s.
+- Note for the next sweeps: test_difficulty_matrix alone needs ~60s, so a single
+  14-file batch that includes it blows the 118s command cap. Keep it in its own
+  chunk.

@@ -21,7 +21,7 @@ func run():
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")
  assert("From Silver Dunes through Shadow Comet, survive until the timer ends. PATH TO shows your progress. SURVIVE counts down the last five seconds." in help.SECTIONS[2][1])
  assert("Gather six dew drops in the Meadow on Earth, then choose TAKE MOON DEW VIAL." in help.SECTIONS[2][1])
- assert("STORM SEA EXIT: stay in the clear center lane to the far end. The Tide Pearl saves there. In the side lanes, jump waves and slide under arches." in help.SECTIONS[2][1])
+ assert("STORM SEA EXIT: stay in the clear center lane to the far end. The Tide Pearl saves there. Jump waves on the left, or slide under arches on the right. To get back to center, move right from the wave lane or left from the arch lane." in help.SECTIONS[2][1])
  assert("Crossings marked AUTO need no input." in help.SECTIONS[2][1])
  assert("After each timer, choose the action to start the crossing: LIFT SILVER LANTERN, HELP THE FIREFLY, SPEAK KINDLY TO THE TURTLE or OFFER A MOCHI." in help.SECTIONS[2][1])
  var save_steps: PackedStringArray = help.SECTIONS[3][1].split("\n")

@@ -337,6 +337,8 @@ const SHADOW_INITIAL_GAP := 20.0
 var shadow_gap = SHADOW_INITIAL_GAP
 # C1819: the closest the Shadow ever got this run - the results card names it.
 var closest_shadow_gap = SHADOW_INITIAL_GAP
+# C1824: how many times a treat bought the run breathing room from TOO CLOSE.
+var shadow_reliefs = 0
 var shadow_warning_active := false
 var story_line = ""
 var story_line_time = 0.0
@@ -1526,6 +1528,7 @@ func start_level(play_start_cue: bool = true):
  guard = 0
  shadow_gap = SHADOW_INITIAL_GAP
  closest_shadow_gap = SHADOW_INITIAL_GAP
+ shadow_reliefs = 0
  shadow_warning_active = false
  boss_hp = guardian_max_hp()
  guardian_waver_announced = false
@@ -3483,6 +3486,7 @@ func _process(dt):
      # CLOSE! window earns a relief beat - the escape was only inferable
      # from the HUD number before.
      if gap_before < 6.0 and shadow_gap >= 6.0:
+      shadow_reliefs += 1
       pickup_feedback = "BREATHING ROOM"
       pickup_feedback_time = 1.4
       shadow_relief_due = true
@@ -4865,6 +4869,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     result_note += "\n%dm short of finish · New route next" % remaining
    else:
     result_note += "\nNext run uses today's new route."
+ # C1824: name how often a treat pulled the run back out of TOO CLOSE.
+ if mode == "chase" and shadow_reliefs > 0:
+  result_note += "\nBreathing room earned %d %s" % [shadow_reliefs, "time" if shadow_reliefs == 1 else "times"]
  # C1819: a Chase run that ended on a hazard never said how close the Shadow
  # came - the gap only lived in the live HUD. Name the run's closest gap, but
  # not on a catch (that card already says the Shadow reached you).

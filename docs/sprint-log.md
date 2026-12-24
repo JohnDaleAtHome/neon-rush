@@ -9264,3 +9264,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe measured 0 movement on every page key before the change, and after it PageDown 0 to 66 (the window's whole range), Home back to 0, End to 66 with the cue clearing, and Down still handing focus to the next control.
 - Regression: Card Scroll Fit, Pause Guard, Ink & Jade UI, Control Options 4/4.
 - Notes: keyboard only; the cue button, wheel, tap and touch drag are unchanged. Controller players reach the same paging by focusing the cue and pressing it.
+
+### Cycle 1893 (Dec 25) - Page the summary even when focus is on a card button (51b16591)
+- What: C1892 taught the focused summary to page, but a keyboard player who had tabbed onto RETRY or the mode list got nothing, because the page keys only worked with the scroll window itself focused. PageDown, PageUp, Home and End now page the summary wherever focus is, and focus stays where the player put it.
+- Verdict: improved. Probe measured the whole range 0 to 66 from the scroll window, then with focus on RETRY CHASE: PageDown 0 to 66, End 66, Home back to 0, PageUp 0, focus still on the button throughout and the cue clearing and returning with the position.
+- Regression: Card Scroll Fit, Pause Guard, Control Options, Ink & Jade UI, Game Feel, Systems 6/6.
+- Notes: keyboard only and no layout change, so no screenshots. The page keys do nothing when no summary is scrolling.

@@ -6475,16 +6475,22 @@ func open_stats():
  # near-identical lines (447px of panel) saying nothing. One line says it once;
  # the per-mode breakdown comes back the moment any mode has a record.
  var record_blocks: PackedStringArray = []
- var any_record_detail := false
+ var empty_modes: PackedStringArray = []
  for key in mode_names:
   var block := mode_records_text(key, stats.get(key,{}))
-  record_blocks.append(block)
-  if block != "%s: No records yet" % display_mode(key): any_record_detail = true
- if any_record_detail:
-  for block in record_blocks:
-   records.text += block + "\n\n"
- else:
+  if block == "%s: No records yet" % display_mode(key):
+   empty_modes.append(display_mode(key))
+  else:
+   record_blocks.append(block)
+ # C1934: a mode with no record used to print its own block between the modes
+ # that had one, so five "No records yet" panels split the real records apart.
+ # The modes that do have records come first; the rest are named on one line.
+ for block in record_blocks:
+  records.text += block + "\n\n"
+ if record_blocks.is_empty():
   records.text += "No records yet in any mode. Finish a run to set your first.\n\n"
+ elif not empty_modes.is_empty():
+  records.text += "No records yet: %s.\n\n" % ", ".join(empty_modes)
  records.add_theme_font_size_override("font_size",15)
  list.add_child(records)
  var export_note = Label.new()

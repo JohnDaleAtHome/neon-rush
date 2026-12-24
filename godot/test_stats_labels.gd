@@ -57,7 +57,8 @@ func run():
  assert("Story counts level attempts, not full journeys." in rendered)
  assert("Best score: 1,028 pts" in rendered)
  assert("Longest distance: 364m" in rendered)
- assert("MISSION: No records yet" in rendered)
+ # C1934: the modes with no record are named on one line after the real ones.
+ assert("No records yet: CHILL, CLASSIC, RUSH, CHASE, MISSION, DAILY." in rendered)
  assert(g.totals == {"runs":1234,"distance":98765,"treats":12345,"seconds":100} and g.stats.story == snapshot)
  g.popup_stack.back().free()
  assert(g.apply_stats_data({"records":{"normal":record},"history":[]}))

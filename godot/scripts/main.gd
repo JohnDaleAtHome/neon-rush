@@ -813,7 +813,10 @@ func pause_shadow_advice() -> String:
  # said nothing about the clock behind it - the Shadow closes 1.1m a second
  # (shadow_gap -= dt * 1.1) and a treat buys 1.4m. Name both.
  if shadow_gap >= 14.0: return ""
- if shadow_gap >= 6.0: return "\nShadow closes 1.1m a second. A treat buys 1.4m."
+ if shadow_gap >= 6.0:
+  # C1853: the rate told the player how fast the gap closed but not how long
+  # they had - the band starts at 6m, so the wait is (gap - 6) / 1.1 seconds.
+  return "\nTOO CLOSE in %.1fs · a treat buys 1.4m." % ((shadow_gap - 6.0) / 1.1)
  return "\nGrab treats. Shield won't stop Shadow." if shield else "\nGrab treats to push Shadow back."
 
 func starlight_seconds_left() -> int:

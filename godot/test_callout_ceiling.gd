@@ -35,5 +35,15 @@ func run():
   elif pop.node.text=="THE GUARDIAN WAKES": long_life=pop.life
  assert(is_equal_approx(short_life,0.7),"short callout life is %.2f" % short_life)
  assert(long_life>0.9,"long callout life is %.2f" % long_life)
- print("PASS callouts stay below the objective line, rise is capped, long text lives longer")
+ # C1912: a routine pop yields its slot before an announcement does.
+ g.score_pops.clear()
+ g.spawn_score_pop(g.player.position + Vector3(0,1.8,0),"THE GUARDIAN WAKES",Color("ffffff"))
+ g.spawn_score_pop(g.player.position + Vector3(0,1.8,0),"+20",Color("ffffff"))
+ for k in range(3): g.spawn_score_pop(g.player.position + Vector3(0,1.8,0),"+20",Color("ffffff"))
+ var announced:=false
+ for pop in g.score_pops:
+  if pop.node.text=="THE GUARDIAN WAKES": announced=true
+ assert(announced,"a routine pop retired the announcement")
+ assert(g.score_pops.size()<=4,"callout list overran its cap")
+ print("PASS callouts stay below the objective line, rise is capped, long text lives longer, announcements outlive routine pops")
  quit()

@@ -9353,3 +9353,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe measured the banner bottom at 172 and the progress line at 155 (overlap 17px) before, 182 after (10px clearance), in endless, daily and mission. Inspected the pair: [progress line through the banner](sprint-shots/c1906-banner-overlap-1082x500.png) / [banner clear](sprint-shots/c1906-banner-clear-1082x500.png), plus [endless](sprint-shots/c1906-banner-clear-endless-1082x500.png).
 - Regression: Card Scroll Fit, Compact Moon Layout, HUD Telemetry, Opening Card, How To Play, Stats In Play, Pause Guard, Game Feel, Daily Ritual 9/9.
 - Notes: the banner box itself is unchanged at 120px; only the progress line and the backing follow the real text height. Cards and pause screens are unaffected (the reflow is gated on a running level).
+
+### Regression sweep (Dec 25, 02:10 SGT)
+- Full 110-suite run green in five batches after cycles 1904-1906: 22/22, 22/22, 22/22, 22/22, 22/22.

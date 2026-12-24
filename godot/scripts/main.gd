@@ -337,6 +337,10 @@ const SHADOW_INITIAL_GAP := 20.0
 var shadow_gap = SHADOW_INITIAL_GAP
 # C1819: the closest the Shadow ever got this run - the results card names it.
 var closest_shadow_gap = SHADOW_INITIAL_GAP
+# C1852: the TOO CLOSE band was colour only - no cue marked the moment the
+# Shadow crossed into it. One warning per entry, re-armed when it backs off.
+var shadow_close_cue_t = 0.0
+var shadow_close_cue_armed = true
 # C1824: how many times a treat bought the run breathing room from TOO CLOSE.
 var shadow_reliefs = 0
 var shadow_warning_active := false
@@ -1560,6 +1564,8 @@ func start_level(play_start_cue: bool = true):
  guard = 0
  shadow_gap = SHADOW_INITIAL_GAP
  closest_shadow_gap = SHADOW_INITIAL_GAP
+ shadow_close_cue_t = 0.0
+ shadow_close_cue_armed = true
  shadow_reliefs = 0
  shadow_warning_active = false
  boss_hp = guardian_max_hp()
@@ -3019,6 +3025,18 @@ func _process(dt):
  if shadow_mode:
   shadow_gap -= dt * 1.1
   if running and shadow_gap < closest_shadow_gap: closest_shadow_gap = shadow_gap
+  # C1852: crossing into the TOO CLOSE band played nothing - the HUD row and
+  # the red creep were the only signs. Sound the entry once, then re-arm when
+  # the Shadow backs off (a treat buys 1.4m), with a short cooldown so a gap
+  # hovering on 6.0m cannot machine-gun the cue.
+  shadow_close_cue_t = maxf(0.0, shadow_close_cue_t - dt)
+  if shadow_gap >= 6.0:
+   shadow_close_cue_armed = true
+  elif running and shadow_close_cue_armed and shadow_close_cue_t <= 0.0:
+   shadow_close_cue_armed = false
+   shadow_close_cue_t = 4.0
+   sound("bolt_warning", 0.72, -16.0)
+   if options.sound and not audio_players.is_empty(): audio_players.back().set_meta("shadow_warning", true)
   # W26 cycle 43: the shadow was only a HUD number - now it looms on screen.
   # W26 cycle 696: reduced motion gets the same looming vignette, held
   # steady instead of pulsing (c687's lane-paint rule) - the creation gate

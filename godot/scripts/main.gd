@@ -3016,7 +3016,12 @@ func _process(dt):
    elif hearts == STARTING_HEARTS: advice = "Shadow gains over time. Grab treats."
    if mode == "story":
     record_story_attempt("shadow checkpoint retry")
-    show_beat("The silver bell rings", catch_result + "\n" + advice + "\n" + checkpoint_pieces_text(), "RETRY CHECKPOINT")
+    # C1827: the Chase card counts the breathing-room escapes (c1824); the
+    # Shadow Comet checkpoint card runs the same Shadow and never said.
+    var escape_note := ""
+    if shadow_reliefs > 0:
+     escape_note = "\nBreathing room earned %d %s" % [shadow_reliefs, "time" if shadow_reliefs == 1 else "times"]
+    show_beat("The silver bell rings", catch_result + "\n" + advice + escape_note + "\n" + checkpoint_pieces_text(), "RETRY CHECKPOINT")
     sound("bell")
    else:
     # W26 cycle 201: the story shadow-catch rings the bell; the chase-mode

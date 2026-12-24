@@ -9367,3 +9367,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 ### Verification (Dec 25) - Short-landscape results card still fits
 - Re-checked the parent's Dec 24 short-landscape requirement after cycle 1906: at 844x390 the results card with the mode dropdown up (7 controls) lays out panel 179-489 in a 500-tall logical canvas and the last button ends at 483, so every action button stays on screen and the summary does not need to scroll. Probe: docs/sprint-probes/c1907-results-card-fit.gd, shot: docs/sprint-shots/c1907-results-844x390.png.
 - No cycle commit this wake: the HUD label sweep and the card check both came back clean, so there was no improvement to make without changing Vic's taste.
+
+### Cycle 1908 (Dec 25) - Keep stacked callouts off the objective line and banner (f0984106)
+- What: the callout ladder (cycle 1902) could place a third and fourth pop above the objective line, so a busy moment printed a callout straight through GATHER MOCHI and through the opening banner's last line. Slots that would land above the objective line now stay closed and the oldest callout retires instead.
+- Verdict: improved. Deterministic probe spawned four callouts in one frame: before, the third sat at screen y 205.3 (on the objective line, band top 222) and the fourth at 165.7 (on the banner's third line); after, two callouts at 280.1 and 243.4, none in the HUD band. Inspected the pair: [callouts over the HUD](sprint-shots/c1908-callouts-on-hud-1082x500.png) / [callouts clear](sprint-shots/c1908-callouts-clear-1082x500.png).
+- Regression: Game Feel, Near Miss, Systems, Cue Pass, Shadow Creep, Control Options, Banner Clearance, Stats In Play, Bridge Payoffs 9/9.
+- Notes: the ceiling is the objective line's bottom plus 6px, so it follows the line wherever the layout puts it; a callout anchored above the ceiling (an item pop high on screen) is left alone rather than dropped.

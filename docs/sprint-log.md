@@ -9302,3 +9302,5 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Inspected the Keyboard section at a short landscape screen before and after: [before](sprint-shots/c1898-help-before-844x390.png) / [after](sprint-shots/c1898-help-after-844x390.png). The new line sits on its own row under Pause / resume, wraps to three lines and clips nothing.
 - Regression: How to Play, Popup Focus, Control Options, Settings Footer 4/4.
 - Notes: copy only. The first attempt ran the sentence onto the Pause / resume line, which read as one long control; the inspected shot showed it and it was split onto its own line before committing.
+
+- Full regression: 109/109 on 854d11f4 at 01:17 SGT (44/22/22/21 batches, one PASS per suite), covering the C1895-C1898 focus, scrollbar and copy changes.

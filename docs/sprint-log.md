@@ -9329,3 +9329,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Notes: at most four callouts are live at once, and a fifth retires the oldest. No text, colour or timing changed.
 
 - Full regression: 110/110 on 1a761e99 at 01:52 SGT (44/22/22/22 batches, one PASS per suite, including the new test_scroll_keys suite).
+
+### Cycle 1903 (Dec 25) - Lift the heart-loss pop off the runner too (6d03c685)
+- What: the red -1 HEART pop spawned at 1.6 units, which put it on the runner's head and hid the flinch it was reporting. It now spawns at 2.4, the same height as the distance pop, so the character stays visible while the cost is named.
+- Verdict: improved. Probe measured the pop anchor 21.2px above the head at 1.6 and 50.3px at 2.4 at the same player position, in a live Frost Crossing. Inspected the pair: [pop on the runner](sprint-shots/c1903-heart-low-844x390.png) / [pop clear of the runner](sprint-shots/c1903-heart-high-844x390.png).
+- Regression: Game Feel, Shadow Creep, Systems, Near Miss, Control Options, Bridge Payoffs 6/6.
+- Notes: the pop stays feel-gated as before, so reduced-motion and light players still get the text strip instead. No timing or colour changed.

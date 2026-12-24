@@ -6787,7 +6787,13 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   summary_cue.add_theme_font_size_override("font_size", 11)
   summary_cue.add_theme_color_override("font_color", Color(NeonHudTheme.ACCENT, 0.92))
   summary_cue.add_theme_stylebox_override("normal", summary_cue_style())
-  summary_cue.mouse_filter = Control.MOUSE_FILTER_IGNORE
+  # C1876: tapping the cue pages the summary down, so a mouse or touch player
+  # has a target to press instead of guessing that the window scrolls.
+  summary_cue.mouse_filter = Control.MOUSE_FILTER_STOP
+  summary_cue.gui_input.connect(func(event):
+   if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+    summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + summary_scroll.size.y * 0.85)
+    refresh_summary_cue.call_deferred())
   overlay_root.add_child(summary_cue)
   overlay_root.move_child(summary_cue, panel.get_index())
  if message.get_parent() != summary_scroll:

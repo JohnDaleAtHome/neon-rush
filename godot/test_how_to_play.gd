@@ -77,7 +77,7 @@ func run():
  assert("SLIDE: As an arch nears, tap SLIDE, press Down or S, or swipe down. If you slid too early, slide again before the arch reaches you to stay low. A clean slide adds no points. Motion: reduced or Fewer visual effects can show a steady CLEAN SLIDE notice in the status strip instead of the moving LIMBO! pop-up." in help.SECTIONS[5][1])
  assert("One hit ends the run unless you have a shield." in help.SECTIONS[4][1].split("\n")[-1])
  assert("A same-day replay keeps your clear and streak, even if you crash." in mode_tips[-1])
- assert("You can still improve your best Daily score." in mode_tips[-1])
+ assert("You can set or beat your Daily best even if you crash before 300m." in mode_tips[-1])
  assert("Reach 300m to clear it. Your first clear starts day 1 of your streak." in mode_tips[-1])
  assert("On a first-clear attempt, HALFWAY TO YOUR FIRST CLEAR appears at 150m." in mode_tips[-1])
  assert("Missed a day? Your next clear starts a new streak at day 1." in mode_tips[-1])

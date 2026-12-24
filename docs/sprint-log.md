@@ -9278,3 +9278,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Notes: dragging the scrollbar and a touch drag stay continuous, since those are free-position gestures. Home and End still go to the top and bottom of the text.
 
 - Full regression: 109/109 on e20c249e at 01:06 SGT (44/22/22/21 batches, one PASS per suite, exact root inventory), covering the C1892-C1894 input changes.
+
+### Cycle 1895 (Dec 25) - Keep focus when the scroll cue hides (cc0de0ae)
+- What: pressing the "more below" cue with a keyboard or controller paged the summary to the end, the cue hid, and focus went nowhere. The probe measured no focus owner afterwards and Tab did not restore one, so the player was stranded on the card. Focus now moves to the summary window they were reading, and Tab carries on to the card's buttons.
+- Verdict: improved. Probe: before, cue_visible=false with owner=null and Tab leaving it null; after, the summary window holds focus and Tab moves to the next visible button.
+- Regression: Card Scroll Fit, Pause Guard, Ink & Jade UI, Control Options, Systems 5/5.
+- Notes: input only, no layout change. The cue still hides at the end of the text as before.

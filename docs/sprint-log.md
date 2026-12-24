@@ -9418,3 +9418,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Note (Dec 25) - The finale capture tool leaves the guardian bar up
 - tools/w25_finale_capture.gd calls begin_finale() directly, so boss_hp is still 3 there and the boss HP bar (chain_bar in its guardian colour) draws at the default slot under the HUD chip with no label. In real play begin_finale() only runs when boss_hp <= 0 (main.gd:3449-3453), and the bar's visibility test (running and not paused and boss_hp > 0) then hides it. Not a defect: zero boss_hp before capturing if the bar should be absent.
+
+### Abandoned attempt (Dec 25) - popup "more below" cue
+- Tried to give scrollable popups the card's "more below" cue: a Button in the overlay that pages the list, plus a reserved strip under the scroll window. The cue itself worked (visible only while content remains, paged 0 -> 380 on press, hid at the end, scroll window grew back).
+- Reverted, not committed: the third overlay child broke test_popup_focus's footprint assertion (fixable), and reserving the strip by swapping the panel stylebox made test_how_to_play and test_settings_footer time out - a layout feedback loop between the stylebox change, scroll.resized and the refresh. Both pass again on the reverted tree.
+- Next attempt should reserve the strip structurally (build the popup body and a fixed footer row in a VBox) rather than by swapping the panel style mid-layout. Popups already carry a gold scrollbar, so this is polish, not a defect.

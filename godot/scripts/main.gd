@@ -6372,7 +6372,7 @@ func illustrated_menu_text() -> String:
   # C1830: the picker named hits and treats but not the clock - a player could
   # not tell why the gap closed while they played safe (the banner says it, but
   # the menu is where Chase is chosen).
-  return "Mochi and the Moon Bridge\n\nTreats repel Shadow. It gains over time.\nLost hearts draw it in.\nShield blocks a hit, not Shadow.\nGold goal: 250m and 10 treats."
+  return "Mochi and the Moon Bridge\n\nTreats repel Shadow. It gains 1.1m a second.\nEach lost heart draws it in 4.5m.\nShield blocks a hit, not Shadow.\nGold goal: 250m and 10 treats."
  if mode in ["easy", "normal", "hard"]:
   var pace: String = {"easy": "gentle", "normal": "standard", "hard": "fast"}[mode]
   # C1831: close dodges are the mode's second scoring route and the picker

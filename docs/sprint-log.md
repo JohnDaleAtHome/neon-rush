@@ -9032,3 +9032,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: C1852 added a short tone the moment the Shadow enters the TOO CLOSE band. Help described the band and the screen darkening but never the sound, so the new cue had no explanation. The CHASE tip now reads "TOO CLOSE! starts at 6m, a short tone marks the moment it enters the band, and the screen starts to darken from 14m."
 - Verdict: improved. The [probe](sprint-probes/c1854-help-too-close-tone.gd) reads the MODES section: the tone sentence is present and the band and pace sentences from C1847 and C1844 still read correctly. Inspected [portrait before](sprint-shots/c1854-help-too-close-tone-320x568-before.png) / [after](sprint-shots/c1854-help-too-close-tone-320x568-after.png) and [landscape before](sprint-shots/c1854-help-too-close-tone-844x390-before.png) / [after](sprint-shots/c1854-help-too-close-tone-844x390-after.png); the paragraph reflows inside the popup at both sizes.
 - Regression: How To Play 1/1. Copy only, no gameplay or balance change.
+
+### Full regression 108/108 (Dec 24 19:05 SGT)
+- Full native suite: 108/108 passed in 3 batches (all green, 0 failed), run after cycles C1850-C1854. Covers the hourly gate (previous full green 18:05 SGT).
+- Logs: /tmp/c1855-full (one log per suite).

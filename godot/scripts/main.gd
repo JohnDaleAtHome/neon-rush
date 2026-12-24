@@ -2292,7 +2292,7 @@ func hud_text_ceiling() -> float:
  if not progress_label.is_visible_in_tree() or progress_label.text.strip_edges() == "": return 0.0
  return progress_label.get_global_rect().end.y + 6.0
 
-func spawn_score_pop(at: Vector3, text: String, tint: Color):
+func spawn_score_pop(at: Vector3, text: String, tint: Color, important := false):
  if score_pops.size() >= 4: return
  # W26 cycle 71: never stack pops - a new pop rises above any live pop
  # crowding its slot so simultaneous callouts both stay readable.
@@ -2328,9 +2328,11 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color):
   # C1912: retiring strictly by age could cut a long announcement short a
   # moment after it appeared because a routine +20 wanted the slot.
   if score_pops.is_empty(): break
+  # C1914: routine pops yield first, so a dodge name or a story announcement
+  # is not cut short by the points pop that lands beside it.
   var victim = null
   for pop in score_pops:
-   if is_instance_valid(pop.node) and pop.node.text.length() < 12:
+   if is_instance_valid(pop.node) and not bool(pop.get("important", false)):
     victim = pop
     break
   if victim == null: victim = score_pops[0]
@@ -2365,7 +2367,7 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color):
  # C1910: a long announcement needs longer on screen than a two-letter pop.
  # Reading time scales with the words, from 0.7s up to 1.15s.
  var life := clampf(0.7 + 0.035 * float(text.length() - 10), 0.7, 1.15)
- score_pops.append({"node": label, "age": 0.0, "life": life, "cap_y": cap_y})
+ score_pops.append({"node": label, "age": 0.0, "life": life, "cap_y": cap_y, "important": important})
 
 func spawn_collect_spark(world_pos: Vector3):
  if not feel_allowed(): return
@@ -2843,7 +2845,7 @@ func _process(dt):
  var chain_loss_due: bool = chain_time <= 0 and chain == 2 and not magnet_expired
  if chain_time <= 0:
   if chain == 2:
-   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "SO CLOSE!", Color("d8ccff"))
+   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "SO CLOSE!", Color("d8ccff"), true)
    # W26 cycle 176: the 2/3 chain expiring was a feel-gated pop only - the
    # miss teaches the window, so name it in text too (c172-c175 parity).
    pickup_feedback = "SO CLOSE! CHAIN LOST"
@@ -2979,7 +2981,7 @@ func _process(dt):
    pickup_feedback = "BEST DISTANCE!"
    pickup_feedback_time = 1.6
    if feel_allowed():
-    spawn_score_pop(player.position + Vector3(0, 1.8, 0), "BEST DISTANCE!", Color("ffd76a"))
+    spawn_score_pop(player.position + Vector3(0, 1.8, 0), "BEST DISTANCE!", Color("ffd76a"), true)
     spawn_burst(player.position + Vector3(0, 1.1, 0), Color("ffd76a"), 10, 2.6, 3.0)
   elif tape_left < 90:
    if best_tape == null:
@@ -3254,7 +3256,7 @@ func _process(dt):
     apply_music()
     # W26 cycle 32: announce the phase shift - the world palette changes silently otherwise.
     if feel_allowed():
-     spawn_score_pop(player.position + Vector3(0, 2.2, 0), "THE SKY SHIFTS", Color("ffe9a8"))
+     spawn_score_pop(player.position + Vector3(0, 2.2, 0), "THE SKY SHIFTS", Color("ffe9a8"), true)
      flash_phase(Color(0.55, 0.75, 1.0))
     # Name the completed goal and the open route even without the effects.
     pickup_feedback = "SIX MOCHI FOUND · CROSSING OPEN"
@@ -3267,7 +3269,7 @@ func _process(dt):
     boss = create_guardian()
     apply_options()
     if feel_allowed():
-     spawn_score_pop(player.position + Vector3(0, 2.2, 0), "THE GUARDIAN WAKES", Color("ffb27a"))
+     spawn_score_pop(player.position + Vector3(0, 2.2, 0), "THE GUARDIAN WAKES", Color("ffb27a"), true)
      flash_phase(Color(1.0, 0.65, 0.35))
     # W26 cycle 172: same gap at the guardian wake - text parity with the pop.
     pickup_feedback = "THE GUARDIAN WAKES"
@@ -3501,7 +3503,7 @@ func _process(dt):
      # C1821: the streak only lived in the status strip, away from the lane
      # the eye is on - carry the multiplier on the score pop too.
      var dodge_text := "+15" if near_miss_streak < 2 else "+15 x%d" % near_miss_streak
-     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.8, 0), dodge_text, Color("9fd8ff")); spawn_whoosh(signf(item.position.x - player.position.x))
+     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.8, 0), dodge_text, Color("9fd8ff"), true); spawn_whoosh(signf(item.position.x - player.position.x))
      # C1828: a multiplier is more to read than a bare callout, so the streak
      # notice stays up longer than the first dodge's.
      pickup_feedback_time = 1.2 if near_miss_streak >= 2 else 0.9

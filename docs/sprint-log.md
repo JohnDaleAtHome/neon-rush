@@ -9003,3 +9003,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: the first line a Chase player reads said only "Shadow closes in. Treats push it back." It now reads "Shadow closes 1.1m a second. Treats push it back 1.4m.", the same figures Help (C1844), the Chase menu (C1845), the pause card (C1843) and the caught card (C1846) now use. The Shadow Comet banner shares the line.
 - Verdict: improved. The [probe](sprint-probes/c1849-chase-start-banner.gd) starts a Chase run with banners on: the banner carries the new line and the old wording is gone. Inspected [portrait before](sprint-shots/c1849-chase-start-banner-320x568-before.png) / [after](sprint-shots/c1849-chase-start-banner-320x568-after.png) and [landscape before](sprint-shots/c1849-chase-start-banner-844x390-before.png) / [after](sprint-shots/c1849-chase-start-banner-844x390-after.png); it wraps to two rows at 320px and the Arch and bridge lines still fit under it.
 - Regression: Stats In Play, Story Voice and How To Play 3/3 with the three exact-text asserts updated. Copy only, no gameplay or balance change.
+
+### Full regression 108/108 (Dec 24 18:05 SGT)
+- Full native suite: 108/108 passed in 3 batches (all green, 0 failed), run after cycles C1842-C1849. Covers the hourly gate (previous full green 17:27 SGT).
+- Logs: /tmp/c1850-full (one log per suite).

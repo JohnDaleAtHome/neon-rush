@@ -9228,3 +9228,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Measured on the dense Chase results card at 1082x500: the pill goes from 88x18 to 103x22 and still sits clear of the summary text. Inspected [before](sprint-shots/c1886-cue-before-1082x500.png) and [after](sprint-shots/c1886-cue-bigger-1082x500.png); the card keeps the same six summary lines and all six controls.
 - Regression: Card Scroll Fit, Pause Guard, Stats In Play, Ink & Jade UI 4/4, and the fit sweep (six of six cards with no control past the screen edge).
 - Notes: also re-checked two older findings before touching them, and left both alone: the endless "RUN COMPLETE" title on a crash is recorded art direction from cycle 274, and a results card already names the finished mode when the dropdown moves on (cycle 3513). No change made to either.
+
+### Cycle 1887 (Dec 25) - Let the wheel scroll the summary from anywhere on the card (fd18bfa2)
+- What: on a short screen the card's buttons cover most of it, and a wheel turn over one of them did nothing while the same turn over the summary moved it. The wheel over any card button now scrolls the summary, and the event is consumed so nothing behind it reacts.
+- Verdict: improved. [Probe](sprint-probes/c1887-wheel-over-buttons.gd) on the dense Chase results card at 1082x500: a notch with the pointer over RETRY CHASE moved the summary from 0 to 48, where it stayed at 0 before the change.
+- Regression: Card Scroll Fit (new assert), Pause Guard, Ink & Jade UI, Stats In Play 4/4.
+- Notes: the mode dropdown is a button too and takes the same path; a wheel over it scrolls the summary instead of opening the list, which it never did before.

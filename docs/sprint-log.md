@@ -9137,3 +9137,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Full regression 108/108 (Dec 24 21:32 SGT)
 - `python3 godot/tools/run_tests.py --godot <bin> --timeout 60 --logs /tmp/full-2128` over all 108 root suites, on main at `1f62b1a2` (post-C1871): 108/108 passed, 0 failed.
+
+### Cycle 1872 (Dec 24) - Chase results share the Shadow facts on one line (dfbdaa6d)
+- What: a dense Chase results card carried "Closest Shadow 6.1m" and "Breathing room earned 5 times" on two lines, which pushed the last control off a short landscape screen. They now share one line ("Closest Shadow 6.1m · breathing room earned 5 times"), keeping the wording the live notice uses.
+- Verdict: improved. The [probe](sprint-probes/c1872-chase-card-one-line.gd) finishes a full-history Chase run: the card goes from 10 explicit lines to 9, and in [landscape before](sprint-shots/c1872-chase-card-one-line-844x390-before.png) / [after](sprint-shots/c1872-chase-card-one-line-844x390-after.png) the last visible control moves from SETTINGS to THIS BROWSER STATS. [Portrait before](sprint-shots/c1872-chase-card-one-line-320x568-before.png) / [after](sprint-shots/c1872-chase-card-one-line-320x568-after.png) is unchanged in height because the merged line wraps there.
+- Regression: Shadow Readouts, Stats In Play and Pause Guard 3/3, with the results assert updated.
+- Open finding (not fixed here): a dense result card still runs past a 390px-tall landscape screen by about one button, and the portrait 320x568 dense card also loses its last control ([measurements](sprint-shots/c1872-chase-results-fit-844x390.png)). The gap-reduction path in adapt_layout is already at its minimum, so the remaining levers are smaller result text, a scrollable card, or trimming lines - a design call for Vic rather than a silent change.

@@ -9406,3 +9406,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Suite update (Dec 25) - callout retire order
 - test_callout_ceiling.gd also pins cycle 1912: three routine +20s arriving after THE GUARDIAN WAKES must not retire it, and the callout list must stay within its cap.
+
+### Cycle 1913 (Dec 25) - Show a callout at full strength while it appears (519d97a1)
+- What: callouts faded from the first frame, so one was already about a third transparent by the time the eye reached it and read as washed out over the road. Each callout now holds full opacity for the first 45% of its life and fades only at the end.
+- Verdict: improved. Probe sampled alpha at ~0.22s: 0.6 before, 1.0 after. Inspected the pair: [washed out](sprint-shots/c1913-callout-washed-1082x500.png) / [crisp](sprint-shots/c1913-callout-crisp-1082x500.png).
+- Regression: Game Feel, Comfort Options, Stats In Play, Callout Ceiling, Banner Clearance, Near Miss 6/6.
+- Notes: the callout still ends at zero alpha exactly when it expires, so nothing lingers; only the middle of the life got brighter.

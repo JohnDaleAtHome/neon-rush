@@ -5949,6 +5949,9 @@ func popup_frame(title: String) -> VBoxContainer:
  var scroll = ScrollContainer.new()
  scroll.follow_focus = true
  bg.add_child(scroll)
+ # C1896: popups scroll too, and a pale default bar on the ink panel reads as
+ # something left over. Give them the card's gold bar.
+ style_scroll_bar(scroll.get_v_scroll_bar(), 10.0)
  var arrange = func():
   var viewport_size = get_viewport().get_visible_rect().size
   var width = minf(370,viewport_size.x-20)
@@ -6819,10 +6822,9 @@ func refresh_summary_cue() -> void:
  # Sits in the reserved strip just under the scroll window, clear of the text.
  summary_cue.position = Vector2(summary_rect.end.x - w - 6.0, summary_rect.end.y + 2.0)
 
-func style_summary_scrollbar() -> void:
- # C1883: the default scrollbar is a pale grey bar that fights the ink and gold
- # card. Give it the card's own colours.
- var bar := summary_scroll.get_v_scroll_bar()
+# C1896: the default scrollbar is a pale grey strip that fights the ink and
+# gold surfaces, so every scrolling panel takes the card's own colours.
+func style_scroll_bar(bar: VScrollBar, width: float) -> void:
  if bar == null: return
  var track := StyleBoxFlat.new()
  track.bg_color = Color(0.04, 0.06, 0.05, 0.55)
@@ -6837,7 +6839,12 @@ func style_summary_scrollbar() -> void:
  bar.add_theme_stylebox_override("grabber", grab)
  bar.add_theme_stylebox_override("grabber_highlight", grab_hot)
  bar.add_theme_stylebox_override("grabber_pressed", grab_hot)
- bar.custom_minimum_size.x = 10.0
+ bar.custom_minimum_size.x = width
+
+func style_summary_scrollbar() -> void:
+ # C1883: the default scrollbar is a pale grey bar that fights the ink and gold
+ # card. Give it the card's own colours.
+ style_scroll_bar(summary_scroll.get_v_scroll_bar(), 10.0)
 
 # C1894: a wheel notch moved the window 16.5px against 22px text lines, so the
 # top line came back sliced in half. Wheel turns and paging now land on a line

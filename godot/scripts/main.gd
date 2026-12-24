@@ -1070,6 +1070,18 @@ func toggle_pause():
    chain_bar.hide()
   dimmer.show()
   rest_shadow_creep()
+  # C1922: the hit flash, the side band and the gold/phase flashes decay in
+  # update_feel, which stops while paused - pausing within a third of a second
+  # of a hit froze a red wash over the pause card (alpha 0.19, screen mean
+  # 66/27/25 against a neutral 40/40/45). One-shot feedback clears on pause.
+  for flash in [hurt_flash, hurt_edge, phase_flash, gold_flash]:
+   if flash != null and is_instance_valid(flash):
+    flash.visible = false
+    flash.color.a = 0.0
+  hurt_flash_t = 0.0
+  hurt_edge_t = 0.0
+  phase_flash_t = 0.0
+  gold_flash_t = 0.0
   # Resume this phrase rather than replaying the track opening.
   if music_player.playing: saved_music_position = music_player.get_playback_position()
   stop_audio()

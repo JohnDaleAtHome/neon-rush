@@ -9412,3 +9412,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe sampled alpha at ~0.22s: 0.6 before, 1.0 after. Inspected the pair: [washed out](sprint-shots/c1913-callout-washed-1082x500.png) / [crisp](sprint-shots/c1913-callout-crisp-1082x500.png).
 - Regression: Game Feel, Comfort Options, Stats In Play, Callout Ceiling, Banner Clearance, Near Miss 6/6.
 - Notes: the callout still ends at zero alpha exactly when it expires, so nothing lingers; only the middle of the life got brighter.
+
+### Regression sweep (Dec 25, 03:19 SGT)
+- Full 112-suite run green in five batches after cycle 1913: 24/24, 22/22, 22/22, 22/22, 22/22.

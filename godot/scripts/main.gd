@@ -7165,7 +7165,16 @@ func adapt_layout():
   var widest := 354.0
   for line in message.text.split("\n"):
    widest = maxf(widest, ceilf(banner_font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, banner_size).x) + 4.0)
-  message.size.x = minf(widest, 470.0)
+  # C1918: the widest line can reach the 470px cap on a narrow landscape
+  # screen (889 units at 667x375), and the banner then started inside the HUD
+  # chip's column. Keep 12px clear of the chip and of the pause button.
+  var banner_cap: float = 470.0
+  if hud != null and is_instance_valid(hud) and hud.visible:
+   var chip_right: float = hud.position.x + hud.size.x + 12.0
+   var pause_left: float = pause_button.position.x - 12.0
+   banner_cap = minf(banner_cap, 2.0 * minf(size.x * 0.5 - chip_right, pause_left - size.x * 0.5))
+   banner_cap = maxf(banner_cap, 354.0)
+  message.size.x = minf(widest, banner_cap)
   message.position.x = (size.x - message.size.x) * 0.5
  else:
   message.remove_theme_constant_override("line_spacing")

@@ -2797,7 +2797,7 @@ func _process(dt):
  var chain_loss_due: bool = chain_time <= 0 and chain == 2 and not magnet_expired
  if chain_time <= 0:
   if chain == 2:
-   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.4, 0), "SO CLOSE!", Color("d8ccff"))
+   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.0, 0), "SO CLOSE!", Color("d8ccff"))
    # W26 cycle 176: the 2/3 chain expiring was a feel-gated pop only - the
    # miss teaches the window, so name it in text too (c172-c175 parity).
    pickup_feedback = "SO CLOSE! CHAIN LOST"
@@ -2824,7 +2824,7 @@ func _process(dt):
    reached_top_speed_cue = true
    if options.sound: top_speed_note = audio_players.back()
    if feel_allowed():
-    spawn_score_pop(player.position + Vector3(0, 1.2, 0), "TOP SPEED!", Color("ffcf9f"))
+    spawn_score_pop(player.position + Vector3(0, 1.8, 0), "TOP SPEED!", Color("ffcf9f"))
     spawn_whoosh(-1)
     spawn_whoosh(1)
    # W26 cycle 174: the pop is feel-gated - reduced-motion players got no
@@ -2850,7 +2850,7 @@ func _process(dt):
     elif options.sound: ramp_note = audio_players.back()
     # W26 cycle 35: call out speed milestones - the ramp is silent otherwise.
     if feel_allowed():
-     spawn_score_pop(player.position + Vector3(0, 1.2, 0), "FASTER!", Color("ffcf9f"))
+     spawn_score_pop(player.position + Vector3(0, 1.8, 0), "FASTER!", Color("ffcf9f"))
      # W26 cycle 65: wind rush on both sides sells the speed milestone.
      spawn_whoosh(-1)
      spawn_whoosh(1)
@@ -3208,7 +3208,7 @@ func _process(dt):
     apply_music()
     # W26 cycle 32: announce the phase shift - the world palette changes silently otherwise.
     if feel_allowed():
-     spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE SKY SHIFTS", Color("ffe9a8"))
+     spawn_score_pop(player.position + Vector3(0, 2.2, 0), "THE SKY SHIFTS", Color("ffe9a8"))
      flash_phase(Color(0.55, 0.75, 1.0))
     # Name the completed goal and the open route even without the effects.
     pickup_feedback = "SIX MOCHI FOUND · CROSSING OPEN"
@@ -3221,7 +3221,7 @@ func _process(dt):
     boss = create_guardian()
     apply_options()
     if feel_allowed():
-     spawn_score_pop(player.position + Vector3(0, 1.6, 0), "THE GUARDIAN WAKES", Color("ffb27a"))
+     spawn_score_pop(player.position + Vector3(0, 2.2, 0), "THE GUARDIAN WAKES", Color("ffb27a"))
      flash_phase(Color(1.0, 0.65, 0.35))
     # W26 cycle 172: same gap at the guardian wake - text parity with the pop.
     pickup_feedback = "THE GUARDIAN WAKES"
@@ -3455,7 +3455,7 @@ func _process(dt):
      # C1821: the streak only lived in the status strip, away from the lane
      # the eye is on - carry the multiplier on the score pop too.
      var dodge_text := "+15" if near_miss_streak < 2 else "+15 x%d" % near_miss_streak
-     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), dodge_text, Color("9fd8ff")); spawn_whoosh(signf(item.position.x - player.position.x))
+     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.8, 0), dodge_text, Color("9fd8ff")); spawn_whoosh(signf(item.position.x - player.position.x))
      # C1828: a multiplier is more to read than a bare callout, so the streak
      # notice stays up longer than the first dodge's.
      pickup_feedback_time = 1.2 if near_miss_streak >= 2 else 0.9
@@ -3468,7 +3468,7 @@ func _process(dt):
    pickup_feedback = "+20 BOLT CLEAR" if item.get_meta("guardian_aim", false) else "+20 JUMP CLEAR"
    # The brighter chime distinguishes clearing a block from collecting a treat.
    clear_pitch = maxf(clear_pitch, 1.08 if item.get_meta("guardian_aim",false) else 1.24)
-   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("a8ffc9"))
+   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.8, 0), "+20", Color("a8ffc9"))
    # W26 cycle 81: a small mint burst matches the juice of every other clear cue.
    spawn_burst(player.position + Vector3(0, 0.9, 0), Color("a8ffc9"), 6, 1.7, 2.0)
    pickup_feedback_time = 0.9
@@ -3477,7 +3477,7 @@ func _process(dt):
    item.set_meta("limbo_clear",true)
   if kind == "beam" and item.position.z > 1.1 and item.get_meta("limbo_clear",false) and not jump_scored.has(item.get_instance_id()):
    jump_scored[item.get_instance_id()] = true
-   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "LIMBO!", Color("9eccec"))
+   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.8, 0), "LIMBO!", Color("9eccec"))
    # Keep the slide-clear cue lower than the jump-clear and pickup chimes.
    clear_pitch = maxf(clear_pitch, 0.86)
    slide_cleared = true
@@ -3495,7 +3495,7 @@ func _process(dt):
    pickup_feedback = "+20 RING CLEAR"
    # A bright cue confirms the ring jump without sounding like a pickup.
    clear_pitch = 1.42
-   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+20", Color("d5a8ff"))
+   if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.8, 0), "+20", Color("d5a8ff"))
    # W26 cycle 82: ring clears get the same burst juice as jump/limbo clears (c81).
    spawn_burst(player.position + Vector3(0, 1.2, 0), Color("d5a8ff"), 6, 1.7, 2.0)
    pickup_feedback_time = 0.9

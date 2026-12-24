@@ -8963,3 +8963,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Regression: Game Feel, Shadow Readouts, Stats In Play and Pause Guard 4/4. Display only - it reads the saved record, no gameplay or balance change.
 
 - Full regression 108/108 at 17:27 SGT (fresh logs, 108 root suites, one exit-0 PASS verdict per log) - covers C1838-C1841 (Chase distance record on pause and results, the offer-a-mochi wording) plus the added Chase-record assertions in test_shadow_readouts.
+
+### Cycle 1842 (Dec 24) - Tell Help what the Shadow pause card shows (e56e3374)
+- What: today's pause card gained the run's closest Shadow gap (C1820) and the treats that clear TOO CLOSE (C1822), and Help never said either existed. The CHASE tip in MODES now ends with "Pausing shows the run's closest Shadow gap and how many treats clear the band."
+- Verdict: improved. The [probe](sprint-probes/c1842-help-pause-shadow.gd) opens Help and scrolls to the CHASE tip: it ended "At TOO CLOSE! the HUD row also names the treats that clear the band. A shield won't save you..." and now carries the pause sentence before that closing line. Inspected [portrait before](sprint-shots/c1842-help-pause-shadow-320x568-before.png) / [after](sprint-shots/c1842-help-pause-shadow-320x568-after.png) and [landscape before](sprint-shots/c1842-help-pause-shadow-844x390-before.png) / [after](sprint-shots/c1842-help-pause-shadow-844x390-after.png); the paragraph wraps inside the popup with no clipping at either size.
+- Regression: How To Play, Shadow Readouts and Pause Guard 3/3. Help copy only, no gameplay or balance change.

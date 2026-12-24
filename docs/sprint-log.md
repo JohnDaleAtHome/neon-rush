@@ -8682,3 +8682,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: Shield Help explains that SHIELD READY · CHAIN LOST clears the treat chain but keeps the bubble's protection.
 - Verdict: improved. Inspected [portrait before](sprint-shots/c1786-shield-chain-lost-320x568-help-before.png) / [after](sprint-shots/c1786-shield-chain-lost-320x568-help-after.png) and [landscape before](sprint-shots/c1786-shield-chain-lost-844x390-help-before.png) / [after](sprint-shots/c1786-shield-chain-lost-844x390-help-after.png). The [fixture](sprint-probes/c1786-shield-chain-lost.gd) collects a shield and two treats in Classic, reads the exact notice when the chain expires, then verifies the next treat starts at one while the shield stays active.
 - Regression: 3/3 targeted (How To Play, Game Feel, Portrait Framing); latest 107/107 full at 08:32:01 SGT. Help copy only.
+
+### Cycle 1787 (Dec 24) - Match shield pickup notices in How to Play (9299ac9d)
+- What: Help quotes the exact shield pickup notices so players can tell a newly armed shield from a spare bubble that adds no charge.
+- Verdict: improved. The [fixture](sprint-probes/c1787-shield-pickup-help.gd) collects two bubbles in a Classic run and verifies SHIELD UP · BLOCKS 1 HIT followed by SHIELD HELD · NO EXTRA CHARGE. Inspected [portrait before](sprint-shots/c1787-shield-pickup-help-320x568-help-before.png) / [after](sprint-shots/c1787-shield-pickup-help-320x568-help-after.png) and [landscape before](sprint-shots/c1787-shield-pickup-help-844x390-help-before.png) / [after](sprint-shots/c1787-shield-pickup-help-844x390-help-after.png); both messages fit and remain readable.
+- Regression: How To Play, Game Feel and Portrait Framing 3/3; latest full 107/107 at 08:32:01 SGT. No gameplay changes.

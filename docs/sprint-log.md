@@ -9450,3 +9450,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe /tmp/c1918-probe.gd at 667x375 (889 layout units): banner 470 -> 441px, left edge 209.5 -> 224, backing 205.5 -> 220; the chip ends at 212, so a 5-unit overlap became a 12-unit gap. At 844x390 the 406px banner is unchanged. Before/after: docs/sprint-shots/c1918-banner-chip-clear-667x375-before-after.png.
 - Regression: Banner Clearance, Stats In Play, Systems, Shadow Creep, Story Voice, Pause Guard, How To Play, Callout Ceiling all pass.
 - Notes: the guard only applies while the HUD chip is on screen, so card and pause layouts keep the plain 470 cap.
+
+### Regression sweep (Dec 25, 04:00 SGT)
+- Full 112-suite run green in nine batches after cycle 1918: 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 15/15, 1/1.

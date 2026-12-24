@@ -9530,3 +9530,16 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Regression sweep (Dec 25, 06:30 SGT)
 - Full 112-suite run green in nine batches after cycles 1926-1929: 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 16/16.
+
+## C1930 - THIS BROWSER STATS popup uses the wide frame (Dec 25 06:37 SGT)
+- Change: `popup_frame("THIS BROWSER STATS", true)`. The popup is entirely wrapped
+  paragraphs (intro, recent runs, per-mode records, export note), so the wide frame
+  is where the room pays off. Last popup to get the treatment; all five are
+  consistent now.
+- Verified: probe at 844x390, empty profile - content 964 -> 886px, intro line
+  ("No run totals yet. Finish a run to start tracking them.") now single-line.
+  Before/after: `docs/sprint-shots/c1930-stats-before.png`, `-after.png`.
+- Tests: 7/7 - test_browser_save, test_stats_csv, test_stats_labels,
+  test_run_history_filters, test_run_history_navigation, test_popup_focus,
+  test_settings_footer.
+- Commit: 1a092df5

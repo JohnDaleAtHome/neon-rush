@@ -57,7 +57,7 @@ func run():
  assert("If it also shows TREATS LEFT or TREAT LEFT, catch the rest before that timer runs out to start a new magnet." in help.SECTIONS[4][1])
  assert("DODGE: When a tall obstacle nears, switch lanes. Tap LEFT or RIGHT, use the left or right arrow, or swipe sideways. Jumping won’t clear it." in help.SECTIONS[5][1])
  assert("In Chill, Classic, Rush and Chase, passing close to a tall block while grounded can earn +15 NEAR MISS." in help.SECTIONS[5][1])
- assert("Losing a heart in Chase resets the streak." in help.SECTIONS[5][1])
+ assert("Losing a heart in Chase resets the streak, and that hit's notice ends with the multiplier it cost, like · x3 LOST." in help.SECTIONS[5][1])
  assert("Show lane dividers in Settings" in help.SECTIONS[5][1])
  assert("Look for JUMP, SLIDE or DODGE on approaching obstacles." in help.SECTIONS[5][1])
  assert("Get another less than 4 seconds later and the streak rises (x2, x3, and so on). Each block is still worth 15 points." in help.SECTIONS[5][1])

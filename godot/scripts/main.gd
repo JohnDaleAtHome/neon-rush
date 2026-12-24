@@ -6779,10 +6779,12 @@ func card_focus_style() -> StyleBoxFlat:
 func summary_scrolls() -> bool:
  return summary_scroll != null and is_instance_valid(message) and message.get_parent() == summary_scroll
 
-func summary_cue_style() -> StyleBoxFlat:
+func summary_cue_style(hot: bool = false) -> StyleBoxFlat:
  var box := StyleBoxFlat.new()
- box.bg_color = Color(0.04, 0.06, 0.05, 0.88)
- box.border_color = Color(NeonHudTheme.PANEL_BORDER, 0.55)
+ # C1890: the cue is a button, so it answers a pointer the way the card's
+ # buttons do.
+ box.bg_color = Color(0.10, 0.16, 0.13, 0.94) if hot else Color(0.04, 0.06, 0.05, 0.88)
+ box.border_color = NeonHudTheme.ACCENT if hot else Color(NeonHudTheme.PANEL_BORDER, 0.55)
  box.set_border_width_all(1)
  box.set_corner_radius_all(4)
  box.content_margin_left = 5.0
@@ -6873,8 +6875,8 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   summary_cue.custom_minimum_size.y = 22.0
   summary_cue.add_theme_color_override("font_color", Color(NeonHudTheme.ACCENT, 0.92))
   summary_cue.add_theme_stylebox_override("normal", summary_cue_style())
-  summary_cue.add_theme_stylebox_override("hover", summary_cue_style())
-  summary_cue.add_theme_stylebox_override("pressed", summary_cue_style())
+  summary_cue.add_theme_stylebox_override("hover", summary_cue_style(true))
+  summary_cue.add_theme_stylebox_override("pressed", summary_cue_style(true))
   summary_cue.add_theme_stylebox_override("focus", card_focus_style())
   summary_cue.pressed.connect(func():
    summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + summary_scroll.size.y * 0.85)

@@ -1747,6 +1747,11 @@ func hurt(side := 0.0):
    elif last_hit_kind == "bolt":
     level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP/Space as it nears." if options.buttons else "Bolt lock-on: side swipe/← →.\nOr swipe up/Space as it nears."
    var kept := checkpoint_pieces_text()
+   # W26 cycle 1814: the palace fight only opens with all five pieces safe, so
+   # the full piece count was noise on a fight retry - name the Guardian's
+   # remaining lights, as mission failures already do (c183).
+   if level == 5 and not finale and boss_hp > 0:
+    kept = "Guardian %d %s left." % [boss_hp, "light" if boss_hp == 1 else "lights"]
    var short_button_hint: bool = options.buttons and ((last_hit_kind == "low" and level in [0, 1, 2, 4]) or (last_hit_kind == "tall" and level in [0, 1, 4]) or (last_hit_kind == "beam" and level == 4))
    var sea_hazard_hint := level == 3 and last_hit_kind in ["low", "beam"]
    var early_story_hazard_hint := level in [0, 1] and last_hit_kind in ["low", "tall"]

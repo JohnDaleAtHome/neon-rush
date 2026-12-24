@@ -150,7 +150,8 @@ func run():
    if not g.running: break
   assert(not g.running and g.last_hit_kind=="ring" and g.action.text=="RETRY CHECKPOINT")
   var gesture_hint := "JUMP/Space at the shadow bar." if buttons_enabled else "Swipe up/Space at the shadow bar."
-  assert(g.pieces.size()==5 and g.message.text.ends_with("5 of 5 bridge pieces safe.\nEclipse ring: all lanes.\n" + gesture_hint))
+  var fight_lights := "Guardian %d %s left." % [g.boss_hp, "light" if g.boss_hp == 1 else "lights"]
+  assert(g.pieces.size()==5 and g.message.text.ends_with(fight_lights + "\nEclipse ring: all lanes.\n" + gesture_hint))
  g.options.buttons=previous_buttons
  # An opened shield cancels a pending telegraph: no surprise ring.
  fresh(g)

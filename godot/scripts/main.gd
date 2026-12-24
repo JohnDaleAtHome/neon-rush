@@ -6062,7 +6062,7 @@ func popup_page_key(k: int) -> bool:
   _: return false
  return true
 
-func popup_frame(title: String) -> VBoxContainer:
+func popup_frame(title: String, wide: bool = false) -> VBoxContainer:
  var previous_focus = get_viewport().gui_get_focus_owner()
  var suspended: Array = []
  for child in overlay_root.get_children(): suspend_popup_focus(child,suspended)
@@ -6101,7 +6101,10 @@ func popup_frame(title: String) -> VBoxContainer:
  style_scroll_bar(scroll.get_v_scroll_bar(), 10.0)
  var arrange = func():
   var viewport_size = get_viewport().get_visible_rect().size
-  var width = minf(370,viewport_size.x-20)
+  # C1926: a text-heavy popup (How To Play) kept the 370px column on a wide
+  # landscape screen, so its reference sections wrapped to 15-25 lines and the
+  # document ran 7,490px tall. Wide popups may use up to 560px.
+  var width = minf(560 if wide else 370,viewport_size.x-(40 if wide else 20))
   bg.position = Vector2((viewport_size.x-width)/2,20 if viewport_size.y < 650 else 70)
   scroll.custom_minimum_size = Vector2(width-32,minf(650,viewport_size.y-(80 if viewport_size.y < 650 else 130)))
   bg.size = Vector2(width,minf(690,viewport_size.y-(40 if viewport_size.y < 650 else 90)))

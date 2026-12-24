@@ -9284,3 +9284,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe: before, cue_visible=false with owner=null and Tab leaving it null; after, the summary window holds focus and Tab moves to the next visible button.
 - Regression: Card Scroll Fit, Pause Guard, Ink & Jade UI, Control Options, Systems 5/5.
 - Notes: input only, no layout change. The cue still hides at the end of the text as before.
+
+### Cycle 1896 (Dec 25) - Give popup scrollbars the same gold bar as the cards (fc5db649)
+- What: every popup that scrolls, How to Play included, showed the engine's pale grey scrollbar on the dark ink panel, while the results card already had a dark track and gold grabber. Both now share one helper, so a popup reads as the same surface as a card, and the bar is 10px instead of 8px.
+- Verdict: improved. Probe measured the popup bar at 8px wide with the default look before and 10px with the gold styling after. Inspected the pair on How to Play at a short landscape screen: [before](sprint-shots/c1896-help-before-844x390.png) / [after](sprint-shots/c1896-help-after-844x390.png). The pale strip is gone and the text reflows inside the same panel.
+- Regression: How to Play, Popup Focus, Settings Footer, Ink & Jade UI, Card Scroll Fit 5/5.
+- Notes: styling only. The 2px width change moves the wrap of long help lines, which the pair shows.

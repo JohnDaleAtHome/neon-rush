@@ -6442,7 +6442,9 @@ func open_stats():
    scope_label = "Includes totals from before the game update"
   elif scope_label == "Tracked from this engine update":
    scope_label = "Totals tracked since the game update"
-  totals_label.text = "%s\n%s\n%sm · %s\u00a0treats\nRun time since the game update: %s" % [scope_label,attempts,format_result_number(totals.distance),format_result_number(totals.treats),fmt_playtime(totals.seconds)]
+  # C1936: the first line already names the scope, so the run-time line said
+  # "since the game update" a second time in the same block.
+  totals_label.text = "%s\n%s\n%sm · %s\u00a0treats\nRun time: %s" % [scope_label,attempts,format_result_number(totals.distance),format_result_number(totals.treats),fmt_playtime(totals.seconds)]
  list.add_child(totals_label)
  # W26 cycle 85: recent-run history - the last 5 recorded attempts up top,
  # so the popup shows how runs are trending, not only lifetime records.

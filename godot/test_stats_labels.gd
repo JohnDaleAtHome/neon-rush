@@ -52,7 +52,7 @@ func run():
  var texts = []
  collect_labels(g, texts)
  var rendered = "\n".join(texts)
- assert("Totals tracked since the game update\n1,234 recorded attempts\n98,765m · 12,345\u00a0treats\nRun time since the game update: 1m 40s" in rendered)
+ assert("Totals tracked since the game update\n1,234 recorded attempts\n98,765m · 12,345\u00a0treats\nRun time: 1m 40s" in rendered)
  assert("Independent records, not one attempt." in rendered)
  assert("Story counts level attempts, not full journeys." in rendered)
  assert("Best score: 1,028 pts" in rendered)

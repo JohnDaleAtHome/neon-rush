@@ -1775,6 +1775,9 @@ func hurt(side := 0.0):
   sound("hurt", 0.82) # Match the deeper run-ending impact in other modes.
   return
  hearts -= 1
+ # C1856: losing a heart drops the near-miss streak silently - keep what it
+ # was so the hit notice can name the loss beside the heart.
+ var lost_streak: int = near_miss_streak
  near_miss_streak = 0
  near_miss_last = -99.0
  guard = 1.2
@@ -1796,6 +1799,8 @@ func hurt(side := 0.0):
   var named_hazard := story_hit_name()
   if not named_hazard.is_empty(): hit_source = named_hazard
   pickup_feedback = "%s HIT: -1 HEART (%d LEFT)" % [hit_source, hearts] if hit_source != "" else heart_loss
+  # C1856: name the streak the hit just cost, so a x3 does not vanish unexplained.
+  if lost_streak >= 2: pickup_feedback += " · x%d LOST" % lost_streak
   pickup_feedback_time = 1.2
  else:
   pickup_feedback = ""

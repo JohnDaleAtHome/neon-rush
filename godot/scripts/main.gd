@@ -3036,7 +3036,7 @@ func _process(dt):
    var catch_result := "Shadow caught you: %d %s left." % [hearts, "heart" if hearts == 1 else "hearts"]
    var advice := "Treats repel Shadow. Hits draw it in."
    if shield: advice = "Treats push Shadow back. Shields can't."
-   elif hearts == STARTING_HEARTS: advice = "Shadow gains over time. Grab treats."
+   elif hearts == STARTING_HEARTS: advice = "Shadow gains 1.1m a second. Grab treats."
    if mode == "story":
     record_story_attempt("shadow checkpoint retry")
     # C1827: the Chase card counts the breathing-room escapes (c1824); the

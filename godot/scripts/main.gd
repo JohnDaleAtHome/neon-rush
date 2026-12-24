@@ -3286,7 +3286,10 @@ func _process(dt):
      # A deeper starting note separates a close dodge from a collected treat.
      dodge_pitch = 0.76 + 0.12 * mini(near_miss_streak - 1, 3)
      pickup_feedback = "+15 NEAR MISS" if near_miss_streak < 2 else "+15 NEAR MISS x%d" % near_miss_streak
-     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), "+15", Color("9fd8ff")); spawn_whoosh(signf(item.position.x - player.position.x))
+     # C1821: the streak only lived in the status strip, away from the lane
+     # the eye is on - carry the multiplier on the score pop too.
+     var dodge_text := "+15" if near_miss_streak < 2 else "+15 x%d" % near_miss_streak
+     if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.0, 0), dodge_text, Color("9fd8ff")); spawn_whoosh(signf(item.position.x - player.position.x))
      pickup_feedback_time = 0.9
   if kind == "low" and absf(item.position.z) < 1.1 and height > 0.65 and absf(item.position.x - player.position.x) < 1.0:
    item.set_meta("jump_clear",true)

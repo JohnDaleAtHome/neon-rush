@@ -9162,3 +9162,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. [Probe](sprint-probes/c1875-summary-cue.gd) on the dense Chase results card at 1082x500: the cue is visible at 88x18 under the window (y 160 vs window bottom 158), hidden after scrolling to the end, and visible again back at the top. Inspected [top of the card](sprint-shots/c1875-cue-top-844x390.png) and [end of the summary](sprint-shots/c1875-cue-bottom-844x390.png): the pill sits clear of the text and the six controls stay on screen.
 - Regression: Card Scroll Fit (with new cue asserts), Ink & Jade UI, Pause Guard, Stats In Play, Story Voice 5/5, plus the fit sweep over four pause cards and two results cards (no button past the screen edge).
 - Notes: the scroll window is 22px shorter on scrolling cards to make room for the cue; portrait cards, which never scroll, are unchanged.
+
+### Cycle 1876 (Dec 24) - Tap the scroll cue to page the summary down
+- What: the "scroll for more" cue told a mouse or touch player that the summary scrolled but gave them nothing to press. Pressing the cue now pages the summary down by most of a window, and the cue clears once the last line is reached.
+- Verdict: improved. [Probe](sprint-probes/c1876-cue-tap.gd) on the dense Chase results card at 1082x500: a press on the cue moves the window from 0 to 77, which is its whole range on this card, and the cue goes away at the end; the frame after the press is [here](sprint-shots/c1876-cue-tap-844x390.png). Fit sweep unchanged (no button past the screen edge on four pause cards and two results cards).
+- Regression: Card Scroll Fit, Ink & Jade UI, Pause Guard, Stats In Play 4/4.
+- Notes: the cue is the only control that takes the press; the wheel and drag still work over the summary itself.

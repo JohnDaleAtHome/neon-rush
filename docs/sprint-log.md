@@ -9477,3 +9477,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe /tmp/c1922-flash.gd at 844x390: before, flash alpha 0.19 with the screen mean at 66/27/25 (red); after, the flash is hidden and the screen mean is 20/28/21 with the card's text peak at 196 instead of 172. Before/after: docs/sprint-shots/c1922-pause-hit-flash-before-after-844x390.png.
 - Regression: Game Feel, Pause Guard, Shadow Creep, Systems, Stats In Play, Daily Ritual all pass.
 - Notes: only the frozen-pause path clears them; the live flashes and their timings are untouched.
+
+### Regression sweep (Dec 25, 04:48 SGT)
+- Full 112-suite run green in nine batches after cycles 1919-1922: 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 12/12, 16/16.

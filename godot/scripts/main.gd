@@ -704,9 +704,9 @@ func _ready():
    node.gui_input.connect(func(event):
     if event is InputEventMouseButton and event.pressed and summary_scrolls():
      if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-      summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + 48)
+      summary_scroll_lines(1)
      elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
-      summary_scroll.scroll_vertical = int(maxf(0.0, summary_scroll.scroll_vertical - 48))
+      summary_scroll_lines(-1)
      else:
       return
      refresh_summary_cue.call_deferred()
@@ -6835,18 +6835,38 @@ func style_summary_scrollbar() -> void:
  bar.add_theme_stylebox_override("grabber_pressed", grab_hot)
  bar.custom_minimum_size.x = 10.0
 
+# C1894: a wheel notch moved the window 16.5px against 22px text lines, so the
+# top line came back sliced in half. Wheel turns and paging now land on a line
+# edge, so every line in the window is whole.
+func summary_line_height() -> float:
+ var fs: int = message.get_theme_font_size("font_size")
+ return maxf(8.0, message.get_theme_default_font().get_height(fs))
+
+func summary_scroll_lines(dir: int) -> void:
+ if not summary_scrolls(): return
+ var lh := summary_line_height()
+ var cur := float(summary_scroll.scroll_vertical)
+ var target: float = (floorf(cur / lh) + 1.0) * lh if dir > 0 else (ceilf(cur / lh) - 1.0) * lh
+ summary_scroll.scroll_vertical = int(maxf(0.0, target))
+ refresh_summary_cue.call_deferred()
+
+func summary_page(dir: int) -> void:
+ if not summary_scrolls(): return
+ var lh := summary_line_height()
+ var lines: float = maxf(1.0, floorf(summary_scroll.size.y * 0.85 / lh))
+ summary_scroll.scroll_vertical = int(maxf(0.0, float(summary_scroll.scroll_vertical) + lines * lh * float(dir)))
+ refresh_summary_cue.call_deferred()
+
 # C1893: the page keys work wherever focus is, so a keyboard player who has
 # tabbed onto one of the card's buttons still pages the summary instead of
 # having to find the scroll window first.
 func summary_page_key(k: int) -> bool:
  if not summary_scrolls(): return false
- var bar := summary_scroll.get_v_scroll_bar()
- var step: float = maxf(24.0, summary_scroll.size.y * 0.85)
  match k:
-  KEY_PAGEDOWN: summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + step)
-  KEY_PAGEUP: summary_scroll.scroll_vertical = int(maxf(0.0, summary_scroll.scroll_vertical - step))
+  KEY_PAGEDOWN: summary_page(1)
+  KEY_PAGEUP: summary_page(-1)
   KEY_HOME: summary_scroll.scroll_vertical = 0
-  KEY_END: summary_scroll.scroll_vertical = int(bar.max_value)
+  KEY_END: summary_scroll.scroll_vertical = int(summary_scroll.get_v_scroll_bar().max_value)
   _: return false
  refresh_summary_cue.call_deferred()
  return true
@@ -6890,6 +6910,10 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   # Up and Down stay with focus navigation, which is what they are for.
   summary_scroll.gui_input.connect(func(event):
    if event is InputEventKey and event.pressed and not event.echo and summary_page_key(event.keycode):
+    summary_scroll.accept_event()
+   elif event is InputEventMouseButton and event.pressed and (event.button_index == MOUSE_BUTTON_WHEEL_DOWN or event.button_index == MOUSE_BUTTON_WHEEL_UP):
+    # C1894: the container's own wheel step is 16.5px, which cuts the top line.
+    summary_scroll_lines(1 if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
     summary_scroll.accept_event())
  if summary_cue == null or not is_instance_valid(summary_cue):
   # C1882: a button, so a controller player can also reach it and press it.
@@ -6904,9 +6928,7 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   summary_cue.add_theme_stylebox_override("hover", summary_cue_style(true))
   summary_cue.add_theme_stylebox_override("pressed", summary_cue_style(true))
   summary_cue.add_theme_stylebox_override("focus", card_focus_style())
-  summary_cue.pressed.connect(func():
-   summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + summary_scroll.size.y * 0.85)
-   refresh_summary_cue.call_deferred())
+  summary_cue.pressed.connect(func(): summary_page(1))
   # C1876: tapping the cue pages the summary down, so a mouse or touch player
   # has a target to press instead of guessing that the window scrolls.
   summary_cue.gui_input.connect(func(event):
@@ -6916,11 +6938,9 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
     if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
      # C1878: the cue takes the pointer, so it passes the wheel on to the
      # summary instead of swallowing it.
-     summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + 48)
-     refresh_summary_cue.call_deferred()
+     summary_scroll_lines(1)
     elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
-     summary_scroll.scroll_vertical = int(maxf(0.0, summary_scroll.scroll_vertical - 48))
-     refresh_summary_cue.call_deferred())
+     summary_scroll_lines(-1))
   overlay_root.add_child(summary_cue)
   overlay_root.move_child(summary_cue, panel.get_index())
  if message.get_parent() != summary_scroll:

@@ -9655,3 +9655,21 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Tests: 4/4 - test_stats_labels, test_stats_csv, test_browser_save,
   test_popup_focus.
 - Commit: 4ab61ba7
+
+## C1937 - attempted chip refresh after a run; reverted, not a win (Dec 25 08:00 SGT)
+- Finding: the HUD chip freezes at its pre-run best line, so a first run ends with
+  the chip reading "First run - set a record!" above a card reading "Best 168 pts -
+  first record!" (update_hud only runs while the run is live, main.gd:3961).
+- Attempt: call `update_hud()` in `finish_run` right after
+  `record_endless_attempt()` (stats are saved at that point, and the results text
+  is written later so the banner survives).
+- Result, measured with `/tmp/c1936-live.gd` (mode "normal", 844x390): the chip
+  became "CLASSIC 558 pts / 104 m 6 treats Time 6s / 1 pt to beat best" - correct
+  numbers, but the live-competition phrasing ("1 pt to beat best") now sits on a
+  finished run, which invites an action that no longer exists. Trading a stale line
+  for a misleading one is not an improvement, so the change was reverted unshipped.
+- What a real fix needs: the chip's post-run branch (the "Best N pts - Nm" line),
+  which update_hud only picks once `running` is false - i.e. refresh after the run
+  is marked over, not inside finish_run. Note also that update_hud writes
+  message.text in the mission/boss paths (main.gd:4461-4536), so a refresh placed
+  at the end of finish_run would need a guard.

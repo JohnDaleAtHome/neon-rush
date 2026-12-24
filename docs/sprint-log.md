@@ -9180,3 +9180,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. [Probe](sprint-probes/c1878-cue-wheel.gd) on the dense Chase results card at 1082x500: a wheel notch over the cue moved the window from 0 to 48 where it stayed at 0 before, and a notch over the summary body still scrolls (65). The cue stays visible until the last line.
 - Regression: Card Scroll Fit (new wheel-over-cue assert), Ink & Jade UI, Pause Guard, Stats In Play 4/4. Full run 109/109 at 22:27 (logs /tmp/full-2224).
 - Notes: layout and input only; no gameplay numbers touched.
+
+### Cycle 1879 (Dec 24) - Keep the whole menu hint visible on a short screen (85a2e2bf)
+- What: on a short landscape screen the illustrated menu's hint ran under the button column, so the last line, the gold goal for Chase, was cut in half at the first screen a player sees. The column now sits just low enough for the hint it actually has, and no lower, so a short hint keeps its usual spacing.
+- Verdict: improved. [Probe](sprint-probes/c1879-menu-hint-fit.gd) at 1082x500 (844x390 physical): before, the column sat at y 155 and covered the fifth hint line, [before](sprint-shots/c1879-menu-hint-before-844x390.png); after, the Chase menu sits at y 177 with all five hint lines clear and the last button still inside the screen, [after](sprint-shots/c1879-menu-hint-after-844x390.png). Mission (five lines) and Story (four lines) menus stay at 155 because their hints already fit.
+- Regression: How To Play, Opening Card, Daily Ritual, Story Voice, Pause Guard, Card Scroll Fit, Game Feel, Ink & Jade UI 8/8. Full run 109/109 at 22:27 (logs /tmp/full-2224).
+- Notes: layout only; the hint text and every button label are unchanged.

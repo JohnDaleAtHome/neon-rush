@@ -9036,3 +9036,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 ### Full regression 108/108 (Dec 24 19:05 SGT)
 - Full native suite: 108/108 passed in 3 batches (all green, 0 failed), run after cycles C1850-C1854. Covers the hourly gate (previous full green 18:05 SGT).
 - Logs: /tmp/c1855-full (one log per suite).
+
+### Cycle 1855 (Dec 24) - HUD labels the score record in points (4abb666c)
+- What: the run HUD read "Best 1,234 - 312m", two records separated by a dash with only the second carrying a unit. It now reads "Best 1,234 pts - 312m", so the score record and the distance record read apart at a glance.
+- Verdict: improved. The [probe](sprint-probes/c1855-hud-best-units.gd) starts a Classic run with a saved 1,234 pts / 312m record: the HUD carries the labelled line and the old unlabelled form is gone. Inspected [portrait before](sprint-shots/c1855-hud-best-units-320x568-before.png) / [after](sprint-shots/c1855-hud-best-units-320x568-after.png) and [landscape before](sprint-shots/c1855-hud-best-units-844x390-before.png) / [after](sprint-shots/c1855-hud-best-units-844x390-after.png); the line still fits one row at 320px.
+- Regression: Game Feel, Stats In Play and How To Play 3/3, with the four HUD asserts updated to the labelled form. Display only, no balance change.

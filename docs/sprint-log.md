@@ -9515,3 +9515,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved (documentation parity with the shipped HUD string). Rendered at 844x390 with the popup scrolled to the CHASE paragraph: docs/sprint-shots/c1927-help-chase-countdown-844x390.png.
 - Regression: How To Play passes.
 - Notes: text-only change inside the already-verified popup, so the layout evidence from C1926 still holds.
+
+### Cycle 1928 (Dec 25) - Let the Settings popup use a wide screen too (20e38527)
+- What: the settings rows carry a label plus a description, and in the 370px column those descriptions wrapped to two or three lines. On a landscape screen the popup now uses the wide frame (up to 560px) the help popup gained in C1926; portrait keeps the 370px column (min(560, width-20)).
+- Verdict: improved, modest. Probe /tmp/c1928-settings.gd at 844x390: the column goes 342 -> 532px and the list 2,540 -> 2,358px (-7%), with descriptions fitting their natural lines; at 390x844 the popup is unchanged at 342px. Before/after: docs/sprint-shots/c1928-settings-wide-844x390-before.png, -after.png.
+- Regression: Settings Footer, How To Play, Popup Focus, Scroll Keys, Card Scroll Fit, Touch Cancel, Art Credits all pass.
+- Notes: the toggle now sits further from its label on a wide screen; the row is still one line and the panel is wider overall, so the trade reads fine in the render.

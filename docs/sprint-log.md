@@ -9373,3 +9373,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Deterministic probe spawned four callouts in one frame: before, the third sat at screen y 205.3 (on the objective line, band top 222) and the fourth at 165.7 (on the banner's third line); after, two callouts at 280.1 and 243.4, none in the HUD band. Inspected the pair: [callouts over the HUD](sprint-shots/c1908-callouts-on-hud-1082x500.png) / [callouts clear](sprint-shots/c1908-callouts-clear-1082x500.png).
 - Regression: Game Feel, Near Miss, Systems, Cue Pass, Shadow Creep, Control Options, Banner Clearance, Stats In Play, Bridge Payoffs 9/9.
 - Notes: the ceiling is the objective line's bottom plus 6px, so it follows the line wherever the layout puts it; a callout anchored above the ceiling (an item pop high on screen) is left alone rather than dropped.
+
+### Cycle 1909 (Dec 25) - Stop callouts drifting onto the objective line as they rise (15b9c50c)
+- What: a callout that spawned just under the objective line still rose 1.2 units over its life, so it crossed into the HUD text while about half visible. Each pop now stops rising where the objective line starts.
+- Verdict: improved. Probe sampled a second-slot callout across its life: before it climbed from 243 to 212.2, crossing the ceiling at 222 while at ~50% opacity; after it tops out at 224.2 and never enters the band. Evidence is the probe (docs/sprint-probes/c1909-callout-rise-cap.gd) rather than a screenshot pair - the difference is a 7px drift at 20-50% opacity, which a still cannot show fairly.
+- Regression: Game Feel, Near Miss, Systems, Cue Pass, Banner Clearance, Stats In Play, Control Options 7/7.
+- Notes: pops anchored above the ceiling are left uncapped, so an item pop high on screen still rises normally.

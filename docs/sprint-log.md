@@ -9309,3 +9309,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - What: cycles 1892-1897 added page keys to the card summary and to popups, line snapping, and the focus handoff when the cue hides. The new suite test_scroll_keys.gd drives all four with real key events: PageDown with the summary focused and with a button focused, End and Home, the line-edge check, the cue hiding while focused, and popup paging.
 - Verdict: not an improvement commit - test only, so it does not count toward the day. The suite passes (SCROLL KEYS OK) and the root inventory is now 110 suites.
 - Notes: the playbook and the wake prompt still name the older suite counts; the live inventory is 110.
+
+### Cycle 1900 (Dec 25) - Lift the distance milestone pop off the runner (dea745f4)
+- What: the 100m/200m/300m milestone pop spawned 1.4 units above the player, which put the text on the runner's head and hid the character at the moment the player is dodging. It now spawns at 2.2 units, clearing the head and staying well under the HUD bars.
+- Verdict: improved. Probe measured the pop anchor 14.1px above the head at 1.4 and 43.0px at 2.2 at the same player position, and the live run measured 72.2px above the head on a real 100m milestone. Inspected the pair at the same position: [pop on the runner](sprint-shots/c1900-milestone-low-844x390.png) / [pop clear of the runner](sprint-shots/c1900-milestone-high-844x390.png), plus the real milestone in [a live chase run](sprint-shots/c1900-milestone-live-844x390.png).
+- Regression: Game Feel, Near Miss, Systems, Shadow Creep, Control Options 5/5.
+- Notes: only the milestone call site moved. Treat, magnet and near-miss pops keep their own offsets and can still sit near the runner; the live shot shows 1 MORE! over the character, which is unchanged here.

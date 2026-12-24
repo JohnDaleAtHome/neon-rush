@@ -8951,3 +8951,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Full regression 108/108 at 16:55 SGT (fresh logs, 108 root suites, one exit-0 PASS verdict per log) - covers C1835-C1837 (the HUD best-line fix, the meadow dew cell and the Story clear title).
 
 - Suite coverage (Dec 24): test_shadow_readouts now also asserts the three Chase distance-record shapes C1832 added to the pause card (gap, record, record beaten), so that copy cannot silently regress.
+
+### Cycle 1840 (Dec 24) - Say offer a mochi, not mochi offer, on the Shadow Comet pause (8d4831a2)
+- What: level 5's pause card read "4s to mochi offer", which is not a sentence, and the other levels use a verb ("to lift the lantern", "to help the firefly", "to meet the turtle"). It now reads "4s to offer a mochi", matching the OFFER A MOCHI button and the keep-run prompt.
+- Verdict: improved. The [probe](sprint-probes/c1840-mochi-offer.gd) pauses level 5 with four seconds left: the card read "4s to mochi offer · Time 24s" and now reads "4s to offer a mochi · Time 24s". Inspected [portrait before](sprint-shots/c1840-mochi-offer-320x568-before.png) / [after](sprint-shots/c1840-mochi-offer-320x568-after.png) and [landscape before](sprint-shots/c1840-mochi-offer-844x390-before.png) / [after](sprint-shots/c1840-mochi-offer-844x390-after.png); the line still fits on one row at 320px.
+- Regression: Pause Guard, Shadow Readouts, Story Voice and Systems 4/4; the four pause-guard expectations for that line carry the new wording. Pause copy only, no gameplay or balance change.

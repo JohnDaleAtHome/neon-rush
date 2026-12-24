@@ -83,7 +83,9 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 			# a new player could not tell why the gap closed while they played safe.
 			return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA shield won't stop it.\n" + ("Arch: SLIDE/Down · gap: JUMP/Space." if buttons else "Arch: swipe down · gap: swipe up/Space.")
 		"mission":
-			return "Gather 6 mochi to open the Frost Crossing.\n" + ("Low blocks: JUMP or Space." if buttons else "Lanes: swipe/← → · Low: swipe up/Space")
+			# C1861: the mission runs on hearts and a mint shield absorbs a hit,
+			# but the opening banner named neither - Help and the pause card do.
+			return "Gather 6 mochi to open the Frost Crossing.\nA mint shield blocks 1 hit.\n" + ("Low blocks: JUMP or Space." if buttons else "Lanes: swipe/← → · Low: swipe up/Space")
 		_:
 			# C1859: the endless banner named the magnet but not the shield, so a
 			# mint bubble read as decoration; the menu and Help both explain it.

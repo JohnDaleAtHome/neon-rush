@@ -164,6 +164,8 @@ var near_miss_streak = 0
 var near_miss_last = -99.0
 # W26 cycle 1806: the streak is a moment; keep the run's best for the results card.
 var best_near_miss_streak = 0
+# W26 cycle 1807: how many close dodges the run banked, for the results card.
+var near_miss_total = 0
 var dew = 0
 var path_half_announced = false
 var level = 0
@@ -1459,6 +1461,7 @@ func start_level(play_start_cue: bool = true):
  near_miss_streak = 0
  near_miss_last = -99.0
  best_near_miss_streak = 0
+ near_miss_total = 0
  dew = 0
  height = 0
  velocity = 0
@@ -3223,6 +3226,7 @@ func _process(dt):
      near_miss_streak = near_miss_streak + 1 if elapsed - near_miss_last < 4.0 else 1
      near_miss_last = elapsed
      best_near_miss_streak = maxi(best_near_miss_streak, near_miss_streak)
+     near_miss_total += 1
      # W26 cycle 202: the +15 near-miss was the only reward beat with no
      # chime - every pickup, shield and save chimes. Sound the dodge too.
      # A deeper starting note separates a close dodge from a collected treat.
@@ -4791,7 +4795,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # W26 cycle 1806: a x3 callout flashes for a second and is gone - keep the
  # run's best near-miss streak on the results card (display only).
  if best_near_miss_streak >= 2 and mode in ["easy", "normal", "hard", "chase"]:
-  result_note += "\nBest near-miss streak x%d" % best_near_miss_streak
+  result_note += "\nNear misses %d · best streak x%d" % [near_miss_total, best_near_miss_streak]
  var duration := format_hud_elapsed(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat

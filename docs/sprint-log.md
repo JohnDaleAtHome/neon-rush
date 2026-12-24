@@ -9204,3 +9204,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. [Probe](sprint-probes/c1882-cue-focus.gd) on the dense Chase results card at 1082x500: the cue reports focusable, seven tabs reach it from the card's primary action, and pressing it moves the summary from 0 to its end at 77 and clears the cue. Inspected [the card with the button cue](sprint-shots/c1882-cue-focus-1082x500.png): the pill looks the same as before, with the text aligned left inside it.
 - Regression: Card Scroll Fit (new focus and press asserts), Ink & Jade UI, Pause Guard 3/3, plus the tap probe (press 0, release pages to 77).
 - Notes: the cue keeps the same text and place; only its node type and focusability changed.
+
+### Cycle 1883 (Dec 24) - Give the card summary scrollbar the card's own colours (2d70eaf5)
+- What: the summary window on a short screen used the engine's default pale grey scrollbar, which fought the ink and gold card. The track is now a dark translucent groove with a gold grabber that brightens while dragged, 8px wide inside the space the text already reserves.
+- Verdict: improved. Inspected the dense Chase results card at 1082x500 [before](sprint-shots/c1883-scrollbar-before-1082x500.png), with the grey default bar, and [after](sprint-shots/c1883-scrollbar-after-1082x500.png), with a gold grabber on a dark track that reads as part of the card.
+- Regression: Card Scroll Fit, Ink & Jade UI, Pause Guard, Stats In Play 4/4, and the fit sweep (six of six cards with no control past the screen edge).
+- Notes: cosmetic only; the bar's hit area and scroll behaviour are unchanged.

@@ -1852,7 +1852,9 @@ func hurt(side := 0.0):
   play_animation("HitReact")
  # W26 cycle 56: name the cost - a heart lost reads as a red pop, not only a
  # quieter HUD number three lines up.
- if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 1.6, 0), "-1 HEART", Color("ff6a5e"))
+ # C1903: at 1.6 the red pop sat on the runner's head, hiding the character at
+ # the moment it flinches. 2.4 clears the head, matching the distance pop.
+ if feel_allowed(): spawn_score_pop(player.position + Vector3(0, 2.4, 0), "-1 HEART", Color("ff6a5e"))
  # W26 cycle 177: losing a heart was a feel-gated pop plus a quieter HUD
  # digit - survival information needs the text channel too (c172-c176
  # parity). Only while the run continues; the death beat owns zero hearts.

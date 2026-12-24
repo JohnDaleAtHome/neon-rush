@@ -4020,7 +4020,12 @@ func update_hud():
   # best line. Display only.
   var best_pts = int(stats.get(mode, {}).get("best", 0))
   var best_m = int(stats.get(mode, {}).get("distance", 0))
-  var best_line = "Best %s - %sm" % [format_result_number(best_pts), format_result_number(best_m)] if best_pts > 0 or best_m > 0 else "First run - set a record!"
+  # C1835: a profile with a score but no recorded distance read "Best 1,234 -
+  # 0m"; name only the record it actually has.
+  var best_line := "First run - set a record!"
+  if best_pts > 0 and best_m > 0: best_line = "Best %s - %sm" % [format_result_number(best_pts), format_result_number(best_m)]
+  elif best_pts > 0: best_line = "Best %s" % format_result_number(best_pts)
+  elif best_m > 0: best_line = "Best %sm" % format_result_number(best_m)
   # W26 cycle 723: once the live run passes the stored best, the pinned old
   # record reads stale for the rest of the run - the HUD keeps saying
   # "Best 1234" while the player is at 4129. Name the live record as it

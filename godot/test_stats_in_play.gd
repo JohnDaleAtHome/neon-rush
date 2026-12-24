@@ -512,7 +512,7 @@ func run():
  g.stats.erase("daily_last_date")
  g.stats.erase("daily_streak")
  g.start_level()
- assert("Daily route changes at local midnight." in g.message.text and "300m to start a streak" in g.hud.text, "first-time Daily shows the rollover in the banner and the goal in the HUD")
+ assert("Clear 300m. New route at local midnight." in g.message.text and "300m to start a streak" in g.hud.text, "first-time Daily shows the clear goal and the rollover in the banner and the goal in the HUD")
  g.guard = 0.0
  g.distance = 280.2
  g.score = g.run_best_at_start + 150

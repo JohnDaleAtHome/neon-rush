@@ -9403,3 +9403,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe spawned the announcement then three +20s: before, the announcement was gone by the second short spawn; after, it survives all three and the +20s retire among themselves.
 - Regression: Game Feel, Comfort Options, Stats In Play, Callout Ceiling, Banner Clearance, Near Miss, Systems 7/7.
 - Notes: routine means fewer than 12 characters, so GO!, +20, LIMBO! and SO CLOSE! yield first while SO CLOSE! CHAIN LOST style lines keep their time.
+
+### Suite update (Dec 25) - callout retire order
+- test_callout_ceiling.gd also pins cycle 1912: three routine +20s arriving after THE GUARDIAN WAKES must not retire it, and the callout list must stay within its cap.

@@ -9258,3 +9258,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe measured the pill going from 103x22 to 85x22 with the shorter wording; inspected [the card with the new cue](sprint-shots/c1891-cue-more-below-1082x500.png). The probe in sprint-probes/c1891-cue-wording.gd also confirms the text follows the same show/hide rules as before.
 - Regression: Card Scroll Fit, Ink & Jade UI, Pause Guard, Stats In Play 4/4.
 - Notes: wording only; the cue's place, focus ring, press, wheel and hover behaviour are unchanged.
+
+### Cycle 1892 (Dec 25) - Let the keyboard page through a scrolling summary (9d014314)
+- What: a focused ScrollContainer ignores PageUp, PageDown, Home and End, so a keyboard player could focus the summary, see the "more below" cue, and still not read past the window. The summary now pages with PageDown/PageUp and jumps with Home/End. Up and Down keep moving focus to the buttons below, which is what those keys are for.
+- Verdict: improved. Probe measured 0 movement on every page key before the change, and after it PageDown 0 to 66 (the window's whole range), Home back to 0, End to 66 with the cue clearing, and Down still handing focus to the next control.
+- Regression: Card Scroll Fit, Pause Guard, Ink & Jade UI, Control Options 4/4.
+- Notes: keyboard only; the cue button, wheel, tap and touch drag are unchanged. Controller players reach the same paging by focusing the cue and pressing it.

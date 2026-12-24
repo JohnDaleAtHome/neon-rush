@@ -9465,3 +9465,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe /tmp/c1920-creep.gd at 844x390 with the creep at the same alpha (~0.81): gold objective line peak luminance 150 -> 207 (216 in the safe state at 13.5m), banner text 172 -> 208, bottom band 78 -> 87 (still 87 vs 196 safe, so the vignette keeps its weight). Before/after: docs/sprint-shots/c1920-shadow-creep-hud-before-after-844x390.png.
 - Regression: Shadow Creep, HUD Telemetry, Stats In Play, Game Feel, Systems, Banner Clearance all pass.
 - Notes: modulate and colour logic untouched, so the reduced-motion steady form and the red danger flush read the same; only where the gradient begins moved.
+
+### Cycle 1921 (Dec 25) - Rest the shadow creep on the pause and result cards (a0b6a17e)
+- What: the danger vignette covers the lower half of the screen, which is where the pause and result cards put their buttons, and it kept its last alpha while the run was frozen or over. It now rests when the run pauses or ends (rest_shadow_creep) and the shadow block brings it back on resume.
+- Verdict: improved. Probe /tmp/c1921-both.gd at 844x390: paused in the danger band the card's bottom row went 78 -> 201 peak luminance (mid 166 -> 193); on the caught card the bottom row went 54 -> 187 (mid 170 -> 197). Creep visible again with alpha 0.87 after resume. Before/after: docs/sprint-shots/c1921-creep-over-cards-before-after-844x390.png.
+- Regression: Shadow Creep, Pause Guard, Stats In Play, Game Feel, Daily Ritual, Systems, Banner Clearance, HUD Telemetry all pass.
+- Notes: this also explains the "dim last button" seen on the earlier caught-card capture - it was the leftover creep, not a fade artifact.

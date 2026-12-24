@@ -9315,3 +9315,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe measured the pop anchor 14.1px above the head at 1.4 and 43.0px at 2.2 at the same player position, and the live run measured 72.2px above the head on a real 100m milestone. Inspected the pair at the same position: [pop on the runner](sprint-shots/c1900-milestone-low-844x390.png) / [pop clear of the runner](sprint-shots/c1900-milestone-high-844x390.png), plus the real milestone in [a live chase run](sprint-shots/c1900-milestone-live-844x390.png).
 - Regression: Game Feel, Near Miss, Systems, Shadow Creep, Control Options 5/5.
 - Notes: only the milestone call site moved. Treat, magnet and near-miss pops keep their own offsets and can still sit near the runner; the live shot shows 1 MORE! over the character, which is unchanged here.
+
+### Cycle 1901 (Dec 25) - Keep the gold tracker readable over a bright moon (770f2caf)
+- What: the progress line draws straight on the sky, and in portrait a moon passed behind the gold tracker, washing out the digits on its bright edge. The label now carries a dark outline, so the words read over the sky and the moons without a panel behind them.
+- Verdict: improved. Inspected the 4x crop of the same line in the same portrait run: [before](sprint-shots/c1901-gold-before-crop.png), where 57 / 250m sits on the moon's edge and fades, and [after](sprint-shots/c1901-gold-after-crop.png), where the same digits carry a dark edge and read clearly. Full frames: [before](sprint-shots/c1901-gold-before-320x568.png) / [after](sprint-shots/c1901-gold-after-320x568.png).
+- Regression: Systems, Control Options, Ink & Jade UI, Game Feel, Portrait Framing 5/5.
+- Notes: styling only, no layout change. The outline applies to every message the progress line carries, including the Daily route and the Shadow caption.

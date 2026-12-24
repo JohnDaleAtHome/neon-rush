@@ -6450,13 +6450,19 @@ func open_stats():
   var recent = Label.new()
   recent.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
   recent.add_theme_font_size_override("font_size",15)
-  recent.text = "RECENT RUNS\n"
+  var recent_lines: PackedStringArray = []
   for entry in history.slice(0, 5):
    if not entry is Dictionary: continue
    # C1931: the compact recent-runs list dropped when each run happened, so a
    # player had to open the full history to tell a fresh run from an old one.
    var when := friendly_run_date(str(entry.get("completed_at","")))
-   recent.text += "%s  %d pts / %dm / %d treats / %s%s\n" % [display_mode(str(entry.get("mode",""))), int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), (" \u00b7 " + when) if when != "" else ""]
+   recent_lines.append("%s  %d pts / %dm / %d treats / %s%s" % [display_mode(str(entry.get("mode",""))), int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), (" \u00b7 " + when) if when != "" else ""])
+  # C1932: the list quietly stopped at five runs, so a player with a long
+  # history could take those five for all of it. Name the cut in the heading,
+  # the way the full history popup names its own ("Showing 5 of 12").
+  recent.text = "RECENT RUNS \u00b7 %d of %d\n" % [recent_lines.size(), history.size()] if history.size() > recent_lines.size() else "RECENT RUNS\n"
+  for recent_line in recent_lines:
+   recent.text += recent_line + "\n"
   list.add_child(recent)
   history_jump = Button.new()
   history_jump.text = "VIEW FULL RUN HISTORY"

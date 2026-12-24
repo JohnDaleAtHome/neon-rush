@@ -8875,3 +8875,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Regression: Shadow Creep, Pause Guard, Stats In Play and Game Feel 4/4. Display only - a counter beside the existing relief beat, no gameplay or balance change.
 
 - Full regression 107/107 at 14:56 SGT (fresh logs, 107 root suites, one exit-0 PASS verdict per log) - run after the C1819-C1824 changes, including the new closest-gap, breathing-room and streak-pop display paths.
+
+### Card-capacity check (Dec 24) - Chase results card with every stat line at once
+- What: C1817-C1824 added four optional lines to the Chase results card (best near-miss streak, near-miss count, closest Shadow, breathing rooms). Checked the worst case at 320x568 before adding anything else to it.
+- Result: fits. The [probe](sprint-probes/c1825-chase-card-full.gd) ends a Chase run carrying all of them: "Best ... / Breathing room earned 1 time / Closest Shadow 5.0m / Near misses 2 · best streak x2 / Distance ... / +18 near miss", see [portrait](sprint-shots/c1825-chase-card-full-320x568.png) and [landscape](sprint-shots/c1825-chase-card-full-844x390.png). The card still clears RETRY CHASE at both sizes, with room for about one more short line. Anything longer needs a line merged or dropped.

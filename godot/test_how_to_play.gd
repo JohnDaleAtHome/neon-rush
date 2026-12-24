@@ -50,6 +50,7 @@ func run():
  assert("MAGNET (Chill, Classic, Rush, Chase): catch three treats, less than 4 seconds apart. The HUD shows how many are left and the time to catch the next one. CHAIN EXPIRED means start a new chain of three. MAGNET counts down while it pulls in treats." in help.SECTIONS[4][1])
  assert("SHIELD READY · CHAIN LOST means the shield stays, but the treat chain starts over." in help.SECTIONS[4][1])
  assert("MAGNET ENDING means it is still pulling; MAGNET FADED means the pull has stopped." in help.SECTIONS[4][1])
+ assert("If it also shows TREATS LEFT or TREAT LEFT, catch the rest before that timer runs out to start a new magnet." in help.SECTIONS[4][1])
  assert("DODGE: When a tall obstacle nears, switch lanes. Tap LEFT or RIGHT, use the left or right arrow, or swipe sideways. Jumping won’t clear it." in help.SECTIONS[5][1])
  assert("In Chill, Classic, Rush and Chase, passing close to a tall block while grounded can earn +15 NEAR MISS." in help.SECTIONS[5][1])
  assert("Losing a heart in Chase resets the streak." in help.SECTIONS[5][1])

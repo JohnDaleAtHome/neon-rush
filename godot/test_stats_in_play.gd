@@ -303,7 +303,7 @@ func run():
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.is_empty())
   var bale_hint := "Hay bale: JUMP/Space as it nears." if buttons_enabled else "Hay bale: swipe up/Space as it nears."
-  assert("No bridge pieces to lose yet.\n" + bale_hint in g.message.text)
+  assert("Neon Meadow restarts: 6 dew to the vial.\n" + bale_hint in g.message.text)
   assert("Bee swarm" not in g.message.text)
   g.start_level()
   g.guard = 0.0
@@ -312,7 +312,7 @@ func run():
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.is_empty())
   var bee_hint := "Bee swarm: LEFT/RIGHT. No jump." if buttons_enabled else "Bee swarm: side swipe/← →. No jump."
-  assert("No bridge pieces to lose yet.\n" + bee_hint in g.message.text)
+  assert("Neon Meadow restarts: 6 dew to the vial.\n" + bee_hint in g.message.text)
   assert("Hay bale" not in g.message.text)
  g.options.buttons = meadow_original_buttons
  g.level = 1

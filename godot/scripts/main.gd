@@ -1804,6 +1804,9 @@ func hurt(side := 0.0):
    elif last_hit_kind == "bolt":
     level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP/Space as it nears." if options.buttons else "Bolt lock-on: side swipe/← →.\nOr swipe up/Space as it nears."
    var kept := checkpoint_pieces_text()
+   # C1833: level 1 gathers dew, not bridge pieces - "No bridge pieces to lose
+   # yet" said nothing about the meadow restarting.
+   if level == 0 and pieces.is_empty(): kept = "Neon Meadow restarts: 6 dew to the vial."
    # W26 cycle 1814: the palace fight only opens with all five pieces safe, so
    # the full piece count was noise on a fight retry - name the Guardian's
    # remaining lights, as mission failures already do (c183).

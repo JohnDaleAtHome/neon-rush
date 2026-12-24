@@ -693,6 +693,11 @@ func _ready():
  get_viewport().size_changed.connect(refresh_hazard_cues)
  adapt_layout()
  NeonHudTheme.apply(root, {"primary": action, "pad": controls, "pause": pause_button, "hud": hud, "title": message, "status": status_label, "progress": progress_label, "dimmer": dimmer})
+ # C1901: the progress line sits straight on the sky, and in portrait a bright
+ # moon passed behind it, washing out the gold tracker. A dark outline keeps
+ # the words readable over the sky without a panel behind them.
+ progress_label.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.02, 0.85))
+ progress_label.add_theme_constant_override("outline_size", 4)
  # C1874: the theme's focus ring is a hairline that the primary button's own
  # border hides, so a keyboard or controller player could not see which card
  # control was focused. Draw a bright ring instead.

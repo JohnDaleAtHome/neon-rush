@@ -2339,7 +2339,16 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color):
  label.outline_modulate = Color(0.1, 0.08, 0.05, 0.8)
  label.position = pos
  add_child(label)
- score_pops.append({"node": label, "age": 0.0, "life": 0.7})
+ # C1909: the callout rises 1.2 units over its life, so one that spawned
+ # just under the ceiling still drifted onto the objective line while it was
+ # half visible. Cap the rise where the HUD text starts.
+ var cap_y: float = pos.y + 99.0
+ if ceiling > 0.0 and camera != null:
+  var sy0 := camera.unproject_position(pos).y
+  if sy0 > ceiling + 2.0:
+   var px_per_unit := maxf(1.0, sy0 - camera.unproject_position(pos + Vector3(0, 1.0, 0)).y)
+   cap_y = pos.y + (sy0 - ceiling - 2.0) / px_per_unit
+ score_pops.append({"node": label, "age": 0.0, "life": 0.7, "cap_y": cap_y})
 
 func spawn_collect_spark(world_pos: Vector3):
  if not feel_allowed(): return
@@ -2513,7 +2522,7 @@ func update_feel(dt: float):
    if is_instance_valid(lnode): lnode.queue_free()
    score_pops.erase(pop)
    continue
-  lnode.position.y += dt * 1.2
+  lnode.position.y = minf(lnode.position.y + dt * 1.2, float(pop.get("cap_y", 1.0e9)))
   lnode.modulate.a = 1.0 - pop.age / pop.life
 
 func _process(dt):

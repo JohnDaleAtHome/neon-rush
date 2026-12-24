@@ -9510,7 +9510,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Regression: How To Play, Popup Focus, Settings Footer, Card Scroll Fit, Scroll Keys, Retry Inputs, Touch Cancel, Opening Card all pass.
 - Notes: the popup still scrolls on a narrow portrait screen (min(560, width-40)), so no content is lost.
 
-### Cycle 1927 (Dec 25) - Document the live Shadow countdown in How To Play
+### Cycle 1927 (Dec 25) - Document the live Shadow countdown in How To Play (ac8a484f)
 - What: C1923 gave the chase HUD row a countdown ("closes in 2.7s") inside the 6-14m band, but the CHASE section still described only the treats-needed form, so the reference and the HUD disagreed. The section now names both forms and test_how_to_play locks the sentence.
 - Verdict: improved (documentation parity with the shipped HUD string). Rendered at 844x390 with the popup scrolled to the CHASE paragraph: docs/sprint-shots/c1927-help-chase-countdown-844x390.png.
 - Regression: How To Play passes.

@@ -9246,3 +9246,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. [Probe](sprint-probes/c1889-settings-dropdown-fit.gd) at 1082x500: all six dropdowns now open with a bottom of 496 on a 500px screen; the five Settings ones were at 512 before. Inspected [the open Motion dropdown](sprint-shots/c1889-settings-dropdown-1082x500.png): all three choices are fully on screen.
 - Regression: How To Play, Popup Focus, Card Scroll Fit, Pause Guard 4/4.
 - Notes: only the dropdown's position moves; no option text or ordering changed.
+
+### Cycle 1890 (Dec 25) - Let the scroll cue answer the pointer (a20eb4f0)
+- What: the cue became a button in cycle 1882, but its hover and pressed states were identical to rest, so a mouse player got no feedback before clicking. Hovering or pressing now brightens the pill's border to the theme accent and lifts its background, like the card's buttons.
+- Verdict: improved. [Probe](sprint-probes/c1890-cue-hover.gd) on the dense Chase results card at 1082x500: the hover stylebox goes from a 0.55-alpha panel border on a near-black pill to a full accent border on the lighter button background. Inspected [the hovered cue](sprint-shots/c1890-cue-hover-1082x500.png).
+- Regression: Card Scroll Fit, Ink & Jade UI, Pause Guard 3/3.
+- Notes: rest, focus and press behaviour are unchanged; only the hover and pressed looks differ.

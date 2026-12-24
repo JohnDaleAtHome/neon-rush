@@ -1619,7 +1619,9 @@ func start_level(play_start_cue: bool = true):
    # W26 cycle 1812: a first-ever Daily run named only the rollover - every
    # other mode's banner states its objective, so name the clear goal here.
    daily_open = "Clear %dm. New route at local midnight." % DAILY_GOAL
-  message.text = daily_open + "\n" + NeonHudTheme.block_input_hint(options.buttons)
+  # C1860: Daily ends on the first unshielded hit and its banner never said a
+  # mint shield can absorb one - the menu and Help both do.
+  message.text = daily_open + "\nA mint shield blocks 1 hit.\n" + NeonHudTheme.block_input_hint(options.buttons)
  elif mode != "story": message.text = NeonHudTheme.mode_hint(mode, options.buttons)
  banner_time = 7.0 if options.banners else 0.1
  story_line = STORY_INTRO_LINES[level] if mode == "story" else ""

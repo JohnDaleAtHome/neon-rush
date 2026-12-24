@@ -8932,3 +8932,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Regression: Stats In Play, Game Feel, Near Miss, Shadow Readouts and Systems 5/5. The test_game_feel results check read the totals by a fixed line index, so it now finds that row by content (the card has one more line above it). Results copy only, no gameplay or balance change.
 
 - Full regression 108/108 at 16:24 SGT (fresh logs, 108 root suites, one exit-0 PASS verdict per log) - run after C1834 changed the endless results card, which is the layout the count-up and breakdown checks read.
+
+### Cycle 1835 (Dec 24) - Stop the HUD reading Best 1,234 - 0m (6ac42a6f)
+- What: a profile with a score but no recorded distance showed "Best 1,234 - 0m", and one with a distance but no score showed "Best 0 - 180m" - each named a record the player does not have. The HUD best line now names only what is recorded, and keeps the familiar "Best X - Ym" when both are there.
+- Verdict: improved. The [probe](sprint-probes/c1835-hud-best-line.gd) sets a score-only record, a distance-only record and both: the HUD read "Best 1,234 - 0m" / "Best 0 - 180m" / "Best 1,234 - 180m" and now reads "Best 1,234" / "Best 180m" / "Best 1,234 - 180m". A one-line text fix, so the stills would be identical; the evidence is the state read.
+- Regression: Stats In Play, Game Feel, Shadow Readouts and Systems 4/4. Display only, no gameplay or balance change.

@@ -595,6 +595,9 @@ func _ready():
  mode_select.add_theme_icon_override("arrow", preload("res://assets/visuals/ui/mode_chevron.svg"))
  mode_select.add_theme_constant_override("arrow_margin", 12)
  mode_select.get_popup().add_theme_constant_override("v_separation", 8)
+ # C1880: the mode list is taller than a short landscape screen, so keep the
+ # last mode reachable by pulling the popup up inside the viewport.
+ mode_select.get_popup().about_to_popup.connect(func(): clamp_popup_on_screen.call_deferred(mode_select.get_popup()))
  for label in ["STORY - Moon Bridge", "CHILL", "CLASSIC", "RUSH", "CHASE", "MISSION", "DAILY"]: mode_select.add_item(label)
  mode_select.item_selected.connect(func(i):
   if running: return
@@ -6433,6 +6436,11 @@ func shown_average(rows: Array) -> String:
 # saved checkpoint is RESUME, endless modes START their mode. Before, a
 # first-ever launch read "BEGIN / RESUME JOURNEY" and re-picking Story with
 # a saved checkpoint read "START STORY".
+func clamp_popup_on_screen(pm: PopupMenu) -> void:
+ if pm == null or not is_instance_valid(pm) or not pm.visible: return
+ var screen: Vector2 = get_viewport().get_visible_rect().size
+ pm.position = Vector2i(pm.position.x, mini(pm.position.y, maxi(4, int(screen.y - pm.size.y - 4))))
+
 func illustrated_menu_text() -> String:
  if mode == "story" and level > 0 and level < LEVEL_NAMES.size():
   return "Mochi and the Moon Bridge\n\nResume Level %d of %d: %s.\n%d of %d bridge pieces saved." % [level + 1, LEVEL_NAMES.size(), LEVEL_NAMES[level], pieces.size(), PIECES.size()]

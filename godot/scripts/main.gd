@@ -4105,6 +4105,13 @@ func update_hud():
   # Keep the whole stats chip readable at the reddest point of the pulse.
   var warn_p = 0.76 + 0.24 * sin(elapsed * 6.0) if feel_allowed() else 0.75
   hud.modulate = Color(1.0, warn_p, warn_p)
+ elif (mode == "chase" or (mode == "story" and level == 4)) and running and shadow_gap < 6.0:
+  # W26 cycle 1813: inside the TOO CLOSE! band the gap is the number that
+  # decides the run - tint the chip the same warm red as the last-heart
+  # warning so the corner of the eye catches it. Steady under light mode or
+  # reduced motion, like c12.
+  var shadow_warn = 0.78 + 0.22 * sin(elapsed * 9.0) if feel_allowed() else 0.8
+  hud.modulate = Color(1.0, shadow_warn, shadow_warn)
  else: hud.modulate = Color(1, 1, 1)
  if mode == "story" and running and not unlock:
   if level == 0:

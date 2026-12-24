@@ -1,0 +1,68 @@
+extends SceneTree
+# C1873: on a short landscape screen a dense result or pause card used to push
+# its last controls off the bottom. The action column is now anchored so every
+# button stays on screen and the summary scrolls inside a fixed window above
+# it; a screen with room keeps the plain, unscrolled card.
+func _init(): call_deferred("run")
+func long_chase(g):
+ g.stats["chase"] = {"best": 4200, "distance": 640, "treats": 40, "seconds": 300, "runs": 9, "golds": 1}
+ g.mode = "chase"
+ g.start_level()
+ g.spawn_time = 999.0
+ g.score = 3120
+ g.distance = 512.0
+ g.collected = 14
+ g.elapsed = 241.0
+ g.shadow_gap = 7.2
+ g.closest_shadow_gap = 6.1
+ g.shadow_reliefs = 5
+ g.near_miss_total = 12
+ g.best_near_miss_streak = 4
+ g.hearts = 2
+func buttons_inside(g) -> bool:
+ var screen: float = root.get_visible_rect().size.y
+ for button in g.panel.get_children():
+  if button is Control and button.visible and button.get_global_rect().end.y > screen:
+   print("OFF SCREEN: ", button.get_global_rect(), " screen h ", screen)
+   return false
+ return true
+func run():
+ var g = load("res://scenes/main.tscn").instantiate()
+ root.add_child(g)
+ await process_frame
+ g.set_process(false)
+ g.options.sound = false
+ g.options.motion = true
+ g.options.light = false
+ # Short landscape: the dense result card keeps every action reachable and
+ # scrolls the summary.
+ root.size = Vector2i(1082, 500)
+ await process_frame
+ long_chase(g)
+ g.finish_run("A tall block caught you.", "RUN OVER", "Tall block. Switch lanes.")
+ for i in range(3): await process_frame
+ assert(buttons_inside(g), "every result action stays on a short screen")
+ assert(g.summary_scrolls() and g.summary_scroll.visible, "the dense result summary scrolls")
+ var bar: VScrollBar = g.summary_scroll.get_v_scroll_bar()
+ assert(bar.max_value - bar.page > 1.0, "the summary has somewhere to scroll: %s / %s" % [bar.max_value, bar.page])
+ g.summary_scroll.scroll_vertical = 100000
+ await process_frame
+ assert(is_equal_approx(g.summary_scroll.scroll_vertical, bar.max_value - bar.page), "the summary reaches its last line")
+ # The same short screen with a long pause card.
+ long_chase(g)
+ g.toggle_pause()
+ for i in range(3): await process_frame
+ assert(g.paused and buttons_inside(g), "every pause action stays on a short screen")
+ assert(g.summary_scrolls() and g.summary_scroll.visible, "the dense pause summary scrolls")
+ g.toggle_pause()
+ # A screen with room keeps the plain card: no scroll window, message in place.
+ root.size = Vector2i(390, 844)
+ await process_frame
+ long_chase(g)
+ g.finish_run("A tall block caught you.", "RUN OVER", "Tall block. Switch lanes.")
+ for i in range(3): await process_frame
+ assert(buttons_inside(g), "portrait keeps every action on screen")
+ assert(not g.summary_scrolls(), "a card that fits does not scroll")
+ assert(g.message.position.y == 145.0, "the portrait message keeps its anchor: %s" % g.message.position.y)
+ print("PASS card scroll fit: short screens keep every action and scroll the summary")
+ quit()

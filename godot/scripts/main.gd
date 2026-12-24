@@ -329,6 +329,11 @@ var chain_bar: ColorRect = null
 var fire_button: Button = null
 var message: Label
 var panel: VBoxContainer
+# C1873: a short screen cannot hold a dense card and every action button at
+# once, so the summary scrolls inside a fixed window above a whole action
+# column instead of pushing the last controls off the screen.
+var summary_scroll: ScrollContainer = null
+var summary_rect := Rect2()
 var action: Button
 var controls: HBoxContainer
 var current_action = ""
@@ -4455,7 +4460,11 @@ func update_hud():
  var base_message_y = 15.0 if compact and not running else 100.0 if compact else 145.0
  var base_progress_y = 155.0 if compact else 200.0
  var pickup_meter: bool = chain_bar.visible and mode in ["easy", "normal", "hard", "chase"] and (chain > 0 or magnet_time > 0.0)
- if strip_h > 0.0:
+ # While a dense card scrolls, its window is owned by adapt_layout - a live
+ # notice must not drag the scrolled text out of that window.
+ if summary_scrolls():
+  pass
+ elif strip_h > 0.0:
   message.position.y = maxf(base_message_y, status_label.position.y + strip_h + (18.0 if pickup_meter else 6.0))
  else:
   message.position.y = base_message_y
@@ -6706,10 +6715,49 @@ func build_stars():
  sky_stars.material_override = m
  add_child(sky_stars)
 
+func summary_scrolls() -> bool:
+ return summary_scroll != null and is_instance_valid(message) and message.get_parent() == summary_scroll
+
+func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
+ if summary_scroll == null:
+  summary_scroll = ScrollContainer.new()
+  summary_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+  summary_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+  summary_scroll.follow_focus = false
+  # Touch drag and keyboard/controller focus both reach the scrolled summary.
+  if "scroll_deadzone" in summary_scroll: summary_scroll.scroll_deadzone = 12
+  summary_scroll.focus_mode = Control.FOCUS_ALL
+  overlay_root.add_child(summary_scroll)
+  overlay_root.move_child(summary_scroll, panel.get_index())
+ if message.get_parent() != summary_scroll:
+  message.reparent(summary_scroll, false)
+  message.position = Vector2.ZERO
+  message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+  # Reserve the scrollbar width so the text wraps the same before and after.
+  message.custom_minimum_size = Vector2(maxf(40.0, w - 14.0), 0)
+ summary_scroll.visible = true
+ summary_scroll.position = Vector2(x, top)
+ summary_scroll.size = Vector2(w, maxf(h, 24.0))
+ summary_rect = Rect2(Vector2(x, top), Vector2(w, maxf(h, 24.0)))
+
+func hide_summary_scroll(x: float, top: float, w: float, h: float) -> void:
+ if summary_scrolls():
+  message.reparent(overlay_root, false)
+  overlay_root.move_child(message, panel.get_index())
+  message.size_flags_horizontal = Control.SIZE_FILL
+  message.custom_minimum_size = Vector2.ZERO
+ if summary_scroll != null and is_instance_valid(summary_scroll): summary_scroll.visible = false
+ message.position = Vector2(x, top)
+ message.size = Vector2(w, maxf(h, 24.0))
+ summary_rect = Rect2(Vector2(x, top), Vector2(w, maxf(h, 24.0)))
+
 func adapt_layout():
  var size = get_viewport().get_visible_rect().size
  if not is_instance_valid(panel): return
  var compact = size.y < 650
+ # Leaving a short screen puts the summary back in the plain card flow.
+ if not compact and summary_scrolls():
+  hide_summary_scroll(summary_rect.position.x, summary_rect.position.y, summary_rect.size.x, message.size.y)
  # On a short screen the live HUD can sit under the centered pause summary.
  if running: hud.visible = not (compact and paused)
  layout_moons(size)
@@ -6758,18 +6806,31 @@ func adapt_layout():
   var font_size := message.get_theme_font_size("font_size")
   var text_height := message.get_theme_default_font().get_height(font_size) * message.get_line_count()
   var spacing := message.get_theme_constant("line_spacing") * maxi(0, message.get_line_count() - 1)
+  summary_rect = Rect2(message.position, Vector2(message.size.x, text_height + spacing))
   if compact:
-   panel.position.y = maxf(panel.position.y, message.position.y + text_height + spacing + 10.0)
-   if text_result:
-    # Prefer reducing gaps over reducing touch targets or clipping the last button.
-    var overflow: float = panel.position.y + panel.get_combined_minimum_size().y + 8.0 - size.y
-    if overflow > 0.0:
-     var visible_buttons := 0
-     for button in panel.get_children():
-      if button is Control and button.visible: visible_buttons += 1
-     var gap: int = panel.get_theme_constant("separation")
-     if visible_buttons > 1:
-      panel.add_theme_constant_override("separation", maxi(1, gap - ceili(overflow / float(visible_buttons - 1))))
+   # C1873: on a short screen the action column is anchored so every button
+   # stays on screen, and the summary gets a fixed window above it that
+   # scrolls only when the card is taller than that window.
+   var panel_h: float = panel.get_combined_minimum_size().y
+   var line_h: float = message.get_theme_default_font().get_height(font_size)
+   var panel_top: float = minf(maxf(panel.position.y, message.position.y + text_height + spacing + 10.0), size.y - panel_h - 8.0)
+   panel_top = maxf(panel_top, message.position.y + line_h * 3.0 + 12.0)
+   panel.position.y = panel_top
+   var room: float = panel.position.y - message.position.y - 8.0
+   if text_height + spacing > room + 0.5:
+    show_summary_scroll(message.position.x, message.position.y, message.size.x, room)
+   else:
+    hide_summary_scroll(message.position.x, message.position.y, message.size.x, text_height + spacing)
+   if text_result and panel.position.y + panel_h + 8.0 > size.y + 0.5:
+    # Even a bottom-anchored column does not fit: close the gaps as a last
+    # resort rather than clipping a control.
+    var overflow: float = panel.position.y + panel_h + 8.0 - size.y
+    var visible_buttons := 0
+    for button in panel.get_children():
+     if button is Control and button.visible: visible_buttons += 1
+    var gap: int = panel.get_theme_constant("separation")
+    if visible_buttons > 1:
+     panel.add_theme_constant_override("separation", maxi(1, gap - ceili(overflow / float(visible_buttons - 1))))
   elif text_result:
    # A portrait screen can be tall enough for the regular layout but still
    # too short for a dense result and its six controls at their usual anchors.
@@ -6777,8 +6838,9 @@ func adapt_layout():
    var text_room: float = text_height + spacing + 10.0
    message.position.y = minf(message.position.y, maxf(15.0, latest_panel_y - text_room))
    panel.position.y = maxf(message.position.y + text_room, minf(panel.position.y, latest_panel_y))
-  story_back.position = message.position - Vector2(4, 4)
-  story_back.size = Vector2(message.size.x + 8.0, minf(text_height + spacing + 8.0, panel.position.y - story_back.position.y - 8.0))
+   summary_rect = Rect2(message.position, Vector2(message.size.x, text_room))
+  story_back.position = summary_rect.position - Vector2(4, 4)
+  story_back.size = Vector2(summary_rect.size.x + 8.0, minf(summary_rect.size.y + 8.0, panel.position.y - story_back.position.y - 8.0))
   story_back.show()
  if is_instance_valid(opening_card): opening_card.arrange(self)
  pause_button.size.x = maxf(92.0, pause_button.get_combined_minimum_size().x)

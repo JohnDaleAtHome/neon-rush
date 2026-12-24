@@ -861,6 +861,12 @@ func score_pts_text() -> String:
 func pause_run_totals() -> String:
  return "%s %s - %sm - %s" % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts", format_result_number(int(distance)), live_treat_count()]
 
+func pause_near_miss_line() -> String:
+ # The x2/x3 near-miss bonus only shows in the pickup pop, so a paused player
+ # cannot tell whether the streak is still alive.
+ if near_miss_streak < 2 or elapsed - near_miss_last >= 4.0: return ""
+ return "\nNear-miss streak x%d · %.1fs left." % [near_miss_streak, 4.0 - (elapsed - near_miss_last)]
+
 func pause_tape_line() -> String:
  # The gold tape marks the saved best distance; name where it sits.
  if mode not in ["easy", "normal", "hard", "daily"]: return ""
@@ -1049,6 +1055,7 @@ func toggle_pause():
    if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: power_ups.append("Next treat +25 pts")
    if not power_ups.is_empty(): message.text += "\n" + " · ".join(power_ups)
    message.text += pause_shadow_advice()
+   message.text += pause_near_miss_line()
    message.text += pause_best_lead()
   else:
    var power_ups := pause_shield_status()
@@ -1056,6 +1063,7 @@ func toggle_pause():
    elif chain > 0 and chain_time > 0.0: power_ups += " · " + pause_chain_status()
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\nTime %s · %s" % [display_mode(mode), power_ups, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
    if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: message.text += "\nNext treat: +25 bonus pts."
+   message.text += pause_near_miss_line()
    message.text += pause_best_lead()
  else:
   progress_label.show()

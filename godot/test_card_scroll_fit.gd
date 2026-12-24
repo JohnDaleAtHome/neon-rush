@@ -49,6 +49,13 @@ func run():
  assert(g.action.get_theme_stylebox("focus").border_width_left >= 2, "the focused control draws a visible ring")
  # C1875: while there is more text below, a cue says so, and it clears at the end.
  assert(g.summary_cue != null and g.summary_cue.visible, "the scrolled summary shows its scroll cue")
+ # C1882: the cue is a control a controller player can reach and press.
+ assert(g.summary_cue is Button and g.summary_cue.focus_mode == Control.FOCUS_ALL, "the cue is a focusable control")
+ g.summary_cue.pressed.emit()
+ for i in range(3): await process_frame
+ assert(g.summary_scroll.scroll_vertical > 0, "pressing the cue pages the summary")
+ g.summary_scroll.scroll_vertical = 0
+ for i in range(3): await process_frame
  assert(g.summary_cue.get_global_rect().position.y >= g.summary_rect.end.y, "the cue sits clear of the summary text")
  g.summary_scroll.scroll_vertical = 9999
  for i in range(4): await process_frame

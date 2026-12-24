@@ -333,7 +333,7 @@ var panel: VBoxContainer
 # once, so the summary scrolls inside a fixed window above a whole action
 # column instead of pushing the last controls off the screen.
 var summary_scroll: ScrollContainer = null
-var summary_cue: Label = null
+var summary_cue: Button = null
 var summary_scroll_last_text := ""
 var summary_top_pending := true
 var summary_rect := Rect2()
@@ -6802,20 +6802,25 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   overlay_root.move_child(summary_scroll, panel.get_index())
   summary_scroll.get_v_scroll_bar().value_changed.connect(func(_v): refresh_summary_cue())
  if summary_cue == null or not is_instance_valid(summary_cue):
-  summary_cue = Label.new()
+  # C1882: a button, so a controller player can also reach it and press it.
+  summary_cue = Button.new()
   summary_cue.text = "scroll for more"
   summary_cue.add_theme_font_size_override("font_size", 11)
   summary_cue.add_theme_color_override("font_color", Color(NeonHudTheme.ACCENT, 0.92))
   summary_cue.add_theme_stylebox_override("normal", summary_cue_style())
+  summary_cue.add_theme_stylebox_override("hover", summary_cue_style())
+  summary_cue.add_theme_stylebox_override("pressed", summary_cue_style())
+  summary_cue.add_theme_stylebox_override("focus", card_focus_style())
+  summary_cue.pressed.connect(func():
+   summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + summary_scroll.size.y * 0.85)
+   refresh_summary_cue.call_deferred())
   # C1876: tapping the cue pages the summary down, so a mouse or touch player
   # has a target to press instead of guessing that the window scrolls.
-  summary_cue.mouse_filter = Control.MOUSE_FILTER_STOP
   summary_cue.gui_input.connect(func(event):
    if event is InputEventMouseButton and event.pressed:
-    if event.button_index == MOUSE_BUTTON_LEFT:
-     summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + summary_scroll.size.y * 0.85)
-     refresh_summary_cue.call_deferred()
-    elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+    # A left click pages through the button's own pressed signal; only the
+    # wheel needs passing on here.
+    if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
      # C1878: the cue takes the pointer, so it passes the wheel on to the
      # summary instead of swallowing it.
      summary_scroll.scroll_vertical = int(summary_scroll.scroll_vertical + 48)

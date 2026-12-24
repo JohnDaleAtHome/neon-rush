@@ -880,6 +880,15 @@ func pause_near_miss_line() -> String:
  if near_miss_streak < 2 or elapsed - near_miss_last >= 4.0: return ""
  return "\nNear-miss streak x%d · %.1fs left." % [near_miss_streak, 4.0 - (elapsed - near_miss_last)]
 
+func pause_closest_shadow_line() -> String:
+ # C1820: treats push the Shadow back, so the current gap can look comfortable
+ # after a close call. Name the run's closest gap beside it.
+ if not (mode == "chase" or (mode == "story" and level == 4)): return ""
+ if closest_shadow_gap > 14.0: return ""
+ # Right after a close call the two numbers are the same - say it once.
+ if absf(closest_shadow_gap - shadow_gap) < 0.05: return ""
+ return "\nClosest Shadow %.1fm." % closest_shadow_gap
+
 func pause_best_streak_line() -> String:
  # C1804 names a live streak inside its four-second window; once that closes
  # the run's best close dodging had no pause readout (the results card only
@@ -989,6 +998,7 @@ func toggle_pause():
    else: message.text += "\nNo moves needed.\n%s saves on arrival." % PIECES[level]
   elif mode == "story" and level == 4:
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), format_hud_elapsed(int(elapsed)), pause_shadow_text(), hearts]
+   message.text += pause_closest_shadow_line()
    message.text += pause_shadow_advice()
    message.text += pause_best_lead()
   elif mode == "story" and level == 5:
@@ -1076,6 +1086,7 @@ func toggle_pause():
   elif mode == "chase":
    var danger := "Last heart  /  %s" % pause_shadow_text() if hearts == 1 else "%s  /  Hearts %d" % [pause_shadow_text(), hearts]
    message.text = "PAUSED - your run is frozen.\n%s\n%s\nTime %s · %s" % [danger, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
+   message.text += pause_closest_shadow_line()
    var power_ups := PackedStringArray()
    if shield: power_ups.append(pause_shield_status())
    if magnet_time > 0.0: power_ups.append(pause_magnet_status())

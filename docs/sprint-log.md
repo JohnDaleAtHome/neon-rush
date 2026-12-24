@@ -9065,3 +9065,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 ### Full regression 108/108 (Dec 24 20:05 SGT)
 - Full native suite: 108/108 passed in 3 batches (all green, 0 failed), run after cycles C1855-C1859. Covers the hourly gate (previous full green 19:05 SGT).
 - Logs: /tmp/c1860-full (one log per suite).
+
+### Cycle 1860 (Dec 24) - Daily banner names the mint shield (bd192bd6)
+- What: Daily ends on the first unshielded hit, and its opening banner named the goal and the lanes but never the mint shield that absorbs one hit - the Daily menu and Help both do. It now reads "A mint shield blocks 1 hit." between the goal line and the control line.
+- Verdict: improved. The [probe](sprint-probes/c1860-daily-banner-shield.gd) starts a Daily run with banners on: the banner carries the shield line and keeps the streak goal and lane controls. Inspected [portrait before](sprint-shots/c1860-daily-banner-shield-320x568-before.png) / [after](sprint-shots/c1860-daily-banner-shield-320x568-after.png) and [landscape before](sprint-shots/c1860-daily-banner-shield-844x390-before.png) / [after](sprint-shots/c1860-daily-banner-shield-844x390-after.png); three rows still clear the Daily progress line at 320px.
+- Regression: Stats In Play and Daily Ritual 2/2, with the five exact daily-banner asserts updated to the new text.

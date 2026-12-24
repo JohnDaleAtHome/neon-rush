@@ -9216,3 +9216,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Inspected the dense Chase results card at 1082x500 [before](sprint-shots/c1884-line-cut-before-1082x500.png), where the seventh line is cut through its glyphs, and [after](sprint-shots/c1884-line-cut-after-1082x500.png), where the window ends after "Best distance 640m" with the cue below and the rest a scroll away.
 - Regression: Card Scroll Fit, Pause Guard, Stats In Play, Ink & Jade UI 4/4, and the fit sweep (six of six cards with no control past the screen edge).
 - Notes: the window can show one line fewer than before; that line was the half-visible fragment. Portrait cards, which never scroll, are unchanged.
+
+### Cycle 1885 (Dec 24) - Show where focus is when a player lands on the scrolling summary (372879a2)
+- What: the scrolling summary accepts keyboard and controller focus so a player can read the rest of a dense card, but it drew nothing when focused, so a controller player had no way to tell they were on it. It now draws the card's gold ring while focused.
+- Verdict: improved. [Probe](sprint-probes/c1885-summary-focus-ring.gd) on the dense Chase results card at 1082x500: with focus on the summary its panel stylebox went from empty to a 2px ACCENT border. Inspected [focused before](sprint-shots/c1885-summary-focus-before-1082x500.png), with no indication, and [focused after](sprint-shots/c1885-summary-focus-after-1082x500.png), with a clear ring and the text unmoved.
+- Regression: Card Scroll Fit (new ring assert), Pause Guard, Ink & Jade UI 3/3.
+- Notes: the ring has zero content margins, so arriving focus does not nudge a single line; the cue and scrollbar are unchanged.

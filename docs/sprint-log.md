@@ -9388,3 +9388,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe: at age 0.76 the long announcement was already freed before, and is still on screen at age 0.78 (20% opacity) after. Inspected the pair: [callout gone at 0.76s](sprint-shots/c1910-long-callout-gone-1082x500.png) / [callout still up](sprint-shots/c1910-long-callout-still-up-1082x500.png).
 - Regression: Game Feel, Comfort Options, Stats In Play, Systems, Near Miss, Cue Pass, Banner Clearance, Bridge Payoffs 8/8.
 - Notes: the rise cap from cycle 1909 means a longer life cannot walk a callout into the objective line, so the two changes hold together.
+
+### Cycle 1911 (Dec 25) - Keep the callout rise cap accurate on a tall screen (01eb2102)
+- What: the cycle 1909 rise cap measured pixels per unit once and extrapolated, which on a perspective camera lands a few pixels high. In portrait the first callout could still creep into the objective line. The cap now corrects against the real projection.
+- Verdict: improved. Probe measured the cap's screen position against the ceiling: in portrait the first slot capped at 262.5 with a 270 ceiling (7.5px inside the HUD text) before; after, every slot stops 2-3px below the ceiling at both 390x844 and 1082x500.
+- Regression: Game Feel, Comfort Options, Stats In Play, Banner Clearance, Near Miss, Systems 6/6.
+- Suite: new test_callout_ceiling.gd pins the ceiling, the rise cap and the long-text life; suite count 112, batch b1 carries it.

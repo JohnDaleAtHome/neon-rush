@@ -68,7 +68,7 @@ static func story_hint(level: int, buttons: bool) -> String:
 	if level == 3:
 		return "Whirlpools: " + ("JUMP or Space.\nLightning arches: SLIDE or Down." if buttons else "swipe up or Space.\nLightning arches: swipe down or Down key.")
 	if level == 4:
-		return "Shadow closes in. Treats push it back.\n" + ("All-lane gap: JUMP/Space as bridge falls." if buttons else "All-lane gap: swipe up/Space as bridge falls.")
+		return "Shadow closes 1.1m a second. Treats push it back 1.4m.\n" + ("All-lane gap: JUMP/Space as bridge falls." if buttons else "All-lane gap: swipe up/Space as bridge falls.")
 	return LEVEL_HINTS[level]
 
 
@@ -79,7 +79,7 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 		"chase":
 			# W26 cycle 1809: the banner named treats and hits but not the clock -
 			# a new player could not tell why the gap closed while they played safe.
-			return "Shadow closes in. Treats push it back.\n" + ("Arch: SLIDE/Down.\nAll-lane gap: JUMP/Space as bridge falls." if buttons else "Arch: swipe down/Down.\nAll-lane gap: swipe up/Space as bridge falls.")
+			return "Shadow closes 1.1m a second. Treats push it back 1.4m.\n" + ("Arch: SLIDE/Down.\nAll-lane gap: JUMP/Space as bridge falls." if buttons else "Arch: swipe down/Down.\nAll-lane gap: swipe up/Space as bridge falls.")
 		"mission":
 			return "Gather 6 mochi to open the Frost Crossing.\n" + ("Low blocks: JUMP or Space." if buttons else "Lanes: swipe/← → · Low: swipe up/Space")
 		_:

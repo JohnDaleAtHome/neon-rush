@@ -193,7 +193,7 @@ func run():
   g.hearts = remaining_hearts
   g.toggle_pause()
   var health := "Last heart" if remaining_hearts == 1 else "Hearts %d" % remaining_hearts
-  assert(" · %s · Time " % health in g.message.text)
+  assert(" · %s · %s · Time\u00a0" % [health, g.score_pts_text()] in g.message.text, g.message.text)
   assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then JUMP/Space."))
   g.toggle_pause()
   g.hearts = original_hearts

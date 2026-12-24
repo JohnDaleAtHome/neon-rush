@@ -9356,3 +9356,6 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 
 ### Regression sweep (Dec 25, 02:10 SGT)
 - Full 110-suite run green in five batches after cycles 1904-1906: 22/22, 22/22, 22/22, 22/22, 22/22.
+
+### Suite addition (Dec 25) - test_banner_clearance.gd
+- New suite guards cycle 1906: banner bottom stays above the progress line with 4px or more to spare, at 1082x500, 1200x800 and 590x844, in mission, daily and endless openings. Suite count 111; batch b1 now carries it.

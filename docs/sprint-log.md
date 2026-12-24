@@ -8903,3 +8903,8 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Regression: Near Miss, Stats In Play, Game Feel, Systems and Pause Guard 5/5. Display timing only, no gameplay or balance change.
 
 - Full regression 108/108 at 15:18 SGT (fresh logs, 108 root suites including the new test_shadow_readouts.gd, one exit-0 PASS verdict per log). The suite count in older entries (107) predates this test.
+
+### Cycle 1830 (Dec 24) - Say the Shadow gains over time on the Chase menu (5ed4e1ed)
+- What: the Chase picker named treats, hits and the shield but not the clock, so a player choosing the mode could not tell why the gap closes while they play safe. The banner (C1809) and Help (C1811) say it; the menu now does too: "Treats repel Shadow. It gains over time. / Lost hearts draw it in."
+- Verdict: improved. The [probe](sprint-probes/c1830-chase-menu.gd) renders the Chase menu text: it read "Treats repel Shadow. Lost hearts draw it in." and now reads "Treats repel Shadow. It gains over time. / Lost hearts draw it in." Inspected [portrait before](sprint-shots/c1830-chase-menu-320x568-before.png) / [after](sprint-shots/c1830-chase-menu-320x568-after.png) and [landscape before](sprint-shots/c1830-chase-menu-844x390-before.png) / [after](sprint-shots/c1830-chase-menu-844x390-after.png); the extra line still fits above the art panel and START CHASE at both sizes.
+- Regression: How To Play, Stats In Play, Systems and Shadow Creep 4/4; the test_how_to_play menu expectation carries the new wording. Menu copy only, no gameplay or balance change.

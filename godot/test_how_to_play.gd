@@ -40,7 +40,7 @@ func run():
  assert(guardian_steps.size() == 7)
  for i in range(guardian_steps.size()):
   assert(guardian_steps[i].begins_with(["SHIELD:", "STORY:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:", "STORY ENDING:", "MISSION:"][i]))
- assert(guardian_steps[0] == "SHIELD: in Story and Mission, LINE UP names the Guardian’s lane. LINED UP means you are in the right lane; wait for FIRE NOW, then press F or tap FIRE. After two hits in one opening, WAIT FOR OPENING means hold fire until the shield opens again. At FINAL HIT, one more hit wins the fight. If the cue says MOVE, change lanes first; fire at FIRE NOW. Missed - lined up now? The last shot was off-lane. Try again at FIRE NOW.")
+ assert(guardian_steps[0] == "SHIELD: in Story and Mission, LINE UP names the Guardian’s lane. LINED UP means you are in the right lane; wait for FIRE NOW, then press F or tap FIRE. The shot must reach the Guardian before the shield closes. After two hits in one opening, WAIT FOR OPENING means hold fire until the shield opens again. At FINAL HIT, one more hit wins the fight. If the cue says MOVE, change lanes first; fire at FIRE NOW. Missed - lined up now? The last shot was off-lane. Try again at FIRE NOW.")
  assert(guardian_steps[6] == "MISSION: Let Starlight finish to see your results. If you choose END STARLIGHT & EXIT? or END STARLIGHT & RESTART?, your clear and earned bonus points still count.")
  assert(guardian_steps[1] == "STORY: the Eclipse Key breaks one Guardian light before the fight.")
  assert(guardian_steps[2] == "AIMED BOLT: in Story, BOLT AIM marks the lane to avoid. BOLT IN means the bolt is already moving down that lane. If you see STAY CLEAR, stay out of that lane until the bolt passes. If you stay in its path, jump as the bolt reaches you.")

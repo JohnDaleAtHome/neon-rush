@@ -2959,7 +2959,9 @@ func _process(dt):
     # catch ended the run in silence. Sound the defeat like a hazard death.
     if hearts == STARTING_HEARTS: catch_result = "Shadow caught you at full health."
     catch_result += "\n" + advice
-    finish_run(catch_result, "", "The shadow caught up. Treats push it back.")
+    # W26 cycle 1808: a catch read "CHASE RUN COMPLETE", the same headline as
+    # a run that simply ended. Name what ended it.
+    finish_run(catch_result, "CAUGHT", "The shadow caught up. Treats push it back.")
     sound("hurt", 0.65) # The shadow reaching you sounds lower than a collision.
    return
  var ring_launched_now := false

@@ -9438,3 +9438,9 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Verdict: improved. Probe /tmp/c1916-measure.gd at 844x390: width 354 -> 406, line count 4 -> 3, text height 97 -> 72px, banner bottom 172 with the gold line at 182 (10px clear). Shots: docs/sprint-shots/c1916-banner-wrap-before-844x390.png, c1916-banner-wrap-after-844x390.png.
 - Regression: Stats In Play, Banner Clearance, Pause Guard, Story Voice, Game Feel, Opening Card, Daily Ritual, Shadow Creep, How To Play, Settings Footer, Callout Ceiling all pass.
 - Notes: portrait (390x844 -> 500px logical width) and non-compact screens keep the 354px column, so the result-card width asserts are untouched.
+
+### Cycle 1917 (Dec 25) - Cover the widest HUD line with the banner backing (522b6d0e)
+- What: C1916 widened the in-run banner to 406px, but the dark backing behind the HUD text was still sized to the status strip (358px), so the widened first line ran past the panel on both sides and sat on the bare sky. The backing now spans the union of the status strip, the banner and the objective line.
+- Verdict: improved. Probe /tmp/c1917-tablet.gd at 844x390: backing 358 -> 414px wide (334..748), banner 338..744, text overhang 24px per side -> 0. Before/after pair: docs/sprint-shots/c1917-banner-backing-before-after-844x390.png.
+- Regression: Stats In Play, Banner Clearance, Shadow Creep, Systems, Story Voice, Pause Guard, Game Feel, Callout Ceiling, Daily Ritual, Opening Card, How To Play all pass.
+- Notes: the backing still starts below the status strip (test_stats_in_play:33), and its vertical extent is unchanged, so the clearance asserts are untouched.

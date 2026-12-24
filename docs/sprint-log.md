@@ -9163,7 +9163,7 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
 - Regression: Card Scroll Fit (with new cue asserts), Ink & Jade UI, Pause Guard, Stats In Play, Story Voice 5/5, plus the fit sweep over four pause cards and two results cards (no button past the screen edge).
 - Notes: the scroll window is 22px shorter on scrolling cards to make room for the cue; portrait cards, which never scroll, are unchanged.
 
-### Cycle 1876 (Dec 24) - Tap the scroll cue to page the summary down
+### Cycle 1876 (Dec 24) - Tap the scroll cue to page the summary down (155fa259)
 - What: the "scroll for more" cue told a mouse or touch player that the summary scrolled but gave them nothing to press. Pressing the cue now pages the summary down by most of a window, and the cue clears once the last line is reached.
 - Verdict: improved. [Probe](sprint-probes/c1876-cue-tap.gd) on the dense Chase results card at 1082x500: a press on the cue moves the window from 0 to 77, which is its whole range on this card, and the cue goes away at the end; the frame after the press is [here](sprint-shots/c1876-cue-tap-844x390.png). Fit sweep unchanged (no button past the screen edge on four pause cards and two results cards).
 - Regression: Card Scroll Fit, Ink & Jade UI, Pause Guard, Stats In Play 4/4.

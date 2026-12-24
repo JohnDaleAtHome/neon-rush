@@ -4616,20 +4616,30 @@ func update_hud():
  var back_top = 0.0
  var back_bottom = 0.0
  var back_any = false
+ # C1917: the backing used to be as wide as the status strip only. The banner
+ # can be wider than that strip (a widened banner on a short landscape screen,
+ # or a long mission line), and then the text ran past the dark panel on both
+ # sides and sat on the bare sky. Cover the widest line on screen instead.
+ var back_left: float = status_label.position.x - 4.0
+ var back_right: float = status_label.position.x + status_label.size.x + 4.0
  if message.text != "" and running:
   var msg_h2 = banner_text_height()
   back_top = minf(back_top, message.position.y - 4.0) if back_any else message.position.y - 4.0
   back_bottom = maxf(back_bottom, message.position.y + msg_h2 + 4.0) if back_any else message.position.y + msg_h2 + 4.0
+  back_left = minf(back_left, message.position.x - 4.0)
+  back_right = maxf(back_right, message.position.x + message.size.x + 4.0)
   back_any = true
  if progress_label.text != "" and running:
   back_top = minf(back_top, progress_label.position.y - 4.0) if back_any else progress_label.position.y - 4.0
   back_bottom = maxf(back_bottom, progress_label.position.y + 30.0) if back_any else progress_label.position.y + 30.0
   if objective_meter: back_bottom = maxf(back_bottom, chain_bar.position.y + chain_bar.size.y + 4.0)
+  back_left = minf(back_left, progress_label.position.x - 4.0)
+  back_right = maxf(back_right, progress_label.position.x + progress_label.size.x + 4.0)
   back_any = true
  story_back.visible = back_any
  if back_any:
-  story_back.position = Vector2(status_label.position.x - 4.0, back_top)
-  story_back.size = Vector2(status_label.size.x + 8.0, back_bottom - back_top)
+  story_back.position = Vector2(back_left, back_top)
+  story_back.size = Vector2(back_right - back_left, back_bottom - back_top)
 
 func save_checkpoint():
  browser_backup("journey",{"level":level,"pieces":pieces})

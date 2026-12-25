@@ -10123,3 +10123,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - 6/6 targeted suites passed. The card-fit test now checks the deadzone, exact single-finger movement, ignored secondary finger, cancel, and no restart. Verdict: improved.
 - Follow-up observed in the after capture: the thumb still overlaps the tail of the long Closest Shadow / breathing room line. The actions fit, but the summary text needs the same scrollbar separation used for popups.
 - Commit: 2b85506e.
+
+## C1978 - scroll summary wraps before the scrollbar (Dec 25 15:29 SGT)
+- The short-screen card claimed to reserve the scrollbar width, but its label still filled the window. The long Chase detail line lost its last characters to the bar. The label now takes the actual space beside the bar, with a 6-logical-pixel gap refreshed on resize.
+- Inspected the same 844x390 Chase card after the same touch drag. Before: `docs/sprint-shots/c1977-touch-after.png`; after: `docs/sprint-shots/c1978-gutter-after.png`. The entire breathing-room line is readable (now wraps); all six actions still fit and the same drag reaches the last line, now at scroll offset 88 instead of 66. Input is synthetic native-engine touch, not a browser export or a physical device.
+- Passed seven targeted suites; the card-fit regression now checks the gap before and after resize, continued access to all buttons, and the unscrolled portrait path. No gameplay changed. Verdict: improved.
+- Commit: bd3fbb5b.

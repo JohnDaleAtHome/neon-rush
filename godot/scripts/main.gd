@@ -8,6 +8,8 @@ var meadow_bale_material: StandardMaterial3D
 
 const LANES = [-2.2, 0.0, 2.2]
 const DAILY_GOAL = 300
+# C2043: the run history keeps a fixed window; name the cap where a player sees it.
+const HISTORY_LIMIT = 20
 const STARTING_HEARTS = 3
 const LEVEL_NAMES = ["Neon Meadow", "Silver Dunes", "Cinnamon Grove", "Storm Sea", "Shadow Comet", "Guanghan Palace"]
 const PIECES = ["Moon Dew Vial", "Silver Lantern", "Cinnamon Blossom", "Tide Pearl", "Eclipse Key"]
@@ -5185,7 +5187,7 @@ func record_endless_attempt(outcome := ""):
  var row = {"mode":mode,"score":int(score),"distance":int(distance),"treats":collected,"seconds":int(elapsed),"completed_at":Time.get_datetime_string_from_system()}
  if outcome != "": row["outcome"] = outcome
  history.push_front(row)
- history = history.slice(0,20)
+ history = history.slice(0,HISTORY_LIMIT)
  save_stats()
 
 func format_result_number(value: int) -> String:
@@ -5612,7 +5614,7 @@ func apply_stats_data(data: Dictionary) -> bool:
    var streak = records.get("daily_streak")
    if (streak is int or streak is float) and streak >= 1 and streak < 1e9 and streak == floor(streak):
     stats["daily_streak"] = int(streak)
- for row in rows.slice(0,20):
+ for row in rows.slice(0,HISTORY_LIMIT):
   if not row is Dictionary or not row.get("mode","") in mode_names: continue
   var clean = {"mode":row.mode}
   var good = true
@@ -6285,7 +6287,7 @@ func record_story_attempt(outcome: String):
  stats.story = record
  add_run_totals()
  history.push_front({"mode":"story","score":int(score),"distance":int(distance),"treats":collected,"seconds":int(elapsed),"completed_at":Time.get_datetime_string_from_system(),"outcome":outcome,"level":level+1})
- history = history.slice(0,20)
+ history = history.slice(0,HISTORY_LIMIT)
  save_stats()
 
 func guardian_combat() -> bool:
@@ -7000,6 +7002,10 @@ func open_stats():
   history_label.text = "RUN HISTORY\n"
   if not shown.is_empty():
    history_label.text += "Showing %d of %d %s\n" % [shown.size(),rows.size(),"matching runs" if filter.selected > 0 else "saved runs"] if rows.size() != 1 else "Showing 1 run\n"
+   # C2043: the totals above count every attempt, so a long-running save showed
+   # "356 recorded attempts" next to a 20-run history with no word on the cap.
+   if rows.size() >= HISTORY_LIMIT:
+    history_label.text += "Only the last %d runs are kept.\n" % HISTORY_LIMIT
    history_label.text += shown_average(shown)
   for r in shown:
    # C1953: a story row said only "Level 2" - name the level too, so a player can
@@ -7198,7 +7204,7 @@ func import_legacy_data():
       stats[key] = rec
     var hist = old_stats.get("history",[])
     if hist is Array and history.is_empty():
-     for r in hist.slice(0,20):
+     for r in hist.slice(0,HISTORY_LIMIT):
       if r is Dictionary and r.get("mode","") in mode_names and r.get("score") is float:
        history.append({"mode":r.mode,"score":maxi(0,int(r.score)),"distance":maxi(0,int(r.get("distance",0))),"treats":maxi(0,int(r.get("orbs",0))),"seconds":maxi(0,int(r.get("seconds",0))),"completed_at":legacy_date(r.get("completedAt",""))})
    var journey = JSON.parse_string(data.journey if data.get("journey") is String else "null")

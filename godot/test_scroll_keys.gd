@@ -15,7 +15,7 @@ func key(k: int) -> void:
  up.physical_keycode = k
  up.pressed = false
  root.push_input(up)
-func shoulder(button: JoyButton) -> void:
+func pad_button(button: JoyButton) -> void:
  for pressed in [true, false]:
   var event := InputEventJoypadButton.new()
   event.button_index = button
@@ -134,9 +134,9 @@ func run():
  for i in range(3): await process_frame
  assert(popup_scroll.scroll_vertical == 0, "Home must return a popup to the top")
  var help_focus := root.gui_get_focus_owner()
- shoulder(JOY_BUTTON_RIGHT_SHOULDER)
+ pad_button(JOY_BUTTON_RIGHT_SHOULDER)
  assert(popup_scroll.scroll_vertical == int(popup_scroll.size.y * 0.85), "controller can page through Help without skipping sections")
- shoulder(JOY_BUTTON_LEFT_SHOULDER)
+ pad_button(JOY_BUTTON_LEFT_SHOULDER)
  assert(popup_scroll.scroll_vertical == 0 and root.gui_get_focus_owner() == help_focus, "controller pages back without moving button focus")
  for view in ["help", "credits"]:
   if view == "credits":
@@ -192,5 +192,34 @@ func run():
   assert(focused != null and focused != settings_jump)
   assert(settings.get_global_rect().encloses(focused.get_global_rect()), "a Settings jump must land on an onscreen control")
   assert((settings_list.get_child(focused.get_index() - 1) as Label).text == settings_jump.get_item_text(index))
+ # A controller can back out from halfway through Help, without closing the
+ # Settings popup it came from or resuming a game.
+ var help_action: Button
+ for child in settings_list.get_children():
+  if child is Button and child.text == "HOW TO PLAY": help_action = child
+ assert(help_action != null)
+ help_action.grab_focus()
+ help_action.pressed.emit()
+ for i in range(4): await process_frame
+ var help_panel := g.popup_stack.back() as PanelContainer
+ var help_scroll := help_panel.get_child(0) as ScrollContainer
+ var help_jump := help_scroll.get_child(0).get_child(2) as OptionButton
+ help_jump.show_popup()
+ await process_frame
+ assert(help_jump.get_popup().visible)
+ pad_button(JOY_BUTTON_B)
+ await process_frame
+ assert(g.popup_stack.size() == 2, "East does not close Help from under its open section picker")
+ help_jump.get_popup().hide()
+ await process_frame
+ pad_button(JOY_BUTTON_RIGHT_SHOULDER)
+ await process_frame
+ assert(help_scroll.scroll_vertical > 0)
+ pad_button(JOY_BUTTON_B)
+ for i in range(4): await process_frame
+ assert(g.popup_stack.size() == 1 and help_action.has_focus(), "East closes only Help and returns focus to Settings")
+ pad_button(JOY_BUTTON_B)
+ for i in range(3): await process_frame
+ assert(g.popup_stack.size() == 1 and help_action.has_focus(), "the Help shortcut does not also close Settings")
  print("SCROLL KEYS OK")
  quit()

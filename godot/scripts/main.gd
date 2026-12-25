@@ -5657,23 +5657,30 @@ func handle_summary_touch(event, canceled: bool) -> bool:
   return true
  return false
 
-func page_from_shoulder(event: InputEventJoypadButton) -> bool:
+func handle_card_joypad(event: InputEventJoypadButton) -> bool:
  if not event.pressed: return false
+ var help_panel: PanelContainer = null
+ if not popup_stack.is_empty():
+  var top: PanelContainer = popup_stack.back()
+  if not top.has_meta("help_section_picker"): return false
+  var picker := top.get_meta("help_section_picker") as OptionButton
+  if not is_instance_valid(picker) or picker.get_popup().visible: return false
+  help_panel = top
+  # Like Escape, East returns from Help without hunting for its back button.
+  if event.button_index == JOY_BUTTON_B:
+   help_panel.queue_free()
+   return true
  var key: int
  match event.button_index:
   JOY_BUTTON_LEFT_SHOULDER: key = KEY_PAGEUP
   JOY_BUTTON_RIGHT_SHOULDER: key = KEY_PAGEDOWN
   _: return false
- if not popup_stack.is_empty():
-  var top: PanelContainer = popup_stack.back()
-  if not top.has_meta("controller_page_picker"): return false
-  var picker := top.get_meta("controller_page_picker") as OptionButton
-  return is_instance_valid(picker) and not picker.get_popup().visible and popup_page_key(key)
+ if help_panel != null: return popup_page_key(key)
  if not panel.visible or mode_select.get_popup().visible: return false
  return summary_page_key(key)
 
 func _input(event):
- if event is InputEventJoypadButton and page_from_shoulder(event):
+ if event is InputEventJoypadButton and handle_card_joypad(event):
   get_viewport().set_input_as_handled()
   return
  # Consume releases even in menus/pause so canceled IDs cannot leak into a later tap.

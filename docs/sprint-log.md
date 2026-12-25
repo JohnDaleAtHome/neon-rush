@@ -10692,3 +10692,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2056-treat-best.gd` shows an 18-treat Classic record and a 12-treat non-record. Both 390x844 captures were inspected (`docs/sprint-shots/c2056-treat-best-*.png`); the new tag stays together on the wrapped badge line. Regressions check ties, a lower run, no stored treat record and no history reorder.
 - Targeted 4/4. Full native regression 113/113 on exact code commit d86b0937 (`/tmp/logs-sw63`), recorded before push. No gameplay, balance, deployment or release changes.
 - Commit: d86b0937.
+
+## C2057 - tell players when to jump the collapsing star bridge (Dec 26, SGT)
+- In Chase and Shadow Comet, the track word said `JUMP` while the bridge was whole or cracking, before the safe moment to jump. It now reads `BRIDGE` on approach, `WAIT` at the crack, and `JUMP` when the deck falls. The same text and color are used without depending on sound, animation or reduced-motion settings. No change to the warning, gap, collision thresholds or jump timing.
+- `docs/sprint-probes/c2057-bridge-timing.gd` runs the three states through the live Chase update. The label was visible in all three sampled states; it used to say `JUMP` in all three. Inspected the 390x844 crack before/after and both other after states (`docs/sprint-shots/c2057-bridge-*.png`). The Shadow Comet regression checks the actual crack/collapse transitions, gameplay contact rules and cue color.
+- Targeted 4/4. Full native regression 113/113 on exact code commit 2e7f12f2 (`/tmp/logs-sw64`), recorded before push. No deployment or release.
+- Commit: 2e7f12f2.

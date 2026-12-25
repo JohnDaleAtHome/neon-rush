@@ -33,7 +33,11 @@ func run():
    sound.pressed.emit()
    assert(g.options.sound and sound.text == "TURN SOUND OFF" and sound.text == g.sound_button.text)
    assert(sound.icon == g.sound_button.icon and not g.music_player.playing)
-   await create_timer(0.08).timeout
+   # Let the confirmation finish so the dummy mixer releases its stream
+   # before the next toggle or scene teardown, even on a slow runner.
+   assert(g.audio_players.size() == 1)
+   var confirmation: AudioStreamPlayer = g.audio_players.front()
+   await create_timer(confirmation.stream.get_length() / confirmation.pitch_scale + 0.15).timeout
    sound.pressed.emit()
    assert(not g.options.sound and sound.text == "TURN SOUND ON" and sound.icon == g.sound_button.icon)
    assert(g.audio_players.is_empty())

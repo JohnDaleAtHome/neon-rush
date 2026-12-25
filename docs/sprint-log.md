@@ -10083,3 +10083,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Used real `InputEventKey` Enter press/release in the rendered 844x390 scene. Both panels measured focus outside the visible area before and entirely within it after. Inspected the four before/after captures in `docs/sprint-shots/c1971-*.png`; the gold focus outline is now visible at the destination.
 - Passed test_scroll_keys (now locks both handoffs), test_popup_focus, test_art_credits, test_how_to_play, test_settings_footer. No gameplay or animation changes. Verdict: improved.
 - Commit: ce22458c.
+
+## C1972 - make popup jumps repeatable (Dec 25 14:19 SGT)
+- Before: choosing the same destination after returning to the top did nothing because the dropdown still considered it selected. The visible label also named the old destination instead of the action. Both dropdowns now restore the prompt after each jump.
+- Probe fired the popup's index activation path twice with a return to the top between clicks: Help / Story reached y953 then y0 before, y953 then y953 after; Settings / Motion and Effects reached y957 then y0 before, y957 then y957 after. Inspected the 844x390 Help before/after pair in `docs/sprint-shots/c1972-jump-*.png`; the prompt comes back at the top.
+- Passed test_scroll_keys (repeat jumps locked in both), test_how_to_play, test_popup_focus, and test_control_options. The Settings footer test's audio playback sometimes left a resource at teardown with the Dummy driver; its test now waits for the chime to finish and passed three clean runs. No gameplay changed. Verdict: improved.
+- Commit: f2b529f9.

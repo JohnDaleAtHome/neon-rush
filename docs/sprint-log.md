@@ -10704,3 +10704,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2058-discard-distance.gd` verifies that the 241m Chase run leaves the prior 200m record untouched at preview, then records 241m and one attempt when restart is confirmed. The 390x844 before/after captures were inspected (`docs/sprint-shots/c2058-discard-*.png`); the new line fits above the confirmation controls. Regression covers restart, exit to menu, a fractional tie and no write on Keep Run.
 - Targeted 3/3. Full native regression 113/113 on exact code commit ad8ccdda (`/tmp/logs-sw65`), recorded before push. No deployment or release.
 - Commit: ad8ccdda.
+
+## C2059 - make keyboard focus clearer in popups (Dec 26, SGT)
+- The selected popup control now gets the same 2px gold focus ring as the main card controls, instead of a 1px line close to the weight of an ordinary border. Buttons, dropdowns and toggles use the same ring. It does not fill the control or change focus order.
+- `docs/sprint-probes/c2059-popup-focus-ring.gd` focuses the same Settings toggle before and after. Inspected 390x844 captures (`docs/sprint-shots/c2059-focus-*.png`), and a pixel sample through its top border found 1 gold row before and 2 after. The control stayed at the same 326x48 bounds. Targeted checks cover popup focus, keyboard scrolling, theme styling and card fit.
+- Targeted 4/4. Full native regression 113/113 on exact code commit bb98d44f (`/tmp/logs-sw66`), recorded before push. No deployment or release.
+- Commit: bb98d44f.

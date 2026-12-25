@@ -10504,4 +10504,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The empty state now reads "DAILY - 300m goal". Every state that already had a label (record, done today, streak, new streak) is untouched.
 - Measured with `docs/sprint-probes/c2033-picker-daily-goal.gd` (fresh profile): before, "DAILY"; after, "DAILY - 300m goal". Inspected `docs/sprint-shots/c2033-daily-picker-{before,after}.png` - one line in the picker button, menu unmoved.
 - Regression: `test_stats_in_play` asserts the goal label for an unplayed Daily. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_daily_ritual` 3/3 pass.
-- Commit: pending at write time.
+- Commit: 4aca34c3.

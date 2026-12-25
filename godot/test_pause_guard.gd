@@ -772,7 +772,7 @@ func run():
   for points in [0, 1, 2]:
    g.score = float(points)
    g.toggle_pause()
-   assert("%d %s - %sm - 0 treats" % [points, "pt" if points == 1 else "pts", g.format_result_number(int(g.distance))] in g.message.text, g.message.text)
+   assert("%d %s · %sm · 0 treats" % [points, "pt" if points == 1 else "pts", g.format_result_number(int(g.distance))] in g.message.text, g.message.text)
    assert(g.running and g.paused and not g.stats.has("daily"))
    g.toggle_pause()
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")

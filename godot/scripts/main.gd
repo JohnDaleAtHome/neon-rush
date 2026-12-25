@@ -943,7 +943,10 @@ func score_pts_text() -> String:
  return "%s %s" % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts"]
 
 func pause_run_totals() -> String:
- return "%s %s - %sm - %s" % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts", format_result_number(int(distance)), live_treat_count()]
+ # C1965: this line was the last one mixing separators - "28 pts - 14m - 0 treats"
+ # then " · Time 1s" on the same row. The middle dot matches every other card
+ # (story and mission pause, the results breakdown, the HUD chip).
+ return "%s %s · %sm · %s" % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts", format_result_number(int(distance)), live_treat_count()]
 
 func pause_near_miss_line() -> String:
  # The x2/x3 near-miss bonus only shows in the pickup pop, so a paused player

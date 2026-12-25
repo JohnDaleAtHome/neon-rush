@@ -71,7 +71,7 @@ func run():
   g.update_hud()
   var counter := "%d %s" % [count, "treat" if count == 1 else "treats"]
   assert(("  %s  " % counter) in g.hud.text, "the live HUD uses the current treat count and correct noun")
-  assert(g.pause_run_totals().ends_with(" - " + counter), "the pause totals match the live HUD count")
+  assert(g.pause_run_totals().ends_with(" · " + counter), "the pause totals match the live HUD count")
  g.collected = 0
  # Daily uses today's goal, never an all-time best from a different seed.
  g.mode = "daily"
@@ -755,7 +755,7 @@ func run():
  g.jump_bonus = 25520
  g.risk_bonus = 15735
  g.toggle_pause()
- assert("254,123 pts - 54,321m - 1,432 treats" in g.message.text)
+ assert("254,123 pts · 54,321m · 1,432 treats" in g.message.text)
  g.toggle_pause()
  g.hearts = 1
  g.guard = 0.0

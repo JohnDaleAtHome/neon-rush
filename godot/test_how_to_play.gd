@@ -85,7 +85,7 @@ func run():
  assert("On a first-clear attempt, HALFWAY TO YOUR FIRST CLEAR appears at 150m." in mode_tips[-1])
  assert("Finish the old route after midnight and the clear counts for the new day. Your next run uses the new route." in mode_tips[-1])
  assert("Missed a day? Your next clear starts a new streak at day 1." in mode_tips[-1])
- assert("MISSION: gather six mochi (jump low blocks) to open Frost Crossing. Slide under arches and jump low blocks until the 18s countdown ends and the Guardian wakes." in mode_tips[-2])
+ assert("MISSION: gather six mochi (jump low blocks, slide under arches) to open Frost Crossing. Slide under arches and jump low blocks until the 18s countdown ends and the Guardian wakes." in mode_tips[-2])
  assert("The third pickup shows 3 MORE MOCHI TO OPEN THE CROSSING." in mode_tips[-2])
  assert("Halfway through Frost Crossing, look for HALFWAY TO THE GUARDIAN." in mode_tips[-2])
  assert("REPLAY MISSION follows a clear; RETRY MISSION follows a defeat. Both start at the mochi phase." in mode_tips[-2])

@@ -180,6 +180,19 @@ func run():
  for i in range(4): await process_frame
  assert(buttons_inside(g) and g.summary_scrolls(), "a resize keeps the dense pause card usable")
  assert(g.message.get_global_rect().end.x + 5.0 <= bar.get_global_rect().position.x, "the gap survives a resize with existing scroll content")
+ g.summary_scroll.grab_focus()
+ root.size = Vector2i(390, 844)
+ for i in range(4): await process_frame
+ assert(not g.summary_scrolls() and g.action.has_focus(), "if the summary fits after a resize, focus returns to Resume")
+ root.size = Vector2i(667, 375)
+ for i in range(4): await process_frame
+ assert(g.summary_scrolls() and g.summary_cue.visible)
+ g.summary_cue.grab_focus()
+ root.size = Vector2i(390, 844)
+ for i in range(4): await process_frame
+ assert(not g.summary_cue.visible and g.action.has_focus(), "a disappearing cue hands focus to Resume too")
+ root.size = Vector2i(667, 375)
+ for i in range(4): await process_frame
  g.toggle_pause()
  assert(not g.summary_scroll.visible and not g.summary_scrolls(), "Resume closes the pause summary scroll window")
  assert(g.message.get_parent() == g.overlay_root and g.message.position.y == 100.0, "Resume restores the live banner anchor")

@@ -7333,6 +7333,11 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
 
 func hide_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  summary_touch_index = -1
+ # When a resize makes the full card fit, its scroll controls disappear.
+ # Leave keyboard and controller players on the visible primary action.
+ var return_focus: bool = panel.visible and action.is_visible_in_tree() and popup_stack.is_empty() and (
+  (is_instance_valid(summary_scroll) and summary_scroll.has_focus()) or
+  (is_instance_valid(summary_cue) and summary_cue.has_focus()))
  if summary_scrolls():
   message.reparent(overlay_root, false)
   overlay_root.move_child(message, panel.get_index())
@@ -7340,6 +7345,7 @@ func hide_summary_scroll(x: float, top: float, w: float, h: float) -> void:
   message.custom_minimum_size = Vector2.ZERO
  if summary_scroll != null and is_instance_valid(summary_scroll): summary_scroll.visible = false
  if summary_cue != null and is_instance_valid(summary_cue): summary_cue.visible = false
+ if return_focus: action.grab_focus()
  message.position = Vector2(x, top)
  message.size = Vector2(w, maxf(h, 24.0))
  summary_rect = Rect2(Vector2(x, top), Vector2(w, maxf(h, 24.0)))

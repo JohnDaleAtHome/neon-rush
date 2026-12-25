@@ -6198,6 +6198,23 @@ func open_settings():
  credits.custom_minimum_size.y = 44
  credits.pressed.connect(func(): load("res://scripts/visuals/art_credits.gd").open(self))
  list.add_child(credits)
+ settings_heading(list, "SOUND", settings_headings, settings_jump)
+ var settings_sound := Button.new()
+ settings_sound.name = "SettingsSound"
+ settings_sound.custom_minimum_size.y = 44
+ var refresh_sound_button := func():
+  settings_sound.text = sound_button.text
+  settings_sound.icon = sound_button.icon
+ refresh_sound_button.call()
+ settings_sound.pressed.connect(func():
+  toggle_sound()
+  refresh_sound_button.call()
+ )
+ list.add_child(settings_sound)
+ var sound_note := Label.new()
+ sound_note.text = "Sound starts off each time you open the game."
+ sound_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ list.add_child(sound_note)
  var display_heading = settings_heading(list, "RUN CUES AND SCENERY", settings_headings, settings_jump)
  for entry in [["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly hazard colors"],["light","Fewer visual effects"]]:
   var key: String = entry[0]

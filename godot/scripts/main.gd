@@ -5678,14 +5678,14 @@ func handle_card_joypad(event: InputEventJoypadButton) -> bool:
   var paged := popup_page_key(key)
   var top: PanelContainer = popup_stack.back()
   if paged and top.has_meta("controller_visible_page_focus"):
-   focus_visible_setting(top.get_child(0) as ScrollContainer)
+   focus_visible_popup_control(top.get_child(0) as ScrollContainer)
   return paged
  if not panel.visible or mode_select.get_popup().visible: return false
  return summary_page_key(key)
 
-func focus_visible_setting(scroll: ScrollContainer) -> void:
- # A shoulder page can take the focused button offscreen. Keep focus on
- # that button if still visible, or give Confirm a visible target instead.
+func focus_visible_popup_control(scroll: ScrollContainer) -> void:
+ # Keep an onscreen control focused; otherwise move focus into the new page
+ # so Confirm cannot silently activate a button on a previous page.
  var list := scroll.get_child(0) as VBoxContainer
  var current := get_viewport().gui_get_focus_owner()
  var top := float(scroll.scroll_vertical)
@@ -5703,6 +5703,9 @@ func focus_visible_setting(scroll: ScrollContainer) -> void:
    button.grab_focus()
    scroll.follow_focus = followed
    return
+ # Text-only Help pages have no button. Focus the reading area instead.
+ if scroll.focus_mode != Control.FOCUS_NONE:
+  scroll.grab_focus()
 
 func _input(event):
  if event is InputEventJoypadButton and handle_card_joypad(event):

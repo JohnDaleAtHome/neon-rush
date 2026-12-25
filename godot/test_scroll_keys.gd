@@ -133,11 +133,16 @@ func run():
  key(KEY_HOME)
  for i in range(3): await process_frame
  assert(popup_scroll.scroll_vertical == 0, "Home must return a popup to the top")
- var help_focus := root.gui_get_focus_owner()
  pad_button(JOY_BUTTON_RIGHT_SHOULDER)
+ for i in range(3): await process_frame
  assert(popup_scroll.scroll_vertical == int(popup_scroll.size.y * 0.85), "controller can page through Help without skipping sections")
+ assert(popup_scroll.has_focus(), "a text-only page takes focus rather than leaving the back button active")
+ pad_button(JOY_BUTTON_A)
+ await process_frame
+ assert(g.popup_stack.size() == 1 and popup_scroll.has_focus(), "Confirm does not activate the now hidden Back button")
  pad_button(JOY_BUTTON_LEFT_SHOULDER)
- assert(popup_scroll.scroll_vertical == 0 and root.gui_get_focus_owner() == help_focus, "controller pages back without moving button focus")
+ await process_frame
+ assert(popup_scroll.scroll_vertical == 0 and root.gui_get_focus_owner() is Button, "controller pages back to a visible control")
  for view in ["help", "credits"]:
   if view == "credits":
    g.popup_stack.back().queue_free()

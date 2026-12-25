@@ -10437,3 +10437,6 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The tag is derived from the mode's saved best, so it works on existing saves with no new fields.
 - Regression: `test_run_history_sort` now sets a mode best and asserts the tagged row and the untagged row; verified it fails on the unfixed tree. Fast subset on this tree: `test_run_history_sort`, `test_run_history_navigation`, `test_history_average`, `test_stats_in_play` 4/4 pass.
 - Commit: 8a30295c.
+
+## Full regression on 551c32f9 (Dec 26 01:49 SGT)
+- 113/113: 112 suites through the runner in `/tmp/logs-sw35` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2023, C2024 and C2025. Automated native coverage only, no Web or physical-device acceptance.

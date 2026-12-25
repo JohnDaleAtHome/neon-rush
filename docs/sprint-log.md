@@ -10300,3 +10300,8 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - A new run or retry still fades the world in over 0.35s. Pause, input labels and the starting objective are now readable as soon as the game accepts input. Light quality and reduced motion still skip the fade; gameplay timing is untouched.
 - Inspected `docs/sprint-shots/c2006-run-fade-controls-before.png` and `docs/sprint-shots/c2006-run-fade-controls-after.png`: matched native Classic 390x844 capture 50ms into a run, with the same 85.7% world fade. Before, the live HUD controls are almost black; after, the controls are distinct while the backdrop and in-world GO cue still fade in. Probe `docs/sprint-probes/c2006-run-fade-controls.gd`; six targeted suites passed, including ordering, pass-through and light-mode bypass. Verdict: improved.
 - Commit: 777431dc.
+
+## C2007 - fast Retry clears the previous run's screen washes (Dec 25 20:32 SGT)
+- Starting a run now resets the previous run's red impact, direction band, phase shift and gold celebration overlays, reusing the Pause cleanup. The new run still gets its own world fade, with no score or timing changes.
+- Inspected `docs/sprint-shots/c2007-retry-clears-previous-wash-before.png` and `docs/sprint-shots/c2007-retry-clears-previous-wash-after.png`, native 390x844 Classic with a left-side ending hit and a personal best, at 0.183s after activating Retry. Prior overlay alpha (gold 0.183, full red 0.049, left band 0.100) dropped to zero; the same new-run fade remains at 0.476. The older world-space red burst still visible near Mochi is separate from these screen washes. Probe `docs/sprint-probes/c2007-retry-clears-previous-wash.gd`; six targeted suites passed. Verdict: improved.
+- Commit: 185cd2f1.

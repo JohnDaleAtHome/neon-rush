@@ -10253,3 +10253,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Same native 390x844 Classic run at 5.43s: the trail direction was -14.3 degrees, but the graphic was tilted +14.0 degrees (28.3-degree mismatch). The new tilt is -14.3 degrees. Inspected `docs/sprint-shots/c1998-streak-angle-before.png` and `docs/sprint-shots/c1998-streak-angle-after.png`; probe `docs/sprint-probes/c1998-streak-angle.gd`.
 - Five targeted suites passed, including angle and travel speed in both viewports, comfort gates, and Guardian bonus stars. Verdict: improved.
 - Commit: c8bba618.
+
+## C1999 - Pause clears an in-flight ambient shooting star (Dec 25 19:15 SGT)
+- A star in flight could keep sliding over the paused run card even though Pause already prevented new streaks. It now clears immediately, with the next-streak countdown frozen until Resume. Other effects and gameplay timing are unchanged.
+- Matched native 844x390 at 6s in Classic: before, the streak at logical (423,125) remained visible and moved after Pause. After, it vanished on Pause and the countdown continued only after Resume. Inspected `docs/sprint-shots/c1999-paused-streak-before.png` and `docs/sprint-shots/c1999-paused-streak-after.png`; probe `docs/sprint-probes/c1999-paused-streak.gd`.
+- Also caught a C1996 regression in targeted QA: returning from Pause made the live backing visible before the next live HUD update. Restored the prior Resume behavior without undoing instant reflow on resize/preferences. Seven targeted suites on the final code passed, including pause guard and banner clearance.
+- Hourly native sweep on the final candidate: 113 distinct PASS as of 19:16:26 SGT (26/29/29/29 in four fresh sequential batches). Verdict: improved.
+- Commit: c0114212.

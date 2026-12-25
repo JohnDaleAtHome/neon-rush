@@ -10321,3 +10321,8 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Restart clears any score-chip or dew-progress pulse left by the previous attempt. A pickup in the new attempt still animates normally; scores, dew totals and comfort options are unchanged.
 - Inspected both pairs in `docs/sprint-shots/c2010-retry-clears-hud-pulse-*.png`. At 100ms into Classic Retry, the score chip previously rendered at 106% scale with gold tint; now it is 100% and neutral. After Story Restart, the old dew pulse previously made the fresh zero-dew line render at 107.5% and mint; now it starts at 100% with the normal objective color. Native 390x844, probe `docs/sprint-probes/c2010-retry-clears-hud-pulse.gd`. Six targeted suites passed, including a new dew pickup after Restart. Verdict: improved.
 - Commit: cd7de921.
+
+## C2011 - no phantom power-up outlines after Restart (Dec 25 21:12 SGT)
+- A quick Restart no longer presents a fading shield bubble or magnet ring from the previous attempt. The pickup rules and ordinary fade within a run are unchanged; starting fresh resets the two visual states, and the next real pickups restore their normal outline even in reduced motion.
+- Inspected `docs/sprint-shots/c2011-restart-no-phantom-powerups-before.png` and `docs/sprint-shots/c2011-restart-no-phantom-powerups-after.png`: matched native Story 390x844 at 150ms after Restart, with no powers actually active. Before, both outlines still show (0.20s of stale magnet fade and 0.15s of stale shield fade); after, both timers are zero and the outlines are absent. Probe `docs/sprint-probes/c2011-restart-no-phantom-powerups.gd`. Six targeted suites green. Verdict: improved.
+- Commit: afa6591f.

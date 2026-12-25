@@ -10202,3 +10202,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Five targeted suites passed, including picker isolation and two consecutive east presses that stop at Settings. Verdict: improved.
 - Commit: e87b3edc.
 - Hourly follow-up: all 113 native suites passed against `16d82197` in four sequential fresh batches (26/29/29/29), 17:30:42–17:35:26 SGT.
+
+## C1991 - controller shoulders page Settings (Dec 25 17:40 SGT)
+- Right shoulder exposes the next settings and their descriptions; left shoulder returns. It follows the existing keyboard paging path and does not toggle settings, close the popup, or resume the run. The jump picker keeps control while open, and Help names the shortcut. The east-button shortcut remains Help-only.
+- Opened Settings from a paused Chase run with the controller at native 844x390. Previously right shoulder left the offset at 0. Now it goes 0→377 and shows Run Cues and Scenery, then left shoulder goes 377→0. Focus and pause state remained unchanged. Inspected `docs/sprint-shots/c1991-settings-pad-page-before.png` and `docs/sprint-shots/c1991-settings-pad-page-after.png`; probe `docs/sprint-probes/c1991-settings-pad-page.gd`. Synthetic native inputs, no physical device claim.
+- Six targeted suites passed, including open picker isolation and unchanged east-button behavior. Verdict: improved.
+- Commit: 6eb3b434.

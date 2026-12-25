@@ -9705,3 +9705,18 @@ found none, so nothing was committed as an improvement.
 - Note: a probe that sets `g.mode = "classic"` is invalid (internal names are
   easy/normal/hard) and made the gold-goal bar look parked at a fallback position;
   that was a probe bug, not a game bug. Playbook queue updated.
+
+## C1939 - guardian HUD inspection at 667x375, no defect found (Dec 25 08:37 SGT)
+No change shipped. The densest HUD in the game (story level 6, guardian fight, five
+touch buttons) was captured at the tightest landscape size
+(`docs/sprint-shots/c1939-guardian-667.png`): the chip is four lines plus the red
+Guardian 3/3 bar, the story strip ("Home, at last.") and both aim cues
+("BOLT AIM: CENTER - LEFT/RIGHT OR JUMP", "SHIELD CLOSED · JUMP/SPACE NEAR BOLT")
+each sit on their own backing without clipping, and LEFT/JUMP/SLIDE/RIGHT/FIRE end
+at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
+- Left alone on purpose: the story strip's backing is narrower than the banner
+  backing below it, so the stacked panels have a ragged edge. Equalising their
+  widths is a look decision (W20 split them deliberately to avoid tall empty
+  panels), so it belongs in a report to Vic, not a unilateral change.
+- Also skipped: switching the pause summary's "pts - m - treats" separators to the
+  middle dot. Four suites lock that exact string, and the gain is cosmetic.

@@ -24,7 +24,7 @@ func run():
  var labels: Array[String] = []
  collect_labels(g.popup_stack.back(), labels)
  var text := "\n".join(labels)
- assert("Includes totals from before the game update\n31 recorded attempts\n5,020m · 122\u00a0treats\nRun time since the game update: 3s" in text)
+ assert("Includes totals from before the game update\n31 recorded attempts\n5,020m · 122\u00a0treats\nRun time: 3s" in text)
  assert(g.totals_scope == payload.totals_scope and g.totals == payload.totals)
  g.popup_stack.back().free()
  assert(g.apply_stats_data({"records":{},"history":[]}))

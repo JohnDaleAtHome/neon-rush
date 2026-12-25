@@ -10022,3 +10022,11 @@ each one deliberate.
 - Tests: 4/4 after updating the three locks that quoted the old separators -
   test_daily_ritual, test_stats_in_play, test_pause_guard, plus test_game_feel.
 - Commit: 8a534eda
+
+## Full 113-suite sweep - Dec 25 13:21 SGT (after C1965)
+- 113/113 passed, 0 failed (`/tmp/logs-sw14`; chunks of 21/41/50 plus
+  test_chip_settle, which the 112-entry chunk list did not include).
+- C1965 changed a pause-card string used across modes, so the whole suite ran
+  rather than a subset: test_pause_guard, test_daily_ritual, test_stats_in_play and
+  test_game_feel are all green with the new separators.
+- Slowest: test_difficulty_matrix 31.7s, test_session_proxies 13.0s.

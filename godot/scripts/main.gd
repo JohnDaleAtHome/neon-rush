@@ -6960,6 +6960,13 @@ func open_stats():
   history_top.custom_minimum_size.y = 44
   history_top.pressed.connect(show_stats_overview)
   list.add_child(history_top)
+ # C2044: the filter, sort and show-all controls sat above the only "RUN
+ # HISTORY" text, which was inside the row list - the controls came before
+ # the heading they belong to. The heading is its own line above them now.
+ var history_heading := Label.new()
+ history_heading.text = "RUN HISTORY"
+ history_heading.add_theme_font_size_override("font_size", 18)
+ list.add_child(history_heading)
  var filter = OptionButton.new()
  filter.add_item("History: all modes")
  for key in mode_names: filter.add_item(display_mode(key))
@@ -6999,7 +7006,7 @@ func open_stats():
   limit.visible = rows.size() > 5
   limit.text = "Show all %d runs" % rows.size()
   var shown = rows if limit.button_pressed else rows.slice(0,5)
-  history_label.text = "RUN HISTORY\n"
+  history_label.text = ""
   if not shown.is_empty():
    history_label.text += "Showing %d of %d %s\n" % [shown.size(),rows.size(),"matching runs" if filter.selected > 0 else "saved runs"] if rows.size() != 1 else "Showing 1 run\n"
    # C2043: the totals above count every attempt, so a long-running save showed

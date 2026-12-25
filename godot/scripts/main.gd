@@ -2602,12 +2602,13 @@ func _process(dt):
    shoot_star = ColorRect.new()
    shoot_star.color = Color("fff6d8")
    shoot_star.size = Vector2(46, 2)
-   shoot_star.rotation = deg_to_rad(14)
    shoot_star.mouse_filter = Control.MOUSE_FILTER_IGNORE
    var sy = shoot_star_rng.randf_range(30.0, 170.0)
    # Start beyond the actual right edge, not the 390px portrait edge.
    shoot_star_from = Vector2(get_viewport().get_visible_rect().size.x + 40.0, sy)
    shoot_star_to = Vector2(-80.0, sy + 130.0)
+   # The streak extends back from its leading tip along its actual path.
+   shoot_star.rotation = (shoot_star_from - shoot_star_to).angle()
    shoot_star.position = shoot_star_from
    overlay_root.add_child(shoot_star)
    shoot_star_t = 0.0

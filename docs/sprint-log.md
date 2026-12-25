@@ -9992,3 +9992,20 @@ portrait size:
 - test_daily_ritual, test_game_feel, test_stats_in_play and test_shadow_creep are
   green, confirming the narrow chip edit leaves the settled results state alone.
 - Slowest: test_difficulty_matrix 33.8s, test_session_proxies 13.0s.
+
+## C1963-C1964 - systematic cue pass on pause cards, the reunion card and the picker (Dec 25 13:00 SGT)
+No change shipped; this pass checked three surfaces against their own copy and found
+each one deliberate.
+- Pause cards name run state, not hazard cues, in every mode: chase reads
+  "Shadow 18.9m behind / Hearts 3 / 28 pts - 14m - 0 treats / Time 1s · Gold: 236m
+  and 10 treats to go", classic reads "CLASSIC · No shield" and the same totals.
+  Mission is the only mode whose pause card carries controls, because its phases
+  change them (C1948).
+- The reunion card (`docs/sprint-shots/c1963-reunion-667.png`, `-320.png`) is sound at
+  both 667x375 and 320x568: title, art, Chang'e's dialogue, the starlight line and
+  NEW JOURNEY / MAIN MENU / SETTINGS all fit with room to spare. Its starlight line
+  is deliberately hidden when no stars were caught (`test_reunion_card.gd:11` locks
+  that), so the empty case is not a gap.
+- The mode picker's "STORY - Lv %d/6 %s" abbreviation is deliberate: the comment at
+  main.gd:5329 records that longer labels pushed the whole menu off a 390px portrait
+  screen. Left alone.

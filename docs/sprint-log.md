@@ -10189,3 +10189,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - In native 844x390, injected joypad shoulder presses gave 0→0 before and 0→88→0 after, with Retry focused throughout. Inspected `docs/sprint-shots/c1988-card-pad-before.png` and `docs/sprint-shots/c1988-card-pad-after.png`; probe `docs/sprint-probes/c1988-card-pad-page.gd`.
 - Repeated with a local release Web export at 844x390 in Chromium. The standard Gamepad API fixture exposed the score breakdown and returned to the opening stat lines while keeping all six actions visible. Inspected `docs/sprint-shots/c1988-web-result.png`, `docs/sprint-shots/c1988-web-paged.png`, and `docs/sprint-shots/c1988-web-restored.png`. No physical controller test or deployment. Six targeted suites passed. Verdict: improved.
 - Commit: 1c568aa8.
+
+## C1989 - preserve focus when a resized card no longer scrolls (Dec 25 17:20 SGT)
+- A short Chase card could lose keyboard/controller focus when a taller window made the summary and cue disappear. If either held focus and the card remains onscreen, hand focus back to its visible primary action. Other focused controls and modal popups keep control.
+- Resized the same native Chase results window from 844x390 to 390x844 with More Below focused. Before: focus became null and Enter did nothing. After: Retry took focus and Enter started a run, with all six actions still onscreen. Inspected `docs/sprint-shots/c1989-card-rotate-before.png` and `docs/sprint-shots/c1989-card-rotate-after.png`; probe `docs/sprint-probes/c1989-card-resize-focus.gd`. Native resize and synthetic Enter, not a physical rotation or controller test.
+- Six targeted suites passed, including resize from both the summary and the cue on Pause. No gameplay change. Verdict: improved.
+- Commit: 9dce461d.

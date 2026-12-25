@@ -1083,14 +1083,7 @@ func toggle_pause():
   # update_feel, which stops while paused - pausing within a third of a second
   # of a hit froze a red wash over the pause card (alpha 0.19, screen mean
   # 66/27/25 against a neutral 40/40/45). One-shot feedback clears on pause.
-  for flash in [hurt_flash, hurt_edge, phase_flash, gold_flash]:
-   if flash != null and is_instance_valid(flash):
-    flash.visible = false
-    flash.color.a = 0.0
-  hurt_flash_t = 0.0
-  hurt_edge_t = 0.0
-  phase_flash_t = 0.0
-  gold_flash_t = 0.0
+  clear_run_washes()
   # Resume this phrase rather than replaying the track opening.
   if music_player.playing: saved_music_position = music_player.get_playback_position()
   stop_audio()
@@ -1572,7 +1565,8 @@ func start_level(play_start_cue: bool = true):
  # W26 cycle 85: RETRY hit during the score count-up (c84) must cancel it,
  # or it keeps overwriting message.text into the fresh run.
  beat_countup_target = -1
- # A quick retry should not carry the previous run's floating feedback.
+ # A quick retry should not carry the previous run's colors or floating feedback.
+ clear_run_washes()
  for pop in score_pops:
   if is_instance_valid(pop.node):
    pop.node.hide()
@@ -2069,6 +2063,16 @@ func feel_allowed() -> bool:
 
 func ambient_star_allowed() -> bool:
  return options.stars and feel_allowed()
+
+func clear_run_washes():
+ for flash in [hurt_flash, hurt_edge, phase_flash, gold_flash]:
+  if flash != null and is_instance_valid(flash):
+   flash.visible = false
+   flash.color.a = 0.0
+ hurt_flash_t = 0.0
+ hurt_edge_t = 0.0
+ phase_flash_t = 0.0
+ gold_flash_t = 0.0
 
 func clear_ambient_star():
  if is_instance_valid(shoot_star):

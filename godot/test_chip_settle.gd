@@ -22,5 +22,22 @@ func run():
   assert(row.begins_with("Best "), "%s chip settles the best line, got: %s" % [m, g.hud.text.replace("\n", " | ")])
   assert(not row.contains("to beat best") and not row.begins_with("First run"), "%s chip drops the live wording: %s" % [m, row])
   assert(g.message.text.length() > 0 and g.message.text.contains("120"), "%s keeps the results text" % m)
+ # Fast Retry on a terminal hit and a new best starts with no old color washes.
+ g.mode = "normal"
+ g.options.motion_system = false
+ g.start_level()
+ g.hit_stop_active = true
+ g.run_best_at_start = 100
+ g.score = 168
+ g.last_hit_kind = "tall"
+ g.hurt(-1.0)
+ g._process(0.05)
+ assert(g.gold_flash.visible and g.hurt_flash.visible and g.hurt_edge.visible)
+ g.on_action()
+ assert(g.running and g.run_fade.visible)
+ for wash in [g.gold_flash, g.hurt_flash, g.hurt_edge]:
+  assert(not wash.visible and wash.color.a == 0.0)
+ g._process(0.1)
+ assert(g.gold_flash_t == 0.0 and g.hurt_flash_t == 0.0 and g.hurt_edge_t == 0.0)
  print("PASS chip settles the best line after a run")
  quit()

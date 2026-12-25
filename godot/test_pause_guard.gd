@@ -371,7 +371,7 @@ func run():
  g.options.buttons = false
  g.start_level()
  g.toggle_pause()
- assert("Mochi 0 / 6 · 6 left to open the crossing." in g.message.text and g.message.text.ends_with("Low blocks: swipe up or Space."), g.message.text)
+ assert("Mochi 0 / 6 · 6 left to open the crossing." in g.message.text and g.message.text.ends_with("Low blocks: swipe up. Arches: swipe down."), g.message.text)
  g.on_action()
  g.options.buttons = true
  assert(not g.paused and g.mission_cores == 0)
@@ -403,7 +403,7 @@ func run():
  g.on_action()
  assert(g.running and not g.paused and g.mission_cores == 5 and g.elapsed == 67.9)
  g.toggle_pause()
- assert(g.message.text.ends_with("Phase 1 / 3: Gather mochi\nMochi 5 / 6 · last one opens Frost Crossing.\nLast heart · 1,284 pts · Time 1m 07s\nLow blocks: JUMP or Space."), g.message.text)
+ assert(g.message.text.ends_with("Phase 1 / 3: Gather mochi\nMochi 5 / 6 · last one opens Frost Crossing.\nLast heart · 1,284 pts · Time 1m 07s\nLow blocks: JUMP. Arches: SLIDE."), g.message.text)
  assert_pause_back(g)
  g._process(2)
  assert(g.elapsed == 67.9)

@@ -9829,3 +9829,18 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
 - Tests: test_pause_guard (both the button and touch variants lock the new line),
   test_systems and test_how_to_play pass.
 - Commit: 10debf36
+
+## C1949 - the mission retry card names arches too (Dec 25 10:38 SGT)
+- Change: the third and last place the mochi phase's arches went unnamed. A crash in
+  phase 1 defaulted to "Low blocks: JUMP or Space."; the phase rolls arches as well
+  (main.gd:1739). It now reads "Low blocks: JUMP. Arches: SLIDE." (touch: "Low
+  blocks: swipe up. Arches: swipe down."), matching C1947's banner and C1948's pause
+  card. The hit-specific lines (low block / arch hit) are untouched because they
+  name the hazard that actually ended the run.
+- Verified: probe `/tmp/c1949-retry.gd` - mission phase 1, three mochi gathered, one
+  heart, `hurt()` for the final hit at 667x375; the card reads "3 of 6 mochi. Retry
+  starts at 0. / Low blocks: JUMP. Arches: SLIDE." Screenshot:
+  `docs/sprint-shots/c1949-mission-retry-667.png`.
+- Tests: 4/4 - test_stats_in_play (its retry table covers the low-block cases and is
+  unchanged), test_pause_guard, test_systems, test_guardian_feedback.
+- Commit: 913e2676

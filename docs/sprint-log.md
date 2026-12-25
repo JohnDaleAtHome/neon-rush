@@ -10353,4 +10353,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - C2015 covered pause and run end. The Story clear card, and every other beat card, hides the live HUD, so a spark still in the air had no chip to land on and drifted across the dimmed world beside the card. Cards now clear it too. Flight speed, feel gating and all balance values are unchanged.
 - Inspected `docs/sprint-shots/c2016-clear-card-{before,after}.png`. Matched native Story 390x844, same probe and seed: filling the vial with a spark 4 frames into its flight left the spark at (106.00, 210.84) at 0.83 alpha, a gold block in the middle of the card's first line ("The vial is▮full"); after the change the card reports zero visible sparks and the line reads clean. Probe `docs/sprint-probes/c2016-clear-card-drops-spark.gd`; `test_encounter_layout` asserts the clear.
 - Full 113/113 at 22:21:09 SGT on this tree, `/tmp/logs-sw26`, four batches 26/29/29/29, run before pushing. Automated native coverage only, no Web or physical-device acceptance.
-- Commit: (this improve commit).
+- Commit: e8726df8.

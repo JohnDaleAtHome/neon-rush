@@ -7282,12 +7282,15 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  if message.get_parent() != summary_scroll:
   message.reparent(summary_scroll, false)
   message.position = Vector2.ZERO
-  message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-  # Reserve the scrollbar width so the text wraps the same before and after.
-  message.custom_minimum_size = Vector2(maxf(40.0, w - 16.0), 0)
+  message.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+ # Keep wrapped text out from under the bar. FILL ignores a smaller
+ # minimum width, and the gutter must be refreshed on every resize.
+ var gutter := summary_scroll.get_v_scroll_bar().get_combined_minimum_size().x + 6.0
+ message.custom_minimum_size = Vector2(maxf(40.0, w - gutter), 0)
  summary_scroll.visible = true
  summary_scroll.position = Vector2(x, top)
  summary_scroll.size = Vector2(w, maxf(h, 24.0))
+ summary_scroll.queue_sort()
  summary_rect = Rect2(Vector2(x, top), Vector2(w, maxf(h, 24.0)))
  if fresh:
   summary_touch_index = -1
@@ -7349,6 +7352,7 @@ func adapt_layout():
  message.size.y = 120 if compact else 170
  message.add_theme_font_size_override("font_size",15 if compact else 16)
  progress_label.position.y = 155 if compact else 200
+ if summary_scrolls(): message.custom_minimum_size.x = 0.0
  message.size.x = 354.0
  message.position.x = (size.x-354)/2
  var art_card := (is_instance_valid(opening_card) and opening_card.visible) or (is_instance_valid(reunion_card) and reunion_card.visible)

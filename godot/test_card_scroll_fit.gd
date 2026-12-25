@@ -108,6 +108,7 @@ func run():
  for i in range(3): await process_frame
  assert(g.summary_scroll.scroll_vertical > 0, "the wheel over a card button scrolls the summary")
  var bar: VScrollBar = g.summary_scroll.get_v_scroll_bar()
+ assert(g.message.get_global_rect().end.x + 5.0 <= bar.get_global_rect().position.x, "summary text stays clear of the scrollbar")
  assert(bar.max_value - bar.page > 1.0, "the summary has somewhere to scroll: %s / %s" % [bar.max_value, bar.page])
  g.summary_scroll.scroll_vertical = 100000
  await process_frame
@@ -135,6 +136,10 @@ func run():
  for i in range(3): await process_frame
  assert(g.paused and buttons_inside(g), "every pause action stays on a short screen")
  assert(g.summary_scrolls() and g.summary_scroll.visible, "the dense pause summary scrolls")
+ root.size = Vector2i(667, 375)
+ for i in range(4): await process_frame
+ assert(buttons_inside(g) and g.summary_scrolls(), "a resize keeps the dense pause card usable")
+ assert(g.message.get_global_rect().end.x + 5.0 <= bar.get_global_rect().position.x, "the gap survives a resize with existing scroll content")
  g.toggle_pause()
  # A screen with room keeps the plain card: no scroll window, message in place.
  root.size = Vector2i(390, 844)

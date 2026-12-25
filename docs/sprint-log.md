@@ -10247,3 +10247,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Rendered native 844x390, logical width 1082. The start moved from x430 (onscreen) to x1122 (offscreen), and at 37% of each path the streak moved from x241 to x669, past the center. Inspected `docs/sprint-shots/c1997-landscape-streak-before.png` and `docs/sprint-shots/c1997-landscape-streak-after.png`; probe `docs/sprint-probes/c1997-landscape-streak.gd`.
 - Six targeted suites passed, including original horizontal speed in portrait and landscape, sky/comfort gates and unrelated Guardian bonus stars. Verdict: improved.
 - Commit: c75fea26.
+
+## C1998 - the shooting-star streak follows its path (Dec 25 19:00 SGT)
+- The streak used a fixed tilt opposite its descent. Its trail now points back along the movement vector, so it reads as a shooting star rather than a line sliding sideways. No changes to its path, speed, brightness or comfort switches.
+- Same native 390x844 Classic run at 5.43s: the trail direction was -14.3 degrees, but the graphic was tilted +14.0 degrees (28.3-degree mismatch). The new tilt is -14.3 degrees. Inspected `docs/sprint-shots/c1998-streak-angle-before.png` and `docs/sprint-shots/c1998-streak-angle-after.png`; probe `docs/sprint-probes/c1998-streak-angle.gd`.
+- Five targeted suites passed, including angle and travel speed in both viewports, comfort gates, and Guardian bonus stars. Verdict: improved.
+- Commit: c8bba618.

@@ -6444,7 +6444,8 @@ func open_stats():
  storage_warning_label(list)
  var totals_label = Label.new()
  totals_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
- if totals.runs == 0 and totals.distance == 0 and totals.treats == 0 and totals.seconds == 0:
+ var no_totals: bool = totals.runs == 0 and totals.distance == 0 and totals.treats == 0 and totals.seconds == 0
+ if no_totals:
   totals_label.text = "No run totals yet. Finish a run to start tracking them."
  else:
   var attempts := "1 recorded attempt" if totals.runs == 1 else "%s recorded attempts" % format_result_number(totals.runs)
@@ -6500,8 +6501,12 @@ func open_stats():
  # The modes that do have records come first; the rest are named on one line.
  for block in record_blocks:
   records.text += block + "\n\n"
- if record_blocks.is_empty():
+ if record_blocks.is_empty() and not no_totals:
   records.text += "No records yet in any mode. Finish a run to set your first.\n\n"
+ elif record_blocks.is_empty():
+  # C1945: with no totals either, the line above already invites the first run;
+  # a second "no records yet" prompt under it said the same thing twice.
+  records.text = ""
  elif not empty_modes.is_empty():
   records.text += "No records yet: %s.\n\n" % ", ".join(empty_modes)
  records.add_theme_font_size_override("font_size",15)

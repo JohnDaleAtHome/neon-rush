@@ -5248,7 +5248,13 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # W26 cycle 182: a run that met the 250m + 10 treats gold goal ended with
  # the same results note as any other - the mid-run unlock message is long
  # gone by then. Name the achievement on the results screen too.
- if run_goal: result_note = "Gold goal met! " + result_note
+ if run_goal:
+  result_note = "Gold goal met! " + result_note
+  # C2036: the gold goal is the endless modes' objective, but the card that
+  # celebrates it never named how many times the mode has met it - the count
+  # only lived in the picker and the records block.
+  if mode in ["easy", "normal", "hard", "chase"] and int(record.get("golds", 0)) > 0:
+   result_note += "\nGold runs: %s" % format_result_number(int(record.get("golds", 0)))
  elif mode in ["easy", "normal", "hard", "chase"]:
   # If one leg is done, name the remaining requirement without hiding the best.
   if distance >= 250.0 and collected < 10:

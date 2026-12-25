@@ -40,6 +40,14 @@ func run():
  g.score = 220.0
  g.finish_run("test")
  assert(not "last run" in g.message.text, g.message.text)
+ # C2036: a run that meets the gold goal names the mode's gold-run count.
+ g.stats["normal"] = {"best": 0, "distance": 0, "treats": 0, "runs": 0, "seconds": 0, "golds": 2}
+ g.start_level()
+ g.set_process(false)
+ g.score = 400.0
+ g.run_goal = true
+ g.finish_run("test")
+ assert("Gold runs: 3" in g.message.text, g.message.text)
  # Fast Retry on a terminal hit and a new best starts with no old color washes.
  g.mode = "normal"
  g.options.motion_system = false

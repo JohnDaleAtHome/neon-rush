@@ -10519,3 +10519,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2035-picker-story-length.gd` (fresh profile): before, "STORY - Moon Bridge"; after, "STORY - Moon Bridge · 6 chapters". Inspected `docs/sprint-shots/c2035-story-length-{before,after}.png` - one line, nothing clipped.
 - Regression: `test_stats_in_play` asserts the label. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_how_to_play`, `test_opening_card` 4/4 pass.
 - Commit: ca981ba4.
+
+## C2036 - the results card names the mode's gold-run count (Dec 26 03:56 SGT)
+- Meeting the gold goal is the endless modes' run objective and it is counted per mode, but the card that celebrates it only said "Gold goal met!" - the count itself lived in the picker and the records block, away from the moment it grows.
+- A run that meets the gold goal now adds "Gold runs: N" under that line. The picker shows the same number, so the two read together.
+- Measured with `docs/sprint-probes/c2036-results-gold-runs.gd` (Classic, three gold runs before this one): before, the card reads "Gold goal met! Best 4,200 pts" and goes straight to the best distance; after, "Gold runs: 4" sits under it, and the picker below reads "CLASSIC · PB 4,200 · 4 gold runs". Inspected `docs/sprint-shots/c2036-gold-runs-{before,after}.png` - the extra line fits and the RETRY button does not move.
+- Regression: `test_chip_settle` seeds two gold runs, finishes a gold run and asserts "Gold runs: 3". Fast subset on this tree: `test_stats_in_play`, `test_pause_guard`, `test_shadow_creep`, `test_daily_ritual`, `test_chip_settle` 5/5 pass.
+- Commit: pending at write time.

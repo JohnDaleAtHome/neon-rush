@@ -1042,6 +1042,9 @@ func pause_last_run_line() -> String:
  if mode not in ["easy", "normal", "hard", "chase", "daily"]: return ""
  var previous := last_run_score_for_mode()
  if previous <= 0: return ""
+ # C2028: when the last run IS the saved best, the best line above already
+ # says the same thing - one comparison, not the same sentence twice.
+ if previous == int(stats.get(mode, {}).get("best", 0)): return ""
  var gap := int(score) - previous
  if gap > 0: return "\n%s %s over your last run." % [format_result_number(gap), "pt" if gap == 1 else "pts"]
  if gap < 0: return "\n%s %s under your last run." % [format_result_number(-gap), "pt" if -gap == 1 else "pts"]
@@ -5336,7 +5339,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   result_note += "\nNear misses %d" % near_miss_total
  # C2024: the pause card names the gap to the previous run; the card that ends
  # the run should say the same thing, in the same words.
- if previous_run_score > 0 and mode in ["easy", "normal", "hard", "chase", "daily"]:
+ # C2028: a previous run that is also the saved best is already named by the
+ # best line above - do not repeat it.
+ if previous_run_score > 0 and previous_run_score != int(run_best_at_start) and mode in ["easy", "normal", "hard", "chase", "daily"]:
   var run_gap := int(score) - previous_run_score
   if run_gap > 0: result_note += "\n%s %s over your last run" % [format_result_number(run_gap), "pt" if run_gap == 1 else "pts"]
   elif run_gap < 0: result_note += "\n%s %s under your last run" % [format_result_number(-run_gap), "pt" if -run_gap == 1 else "pts"]

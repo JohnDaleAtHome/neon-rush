@@ -10454,3 +10454,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - A score record still wins when a mode has both, so no existing label changes.
 - Regression: `test_stats_in_play` now asserts "CHASE - best 820m" and the bare "CHASE" when no record exists. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_opening_card` 3/3 pass.
 - Commit: 4e3fbe8a.
+
+## C2028 - one comparison, not the same sentence twice (Dec 26 02:16 SGT)
+- C2023 and C2024 gave the pause and results cards a "vs your last run" line. When that last run is also the saved best, the card printed the same comparison twice: "120 pts over best." directly above "120 pts over your last run.", and on the results card "Best 4,320 pts (NEW BEST)" above the same 120.
+- Measured with `docs/sprint-probes/c2028-no-duplicate-last-run.gd` (Classic, best and previous run both 4,200, this run 4,320): before, the pause card ends with both lines and the results card carries both; after, the pause card keeps only "120 pts over best." and the results card only the best line. Text-only evidence, no rendering change.
+- The last-run line is suppressed exactly when the previous run holds the saved best, so the distinct case (previous run lower than the best) still shows both, which `test_pause_guard` and `test_chip_settle` cover.
+- Regression: `test_pause_guard` now asserts the single line when last run == best; verified it fails on the unfixed tree. Fast subset on this tree: `test_pause_guard`, `test_chip_settle`, `test_stats_in_play`, `test_daily_ritual` 4/4 pass.
+- Commit: pending at write time.

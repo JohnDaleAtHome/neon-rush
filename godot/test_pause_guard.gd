@@ -813,5 +813,15 @@ func run():
  g.toggle_pause()
  assert(not "last run" in g.message.text, g.message.text)
  g.toggle_pause()
+ # C2028: when the last run is also the saved best, the card says it once.
+ g.stats["normal"] = {"best": 1000, "distance": 200}
+ g.history = [{"mode": "normal", "score": 1000, "distance": 200, "treats": 5, "seconds": 60}]
+ g.score = 1200.0
+ g.toggle_pause()
+ assert("200 pts over best." in g.message.text, g.message.text)
+ assert(not "over your last run" in g.message.text, g.message.text)
+ g.toggle_pause()
+ g.stats.erase("normal")
+ g.history = []
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

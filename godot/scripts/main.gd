@@ -1082,6 +1082,17 @@ func toggle_pause():
   # C2015: a pickup spark froze mid-flight over the dimmed world and the
   # pause card's top edge. One-shot pickup feedback clears on pause too.
   clear_pickup_sparks()
+  # C2017: update_feel stops on pause, so a score or dew pulse caught in its
+  # 0.3s window stayed frozen - the pause screen kept an enlarged, tinted
+  # readout. Rest the live readouts instead.
+  hud_pulse = 0.0
+  hud_pulse_score = score
+  hud.scale = Vector2.ONE
+  hud.self_modulate = Color.WHITE
+  progress_pulse = 0.0
+  progress_pulse_dew = dew
+  progress_label.scale = Vector2.ONE
+  progress_label.self_modulate = Color.WHITE
   # C1922: the hit flash, the side band and the gold/phase flashes decay in
   # update_feel, which stops while paused - pausing within a third of a second
   # of a hit froze a red wash over the pause card (alpha 0.19, screen mean

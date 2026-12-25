@@ -23,8 +23,17 @@ func run():
  g.spawn_collect_spark(g.player.position)
  assert(g.collect_sparks.size() == 1)
  var live_spark: ColorRect = g.collect_sparks[0].node
+ # C2017: a live score or dew pulse must not stay frozen on the paused readouts.
+ g.hud_pulse = 0.3
+ g.hud.scale = Vector2.ONE * 1.1
+ g.hud.self_modulate = Color(1.0, 0.9, 0.6)
+ g.progress_pulse = 0.3
+ g.progress_label.scale = Vector2.ONE * 1.1
+ g.progress_label.self_modulate = Color(0.7, 1.0, 0.87)
  g.toggle_pause()
  assert(g.collect_sparks.is_empty() and not live_spark.visible, "pause clears an in-flight pickup spark")
+ assert(g.hud_pulse == 0.0 and g.hud.scale == Vector2.ONE and g.hud.self_modulate == Color.WHITE, "pause rests the score chip pulse")
+ assert(g.progress_pulse == 0.0 and g.progress_label.scale == Vector2.ONE and g.progress_label.self_modulate == Color.WHITE, "pause rests the dew line pulse")
  assert(g.message.text.split("\n")[2] == "25s to Cinnamon Blossom · Time 1s", g.message.text)
  g._process(2)
  assert(g.elapsed == 1)

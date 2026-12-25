@@ -29,12 +29,19 @@ func run():
  g.hit_stop_active = true
  g.run_best_at_start = 100
  g.score = 168
+ g.spawn_whoosh(-1.0)
+ g.spawn_collect_spark(g.player.position)
+ var old_whoosh: Node3D = g.whooshes[0].node
+ var old_spark: ColorRect = g.collect_sparks[0].node
  g.last_hit_kind = "tall"
  g.hurt(-1.0)
+ var old_impact: Node3D = g.feel_bursts.back().node
  g._process(0.05)
  assert(g.gold_flash.visible and g.hurt_flash.visible and g.hurt_edge.visible)
  g.on_action()
  assert(g.running and g.run_fade.visible)
+ assert(not old_impact.visible and not old_whoosh.visible and not old_spark.visible)
+ assert(g.feel_bursts.size() == 1 and g.whooshes.is_empty() and g.collect_sparks.is_empty())
  for wash in [g.gold_flash, g.hurt_flash, g.hurt_edge]:
   assert(not wash.visible and wash.color.a == 0.0)
  g._process(0.1)

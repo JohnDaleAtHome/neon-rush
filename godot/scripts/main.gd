@@ -1567,11 +1567,12 @@ func start_level(play_start_cue: bool = true):
  beat_countup_target = -1
  # A quick retry should not carry the previous run's colors or floating feedback.
  clear_run_washes()
- for pop in score_pops:
-  if is_instance_valid(pop.node):
-   pop.node.hide()
-   pop.node.queue_free()
- score_pops.clear()
+ for effects in [score_pops, feel_bursts, collect_sparks, whooshes]:
+  for effect in effects:
+   if is_instance_valid(effect.node):
+    effect.node.hide()
+    effect.node.queue_free()
+  effects.clear()
  if mode == "daily": rng.seed = daily_seed()
  clear_encounter()
  for item in entities: item.queue_free()

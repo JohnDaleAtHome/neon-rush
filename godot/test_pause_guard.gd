@@ -19,7 +19,12 @@ func run():
  g.start_level()
  g._process(1)
  var before = g.stats.get("story",{}).get("runs",0)
+ # C2015: a pickup spark in flight must not freeze over the pause card.
+ g.spawn_collect_spark(g.player.position)
+ assert(g.collect_sparks.size() == 1)
+ var live_spark: ColorRect = g.collect_sparks[0].node
  g.toggle_pause()
+ assert(g.collect_sparks.is_empty() and not live_spark.visible, "pause clears an in-flight pickup spark")
  assert(g.message.text.split("\n")[2] == "25s to Cinnamon Blossom · Time 1s", g.message.text)
  g._process(2)
  assert(g.elapsed == 1)

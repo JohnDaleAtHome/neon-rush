@@ -1079,6 +1079,9 @@ func toggle_pause():
   rest_shadow_creep()
   # Do not let an in-flight ambient streak sweep over the frozen pause card.
   clear_ambient_star()
+  # C2015: a pickup spark froze mid-flight over the dimmed world and the
+  # pause card's top edge. One-shot pickup feedback clears on pause too.
+  clear_pickup_sparks()
   # C1922: the hit flash, the side band and the gold/phase flashes decay in
   # update_feel, which stops while paused - pausing within a third of a second
   # of a hit froze a red wash over the pause card (alpha 0.19, screen mean
@@ -2115,6 +2118,14 @@ func clear_ambient_star():
   shoot_star.hide()
   shoot_star.queue_free()
  shoot_star = null
+
+func clear_pickup_sparks():
+ # C2015: a spark in flight is a one-shot effect for the run it was earned in.
+ for spark in collect_sparks:
+  if is_instance_valid(spark.node):
+   spark.node.hide()
+   spark.node.queue_free()
+ collect_sparks.clear()
 
 func hit_stop(seconds := 0.07):
  if hit_stop_active or not feel_allowed() or not running or paused: return
@@ -5138,6 +5149,9 @@ func format_run_result(args: Array) -> String:
 
 func finish_run(reason: String, title_override: String = "", history_outcome: String = ""):
  rest_shadow_creep()
+ # C2015: the results card replaces the live HUD - a spark still flying to the
+ # chip landed on the card's text instead.
+ clear_pickup_sparks()
  var previous_distance := int(stats.get(mode, {}).get("distance", 0))
  record_endless_attempt(reason if history_outcome.is_empty() else history_outcome)
  var record: Dictionary = stats.get(mode,{"best":0})

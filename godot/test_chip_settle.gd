@@ -15,7 +15,11 @@ func run():
   g.score = 120
   g.distance = 60.0
   g.collected = 3
+  # C2015: the results card replaces the live HUD, so a spark in flight goes too.
+  g.spawn_collect_spark(g.player.position)
+  assert(g.collect_sparks.size() == 1)
   g.finish_run("test")
+  assert(g.collect_sparks.is_empty(), "%s run end clears an in-flight pickup spark" % m)
   var rows: PackedStringArray = g.hud.text.split("\n")
   var row := str(rows[rows.size() - 1])
   if m == "chase": row = str(rows[rows.size() - 2])

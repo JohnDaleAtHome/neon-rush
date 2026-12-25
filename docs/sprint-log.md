@@ -9736,3 +9736,10 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
 - Tests: 4/4 - test_how_to_play (child indices updated and the jump list asserted),
   test_popup_focus, test_settings_footer, test_scroll_keys.
 - Commit: e7c7b7a0
+
+## Full 112-suite sweep - Dec 25 09:00 SGT (after C1940)
+- 112/112 passed, 0 failed (`/tmp/logs-sw9`, three sequential chunks of 21/41/50).
+  Covers the How To Play jump list: test_how_to_play, test_popup_focus,
+  test_settings_footer and test_scroll_keys all green inside the sweep.
+- Slowest this time: test_difficulty_matrix 33.5s, test_session_proxies 12.9s.
+  Running the sweep alone (no parallel chunks) roughly halves the slowest test.

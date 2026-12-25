@@ -10464,3 +10464,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 
 ## Full regression on 881c79ad (Dec 26 02:27 SGT)
 - 113/113: 112 suites through the runner in `/tmp/logs-sw37` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2026, C2027 and C2028. Automated native coverage only, no Web or physical-device acceptance.
+
+## C2029 - the guide documents records and history (Dec 26 02:35 SGT)
+- Tonight's changes added the "vs your last run" line on the pause and results cards and the BEST / LONGEST marks in run history, but the in-game guide still had no section on records at all: a player could not find out what those marks meant or where the history lives.
+- Added a RECORDS & HISTORY section to HOW TO PLAY, before VISUAL COMFORT: what THIS BROWSER STATS lists, what the · BEST and · LONGEST marks mean (and that one run can hold both), that the mode picker names a distance record for modes like CHASE, how the pause and results cards compare a run to your previous run, and that the exports save records and the last 20 runs but restore neither a Story save nor settings.
+- Measured with `docs/sprint-probes/c2029-help-records-section.gd`: before, the guide has no RECORDS & HISTORY heading; after, it does. Inspected `docs/sprint-shots/c2029-help-{before,after}.png` - the section wraps inside the frame, the scrollbar and the VISUAL COMFORT heading below it are unaffected.
+- Regression: `test_how_to_play` now expects nine sections and asserts the new section's key wording. Fast subset on this tree: `test_how_to_play`, `test_settings_footer`, `test_popup_focus`, `test_comfort_options` 4/4 pass.
+- Commit: pending at write time.

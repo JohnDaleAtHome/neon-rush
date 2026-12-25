@@ -6136,6 +6136,21 @@ func open_settings():
  var list = popup_frame("SETTINGS - THIS BROWSER", true)
  var return_label := "BACK TO PAUSE MENU" if running and paused else "CLOSE SETTINGS"
  list.get_child(1).text = return_label
+ # C1943: the list runs well past one screen, so the group headings double as
+ # jump targets. The row is built here and filled by settings_heading() as each
+ # group is created, because some groups depend on the platform.
+ var settings_headings: Array[Label] = []
+ var settings_jump := OptionButton.new()
+ settings_jump.add_item("JUMP TO A SETTING")
+ settings_jump.custom_minimum_size.y = 44
+ settings_jump.visible = false
+ var settings_scroll := list.get_parent() as ScrollContainer
+ settings_jump.item_selected.connect(func(index: int):
+  if index <= 0 or index > settings_headings.size(): return
+  settings_scroll.scroll_vertical = int(settings_headings[index - 1].position.y)
+ )
+ list.add_child(settings_jump)
+ list.move_child(settings_jump, 2)
  storage_warning_label(list)
  var apply_note = Label.new()
  apply_note.text = "Settings save as you go.\nRun-start hints take effect next run."
@@ -6151,17 +6166,11 @@ func open_settings():
  credits.custom_minimum_size.y = 44
  credits.pressed.connect(func(): load("res://scripts/visuals/art_credits.gd").open(self))
  list.add_child(credits)
- var display_heading = Label.new()
- display_heading.text = "RUN CUES AND SCENERY"
- display_heading.add_theme_font_size_override("font_size", 18)
- list.add_child(display_heading)
+ var display_heading = settings_heading(list, "RUN CUES AND SCENERY", settings_headings, settings_jump)
  for entry in [["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly hazard colors"],["light","Fewer visual effects"]]:
   var key: String = entry[0]
   if key == "light":
-   var motion_heading = Label.new()
-   motion_heading.text = "MOTION AND EFFECTS"
-   motion_heading.add_theme_font_size_override("font_size", 18)
-   list.add_child(motion_heading)
+   var motion_heading = settings_heading(list, "MOTION AND EFFECTS", settings_headings, settings_jump)
   var button = CheckButton.new()
   button.text = entry[1]
   button.button_pressed = options[key]
@@ -6230,10 +6239,7 @@ func open_settings():
  motion_note.text = "System follows your device's reduced-motion setting in a browser.\nReduced also skips shake and count-up."
  motion_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(motion_note)
- var stats_heading = Label.new()
- stats_heading.text = "RUN STATS"
- stats_heading.add_theme_font_size_override("font_size", 18)
- list.add_child(stats_heading)
+ var stats_heading = settings_heading(list, "RUN STATS", settings_headings, settings_jump)
  var stats_preview = Label.new()
  stats_preview.name = "RunStatsPreview"
  stats_preview.text = "Preview: CLASSIC  120 pts\n48 m  3 treats  12s"
@@ -6264,10 +6270,7 @@ func open_settings():
  stats_note.text = "The same counters, in smaller text.\nChase, Shadow Comet and Guardian fights already use the smaller size."
  stats_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(stats_note)
- var touch_heading = Label.new()
- touch_heading.text = "TOUCH LAYOUT"
- touch_heading.add_theme_font_size_override("font_size", 18)
- list.add_child(touch_heading)
+ var touch_heading = settings_heading(list, "TOUCH LAYOUT", settings_headings, settings_jump)
  for entry in [["buttons","Movement buttons"],["large","Taller touch buttons"],["tap","Tap to jump"]]:
   var key: String = entry[0]
   var button = CheckButton.new()
@@ -6316,10 +6319,7 @@ func open_settings():
  swipe_note.text = "Short: less finger travel. Long: fewer accidental lane changes.\nLift your finger after one lane. Jump and slide swipes stay the same."
  swipe_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(swipe_note)
- var runner_heading = Label.new()
- runner_heading.text = "RUNNER APPEARANCE"
- runner_heading.add_theme_font_size_override("font_size", 18)
- list.add_child(runner_heading)
+ var runner_heading = settings_heading(list, "RUNNER APPEARANCE", settings_headings, settings_jump)
  var colors = OptionButton.new()
  for label in ["Runner tint: pink","Runner tint: mint","Runner tint: violet"]: colors.add_item(label)
  colors.selected = ["pink","mint","violet"].find(options.color)
@@ -6380,6 +6380,17 @@ func open_settings():
  NeonHudTheme.style_hud(stats_preview)
  update_stats_preview.call()
  watch_popup_fit(list)
+
+func settings_heading(list: VBoxContainer, text: String, headings: Array, jump: OptionButton) -> Label:
+ var heading := Label.new()
+ heading.text = text
+ heading.add_theme_font_size_override("font_size", 18)
+ list.add_child(heading)
+ headings.append(heading)
+ if jump != null:
+  jump.add_item(text)
+  jump.visible = headings.size() > 1
+ return heading
 
 func mode_records_text(key: String, record: Dictionary) -> String:
  var text := "%s: No records yet" % display_mode(key)

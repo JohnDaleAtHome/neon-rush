@@ -89,5 +89,19 @@ func run():
  assert(g.shield_bubble.scale == Vector3.ONE and g.magnet_ring.scale == Vector3.ONE)
  assert(is_equal_approx(g.shield_bubble.material_override.albedo_color.a, 0.22))
  assert(is_equal_approx(g.magnet_ring.material_override.albedo_color.a, 0.55))
+ # Restart a surviving hit instead of playing its lingering flinch into full health.
+ g.options.motion = false
+ g.shield = false
+ g.guard = 0.0
+ g.last_hit_kind = "low"
+ g.hurt()
+ assert(g.current_action == "HitReact" and g.react_t > 0.0 and g.hearts == 2)
+ g.toggle_pause()
+ g.request_discard("restart")
+ g.request_discard("restart")
+ assert(g.running and g.hearts == 3 and g.current_action == "Run" and g.react_t == 0.0)
+ assert(g.takeoff_t == 0.0 and g.land_t == 0.0 and g.player.scale == Vector3.ONE and g.player.rotation.z == 0.0)
+ g._process(0.15)
+ assert(g.current_action == "Run" and g.react_t == 0.0)
  print("PASS chip settles the best line after a run")
  quit()

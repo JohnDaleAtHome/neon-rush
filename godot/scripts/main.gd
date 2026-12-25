@@ -763,12 +763,12 @@ func find_animator(node: Node):
  for child in node.get_children():
   find_animator(child)
 
-func play_animation(suffix: String):
+func play_animation(suffix: String, blend := 0.12):
  if animator == null or current_action == suffix: return
  for name in animation_names:
   if String(name).ends_with(suffix):
    if suffix == "Run" or suffix == "Idle": animator.get_animation(name).loop_mode = Animation.LOOP_LINEAR
-   animator.play(name, 0.12)
+   animator.play(name, blend)
    current_action = suffix
    return
 
@@ -1570,6 +1570,16 @@ func start_level(play_start_cue: bool = true):
  # The new camera starts centered even after a rapid retry from a hit.
  shake = 0.0
  camera.position = FEEL_CAMERA_BASE
+ # Restart upright, without blending in a flinch, jump or wriggle from the old run.
+ react_t = 0.0
+ takeoff_t = 0.0
+ land_t = 0.0
+ lane_lean = 0.0
+ squash_t = 0.0
+ squash_amp = 0.0
+ player.rotation.z = 0.0
+ player.scale = Vector3.ONE
+ play_animation("Run", 0.0)
  # A score or dew pulse must belong to this attempt, not the last pickup.
  hud_pulse = 0.0
  hud_pulse_score = 0

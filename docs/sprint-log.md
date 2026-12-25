@@ -10422,4 +10422,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2023-pause-last-run.gd` (Classic, best 4,200, previous run 1,110, current 1,234): before, the card ends at "Best: 4,200 pts."; after, it adds "124 pts over your last run." Inspected `docs/sprint-shots/c2023-pause-last-run-{before,after}.png` - the extra line sits inside the card with the buttons unmoved.
 - Scope: Chill, Classic, Rush, Chase and Daily (the modes with a run history worth comparing); mission and story cards are unchanged. No line appears when there is no previous run or it scored 0, so a first run reads exactly as before.
 - Regression: `test_pause_guard` now seeds a previous run and asserts over, under, matched and the empty-history case. Verified the new asserts fail on the unfixed tree. Fast subset on this tree: `test_pause_guard`, `test_daily_ritual`, `test_stats_in_play`, `test_chip_settle` 4/4 pass.
-- Commit: pending at write time.
+- Commit: 007d4a08.

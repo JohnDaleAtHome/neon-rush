@@ -29,6 +29,14 @@ static func open(game):
   body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
   body.add_theme_font_size_override("font_size",15)
   list.add_child(body)
+ # C1942: the reference ends several screens down, and getting back to the top
+ # meant scrolling the whole way. Same affordance the run history has.
+ var scroll_top := list.get_parent() as ScrollContainer
+ var to_top := Button.new()
+ to_top.text = "BACK TO TOP"
+ to_top.custom_minimum_size.y = 44
+ to_top.pressed.connect(func(): scroll_top.scroll_vertical = 0)
+ list.add_child(to_top)
  var close = Button.new()
  close.text = "BACK TO SETTINGS"
  close.custom_minimum_size.y = 44

@@ -5215,6 +5215,29 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # W26 cycle 58: a run that ends on a new best gets a gold flash over the
  # beat screen (overlay reads through the dimmer, unlike world bursts).
  if is_new_best and feel_allowed(): flash_gold_beat()
+ # C1959: update_hud only runs while a run is live (main.gd:3961), so the chip kept
+ # its pre-run best line - "First run - set a record!" or "12 pts to beat best" -
+ # above a card that already named the new record. In the endless modes that line is
+ # the chip's last row, so replace just that row from the saved record; nothing else
+ # on the results screen is touched (an earlier attempt that re-ran update_hud here
+ # disturbed the settled daily state and was reverted).
+ if mode in ["easy", "normal", "hard", "chase"] and hud.text.contains("\n"):
+  var chip_rows := hud.text.split("\n")
+  # Chase prints its shadow gap below the best line, so its best row is the one
+  # above; the other endless modes end on the best line itself.
+  var best_index: int = chip_rows.size() - 1
+  if mode == "chase" and str(chip_rows[best_index]).begins_with("Shadow "): best_index -= 1
+  var last_row := str(chip_rows[best_index])
+  var is_best_row: bool = last_row.begins_with("First run") or last_row.begins_with("Best ") or last_row.begins_with("Score record") or last_row.begins_with("Score + distance") or last_row.begins_with("Distance record") or last_row.contains("to beat best")
+  if is_best_row:
+   var settled_best := "First run - set a record!"
+   var best_pts := int(stats.get(mode, {}).get("best", 0))
+   var best_m := int(stats.get(mode, {}).get("distance", 0))
+   if best_pts > 0 and best_m > 0: settled_best = "Best %s pts - %sm" % [format_result_number(best_pts), format_result_number(best_m)]
+   elif best_pts > 0: settled_best = "Best %s pts" % format_result_number(best_pts)
+   elif best_m > 0: settled_best = "Best %sm" % format_result_number(best_m)
+   chip_rows[best_index] = settled_best
+   hud.text = "\n".join(chip_rows)
  mode_select.show()
 
 # W26 cycle 92: the gold beat-screen flash, shared by the new-best moment

@@ -10608,3 +10608,11 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Fast subset: `test_run_totals`, `test_verified_save`, `test_browser_save`, `test_legacy_migration`, `test_stats_labels`, `test_preferences_backup` - 6/6 pass.
 - Full 113-suite on the exact game tree **8f6c85f7**: 113/113 through the runner in `/tmp/logs-sw50` (three resumable batches, `--timeout 150` for this sandbox only), no FAIL or TIMEOUT, `test_game_feel` 17.92s `GAME_FEEL_TEST_PASS`. Pushed only after this verdict.
 - Commit: 8f6c85f7.
+
+## C2046 - the picker says "best", not "PB" (Dec 26 05:34 SGT)
+- Two picker rows (a mode with gold runs, and every Daily row) said "PB" while every other row, the pause card and the results card say "best" for the same record, so one dropdown spelled the same number two ways.
+- Those rows now read "best 4,200 pts" and "best 3,450 pts"; `test_browser_save` and `test_opening_card` asserted the old wording and now assert the new.
+- Measured with `docs/sprint-probes/c2046-picker-popup.gd` at 390x844: before, "CHASE · PB 4,200 · 1 gold run" and "DAILY · Day 2 goal · PB 3,450"; after, "CHASE · best 4,200 pts · 1 gold run" and "DAILY · Day 2 goal · best 3,450 pts". Inspected `docs/sprint-shots/c2046-picker-before.png` and `-after.png`: the popup stays 363px wide and no row ellipsizes.
+- Fast subset: `test_browser_save`, `test_opening_card`, `test_daily_ritual`, `test_remember_mode`, `test_stats_in_play`, `test_hud_telemetry` - 6/6 pass.
+- Full 113-suite on the exact game tree **8f1ce18a**: 113/113 through the runner in `/tmp/logs-sw51` (three resumable batches, `--timeout 150` for this sandbox only), no FAIL or TIMEOUT, `test_game_feel` 17.83s `GAME_FEEL_TEST_PASS`. Pushed only after this verdict.
+- Commit: 8f1ce18a.

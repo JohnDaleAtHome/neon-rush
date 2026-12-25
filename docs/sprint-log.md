@@ -9772,3 +9772,14 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
 - Tests: 4/4 - test_settings_footer, test_popup_focus, test_control_options,
   test_comfort_options.
 - Commit: d5428b71
+
+## C1944 - BACK TO TOP in Art Credits (Dec 25 09:28 SGT)
+- Change: the credits notice runs 2,202px down at 844x390. It now carries the same
+  BACK TO TOP button How To Play got in C1942, placed before the close button so
+  `list.get_child(-1)` is still BACK TO SETTINGS.
+- Verified: probe `/tmp/c1944-credits.gd` at 844x390 - scrolled to the bottom
+  (2,202 of 2,646), the button is present, pressing it returns the scroll to 0.
+  Screenshot: `docs/sprint-shots/c1944-credits-top-after.png`.
+- Tests: 4/4 - test_art_credits, test_popup_focus, test_settings_footer,
+  test_meadow_bee.
+- Commit: 5dd2d620

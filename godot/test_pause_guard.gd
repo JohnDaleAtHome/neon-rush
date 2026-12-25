@@ -824,5 +824,25 @@ func run():
  g.toggle_pause()
  g.stats.erase("normal")
  g.history = []
+ # Preview a new distance best without writing it until the player confirms.
+ for discard in [["chase", "restart"], ["normal", "menu"]]:
+  g.mode = discard[0]
+  g.stats[g.mode] = {"best": 3500, "distance": 200, "treats": 10, "seconds": 30, "runs": 4}
+  g.start_level()
+  g.set_process(false)
+  g.elapsed = 20.0
+  g.distance = 200.8
+  g.score = 1010
+  g.toggle_pause()
+  g.request_discard(discard[1])
+  assert(not "New distance best" in g.message.text and g.stats[g.mode].runs == 4, g.message.text)
+  g.on_action()
+  g.distance = 241.7
+  g.toggle_pause()
+  g.request_discard(discard[1])
+  assert("New distance best of 241m still counts." in g.message.text and g.stats[g.mode].distance == 200, g.message.text)
+  g.request_discard(discard[1])
+  assert(g.stats[discard[0]].distance == 241 and g.stats[discard[0]].runs == 5)
+  assert(g.running == (discard[1] == "restart"))
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

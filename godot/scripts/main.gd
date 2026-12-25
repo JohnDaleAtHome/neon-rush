@@ -1445,6 +1445,10 @@ func request_discard(destination: String):
    if int(score) > saved_best:
     var score_note := "%s %s will set your first record." if saved_best == 0 else "%s %s will count as a new best."
     message.text += "\n" + (score_note % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts"])
+   if mode in ["easy", "normal", "hard", "chase"]:
+    var saved_distance := int(stats.get(mode, {}).get("distance", 0))
+    if saved_distance > 0 and int(distance) > saved_distance:
+     message.text += "\nNew distance best of %sm still counts." % format_result_number(int(distance))
   if destination == "restart" and mode == "mission":
    if frost_crossing_open: message.text += "\nGather all 6 mochi again."
    elif mission_phase > 0: message.text += "\nRestart at 0 of 6 mochi."

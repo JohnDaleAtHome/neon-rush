@@ -9,7 +9,8 @@ static func open(game):
  # frame (C1926) keeps it on one line.
  var list=game.popup_frame("ART CREDITS", true)
  var panel=list.get_parent().get_parent() as PanelContainer
- list.get_child(1).text="BACK TO SETTINGS"
+ var top_close: Button = list.get_child(1)
+ top_close.text="BACK TO SETTINGS"
  var body=Label.new()
  body.name="ArtCreditsNotice"
  body.text=text()
@@ -23,7 +24,10 @@ static func open(game):
  to_top.text="BACK TO TOP"
  to_top.custom_minimum_size.y=44
  var credits_scroll=list.get_parent() as ScrollContainer
- to_top.pressed.connect(func(): credits_scroll.scroll_vertical = 0)
+ to_top.pressed.connect(func():
+  credits_scroll.scroll_vertical = 0
+  top_close.grab_focus()
+ )
  list.add_child(to_top)
  var close=Button.new()
  close.text="BACK TO SETTINGS"
@@ -31,5 +35,5 @@ static func open(game):
  close.pressed.connect(func(): panel.queue_free())
  list.add_child(close)
  load("res://scripts/visuals/hud_theme.gd").style_popup(list)
- list.get_child(1).grab_focus()
+ top_close.grab_focus()
  return list

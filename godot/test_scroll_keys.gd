@@ -110,5 +110,23 @@ func run():
  key(KEY_HOME)
  for i in range(3): await process_frame
  assert(popup_scroll.scroll_vertical == 0, "Home must return a popup to the top")
+ for view in ["help", "credits"]:
+  if view == "credits":
+   g.popup_stack.back().queue_free()
+   await process_frame
+   load("res://scripts/visuals/art_credits.gd").open(g)
+   for i in range(4): await process_frame
+  var container := g.popup_stack.back().get_child(0) as ScrollContainer
+  var list := container.get_child(0) as VBoxContainer
+  var back_to_top := list.get_child(-2) as Button
+  assert(back_to_top.text == "BACK TO TOP")
+  back_to_top.grab_focus()
+  for i in range(4): await process_frame
+  assert(container.scroll_vertical > 0)
+  key(KEY_ENTER)
+  for i in range(4): await process_frame
+  var expected := list.get_child(2 if view == "help" else 1) as Button
+  assert(container.scroll_vertical == 0 and expected.has_focus())
+  assert(container.get_global_rect().encloses(expected.get_global_rect()), "Back to Top must leave visible keyboard focus")
  print("SCROLL KEYS OK")
  quit()

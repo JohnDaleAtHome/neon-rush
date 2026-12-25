@@ -35,7 +35,6 @@ static func open(game):
  var to_top := Button.new()
  to_top.text = "BACK TO TOP"
  to_top.custom_minimum_size.y = 44
- to_top.pressed.connect(func(): scroll_top.scroll_vertical = 0)
  list.add_child(to_top)
  var close = Button.new()
  close.text = "BACK TO SETTINGS"
@@ -50,6 +49,11 @@ static func open(game):
  for section in SECTIONS:
   jump.add_item(section[0])
  jump.custom_minimum_size.y = 44
+ # Return keyboard focus too; otherwise it stays on the invisible footer.
+ to_top.pressed.connect(func():
+  scroll_top.scroll_vertical = 0
+  jump.grab_focus()
+ )
  var scroll := list.get_parent() as ScrollContainer
  jump.item_selected.connect(func(index: int):
   if index <= 0 or index > headings.size(): return

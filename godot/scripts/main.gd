@@ -5546,7 +5546,9 @@ func refresh_mode_bests():
    var golds = int(rec.get("golds", 0)) if rec is Dictionary else 0
    if golds > 0:
     var gold_runs := "%s gold %s" % [format_result_number(golds), "run" if golds == 1 else "runs"]
-    label = "%s · PB %s · %s" % [base[i], format_result_number(best), gold_runs] if best > 0 else "%s · %s" % [base[i], gold_runs]
+    # C2046: this row and the daily rows said "PB" while every other picker
+    # row, the pause card and the results card say "best" for the same record.
+    label = "%s · best %s pts · %s" % [base[i], format_result_number(best), gold_runs] if best > 0 else "%s · %s" % [base[i], gold_runs]
   # W26 cycle 193: a calmed guardian only showed as a score - name mission
   # completions on the picker (completions counted since c178).
   if mode_names[i] == "mission":
@@ -5565,12 +5567,12 @@ func refresh_mode_bests():
    var streak := int(stats.get("daily_streak", 0))
    if cleared_today and best > 0 and streak >= 2:
     # Keep today's state, score and streak visible together on a phone.
-    label = "DAILY clear · PB %s · %dd streak" % [format_result_number(best), streak]
+    label = "DAILY clear · best %s pts · %dd streak" % [format_result_number(best), streak]
    elif cleared_today and streak >= 2:
     label += " - %d day streak" % streak
    elif streak >= 1 and not last_clear.is_empty() and last_clear <= yesterday:
     label = "DAILY · Day %s goal" % format_result_number(streak + 1) if last_clear == yesterday else "DAILY · New streak"
-    if best > 0: label += " · PB %s" % format_result_number(best)
+    if best > 0: label += " · best %s pts" % format_result_number(best)
    # C2033: a player who had never played Daily saw a bare "DAILY" with no
    # hint of what it asks - name the distance.
    if label == base[i]: label = "DAILY - %dm goal" % DAILY_GOAL

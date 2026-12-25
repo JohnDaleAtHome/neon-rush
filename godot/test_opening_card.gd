@@ -45,14 +45,14 @@ func run():
   await process_frame
   g.adapt_layout()
   await process_frame
-  assert("DAILY clear · PB 123,456,789 · 410d streak" in g.mode_select.get_item_text(daily_index))
+  assert("DAILY clear · best 123,456,789 pts · 410d streak" in g.mode_select.get_item_text(daily_index))
   assert(g.mode_select.clip_text and not g.mode_select.fit_to_longest_item)
   for c in g.panel.get_children():
    if c.visible: assert(c.get_global_rect().end.x <= root.get_visible_rect().end.x - 8.0)
  for entry in [["easy", "CHILL", 1, "1 gold run"], ["normal", "CLASSIC", 120, "120 gold runs"], ["hard", "RUSH", 2, "2 gold runs"], ["chase", "CHASE", 3, "3 gold runs"]]:
   g.stats[entry[0]] = {"best": 1234500, "golds": entry[2]}
   g.refresh_mode_bests()
-  assert(g.mode_select.get_item_text(g.mode_names.find(entry[0])) == "%s · PB 1,234,500 · %s" % [entry[1], entry[3]])
+  assert(g.mode_select.get_item_text(g.mode_names.find(entry[0])) == "%s · best 1,234,500 pts · %s" % [entry[1], entry[3]])
  # A returning Story player whose journey is finished does not get the first-launch pitch.
  var first_pitch: String = load("res://scripts/visuals/hud_theme.gd").INTRO_WORDS
  g.mode = "story"

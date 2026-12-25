@@ -10272,3 +10272,8 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Matched native 390x844 Classic capture at 5.23s with the same star tip inside Pause at (298,86). Before, the bright tip crossed the first letters; after, the button backing subdued it and the whole label stayed distinct. Inspected `docs/sprint-shots/c2001-streak-hud-layer-before.png` and `docs/sprint-shots/c2001-streak-hud-layer-after.png`, plus the matched `crop-before` and `crop-after` enlargements. Probe `docs/sprint-probes/c2001-streak-hud-layer.gd`.
 - Six targeted suites passed, including non-interception, HUD draw order, card fit and comfort. Verdict: improved.
 - Commit: 7f2cb5f8.
+
+## C2002 - short-landscape shooting stars stay in the sky (Dec 25 19:41 SGT)
+- Scale the landscape arc to screen height. Before, the tail of a high-start streak crossed the terrain and looked like a glint on the roadside; after, the streak passes through the sky. Portrait path, sideways speed, option gates and frequency are unchanged.
+- Inspected `docs/sprint-shots/c2002-short-sky-streak-before.png` and `docs/sprint-shots/c2002-short-sky-streak-after.png`: same native 844x390 Classic setup, same horizontal tip location (logical x=336) near two-thirds of the pass. Before: y=257, below the projected road horizon (y=203). After: y=154, above it. `docs/sprint-probes/c2002-short-sky-streak.gd` reproduces the check. Six targeted suites passed. Verdict: improved.
+- Commit: 67901924.

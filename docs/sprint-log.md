@@ -10062,3 +10062,12 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The 8px landscape margin is the one tight spot left; it is inside the screen and
   the summary scrolls, so no design change is needed. If a future cycle adds a line
   to the results card, re-check this measurement before shipping.
+
+## Full 113-suite sweep - Dec 25 13:52 SGT (after C1967)
+- 113/113 passed, 0 failed (`/tmp/logs-sw15`; chunks of 21/34/35/23). Confirms the
+  C1967 unit change and its three updated locks under the shared runner, which had
+  been killed by sandbox restarts during that cycle.
+- Also verified in passing: the gold best-distance tape still works - a saved 300m
+  record, run to 314m, "BEST DISTANCE!" fires and the chip names "Distance record ·
+  Best 900" (`/downloads/c1969-tape.png`, not committed).
+- Slowest: test_difficulty_matrix 31.6s, test_session_proxies 13.0s.

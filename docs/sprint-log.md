@@ -10548,4 +10548,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Tonight's picker and pause-card changes introduced the pace words and a gold-run count; the guide's MODES AND GOALS section still described only the modes themselves, so a player had no in-game explanation of the new labels.
 - The section now says the picker names each mode's record or its pace before one exists, that the pause card repeats the pace, and that meeting the gold goal adds to that mode's gold runs shown on the results card, the picker and in THIS BROWSER STATS.
 - Verified by the section text and `test_how_to_play`, which now asserts the new sentences; no layout change (the section already scrolls).
-- Commit: pending at write time.
+- Commit: 3cc69736.

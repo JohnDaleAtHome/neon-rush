@@ -1976,7 +1976,9 @@ func hurt(side := 0.0):
     var mochi_short := 6 - int(mission_cores)
     var crossing_count := "%d mochi short of opening the crossing." % mochi_short if mochi_short > 0 else "6 found. Gather all 6 again to cross."
     if mission_cores > 0 and mochi_short > 0: crossing_count = "%d of 6 mochi. Retry starts at 0." % mission_cores
-    retry_advice = crossing_count + ("\nLow blocks: JUMP or Space." if options.buttons else "\nLow blocks: swipe up or Space.")
+    # C1949: the mochi phase rolls arches too (main.gd:1739), so the retry card
+    # names both, matching the opening banner (C1947) and the pause card (C1948).
+    retry_advice = crossing_count + ("\nLow blocks: JUMP. Arches: SLIDE." if options.buttons else "\nLow blocks: swipe up. Arches: swipe down.")
     if last_hit_kind == "low":
      retry_advice = crossing_count + ("\nLow block: JUMP/Space as it nears." if options.buttons else "\nLow block: swipe up/Space as it nears.")
    if last_hit_kind == "ring": retry_advice = "Eclipse ring: jump as it reaches you."

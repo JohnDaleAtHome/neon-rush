@@ -10208,3 +10208,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Opened Settings from a paused Chase run with the controller at native 844x390. Previously right shoulder left the offset at 0. Now it goes 0→377 and shows Run Cues and Scenery, then left shoulder goes 377→0. Focus and pause state remained unchanged. Inspected `docs/sprint-shots/c1991-settings-pad-page-before.png` and `docs/sprint-shots/c1991-settings-pad-page-after.png`; probe `docs/sprint-probes/c1991-settings-pad-page.gd`. Synthetic native inputs, no physical device claim.
 - Six targeted suites passed, including open picker isolation and unchanged east-button behavior. Verdict: improved.
 - Commit: 6eb3b434.
+
+## C1992 - keep controller focus visible when paging Settings (Dec 25 17:51 SGT)
+- When shoulder paging moves a focused Settings control offscreen, focus the first enabled button on the new page. If the current control remains visible, leave it alone. Paging itself never activates anything, and keyboard paging, Help and run cards are unchanged.
+- Native paused Chase at 844x390: both versions paged to 377. Before, the focused Back to Pause button disappeared and the next confirm closed Settings. After, the gold focus outline moved to the visible Show Moons and Sky Stars switch, confirm changed only that switch, and a second press restored it; the run stayed paused. Left shoulder restored the top with visible focus. Inspected `docs/sprint-shots/c1992-settings-page-focus-before.png` and `docs/sprint-shots/c1992-settings-page-focus-after.png`; probe `docs/sprint-probes/c1992-settings-page-focus.gd`. Synthetic native controller input only.
+- Six targeted suites passed, and the updated scroll-keys suite additionally checks visible focus paging to both ends. Verdict: improved.
+- Commit: ec205afa.

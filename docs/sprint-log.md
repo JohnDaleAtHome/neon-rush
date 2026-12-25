@@ -10487,4 +10487,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The endless pause card now reads "CLASSIC (standard) · No shield" (Chill gentle, Rush fast); Chase, Mission, Daily and Story are unchanged because their names already say what they are.
 - Measured with `docs/sprint-probes/c2031-pause-pace.gd`: before, "CLASSIC · No shield"; after, "CLASSIC (standard) · No shield". Inspected `docs/sprint-shots/c2031-pause-pace-{before,after}.png` - the line still fits on one row above the totals.
 - Regression: `test_pause_guard` now builds its expected mode line through the same helper. Fast subset on this tree: `test_pause_guard`, `test_stats_in_play`, `test_chip_settle`, `test_endless_discard` 4/4 pass.
-- Commit: pending at write time.
+- Commit: 416e85ba.

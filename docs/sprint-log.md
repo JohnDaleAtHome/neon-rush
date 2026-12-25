@@ -10542,4 +10542,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The preview now reads "48m  3 treats  12s".
 - Measured with `docs/sprint-probes/c2038-settings-preview-distance.gd` (RUN STATS section, scrolled): before, "Preview: CLASSIC  120 pts | 48 m  3 treats  12s"; after, "48m". Inspected `docs/sprint-shots/c2038-settings-preview-before/after.png` - the preview box and the rows around it are unchanged.
 - Regression: `test_hud_telemetry` now checks the preview writes "48m" and no "48 m". Fast subset on this tree: `test_hud_telemetry` 1/1 pass.
-- Commit: pending at write time.
+- Commit: dd3b0c33.

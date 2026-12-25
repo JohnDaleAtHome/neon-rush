@@ -2604,7 +2604,11 @@ func _process(dt):
   if shoot_star_next <= 0 and shoot_star == null and is_instance_valid(overlay_root):
    shoot_star = ColorRect.new()
    shoot_star.color = Color("fff6d8")
-   shoot_star.size = Vector2(46, 2)
+   shoot_star.size = Vector2(46, 6)
+   shoot_star.pivot_offset = Vector2(0, 3)
+   var tail := ShaderMaterial.new()
+   tail.shader = preload("res://scripts/visuals/ambient_star.gdshader")
+   shoot_star.material = tail
    shoot_star.mouse_filter = Control.MOUSE_FILTER_IGNORE
    var sy = shoot_star_rng.randf_range(30.0, 170.0)
    # Start beyond the actual right edge, not the 390px portrait edge.

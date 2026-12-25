@@ -145,5 +145,18 @@ func run():
    assert(jump.selected == 0 and container.scroll_vertical > 0)
    if repeat == 0: first = container.scroll_vertical
    else: assert(container.scroll_vertical == first, "the same jump must work again after Home")
+ var settings := g.popup_stack.back().get_child(0) as ScrollContainer
+ var settings_list := settings.get_child(0) as VBoxContainer
+ var settings_jump := settings_list.get_child(2) as OptionButton
+ for index in range(1, settings_jump.get_item_count()):
+  key(KEY_HOME)
+  settings_jump.grab_focus()
+  await process_frame
+  settings_jump.get_popup().index_pressed.emit(index)
+  for i in range(3): await process_frame
+  var focused := root.gui_get_focus_owner() as BaseButton
+  assert(focused != null and focused != settings_jump)
+  assert(settings.get_global_rect().encloses(focused.get_global_rect()), "a Settings jump must land on an onscreen control")
+  assert((settings_list.get_child(focused.get_index() - 1) as Label).text == settings_jump.get_item_text(index))
  print("SCROLL KEYS OK")
  quit()

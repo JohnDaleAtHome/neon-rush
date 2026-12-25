@@ -6179,9 +6179,18 @@ func open_settings():
  var settings_scroll := list.get_parent() as ScrollContainer
  settings_jump.item_selected.connect(func(index: int):
   if index <= 0 or index > settings_headings.size(): return
-  settings_scroll.scroll_vertical = int(settings_headings[index - 1].position.y)
+  var heading := settings_headings[index - 1]
+  settings_scroll.scroll_vertical = int(heading.position.y)
   # These are scroll commands, so the same destination must work again.
   settings_jump.select(0)
+  # The dropdown is now above the viewport. Move focus to the first setting
+  # in the chosen group after the dropdown's popup has finished closing.
+  var end := settings_headings[index].get_index() if index < settings_headings.size() else list.get_child_count()
+  for i in range(heading.get_index() + 1, end):
+   var setting := list.get_child(i) as BaseButton
+   if setting and setting.visible and not setting.disabled and setting.focus_mode != Control.FOCUS_NONE:
+    setting.grab_focus.call_deferred()
+    break
  )
  list.add_child(settings_jump)
  list.move_child(settings_jump, 2)

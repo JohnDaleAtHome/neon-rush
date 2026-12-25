@@ -10535,4 +10535,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The records block now says "Gold runs: 4", matching the two surfaces a player meets first.
 - Measured with `docs/sprint-probes/c2037-records-gold-runs.gd` (Classic record with four gold runs): before, the block ends "Gold goals met: 4"; after, "Gold runs: 4". Text-only evidence; the popup layout is unchanged.
 - Regression: `test_stats_labels` now expects "Gold runs: 1,010" and "Gold runs: 1". Fast subset on this tree: `test_stats_labels`, `test_stats_in_play`, `test_chip_settle` 3/3 pass.
-- Commit: pending at write time.
+- Commit: 0b6298b7.

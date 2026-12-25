@@ -186,9 +186,27 @@ func run():
  settings_jump.grab_focus()
  await process_frame
  pad_button(JOY_BUTTON_RIGHT_SHOULDER)
- assert(settings.scroll_vertical > 0 and settings_jump.has_focus(), "Settings pages without moving focus or selecting a row")
+ await process_frame
+ var paged_focus := root.gui_get_focus_owner() as BaseButton
+ assert(settings.scroll_vertical > 0 and paged_focus != settings_jump, "paging replaces hidden Settings focus")
+ assert(settings.get_global_rect().encloses(paged_focus.get_global_rect()), "the controller highlight stays on the current Settings page")
+ assert(paged_focus is CheckButton, "the new focus is a visible setting, not the hidden Close button")
+ var old_state := paged_focus.button_pressed
+ pad_button(JOY_BUTTON_A)
+ assert(g.popup_stack.size() == 1 and paged_focus.button_pressed != old_state, "Confirm operates the visible setting")
+ pad_button(JOY_BUTTON_A)
+ assert(paged_focus.button_pressed == old_state)
  pad_button(JOY_BUTTON_LEFT_SHOULDER)
- assert(settings.scroll_vertical == 0 and settings_jump.has_focus())
+ await process_frame
+ assert(settings.scroll_vertical == 0 and settings.get_global_rect().encloses(root.gui_get_focus_owner().get_global_rect()))
+ for direction in [JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_LEFT_SHOULDER]:
+  for step in range(20):
+   var old_offset := settings.scroll_vertical
+   pad_button(direction)
+   await process_frame
+   assert(settings.get_global_rect().encloses(root.gui_get_focus_owner().get_global_rect()), "every Settings page has an onscreen focus target")
+   if settings.scroll_vertical == old_offset: break
+ assert(settings.scroll_vertical == 0)
  settings_jump.show_popup()
  await process_frame
  assert(settings_jump.get_popup().visible)

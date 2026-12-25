@@ -5674,9 +5674,35 @@ func handle_card_joypad(event: InputEventJoypadButton) -> bool:
   JOY_BUTTON_LEFT_SHOULDER: key = KEY_PAGEUP
   JOY_BUTTON_RIGHT_SHOULDER: key = KEY_PAGEDOWN
   _: return false
- if paging_popup: return popup_page_key(key)
+ if paging_popup:
+  var paged := popup_page_key(key)
+  var top: PanelContainer = popup_stack.back()
+  if paged and top.has_meta("controller_visible_page_focus"):
+   focus_visible_setting(top.get_child(0) as ScrollContainer)
+  return paged
  if not panel.visible or mode_select.get_popup().visible: return false
  return summary_page_key(key)
+
+func focus_visible_setting(scroll: ScrollContainer) -> void:
+ # A shoulder page can take the focused button offscreen. Keep focus on
+ # that button if still visible, or give Confirm a visible target instead.
+ var list := scroll.get_child(0) as VBoxContainer
+ var current := get_viewport().gui_get_focus_owner()
+ var top := float(scroll.scroll_vertical)
+ var bottom := top + scroll.size.y
+ if current != null and current.get_parent() == list and current.position.y >= top and current.position.y + current.size.y <= bottom:
+  return
+ for child in list.get_children():
+  var button := child as BaseButton
+  if not button or not button.visible or button.disabled or button.focus_mode == Control.FOCUS_NONE: continue
+  if button.position.y >= top and button.position.y + button.size.y <= bottom:
+   # The new scroll offset has not laid out the list yet. Do not let the
+   # focus notification re-scroll to the button's previous screen position.
+   var followed: bool = scroll.follow_focus
+   scroll.follow_focus = false
+   button.grab_focus()
+   scroll.follow_focus = followed
+   return
 
 func _input(event):
  if event is InputEventJoypadButton and handle_card_joypad(event):
@@ -6241,6 +6267,7 @@ func open_settings():
  settings_jump.visible = false
  var settings_scroll := list.get_parent() as ScrollContainer
  settings_scroll.get_parent().set_meta("controller_page_picker", settings_jump)
+ settings_scroll.get_parent().set_meta("controller_visible_page_focus", true)
  settings_jump.item_selected.connect(func(index: int):
   if index <= 0 or index > settings_headings.size(): return
   var heading := settings_headings[index - 1]

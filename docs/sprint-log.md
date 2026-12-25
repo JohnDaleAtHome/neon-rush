@@ -9917,3 +9917,7 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
   would mean committing a change whose value does not justify the churn.
 - What a better version needs: a separate line ("Return to Silver Dunes.") appended
   after the advice, which keeps every contiguous assertion intact.
+- Tried that too and reverted it as well: the retry card's own button stack already
+  carries the chapter in the mode picker ("STORY - Lv 2/6 Silver Dunes"), directly
+  under RETRY CHECKPOINT, so the extra line only repeated what was on screen. The
+  finding is closed: the retry card does name the chapter, just in the picker.

@@ -10129,3 +10129,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected the same 844x390 Chase card after the same touch drag. Before: `docs/sprint-shots/c1977-touch-after.png`; after: `docs/sprint-shots/c1978-gutter-after.png`. The entire breathing-room line is readable (now wraps); all six actions still fit and the same drag reaches the last line, now at scroll offset 88 instead of 66. Input is synthetic native-engine touch, not a browser export or a physical device.
 - Passed seven targeted suites; the card-fit regression now checks the gap before and after resize, continued access to all buttons, and the unscrolled portrait path. No gameplay changed. Verdict: improved.
 - Commit: bd3fbb5b.
+
+## C1979 - controller can confirm focused card controls (Dec 25 15:41 SGT)
+- The default input map let D-pad Up and Down move focus, but `ui_accept` had only keyboard bindings, so the controller's south button did not activate the focused control. Added the south button to that action without replacing any keys or adding runner movement bindings.
+- Injected real Godot joypad button events (not `InputEventAction`) in a rendered 844x390 Chase result. Before: Up reached MORE BELOW, but confirm did nothing on the cue or Retry. After: Up reached the cue, confirm scrolled 0→88 and handed off focus, Down returned to Retry, and confirm began a run. Inspected `docs/sprint-shots/c1979-confirm-before.png` and `docs/sprint-shots/c1979-confirm-after.png` after the first confirm; source `docs/sprint-probes/c1979-pad-confirm.gd`.
+- 6/6 targeted suites pass; the card-fit suite now tests the same four joypad events. Synthetic joystick input in the native engine is not a test with a physical controller or of browser controller support. Verdict: improved.
+- Commit: 168fa309.

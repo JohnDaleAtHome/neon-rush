@@ -131,7 +131,7 @@ func run():
  assert(g.current_action == "Run" and g.react_t == 0.0)
  # A caught Chase run keeps its outcome title and recognizes a beaten
  # distance record, but a tie must not claim a new record.
- for meters in [900, 640, 500]:
+ for meters in [900, 640, 640.8, 500]:
   g.mode = "chase"
   g.stats["chase"] = {"best":4200,"distance":640,"treats":30,"seconds":70,"runs":4}
   g.start_level()
@@ -141,5 +141,16 @@ func run():
   g.finish_run("The Shadow caught up.", "CAUGHT")
   assert(g.message.text.begins_with("CAUGHT"))
   assert(("New distance record: 900m" in g.message.text) == (meters == 900))
+  assert(("Matched best distance: 640m" in g.message.text) == (int(meters) == 640))
+ for tie_mode in ["easy", "normal", "hard"]:
+  g.mode = tie_mode
+  g.stats[tie_mode] = {"best":400,"distance":160,"treats":3,"seconds":40,"runs":1}
+  g.start_level()
+  g.set_process(false)
+  g.distance = 160.9
+  g.score = 380
+  g.finish_run("A hit ended the run.")
+  assert(g.message.text.begins_with(g.display_mode(tie_mode) + " RUN COMPLETE"))
+  assert("Matched best distance: 160m" in g.message.text and int(g.stats[tie_mode].distance) == 160)
  print("PASS chip settles the best line after a run")
  quit()

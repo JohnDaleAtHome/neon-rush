@@ -10116,3 +10116,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected the 844x390 footer capture pair, `docs/sprint-shots/c1976-settings-top-before.png` and `docs/sprint-shots/c1976-settings-top-after.png`. Back to Top and Back to Pause Menu are both fully visible. An Enter press/release on the new button took the scroll offset from 2166 to 0 with the run still paused.
 - Passed test_settings_footer (checks menu, pause and result contexts), test_popup_focus, test_scroll_keys, test_how_to_play and test_control_options. Verdict: improved. An unrelated Daily probe found stale text on the hidden results HUD, so that was not changed or counted.
 - Commit: e9c09d16.
+
+## C1977 - finger motion scrolls the short-screen summary (Dec 25 15:21 SGT)
+- Before, real Godot screen-touch and drag events synthesized under Xvfb reached the summary, but the engine's native emulated drag left the offset at 0. After, the summary follows the owning finger directly, starting after the existing 12-unit deadzone, and avoids applying mouse emulation a second time. The scrollbar, card actions, and live play inputs keep their existing paths.
+- In the same 844x390 Chase result scenario, a touch drag moved the window from 0 to 66 logical px (the bottom), revealing shadow and score details while all six actions stayed visible. Before/after inspected: `docs/sprint-shots/c1977-touch-before.png`, `docs/sprint-shots/c1977-touch-after.png`; probe `docs/sprint-probes/c1977-touch-scroll.gd`. Engine touch events only; no hardware touch, browser-export touch, or gamepad validation claimed.
+- 6/6 targeted suites passed. The card-fit test now checks the deadzone, exact single-finger movement, ignored secondary finger, cancel, and no restart. Verdict: improved.
+- Follow-up observed in the after capture: the thumb still overlaps the tail of the long Closest Shadow / breathing room line. The actions fit, but the summary text needs the same scrollbar separation used for popups.
+- Commit: 2b85506e.

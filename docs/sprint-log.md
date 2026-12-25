@@ -10153,3 +10153,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected the same 844x390 extended Chase result after Page Down: `docs/sprint-shots/c1982-page-before.png` cuts through the advice and near-miss lines; `docs/sprint-shots/c1982-page-after.png` shows whole lines. Probe `docs/sprint-probes/c1982-page-edge.gd`: with 22px lines, Page Down from 14 moved to 124 before and 110 after; Page Up from 124 moved to 14 before and 22 after. Retry stayed focused and all six actions stayed on screen.
 - Six targeted suites passed, including both paging directions from a non-aligned offset. Verdict: improved.
 - Commit: 612a63c3.
+
+## C1983 - the mouse wheel works in gaps between card actions (Dec 25 16:20 SGT)
+- The short card's wheel worked over Retry and the mode picker, but stopped in the gap between them. The action column now passes wheel input to an overflowing summary, exactly once per notch, with popup and non-scrolling states excluded.
+- Same rendered 844x390 Chase result and pointer position between Retry and the picker: one down notch moved the summary from 0 to 0 before, and 0 to 22 after. It exposed the Closest Shadow line; the picker stayed closed, the mode stayed unchanged, and all six actions stayed visible. Inspected `docs/sprint-shots/c1983-card-gap-wheel-before.png` and `docs/sprint-shots/c1983-card-gap-wheel-after.png`; probe `docs/sprint-probes/c1983-card-gap-wheel.gd`.
+- Six targeted suites passed; card-fit checks a single step both over a control and in a gap. Verdict: improved.
+- Commit: a498ec1d.

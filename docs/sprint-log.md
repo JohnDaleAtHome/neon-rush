@@ -9673,3 +9673,14 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   is marked over, not inside finish_run. Note also that update_hud writes
   message.text in the mission/boss paths (main.gd:4461-4536), so a refresh placed
   at the end of finish_run would need a guard.
+
+## Full 112-suite sweep - Dec 25 08:14 SGT (after C1936)
+- 112/112 pass. One real failure surfaced and was fixed: `test_run_totals.gd:27`
+  locks the same totals line C1936 shortened ("Run time since the game update: 3s"
+  -> "Run time: 3s") in its legacy-scope case. C1936 had updated only
+  `test_stats_labels`. Both locks are current and both tests pass
+  (`/tmp/logs-fix1`); the sweep logs are `/tmp/logs-sw1..8`.
+- Sweep cost note: running chunks in parallel (4-5 Godot instances) roughly
+  triples each test's wall time - test_difficulty_matrix went 59s -> 116s and
+  test_stats_in_play 44s - so parallel chunks kept hitting the 118s command cap.
+  Sequential chunks of 12-14 files remain the cheapest way to run the sweep.

@@ -4615,6 +4615,9 @@ func update_hud():
   status_label.text = "TREATS REPEL SHADOW · SHIELD WON'T"
  if status_label.text.is_empty() and running and not paused and shadow_gap < 6.0 and (mode == "chase" or (mode == "story" and level == 4 and not unlock)):
   status_label.text = "GRAB TREATS TO REPEL SHADOW"
+ layout_live_readouts(guardian_meter, chase_shadow_meter)
+
+func layout_live_readouts(guardian_meter: bool, chase_shadow_meter: bool) -> void:
  # A visible story strip pushes the message and progress labels down so nothing overlaps,
  # in compact layouts (where their base positions collide with the strip) and whenever the
  # strip wraps to two lines.
@@ -4657,7 +4660,7 @@ func update_hud():
   chain_bar.position = status_label.position + Vector2((status_label.size.x - 180.0) * 0.5, strip_h + 4.0)
  elif guardian_meter:
   # Keep the HP bar under its numeric readout and off the center fight prompts.
-  chain_bar.position = hud.position + Vector2(hud_chip.content_margin_left, hud.get_minimum_size().y - 8.0)
+  chain_bar.position = hud.position + Vector2(hud.get_theme_stylebox("normal").content_margin_left, hud.get_minimum_size().y - 8.0)
  else:
   chain_bar.position = Vector2(101, 140)
  # Story text gets a quiet backing so it stays readable over busy scenery.
@@ -7546,6 +7549,11 @@ func adapt_layout():
  controls.anchor_right = 0
  controls.offset_left = center-width/2
  controls.offset_right = center+width/2
+ if running and not paused:
+  # Resizes and preference changes can relayout between gameplay updates.
+  # Refit the existing readouts now, without rewriting their content.
+  layout_live_readouts(guardian_combat() and not finale,
+   mode == "chase" and run_goal and magnet_time <= 0.0 and chain <= 0)
 
 func layout_moons(size: Vector2):
  if moons.size() != 3: return

@@ -21,5 +21,21 @@ func run():
     "%s progress line is tight under the banner at %s" % [mode,dim])
    g.running=false
    for i in range(3): await process_frame
- print("PASS opening banner and progress line never overlap, three viewports, mission/daily/endless")
+ # Display preferences and resizes also run layout before the next gameplay
+ # frame. The portrait Gold line must never snap back over a three-line hint.
+ g.set_process(false)
+ g.options.motion_system=false;g.options.motion=true
+ g.mode="normal";g.gold_unlocked=false
+ root.size=Vector2i(390,844)
+ for i in range(4): await process_frame
+ g.start_level()
+ g.apply_options()
+ for dim in [Vector2i(390,844),Vector2i(1082,500),Vector2i(390,844)]:
+  root.size=dim
+  for i in range(3): await process_frame
+  assert(g.progress_label.text.begins_with("EARN GOLD:"))
+  var lower: float=g.message.position.y+g.banner_text_height()
+  assert(g.progress_label.position.y-lower>=9.0, "the Gold line has clearance before the next gameplay update")
+  assert(g.story_back.get_global_rect().end.y>=g.progress_label.position.y+30.0, "the backing follows the latest readout placement")
+ print("PASS opening banner and progress line never overlap, including a live resize without a gameplay update")
  quit()

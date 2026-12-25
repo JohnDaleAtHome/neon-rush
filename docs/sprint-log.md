@@ -10631,3 +10631,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Uncounted C2045 follow-up, d20111cd: applying a save with no known totals date now clears a previously loaded date. Adding another run to that save no longer invents a start date. The new restore regression failed on the baseline and passed with the fix; a fresh totals date still round-trips. This does not backfill or revise previously stored dates.
 - Targeted suites: 3/3 (`test_run_totals`, `test_how_to_play`, `test_stats_csv`). Full native suite: 113/113, including `test_game_feel`, on exact code commit c7e6210a, verified before push (`/tmp/logs-sw53`). No deployment or release.
 - Commit: c7e6210a.
+
+## C2049 - a caught Chase run still recognizes a distance record (Dec 26, SGT)
+- A Chase result kept the CAUGHT title but did not say when the run covered a new record distance. It now names the new distance below the best score, with the CAUGHT title unchanged. Ties and shorter runs do not get the new label.
+- `docs/sprint-probes/c2049-chase-record.gd`: at 900m with a previous best of 640m, the old card showed only the run metrics and best score. The new card adds "New distance record: 900m". Inspected both 390x844 captures in `docs/sprint-shots/`; the line fits above RETRY CHASE.
+- Targeted 2/2 including tie and short-run checks. Full native regression 113/113 on exact code commit 9ac239f9, verified before push (`/tmp/logs-sw54`). No deployment or release.
+- Commit: 9ac239f9.

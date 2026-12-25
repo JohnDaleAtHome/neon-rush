@@ -6431,6 +6431,15 @@ func open_settings():
   gold_note.text = "Moon Rabbit: gold eyes only.\nSphere or Diamond: all gold."
   gold_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
   list.add_child(gold_note)
+ var back_to_top := Button.new()
+ back_to_top.name = "SettingsBackToTop"
+ back_to_top.text = "BACK TO TOP"
+ back_to_top.custom_minimum_size.y = 44
+ back_to_top.pressed.connect(func():
+  settings_scroll.scroll_vertical = 0
+  settings_jump.grab_focus()
+ )
+ list.add_child(back_to_top)
  var footer = Button.new()
  footer.text = return_label
  footer.custom_minimum_size.y = 44

@@ -41,8 +41,18 @@ func run():
    sound.pressed.emit()
    assert(not g.options.sound and sound.text == "TURN SOUND ON" and sound.icon == g.sound_button.icon)
    assert(g.audio_players.is_empty())
-   var gold: CheckButton = list.get_child(-4)
-   var hint: Label = list.get_child(-3)
+   var back_to_top: Button = list.get_child(-3)
+   var gold: CheckButton = list.get_child(-5)
+   var hint: Label = list.get_child(-4)
+   assert(back_to_top.text == "BACK TO TOP")
+   var scroll := list.get_parent() as ScrollContainer
+   scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
+   await process_frame
+   assert(scroll.scroll_vertical > 0)
+   back_to_top.grab_focus()
+   back_to_top.pressed.emit()
+   await process_frame
+   assert(scroll.scroll_vertical == 0 and list.get_child(2).has_focus())
    assert(gold.disabled and gold.text == "Gold accents (locked)")
    assert("250m and collect 10 treats" in hint.text and "while you're still running" in hint.text and "turn it off here after unlocking it" in hint.text)
    var exit := footer if use_footer else top

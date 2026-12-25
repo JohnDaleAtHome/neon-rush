@@ -537,7 +537,8 @@ func run():
   g.toggle_pause()
   assert(g.message.text.ends_with(gold_case[3]))
   if g.mode != "chase":
-   assert(g.message.text.split("\n")[1] == "%s · %s" % [g.display_mode(g.mode), "Shield ready" if g.shield else "No shield"])
+   # C2031: the mode line names the endless mode's pace, like the picker.
+   assert(g.message.text.split("\n")[1] == "%s · %s" % [g.display_mode_with_pace(g.mode), "Shield ready" if g.shield else "No shield"])
    assert(g.message.text.split("\n")[3].begins_with("Time %s · " % ("1m 04s" if g.mode == "hard" else "16s")))
   g._process(2.0)
   assert(g.elapsed == elapsed_at_pause)

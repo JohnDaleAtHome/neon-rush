@@ -1050,6 +1050,14 @@ func pause_last_run_line() -> String:
  if gap < 0: return "\n%s %s under your last run." % [format_result_number(-gap), "pt" if -gap == 1 else "pts"]
  return "\nMatched your last run."
 
+func display_mode_with_pace(mode_key: String) -> String:
+ # C2031: the picker now names each endless mode's pace, so the pause card -
+ # the screen a player opens to remember which run they are in - says the same
+ # thing instead of leaving the three modes indistinguishable.
+ var pace := {"easy": "gentle", "normal": "standard", "hard": "fast"}
+ if mode_key in pace: return "%s (%s)" % [display_mode(mode_key), pace[mode_key]]
+ return display_mode(mode_key)
+
 func pause_shield_status() -> String:
  # Daily and the standard endless modes end on the first unshielded collision.
  return "Shield ready" if shield else "No shield"
@@ -1270,7 +1278,7 @@ func toggle_pause():
    var power_ups := pause_shield_status()
    if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()
    elif chain > 0 and chain_time > 0.0: power_ups += " · " + pause_chain_status()
-   message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\nTime %s · %s" % [display_mode(mode), power_ups, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
+   message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\nTime %s · %s" % [display_mode_with_pace(mode), power_ups, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
    if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: message.text += "\nNext treat: +25 bonus pts."
    message.text += pause_near_miss_line()
    message.text += pause_best_streak_line()

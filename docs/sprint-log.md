@@ -10481,3 +10481,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 
 ## Full regression on 5914895f (Dec 26 02:58 SGT)
 - 113/113: 112 suites through the runner in `/tmp/logs-sw39` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2029 and C2030. Automated native coverage only, no Web or physical-device acceptance.
+
+## C2031 - the pause card names the mode's pace (Dec 26 03:06 SGT)
+- C2030 gave the picker the pace words; the pause card - the screen a player opens to remember which run they are in - still said only "CLASSIC", and the three endless modes look identical in play apart from speed.
+- The endless pause card now reads "CLASSIC (standard) · No shield" (Chill gentle, Rush fast); Chase, Mission, Daily and Story are unchanged because their names already say what they are.
+- Measured with `docs/sprint-probes/c2031-pause-pace.gd`: before, "CLASSIC · No shield"; after, "CLASSIC (standard) · No shield". Inspected `docs/sprint-shots/c2031-pause-pace-{before,after}.png` - the line still fits on one row above the totals.
+- Regression: `test_pause_guard` now builds its expected mode line through the same helper. Fast subset on this tree: `test_pause_guard`, `test_stats_in_play`, `test_chip_settle`, `test_endless_discard` 4/4 pass.
+- Commit: pending at write time.

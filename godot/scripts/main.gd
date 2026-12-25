@@ -1570,6 +1570,8 @@ func start_level(play_start_cue: bool = true):
  # The new camera starts centered even after a rapid retry from a hit.
  shake = 0.0
  camera.position = FEEL_CAMERA_BASE
+ # Lay out the new world's sky and scenery from its normal starting view.
+ _update_camera_framing()
  # Restart upright, without blending in a flinch, jump or wriggle from the old run.
  react_t = 0.0
  takeoff_t = 0.0

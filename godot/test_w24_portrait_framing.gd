@@ -33,5 +33,24 @@ func run():
  var vp = g.get_viewport().get_visible_rect().size
  assert(is_equal_approx(g.camera.fov, g.portrait_fov(vp.x / maxf(vp.y, 1.0))), "camera fov follows viewport aspect")
 
+ # The old run's speed zoom must not leak through a fast Retry.
+ g.set_process(false)
+ g.options.sound = false
+ g.options.motion_system = false
+ g.options.motion = false
+ g.options.light = false
+ g.mode = "normal"
+ g.start_level()
+ g.speed = 32.0
+ for i in range(60): g.update_feel(1.0 / 60.0)
+ assert(g.camera.fov > g.base_fov + 3.0)
+ g.hit_stop_active = true
+ g.last_hit_kind = "tall"
+ g.hurt()
+ assert(g.action.text == "RETRY CLASSIC")
+ g.on_action()
+ assert(g.running and is_equal_approx(g.camera.fov, g.base_fov))
+ for i in range(9): g._process(1.0 / 60.0)
+ assert(g.camera.fov < g.base_fov + 0.25, "fresh run uses only its own speed zoom")
  print("W24-PORTRAIT-FRAMING-OK")
  quit(0)

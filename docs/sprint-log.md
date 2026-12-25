@@ -10668,3 +10668,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Verified `spawn_wave()` at the four original commits. C1947 (ab775ebe), C1948 (10debf36), C1949 (913e2676), and C1951 (79579abd) were based on a false premise and do not count as improvements. Dec 25 had 110 raw commits; 106 count after correction, above the target of 100. Today's corrections do not count again.
 - Full native regression 113/113 on exact code commit 8fdf9de3 (`/tmp/logs-sw59`), verified and recorded before push. No deployment or release.
 - Commit: 8fdf9de3.
+
+## C2053 - credit a tied distance record on the results card (Dec 26, SGT)
+- A tied best distance previously appeared as a bare run distance. Chill, Classic, Rush and Chase now say `Matched best distance: 640m` when the displayed whole meters equal a positive saved best. Below-best, new-record and first-record behavior is unchanged, and CAUGHT remains the Chase outcome title. No record or balance rules changed.
+- `docs/sprint-probes/c2053-distance-tie.gd` finishes a 640.8m Chase with a 640m recorded best. Both inspected 390x844 captures (`docs/sprint-shots/c2053-distance-tie-*.png`) show 640m, but only the after card recognizes the tie; the retry button remains clear. The regression covers ties across all four modes, and lower and higher Chase distances are not labeled ties.
+- Targeted 3/3. Full native regression 113/113 on exact code commit ea14f716 (`/tmp/logs-sw60`), verified and logged before push. No deployment or release.
+- Commit: ea14f716.

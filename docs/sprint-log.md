@@ -9684,3 +9684,24 @@ Full native regression: 106/106 at 16:55 SGT on Dec 15 (post-cycle 610).
   triples each test's wall time - test_difficulty_matrix went 59s -> 116s and
   test_stats_in_play 44s - so parallel chunks kept hitting the 118s command cap.
   Sequential chunks of 12-14 files remain the cheapest way to run the sweep.
+
+## C1938 - inspection pass, no defect found (Dec 25 08:20 SGT)
+No change shipped: this cycle went looking for a real defect on three surfaces and
+found none, so nothing was committed as an improvement.
+- Pause card, classic, 667x375 (`docs/sprint-shots/c1938-pause-667.png`): banner is
+  six lines (state, mode/shield, run totals, gold goal + clock, gold tape, best),
+  buttons RESUME RUN / RESTART RUN / TURN SOUND ON / SETTINGS / THIS BROWSER STATS /
+  DISCARD RUN & GO TO MENU end at y=352 of 375 - 23px of margin, nothing clipped,
+  and both destructive buttons are double-confirmed (main.gd:1297-1298).
+- Classic results card, 667x375 (`docs/sprint-shots/c1938-results-667.png`): seven
+  banner lines fit inside the backing; score breakdown adds up
+  (208 distance + 300 treats + 50 chain = 558).
+- Menu at 844x390 and 667x375: title, three-line description, six buttons, all
+  inside the viewport at both sizes.
+- Also checked and correct: the daily clear copy already names the streak
+  ("13 days in a row!", "Back to day 1!", "Day 1 kept."), the sound toggle swaps
+  its label and chime, and the run-totals/records/history blocks are the versions
+  shipped in C1931-C1936.
+- Note: a probe that sets `g.mode = "classic"` is invalid (internal names are
+  easy/normal/hard) and made the gold-goal bar look parked at a fallback position;
+  that was a probe bug, not a game bug. Playbook queue updated.

@@ -52,6 +52,9 @@ func run():
  assert(g.running and not g.paused and g.discard_pending == "" and g.elapsed == 1)
  assert(g.pause_button.text == "PAUSE" and g.pause_button.size.x == 92.0)
  assert(not g.story_back.visible)
+ # C2019: resuming restores the opening banner, so the objective line must
+ # sit under it rather than through its last hint line.
+ assert(g.progress_label.position.y >= g.message.position.y + g.banner_text_height() + 9.0, "objective line clears the resumed banner")
  assert(g.progress_label.visible and g.status_label.visible)
  g.toggle_pause()
  assert(g.pause_button.text == "RESUME")

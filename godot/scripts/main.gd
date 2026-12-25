@@ -5751,6 +5751,7 @@ func restore_selected_mode():
  mode_select.select(mode_names.find(mode))
 
 func setup_audio():
+ apply_cue_volume()
  music_player = AudioStreamPlayer.new()
  music_player.stream = load_music_loop("res://assets/music.wav")
  music_player.volume_db = -16
@@ -5787,11 +5788,27 @@ func volume_offset() -> float:
  # C2040: sound was only on or off, so music and cues always played at one level.
  return 0.0 if options.get("volume","full") == "full" else -9.0
 
+func cue_bus_index() -> int:
+ # C2042: every cue (one-shot and looping) runs on one bus, so the low-volume
+ # setting reaches the sustained speed and ramp cues too - they set their own
+ # volume_db values each frame, which a per-player offset could not cover.
+ var idx := AudioServer.get_bus_index("Cues")
+ if idx == -1:
+  AudioServer.add_bus()
+  idx = AudioServer.bus_count - 1
+  AudioServer.set_bus_name(idx, "Cues")
+  AudioServer.set_bus_send(idx, "Master")
+ return idx
+
+func apply_cue_volume():
+ AudioServer.set_bus_volume_db(cue_bus_index(), volume_offset())
+
 func sound(kind: String, pitch: float = 1.0, volume_db: float = -8.0):
  if not options.sound: return
  var p = AudioStreamPlayer.new()
  p.stream = load("res://assets/" + kind + ".wav")
- p.volume_db = volume_db + volume_offset()
+ p.bus = "Cues"
+ p.volume_db = volume_db
  p.pitch_scale = pitch
  add_child(p)
  audio_players.append(p)
@@ -6522,6 +6539,7 @@ func open_settings():
   options.volume = "low" if on else "full"
   save_options()
   # The running track changes level now, not at the next track swap.
+  apply_cue_volume()
   if is_instance_valid(music_player): music_player.volume_db = -16.0 + volume_offset() - 24.0 * music_fade_t
   # A soft confirmation so the new level is audible right away.
   if options.sound: sound("coin", 1.47, -18.0)

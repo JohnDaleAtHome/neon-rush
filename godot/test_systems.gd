@@ -80,10 +80,10 @@ func run():
  g.options.banners = true
  g.options.buttons = false
  g.start_level()
- assert(g.message.text.split("\n") == PackedStringArray(["Gather 6 mochi to open the Frost Crossing.", "A mint shield blocks 1 hit.", "Low blocks: swipe up. Arches: swipe down."]) and g.banner_time == 7.0, "Mission opens with the goal and a usable gesture or keyboard cue")
+ assert(g.message.text.split("\n") == PackedStringArray(["Gather 6 mochi to open the Frost Crossing.", "A mint shield blocks 1 hit.", "Low blocks: swipe up or Space."]) and g.banner_time == 7.0, "Mission opens with the goal and a usable gesture or keyboard cue")
  g.options.buttons = true
  g.start_level()
- assert(g.message.text.split("\n") == PackedStringArray(["Gather 6 mochi to open the Frost Crossing.", "A mint shield blocks 1 hit.", "Low blocks: JUMP. Arches: SLIDE."]) and g.banner_time == 7.0, "Mission teaches the active on-screen button without changing banner duration")
+ assert(g.message.text.split("\n") == PackedStringArray(["Gather 6 mochi to open the Frost Crossing.", "A mint shield blocks 1 hit.", "Low blocks: JUMP or Space."]) and g.banner_time == 7.0, "Mission teaches the active on-screen button without changing banner duration")
  for mochi in range(1, 5):
   var gathered = g.box(Vector3.ONE, Vector3(0, 1, 0), Color.WHITE)
   gathered.set_meta("kind", "orb")

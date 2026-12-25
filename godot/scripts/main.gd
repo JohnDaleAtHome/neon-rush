@@ -1205,7 +1205,7 @@ func toggle_pause():
     var mochi_goal := "Mochi 5 / 6 · last one opens Frost Crossing." if mission_cores == 5 else "Mochi %d / 6 · %d left to open the crossing." % [mission_cores, 6 - mission_cores]
     # C1948: the mochi phase spawns arches as well as low blocks (main.gd:1739),
     # so the pause card names both controls, matching the opening banner (C1947).
-    message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s · Time %s\n%s" % [mochi_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP. Arches: SLIDE." if options.buttons else "Low blocks: swipe up. Arches: swipe down."]
+    message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s · Time %s\n%s" % [mochi_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
     message.text += pause_best_lead()
   elif mode == "daily":
    var last_clear := str(stats.get("daily_last_date", ""))
@@ -2081,9 +2081,8 @@ func hurt(side := 0.0):
     var mochi_short := 6 - int(mission_cores)
     var crossing_count := "%d mochi short of opening the crossing." % mochi_short if mochi_short > 0 else "6 found. Gather all 6 again to cross."
     if mission_cores > 0 and mochi_short > 0: crossing_count = "%d of 6 mochi. Retry starts at 0." % mission_cores
-    # C1949: the mochi phase rolls arches too (main.gd:1739), so the retry card
-    # names both, matching the opening banner (C1947) and the pause card (C1948).
-    retry_advice = crossing_count + ("\nLow blocks: JUMP. Arches: SLIDE." if options.buttons else "\nLow blocks: swipe up. Arches: swipe down.")
+    # Only low blocks spawn before Frost Crossing.
+    retry_advice = crossing_count + ("\nLow blocks: JUMP or Space." if options.buttons else "\nLow blocks: swipe up or Space.")
     if last_hit_kind == "low":
      retry_advice = crossing_count + ("\nLow block: JUMP/Space as it nears." if options.buttons else "\nLow block: swipe up/Space as it nears.")
    if last_hit_kind == "ring": retry_advice = "Eclipse ring: jump as it reaches you."

@@ -10071,3 +10071,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
   record, run to 314m, "BEST DISTANCE!" fires and the chip names "Distance record ·
   Best 900" (`/downloads/c1969-tape.png`, not committed).
 - Slowest: test_difficulty_matrix 31.6s, test_session_proxies 13.0s.
+
+## C1970 - change sound without leaving Settings (Dec 25 13:59 SGT)
+- Before: the sound action was on the menu underneath Settings. Closing the popup to use it interrupted the task, and Settings did not explain that sound always starts off on a new launch.
+- After: the Sound section is a jump target. Both menus use the existing sound action and icon; the new note explains the per-launch default. No audio defaults, gameplay balance, or motion settings changed.
+- Inspected the 844x390 before/after captures: `docs/sprint-shots/c1970-audio-before.png` and `docs/sprint-shots/c1970-audio-after.png`. The action and the note fit above Run Cues. An isolated probe confirmed toggle on/off, matching labels/icons, and music starting only on Resume when enabled while paused. Audio was checked via player state with Godot's Dummy driver, not by listening.
+- Passed test_settings_footer (now covers sound in menu, pause and result), test_popup_focus, test_control_options, test_how_to_play and test_pause_guard. Verdict: improved. Commit: ce4fb182.

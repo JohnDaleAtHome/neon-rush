@@ -10529,3 +10529,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 
 ## Full regression on 9fed243b (Dec 26 04:07 SGT)
 - 113/113: 112 suites through the runner in `/tmp/logs-sw43` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2034, C2035 and C2036. Automated native coverage only, no Web or physical-device acceptance.
+
+## C2037 - one name for gold runs across the stats screens (Dec 26 04:09 SGT)
+- The same count read three ways: the results card says "Gold runs: 4", the picker says "· 4 gold runs", and the records block said "Gold goals met: 4". One count, two names.
+- The records block now says "Gold runs: 4", matching the two surfaces a player meets first.
+- Measured with `docs/sprint-probes/c2037-records-gold-runs.gd` (Classic record with four gold runs): before, the block ends "Gold goals met: 4"; after, "Gold runs: 4". Text-only evidence; the popup layout is unchanged.
+- Regression: `test_stats_labels` now expects "Gold runs: 1,010" and "Gold runs: 1". Fast subset on this tree: `test_stats_labels`, `test_stats_in_play`, `test_chip_settle` 3/3 pass.
+- Commit: pending at write time.

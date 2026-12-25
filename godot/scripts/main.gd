@@ -6758,7 +6758,9 @@ func mode_records_text(key: String, record: Dictionary) -> String:
  if key == "story" and int(record.get("reunions",0)) > 0:
   text += "\nJourneys completed: %s" % format_result_number(int(record.get("reunions",0)))
  if key in ["easy","normal","hard","chase"] and int(record.get("golds",0)) > 0:
-  text += "\nGold goals met: %s" % format_result_number(int(record.get("golds",0)))
+  # C2037: the results card and the picker call these "gold runs"; the records
+  # block called them "gold goals met" - one count, one name.
+  text += "\nGold runs: %s" % format_result_number(int(record.get("golds",0)))
  if key == "mission" and int(record.get("completions",0)) > 0:
   text += "\nMissions completed: %s" % format_result_number(int(record.get("completions",0)))
  if key == "daily":

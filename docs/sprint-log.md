@@ -10461,3 +10461,6 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The last-run line is suppressed exactly when the previous run holds the saved best, so the distinct case (previous run lower than the best) still shows both, which `test_pause_guard` and `test_chip_settle` cover.
 - Regression: `test_pause_guard` now asserts the single line when last run == best; verified it fails on the unfixed tree. Fast subset on this tree: `test_pause_guard`, `test_chip_settle`, `test_stats_in_play`, `test_daily_ritual` 4/4 pass.
 - Commit: d8f07c45.
+
+## Full regression on 881c79ad (Dec 26 02:27 SGT)
+- 113/113: 112 suites through the runner in `/tmp/logs-sw37` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2026, C2027 and C2028. Automated native coverage only, no Web or physical-device acceptance.

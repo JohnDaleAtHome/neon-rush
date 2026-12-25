@@ -10511,4 +10511,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - With no record in the mode the picker now reads "CHASE - outrun the Shadow" and "MISSION - 3 phases". Any record, gold-run count or mission clear count replaces the label exactly as before.
 - Measured with `docs/sprint-probes/c2034-picker-premise-labels.gd` (fresh profile): before, items 4 and 5 read CHASE / MISSION; after, the premise labels. Inspected `docs/sprint-shots/c2034-picker-{before,after}.png` - one line each in the picker button, menu unmoved.
 - Regression: `test_stats_in_play` asserts both labels and the C2027 distance-record label now expects the premise label in its no-record case. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_opening_card` 3/3 pass.
-- Commit: pending at write time.
+- Commit: 095bc0d3.

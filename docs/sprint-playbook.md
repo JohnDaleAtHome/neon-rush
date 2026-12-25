@@ -57,6 +57,12 @@ Vic's taste: report findings, don't change them.
   suite in foreground chunks (tools/run_tests.py --resume skips finished
   tests, so re-issuing a killed batch continues where it stopped).
 
+## Push gate (parent, Dec 26 05:21 SGT)
+Batch a cycle's game changes locally, run the full 113-suite on that exact
+tree, record the tested commit and the 113/113 result in docs/sprint-log.md,
+then push. If testing stalls, keep preparing local changes instead of pushing
+early. Docs-only [sprint] commits may follow a verified tree unchanged.
+
 ## Idea queue (append as found; newest at the bottom)
 - HUD chip best line freezes at "First run - set a record!" on the results
   screen while the card below says "Best 168 pts - first record!" - update_hud()
@@ -70,6 +76,17 @@ Vic's taste: report findings, don't change them.
   "chill"/"classic"/"rush". A probe that sets g.mode = "classic" silently falls
   through every mode branch (the gold-goal bar parks at the 101,140 fallback and
   looks like a bug). Use mode_names values.
+- Checked and already handled, do not re-investigate: the stats export note
+  (JSON vs CSV wording), the story level in RECENT RUNS (C1954) and RUN HISTORY
+  rows (C1953), the daily streak on the clear card ("3 days in a row!"), the HUD
+  NEW BEST cue (C1959/C1961), the gold goal line in the run ("EARN GOLD:"),
+  the gold checkered tape in the guide, and a distance-record results title
+  ("<MODE> DISTANCE RECORD").
+- Open candidates for a future cycle: the results title names only the distance
+  record when a run sets both a distance record and a new best score; the export
+  note still hardcodes "your last 20 recorded attempts" instead of
+  HISTORY_LIMIT; the pause card offers only on/off sound while Settings now has
+  a volume level.
 
 ## C1961 - chip-settle regression test, level-cleared card verified (Dec 25 12:39 SGT)
 - Added `godot/test_chip_settle.gd`: for easy, normal, hard and chase it starts a

@@ -1567,6 +1567,9 @@ func start_level(play_start_cue: bool = true):
  beat_countup_target = -1
  # A quick retry should not carry the previous run's colors or floating feedback.
  clear_run_washes()
+ # The new camera starts centered even after a rapid retry from a hit.
+ shake = 0.0
+ camera.position = FEEL_CAMERA_BASE
  for effects in [score_pops, feel_bursts, collect_sparks, whooshes]:
   for effect in effects:
    if is_instance_valid(effect.node):

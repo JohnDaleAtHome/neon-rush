@@ -38,13 +38,16 @@ func run():
  var old_impact: Node3D = g.feel_bursts.back().node
  g._process(0.05)
  assert(g.gold_flash.visible and g.hurt_flash.visible and g.hurt_edge.visible)
+ assert(g.shake > 0.0 and g.camera.position != g.FEEL_CAMERA_BASE)
  g.on_action()
  assert(g.running and g.run_fade.visible)
+ assert(g.shake == 0.0 and g.camera.position == g.FEEL_CAMERA_BASE)
  assert(not old_impact.visible and not old_whoosh.visible and not old_spark.visible)
  assert(g.feel_bursts.size() == 1 and g.whooshes.is_empty() and g.collect_sparks.is_empty())
  for wash in [g.gold_flash, g.hurt_flash, g.hurt_edge]:
   assert(not wash.visible and wash.color.a == 0.0)
  g._process(0.1)
  assert(g.gold_flash_t == 0.0 and g.hurt_flash_t == 0.0 and g.hurt_edge_t == 0.0)
+ assert(g.shake == 0.0 and g.camera.position == g.FEEL_CAMERA_BASE)
  print("PASS chip settles the best line after a run")
  quit()

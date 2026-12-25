@@ -816,7 +816,7 @@ func run():
  assert("CHASE - best 820m" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
  g.stats["chase"] = {"best": 0, "distance": 0}
  g.refresh_mode_bests()
- assert("CHASE" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
+ assert("CHASE - outrun the Shadow" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
  # C2030: a mode with no record names its pace instead.
  g.stats.erase("normal")
  g.refresh_mode_bests()
@@ -835,5 +835,11 @@ func run():
  g.stats["daily_streak"] = 0
  g.refresh_mode_bests()
  assert(g.mode_select.get_item_text(6) == "DAILY - 300m goal", g.mode_select.get_item_text(6))
+ # C2034: an unplayed Chase and Mission name their premise.
+ g.stats.erase("chase")
+ g.stats.erase("mission")
+ g.refresh_mode_bests()
+ assert(g.mode_select.get_item_text(4) == "CHASE - outrun the Shadow", g.mode_select.get_item_text(4))
+ assert(g.mode_select.get_item_text(5) == "MISSION - 3 phases", g.mode_select.get_item_text(5))
  print("PASS test_stats_in_play")
  quit()

@@ -10505,3 +10505,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2033-picker-daily-goal.gd` (fresh profile): before, "DAILY"; after, "DAILY - 300m goal". Inspected `docs/sprint-shots/c2033-daily-picker-{before,after}.png` - one line in the picker button, menu unmoved.
 - Regression: `test_stats_in_play` asserts the goal label for an unplayed Daily. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_daily_ritual` 3/3 pass.
 - Commit: 4aca34c3.
+
+## C2034 - unplayed Chase and Mission name their premise (Dec 26 03:37 SGT)
+- C2033 named the Daily goal for a player who had never played it; Chase and Mission still showed bare names, so the two modes with the most rules said nothing about themselves on the menu.
+- With no record in the mode the picker now reads "CHASE - outrun the Shadow" and "MISSION - 3 phases". Any record, gold-run count or mission clear count replaces the label exactly as before.
+- Measured with `docs/sprint-probes/c2034-picker-premise-labels.gd` (fresh profile): before, items 4 and 5 read CHASE / MISSION; after, the premise labels. Inspected `docs/sprint-shots/c2034-picker-{before,after}.png` - one line each in the picker button, menu unmoved.
+- Regression: `test_stats_in_play` asserts both labels and the C2027 distance-record label now expects the premise label in its no-record case. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_opening_card` 3/3 pass.
+- Commit: pending at write time.

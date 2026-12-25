@@ -5508,6 +5508,10 @@ func refresh_mode_bests():
   # player had no way to tell which of Chill, Classic or Rush is faster.
   if best <= 0 and best_m <= 0 and mode_names[i] in ["easy", "normal", "hard"]:
    label = "%s - %s" % [base[i], {"easy": "gentle", "normal": "standard", "hard": "fast"}[mode_names[i]]]
+  # C2034: Chase and Mission had no such hint, so a player who had never
+  # played them saw a bare name. Name what each asks for.
+  if best <= 0 and best_m <= 0 and mode_names[i] == "chase": label = "CHASE - outrun the Shadow"
+  if best <= 0 and best_m <= 0 and mode_names[i] == "mission": label = "MISSION - 3 phases"
   # W26 cycle 158: a journey in progress resumes at its checkpoint - name
   # that moon on the picker instead of a story best score. Display only.
   if mode_names[i] == "story" and level > 0 and level <= 5:

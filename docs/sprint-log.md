@@ -9804,3 +9804,16 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
   test_comfort_options, test_art_credits, test_stats_labels, test_run_totals and
   test_popup_focus all green inside the sweep.
 - Slowest: test_difficulty_matrix 33.2s, test_session_proxies 13.1s.
+
+## C1947 - name the mission's arches in the opening banner (Dec 25 10:20 SGT)
+- Change: the mission's opening banner named only low blocks ("Low blocks: JUMP or
+  Space."), but Frost Crossing puts arches on the track too - the menu card and the
+  frost-phase hint both name both. A new player met the first arch with no cue. The
+  third line now reads "Low blocks: JUMP. Arches: SLIDE." (touch: "Low blocks:
+  swipe up. Arches: swipe down.").
+- Verified: probe `/tmp/c1947-mission.gd` at 667x375 and 844x390 - banner still
+  three lines, no wrap, backing and GATHER MOCHI line unmoved, buttons unchanged.
+  Before/after: `docs/sprint-shots/c1947-mission-before-667.png`, `-after-667.png`.
+- Tests: test_systems locks both variants (button and touch) and passes;
+  test_pause_guard and test_how_to_play also pass.
+- Commit: ab775ebe

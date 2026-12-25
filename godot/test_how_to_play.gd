@@ -15,7 +15,7 @@ func run():
  assert("Press just before landing to jump again as you touch down." in help.SECTIONS[0][1])
  assert("Escape closes one popup at a time. With all popups closed, press P or Escape to resume." in help.SECTIONS[0][1])
  assert("Switching away pauses a live run. It stays paused when you return." in help.SECTIONS[0][1])
- assert("Sound on / off: M." in help.SECTIONS[0][1].split("\n"))
+ assert("Sound on / off: press M when no popup is open, or use Sound in Settings." in help.SECTIONS[0][1].split("\n"))
  assert("Lane change in Settings: choose short swipe for less finger travel, or long swipe if you change lanes by accident. One long drag can move you two lanes. For one lane, lift your finger after the move." in help.SECTIONS[1][1])
  assert("Turn on Taller touch buttons if you want more room to tap." in help.SECTIONS[1][1])
  assert("Turn it off in Settings to avoid stray jumps. Swipe up still works." in help.SECTIONS[1][1])
@@ -95,7 +95,7 @@ func run():
  assert(guardian_steps[7] == "STORY ENDING: Stay until Starlight ends to see the Reunion. Leaving or restarting skips the Reunion in this attempt. If you opened a restart or exit prompt, choose KEEP RUN.")
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
- for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","M.","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Button position to left or right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","REPLAY DAILY runs today’s route again after a clear.","not bridge pieces","current level again","not a restorable journey save","After two hits in one opening, WAIT FOR OPENING","BOLT AIM marks the lane to avoid","it covers every lane","When a tall obstacle nears, switch lanes"]:assert(required in text)
+ for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","press M when no popup is open","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Button position to left or right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","REPLAY DAILY runs today’s route again after a clear.","not bridge pieces","current level again","not a restorable journey save","After two hits in one opening, WAIT FOR OPENING","BOLT AIM marks the lane to avoid","it covers every lane","When a tall obstacle nears, switch lanes"]:assert(required in text)
  for paused in [false,true]:
   if paused:
    g.start_level();g.toggle_pause()

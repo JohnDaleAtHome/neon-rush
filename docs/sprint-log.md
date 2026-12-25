@@ -10460,4 +10460,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2028-no-duplicate-last-run.gd` (Classic, best and previous run both 4,200, this run 4,320): before, the pause card ends with both lines and the results card carries both; after, the pause card keeps only "120 pts over best." and the results card only the best line. Text-only evidence, no rendering change.
 - The last-run line is suppressed exactly when the previous run holds the saved best, so the distinct case (previous run lower than the best) still shows both, which `test_pause_guard` and `test_chip_settle` cover.
 - Regression: `test_pause_guard` now asserts the single line when last run == best; verified it fails on the unfixed tree. Fast subset on this tree: `test_pause_guard`, `test_chip_settle`, `test_stats_in_play`, `test_daily_ritual` 4/4 pass.
-- Commit: pending at write time.
+- Commit: d8f07c45.

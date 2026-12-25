@@ -83,7 +83,10 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 		"chase":
 			# W26 cycle 1809: the banner named treats and hits but not the clock -
 			# a new player could not tell why the gap closed while they played safe.
-			return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA shield won't stop it.\n" + ("Arch: SLIDE/Down · gap: JUMP/Space." if buttons else "Arch: swipe down · gap: swipe up/Space.")
+			# C1952: chase rolls low and tall blocks as well as arches and the bridge
+			# gap (main.gd:1740), but the banner named only the last two - the two most
+			# common hazards went unmentioned. Name them like the endless banner does.
+			return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA shield won't stop it.\n" + block_input_hint(buttons) + ("\nArch: SLIDE/Down · gap: JUMP/Space." if buttons else "\nArch: swipe down · gap: swipe up/Space.")
 		"mission":
 			# C1861: the mission runs on hearts and a mint shield absorbs a hit,
 			# but the opening banner named neither - Help and the pause card do.

@@ -5288,6 +5288,8 @@ func flash_gold_beat():
   gold_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
   gold_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
   overlay_root.add_child(gold_flash)
+  # Let the gold tint show through the dimmer but leave card text untouched.
+  overlay_root.move_child(gold_flash, dimmer.get_index() + 1)
  gold_flash_t = 0.6
  gold_flash.visible = true
 

@@ -95,6 +95,13 @@ func run():
  assert(g.phase_flash.mouse_filter == Control.MOUSE_FILTER_IGNORE)
  g.update_feel(0.5)
  assert(not g.phase_flash.visible)
+ g.flash_gold_beat()
+ g.update_feel(0.2)
+ assert(g.gold_flash.visible and is_equal_approx(g.gold_flash.color.a, 0.2))
+ assert(g.dimmer.get_index() < g.gold_flash.get_index() and g.gold_flash.get_index() < g.panel.get_index())
+ assert(g.gold_flash.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+ g.update_feel(0.5)
+ assert(not g.gold_flash.visible)
  for dim in [Vector2i(390,844), Vector2i(1082,500)]:
   root.size = dim
   for i in range(3): await process_frame

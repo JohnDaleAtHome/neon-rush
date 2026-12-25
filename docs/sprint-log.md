@@ -10077,3 +10077,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - After: the Sound section is a jump target. Both menus use the existing sound action and icon; the new note explains the per-launch default. No audio defaults, gameplay balance, or motion settings changed.
 - Inspected the 844x390 before/after captures: `docs/sprint-shots/c1970-audio-before.png` and `docs/sprint-shots/c1970-audio-after.png`. The action and the note fit above Run Cues. An isolated probe confirmed toggle on/off, matching labels/icons, and music starting only on Resume when enabled while paused. Audio was checked via player state with Godot's Dummy driver, not by listening.
 - Passed test_settings_footer (now covers sound in menu, pause and result), test_popup_focus, test_control_options, test_how_to_play and test_pause_guard. Verdict: improved. Commit: ce4fb182.
+
+## C1971 - Back to Top restores visible focus (Dec 25 14:09 SGT)
+- Before: pressing Enter on BACK TO TOP in How to Play or Art Credits scrolled to 0 but left focus on the invisible footer. After: How to Play focuses JUMP TO A SECTION, and Art Credits focuses the top BACK TO SETTINGS. Scroll still returns to 0.
+- Used real `InputEventKey` Enter press/release in the rendered 844x390 scene. Both panels measured focus outside the visible area before and entirely within it after. Inspected the four before/after captures in `docs/sprint-shots/c1971-*.png`; the gold focus outline is now visible at the destination.
+- Passed test_scroll_keys (now locks both handoffs), test_popup_focus, test_art_credits, test_how_to_play, test_settings_footer. No gameplay or animation changes. Verdict: improved.
+- Commit: ce22458c.

@@ -10226,3 +10226,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Native 844x390: from page offset 377 in paused Chase Settings, east previously left the popup open. After it restored the paused card and focused Settings. A further east press left the run paused. Inspected `docs/sprint-shots/c1994-settings-pad-back-before.png` and `docs/sprint-shots/c1994-settings-pad-back-after.png`; probe `docs/sprint-probes/c1994-settings-pad-back.gd`. Synthetic native input only.
 - Six targeted suites passed; nested Help closes to Settings first, the Settings dropdown blocks the underlying close, and the next distinct press goes back one menu. Verdict: improved.
 - Commit: 51286efe.
+
+## C1995 - the sky stars switch hides ambient shooting stars (Dec 25 18:21 SGT)
+- Turning off Show moons and sky stars now clears an ambient shooting star immediately and stops new streaks. Full motion with the sky on still shows them. Reduced motion and Fewer visual effects still block them. This does not touch collectible Guardian bonus stars or the gameplay RNG.
+- Matched native 390x844 Classic run at 5.43s. Both captures had the same streak at (184.4,111.7) with 0.47 opacity before applying sky off. Before, the moving streak remained visible; after, it disappeared and did not respawn in the next 18 seconds. Inspected `docs/sprint-shots/c1995-sky-option-streak-before.png` and `docs/sprint-shots/c1995-sky-option-streak-after.png`; probe `docs/sprint-probes/c1995-sky-option-streak.gd`.
+- Six targeted suites passed, including sky on/off, reduced motion, light effects, and Guardian bonus stars. Verdict: improved.
+- Separate finding in both images: on portrait Classic, the third run-start hint line overlaps the live Gold line. Reproduce with Default/Fewer effects off, 390x844, Classic with Gold still locked. Not changed in this cycle.
+- Commit: f3c2d658.

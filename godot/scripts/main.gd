@@ -1203,8 +1203,7 @@ func toggle_pause():
     # C1869: the HUD names the count as found / total ("Mochi 4 / 6"); the pause
     # card named only what was left, so a paused player read a different number.
     var mochi_goal := "Mochi 5 / 6 · last one opens Frost Crossing." if mission_cores == 5 else "Mochi %d / 6 · %d left to open the crossing." % [mission_cores, 6 - mission_cores]
-    # C1948: the mochi phase spawns arches as well as low blocks (main.gd:1739),
-    # so the pause card names both controls, matching the opening banner (C1947).
+    # The gather phase spawns only low blocks; slide advice begins at Frost Crossing.
     message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s · Time %s\n%s" % [mochi_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
     message.text += pause_best_lead()
   elif mode == "daily":

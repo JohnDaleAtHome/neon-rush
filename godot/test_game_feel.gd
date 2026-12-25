@@ -29,6 +29,7 @@ func run():
  assert(absf(g.hurt_edge.anchor_left-0.62)<0.001 and absf(g.hurt_edge.anchor_right-1.0)<0.001,"a right-side hit paints the right band")
  assert(g.hurt_edge_t<0.35 and g.hurt_edge_t>0.0,"the band fades under light quality")
  assert(g.hurt_flash==null,"light quality keeps the full-screen flash gated")
+ assert(g.dimmer.get_index()<g.hurt_edge.get_index() and g.hurt_edge.get_index()<g.hud.get_index(),"light quality hit band stays behind the readouts")
  # W26 cycle 702: the magnet aura dims out over 0.4s for everyone; it used
  # to pop out of existence on the expiry frame outside full motion.
  g.magnet_time=1.0
@@ -128,6 +129,7 @@ func run():
  await process_frame
  assert(g.hurt_edge.visible and g.hurt_edge.anchor_left<0.001 and absf(g.hurt_edge.anchor_right-0.38)<0.001,"full motion paints the left band on a left-side hit")
  assert(g.hurt_flash.visible,"full motion keeps the full-screen flash")
+ assert(g.dimmer.get_index()<g.hurt_flash.get_index() and g.hurt_flash.get_index()<g.hurt_edge.get_index() and g.hurt_edge.get_index()<g.hud.get_index(),"full-motion hit cues compose in front of dimming, behind the readouts")
  # W26 cycle 702: full motion keeps the same aura fade, with its motion.
  g.magnet_time=1.0
  await process_frame

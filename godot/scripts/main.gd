@@ -1831,6 +1831,8 @@ func hurt(side := 0.0):
    hurt_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
    hurt_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
    overlay_root.add_child(hurt_flash)
+   # Keep the impact visible through the dimmer, behind the HUD and cards.
+   overlay_root.move_child(hurt_flash, dimmer.get_index() + 1)
   hurt_flash_t = 0.3
   hurt_flash.visible = true
  # W26 cycle 700: the side band that points at the hazard that landed was
@@ -1844,6 +1846,8 @@ func hurt(side := 0.0):
    hurt_edge.color = Color(1.0, 0.1, 0.15, 0.0)
    hurt_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
    overlay_root.add_child(hurt_edge)
+   var underlay := hurt_flash if is_instance_valid(hurt_flash) else dimmer
+   overlay_root.move_child(hurt_edge, underlay.get_index() + 1)
   if side < 0:
    hurt_edge.anchor_left = 0.0
    hurt_edge.anchor_right = 0.38

@@ -8,6 +8,7 @@ var meadow_bale_material: StandardMaterial3D
 
 const LANES = [-2.2, 0.0, 2.2]
 const DAILY_GOAL = 300
+const FROST_CROSSING_SECONDS = 18.0
 # C2043: the run history keeps a fixed window; name the cap where a player sees it.
 const HISTORY_LIMIT = 20
 const STARTING_HEARTS = 3
@@ -846,7 +847,7 @@ func _unhandled_key_input(event):
   KEY_PAGEDOWN, KEY_PAGEUP, KEY_HOME, KEY_END: summary_page_key(event.keycode)
 
 func mission_wake_seconds() -> int:
- return maxi(1, int(ceil(18.0 - mission_time)))
+ return maxi(1, int(ceil(FROST_CROSSING_SECONDS - mission_time)))
 
 func display_shadow_gap() -> float:
  # An uncaught run must not display the catch threshold prematurely.
@@ -3428,7 +3429,7 @@ func _process(dt):
   if mode == "mission":
    mission_time += dt
    # The frost crossing is timed like a Story chapter; name its midpoint once.
-   if mission_phase == 1 and not path_half_announced and mission_time >= 9.0:
+   if mission_phase == 1 and not path_half_announced and mission_time >= FROST_CROSSING_SECONDS / 2.0:
     path_half_announced = true
     pickup_feedback = "HALFWAY TO THE GUARDIAN"
     pickup_feedback_time = 1.8
@@ -3449,7 +3450,7 @@ func _process(dt):
     pickup_feedback = "SIX MOCHI FOUND · CROSSING OPEN"
     pickup_feedback_time = 1.8
     sound("star", 1.18) # A light cue before the frost route.
-   elif mission_phase == 1 and mission_time >= 18:
+   elif mission_phase == 1 and mission_time >= FROST_CROSSING_SECONDS:
     mission_phase = 2
     apply_world(5)
     apply_music()
@@ -4517,7 +4518,7 @@ func update_hud():
   elif mode == "mission":
    # W26 cycle 60: mission bar - mochi gathered in P0, the survive timer in
    # P1 (P2 uses the red boss HP bar above). Purple, the mochi tint.
-   var mission_frac = mission_cores / 6.0 if mission_phase == 0 else clampf(mission_time / 18.0, 0.0, 1.0)
+   var mission_frac = mission_cores / 6.0 if mission_phase == 0 else clampf(mission_time / FROST_CROSSING_SECONDS, 0.0, 1.0)
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(mission_frac, 0.0, 1.0)
    chain_bar.color = Color("6a5a8a") if options.light else Color("d5a8ff")
@@ -4615,8 +4616,8 @@ func update_hud():
    progress_label.text = guardian_shield_cue()
  elif mode == "mission" and running and mission_phase < 2:
   # W26 cycle 107: the first two mission phases showed an unlabeled
-  # purple bar only - name what it is filling toward. The 18s literal
-  # mirrors the phase-2 trigger above; display only, not a tuning change.
+  # purple bar only - name what it is filling toward. The countdown and
+  # phase trigger read the same duration.
   if mission_phase == 0:
    progress_label.text = "GATHER MOCHI: %d / 6" % mission_cores
    if mission_cores == 4: progress_label.text = "2 MOCHI TO OPEN FROST CROSSING"
@@ -7175,7 +7176,7 @@ func illustrated_menu_text() -> String:
   return "Mochi and the Moon Bridge\n\nResume Level %d of %d: %s.\n%d of %d bridge pieces saved." % [level + 1, LEVEL_NAMES.size(), LEVEL_NAMES[level], pieces.size(), PIECES.size()]
  if mode == "mission":
   var obstacle_input := "Low block: JUMP. Arch: SLIDE." if options.buttons else "Low block: swipe up. Arch: swipe down."
-  return "Mochi and the Moon Bridge\n\nGather 6 mochi to open Frost Crossing.\n%s\nFinish the crossing to face the Guardian." % obstacle_input
+  return "Mochi and the Moon Bridge\n\nGather 6 mochi to open Frost Crossing.\n%s\nSurvive %ds to face the Guardian." % [obstacle_input, int(FROST_CROSSING_SECONDS)]
  if mode == "daily":
   var last_clear := str(stats.get("daily_last_date", ""))
   var streak := int(stats.get("daily_streak", 0))

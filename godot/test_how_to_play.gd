@@ -173,7 +173,7 @@ func run():
  assert(g.action.text == "START MISSION" and g.opening_card.visible)
  g.options.buttons = false
  g.return_menu()
- assert("Gather 6 mochi to open Frost Crossing.\nLow block: swipe up. Arch: swipe down.\nFinish the crossing to face the Guardian." in g.message.text)
+ assert("Gather 6 mochi to open Frost Crossing.\nLow block: swipe up. Arch: swipe down.\nSurvive 18s to face the Guardian." in g.message.text)
  g.open_settings()
  var mission_settings = g.overlay_root.get_child(-1).get_child(0).get_child(0)
  var movement: CheckButton
@@ -190,13 +190,13 @@ func run():
  assert("Short: less finger travel. Long: fewer accidental lane changes." in swipe_hint.text)
  assert("Lift your finger after one lane. Jump and slide swipes stay the same." in swipe_hint.text)
  movement.button_pressed = true
- assert("Gather 6 mochi to open Frost Crossing.\nLow block: JUMP. Arch: SLIDE.\nFinish the crossing to face the Guardian." in g.message.text)
+ assert("Gather 6 mochi to open Frost Crossing.\nLow block: JUMP. Arch: SLIDE.\nSurvive 18s to face the Guardian." in g.message.text)
  movement.button_pressed = false
  assert("Low block: swipe up. Arch: swipe down." in g.message.text)
  mission_settings.get_child(1).pressed.emit()
  await process_frame
  g.return_menu()
- assert("Finish the crossing to face the Guardian." in g.message.text)
+ assert("Survive 18s to face the Guardian." in g.message.text)
  g.mode_select.select(0)
  g.mode_select.item_selected.emit(0)
  assert(g.message.text == menu_default and g.action.text == "RESUME JOURNEY")

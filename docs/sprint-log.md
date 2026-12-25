@@ -10406,4 +10406,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2021-stats-thousands.gd` (same seeded records and history): before, RECENT RUNS "CLASSIC  4200 pts / 640m / 24 treats", "DAILY  1284 pts", average "2155 pts", history rows "CLASSIC 4200 pts"; after, "4,200", "1,284", "2,155" and "4,200". Inspected `docs/sprint-shots/c2021-stats-popup-{before,after}.png` - the rows still wrap inside the frame, nothing clipped.
 - Regression: `test_history_average` now also locks a four-digit average ("4,200 pts / 640m / 24.0 treats / 1m 35s"); `test_run_history_sort` builds its expected metric through the same formatter.
 - Fast subset on this tree: `test_history_average`, `test_run_history_sort`, `test_run_history_navigation`, `test_stats_in_play`, `test_chip_settle` 5/5 pass. Display-only change; the hourly full pass follows on the next cycle.
-- Commit: pending at write time.
+- Commit: b89b4a91.

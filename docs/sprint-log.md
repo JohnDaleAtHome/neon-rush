@@ -10030,3 +10030,19 @@ each one deliberate.
   rather than a subset: test_pause_guard, test_daily_ritual, test_stats_in_play and
   test_game_feel are all green with the new separators.
 - Slowest: test_difficulty_matrix 31.7s, test_session_proxies 13.0s.
+
+## C1967 - one unit on the results card (Dec 25 13:37 SGT)
+- Change: the results headline spelled the unit out ("162 points / 81m / 0 treats /
+  5s") while the card's own breakdown two lines below says "Distance: 162 pts", and
+  the HUD chip says pts as well - one card, two forms. The headline now reads
+  "162 pts / 81m / 0 treats / 5s".
+- Verified: probe `/tmp/c1936-live.gd` at 667x375 - "CLASSIC RUN COMPLETE ... 162 pts /
+  81m / 0 treats / 5s / Best 167 pts - first record! / Distance: 162 pts · Treats:
+  0 pts".
+- Tests: three locks quoted the old wording and were updated - test_game_feel (the
+  zero-paint line, the totals-line detector and the long-count settle) and
+  test_stats_in_play (the big-number line). All three suites plus test_daily_ritual
+  pass. The shared runner was being killed by sandbox restarts during this cycle, so
+  the verdicts came from direct headless runs with isolated XDG dirs (the same
+  isolation tools/run_tests.py uses); the next sweep re-confirms under the runner.
+- Commit: 5d3004fb

@@ -11,7 +11,11 @@ func run():
  var hazard=g.box(Vector3.ONE,Vector3(0,0,-3),Color.WHITE)
  hazard.set_meta("kind","low");g.entities.append(hazard)
  g.pending_advance = true
+ # C2016: the beat card hides the live HUD, so an in-flight spark goes with it.
+ g.spawn_collect_spark(g.player.position)
+ assert(g.collect_sparks.size() == 1)
  g.show_beat("Storm Sea","Wake a friend with a kind word.","SPEAK KINDLY TO THE TURTLE")
+ assert(g.collect_sparks.is_empty(), "a beat card clears an in-flight pickup spark")
  g.show_story_encounter(3)
  assert(not hazard.visible)
  assert(g.entities.has(hazard))

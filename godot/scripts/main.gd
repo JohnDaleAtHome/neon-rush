@@ -1483,6 +1483,9 @@ func show_beat(title: String, words: String, label: String, illustrated_menu: bo
  mode_select.visible = not pending_advance
  pause_button.hide()
  hud.hide()
+ # C2016: a card replaces the live HUD, so a pickup spark still in the air
+ # has nowhere to land and would drift across the dimmed world beside it.
+ clear_pickup_sparks()
  panel.show()
  controls.hide()
  if illustrated_menu:

@@ -824,5 +824,10 @@ func run():
  g.stats["normal"] = {"best": 4200, "distance": 640}
  g.refresh_mode_bests()
  assert("CLASSIC - best 4,200 pts" == g.mode_select.get_item_text(2), g.mode_select.get_item_text(2))
+ # C2032: the story entry names the bridge pieces already held.
+ g.level = 3
+ g.pieces = g.PIECES.slice(0, 3)
+ g.refresh_mode_bests()
+ assert(g.mode_select.get_item_text(0) == "STORY - Lv 4/6 Storm Sea · 3/5 pieces", g.mode_select.get_item_text(0))
  print("PASS test_stats_in_play")
  quit()

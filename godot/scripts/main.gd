@@ -5513,7 +5513,9 @@ func refresh_mode_bests():
   if mode_names[i] == "story" and level > 0 and level <= 5:
    # Keep it short: the picker panel grows with the item text and long
    # labels pushed the whole menu off a 390px portrait screen.
-   label = "STORY - Lv %d/6 %s" % [level + 1, LEVEL_NAMES[level]]
+   # C2032: a returning player saw the chapter but not how many bridge pieces
+   # they already hold - name the count on the same line.
+   label = "STORY - Lv %d/6 %s · %d/5 pieces" % [level + 1, LEVEL_NAMES[level], pieces.size()]
   # W26 cycle 194: finishing the journey left no mark on the picker - a
   # completed story showed only its best score. Name the reunion (counted
   # since c173); an in-progress journey still names its checkpoint.

@@ -10488,3 +10488,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2031-pause-pace.gd`: before, "CLASSIC · No shield"; after, "CLASSIC (standard) · No shield". Inspected `docs/sprint-shots/c2031-pause-pace-{before,after}.png` - the line still fits on one row above the totals.
 - Regression: `test_pause_guard` now builds its expected mode line through the same helper. Fast subset on this tree: `test_pause_guard`, `test_stats_in_play`, `test_chip_settle`, `test_endless_discard` 4/4 pass.
 - Commit: 416e85ba.
+
+## C2032 - the story entry names the bridge pieces already held (Dec 26 03:15 SGT)
+- The picker's story label named the chapter but not the run's progress, so a player returning after a few days could see "Lv 4/6 Storm Sea" without knowing whether they hold two pieces or four.
+- The checkpoint label now reads "STORY - Lv 4/6 Storm Sea · 3/5 pieces".
+- Measured with `docs/sprint-probes/c2032-story-picker.gd` (level 4 checkpoint, three pieces): before, "STORY - Lv 4/6 Storm Sea"; after, the same plus "· 3/5 pieces". Inspected `docs/sprint-shots/c2032-story-picker-{before,after}.png` - the longer label still fits the 374px picker button on one line, nothing clipped and the menu below unmoved.
+- Regression: `test_stats_in_play` asserts the exact label with three pieces; verified it fails on the unfixed tree. Fast subset on this tree: `test_opening_card`, `test_how_to_play`, `test_campaign`, `test_browser_save`, `test_stats_in_play` 5/5 pass.
+- Commit: pending at write time.

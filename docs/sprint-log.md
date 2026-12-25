@@ -10171,3 +10171,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Same 844x390 jump to Touch: offset stayed at 512, while focus moved from the hidden jump list to the visible Touch heading. Inspected `docs/sprint-shots/c1985-help-jump-before.png` and `docs/sprint-shots/c1985-help-jump-after.png`; probe `docs/sprint-probes/c1985-help-jump-focus.gd`.
 - Six targeted suites passed. The scroll-key regression checks onscreen focus and its marker on two consecutive jumps to Story, plus the prior Back to Top behavior. Verdict: improved.
 - Commit: 61a0536b.
+
+## C1986 - Help explains supported controller menu navigation (Dec 25 16:55 SGT)
+- The controls reference listed keyboard and touch but did not explain the existing controller menu path. Keyboard & Controller now names the D-pad and south face button, limiting the tip to menu controls rather than promising controller gameplay.
+- Used the actual jump to this section on a rendered 844x390 screen. The jump still opened at offset 146, all prior keyboard instructions fit, and the new two-line tip was readable. Inspected `docs/sprint-shots/c1986-controller-help-before.png` and `docs/sprint-shots/c1986-controller-help-after.png`; probe `docs/sprint-probes/c1986-controller-help.gd`.
+- Hourly native regression started 16:49 SGT and completed at 16:55:08 SGT, two minutes after the previous completion plus one hour. The first parallel attempt was slow; resumed sequentially and verified 113 distinct PASS verdicts (11 initial, then 22/39/41). No changes to input mappings or gameplay. Verdict: improved.
+- Commit: a9dd3ace.

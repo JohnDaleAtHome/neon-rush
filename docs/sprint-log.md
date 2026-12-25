@@ -9968,3 +9968,20 @@ portrait size:
 - Better approach next time: extract the chip's text composition (best_line, top_line
   and rows) into a `hud_chip_text()` helper and refresh only `hud.text`, leaving the
   banner, status strip and gameplay state untouched.
+
+## C1959 - settle the HUD chip's best line after a run (Dec 25 12:21 SGT)
+- Change: update_hud only runs while a run is live (main.gd:3961), so the chip kept
+  its pre-run best line ("First run - set a record!", "12 pts to beat best") above a
+  card that already named the new record. In the endless modes that line is the
+  chip's last row (one above the shadow row in chase), so `finish_run` now replaces
+  just that row from the saved record. Nothing else on the results screen is
+  touched - this is the narrow version of the C1958 attempt that re-ran update_hud
+  and disturbed the settled daily state.
+- Verified: probe `/tmp/c1958-modes.gd` at 667x375 - CLASSIC ends on
+  "Best 29 pts - 14m", CHASE on "Best 26 pts - 13m / Shadow 18.9m back"; story,
+  mission and daily chips are unchanged and every results banner keeps its text
+  (`docs/sprint-shots/c1959-chip-after-844.png`).
+- Tests: 9/9 across two batches - test_game_feel, test_stats_in_play,
+  test_run_totals, test_near_miss, test_daily_ritual, test_shadow_readouts,
+  test_shadow_creep.
+- Commit: 70781305

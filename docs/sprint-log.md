@@ -10440,3 +10440,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 
 ## Full regression on 551c32f9 (Dec 26 01:49 SGT)
 - 113/113: 112 suites through the runner in `/tmp/logs-sw35` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2023, C2024 and C2025. Automated native coverage only, no Web or physical-device acceptance.
+
+## C2026 - history marks the distance record too (Dec 26 01:54 SGT)
+- C2025 marked the run holding the mode's best score. A run can also hold the longest distance - the records block names it ("Longest distance: 640m") but no history row did, so a distance record was invisible in review.
+- Measured with `docs/sprint-probes/c2026-history-longest-tag.gd` (Classic best 4,200 / longest 640, Daily best 1,284 / longest 300, plus a 1,110 / 210m run): before, "· BEST" only; after, the two record runs read "· BEST · LONGEST" in RECENT RUNS and RUN HISTORY and the third row is unchanged. Inspected `docs/sprint-shots/c2026-longest-tag-{before,after}.png` - the longer tag still wraps inside the frame.
+- Derived from the mode's saved distance, so it works on existing saves.
+- Regression: `test_run_history_sort` now sets both records and asserts the combined tag; fast subset on this tree: `test_run_history_sort`, `test_run_history_navigation`, `test_history_average`, `test_stats_in_play` 4/4 pass.
+- Commit: pending at write time.

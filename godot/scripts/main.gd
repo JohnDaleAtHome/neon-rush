@@ -6796,7 +6796,9 @@ func open_stats():
    # readout in the game groups thousands ("4,200 pts") - same number, two
    # spellings, in the same popup as the records block below.
    var recent_best := int(stats.get(str(entry.get("mode","")), {}).get("best", 0))
+   var recent_longest := int(stats.get(str(entry.get("mode","")), {}).get("distance", 0))
    var recent_tag := " \u00b7 BEST" if recent_best > 0 and int(entry.get("score",0)) == recent_best else ""
+   if recent_longest > 0 and int(entry.get("distance",0)) == recent_longest: recent_tag += " \u00b7 LONGEST"
    recent_lines.append("%s  %s pts / %sm / %s treats / %s%s%s" % [mode_tag, format_result_number(int(entry.get("score",0))), format_result_number(int(entry.get("distance",0))), format_result_number(int(entry.get("treats",0))), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), recent_tag, (" \u00b7 " + when) if when != "" else ""])
   # C1932: the list quietly stopped at five runs, so a player with a long
   # history could take those five for all of it. Name the cut in the heading,
@@ -6936,7 +6938,10 @@ func open_stats():
    # the record - the rows carried no mark for it. Tag the row that still holds
    # the mode's best score.
    var mode_best := int(stats.get(r.mode, {}).get("best", 0))
+   var mode_longest := int(stats.get(r.mode, {}).get("distance", 0))
    var record_tag := " \u00b7 BEST" if mode_best > 0 and int(r.score) == mode_best else ""
+   # C2026: the distance record is the other record a run can hold - mark it too.
+   if mode_longest > 0 and int(r.distance) == mode_longest: record_tag += " \u00b7 LONGEST"
    history_label.text += "%s %s pts / %sm / %s treats / %s%s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),fmt_playtime(int(r.seconds)),record_tag,details,friendly_run_date(str(r.get("completed_at","")))]
   clear_filter.visible = rows.is_empty() and filter.selected > 0 and not history.is_empty()
   if rows.is_empty():

@@ -10698,3 +10698,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2057-bridge-timing.gd` runs the three states through the live Chase update. The label was visible in all three sampled states; it used to say `JUMP` in all three. Inspected the 390x844 crack before/after and both other after states (`docs/sprint-shots/c2057-bridge-*.png`). The Shadow Comet regression checks the actual crack/collapse transitions, gameplay contact rules and cue color.
 - Targeted 4/4. Full native regression 113/113 on exact code commit 2e7f12f2 (`/tmp/logs-sw64`), recorded before push. No deployment or release.
 - Commit: 2e7f12f2.
+
+## C2058 - preview that a distance record survives restart or exit (Dec 26, SGT)
+- A discard confirmation previously named score and Gold that would count, but not a new distance best. In Chill, Classic, Rush and Chase, beating a positive saved distance adds the new whole-meter best to the preview. A tie does not add it. Saving happens only on confirmation, as before.
+- `docs/sprint-probes/c2058-discard-distance.gd` verifies that the 241m Chase run leaves the prior 200m record untouched at preview, then records 241m and one attempt when restart is confirmed. The 390x844 before/after captures were inspected (`docs/sprint-shots/c2058-discard-*.png`); the new line fits above the confirmation controls. Regression covers restart, exit to menu, a fractional tie and no write on Keep Run.
+- Targeted 3/3. Full native regression 113/113 on exact code commit ad8ccdda (`/tmp/logs-sw65`), recorded before push. No deployment or release.
+- Commit: ad8ccdda.

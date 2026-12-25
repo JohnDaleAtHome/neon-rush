@@ -10165,3 +10165,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Used the actual Touch section jump at 844x390. The jump landed at the same offset (512) before and after; the new tip adds two readable lines near the top without hitting the scrollbar. Inspected `docs/sprint-shots/c1984-touch-help-before.png` and `docs/sprint-shots/c1984-touch-help-after.png`; probe `docs/sprint-probes/c1984-touch-help.gd`.
 - Five targeted suites passed, including the in-game Help text and the touch/card interaction tests. No behavior or tuning change. Verdict: improved.
 - Commit: cf7d9330.
+
+## C1985 - Help section jumps land on a visible heading (Dec 25 16:41 SGT)
+- Choosing a Help destination scrolled the dropdown out of view but left it focused. Now the selected heading takes focus when the dropdown closes and shows a thin focus line. Headings do not become extra Tab stops; the jump list still resets so the same destination can be chosen again.
+- Same 844x390 jump to Touch: offset stayed at 512, while focus moved from the hidden jump list to the visible Touch heading. Inspected `docs/sprint-shots/c1985-help-jump-before.png` and `docs/sprint-shots/c1985-help-jump-after.png`; probe `docs/sprint-probes/c1985-help-jump-focus.gd`.
+- Six targeted suites passed. The scroll-key regression checks onscreen focus and its marker on two consecutive jumps to Story, plus the prior Back to Top behavior. Verdict: improved.
+- Commit: 61a0536b.

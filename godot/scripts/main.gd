@@ -4869,7 +4869,7 @@ func load_checkpoint():
 
 func add_cue(hazard: Node3D, kind: String):
  var label = Label3D.new()
- label.text = "SLIDE" if kind == "beam" else "JUMP" if kind in ["low","bridge"] else "DODGE"
+ label.text = "BRIDGE" if kind == "bridge" else "SLIDE" if kind == "beam" else "JUMP" if kind == "low" else "DODGE"
  # Carry the hazard body color on the action word so the required action
  # is recognizable by color before the text is read (default amber JUMP,
  # cyan SLIDE, magenta DODGE; Okabe-Ito set when the colorblind-safe
@@ -4914,6 +4914,10 @@ func refresh_hazard_cues():
  for hazard in entities:
   if is_instance_valid(hazard) and hazard.has_meta("action_cue"):
    var cue: Label3D = hazard.get_meta("action_cue")
+   # A jump during the crack cue is early. Change the action word when the deck drops.
+   if hazard.get_meta("kind", "") == "bridge":
+    var bridge_label := "JUMP" if hazard.get_meta("collapsed", false) else "WAIT" if hazard.get_meta("warned", false) else "BRIDGE"
+    if cue.text != bridge_label: cue.text = bridge_label
    var bolt_cleared: bool = hazard.get_meta("guardian_aim", false) and jump_scored.has(hazard.get_instance_id())
    if hazard.get_meta("ring_judged", false) or bolt_cleared:
     cue.hide()

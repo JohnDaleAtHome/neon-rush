@@ -87,7 +87,10 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 		"mission":
 			# C1861: the mission runs on hearts and a mint shield absorbs a hit,
 			# but the opening banner named neither - Help and the pause card do.
-			return "Gather 6 mochi to open the Frost Crossing.\nA mint shield blocks 1 hit.\n" + ("Low blocks: JUMP or Space." if buttons else "Lanes: swipe/← → · Low: swipe up/Space")
+			# C1947: the banner named only low blocks, but the mission also puts
+			# arches on the track (the menu and the frost phase name both), so a new
+			# player met the first arch with no cue.
+			return "Gather 6 mochi to open the Frost Crossing.\nA mint shield blocks 1 hit.\n" + ("Low blocks: JUMP. Arches: SLIDE." if buttons else "Low blocks: swipe up. Arches: swipe down.")
 		_:
 			# C1859: the endless banner named the magnet but not the shield, so a
 			# mint bubble read as decoration; the menu and Help both explain it.

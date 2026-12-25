@@ -18,9 +18,10 @@ for row in run('git','log',remote,'--since=2026-12-10T23:59:59+08:00','--format=
  h,epoch,s=row.split('\t',2)
  d=datetime.datetime.fromtimestamp(int(epoch),z).date().isoformat()
  # A cycle commit is counted when its subject carries the [improve] prefix, or
- # when it opens with its cycle id (C1916 ...) - a cycle that forgot the prefix
- # is still a real cycle commit, and the report prints which form matched.
- if s.startswith('[improve]') or re.match(r'^C[0-9]{4} ',s): raw[d].append((h,s,datetime.datetime.fromtimestamp(int(epoch),z)))
+ # when it opens with its cycle id (C1916 ...) or the plain 'improve: ' variant
+ # - a cycle that forgot the bracket form is still a real cycle commit, and the
+ # report prints which form matched. C2019 (c33f2bf2) is the 'improve: ' case.
+ if s.startswith('[improve]') or re.match(r'^C[0-9]{4} ',s) or s.startswith('improve: '): raw[d].append((h,s,datetime.datetime.fromtimestamp(int(epoch),z)))
  if s.startswith('[sprint]'): evidence[d]+=1
 for d,rows in sorted(raw.items()):
  if not '2026-12-11' <= d <= datetime.datetime.now(z).date().isoformat(): continue

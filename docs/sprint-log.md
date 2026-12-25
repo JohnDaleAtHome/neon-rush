@@ -10354,3 +10354,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected `docs/sprint-shots/c2016-clear-card-{before,after}.png`. Matched native Story 390x844, same probe and seed: filling the vial with a spark 4 frames into its flight left the spark at (106.00, 210.84) at 0.83 alpha, a gold block in the middle of the card's first line ("The vial is▮full"); after the change the card reports zero visible sparks and the line reads clean. Probe `docs/sprint-probes/c2016-clear-card-drops-spark.gd`; `test_encounter_layout` asserts the clear.
 - Full 113/113 at 22:21:09 SGT on this tree, `/tmp/logs-sw26`, four batches 26/29/29/29, run before pushing. Automated native coverage only, no Web or physical-device acceptance.
 - Commit: e8726df8.
+
+## C2017 - pausing rests the score chip and dew line (Dec 25 22:37 SGT)
+- The chip flashes gold and scales up for 0.3s after a pickup and the dew line pulses mint. Feel updates stop on pause, so pausing inside that window left the paused readouts enlarged and tinted for the whole pause, then resumed them mid-flash. Pause now rests both at their normal size and colour. Pickup feedback during play is unchanged.
+- Inspected `docs/sprint-shots/c2017-pause-rests-readouts-{before,after}.png`. Matched native Story 390x844, same probe and seed, pausing 3 frames after a score and dew pickup: before, the chip stays at 1.10 scale with tint (1.00, 0.92, 0.67) and the dew line at 1.12 with mint tint; after, both are 1.00 with white modulate. Probe `docs/sprint-probes/c2017-pause-rests-readouts.gd`; `test_pause_guard` asserts both resets.
+- Full 113/113 at 22:37:37 SGT on this tree, `/tmp/logs-sw27`, four batches 26/29/29/29, run before pushing. Automated native coverage only, no Web or physical-device acceptance.
+- Commit: 6b3b68c0.

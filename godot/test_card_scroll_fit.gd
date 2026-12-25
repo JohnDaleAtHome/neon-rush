@@ -115,7 +115,20 @@ func run():
  btn_wheel.position = g.action.get_global_rect().get_center()
  root.push_input(btn_wheel)
  for i in range(3): await process_frame
- assert(g.summary_scroll.scroll_vertical > 0, "the wheel over a card button scrolls the summary")
+ assert(g.summary_scroll.scroll_vertical == int(g.summary_line_height()), "the wheel over a card button scrolls exactly once")
+ # At the same short landscape size, moving the pointer into the gap between
+ # two card actions should keep the mouse wheel working and not switch modes.
+ g.summary_scroll.scroll_vertical = 0
+ await process_frame
+ var action_box: Rect2 = g.action.get_global_rect()
+ var picker_box: Rect2 = g.mode_select.get_global_rect()
+ assert(picker_box.position.y > action_box.end.y)
+ var selection: int = g.mode_select.selected
+ btn_wheel.position = Vector2(action_box.get_center().x, (action_box.end.y + picker_box.position.y) * 0.5)
+ root.push_input(btn_wheel)
+ for i in range(3): await process_frame
+ assert(g.summary_scroll.scroll_vertical == int(g.summary_line_height()), "wheel in a card-action gap scrolls once")
+ assert(g.mode_select.selected == selection and not g.mode_select.get_popup().visible)
  var bar: VScrollBar = g.summary_scroll.get_v_scroll_bar()
  assert(g.message.get_global_rect().end.x + 5.0 <= bar.get_global_rect().position.x, "summary text stays clear of the scrollbar")
  assert(bar.max_value - bar.page > 1.0, "the summary has somewhere to scroll: %s / %s" % [bar.max_value, bar.page])

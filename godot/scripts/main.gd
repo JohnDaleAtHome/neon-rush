@@ -713,21 +713,13 @@ func _ready():
  # C1874: the theme's focus ring is a hairline that the primary button's own
  # border hides, so a keyboard or controller player could not see which card
  # control was focused. Draw a bright ring instead.
+ # C1887: wheel turns over card controls scroll the summary; the column
+ # itself also listens in the gaps between controls.
+ panel.gui_input.connect(handle_card_wheel)
  for node in panel.get_children():
   if node is Button:
    node.add_theme_stylebox_override("focus", card_focus_style())
-   # C1887: the buttons cover most of a short card, and a wheel turn over one
-   # of them did nothing. Pass it to the summary window instead.
-   node.gui_input.connect(func(event):
-    if event is InputEventMouseButton and event.pressed and summary_scrolls():
-     if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-      summary_scroll_lines(1)
-     elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
-      summary_scroll_lines(-1)
-     else:
-      return
-     refresh_summary_cue.call_deferred()
-     get_viewport().set_input_as_handled())
+   node.gui_input.connect(handle_card_wheel)
  # C1881: the same ring on the controls a player reaches during a run, so the
  # focused control reads the same in play as it does on a card.
  for holder in [controls, hud]:
@@ -7184,6 +7176,17 @@ func summary_line_height() -> float:
  var fs: int = message.get_theme_font_size("font_size")
  var lh: float = message.get_theme_default_font().get_height(fs)
  return maxf(8.0, lh + float(message.get_theme_constant("line_spacing")))
+
+func handle_card_wheel(event: InputEvent) -> void:
+ if not summary_scrolls() or not summary_scroll.visible or not popup_stack.is_empty(): return
+ if not event is InputEventMouseButton or not event.pressed: return
+ if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+  summary_scroll_lines(1)
+ elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
+  summary_scroll_lines(-1)
+ else:
+  return
+ get_viewport().set_input_as_handled()
 
 func summary_scroll_lines(dir: int) -> void:
  if not summary_scrolls(): return

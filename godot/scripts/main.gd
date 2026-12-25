@@ -337,6 +337,11 @@ var summary_cue: Button = null
 var summary_scroll_last_text := ""
 var summary_top_pending := true
 var summary_rect := Rect2()
+const SUMMARY_TOUCH_SLOP := 12.0
+var summary_touch_index := -1
+var summary_touch_y := 0.0
+var summary_touch_start := 0
+var summary_touch_dragging := false
 var action: Button
 var controls: HBoxContainer
 var current_action = ""
@@ -5624,9 +5629,41 @@ func reset_touch_gesture():
  touch_moved = false
  touch_origin = Vector2.ZERO
 
+# Handle the actual touch motion on the card, rather than relying on native
+# mouse-drag emulation (which does not scroll on every input backend).
+func handle_summary_touch(event, canceled: bool) -> bool:
+ if not summary_scrolls() or not summary_scroll.is_visible_in_tree() or not panel.visible or not popup_stack.is_empty():
+  summary_touch_index = -1
+  return false
+ if event is InputEventScreenTouch:
+  if not event.pressed or canceled:
+   if event.index != summary_touch_index: return false
+   summary_touch_index = -1
+   return true
+  var bar := summary_scroll.get_v_scroll_bar()
+  if summary_touch_index == -1 and summary_rect.has_point(event.position) and (not bar.visible or not bar.get_global_rect().has_point(event.position)):
+   summary_touch_index = event.index
+   summary_touch_y = event.position.y
+   summary_touch_start = summary_scroll.scroll_vertical
+   summary_touch_dragging = false
+   return true
+ elif event is InputEventScreenDrag and event.index == summary_touch_index:
+  var delta: float = summary_touch_y - event.position.y
+  if summary_touch_dragging or absf(delta) >= SUMMARY_TOUCH_SLOP:
+   summary_touch_dragging = true
+   summary_scroll.scroll_vertical = int(maxf(0.0, summary_touch_start + delta))
+  return true
+ elif event is InputEventMouseMotion and event.device == InputEvent.DEVICE_ID_EMULATION and summary_touch_index >= 0:
+  # Do not send a second motion to ScrollContainer for this same finger.
+  return true
+ return false
+
 func _input(event):
  # Consume releases even in menus/pause so canceled IDs cannot leak into a later tap.
  var web_canceled = event is InputEventScreenTouch and not event.pressed and preload("res://scripts/web_touch_cancel.gd").consume(event.index)
+ if (event is InputEventScreenTouch or event is InputEventScreenDrag or summary_touch_index >= 0) and handle_summary_touch(event, web_canceled or (event is InputEventScreenTouch and event.canceled)):
+  get_viewport().set_input_as_handled()
+  return
  if event is InputEventScreenTouch:
   if event.canceled or web_canceled:
    if event.index == touch_index: reset_touch_gesture()
@@ -7253,12 +7290,14 @@ func show_summary_scroll(x: float, top: float, w: float, h: float) -> void:
  summary_scroll.size = Vector2(w, maxf(h, 24.0))
  summary_rect = Rect2(Vector2(x, top), Vector2(w, maxf(h, 24.0)))
  if fresh:
+  summary_touch_index = -1
   summary_scroll.scroll_vertical = 0
   summary_top_pending = false
  refresh_summary_cue()
  call_deferred("refresh_summary_cue")
 
 func hide_summary_scroll(x: float, top: float, w: float, h: float) -> void:
+ summary_touch_index = -1
  if summary_scrolls():
   message.reparent(overlay_root, false)
   overlay_root.move_child(message, panel.get_index())

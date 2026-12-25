@@ -26,6 +26,23 @@ func buttons_inside(g) -> bool:
    print("OFF SCREEN: ", button.get_global_rect(), " screen h ", screen)
    return false
  return true
+func card_touch(point: Vector2, index: int, pressed: bool, canceled := false) -> void:
+ var event := InputEventScreenTouch.new()
+ event.position = root.get_final_transform() * point
+ event.index = index
+ event.pressed = pressed
+ event.canceled = canceled
+ Input.parse_input_event(event)
+ Input.flush_buffered_events()
+func card_drag(point: Vector2, index: int, delta: Vector2) -> void:
+ var event := InputEventScreenDrag.new()
+ var transform := root.get_final_transform()
+ event.position = transform * point
+ event.index = index
+ event.relative = transform.basis_xform(delta)
+ event.screen_relative = event.relative
+ Input.parse_input_event(event)
+ Input.flush_buffered_events()
 func run():
  var g = load("res://scenes/main.tscn").instantiate()
  root.add_child(g)
@@ -95,6 +112,23 @@ func run():
  g.summary_scroll.scroll_vertical = 100000
  await process_frame
  assert(is_equal_approx(g.summary_scroll.scroll_vertical, bar.max_value - bar.page), "the summary reaches its last line")
+ # Touch events must move the summary independently of the mouse backend.
+ g.summary_scroll.scroll_vertical = 0
+ await process_frame
+ var center: Vector2 = g.summary_scroll.get_global_rect().get_center()
+ card_touch(center, 0, true)
+ card_drag(center - Vector2(0, 4), 0, Vector2(0, -4))
+ assert(g.summary_scroll.scroll_vertical == 0, "a short tap wobble is not a drag")
+ card_touch(center, 1, true)
+ card_drag(center - Vector2(0, 45), 1, Vector2(0, -45))
+ card_touch(center, 1, false)
+ assert(g.summary_scroll.scroll_vertical == 0, "a second finger does not own the summary")
+ card_drag(center - Vector2(0, 35), 0, Vector2(0, -31))
+ assert(g.summary_scroll.scroll_vertical == 35, "one 35-unit touch drag scrolls once")
+ card_touch(center - Vector2(0, 35), 0, false, true)
+ card_drag(center - Vector2(0, 60), 0, Vector2(0, -25))
+ assert(g.summary_scroll.scroll_vertical == 35, "a canceled finger cannot keep scrolling")
+ assert(not g.running and g.action.text == "RETRY CHASE", "dragging does not restart the run")
  # The same short screen with a long pause card.
  long_chase(g)
  g.toggle_pause()

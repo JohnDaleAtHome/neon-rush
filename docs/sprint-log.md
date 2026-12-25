@@ -10549,3 +10549,6 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The section now says the picker names each mode's record or its pace before one exists, that the pause card repeats the pace, and that meeting the gold goal adds to that mode's gold runs shown on the results card, the picker and in THIS BROWSER STATS.
 - Verified by the section text and `test_how_to_play`, which now asserts the new sentences; no layout change (the section already scrolls).
 - Commit: 3cc69736.
+
+## Full regression on adfcb479 (Dec 26 04:38 SGT)
+- 113/113: 112 suites through the runner in `/tmp/logs-sw45` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2037, C2038 and C2039. Automated native coverage only, no Web or physical-device acceptance.

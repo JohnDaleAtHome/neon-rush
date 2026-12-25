@@ -10201,3 +10201,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Opened Help using the south button and paged to offset 377 at 844x390. Before, east left both popups open at depth 2. After, the same press returned to depth 1 with the visible How to Play button focused. Inspected `docs/sprint-shots/c1990-help-pad-back-before.png` and `docs/sprint-shots/c1990-help-pad-back-after.png`; probe `docs/sprint-probes/c1990-help-pad-back.gd`. Native synthetic inputs, no hardware or Web test for Back.
 - Five targeted suites passed, including picker isolation and two consecutive east presses that stop at Settings. Verdict: improved.
 - Commit: e87b3edc.
+- Hourly follow-up: all 113 native suites passed against `16d82197` in four sequential fresh batches (26/29/29/29), 17:30:42–17:35:26 SGT.

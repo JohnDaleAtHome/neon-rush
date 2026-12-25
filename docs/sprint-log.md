@@ -10266,3 +10266,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Matched native 390x844 at 5.33s, same streak position, angle and opacity. In the same 8-bit grayscale sample boxes, the before tip/tail peaks were 142/142; after they were 142/63. Inspected `docs/sprint-shots/c2000-streak-tail-before.png` and `docs/sprint-shots/c2000-streak-tail-after.png` plus their nearest-neighbor enlargements `docs/sprint-shots/c2000-streak-tail-crop-before.png` and `docs/sprint-shots/c2000-streak-tail-crop-after.png`. Probe `docs/sprint-probes/c2000-streak-tail.gd`.
 - Five targeted suites passed, including comfort settings, Pause behavior and Guardian bonus stars. Visual validation used the native compatibility renderer, not a Web acceptance test. Verdict: improved.
 - Commit: 46aed736.
+
+## C2001 - ambient streaks pass behind the HUD instead of through its text (Dec 25 19:31 SGT)
+- The shooting star now draws behind the dimmer and HUD. It still crosses the visible sky, but when it passes a control the control's backing dims it and the text draws in front. The star remains non-interactive.
+- Matched native 390x844 Classic capture at 5.23s with the same star tip inside Pause at (298,86). Before, the bright tip crossed the first letters; after, the button backing subdued it and the whole label stayed distinct. Inspected `docs/sprint-shots/c2001-streak-hud-layer-before.png` and `docs/sprint-shots/c2001-streak-hud-layer-after.png`, plus the matched `crop-before` and `crop-after` enlargements. Probe `docs/sprint-probes/c2001-streak-hud-layer.gd`.
+- Six targeted suites passed, including non-interception, HUD draw order, card fit and comfort. Verdict: improved.
+- Commit: 7f2cb5f8.

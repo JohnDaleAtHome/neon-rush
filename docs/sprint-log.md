@@ -10583,3 +10583,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 
 ## Counting rule: follow-ups do not double-count (Dec 26 05:11 SGT)
 - C2041 (guide sentence) and C2042 (cue bus) both complete C2040's volume feature rather than adding separate player-facing improvements, so Dec 26 counts 22, not 24. `docs/tools/sprint-count-audit.py` now carries a per-day `followup` list and prints `counted` next to `validated`; every earlier day is unchanged (counted == validated).
+
+## C2043 - the run history names its cap (Dec 26 05:13 SGT)
+- The stats popup counts every recorded attempt in its totals but keeps only the last 20 runs, and nothing in the history said so: a long save showed "356 recorded attempts" beside "Showing 5 of 20 saved runs" with no word on where the rest went.
+- The history heading now adds "Only the last 20 runs are kept." once the saved history reaches the cap, and a new `HISTORY_LIMIT` constant replaces the four hardcoded 20s (two save paths, the CSV/JSON export, the legacy import).
+- Measured with `docs/sprint-probes/c2043-history-cap.gd`: before, 20 saved runs read "RUN HISTORY | Showing 5 of 20 saved runs | Shown average (5 runs):"; after, the same heading carries the cap line. A 3-run history reads the same before and after, so a new player is not told about a cap they have not reached. Inspected `docs/sprint-shots/c2043-history-cap-after.png` at 390x844 - the line sits between the count and the average, no clipping.
+- Regression: `test_run_history_filters`, `test_run_history_navigation`, `test_run_history_sort`, `test_run_totals`, `test_stats_labels`, `test_history_average`, `test_legacy_migration`, `test_verified_save` - 8/8 pass.
+- Commit: 39f264b9.

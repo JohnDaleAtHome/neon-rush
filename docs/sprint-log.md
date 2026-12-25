@@ -9851,3 +9851,15 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
   variants), test_pause_guard (pause card), test_stats_in_play (retry table) and
   test_guardian_feedback are all green inside the sweep.
 - Slowest: test_difficulty_matrix 32.8s, test_session_proxies 13.1s.
+
+## C1951 - Help says the mochi phase has arches too (Dec 25 10:58 SGT)
+- Change: the MISSION entry in How To Play read "gather six mochi (jump low
+  blocks)", which reads as a low-block-only phase; the phase rolls arches as well
+  (main.gd:1739). It now reads "gather six mochi (jump low blocks, slide under
+  arches)", so Help matches the banner, pause card and retry card fixed in
+  C1947-C1949.
+- Verified: probe `/tmp/c1951-help.gd` at 844x390 - the jump list takes the popup to
+  MODES AND GOALS (scroll 1,710), the section carries the new clause, and the
+  section still renders without clipping (`docs/sprint-shots/c1951-help-modes-844.png`).
+- Tests: test_how_to_play passes with its lock updated to the new sentence.
+- Commit: 79579abd

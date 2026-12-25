@@ -6474,7 +6474,12 @@ func open_stats():
    # C1931: the compact recent-runs list dropped when each run happened, so a
    # player had to open the full history to tell a fresh run from an old one.
    var when := friendly_run_date(str(entry.get("completed_at","")))
-   recent_lines.append("%s  %d pts / %dm / %d treats / %s%s" % [display_mode(str(entry.get("mode",""))), int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), (" \u00b7 " + when) if when != "" else ""])
+   # C1954: a story row in the compact list named no level, so two runs of
+   # different chapters looked identical at a glance.
+   var mode_tag := display_mode(str(entry.get("mode","")))
+   if str(entry.get("mode","")) == "story" and entry.has("level"):
+    mode_tag += " L%d" % clampi(int(entry.get("level",1)), 1, LEVEL_NAMES.size())
+   recent_lines.append("%s  %d pts / %dm / %d treats / %s%s" % [mode_tag, int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), (" \u00b7 " + when) if when != "" else ""])
   # C1932: the list quietly stopped at five runs, so a player with a long
   # history could take those five for all of it. Name the cut in the heading,
   # the way the full history popup names its own ("Showing 5 of 12").

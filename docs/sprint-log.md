@@ -10095,3 +10095,12 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected `docs/sprint-shots/c1973-focus-before.png` and `docs/sprint-shots/c1973-focus-after.png` (844x390): the title and action remain in view and the action gains a focus outline. The probe used the dropdown's index activation signal followed by real key events for Enter. No controller or physical touch claims.
 - Passed test_scroll_keys (all Settings jump targets now assert visible focus in their own section), test_how_to_play, test_settings_footer, test_popup_focus and test_control_options. No gameplay changed. Verdict: improved.
 - Commit: 5ee44442.
+
+## Full 113-suite sweep - Dec 25 14:53 SGT (through C1973)
+- 113/113 passed, 0 failed (`/tmp/logs-sw16`), verified all 113 final verdicts against the current root suite list. The second chunk reached the command limit just before its last test; that test passed at the start of the next chunk. Settings footer and scroll/focus checks also passed under the shared runner.
+
+## C1974 - Help names the sound shortcut's scope (Dec 25 14:55 SGT)
+- Before: Keyboard Help said only M, although typing it while reading Help does nothing. Now it says M works with popups closed and offers the Sound section in Settings instead. No key routing, sound defaults or gameplay changed.
+- Checked the real M event with Help open and closed: the open popup kept sound off; after closing the popup, M enabled sound. Inspected the 844x390 `docs/sprint-shots/c1974-help-sound-before.png` and `docs/sprint-shots/c1974-help-sound-after.png`: the new guidance is fully visible in the scroll window.
+- Four suites passed after the copy edit: test_how_to_play (updated both wording locks), test_settings_footer, test_scroll_keys and test_popup_focus. Verdict: improved.
+- Commit: 2719724d.

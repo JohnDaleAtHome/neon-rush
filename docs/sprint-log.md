@@ -10686,3 +10686,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2055-chase-pause-distance.gd` checks 190.0, 199.9, 200.8 and 201.0m against the same 200m best. Inspected both 390x844 captures (`docs/sprint-shots/c2055-chase-pause-*.png`); the corrected line fits the pause card. Targeted 3/3 covers under, tied and new distances alongside the existing results behavior.
 - Full native regression 113/113 on exact code commit 80bc5c1e (`/tmp/logs-sw62`), recorded before push. No deployment or release.
 - Commit: 80bc5c1e.
+
+## C2056 - mark the treat record in run history (Dec 26, SGT)
+- History already credited score and distance records, but sorting by Most treats could still show an ordinary top row if the actual record had aged out. A run that matches its mode's positive saved treat record now carries `MOST TREATS` alongside any score or distance tags. Ties are labeled, and missing records are never inferred from the visible rows.
+- `docs/sprint-probes/c2056-treat-best.gd` shows an 18-treat Classic record and a 12-treat non-record. Both 390x844 captures were inspected (`docs/sprint-shots/c2056-treat-best-*.png`); the new tag stays together on the wrapped badge line. Regressions check ties, a lower run, no stored treat record and no history reorder.
+- Targeted 4/4. Full native regression 113/113 on exact code commit d86b0937 (`/tmp/logs-sw63`), recorded before push. No gameplay, balance, deployment or release changes.
+- Commit: d86b0937.

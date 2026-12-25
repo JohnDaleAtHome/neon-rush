@@ -9985,3 +9985,10 @@ portrait size:
   test_run_totals, test_near_miss, test_daily_ritual, test_shadow_readouts,
   test_shadow_creep.
 - Commit: 70781305
+
+## Full 112-suite sweep - Dec 25 12:30 SGT (after C1959)
+- 112/112 passed, 0 failed (`/tmp/logs-sw13`; chunks of 21/41/50). Run because
+  C1959 touches the run-end path (`finish_run`), not only display text.
+- test_daily_ritual, test_game_feel, test_stats_in_play and test_shadow_creep are
+  green, confirming the narrow chip edit leaves the settled results state alone.
+- Slowest: test_difficulty_matrix 33.8s, test_session_proxies 13.0s.

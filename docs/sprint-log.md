@@ -9720,3 +9720,19 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
   panels), so it belongs in a report to Vic, not a unilateral change.
 - Also skipped: switching the pause summary's "pts - m - treats" separators to the
   middle dot. Four suites lock that exact string, and the gain is cosmetic.
+
+## C1940 - jump straight to a section of How To Play (Dec 25 08:49 SGT)
+- Change: How To Play is 5,165px tall at 844x390, so finding one section meant
+  scrolling past everything before it. A "JUMP TO A SECTION" OptionButton now sits
+  under the top BACK TO SETTINGS button; picking a section sets the scroll to that
+  heading's own y. The gold heading colour is applied from a collected `headings`
+  array rather than by child index, so the jump row does not disturb it.
+- Verified: probe `/tmp/c1940-help.gd` at 844x390 - jump list present with 9 items
+  (placeholder + 8 sections), selecting READ THE TRACK moves the scroll 0 -> 2951,
+  which is that heading's measured y; the screenshot shows the section's heading at
+  the top of the window. Content grew 5,165 -> 5,218px (the 44px row) to save
+  scrolling through the rest. Before/after: `docs/sprint-shots/c1940-help-before.png`
+  (the C1926 wide-frame shot, no jump row), `-after.png`.
+- Tests: 4/4 - test_how_to_play (child indices updated and the jump list asserted),
+  test_popup_focus, test_settings_footer, test_scroll_keys.
+- Commit: e7c7b7a0

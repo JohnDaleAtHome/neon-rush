@@ -155,6 +155,11 @@ func run():
  g.summary_scroll.scroll_vertical = 0
  g.action.grab_focus()
  await process_frame
+ await pad_button(JOY_BUTTON_RIGHT_SHOULDER)
+ assert(is_equal_approx(g.summary_scroll.scroll_vertical, bar.max_value - bar.page), "a shoulder button can read the last page without leaving Retry")
+ assert(g.action.has_focus() and not g.running, "paging does not activate Retry")
+ await pad_button(JOY_BUTTON_LEFT_SHOULDER)
+ assert(g.summary_scroll.scroll_vertical == 0 and g.action.has_focus(), "the other shoulder button pages back toward the top")
  await pad_button(JOY_BUTTON_DPAD_UP)
  assert(g.summary_cue.has_focus(), "D-pad Up can reach the more-below action")
  await pad_button(JOY_BUTTON_A)

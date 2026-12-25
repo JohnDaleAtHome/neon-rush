@@ -5657,16 +5657,25 @@ func handle_summary_touch(event, canceled: bool) -> bool:
   return true
  return false
 
-func _input(event):
- if event is InputEventJoypadButton and event.pressed and not popup_stack.is_empty():
+func page_from_shoulder(event: InputEventJoypadButton) -> bool:
+ if not event.pressed: return false
+ var key: int
+ match event.button_index:
+  JOY_BUTTON_LEFT_SHOULDER: key = KEY_PAGEUP
+  JOY_BUTTON_RIGHT_SHOULDER: key = KEY_PAGEDOWN
+  _: return false
+ if not popup_stack.is_empty():
   var top: PanelContainer = popup_stack.back()
-  if top.has_meta("controller_page_picker"):
-   var picker := top.get_meta("controller_page_picker") as OptionButton
-   if is_instance_valid(picker) and not picker.get_popup().visible:
-    if event.button_index == JOY_BUTTON_LEFT_SHOULDER or event.button_index == JOY_BUTTON_RIGHT_SHOULDER:
-     if popup_page_key(KEY_PAGEUP if event.button_index == JOY_BUTTON_LEFT_SHOULDER else KEY_PAGEDOWN):
-      get_viewport().set_input_as_handled()
-      return
+  if not top.has_meta("controller_page_picker"): return false
+  var picker := top.get_meta("controller_page_picker") as OptionButton
+  return is_instance_valid(picker) and not picker.get_popup().visible and popup_page_key(key)
+ if not panel.visible or mode_select.get_popup().visible: return false
+ return summary_page_key(key)
+
+func _input(event):
+ if event is InputEventJoypadButton and page_from_shoulder(event):
+  get_viewport().set_input_as_handled()
+  return
  # Consume releases even in menus/pause so canceled IDs cannot leak into a later tap.
  var web_canceled = event is InputEventScreenTouch and not event.pressed and preload("res://scripts/web_touch_cancel.gd").consume(event.index)
  if (event is InputEventScreenTouch or event is InputEventScreenDrag or summary_touch_index >= 0) and handle_summary_touch(event, web_canceled or (event is InputEventScreenTouch and event.canceled)):

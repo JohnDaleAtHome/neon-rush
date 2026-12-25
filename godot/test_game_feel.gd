@@ -176,56 +176,67 @@ func run():
  # be longer than the takeoff, landing or slide clip it is meant to observe.
  # Slow the game clock so a frame always spans less game time than the clips.
  Engine.time_scale=0.25
+ # C2019b: step the jump arc with a fixed delta. On a loaded box a headless
+ # frame can be longer than the takeoff, air or landing clip it is meant to
+ # observe, which skipped the air pose entirely (this assert failed on the
+ # unmodified tree at 00:05). Fixed steps keep every clip observable.
+ var step: float = 1.0/60.0
+ g.set_process(false)
  g.input_action(0)
- await process_frame
+ g._process(step)
  assert(g.current_action=="Jump" and g.takeoff_t>0.0,"a jump opens with the takeoff clip")
- var air_frames=0
- while g.takeoff_t>0.0 and air_frames<600: await process_frame; air_frames+=1
+ var air_steps=0
+ while g.takeoff_t>0.0 and air_steps<600: g._process(step); air_steps+=1
  assert(g.current_action=="Jump_Idle" and g.height>0.05,"the air pose holds after takeoff")
  # W26 cycle 717: the landing-spot shadow spreads and fades with height,
  # then hugs the road again on touchdown - in every motion mode.
  assert(g.player_shadow.scale.x<0.95 and g.player_shadow.material_override.albedo_color.a<0.28,"the shadow spreads mid-jump")
+ # The air pose has to hold across the arc, not just on one frame.
+ var hold_steps=0
+ var pose_steps=0
+ while g.height>0.05 and hold_steps<600:
+  g._process(step); hold_steps+=1
+  if g.current_action=="Jump_Idle": pose_steps+=1
+ assert(pose_steps>=5,"the air pose holds across the arc")
  # W26 cycle 710: touchdown plays the shipped landing clip briefly, then Run.
- var touch_frames=0
- while g.height>0.05 and touch_frames<600: await process_frame; touch_frames+=1
- await process_frame
  assert(g.current_action=="Jump_Land" and g.land_t>0.0,"touchdown plays the landing clip")
  var run_frames=0
- while g.current_action=="Jump_Land" and run_frames<600: await process_frame; run_frames+=1
+ while g.current_action=="Jump_Land" and run_frames<600: g._process(step); run_frames+=1
  assert(g.current_action=="Run" and g.land_t==0.0,"Run resumes after the landing clip")
  assert(g.player_shadow.scale.x==1.0 and absf(g.player_shadow.material_override.albedo_color.a-0.3)<0.001,"the shadow hugs the road on the ground")
  # W26 cycle 714: a slide entry squashes like takeoff and landing do, then
  # the scale settles while the Duck clip holds.
  g.input_action(2)
- await process_frame
+ g._process(step)
  assert(g.current_action=="Duck" and g.squash_t>0.0 and g.squash_amp<0.0,"a slide entry squashes")
  var squash_frames=0
- while g.squash_t>0.0 and squash_frames<600: await process_frame; squash_frames+=1
+ while g.squash_t>0.0 and squash_frames<600: g._process(step); squash_frames+=1
  assert(g.player.scale==Vector3.ONE,"the slide squash settles")
  # W26 cycle 715: the release springs back with a small stretch, then
  # settles into Run.
  var release_frames=0
- while g.slide_time>0.0 and release_frames<900: await process_frame; release_frames+=1
+ while g.slide_time>0.0 and release_frames<900: g._process(step); release_frames+=1
  assert(g.squash_t>0.0 and g.squash_amp>0.0,"the slide release stretches")
  release_frames=0
- while g.squash_t>0.0 and release_frames<600: await process_frame; release_frames+=1
+ while g.squash_t>0.0 and release_frames<600: g._process(step); release_frames+=1
  assert(g.player.scale==Vector3.ONE and g.current_action=="Run","the slide release settles into Run")
  # W26 cycle 713: the launch-pad crossing hop opens with the takeoff clip
  # and meets the ground with the landing clip, like an ordinary jump.
  g.options.sound=false;g.stop_audio()
  g.begin_unlock()
  var hop_frames=0
- while g.takeoff_t==0.0 and hop_frames<900: await process_frame; hop_frames+=1
+ while g.takeoff_t==0.0 and hop_frames<900: g._process(step); hop_frames+=1
  assert(g.current_action=="Jump","the crossing hop opens with the takeoff clip")
  var shadow_frames=0
- while g.height<1.0 and shadow_frames<600: await process_frame; shadow_frames+=1
+ while g.height<1.0 and shadow_frames<600: g._process(step); shadow_frames+=1
  assert(g.player_shadow.scale.x<0.85 and g.player_shadow.material_override.albedo_color.a<0.24,"the launch-pad hop updates the shadow in the air")
  hop_frames=0
- while g.land_t==0.0 and hop_frames<900: await process_frame; hop_frames+=1
+ while g.land_t==0.0 and hop_frames<900: g._process(step); hop_frames+=1
  assert(g.current_action=="Jump_Land","the crossing hop lands with the landing clip")
  assert(is_equal_approx(g.player_shadow.scale.x,1.0),"the launch-pad shadow restores at touchdown")
  # Back to real time for the sections that measure lockouts in game seconds.
  Engine.time_scale=1.0
+ g.set_process(true)
  g.queue_free();await process_frame
  # W26 cycle 708: a moonlight shot throws the shipped Punch clip in full
  # motion, hands back to Run, and stays a plain shot under light quality.

@@ -10046,3 +10046,19 @@ each one deliberate.
   the verdicts came from direct headless runs with isolated XDG dirs (the same
   isolation tools/run_tests.py uses); the next sweep re-confirms under the runner.
 - Commit: 5d3004fb
+
+## C1968 - the dense results card now fits both orientations (Dec 25 13:40 SGT)
+No change shipped: this closes the open finding recorded at c1872 ("a dense result
+card still runs past a 390px-tall landscape screen by about one button, and the
+portrait 320x568 dense card also loses its last control"). The scrolling summary
+(C1875) and the wide frame (C1926/C1928) fixed it in the months since.
+- Measured with `/tmp/c1967-dense.gd`, chase death with a saved record (the densest
+  card: hazard cause, advice, totals, both records, breakdown):
+  - 320x568 portrait (475x844 logical): summary does not scroll, six buttons end at
+    y=690 of 844 - 154px of margin (`docs/sprint-shots/c1967-dense-chase-320.png`).
+  - 844x390 landscape (1082x500 logical): summary scrolls in its 132px window with
+    the "more below" cue, six buttons end at y=492 of 500 - 8px of margin
+    (`docs/sprint-shots/c1967-dense-chase-844x390.png`).
+- The 8px landscape margin is the one tight spot left; it is inside the screen and
+  the summary scrolls, so no design change is needed. If a future cycle adds a line
+  to the results card, re-check this measurement before shipping.

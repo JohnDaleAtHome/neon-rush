@@ -10453,4 +10453,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2027-picker-distance-record.gd` (Classic best 4,200; Chase best 0 with an 820m distance): before, item 4 reads "CHASE"; after, "CHASE - best 820m". Inspected `docs/sprint-shots/c2027-picker-{before,after}.png` - the longer label fits the picker button and the menu below it does not move.
 - A score record still wins when a mode has both, so no existing label changes.
 - Regression: `test_stats_in_play` now asserts "CHASE - best 820m" and the bare "CHASE" when no record exists. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_opening_card` 3/3 pass.
-- Commit: pending at write time.
+- Commit: 4e3fbe8a.

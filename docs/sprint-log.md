@@ -10526,3 +10526,6 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2036-results-gold-runs.gd` (Classic, three gold runs before this one): before, the card reads "Gold goal met! Best 4,200 pts" and goes straight to the best distance; after, "Gold runs: 4" sits under it, and the picker below reads "CLASSIC · PB 4,200 · 4 gold runs". Inspected `docs/sprint-shots/c2036-gold-runs-{before,after}.png` - the extra line fits and the RETRY button does not move.
 - Regression: `test_chip_settle` seeds two gold runs, finishes a gold run and asserts "Gold runs: 3". Fast subset on this tree: `test_stats_in_play`, `test_pause_guard`, `test_shadow_creep`, `test_daily_ritual`, `test_chip_settle` 5/5 pass.
 - Commit: dd55431e.
+
+## Full regression on 9fed243b (Dec 26 04:07 SGT)
+- 113/113: 112 suites through the runner in `/tmp/logs-sw43` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2034, C2035 and C2036. Automated native coverage only, no Web or physical-device acceptance.

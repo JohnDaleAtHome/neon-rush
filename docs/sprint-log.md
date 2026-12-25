@@ -10600,3 +10600,11 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 
 ## Full regression on d2ba16f6 (Dec 26 05:20 SGT)
 - 113/113 through the runner in `/tmp/logs-sw49` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, `test_game_feel` included and passing (17.84s, `GAME_FEEL_TEST_PASS`). Covers C2043 and C2044.
+
+## C2045 - the totals name the day they started (Dec 26 05:27 SGT)
+- The stats popup opened with "Totals tracked since the game update" - a date the player cannot check. The totals now record the first day this browser tracked a run and name it.
+- The date is stored in the totals block only when the scope is this engine update, so a save carrying legacy totals keeps its "Includes totals from before the game update" wording, and a save written before this change keeps the old line instead of inventing a date. The numeric restore loop skips the new string field.
+- Measured with `docs/sprint-probes/c2045-totals-since.gd`: before, a fresh browser with one finished run read "Totals tracked since the game update"; after, the same run reads "Totals tracked since Dec 26, 2026"; a save with no recorded day reads the old wording in both. Inspected `docs/sprint-shots/c2045-totals-after.png` at 390x844.
+- Fast subset: `test_run_totals`, `test_verified_save`, `test_browser_save`, `test_legacy_migration`, `test_stats_labels`, `test_preferences_backup` - 6/6 pass.
+- Full 113-suite on the exact game tree **8f6c85f7**: 113/113 through the runner in `/tmp/logs-sw50` (three resumable batches, `--timeout 150` for this sandbox only), no FAIL or TIMEOUT, `test_game_feel` 17.92s `GAME_FEEL_TEST_PASS`. Pushed only after this verdict.
+- Commit: 8f6c85f7.

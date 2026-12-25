@@ -10413,3 +10413,6 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2022-distance-mark-thousands.gd` (same run, distance stepped to 1000.5m with the previous mark at 900m): before, pop "1000m!" against HUD "1,000m"; after, pop "1,000m!". The reduced-motion text path was checked the same way at 1,200m ("1,200m"). Inspected `docs/sprint-shots/c2022-distance-mark-{before,after}.png`.
 - Fast subset on this tree: `test_stats_in_play`, `test_hud_telemetry`, `test_bridge_payoffs`, `test_daily_ritual` 4/4 pass. Display-only change; the hourly full pass follows on the next cycle.
 - Commit: 3014e360.
+
+## Full regression on 2842e2aa (Dec 26 00:58 SGT)
+- 113/113: 112 suites through the runner in `/tmp/logs-sw33` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2021 and C2022. Automated native coverage only, no Web or physical-device acceptance.

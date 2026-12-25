@@ -10407,3 +10407,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Regression: `test_history_average` now also locks a four-digit average ("4,200 pts / 640m / 24.0 treats / 1m 35s"); `test_run_history_sort` builds its expected metric through the same formatter.
 - Fast subset on this tree: `test_history_average`, `test_run_history_sort`, `test_run_history_navigation`, `test_stats_in_play`, `test_chip_settle` 5/5 pass. Display-only change; the hourly full pass follows on the next cycle.
 - Commit: b89b4a91.
+
+## C2022 - distance marks past 999m group thousands like the HUD (Dec 26 00:44 SGT)
+- Every 100m the run pops its distance ("500m!", and the reduced-motion text line says the same). Past 999m that pop printed raw numbers - "1000m!" - while the HUD row one line away read "1,000m". One number, two spellings, in the same glance.
+- Measured with `docs/sprint-probes/c2022-distance-mark-thousands.gd` (same run, distance stepped to 1000.5m with the previous mark at 900m): before, pop "1000m!" against HUD "1,000m"; after, pop "1,000m!". The reduced-motion text path was checked the same way at 1,200m ("1,200m"). Inspected `docs/sprint-shots/c2022-distance-mark-{before,after}.png`.
+- Fast subset on this tree: `test_stats_in_play`, `test_hud_telemetry`, `test_bridge_payoffs`, `test_daily_ritual` 4/4 pass. Display-only change; the hourly full pass follows on the next cycle.
+- Commit: pending at write time.

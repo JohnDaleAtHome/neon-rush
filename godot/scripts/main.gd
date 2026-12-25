@@ -2868,17 +2868,19 @@ func _process(dt):
    # C1900: at 1.4 the pop landed on the runner's head and hid the character
    # at the moment the player is dodging. 2.2 clears the head and stays well
    # under the HUD bars.
-   spawn_score_pop(player.position + Vector3(0, 2.2, 0), "%dm!" % [dist_mark * 100] if big else "%dm" % [dist_mark * 100], Color("ffe9a8") if big else Color("d8ccff"))
+   # C2022: past 999m these marks printed "1000m" while the HUD row read
+   # "1,000m" - one number, two spellings, one glance apart.
+   spawn_score_pop(player.position + Vector3(0, 2.2, 0), "%sm!" % format_result_number(dist_mark * 100) if big else "%sm" % format_result_number(dist_mark * 100), Color("ffe9a8") if big else Color("d8ccff"))
   # W26 cycle 604: text parity for the big marks (c174/c175) - a feel-gated
   # pop and a chime leave reduced-motion players no word on the milestone.
   if big:
-   pickup_feedback = "%dm!" % [dist_mark * 100]
+   pickup_feedback = "%sm!" % format_result_number(dist_mark * 100)
    pickup_feedback_time = 1.2
   # W26 cycle 833: the 100m marks were a feel-gated pop with no chime and no
   # text - reduced-motion and light-mode players got no word until 500m.
   # Give the small marks the same text parity c604 gave the big ones.
   else:
-   pickup_feedback = "%dm" % [dist_mark * 100]
+   pickup_feedback = "%sm" % format_result_number(dist_mark * 100)
    pickup_feedback_time = 1.2
  var best_just_announced := check_new_best()
  var score_best_note: AudioStreamPlayer = audio_players.back() if best_just_announced and options.sound else null

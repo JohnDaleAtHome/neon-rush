@@ -39,6 +39,7 @@ func run():
  g._process(0.05)
  assert(g.gold_flash.visible and g.hurt_flash.visible and g.hurt_edge.visible)
  assert(g.shake > 0.0 and g.camera.position != g.FEEL_CAMERA_BASE)
+ assert(g.hud.scale.x > 1.0 and g.hud.self_modulate != Color.WHITE)
  g.on_action()
  assert(g.running and g.run_fade.visible)
  assert(g.shake == 0.0 and g.camera.position == g.FEEL_CAMERA_BASE)
@@ -49,5 +50,20 @@ func run():
  g._process(0.1)
  assert(g.gold_flash_t == 0.0 and g.hurt_flash_t == 0.0 and g.hurt_edge_t == 0.0)
  assert(g.shake == 0.0 and g.camera.position == g.FEEL_CAMERA_BASE)
+ assert(g.hud_pulse == 0.0 and g.hud.scale == Vector2.ONE and g.hud.self_modulate == Color.WHITE)
+ # Restart after earning dew, and confirm that earning dew in the next run can still pulse.
+ g.mode = "story"
+ g.start_level()
+ g.dew = 1
+ g._process(0.05)
+ assert(g.progress_label.scale.x > 1.0 and g.progress_label.self_modulate != Color.WHITE)
+ g.toggle_pause()
+ g.request_discard("restart")
+ g.request_discard("restart")
+ g._process(0.1)
+ assert(g.running and g.dew == 0 and g.progress_pulse == 0.0 and g.progress_label.scale == Vector2.ONE and g.progress_label.self_modulate == Color.WHITE)
+ g.dew = 1
+ g._process(0.05)
+ assert(g.progress_label.scale.x > 1.0)
  print("PASS chip settles the best line after a run")
  quit()

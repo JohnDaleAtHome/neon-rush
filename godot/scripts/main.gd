@@ -1570,6 +1570,15 @@ func start_level(play_start_cue: bool = true):
  # The new camera starts centered even after a rapid retry from a hit.
  shake = 0.0
  camera.position = FEEL_CAMERA_BASE
+ # A score or dew pulse must belong to this attempt, not the last pickup.
+ hud_pulse = 0.0
+ hud_pulse_score = 0
+ hud.scale = Vector2.ONE
+ hud.self_modulate = Color.WHITE
+ progress_pulse = 0.0
+ progress_pulse_dew = 0
+ progress_label.scale = Vector2.ONE
+ progress_label.self_modulate = Color.WHITE
  for effects in [score_pops, feel_bursts, collect_sparks, whooshes]:
   for effect in effects:
    if is_instance_valid(effect.node):

@@ -17,6 +17,14 @@ static func open(game):
  body.size_flags_horizontal=Control.SIZE_EXPAND_FILL
  body.add_theme_font_size_override("font_size",15)
  list.add_child(body)
+ # C1944: the notice runs several screens; offer the same way back that How To
+ # Play has (C1942). Kept before the close button so the last child is unchanged.
+ var to_top=Button.new()
+ to_top.text="BACK TO TOP"
+ to_top.custom_minimum_size.y=44
+ var credits_scroll=list.get_parent() as ScrollContainer
+ to_top.pressed.connect(func(): credits_scroll.scroll_vertical = 0)
+ list.add_child(to_top)
  var close=Button.new()
  close.text="BACK TO SETTINGS"
  close.custom_minimum_size.y=44

@@ -10543,3 +10543,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2038-settings-preview-distance.gd` (RUN STATS section, scrolled): before, "Preview: CLASSIC  120 pts | 48 m  3 treats  12s"; after, "48m". Inspected `docs/sprint-shots/c2038-settings-preview-before/after.png` - the preview box and the rows around it are unchanged.
 - Regression: `test_hud_telemetry` now checks the preview writes "48m" and no "48 m". Fast subset on this tree: `test_hud_telemetry` 1/1 pass.
 - Commit: dd3b0c33.
+
+## C2039 - the guide explains the picker's pace words and gold runs (Dec 26 04:35 SGT)
+- Tonight's picker and pause-card changes introduced the pace words and a gold-run count; the guide's MODES AND GOALS section still described only the modes themselves, so a player had no in-game explanation of the new labels.
+- The section now says the picker names each mode's record or its pace before one exists, that the pause card repeats the pace, and that meeting the gold goal adds to that mode's gold runs shown on the results card, the picker and in THIS BROWSER STATS.
+- Verified by the section text and `test_how_to_play`, which now asserts the new sentences; no layout change (the section already scrolls).
+- Commit: pending at write time.

@@ -20,6 +20,7 @@ func run():
  assert("Turn on Taller touch buttons if you want more room to tap." in help.SECTIONS[1][1])
  assert("Turn it off in Settings to avoid stray jumps. Swipe up still works." in help.SECTIONS[1][1])
  assert("Swipe up just before landing to jump again as you touch down." in help.SECTIONS[1][1])
+ assert("See “more below” on a pause or results card? Drag the summary up or tap the cue to read more. The buttons stay in place." in help.SECTIONS[1][1])
  # C1927: the CHASE section documents the live countdown the HUD gained in
  # C1923, so the reference and the HUD row say the same thing.
  assert("From 14m the HUD row also counts down, like closes in 2.7s, so you can see the band coming before it starts. At TOO CLOSE! the HUD row names the treats that clear the band instead." in help.SECTIONS[4][1])

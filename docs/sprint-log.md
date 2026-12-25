@@ -10396,4 +10396,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The live chase HUD row reads "Shadow 12.5m back · closes in 5.9s" while the pause card read "Shadow 12.5m behind  /  Hearts 3" for the same readout - one fact, two words, on two screens a player moves between every pause.
 - Measured with `docs/sprint-probes/c2020-pause-shadow-word.gd` (matched chase, same gap and seed): before, HUD "Shadow 12.5m back · closes in 5.9s" against pause "Shadow 12.5m behind  /  Hearts 3"; after, both read "back". Inspected `docs/sprint-shots/c2020-shadow-word-{before,after}.png`.
 - Fast subset on this tree: `test_pause_guard`, `test_shadow_creep`, `test_shadow_readouts`, `test_hud_telemetry` 4/4 pass. Text-only change, no gameplay logic touched; the hourly full pass runs on the next cycle.
-- Commit: pending at write time (see the cycle's follow-up).
+- Commit: c6e1dc09.

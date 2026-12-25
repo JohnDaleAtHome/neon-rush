@@ -15,6 +15,12 @@ func key(k: int) -> void:
  up.physical_keycode = k
  up.pressed = false
  root.push_input(up)
+func shoulder(button: JoyButton) -> void:
+ for pressed in [true, false]:
+  var event := InputEventJoypadButton.new()
+  event.button_index = button
+  event.pressed = pressed
+  root.push_input(event)
 func dense_card(g) -> void:
  g.stats["chase"] = {"best": 4200, "distance": 640, "treats": 40, "seconds": 300, "runs": 9, "golds": 1}
  g.mode = "chase"
@@ -127,6 +133,11 @@ func run():
  key(KEY_HOME)
  for i in range(3): await process_frame
  assert(popup_scroll.scroll_vertical == 0, "Home must return a popup to the top")
+ var help_focus := root.gui_get_focus_owner()
+ shoulder(JOY_BUTTON_RIGHT_SHOULDER)
+ assert(popup_scroll.scroll_vertical == int(popup_scroll.size.y * 0.85), "controller can page through Help without skipping sections")
+ shoulder(JOY_BUTTON_LEFT_SHOULDER)
+ assert(popup_scroll.scroll_vertical == 0 and root.gui_get_focus_owner() == help_focus, "controller pages back without moving button focus")
  for view in ["help", "credits"]:
   if view == "credits":
    g.popup_stack.back().queue_free()

@@ -9844,3 +9844,10 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
 - Tests: 4/4 - test_stats_in_play (its retry table covers the low-block cases and is
   unchanged), test_pause_guard, test_systems, test_guardian_feedback.
 - Commit: 913e2676
+
+## Full 112-suite sweep - Dec 25 10:49 SGT (after C1947-C1949)
+- 112/112 passed, 0 failed (`/tmp/logs-sw11`; chunks of 21/41/50).
+- Covers the mission cue work: test_systems (banner, both button and touch
+  variants), test_pause_guard (pause card), test_stats_in_play (retry table) and
+  test_guardian_feedback are all green inside the sweep.
+- Slowest: test_difficulty_matrix 32.8s, test_session_proxies 13.1s.

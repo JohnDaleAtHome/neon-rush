@@ -10397,3 +10397,6 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2020-pause-shadow-word.gd` (matched chase, same gap and seed): before, HUD "Shadow 12.5m back · closes in 5.9s" against pause "Shadow 12.5m behind  /  Hearts 3"; after, both read "back". Inspected `docs/sprint-shots/c2020-shadow-word-{before,after}.png`.
 - Fast subset on this tree: `test_pause_guard`, `test_shadow_creep`, `test_shadow_readouts`, `test_hud_telemetry` 4/4 pass. Text-only change, no gameplay logic touched; the hourly full pass runs on the next cycle.
 - Commit: c6e1dc09.
+
+## Full regression on 524657f5 (Dec 26 00:37 SGT)
+- 113/113: 112 suites through the runner in `/tmp/logs-sw31` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Automated native coverage only, no Web or physical-device acceptance.

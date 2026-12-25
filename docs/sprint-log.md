@@ -9879,3 +9879,15 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
   test_story_voice (story L4's own banner is a separate string and unchanged),
   test_systems, test_pause_guard.
 - Commit: ecc4ed3e
+
+## C1953 - name the story level in run history rows (Dec 25 11:19 SGT)
+- Change: a story attempt in the run history read "Level 2 - attempt", so a player
+  had to count chapters to know which one it was. Rows now read "Level 2 · Silver
+  Dunes · attempt" (and "Level 6 · Guanghan Palace · reunion"). The level index is
+  clamped to the six names, so an out-of-range save cannot break the label.
+- Verified: probe `/tmp/c1953-history.gd` with three seeded story runs at 844x390 -
+  widest row 280px of the 532px label, no wrap; screenshot
+  `docs/sprint-shots/c1953-history-levels-844.png`.
+- Tests: 6/6 - test_stats_labels, test_run_history_filters, test_run_history_navigation,
+  test_run_history_sort, test_stats_in_play, test_browser_save.
+- Commit: 269cd7db

@@ -98,6 +98,11 @@ func run():
  g.options.motion=true;g.update_hud()
  assert(g.hud.modulate.is_equal_approx(Color(1.0,0.75,0.75)),"reduced motion keeps the original steady tint")
  g.options.motion=false;g.hearts=3;g.elapsed=original_elapsed;g.update_hud()
+ # The feel windows below wait in real time with the runner idle. On a slow
+ # renderer a stray hazard could end the run and leave the later cues unbuilt,
+ # which surfaced as a Nil crash rather than a failed check.
+ g.hearts=99
+ g.spawn_time=9999.0
  # W26 cycle 741: the collect-spark pass must not erase the HUD tint.
  g.spawn_collect_spark(g.player.position)
  g.hud_pulse_score=g.score-12.0
@@ -115,10 +120,18 @@ func run():
  for old_burst in g.find_children("FeelBurst","Node3D",true,false): old_burst.queue_free()
  await process_frame
  g.hurt()
+ # hit-stop runs for 80ms, which can be shorter than one frame on a software
+ # renderer, so this used to assert a state that had already ended on a slow
+ # machine (reported as FAIL or TIMEOUT depending on speed). Check the start,
+ # the slowed clock and the guard where they are set, then the restoration.
+ assert(g.hit_stop_active,"hit-stop engages")
+ assert(Engine.time_scale<1.0,"hit-stop slows the clock while it runs")
+ var hit_stop_clock: float = Engine.time_scale
+ g.hit_stop(0.08)
+ assert(g.hit_stop_active and Engine.time_scale==hit_stop_clock,"a second hit-stop does not restack the clock")
  await process_frame
  assert(g.find_children("FeelBurst","Node3D",true,false).size()==1,"hurt spawns one burst")
  assert(g.shake>0.2,"hurt shakes the camera")
- assert(g.hit_stop_active,"hit-stop engages")
  await create_timer(0.3,true,false,true).timeout
  assert(Engine.time_scale==1.0 and not g.hit_stop_active,"hit-stop restores the clock")
  var with_effects=await avg_process_frames(60)
@@ -130,9 +143,10 @@ func run():
  assert(g.camera.position==g.FEEL_CAMERA_BASE,"camera settles back")
  # W26 cycle 700: full motion paints the band on the hit side too.
  g.guard=0;g.hurt(-1.0)
- await process_frame
+ # hurt() paints these itself; a frame later a long frame can outlive the fade.
  assert(g.hurt_edge.visible and g.hurt_edge.anchor_left<0.001 and absf(g.hurt_edge.anchor_right-0.38)<0.001,"full motion paints the left band on a left-side hit")
  assert(g.hurt_flash.visible,"full motion keeps the full-screen flash")
+ await process_frame
  assert(g.dimmer.get_index()<g.hurt_flash.get_index() and g.hurt_flash.get_index()<g.hurt_edge.get_index() and g.hurt_edge.get_index()<g.hud.get_index(),"full-motion hit cues compose in front of dimming, behind the readouts")
  # W26 cycle 702: full motion keeps the same aura fade, with its motion.
  g.magnet_time=1.0
@@ -158,6 +172,10 @@ func run():
  # W26 cycle 709: a jump opens with the shipped takeoff clip, holds the air
  # pose, and lands back into Run. All waits are frame-based: headless FPS is
  # uncapped, so real-time waits drift against game time.
+ # C2018: these waits are frame-based, and on a software renderer one frame can
+ # be longer than the takeoff, landing or slide clip it is meant to observe.
+ # Slow the game clock so a frame always spans less game time than the clips.
+ Engine.time_scale=0.25
  g.input_action(0)
  await process_frame
  assert(g.current_action=="Jump" and g.takeoff_t>0.0,"a jump opens with the takeoff clip")
@@ -206,6 +224,8 @@ func run():
  while g.land_t==0.0 and hop_frames<900: await process_frame; hop_frames+=1
  assert(g.current_action=="Jump_Land","the crossing hop lands with the landing clip")
  assert(is_equal_approx(g.player_shadow.scale.x,1.0),"the launch-pad shadow restores at touchdown")
+ # Back to real time for the sections that measure lockouts in game seconds.
+ Engine.time_scale=1.0
  g.queue_free();await process_frame
  # W26 cycle 708: a moonlight shot throws the shipped Punch clip in full
  # motion, hands back to Run, and stays a plain shot under light quality.
@@ -216,7 +236,9 @@ func run():
  await process_frame
  g.input_action(3)
  assert(g.current_action=="Punch" and g.react_t>0.0,"a guardian shot throws a punch")
- await create_timer(0.5,true,false,true).timeout
+ # Poll the lockout instead of assuming real time and game time match.
+ var punch_frames=0
+ while g.current_action=="Punch" and punch_frames<900: await process_frame; punch_frames+=1
  assert(g.current_action=="Run","Run resumes after the punch")
  # W26 cycle 711: a landed hit flashes the guardian's body in full motion,
  # then the state art returns. The boss clock and lane are pinned mid-window
@@ -468,4 +490,5 @@ func run():
  assert(g.message.text.contains("9,000\u00a0pts"),"the long count settles on the final score")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
+ Engine.time_scale=1.0
  quit()

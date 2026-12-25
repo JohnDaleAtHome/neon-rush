@@ -10235,3 +10235,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Commit: f3c2d658.
 - Hourly follow-up: all 113 native suites passed in four fresh sequential batches (26/29/29/29).
   113 distinct PASS on bc2dff70 as of 18:26:05 SGT.
+
+## C1996 - live hint and objective stay separated when the HUD relays out (Dec 25 18:41 SGT)
+- Display changes now position the existing live hint, status, objective, meters and backing together rather than waiting for the next gameplay update. The same geometry routine runs during the normal HUD update; text, values and paused/result layouts do not change.
+- Narrowed the C1995 observation: the overlap was in the preference/layout pass, not the steady HUD. Native Classic at 390x844, about five seconds in: previous 10px clearance became a 20px overlap when preferences were reapplied, then recovered on the next gameplay update. Now the gap is 10px throughout, keeping both the third hint line and Gold objective legible. Inspected `docs/sprint-shots/c1996-live-resize-banner-before.png` and `docs/sprint-shots/c1996-live-resize-banner-after.png`; probe `docs/sprint-probes/c1996-live-resize-banner.gd`.
+- Six targeted suites passed, including portrait-landscape-portrait resize without advancing play, backing placement, Guardian HUD and results card checks. Verdict: improved.
+- Commit: 63e2c4c1.

@@ -7054,7 +7054,15 @@ func open_stats():
    history_label.text += "%s %s pts / %sm / %s treats / %s%s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),fmt_playtime(int(r.seconds)),record_tag,details,friendly_run_date(str(r.get("completed_at","")))]
   clear_filter.visible = rows.is_empty() and filter.selected > 0 and not history.is_empty()
   if rows.is_empty():
-   history_label.text += "No saved runs for %s." % display_mode(mode_names[filter.selected-1]) if clear_filter.visible else "No saved runs yet."
+   if clear_filter.visible:
+    var mode_key: String = mode_names[filter.selected - 1]
+    var name_for_mode := display_mode(mode_key)
+    if mode_records_text(mode_key, stats.get(mode_key, {})) != "%s: No records yet" % name_for_mode:
+     history_label.text = "No recent runs for %s. Your records are still in the stats overview." % name_for_mode
+    else:
+     history_label.text = "No saved runs for %s." % name_for_mode
+   else:
+    history_label.text = "No saved runs yet."
  clear_filter.pressed.connect(func():
   filter.select(0)
   filter.grab_focus()

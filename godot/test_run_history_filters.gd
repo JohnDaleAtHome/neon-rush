@@ -29,6 +29,10 @@ func run():
  filter.select(4)
  filter.item_selected.emit(4)
  assert(clear.visible and "No saved runs for RUSH." in summary.text)
+ g.stats["hard"] = {"best": 5000, "runs": 7}
+ filter.item_selected.emit(4)
+ assert(clear.visible and "No recent runs for RUSH. Your records are still in the stats overview." in summary.text)
+ assert(g.stats.hard.best == 5000 and g.history == saved)
  clear.grab_focus()
  clear.pressed.emit()
  assert(filter.has_focus() and filter.selected == 0 and order.selected == 1)

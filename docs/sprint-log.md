@@ -10423,3 +10423,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Scope: Chill, Classic, Rush, Chase and Daily (the modes with a run history worth comparing); mission and story cards are unchanged. No line appears when there is no previous run or it scored 0, so a first run reads exactly as before.
 - Regression: `test_pause_guard` now seeds a previous run and asserts over, under, matched and the empty-history case. Verified the new asserts fail on the unfixed tree. Fast subset on this tree: `test_pause_guard`, `test_daily_ritual`, `test_stats_in_play`, `test_chip_settle` 4/4 pass.
 - Commit: 007d4a08.
+
+## C2024 - the results card names the gap to your last run (Dec 26 01:16 SGT)
+- C2023 gave the pause card the comparison; the card that ends the run still only named the best. It now carries the same line, in the same words: over, under or matched, read from the previous run of the mode before this run is recorded.
+- Measured with `docs/sprint-probes/c2024-results-last-run.gd` (Classic, best 4,200, previous run 1,110, this run 1,234): before, the card reads through "Best distance 640m" and then the breakdown; after, "124 pts over your last run" sits between them. Inspected `docs/sprint-shots/c2024-results-last-run-{before,after}.png` - the RETRY button stays in place, nothing clipped.
+- Shared helper `last_run_score_for_mode()` now feeds both surfaces, so the pause card and the results card cannot drift apart. No line appears on a first run, a 0-score previous run, or in mission/story.
+- Regression: `test_chip_settle` seeds a previous run and asserts the line and its absence when history is empty; verified it fails on the unfixed tree. Fast subset on this tree: `test_stats_in_play`, `test_daily_ritual`, `test_chip_settle`, `test_pause_guard`, `test_history_average`, `test_endless_discard`, `test_story_voice` 7/7 pass.
+- Commit: pending at write time.

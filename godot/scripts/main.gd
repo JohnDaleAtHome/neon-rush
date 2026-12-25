@@ -1026,22 +1026,26 @@ func pause_best_lead() -> String:
     line += "\nBest distance %sm." % format_result_number(best_m)
  return pause_tape_line() + line + pause_last_run_line()
 
+func last_run_score_for_mode() -> int:
+ # C2024: the newest recorded run of this mode, or 0 when there is none.
+ for row in history:
+  if not row is Dictionary: continue
+  if str(row.get("mode", "")) != mode: continue
+  return int(row.get("score", 0))
+ return 0
+
 func pause_last_run_line() -> String:
  # C2023: the card compared the run to your best, never to the run you played
  # before it - the player's most recent attempt is the one they are chasing
  # tonight. Name the gap to the previous run of this mode, in the same words
  # the best line already uses.
  if mode not in ["easy", "normal", "hard", "chase", "daily"]: return ""
- for row in history:
-  if not row is Dictionary: continue
-  if str(row.get("mode", "")) != mode: continue
-  var previous := int(row.get("score", 0))
-  if previous <= 0: return ""
-  var gap := int(score) - previous
-  if gap > 0: return "\n%s %s over your last run." % [format_result_number(gap), "pt" if gap == 1 else "pts"]
-  if gap < 0: return "\n%s %s under your last run." % [format_result_number(-gap), "pt" if -gap == 1 else "pts"]
-  return "\nMatched your last run."
- return ""
+ var previous := last_run_score_for_mode()
+ if previous <= 0: return ""
+ var gap := int(score) - previous
+ if gap > 0: return "\n%s %s over your last run." % [format_result_number(gap), "pt" if gap == 1 else "pts"]
+ if gap < 0: return "\n%s %s under your last run." % [format_result_number(-gap), "pt" if -gap == 1 else "pts"]
+ return "\nMatched your last run."
 
 func pause_shield_status() -> String:
  # Daily and the standard endless modes end on the first unshielded collision.
@@ -5197,6 +5201,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # chip landed on the card's text instead.
  clear_pickup_sparks()
  var previous_distance := int(stats.get(mode, {}).get("distance", 0))
+ # C2024: read the previous run of this mode before this run is recorded, so
+ # the card can say how the two compare.
+ var previous_run_score := last_run_score_for_mode()
  record_endless_attempt(reason if history_outcome.is_empty() else history_outcome)
  var record: Dictionary = stats.get(mode,{"best":0})
  var is_new_best = run_best_at_start > 0 and int(score) > run_best_at_start
@@ -5327,6 +5334,13 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # full of them. Name the count on its own when there was no streak.
  elif near_miss_total > 0 and mode in ["easy", "normal", "hard", "chase"]:
   result_note += "\nNear misses %d" % near_miss_total
+ # C2024: the pause card names the gap to the previous run; the card that ends
+ # the run should say the same thing, in the same words.
+ if previous_run_score > 0 and mode in ["easy", "normal", "hard", "chase", "daily"]:
+  var run_gap := int(score) - previous_run_score
+  if run_gap > 0: result_note += "\n%s %s over your last run" % [format_result_number(run_gap), "pt" if run_gap == 1 else "pts"]
+  elif run_gap < 0: result_note += "\n%s %s under your last run" % [format_result_number(-run_gap), "pt" if -run_gap == 1 else "pts"]
+  else: result_note += "\nMatched your last run"
  var duration := format_hud_elapsed(int(elapsed))
  var beat_args = [reason, int(score), int(distance), collected, duration, result_note, score_breakdown()]
  # W26 cycle 84: the points number counts up to the final score on the beat

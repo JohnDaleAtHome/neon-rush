@@ -26,6 +26,20 @@ func run():
   assert(row.begins_with("Best "), "%s chip settles the best line, got: %s" % [m, g.hud.text.replace("\n", " | ")])
   assert(not row.contains("to beat best") and not row.begins_with("First run"), "%s chip drops the live wording: %s" % [m, row])
   assert(g.message.text.length() > 0 and g.message.text.contains("120"), "%s keeps the results text" % m)
+ # C2024: the results card names the gap to the previous run of the mode.
+ g.mode = "normal"
+ g.history = [{"mode": "normal", "score": 100, "distance": 50, "treats": 2, "seconds": 10}]
+ g.start_level()
+ g.set_process(false)
+ g.score = 220.0
+ g.finish_run("test")
+ assert("120 pts over your last run" in g.message.text, g.message.text)
+ g.history = []
+ g.start_level()
+ g.set_process(false)
+ g.score = 220.0
+ g.finish_run("test")
+ assert(not "last run" in g.message.text, g.message.text)
  # Fast Retry on a terminal hit and a new best starts with no old color washes.
  g.mode = "normal"
  g.options.motion_system = false

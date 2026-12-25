@@ -10637,3 +10637,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2049-chase-record.gd`: at 900m with a previous best of 640m, the old card showed only the run metrics and best score. The new card adds "New distance record: 900m". Inspected both 390x844 captures in `docs/sprint-shots/`; the line fits above RETRY CHASE.
 - Targeted 2/2 including tie and short-run checks. Full native regression 113/113 on exact code commit 9ac239f9, verified before push (`/tmp/logs-sw54`). No deployment or release.
 - Commit: 9ac239f9.
+
+## C2050 - empty mode history points to records that are still saved (Dec 26, SGT)
+- An empty mode filter could say "No saved runs for RUSH" even when the stats overview still held a Rush score and distance record. It now says "No recent runs for RUSH. Your records are still in the stats overview." when that mode has records. A mode with no records and a fresh empty history keep their existing messages.
+- `docs/sprint-probes/c2050-empty-history.gd` seeds one Classic history entry and a Rush record. Inspected both 390x844 captures in `docs/sprint-shots/`: the message fits, with the existing overview and clear-filter buttons still in view. Tests confirm it does not change the history or records.
+- Targeted 4/4. Full native regression 113/113 on exact code commit e6629823, verified before push (`/tmp/logs-sw55`). No deployment or release.
+- Commit: e6629823.

@@ -10710,3 +10710,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2059-popup-focus-ring.gd` focuses the same Settings toggle before and after. Inspected 390x844 captures (`docs/sprint-shots/c2059-focus-*.png`), and a pixel sample through its top border found 1 gold row before and 2 after. The control stayed at the same 326x48 bounds. Targeted checks cover popup focus, keyboard scrolling, theme styling and card fit.
 - Targeted 4/4. Full native regression 113/113 on exact code commit bb98d44f (`/tmp/logs-sw66`), recorded before push. No deployment or release.
 - Commit: bb98d44f.
+
+## C2060 - show the Frost Crossing duration before starting Mission (Dec 26, SGT)
+- The Mission picker previously said to finish Frost Crossing to face the Guardian without saying how the crossing ends. It now says `Survive 18s to face the Guardian.` The picker, live countdown, progress bar and phase trigger use the same unchanged duration, with the midpoint still at 9s.
+- `docs/sprint-probes/c2060-mission-picker-time.gd` selects Mission without starting it. Inspected 844x390 captures (`docs/sprint-shots/c2060-mission-*.png`); the duration still fits on one line above the start button. Picker assertions cover button and swipe layouts, and the Mission regression covers phase transitions.
+- Targeted 4/4. Full native regression 113/113 on exact code commit 38486f38 (`/tmp/logs-sw67`), recorded before push. No balance, deployment or release changes.
+- Commit: 38486f38.

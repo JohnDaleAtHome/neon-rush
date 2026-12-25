@@ -209,7 +209,7 @@ static func _apply_button(btn: Button, normal: StyleBoxFlat, hover: StyleBoxFlat
 	btn.add_theme_stylebox_override("normal", normal)
 	btn.add_theme_stylebox_override("hover", hover)
 	btn.add_theme_stylebox_override("pressed", pressed)
-	btn.add_theme_stylebox_override("focus", _flat(Color(0, 0, 0, 0), ACCENT, 1, 4))
+	btn.add_theme_stylebox_override("focus", _focus_ring())
 	btn.add_theme_color_override("font_color", TEXT_MAIN)
 	btn.add_theme_color_override("font_hover_color", ACCENT_TEXT)
 	btn.add_theme_color_override("font_pressed_color", ACCENT_TEXT)
@@ -220,6 +220,13 @@ static func _apply_button(btn: Button, normal: StyleBoxFlat, hover: StyleBoxFlat
 	btn.add_theme_color_override("icon_pressed_color", ACCENT_TEXT)
 
 
+static func _focus_ring() -> StyleBoxFlat:
+	# Match the card controls so keyboard focus stands out from an ordinary border.
+	var ring := _flat(Color(0, 0, 0, 0), ACCENT, 2, 4)
+	ring.draw_center = false
+	return ring
+
+
 static func _style_check(btn: CheckButton) -> void:
 	# CheckButtons stay chromeless; swap the default toggle art for moon pills.
 	var on_icon: Texture2D = _toggle_texture(true)
@@ -227,7 +234,7 @@ static func _style_check(btn: CheckButton) -> void:
 	if on_icon != null: btn.add_theme_icon_override("checked", on_icon)
 	if off_icon != null: btn.add_theme_icon_override("unchecked", off_icon)
 	btn.add_theme_stylebox_override("hover", _flat(PAD_BG_HOVER, Color(0, 0, 0, 0), 0, 4))
-	btn.add_theme_stylebox_override("focus", _flat(Color(0, 0, 0, 0), ACCENT, 1, 4))
+	btn.add_theme_stylebox_override("focus", _focus_ring())
 	btn.add_theme_color_override("font_color", TEXT_MAIN)
 	btn.add_theme_color_override("font_hover_color", ACCENT_TEXT)
 	btn.add_theme_color_override("font_disabled_color", TEXT_DIM.darkened(0.35))

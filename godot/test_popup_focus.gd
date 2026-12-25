@@ -17,6 +17,15 @@ func run():
     await process_frame
     var popup=g.popup_stack.back();var list=popup.get_child(0).get_child(0);var close=list.get_child(1)
     assert(close.has_focus() and opener.focus_mode==Control.FOCUS_NONE)
+    var close_ring: StyleBoxFlat = close.get_theme_stylebox("focus")
+    assert(close_ring.border_width_left == 2 and not close_ring.draw_center)
+    if name == "settings":
+     var toggle = list.find_child("SettingsVolume", true, false)
+     var toggle_ring: StyleBoxFlat = toggle.get_theme_stylebox("focus")
+     assert(toggle_ring.border_width_top == 2 and toggle_ring.border_color == close_ring.border_color)
+     var jump = list.get_child(2)
+     var jump_ring: StyleBoxFlat = jump.get_theme_stylebox("focus")
+     assert(jump_ring.border_width_bottom == 2 and not jump_ring.draw_center)
     assert(g.popup_stack.size()==1 and g.overlay_root.get_child_count()==before+2)
     assert(g.overlay_root.get_child(-2).mouse_filter==Control.MOUSE_FILTER_STOP)
     var callbacks=g.get_viewport().get_signal_connection_list("size_changed").size()

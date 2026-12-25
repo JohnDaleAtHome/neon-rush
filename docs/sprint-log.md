@@ -10674,3 +10674,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2053-distance-tie.gd` finishes a 640.8m Chase with a 640m recorded best. Both inspected 390x844 captures (`docs/sprint-shots/c2053-distance-tie-*.png`) show 640m, but only the after card recognizes the tie; the retry button remains clear. The regression covers ties across all four modes, and lower and higher Chase distances are not labeled ties.
 - Targeted 3/3. Full native regression 113/113 on exact code commit ea14f716 (`/tmp/logs-sw60`), verified and logged before push. No deployment or release.
 - Commit: ea14f716.
+
+## C2054 - report the actual attempt count after exporting stats (Dec 26, SGT)
+- After exporting, players used to see the filename and a general note about the history cap, but not how many attempts their file contained. Successful JSON and CSV exports now report the actual attempt count, including a singular label for one. Empty CSV still explains that it contains only headers; empty JSON says no attempts were included. Native failure text still makes no success claim, and Web still says the download was requested, not that it completed.
+- `docs/sprint-probes/c2054-export-count.gd` clicks native CSV Export with two saved attempts. The inspected 390x844 captures (`docs/sprint-shots/c2054-export-*.png`) show the new count directly below the filename without covering the controls. Tests verify zero, one and 20 attempts against written data; browser-download compatibility was checked by the native regression, not by clicking a live web download.
+- Targeted 3/3. Full native regression 113/113 on exact code commit 14f4e098 (`/tmp/logs-sw61`), recorded before push. No deployment or release.
+- Commit: 14f4e098.

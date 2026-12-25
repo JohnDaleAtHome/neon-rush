@@ -10233,3 +10233,5 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Six targeted suites passed, including sky on/off, reduced motion, light effects, and Guardian bonus stars. Verdict: improved.
 - Separate finding in both images: on portrait Classic, the third run-start hint line overlaps the live Gold line. Reproduce with Default/Fewer effects off, 390x844, Classic with Gold still locked. Not changed in this cycle.
 - Commit: f3c2d658.
+- Hourly follow-up: all 113 native suites passed in four fresh sequential batches (26/29/29/29).
+  113 distinct PASS on bc2dff70 as of 18:26:05 SGT.

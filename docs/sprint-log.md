@@ -10110,3 +10110,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Settings probe at 844x390 and 320x568 measured the same change: 10 logical pixels of overlap became 10 logical pixels of separation, without a horizontal scrollbar. Inspected the 844x390 before/after pair `docs/sprint-shots/c1975-gutter-before.png` and `docs/sprint-shots/c1975-gutter-after.png`; the arrow and full focus outline now sit clear of the gold bar.
 - 9/9 targeted suites pass, including focus/resize checks for Settings and Stats, Help, Art Credits, popup paging and history navigation. This changes the shared popup gutter only, not history content or results card layout. Verdict: improved.
 - Commit: a617de05.
+
+## C1976 - return to the Settings jump list in one action (Dec 25 15:10 SGT)
+- Settings previously ended with only the button to leave the popup, so a player reaching Runner Appearance had to scroll the full list back up to jump somewhere else. The new Back to Top button sits above the existing exit. It scrolls to the top and focuses the jump list, without closing Settings or affecting the run.
+- Inspected the 844x390 footer capture pair, `docs/sprint-shots/c1976-settings-top-before.png` and `docs/sprint-shots/c1976-settings-top-after.png`. Back to Top and Back to Pause Menu are both fully visible. An Enter press/release on the new button took the scroll offset from 2166 to 0 with the run still paused.
+- Passed test_settings_footer (checks menu, pause and result contexts), test_popup_focus, test_scroll_keys, test_how_to_play and test_control_options. Verdict: improved. An unrelated Daily probe found stale text on the hidden results HUD, so that was not changed or counted.
+- Commit: e9c09d16.

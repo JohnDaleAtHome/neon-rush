@@ -10518,4 +10518,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The empty state now reads "STORY - Moon Bridge · 6 chapters". A journey in progress, a finished journey and a story best all keep their existing labels.
 - Measured with `docs/sprint-probes/c2035-picker-story-length.gd` (fresh profile): before, "STORY - Moon Bridge"; after, "STORY - Moon Bridge · 6 chapters". Inspected `docs/sprint-shots/c2035-story-length-{before,after}.png` - one line, nothing clipped.
 - Regression: `test_stats_in_play` asserts the label. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_how_to_play`, `test_opening_card` 4/4 pass.
-- Commit: pending at write time.
+- Commit: ca981ba4.

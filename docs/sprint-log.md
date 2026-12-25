@@ -10287,3 +10287,6 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The gold wash still covers the dimmed results backdrop, but no longer tints the results title, score or controls. Duration, opacity and comfort gates are unchanged.
 - Inspected `docs/sprint-shots/c2004-record-wash-readout-before.png` and `docs/sprint-shots/c2004-record-wash-readout-after.png` at 0.2s into a real Classic new-best results transition, native 390x844. The same final best and same live count-up are shown; only the card and controls stay clear under the wash. `docs/sprint-probes/c2004-record-wash-readout.gd` checks the original 20% opacity at this point and that the celebration draws above the dimmer, below the card. Six targeted suites passed. Verdict: improved.
 - Commit: bbd40f21.
+
+### Hourly native regression at 20:06 SGT
+- All 113/113 root suites passed on `febf0ad9` in four isolated batches (26/29/29/29), including C2001-C2004's sky and celebration layering. This is native automated coverage, not a physical-device or browser acceptance pass. A native sample of the results title at the same stage of the gold wash improved from 11.03:1 to 14.72:1; the open-sky sample stayed (55,51,25).

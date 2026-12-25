@@ -433,6 +433,13 @@ func box(size: Vector3, pos: Vector3, color: Color) -> MeshInstance3D:
  return m
 
 func _ready():
+ # Godot's default focus map includes a D-pad but no confirm button here.
+ # Keep the keyboard bindings and let the south button activate focused UI.
+ var confirm := InputEventJoypadButton.new()
+ confirm.device = -1
+ confirm.button_index = JOY_BUTTON_A
+ if not InputMap.action_has_event("ui_accept", confirm):
+  InputMap.action_add_event("ui_accept", confirm)
  preload("res://scripts/web_touch_cancel.gd").install()
  rng.randomize()
  shoot_star_rng.seed = 917331

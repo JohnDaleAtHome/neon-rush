@@ -43,6 +43,15 @@ func card_drag(point: Vector2, index: int, delta: Vector2) -> void:
  event.screen_relative = event.relative
  Input.parse_input_event(event)
  Input.flush_buffered_events()
+func pad_button(button: JoyButton) -> void:
+ for pressed in [true, false]:
+  var event := InputEventJoypadButton.new()
+  event.button_index = button
+  event.pressure = 1.0 if pressed else 0.0
+  event.pressed = pressed
+  Input.parse_input_event(event)
+  Input.flush_buffered_events()
+  await process_frame
 func run():
  var g = load("res://scenes/main.tscn").instantiate()
  root.add_child(g)
@@ -130,6 +139,17 @@ func run():
  card_drag(center - Vector2(0, 60), 0, Vector2(0, -25))
  assert(g.summary_scroll.scroll_vertical == 35, "a canceled finger cannot keep scrolling")
  assert(not g.running and g.action.text == "RETRY CHASE", "dragging does not restart the run")
+ g.summary_scroll.scroll_vertical = 0
+ g.action.grab_focus()
+ await process_frame
+ await pad_button(JOY_BUTTON_DPAD_UP)
+ assert(g.summary_cue.has_focus(), "D-pad Up can reach the more-below action")
+ await pad_button(JOY_BUTTON_A)
+ assert(g.summary_scroll.scroll_vertical > 0, "the south button activates the scroll cue")
+ await pad_button(JOY_BUTTON_DPAD_DOWN)
+ assert(g.action.has_focus(), "D-pad Down returns to Retry")
+ await pad_button(JOY_BUTTON_A)
+ assert(g.running and not g.paused, "the south button activates Retry")
  # The same short screen with a long pause card.
  long_chase(g)
  g.toggle_pause()

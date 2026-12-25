@@ -9928,3 +9928,21 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
   (C1953) and in the recent list (C1954): test_stats_in_play, test_story_voice,
   test_run_history_* and test_stats_labels are all green inside the sweep.
 - Slowest: test_difficulty_matrix 31.6s, test_session_proxies 13.0s.
+
+## C1957 - portrait check of the new jump rows, no defect found (Dec 25 12:00 SGT)
+No change shipped. The C1940/C1943 jump rows were verified at 320x568, the tightest
+portrait size:
+- How To Play (`docs/sprint-shots/c1957-help-320.png`): title, BACK TO SETTINGS,
+  JUMP TO A SECTION and the sections all inside the popup; the row is 44px tall and
+  full width, and the text wraps normally under it.
+- Settings (`docs/sprint-shots/c1957-settings-320.png`): CLOSE SETTINGS, JUMP TO A
+  SETTING, the save note, HOW TO PLAY / ART CREDITS and the first group with its
+  switches all fit; the scrollbar sits clear of the switch handles.
+- Both popups are 427px of logical width inside the 320px device frame (Godot's
+  scaling), so the row is not overflowing - the raw rect is wider than the device
+  pixels, which is expected.
+- Next cycle target (queued): the HUD chip's frozen best line after a run ends. The
+  fix needs a refresh that runs once the run is marked over (so update_hud takes its
+  post-run branch) and must not let the mission/boss branches overwrite the results
+  banner; it needs probes in story, mission, daily, chase and guardian before it can
+  ship.

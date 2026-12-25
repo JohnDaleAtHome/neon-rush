@@ -9743,3 +9743,16 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
   test_settings_footer and test_scroll_keys all green inside the sweep.
 - Slowest this time: test_difficulty_matrix 33.5s, test_session_proxies 12.9s.
   Running the sweep alone (no parallel chunks) roughly halves the slowest test.
+
+## C1942 - BACK TO TOP in How To Play (Dec 25 09:08 SGT)
+- Change: the reference ends 4,827px down at 844x390 and the only route back to
+  the top was scrolling the whole way. A BACK TO TOP button now sits just before
+  the final BACK TO SETTINGS button and returns the scroll to 0 - the same
+  affordance the run history section has.
+- Verified: probe `/tmp/c1942-top.gd` at 844x390 - scrolled to the bottom
+  (4,827 of 5,271), the button is present, pressing it returns the scroll to 0,
+  and `list.get_child(-1)` is still BACK TO SETTINGS, so the existing locks hold.
+  Screenshot: `docs/sprint-shots/c1942-help-top-after.png`.
+- Tests: 4/4 - test_how_to_play, test_popup_focus, test_scroll_keys,
+  test_settings_footer.
+- Commit: 069bec66

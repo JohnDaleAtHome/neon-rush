@@ -10183,3 +10183,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - At 844x390, synthetic native joypad events previously moved the offset 0→0; right shoulder now moves 0→377, exposing the Touch heading, and left shoulder returns 377→0. Inspected `docs/sprint-shots/c1987-help-pad-before.png` and `docs/sprint-shots/c1987-help-pad-after.png`; probe `docs/sprint-probes/c1987-help-pad-page.gd`. No hardware controller claim.
 - Six targeted suites passed on the final code, including both shoulder events and unchanged keyboard paging. Verdict: improved.
 - Commit: 2e00bc5e.
+
+## C1988 - controller shoulders page long pause and results cards (Dec 25 17:11 SGT)
+- Read a long run summary without leaving Retry or Resume: right shoulder pages down, left pages back up. More Below and the fixed action buttons still work. The shortcut does nothing on a non-scrolling card or behind an open mode picker or popup, and does not bind any gameplay actions. Help names both shoulders.
+- In native 844x390, injected joypad shoulder presses gave 0→0 before and 0→88→0 after, with Retry focused throughout. Inspected `docs/sprint-shots/c1988-card-pad-before.png` and `docs/sprint-shots/c1988-card-pad-after.png`; probe `docs/sprint-probes/c1988-card-pad-page.gd`.
+- Repeated with a local release Web export at 844x390 in Chromium. The standard Gamepad API fixture exposed the score breakdown and returned to the opening stat lines while keeping all six actions visible. Inspected `docs/sprint-shots/c1988-web-result.png`, `docs/sprint-shots/c1988-web-paged.png`, and `docs/sprint-shots/c1988-web-restored.png`. No physical controller test or deployment. Six targeted suites passed. Verdict: improved.
+- Commit: 1c568aa8.

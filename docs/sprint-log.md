@@ -10570,3 +10570,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 ## Full regression on bc1e93a5 (Dec 26 04:56 SGT)
 - 113/113 through the runner in `/tmp/logs-sw47` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, `test_game_feel` included and passing (17.73s, `GAME_FEEL_TEST_PASS`). Covers C2040.
 - Note for later cycles: `test_game_feel` run by hand without isolated XDG dirs fails on "the count-up breakdown adds up mid-count" because it then loads the shared user profile that probes have written to. With fresh `XDG_DATA_HOME`/`XDG_CONFIG_HOME`/`XDG_CACHE_HOME` (what `tools/run_tests.py` does per test) the same direct command passes in 17.8s. Not a game defect.
+
+## C2042 - every cue follows the volume setting (Dec 26 05:06 SGT)
+- C2040 lowered one-shot cues with a per-player offset, but the sustained speed, ramp and milestone cues set their own `volume_db` on every frame, so on Low they kept playing at full level while the setting claimed to cover "music and run cues".
+- Every cue now plays on a `Cues` bus whose volume carries the -9 dB offset (`apply_cue_volume()` at setup and on every change), so one-shot and sustained cues move together and per-cue balance is untouched.
+- Measured with `docs/sprint-probes/c2042-cue-volume.gd`: before, cues on bus Master at -18.0 dB full and -27.0 dB low per player, so a sustained cue that sets -17.0 dB each frame stayed at full level; after, cues run on Cues at 0.0 dB full and -9.0 dB low, and a sustained cue at -17.0 dB measures -26.0 dB effective.
+- Regression: `test_cue_pass`, `test_cue_scale`, `test_hazard_cues`, `test_world_music`, `test_music_loop`, `test_settings_footer`, `test_comfort_options`, `test_motion_preference`, `test_game_feel`, `test_browser_save`, `test_stats_in_play` - 11/11 pass.
+- Commit: 2ad00696.

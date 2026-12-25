@@ -5496,6 +5496,10 @@ func refresh_mode_bests():
   # C2027: a mode whose record is a distance showed no record at all - Chase
   # ends when the Shadow catches you, so its 820m best never appeared here.
   if best <= 0 and best_m > 0: label = "%s - best %sm" % [base[i], format_result_number(best_m)]
+  # C2030: with no record yet the picker said only the mode's name, so a new
+  # player had no way to tell which of Chill, Classic or Rush is faster.
+  if best <= 0 and best_m <= 0 and mode_names[i] in ["easy", "normal", "hard"]:
+   label = "%s - %s" % [base[i], {"easy": "gentle", "normal": "standard", "hard": "fast"}[mode_names[i]]]
   # W26 cycle 158: a journey in progress resumes at its checkpoint - name
   # that moon on the picker instead of a story best score. Display only.
   if mode_names[i] == "story" and level > 0 and level <= 5:

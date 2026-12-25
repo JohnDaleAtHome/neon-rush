@@ -817,5 +817,12 @@ func run():
  g.stats["chase"] = {"best": 0, "distance": 0}
  g.refresh_mode_bests()
  assert("CHASE" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
+ # C2030: a mode with no record names its pace instead.
+ g.stats.erase("normal")
+ g.refresh_mode_bests()
+ assert("CLASSIC - standard" == g.mode_select.get_item_text(2), g.mode_select.get_item_text(2))
+ g.stats["normal"] = {"best": 4200, "distance": 640}
+ g.refresh_mode_bests()
+ assert("CLASSIC - best 4,200 pts" == g.mode_select.get_item_text(2), g.mode_select.get_item_text(2))
  print("PASS test_stats_in_play")
  quit()

@@ -10471,3 +10471,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2029-help-records-section.gd`: before, the guide has no RECORDS & HISTORY heading; after, it does. Inspected `docs/sprint-shots/c2029-help-{before,after}.png` - the section wraps inside the frame, the scrollbar and the VISUAL COMFORT heading below it are unaffected.
 - Regression: `test_how_to_play` now expects nine sections and asserts the new section's key wording. Fast subset on this tree: `test_how_to_play`, `test_settings_footer`, `test_popup_focus`, `test_comfort_options` 4/4 pass.
 - Commit: bd4a512e.
+
+## C2030 - the picker names each mode's pace until a record replaces it (Dec 26 02:45 SGT)
+- A player with no records yet saw three bare names - CHILL, CLASSIC, RUSH - with nothing to say which is faster. The pace only lived in the guide.
+- With no record in that mode the picker now reads "CHILL - gentle", "CLASSIC - standard", "RUSH - fast"; as soon as a record exists the existing labels ("CLASSIC - best 4,200 pts", the gold-run and PB variants) take over unchanged, so nothing a returning player sees moves.
+- Measured with `docs/sprint-probes/c2030-picker-pace-labels.gd` (fresh profile, no records): before, items 1-3 read CHILL / CLASSIC / RUSH; after, "CHILL - gentle" / "CLASSIC - standard" / "RUSH - fast". Inspected `docs/sprint-shots/c2030-picker-{before,after}.png` - the label fits the picker button and the menu below is unmoved.
+- Regression: `test_stats_in_play` asserts the pace label with no record and the record label once one exists. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_opening_card` 3/3 pass.
+- Commit: pending at write time.

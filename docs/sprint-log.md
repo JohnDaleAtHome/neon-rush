@@ -10478,3 +10478,6 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2030-picker-pace-labels.gd` (fresh profile, no records): before, items 1-3 read CHILL / CLASSIC / RUSH; after, "CHILL - gentle" / "CLASSIC - standard" / "RUSH - fast". Inspected `docs/sprint-shots/c2030-picker-{before,after}.png` - the label fits the picker button and the menu below is unmoved.
 - Regression: `test_stats_in_play` asserts the pace label with no record and the record label once one exists. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_opening_card` 3/3 pass.
 - Commit: aeefbed7.
+
+## Full regression on 5914895f (Dec 26 02:58 SGT)
+- 113/113: 112 suites through the runner in `/tmp/logs-sw39` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2029 and C2030. Automated native coverage only, no Web or physical-device acceptance.

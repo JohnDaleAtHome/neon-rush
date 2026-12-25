@@ -9903,3 +9903,17 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
 - Tests: 5/5 - test_stats_labels, test_run_history_sort, test_run_history_filters,
   test_stats_in_play, test_browser_save.
 - Commit: 6c6da97f
+
+## C1955 - attempted a level name on the story retry card; reverted (Dec 25 11:39 SGT)
+- Finding: the story retry card ("The silver bell rings" / "5 of 5 bridge pieces
+  safe. Jump low blocks. Switch lanes for tall ones.") never names the chapter it
+  returns to, unlike the history rows (C1953) and the recent list (C1954).
+- Attempt: prefix the kept line with the level name ("Silver Dunes · 5 of 5 bridge
+  pieces safe."). Rendered correctly at 667x375.
+- Why reverted: `test_stats_in_play` asserts contiguous multi-line retry strings
+  ("The gap took your last heart.\n4 of 5 bridge pieces safe.\n" + cue, plus the
+  Shadow Comet hazard table), so the prefix breaks ten or so locks for a modest
+  readability gain. Not worth rewriting the retry suite for this, and shipping it
+  would mean committing a change whose value does not justify the churn.
+- What a better version needs: a separate line ("Return to Silver Dunes.") appended
+  after the advice, which keeps every contiguous assertion intact.

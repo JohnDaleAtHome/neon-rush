@@ -22,7 +22,7 @@ func run():
  assert("In this guide and in Settings, use the east face button to go back one menu." in help.SECTIONS[0][1])
  assert("Escape closes one popup at a time. With all popups closed, press P or Escape to resume." in help.SECTIONS[0][1])
  assert("Switching away pauses a live run. It stays paused when you return." in help.SECTIONS[0][1])
- assert("Sound on / off: press M when no popup is open, or use Sound in Settings." in help.SECTIONS[0][1].split("\n"))
+ assert("Sound on / off: press M when no popup is open, or use Sound in Settings. Low sound volume in Settings keeps music and run cues quieter without muting them." in help.SECTIONS[0][1].split("\n"))
  assert("Lane change in Settings: choose short swipe for less finger travel, or long swipe if you change lanes by accident. One long drag can move you two lanes. For one lane, lift your finger after the move." in help.SECTIONS[1][1])
  assert("Turn on Taller touch buttons if you want more room to tap." in help.SECTIONS[1][1])
  assert("Turn it off in Settings to avoid stray jumps. Swipe up still works." in help.SECTIONS[1][1])

@@ -9946,3 +9946,25 @@ portrait size:
   post-run branch) and must not let the mission/boss branches overwrite the results
   banner; it needs probes in story, mission, daily, chase and guardian before it can
   ship.
+
+## C1958 - attempted the frozen-chip fix again; reverted (Dec 25 12:18 SGT)
+- Target: the HUD chip keeps its pre-run best line after a run ends ("First run - set
+  a record!" above a card reading "Best 166 pts - first record!"), because
+  update_hud only runs while `running` (main.gd:3961).
+- Attempt: at the end of `finish_run` (after `show_beat` has cleared `running`, so
+  update_hud takes its post-run branch) call `update_hud()` with the results state
+  saved and restored around it: message.text/position, status_label.text,
+  progress_label.text, status_back.visible, story_back.visible.
+- Result: the chip fix itself worked - CLASSIC ended with "Best 166 pts - 83m" in the
+  chip and the card unchanged, and story / mission / daily / chase all kept their
+  banners and sensible chips (probe `/tmp/c1958-modes.gd`). But `test_daily_ritual`
+  fails under the runner: the daily path checks `status_label.text.is_empty()` and
+  `stats.get("story") == null` after a clear, and the extra update_hud call disturbs
+  that settled state. Reverted unshipped.
+- Note for anyone re-running tests by hand: `godot --headless --script test_x.gd`
+  uses the real user dir, so a polluted profile makes test_daily_ritual fail at line
+  91 even on unmodified code. The runner isolates XDG per test (tools/run_tests.py:54)
+  and is the only trustworthy way to read a verdict.
+- Better approach next time: extract the chip's text composition (best_line, top_line
+  and rows) into a `hud_chip_text()` helper and refresh only `hud.text`, leaving the
+  banner, status strip and gameplay state untouched.

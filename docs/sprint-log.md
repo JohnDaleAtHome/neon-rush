@@ -10624,3 +10624,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Fast subset: `test_campaign`, `test_bridge_payoffs`, `test_story_voice`, `test_crossing_visual`, `test_reunion_card`, `test_how_to_play` - 6/6 pass.
 - Full 113-suite on the exact game tree **8dde7b6d**: 113/113 through the runner in `/tmp/logs-sw52` (three resumable batches, `--timeout 150` for this sandbox only), no FAIL or TIMEOUT, `test_game_feel` 17.83s `GAME_FEEL_TEST_PASS`. Pushed only after this verdict.
 - Commit: 8dde7b6d.
+
+## C2048 - the guide distinguishes JSON from CSV (Dec 26, SGT)
+- How to Play previously told players that both formats saved records. JSON contains records, totals and recent runs; CSV contains only recent runs. Neither restores Story progress or settings. The guide now says so.
+- `docs/sprint-probes/c2048-export-guide.gd` captured the Records & History section; inspected the before and after PNGs in `docs/sprint-shots/` at 390x844. The new paragraph adds one line and remains fully visible.
+- Uncounted C2045 follow-up, d20111cd: applying a save with no known totals date now clears a previously loaded date. Adding another run to that save no longer invents a start date. The new restore regression failed on the baseline and passed with the fix; a fresh totals date still round-trips. This does not backfill or revise previously stored dates.
+- Targeted suites: 3/3 (`test_run_totals`, `test_how_to_play`, `test_stats_csv`). Full native suite: 113/113, including `test_game_feel`, on exact code commit c7e6210a, verified before push (`/tmp/logs-sw53`). No deployment or release.
+- Commit: c7e6210a.

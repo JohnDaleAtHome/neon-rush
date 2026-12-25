@@ -182,6 +182,20 @@ func run():
  var settings := g.popup_stack.back().get_child(0) as ScrollContainer
  var settings_list := settings.get_child(0) as VBoxContainer
  var settings_jump := settings_list.get_child(2) as OptionButton
+ key(KEY_HOME)
+ settings_jump.grab_focus()
+ await process_frame
+ pad_button(JOY_BUTTON_RIGHT_SHOULDER)
+ assert(settings.scroll_vertical > 0 and settings_jump.has_focus(), "Settings pages without moving focus or selecting a row")
+ pad_button(JOY_BUTTON_LEFT_SHOULDER)
+ assert(settings.scroll_vertical == 0 and settings_jump.has_focus())
+ settings_jump.show_popup()
+ await process_frame
+ assert(settings_jump.get_popup().visible)
+ pad_button(JOY_BUTTON_RIGHT_SHOULDER)
+ assert(settings.scroll_vertical == 0, "an open Settings picker owns its input")
+ settings_jump.get_popup().hide()
+ await process_frame
  for index in range(1, settings_jump.get_item_count()):
   key(KEY_HOME)
   settings_jump.grab_focus()

@@ -5659,23 +5659,22 @@ func handle_summary_touch(event, canceled: bool) -> bool:
 
 func handle_card_joypad(event: InputEventJoypadButton) -> bool:
  if not event.pressed: return false
- var help_panel: PanelContainer = null
- if not popup_stack.is_empty():
+ var paging_popup := not popup_stack.is_empty()
+ if paging_popup:
   var top: PanelContainer = popup_stack.back()
-  if not top.has_meta("help_section_picker"): return false
-  var picker := top.get_meta("help_section_picker") as OptionButton
+  if not top.has_meta("controller_page_picker"): return false
+  var picker := top.get_meta("controller_page_picker") as OptionButton
   if not is_instance_valid(picker) or picker.get_popup().visible: return false
-  help_panel = top
   # Like Escape, East returns from Help without hunting for its back button.
-  if event.button_index == JOY_BUTTON_B:
-   help_panel.queue_free()
+  if event.button_index == JOY_BUTTON_B and top.has_meta("controller_back_to_settings"):
+   top.queue_free()
    return true
  var key: int
  match event.button_index:
   JOY_BUTTON_LEFT_SHOULDER: key = KEY_PAGEUP
   JOY_BUTTON_RIGHT_SHOULDER: key = KEY_PAGEDOWN
   _: return false
- if help_panel != null: return popup_page_key(key)
+ if paging_popup: return popup_page_key(key)
  if not panel.visible or mode_select.get_popup().visible: return false
  return summary_page_key(key)
 
@@ -6241,6 +6240,7 @@ func open_settings():
  settings_jump.custom_minimum_size.y = 44
  settings_jump.visible = false
  var settings_scroll := list.get_parent() as ScrollContainer
+ settings_scroll.get_parent().set_meta("controller_page_picker", settings_jump)
  settings_jump.item_selected.connect(func(index: int):
   if index <= 0 or index > settings_headings.size(): return
   var heading := settings_headings[index - 1]

@@ -9817,3 +9817,15 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
 - Tests: test_systems locks both variants (button and touch) and passes;
   test_pause_guard and test_how_to_play also pass.
 - Commit: ab775ebe
+
+## C1948 - the mission pause card names arches too (Dec 25 10:29 SGT)
+- Change: C1947 fixed the opening banner, but the mochi phase rolls arches as well
+  as low blocks (main.gd:1739 picks "beam" or "low" 50/50), and the pause card still
+  named only low blocks. It now reads "Low blocks: JUMP. Arches: SLIDE." (touch:
+  "Low blocks: swipe up. Arches: swipe down."), matching the banner.
+- Verified: probe `/tmp/c1948-pause.gd`, mission phase 1 paused at 667x375 - card
+  lines: PAUSED, Phase 1 / 3, Mochi 0 / 6, Hearts/points/time, then the new cue;
+  screenshot `docs/sprint-shots/c1948-pause-after-667.png`.
+- Tests: test_pause_guard (both the button and touch variants lock the new line),
+  test_systems and test_how_to_play pass.
+- Commit: 10debf36

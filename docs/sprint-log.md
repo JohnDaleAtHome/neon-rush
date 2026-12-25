@@ -10220,3 +10220,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Native 844x390 Help entered from Settings: both versions paged to offset 377. Before, no focus was visible and pressing south closed Help (popup depth 2→1). After, the reading window held focus and south kept Help open (2→2). Left shoulder returned to a visible top control, and east returned to the How to Play button in Settings. Inspected `docs/sprint-shots/c1993-help-reader-focus-before.png` and `docs/sprint-shots/c1993-help-reader-focus-after.png`; probe `docs/sprint-probes/c1993-help-reader-focus.gd`. Synthetic native input only.
 - Six targeted suites passed; re-ran scroll keys and Help after the final two-line focus style. Verdict: improved.
 - Commit: aea13456.
+
+## C1994 - controller Back returns from Settings one menu at a time (Dec 25 18:10 SGT)
+- The east face button now also works in Settings, so a player can go back from any page without scrolling to the close buttons. Back restores the control that opened Settings, does not resume gameplay, and leaves an open jump picker in control. Help documents both menus.
+- Native 844x390: from page offset 377 in paused Chase Settings, east previously left the popup open. After it restored the paused card and focused Settings. A further east press left the run paused. Inspected `docs/sprint-shots/c1994-settings-pad-back-before.png` and `docs/sprint-shots/c1994-settings-pad-back-after.png`; probe `docs/sprint-probes/c1994-settings-pad-back.gd`. Synthetic native input only.
+- Six targeted suites passed; nested Help closes to Settings first, the Settings dropdown blocks the underlying close, and the next distinct press goes back one menu. Verdict: improved.
+- Commit: 51286efe.

@@ -29,6 +29,13 @@ func run():
  order.select(0)
  order.item_selected.emit(0)
  assert(rows_are_ordered(history_label.text, range(20), g))
+ # C2025: the row that still holds the mode's best score is marked, and the
+ # others are not.
+ g.stats["normal"] = {"best": 2000}
+ order.select(0)
+ order.item_selected.emit(0)
+ assert("2,000 pts / 219m / 5 treats / 1m 10s \u00b7 BEST" in history_label.text, history_label.text)
+ assert(not "1,000 pts / 200m / 5 treats / 1m 10s \u00b7 BEST" in history_label.text, history_label.text)
  assert(g.history == saved)
  g.queue_free()
  await process_frame

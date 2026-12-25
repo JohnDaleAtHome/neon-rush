@@ -10430,3 +10430,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Shared helper `last_run_score_for_mode()` now feeds both surfaces, so the pause card and the results card cannot drift apart. No line appears on a first run, a 0-score previous run, or in mission/story.
 - Regression: `test_chip_settle` seeds a previous run and asserts the line and its absence when history is empty; verified it fails on the unfixed tree. Fast subset on this tree: `test_stats_in_play`, `test_daily_ritual`, `test_chip_settle`, `test_pause_guard`, `test_history_average`, `test_endless_discard`, `test_story_voice` 7/7 pass.
 - Commit: a16101df.
+
+## C2025 - history marks the run that still holds the record (Dec 26 01:45 SGT)
+- RECENT RUNS and RUN HISTORY listed every attempt the same way, so a player reviewing their runs could not tell which one set the mode's best score. The row that still holds it now carries "· BEST".
+- Measured with `docs/sprint-probes/c2025-history-record-tag.gd` (Classic best 4,200, history 4,200 / 1,110 / Daily 1,284): before, every row reads alike; after, the 4,200 Classic row and the 1,284 Daily row carry "· BEST" in both lists and the 1,110 row does not. Inspected `docs/sprint-shots/c2025-record-tag-{before,after}.png` - the tag sits after the playtime and the rows still wrap inside the frame.
+- The tag is derived from the mode's saved best, so it works on existing saves with no new fields.
+- Regression: `test_run_history_sort` now sets a mode best and asserts the tagged row and the untagged row; verified it fails on the unfixed tree. Fast subset on this tree: `test_run_history_sort`, `test_run_history_navigation`, `test_history_average`, `test_stats_in_play` 4/4 pass.
+- Commit: pending at write time.

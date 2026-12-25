@@ -6795,7 +6795,9 @@ func open_stats():
    # C2021: these rows printed raw numbers ("4200 pts") while every other
    # readout in the game groups thousands ("4,200 pts") - same number, two
    # spellings, in the same popup as the records block below.
-   recent_lines.append("%s  %s pts / %sm / %s treats / %s%s" % [mode_tag, format_result_number(int(entry.get("score",0))), format_result_number(int(entry.get("distance",0))), format_result_number(int(entry.get("treats",0))), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), (" \u00b7 " + when) if when != "" else ""])
+   var recent_best := int(stats.get(str(entry.get("mode","")), {}).get("best", 0))
+   var recent_tag := " \u00b7 BEST" if recent_best > 0 and int(entry.get("score",0)) == recent_best else ""
+   recent_lines.append("%s  %s pts / %sm / %s treats / %s%s%s" % [mode_tag, format_result_number(int(entry.get("score",0))), format_result_number(int(entry.get("distance",0))), format_result_number(int(entry.get("treats",0))), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), recent_tag, (" \u00b7 " + when) if when != "" else ""])
   # C1932: the list quietly stopped at five runs, so a player with a long
   # history could take those five for all of it. Name the cut in the heading,
   # the way the full history popup names its own ("Showing 5 of 12").
@@ -6930,7 +6932,12 @@ func open_stats():
    # C1935: a run took three lines (score/distance, treats/time, when) - four
    # with the blank separator - so five runs pushed everything else far down the
    # scroll. The metrics share one line now that the popup is wide.
-   history_label.text += "%s %s pts / %sm / %s treats / %s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),fmt_playtime(int(r.seconds)),details,friendly_run_date(str(r.get("completed_at","")))]
+   # C2025: reviewing history, a player could not tell which of these runs was
+   # the record - the rows carried no mark for it. Tag the row that still holds
+   # the mode's best score.
+   var mode_best := int(stats.get(r.mode, {}).get("best", 0))
+   var record_tag := " \u00b7 BEST" if mode_best > 0 and int(r.score) == mode_best else ""
+   history_label.text += "%s %s pts / %sm / %s treats / %s%s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),fmt_playtime(int(r.seconds)),record_tag,details,friendly_run_date(str(r.get("completed_at","")))]
   clear_filter.visible = rows.is_empty() and filter.selected > 0 and not history.is_empty()
   if rows.is_empty():
    history_label.text += "No saved runs for %s." % display_mode(mode_names[filter.selected-1]) if clear_filter.visible else "No saved runs yet."

@@ -29,7 +29,7 @@ TZ=Asia/Singapore git log --since='YYYY-MM-DD 00:00 +0800' --until='YYYY-MM-DD+1
 | Dec 22 | 134 | final; 134 validated, no exclusions; target met at 17:33 SGT |
 | Dec 23 | 125 | final; 125 validated, no exclusions; target met at 17:10:52 SGT |
 | Dec 24 | 148 | final; 148 validated, no exclusions; target met at 21:52 SGT |
-| Dec 25 | 110 | final; 110 validated, no exclusions; target met at 20:42:26 SGT |
-| Dec 26 | 32 | day in progress; 32 counted - 35 validated commits minus 3 follow-up fixes (C2041 53372b81 and C2042 2ad00696 for C2040 volume; 16a83fa7 for the Mission gather controls), no exclusions; C2019 (c33f2bf2) is a real validated improvement whose subject reads 'improve:' rather than '[improve]' - the audit accepts that variant |
+| Dec 25 | 106 | final; 106 after excluding the four incorrect Mission gather instructions (C1947-C1949 and C1951); target met at 21:22:29 SGT |
+| Dec 26 | 32 | day in progress; 32 counted - 36 validated commits minus 4 follow-up fixes (C2041 53372b81 and C2042 2ad00696 for C2040 volume; 16a83fa7 and 8fdf9de3 for the Mission gather controls and guide), no exclusions; C2019 (c33f2bf2) is a real validated improvement whose subject reads 'improve:' rather than '[improve]' - the audit accepts that variant |
 
-Updated at each day's end and at report time; last update Dec 26 06:39 SGT.
+Updated at each day's end and at report time; last update Dec 26 06:45 SGT.

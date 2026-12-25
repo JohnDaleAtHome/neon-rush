@@ -10662,3 +10662,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Evidence: `docs/sprint-probes/mission-gather-hazards.gd` and inspected 390x844 before/after images under `docs/sprint-shots/mission-gather-*.png`. Both input layouts are covered by the regression assertions.
 - Full native regression 113/113 on exact code commit 16a83fa7 (`/tmp/logs-sw58`), recorded before push. This corrects the earlier instruction changes and does not count as an independent improvement. No deployment or release.
 - Commit: 16a83fa7.
+
+## Mission Help correction and Dec 25 audit (Dec 26, SGT; uncounted)
+- How to Play now puts slide advice in Frost Crossing, where arches spawn, instead of also telling players to slide in the gather phase. No change to the 18s crossing or its hazards. Inspected 844x390 before/after shots (`docs/sprint-shots/mission-guide-*.png`); the full Mission paragraph fits in the visible portion of the Help popup at the probe scroll position. Probe: `docs/sprint-probes/mission-gather-guide.gd`.
+- Verified `spawn_wave()` at the four original commits. C1947 (ab775ebe), C1948 (10debf36), C1949 (913e2676), and C1951 (79579abd) were based on a false premise and do not count as improvements. Dec 25 had 110 raw commits; 106 count after correction, above the target of 100. Today's corrections do not count again.
+- Full native regression 113/113 on exact code commit 8fdf9de3 (`/tmp/logs-sw59`), verified and recorded before push. No deployment or release.
+- Commit: 8fdf9de3.

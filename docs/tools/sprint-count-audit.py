@@ -8,8 +8,8 @@ print('remote', remote, 'as of',datetime.datetime.now(z).isoformat(timespec='sec
 # A follow-up fix that completes an already-counted improvement is real work
 # but not an independent improvement: it is listed here so the day's counted
 # total does not double-count one player-facing change across several commits.
-followup={ '2026-12-26': ['53372b81','2ad00696','16a83fa7'] }
-exclude={ '2026-12-11': ['4de1849','1a0850d'], '2026-12-12': ['7428f49','0094744','c7546d3'], '2026-12-16': ['76384b0','b9f71bf','f405378','d254636','575d10e','8b19cc1'], '2026-12-20':['88734eca'], '2026-12-21':['a7571a0b','b42a27fe'] }
+followup={ '2026-12-26': ['53372b81','2ad00696','16a83fa7','8fdf9de3'] }
+exclude={ '2026-12-11': ['4de1849','1a0850d'], '2026-12-12': ['7428f49','0094744','c7546d3'], '2026-12-16': ['76384b0','b9f71bf','f405378','d254636','575d10e','8b19cc1'], '2026-12-20':['88734eca'], '2026-12-21':['a7571a0b','b42a27fe'], '2026-12-25':['ab775ebe','10debf36','913e2676','79579abd'] }
 log=run('git','show',f'{remote}:docs/sprint-log.md')
 for line in log.splitlines():
  if line.startswith('### Cycle 901 '):
@@ -35,5 +35,6 @@ for d,rows in sorted(raw.items()):
  assert all(sum(h.startswith(x) for h,*_ in rows)==1 for x in fs),(d,fs)
  good=[r for r in rows if not any(r[0].startswith(x) for x in xs)]
  unmatched=[(h[:8],s) for h,s,_ in good if h[:7] not in log]
- print(d, 'raw',len(rows),'validated',len(good),'counted',len(good)-len(fs),'followups',','.join(fs),'evidence',evidence[d],'exclusions',','.join(xs),'100th',good[-100][2].strftime('%H:%M:%S') if len(good)>=100 else '-')
+ counted=[r for r in good if not any(r[0].startswith(f) for f in fs)]
+ print(d, 'raw',len(rows),'validated',len(good),'counted',len(counted),'followups',','.join(fs),'evidence',evidence[d],'exclusions',','.join(xs),'100th',counted[-100][2].strftime('%H:%M:%S') if len(counted)>=100 else '-')
  if d >= '2026-12-17' and unmatched: print('  unmatched: ',unmatched)

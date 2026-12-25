@@ -128,5 +128,22 @@ func run():
   var expected := list.get_child(2 if view == "help" else 1) as Button
   assert(container.scroll_vertical == 0 and expected.has_focus())
   assert(container.get_global_rect().encloses(expected.get_global_rect()), "Back to Top must leave visible keyboard focus")
+ for view in ["help", "settings"]:
+  g.popup_stack.back().queue_free()
+  await process_frame
+  if view == "help": help.open(g)
+  else: g.open_settings()
+  for i in range(4): await process_frame
+  var container := g.popup_stack.back().get_child(0) as ScrollContainer
+  var jump := container.get_child(0).get_child(2) as OptionButton
+  var first := 0
+  for repeat in range(2):
+   key(KEY_HOME)
+   assert(container.scroll_vertical == 0)
+   jump.get_popup().index_pressed.emit(3)
+   for i in range(3): await process_frame
+   assert(jump.selected == 0 and container.scroll_vertical > 0)
+   if repeat == 0: first = container.scroll_vertical
+   else: assert(container.scroll_vertical == first, "the same jump must work again after Home")
  print("SCROLL KEYS OK")
  quit()

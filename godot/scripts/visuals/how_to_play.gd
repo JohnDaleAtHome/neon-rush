@@ -58,6 +58,7 @@ static func open(game):
  jump.item_selected.connect(func(index: int):
   if index <= 0 or index > headings.size(): return
   scroll.scroll_vertical = int(headings[index - 1].position.y)
+  jump.select(0)
  )
  list.add_child(jump)
  list.move_child(jump, 2)

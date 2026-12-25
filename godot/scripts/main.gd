@@ -6180,6 +6180,8 @@ func open_settings():
  settings_jump.item_selected.connect(func(index: int):
   if index <= 0 or index > settings_headings.size(): return
   settings_scroll.scroll_vertical = int(settings_headings[index - 1].position.y)
+  # These are scroll commands, so the same destination must work again.
+  settings_jump.select(0)
  )
  list.add_child(settings_jump)
  list.move_child(settings_jump, 2)

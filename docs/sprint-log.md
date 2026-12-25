@@ -10400,3 +10400,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 
 ## Full regression on 524657f5 (Dec 26 00:37 SGT)
 - 113/113: 112 suites through the runner in `/tmp/logs-sw31` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Automated native coverage only, no Web or physical-device acceptance.
+
+## C2021 - the stats popup groups thousands like the rest of the game (Dec 26 00:42 SGT)
+- RECENT RUNS, RUN HISTORY and the "Shown average" line printed raw numbers ("CLASSIC  4200 pts / 640m", "1284 pts", "2155 pts") while the records block two lines below and every other readout in the game group thousands ("Best score: 4,200 pts"). Same popup, two spellings of the same number.
+- Measured with `docs/sprint-probes/c2021-stats-thousands.gd` (same seeded records and history): before, RECENT RUNS "CLASSIC  4200 pts / 640m / 24 treats", "DAILY  1284 pts", average "2155 pts", history rows "CLASSIC 4200 pts"; after, "4,200", "1,284", "2,155" and "4,200". Inspected `docs/sprint-shots/c2021-stats-popup-{before,after}.png` - the rows still wrap inside the frame, nothing clipped.
+- Regression: `test_history_average` now also locks a four-digit average ("4,200 pts / 640m / 24.0 treats / 1m 35s"); `test_run_history_sort` builds its expected metric through the same formatter.
+- Fast subset on this tree: `test_history_average`, `test_run_history_sort`, `test_run_history_navigation`, `test_stats_in_play`, `test_chip_settle` 5/5 pass. Display-only change; the hourly full pass follows on the next cycle.
+- Commit: pending at write time.

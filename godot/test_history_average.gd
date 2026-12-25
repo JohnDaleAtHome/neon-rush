@@ -12,5 +12,8 @@ func run():
  assert("300 pts / 40m / 4.0 treats / 7s" in g.shown_average(filtered))
  rows.sort_custom(func(a,b): return a.score > b.score)
  assert("300 pts" in g.shown_average(rows.slice(0,1)))
+ # C2021: four-digit averages group thousands like every other readout.
+ var big = [{"mode":"normal","score":4200,"distance":640,"treats":24,"seconds":95}]
+ assert("4,200 pts / 640m / 24.0 treats / 1m 35s" in g.shown_average(big), g.shown_average(big))
  print("PASS shown-row averages, empty history, filter and sorted subset")
  quit()

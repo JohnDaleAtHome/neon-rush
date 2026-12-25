@@ -22,23 +22,23 @@ func run():
  order.select(1)
  order.item_selected.emit(1)
  var expected := [19, 0, 1, 2, 3]
- assert(rows_are_ordered(history_label.text, expected))
+ assert(rows_are_ordered(history_label.text, expected, g))
  expand.button_pressed = true
  expected.append_array(range(4, 19))
- assert(rows_are_ordered(history_label.text, expected))
+ assert(rows_are_ordered(history_label.text, expected, g))
  order.select(0)
  order.item_selected.emit(0)
- assert(rows_are_ordered(history_label.text, range(20)))
+ assert(rows_are_ordered(history_label.text, range(20), g))
  assert(g.history == saved)
  g.queue_free()
  await process_frame
  print("PASS sorted run history puts the newest of tied runs first and leaves saved order unchanged")
  quit()
 
-func rows_are_ordered(text: String, indices: Array) -> bool:
+func rows_are_ordered(text: String, indices: Array, g) -> bool:
  var last := -1
  for i in indices:
-  var metric := "CLASSIC %d pts / %dm" % [2000 if i == 19 else 1000, 200+i]
+  var metric := "CLASSIC %s pts / %sm" % [g.format_result_number(2000 if i == 19 else 1000), g.format_result_number(200+i)]
   var found := text.find(metric)
   if found <= last: return false
   last = found

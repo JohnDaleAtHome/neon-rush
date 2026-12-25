@@ -6759,7 +6759,10 @@ func open_stats():
    var mode_tag := display_mode(str(entry.get("mode","")))
    if str(entry.get("mode","")) == "story" and entry.has("level"):
     mode_tag += " L%d" % clampi(int(entry.get("level",1)), 1, LEVEL_NAMES.size())
-   recent_lines.append("%s  %d pts / %dm / %d treats / %s%s" % [mode_tag, int(entry.get("score",0)), int(entry.get("distance",0)), int(entry.get("treats",0)), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), (" \u00b7 " + when) if when != "" else ""])
+   # C2021: these rows printed raw numbers ("4200 pts") while every other
+   # readout in the game groups thousands ("4,200 pts") - same number, two
+   # spellings, in the same popup as the records block below.
+   recent_lines.append("%s  %s pts / %sm / %s treats / %s%s" % [mode_tag, format_result_number(int(entry.get("score",0))), format_result_number(int(entry.get("distance",0))), format_result_number(int(entry.get("treats",0))), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), (" \u00b7 " + when) if when != "" else ""])
   # C1932: the list quietly stopped at five runs, so a player with a long
   # history could take those five for all of it. Name the cut in the heading,
   # the way the full history popup names its own ("Showing 5 of 12").
@@ -6894,7 +6897,7 @@ func open_stats():
    # C1935: a run took three lines (score/distance, treats/time, when) - four
    # with the blank separator - so five runs pushed everything else far down the
    # scroll. The metrics share one line now that the popup is wide.
-   history_label.text += "%s %d pts / %dm / %d treats / %s\n%s%s\n\n" % [display_mode(r.mode),r.score,r.distance,r.treats,fmt_playtime(int(r.seconds)),details,friendly_run_date(str(r.get("completed_at","")))]
+   history_label.text += "%s %s pts / %sm / %s treats / %s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),fmt_playtime(int(r.seconds)),details,friendly_run_date(str(r.get("completed_at","")))]
   clear_filter.visible = rows.is_empty() and filter.selected > 0 and not history.is_empty()
   if rows.is_empty():
    history_label.text += "No saved runs for %s." % display_mode(mode_names[filter.selected-1]) if clear_filter.visible else "No saved runs yet."
@@ -6949,7 +6952,8 @@ func shown_average(rows: Array) -> String:
  for row in rows:
   for metric in sums: sums[metric] += float(row.get(metric,0))
  # W26 cycle 118: "Shown average (1 runs)" - plural agreement in the stats popup.
- return "Shown average (%d %s):\n%d pts / %dm / %.1f treats / %s\n\n" % [rows.size(),"run" if rows.size() == 1 else "runs",roundi(sums.score/rows.size()),roundi(sums.distance/rows.size()),sums.treats/rows.size(),fmt_playtime(roundi(sums.seconds/rows.size()))]
+ # C2021: the average line grouped no thousands either.
+ return "Shown average (%d %s):\n%s pts / %sm / %.1f treats / %s\n\n" % [rows.size(),"run" if rows.size() == 1 else "runs",format_result_number(roundi(sums.score/rows.size())),format_result_number(roundi(sums.distance/rows.size())),sums.treats/rows.size(),fmt_playtime(roundi(sums.seconds/rows.size()))]
 
 # W26 cycle 163: name the real start state - a first journey is BEGIN, a
 # saved checkpoint is RESUME, endless modes START their mode. Before, a

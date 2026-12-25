@@ -9796,3 +9796,11 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
   `docs/sprint-shots/c1945-fresh-stats-after.png`.
 - Tests: 4/4 - test_stats_labels, test_stats_csv, test_run_totals, test_popup_focus.
 - Commit: 3556cd23
+
+## Full 112-suite sweep - Dec 25 09:49 SGT (after C1943-C1945)
+- 112/112 passed, 0 failed (`/tmp/logs-sw10`; chunks of 21/41/50).
+- Covers the settings jump list (C1943), the Art Credits BACK TO TOP (C1944) and
+  the first-run stats dedup (C1945): test_settings_footer, test_control_options,
+  test_comfort_options, test_art_credits, test_stats_labels, test_run_totals and
+  test_popup_focus all green inside the sweep.
+- Slowest: test_difficulty_matrix 33.2s, test_session_proxies 13.1s.

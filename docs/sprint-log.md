@@ -10643,3 +10643,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2050-empty-history.gd` seeds one Classic history entry and a Rush record. Inspected both 390x844 captures in `docs/sprint-shots/`: the message fits, with the existing overview and clear-filter buttons still in view. Tests confirm it does not change the history or records.
 - Targeted 4/4. Full native regression 113/113 on exact code commit e6629823, verified before push (`/tmp/logs-sw55`). No deployment or release.
 - Commit: e6629823.
+
+## C2051 - protect the previous native stats export (Dec 26, SGT)
+- Native JSON and CSV exports previously wrote directly over the existing file and reported success after opening it, without checking the resulting bytes. They now use the same verified replacement as native saves: write a temporary copy, read it back, and replace the old export only when it matches. The browser download path is unchanged.
+- `test_stats_csv` blocks the temporary destination in an isolated profile. The old code bypassed staging and reported success; the fixed code reports failure, leaves the previous CSV byte-for-byte intact and succeeds on retry after the block is removed. Existing tests also check successful CSV and JSON contents. This exercises a staging failure, not a physical disk-full event.
+- Targeted 4/4. Full native regression 113/113 on exact code commit c9968f29, verified before push (`/tmp/logs-sw56`). No deployment or release.
+- Commit: c9968f29.

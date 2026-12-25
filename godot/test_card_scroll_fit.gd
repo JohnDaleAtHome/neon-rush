@@ -150,6 +150,8 @@ func run():
  assert(g.action.has_focus(), "D-pad Down returns to Retry")
  await pad_button(JOY_BUTTON_A)
  assert(g.running and not g.paused, "the south button activates Retry")
+ assert(not g.summary_scroll.visible and not g.summary_scrolls(), "Retry closes the old summary scroll window")
+ assert(g.message.get_parent() == g.overlay_root and g.message.position.y == 100.0, "Retry puts the live banner back at its short-screen HUD anchor")
  # The same short screen with a long pause card.
  long_chase(g)
  g.toggle_pause()
@@ -161,6 +163,8 @@ func run():
  assert(buttons_inside(g) and g.summary_scrolls(), "a resize keeps the dense pause card usable")
  assert(g.message.get_global_rect().end.x + 5.0 <= bar.get_global_rect().position.x, "the gap survives a resize with existing scroll content")
  g.toggle_pause()
+ assert(not g.summary_scroll.visible and not g.summary_scrolls(), "Resume closes the pause summary scroll window")
+ assert(g.message.get_parent() == g.overlay_root and g.message.position.y == 100.0, "Resume restores the live banner anchor")
  # A screen with room keeps the plain card: no scroll window, message in place.
  root.size = Vector2i(390, 844)
  await process_frame

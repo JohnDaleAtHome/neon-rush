@@ -7338,8 +7338,9 @@ func adapt_layout():
  if not is_instance_valid(panel): return
  var compact = size.y < 650
  if not panel.visible: summary_top_pending = true
- # Leaving a short screen puts the summary back in the plain card flow.
- if not compact and summary_scrolls():
+ # The shared label belongs to the scroll window only while a short card
+ # is on screen. Retry and Resume must restore it before placing the HUD.
+ if (not compact or not panel.visible) and summary_scrolls():
   hide_summary_scroll(summary_rect.position.x, summary_rect.position.y, summary_rect.size.x, message.size.y)
  # On a short screen the live HUD can sit under the centered pause summary.
  if running: hud.visible = not (compact and paused)

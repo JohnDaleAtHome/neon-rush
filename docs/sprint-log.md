@@ -10159,3 +10159,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Same rendered 844x390 Chase result and pointer position between Retry and the picker: one down notch moved the summary from 0 to 0 before, and 0 to 22 after. It exposed the Closest Shadow line; the picker stayed closed, the mode stayed unchanged, and all six actions stayed visible. Inspected `docs/sprint-shots/c1983-card-gap-wheel-before.png` and `docs/sprint-shots/c1983-card-gap-wheel-after.png`; probe `docs/sprint-probes/c1983-card-gap-wheel.gd`.
 - Six targeted suites passed; card-fit checks a single step both over a control and in a gap. Verdict: improved.
 - Commit: a498ec1d.
+
+## C1984 - touch help explains the more-below cue (Dec 25 16:29 SGT)
+- How to Play taught touch gestures for live play but not for a long pause or results card. The Touch section now explains that dragging the summary or tapping its cue reveals more while leaving the actions in place.
+- Used the actual Touch section jump at 844x390. The jump landed at the same offset (512) before and after; the new tip adds two readable lines near the top without hitting the scrollbar. Inspected `docs/sprint-shots/c1984-touch-help-before.png` and `docs/sprint-shots/c1984-touch-help-after.png`; probe `docs/sprint-probes/c1984-touch-help.gd`.
+- Five targeted suites passed, including the in-game Help text and the touch/card interaction tests. No behavior or tuning change. Verdict: improved.
+- Commit: cf7d9330.

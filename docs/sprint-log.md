@@ -10590,3 +10590,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2043-history-cap.gd`: before, 20 saved runs read "RUN HISTORY | Showing 5 of 20 saved runs | Shown average (5 runs):"; after, the same heading carries the cap line. A 3-run history reads the same before and after, so a new player is not told about a cap they have not reached. Inspected `docs/sprint-shots/c2043-history-cap-after.png` at 390x844 - the line sits between the count and the average, no clipping.
 - Regression: `test_run_history_filters`, `test_run_history_navigation`, `test_run_history_sort`, `test_run_totals`, `test_stats_labels`, `test_history_average`, `test_legacy_migration`, `test_verified_save` - 8/8 pass.
 - Commit: 39f264b9.
+
+## C2044 - the RUN HISTORY heading sits above its controls (Dec 26 05:16 SGT)
+- In the stats popup the filter, sort and show-all controls came before the only "RUN HISTORY" text, which lived inside the row list, so the controls sat above the heading they belong to.
+- The history view now shows a RUN HISTORY heading under the overview shortcut and above the controls; the row list starts at its count line. `test_run_history_navigation` asserted the filter sat immediately after the overview button, so it now asserts the heading sits between them - the focus and visibility checks are unchanged and the new structure is covered.
+- Measured with `docs/sprint-probes/c2044-history-heading.gd`: before, zero standalone RUN HISTORY labels and the row label's first line was "RUN HISTORY"; after, one standalone heading and the row label starts at "Showing 5 of 6 saved runs". Inspected `docs/sprint-shots/c2044-history-before.png` and `-after.png` at 390x844.
+- Regression: `test_run_history_navigation`, `test_run_history_filters`, `test_run_history_sort`, `test_run_totals`, `test_stats_labels`, `test_popup_focus`, `test_scroll_keys`, `test_stats_in_play` - 8/8 pass.
+- Commit: 5c5dede5.

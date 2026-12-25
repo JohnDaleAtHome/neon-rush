@@ -10559,3 +10559,14 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2040-volume.gd` at 390x844: before, no volume row, cue at -18.0 dB, and the note said only "Sound starts off each time you open the game."; after, the row reads "Low sound volume", cue -18.0 dB at full and -27.0 dB at low, running music -16.0 -> -25.0 dB, `options.volume` saved as "low", and the note adds "Volume applies to music and run cues." Inspected `docs/sprint-shots/c2040-volume-before.png` and `-after.png` - the row sits between TURN SOUND ON and the note, matching the other CheckButton settings.
 - Regression: `test_scroll_keys` caught the first version (a cycle Button) taking over the SOUND page's paging focus, which expects a toggle; the row was rebuilt as a CheckButton. Fast subset on this tree, all pass: `test_scroll_keys`, `test_settings_footer`, `test_how_to_play`, `test_comfort_options`, `test_control_options`, `test_preferences_backup`, `test_verified_save`, `test_legacy_migration`, `test_browser_save`, `test_world_music`, `test_music_loop`, `test_motion_preference`, `test_popup_focus`, `test_remember_mode` (14/14).
 - Commit: bc1e93a5.
+
+## C2041 - the guide names the Low sound volume setting (Dec 26 05:03 SGT)
+- C2040 added Low sound volume in Settings, but the HOW TO PLAY guide still described audio as on or off only, so the guide and the settings screen disagreed.
+- The KEYBOARD & CONTROLLER section now adds "Low sound volume in Settings keeps music and run cues quieter without muting them." to the Sound line, and `test_how_to_play` asserts the new sentence.
+- Measured with `docs/sprint-probes/c2041-guide-volume.gd`: before, the line was "Sound on / off: press M when no popup is open, or use Sound in Settings."; after, it carries the added sentence. Inspected `docs/sprint-shots/c2041-guide-before.png` and `-after.png` at 390x844 - the sentence wraps inside the section and the TOUCH heading below is unshifted.
+- Regression: `test_how_to_play`, `test_scroll_keys`, `test_settings_footer` - 3/3 pass.
+- Commit: 53372b81.
+
+## Full regression on bc1e93a5 (Dec 26 04:56 SGT)
+- 113/113 through the runner in `/tmp/logs-sw47` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, `test_game_feel` included and passing (17.73s, `GAME_FEEL_TEST_PASS`). Covers C2040.
+- Note for later cycles: `test_game_feel` run by hand without isolated XDG dirs fails on "the count-up breakdown adds up mid-count" because it then loads the shared user profile that probes have written to. With fresh `XDG_DATA_HOME`/`XDG_CONFIG_HOME`/`XDG_CACHE_HOME` (what `tools/run_tests.py` does per test) the same direct command passes in 17.8s. Not a game defect.

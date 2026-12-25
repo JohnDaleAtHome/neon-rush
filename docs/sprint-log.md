@@ -10135,3 +10135,14 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Injected real Godot joypad button events (not `InputEventAction`) in a rendered 844x390 Chase result. Before: Up reached MORE BELOW, but confirm did nothing on the cue or Retry. After: Up reached the cue, confirm scrolled 0→88 and handed off focus, Down returned to Retry, and confirm began a run. Inspected `docs/sprint-shots/c1979-confirm-before.png` and `docs/sprint-shots/c1979-confirm-after.png` after the first confirm; source `docs/sprint-probes/c1979-pad-confirm.gd`.
 - 6/6 targeted suites pass; the card-fit suite now tests the same four joypad events. Synthetic joystick input in the native engine is not a test with a physical controller or of browser controller support. Verdict: improved.
 - Commit: 168fa309.
+
+## Local export input verification and hourly regression (Dec 25 15:53–15:57 SGT)
+- On main `22c49b86`, all 113 native suites passed in four batches (21/26/43/23). Built the Web release export locally with matching Godot 4.7.2 templates; nothing deployed.
+- Chromium at 844x390: an emulated touch drag moved the overflow summary, Home and PageDown reversed it, and a standard Gamepad API fixture focused and activated More Below and Retry. All six result actions stayed visible. No physical-device or Web Enter activation claimed in this pass. Retry reproduced a stale scroll window and a clipped live banner, tracked in C1981 below.
+
+## C1981 - short-screen Retry and Resume restore the live banner (Dec 25 16:02 SGT)
+- Retry originally left the shared text label in the results ScrollContainer after hiding the action panel. The live hint and goal stayed behind that scroll window until another layout path moved them, showing stray glyphs and a dark strip. The shared layout now removes the window before positioning the HUD whenever the card panel is hidden.
+- Native 844x390 before/after: D-pad and south-button fixture opened the same dense Chase result at offset 88, then retried. Before, the scroll window remained visible and the label was at canvas y15; after, the window was hidden, the label returned to the HUD, and all four instruction lines plus the gold goal rendered. Inspected `docs/sprint-shots/c1981-retry-before.png` and `docs/sprint-shots/c1981-retry-after.png`; source `docs/sprint-probes/c1981-retry-layout.gd`.
+- Rebuilt and repeated using the actual local Web release: the Gamepad API fixture opened the Chase breakdown and confirmed Retry; the live hint and goal were readable both with GO and 2s into the new run. Inspected `docs/sprint-shots/c1981-web-retry.png` and `docs/sprint-shots/c1981-web-retry-later.png`. No physical controller or deployment.
+- Eight targeted suites passed, including new assertions for leaving both a scrolling result and a scrolling pause card. UI layout only; no gameplay tuning. Verdict: improved.
+- Commit: 6476674a.

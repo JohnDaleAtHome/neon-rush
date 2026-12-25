@@ -10241,3 +10241,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Narrowed the C1995 observation: the overlap was in the preference/layout pass, not the steady HUD. Native Classic at 390x844, about five seconds in: previous 10px clearance became a 20px overlap when preferences were reapplied, then recovered on the next gameplay update. Now the gap is 10px throughout, keeping both the third hint line and Gold objective legible. Inspected `docs/sprint-shots/c1996-live-resize-banner-before.png` and `docs/sprint-shots/c1996-live-resize-banner-after.png`; probe `docs/sprint-probes/c1996-live-resize-banner.gd`.
 - Six targeted suites passed, including portrait-landscape-portrait resize without advancing play, backing placement, Guardian HUD and results card checks. Verdict: improved.
 - Commit: 63e2c4c1.
+
+## C1997 - ambient shooting stars use the full landscape width (Dec 25 18:51 SGT)
+- The streak used the portrait right edge even in landscape, appearing suddenly over the left half of a wide sky. It now enters outside the actual viewport and travels left at the original horizontal speed. The 390px portrait path and comfort/sky switches are unchanged; no gameplay timing changed.
+- Rendered native 844x390, logical width 1082. The start moved from x430 (onscreen) to x1122 (offscreen), and at 37% of each path the streak moved from x241 to x669, past the center. Inspected `docs/sprint-shots/c1997-landscape-streak-before.png` and `docs/sprint-shots/c1997-landscape-streak-after.png`; probe `docs/sprint-probes/c1997-landscape-streak.gd`.
+- Six targeted suites passed, including original horizontal speed in portrait and landscape, sky/comfort gates and unrelated Guardian bonus stars. Verdict: improved.
+- Commit: c75fea26.

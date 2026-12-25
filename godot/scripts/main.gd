@@ -1020,10 +1020,13 @@ func pause_best_lead() -> String:
  if mode == "chase":
   var best_m := int(stats.get(mode, {}).get("distance", 0))
   if best_m > 0:
-   if int(distance) >= best_m:
+   var meters_to_match := best_m - int(distance)
+   if meters_to_match < 0:
     line += "\nDistance record · best %sm." % format_result_number(best_m)
-   elif (best_m - int(distance)) * 10 <= best_m:
-    line += "\n%sm to beat best distance." % format_result_number(best_m - int(distance))
+   elif meters_to_match == 0:
+    line += "\nBest distance matched · 1m to beat it."
+   elif meters_to_match * 10 <= best_m:
+    line += "\n%sm to beat best distance." % format_result_number(meters_to_match + 1)
    else:
     line += "\nBest distance %sm." % format_result_number(best_m)
  return pause_tape_line() + line + pause_last_run_line()

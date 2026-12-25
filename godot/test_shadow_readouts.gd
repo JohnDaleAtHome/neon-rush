@@ -82,7 +82,15 @@ func run():
  g.distance = 190.0
  g._process(0.01)
  g.toggle_pause()
- assert("10m to beat best distance." in g.message.text, g.message.text)
+ assert("11m to beat best distance." in g.message.text, g.message.text)
+ g.toggle_pause()
+ g.distance = 199.9
+ g.toggle_pause()
+ assert("2m to beat best distance." in g.message.text, g.message.text)
+ g.toggle_pause()
+ g.distance = 200.8
+ g.toggle_pause()
+ assert("Best distance matched · 1m to beat it." in g.message.text and not "Distance record" in g.message.text, g.message.text)
  g.toggle_pause()
  g.distance = 30.0
  g._process(0.01)

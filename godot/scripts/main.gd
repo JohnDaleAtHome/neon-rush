@@ -2610,10 +2610,15 @@ func _process(dt):
    tail.shader = preload("res://scripts/visuals/ambient_star.gdshader")
    shoot_star.material = tail
    shoot_star.mouse_filter = Control.MOUSE_FILTER_IGNORE
-   var sy = shoot_star_rng.randf_range(30.0, 170.0)
+   var sky_size := get_viewport().get_visible_rect().size
+   # Scale the landscape arc to keep the streak in the upper part of the view.
+   var sky_scale := 1.0
+   if sky_size.x > sky_size.y:
+    sky_scale = minf(1.0, sky_size.y / 844.0)
+   var sy = shoot_star_rng.randf_range(30.0, 170.0) * sky_scale
    # Start beyond the actual right edge, not the 390px portrait edge.
-   shoot_star_from = Vector2(get_viewport().get_visible_rect().size.x + 40.0, sy)
-   shoot_star_to = Vector2(-80.0, sy + 130.0)
+   shoot_star_from = Vector2(sky_size.x + 40.0, sy)
+   shoot_star_to = Vector2(-80.0, sy + 130.0 * sky_scale)
    # The streak extends back from its leading tip along its actual path.
    shoot_star.rotation = (shoot_star_from - shoot_star_to).angle()
    shoot_star.position = shoot_star_from

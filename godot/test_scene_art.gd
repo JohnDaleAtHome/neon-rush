@@ -96,6 +96,10 @@ func run():
   assert(is_instance_valid(streak) and g.shoot_star_from.x == root.get_visible_rect().size.x + 40.0)
   assert(streak.get_index() < g.dimmer.get_index() and streak.get_index() < g.pause_button.get_index(), "sky draws behind HUD and cards")
   assert(streak.mouse_filter == Control.MOUSE_FILTER_IGNORE, "sky cannot intercept controls")
+  if dim.x > dim.y:
+   assert(g.shoot_star_to.y <= root.get_visible_rect().size.y * 300.0 / 844.0, "short-landscape streak stays in the sky for the whole pass")
+  else:
+   assert(is_equal_approx(g.shoot_star_to.y - g.shoot_star_from.y, 130.0), "portrait arc is unchanged")
   var trail: Vector2 = g.shoot_star_from - g.shoot_star_to
   assert(absf(angle_difference(streak.rotation, trail.angle())) < 0.01, "the streak trails its actual path in both viewport shapes")
   var old_x := streak.position.x

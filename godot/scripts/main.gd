@@ -5512,6 +5512,8 @@ func refresh_mode_bests():
   # played them saw a bare name. Name what each asks for.
   if best <= 0 and best_m <= 0 and mode_names[i] == "chase": label = "CHASE - outrun the Shadow"
   if best <= 0 and best_m <= 0 and mode_names[i] == "mission": label = "MISSION - 3 phases"
+  # C2035: the same for a journey never started - name its length.
+  if best <= 0 and mode_names[i] == "story": label = "%s · %d chapters" % [base[i], LEVEL_NAMES.size()]
   # W26 cycle 158: a journey in progress resumes at its checkpoint - name
   # that moon on the picker instead of a story best score. Display only.
   if mode_names[i] == "story" and level > 0 and level <= 5:

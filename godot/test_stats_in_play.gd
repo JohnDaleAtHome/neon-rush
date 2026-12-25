@@ -841,5 +841,11 @@ func run():
  g.refresh_mode_bests()
  assert(g.mode_select.get_item_text(4) == "CHASE - outrun the Shadow", g.mode_select.get_item_text(4))
  assert(g.mode_select.get_item_text(5) == "MISSION - 3 phases", g.mode_select.get_item_text(5))
+ # C2035: a journey never started names its length.
+ g.level = 0
+ g.pieces = []
+ g.stats.erase("story")
+ g.refresh_mode_bests()
+ assert(g.mode_select.get_item_text(0) == "STORY - Moon Bridge · 6 chapters", g.mode_select.get_item_text(0))
  print("PASS test_stats_in_play")
  quit()

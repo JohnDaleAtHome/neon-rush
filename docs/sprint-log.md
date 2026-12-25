@@ -10512,3 +10512,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2034-picker-premise-labels.gd` (fresh profile): before, items 4 and 5 read CHASE / MISSION; after, the premise labels. Inspected `docs/sprint-shots/c2034-picker-{before,after}.png` - one line each in the picker button, menu unmoved.
 - Regression: `test_stats_in_play` asserts both labels and the C2027 distance-record label now expects the premise label in its no-record case. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_opening_card` 3/3 pass.
 - Commit: 095bc0d3.
+
+## C2035 - a journey never started names its length (Dec 26 03:45 SGT)
+- With C2033 and C2034 every unplayed mode named what it asks except Story, which showed only "STORY - Moon Bridge" - the journey's name but no sense of how long it is.
+- The empty state now reads "STORY - Moon Bridge · 6 chapters". A journey in progress, a finished journey and a story best all keep their existing labels.
+- Measured with `docs/sprint-probes/c2035-picker-story-length.gd` (fresh profile): before, "STORY - Moon Bridge"; after, "STORY - Moon Bridge · 6 chapters". Inspected `docs/sprint-shots/c2035-story-length-{before,after}.png` - one line, nothing clipped.
+- Regression: `test_stats_in_play` asserts the label. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_how_to_play`, `test_opening_card` 4/4 pass.
+- Commit: pending at write time.

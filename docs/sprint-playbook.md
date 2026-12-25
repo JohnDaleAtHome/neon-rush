@@ -23,7 +23,7 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
    - Feel/logic: a targeted probe under godot/tools/ with measured values.
    Verdict must be 'improved' with the evidence, else rework or revert.
    Never commit a non-improvement.
-5. Regression: full 107-suite (4 batches, tools/run_tests.py, fresh logs dir)
+5. Regression: full 113-suite (4 batches, tools/run_tests.py, fresh logs dir)
    at least once per hour and after any gameplay-logic change; otherwise the
    fast subset. Suite must stay green before pushing.
 6. Commit as '[improve] <what changed>' and push
@@ -70,3 +70,14 @@ Vic's taste: report findings, don't change them.
   "chill"/"classic"/"rush". A probe that sets g.mode = "classic" silently falls
   through every mode branch (the gold-goal bar parks at the 101,140 fallback and
   looks like a bug). Use mode_names values.
+
+## C1961 - chip-settle regression test, level-cleared card verified (Dec 25 12:39 SGT)
+- Added `godot/test_chip_settle.gd`: for easy, normal, hard and chase it starts a
+  run, sets a score/distance, calls `finish_run` and asserts the HUD chip's best row
+  now reads "Best ..." (not "First run - set a record!" or "N pts to beat best") and
+  that the results text still names the score. Locks C1959, which had no test.
+  Suite count is now 113; the playbook's regression line is updated.
+- Verified the story level-cleared card at 667x375 while looking for gaps
+  (`/downloads/c1961-crossing.png`, not committed): "NEON MEADOW CLEARED", the
+  three-line body, the world label "FULL MOON DEW VIAL" on the vial prop and the
+  TAKE MOON DEW VIAL button all fit; nothing clipped, no change needed.

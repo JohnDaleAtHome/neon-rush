@@ -10282,3 +10282,8 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The world still changes color on a phase shift, but the wash now draws behind the HUD and controls. Duration, world opacity and reduced-motion/light-mode rules are unchanged. The overlay still ignores touch and mouse input.
 - Inspected the matched native 390x844 captures `docs/sprint-shots/c2003-phase-hud-contrast-before.png` and `docs/sprint-shots/c2003-phase-hud-contrast-after.png`, exercising the amber wash called by the phase code. Pause text and its backing changed from about 6.27:1 to 13.37:1 sampled contrast; an open-sky sample stayed exactly RGB (84,63,32). `docs/sprint-probes/c2003-phase-hud-contrast.gd` checks ordering and unchanged wash opacity. Six targeted suites passed. Verdict: improved.
 - Commit: 23e73efd.
+
+## C2004 - gold celebration keeps the results card readable (Dec 25 20:01 SGT)
+- The gold wash still covers the dimmed results backdrop, but no longer tints the results title, score or controls. Duration, opacity and comfort gates are unchanged.
+- Inspected `docs/sprint-shots/c2004-record-wash-readout-before.png` and `docs/sprint-shots/c2004-record-wash-readout-after.png` at 0.2s into a real Classic new-best results transition, native 390x844. The same final best and same live count-up are shown; only the card and controls stay clear under the wash. `docs/sprint-probes/c2004-record-wash-readout.gd` checks the original 20% opacity at this point and that the celebration draws above the dimmer, below the card. Six targeted suites passed. Verdict: improved.
+- Commit: bbd40f21.

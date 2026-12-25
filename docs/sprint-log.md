@@ -9756,3 +9756,19 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
 - Tests: 4/4 - test_how_to_play, test_popup_focus, test_scroll_keys,
   test_settings_footer.
 - Commit: 069bec66
+
+## C1943 - jump to a settings group (Dec 25 09:19 SGT)
+- Change: the settings list runs 2,411px at 844x390 across five groups (RUN CUES
+  AND SCENERY, MOTION AND EFFECTS, RUN STATS, TOUCH LAYOUT, RUNNER APPEARANCE), so
+  changing one option meant scrolling past everything before it. A "JUMP TO A
+  SETTING" OptionButton now sits under the top button. The headings register
+  themselves through a new `settings_heading()` helper as they are created, so the
+  row stays correct when a platform hides a group, and it hides itself until two
+  groups exist.
+- Verified: probe `/tmp/c1943-settings.gd` at 844x390 - six items (placeholder +
+  five groups), content 2,411px (2,358 + the 44px row), selecting RUN STATS moves
+  the scroll to 1,067, that heading's own y. Screenshot:
+  `docs/sprint-shots/c1943-settings-after.png`.
+- Tests: 4/4 - test_settings_footer, test_popup_focus, test_control_options,
+  test_comfort_options.
+- Commit: d5428b71

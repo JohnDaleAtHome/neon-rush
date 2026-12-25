@@ -5458,7 +5458,7 @@ func check_new_best() -> bool:
 func add_run_totals():
  # C2045: the totals block said "since the game update" - a date the player
  # cannot check. Record the first day this browser tracked a run and name it.
- if totals_scope == "Tracked from this engine update" and not totals.has("since"):
+ if totals_scope == "Tracked from this engine update" and not totals.has("since") and totals.runs == 0 and totals.distance == 0 and totals.treats == 0 and totals.seconds == 0:
   totals["since"] = daily_date()
  totals.runs += 1
  totals.distance += int(distance)
@@ -5600,8 +5600,8 @@ func apply_stats_data(data: Dictionary) -> bool:
  history.clear()
  if data.get("totals") is Dictionary:
   totals_loaded = true
+  totals.erase("since")
   for metric in totals:
-   if metric == "since": continue
    var n = data.totals.get(metric,0)
    totals[metric] = int(n) if (n is float or n is int) and n >= 0 and n < 1e14 else 0
   var tracked_since := str(data.totals.get("since",""))

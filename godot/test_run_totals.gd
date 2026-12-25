@@ -29,6 +29,18 @@ func run():
  g.popup_stack.back().free()
  assert(g.apply_stats_data({"records":{},"history":[]}))
  assert(g.totals.runs == 0 and "this engine update" in g.totals_scope)
+ # An older save with nonzero totals has no trustworthy start date. Applying
+ # it must clear a date from an earlier payload, and another run must not
+ # label those existing attempts as today's.
+ g.add_run_totals()
+ assert(g.totals.get("since") == g.daily_date(), "the first tracked attempt establishes a start date")
+ var fresh = {"records":{},"history":[],"totals":g.totals.duplicate()}
+ assert(g.apply_stats_data(fresh))
+ assert(g.totals.get("since") == g.daily_date(), "a known start date round-trips")
+ assert(g.apply_stats_data({"records":{},"history":[],"totals":{"runs":7,"distance":400}}))
+ assert(not g.totals.has("since"), "a restored save must not inherit another save's date")
+ g.add_run_totals()
+ assert(g.totals.runs == 8 and not g.totals.has("since"), "an eighth run must not invent the first run's date")
  print("PASS legacy totals, one-attempt increments, backup restore and honest missing-baseline scope")
  quit()
 

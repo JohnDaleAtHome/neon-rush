@@ -6588,7 +6588,9 @@ func open_settings():
  var stats_heading = settings_heading(list, "RUN STATS", settings_headings, settings_jump)
  var stats_preview = Label.new()
  stats_preview.name = "RunStatsPreview"
- stats_preview.text = "Preview: CLASSIC  120 pts\n48 m  3 treats  12s"
+ # C2038: C2018 tightened the live distance cell ("268m"), but this preview
+ # still showed "48 m" - the sample has to read like the HUD it previews.
+ stats_preview.text = "Preview: CLASSIC  120 pts\n48m  3 treats  12s"
  stats_preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  var update_stats_preview := func():
   stats_preview.add_theme_color_override("font_color",hud.get_theme_color("font_color"))

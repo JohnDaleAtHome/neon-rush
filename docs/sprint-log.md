@@ -10536,3 +10536,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2037-records-gold-runs.gd` (Classic record with four gold runs): before, the block ends "Gold goals met: 4"; after, "Gold runs: 4". Text-only evidence; the popup layout is unchanged.
 - Regression: `test_stats_labels` now expects "Gold runs: 1,010" and "Gold runs: 1". Fast subset on this tree: `test_stats_labels`, `test_stats_in_play`, `test_chip_settle` 3/3 pass.
 - Commit: 0b6298b7.
+
+## C2038 - the RUN STATS preview writes the distance like the HUD (Dec 26 04:16 SGT)
+- C2018 tightened the live HUD distance cell to "268m", but the Settings preview that shows the same counters still read "48 m  3 treats  12s" - the sample disagreed with the thing it previews.
+- The preview now reads "48m  3 treats  12s".
+- Measured with `docs/sprint-probes/c2038-settings-preview-distance.gd` (RUN STATS section, scrolled): before, "Preview: CLASSIC  120 pts | 48 m  3 treats  12s"; after, "48m". Inspected `docs/sprint-shots/c2038-settings-preview-before/after.png` - the preview box and the rows around it are unchanged.
+- Regression: `test_hud_telemetry` now checks the preview writes "48m" and no "48 m". Fast subset on this tree: `test_hud_telemetry` 1/1 pass.
+- Commit: pending at write time.

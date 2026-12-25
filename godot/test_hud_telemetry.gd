@@ -46,6 +46,8 @@ func run():
    check(preview.get_theme_color("font_color")==color and g.hud.get_theme_color("font_color")==color,"Settings preview matches live option color")
    check(preview.get_theme_font_size("font_size")==size and g.hud.get_theme_font_size("font_size")==size,"Settings preview matches Classic size")
    check(g.hud.text==counters and preview.text.begins_with("Preview: CLASSIC"),"Preview does not alter live run counters")
+   # C2038: the preview shows the distance the way the HUD writes it.
+   check(preview.text.contains("\n48m  3 treats") and not preview.text.contains("48 m"),"Preview writes the distance like the HUD: " + preview.text)
  g.popup_stack.back().queue_free();await process_frame
  g.mode="chase";g.start_level();g.elapsed=15100;g.update_hud()
  check("4h 11m 40s" in g.hud.text,"live timer rolls into hours and still shows seconds")

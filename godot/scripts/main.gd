@@ -6808,7 +6808,7 @@ func mode_records_text(key: String, record: Dictionary) -> String:
  var text := "%s: No records yet" % display_mode(key)
  for metric in ["best", "distance", "treats", "seconds", "runs", "reunions", "completions", "golds"]:
   if int(record.get(metric, 0)) > 0:
-   text = "%s\nBest score: %s pts\nLongest distance: %sm\nMost treats: %s\nLongest time: %s\nRecorded %s: %s" % [display_mode(key),format_result_number(int(record.get("best",0))),format_result_number(int(record.get("distance",0))),format_result_number(int(record.get("treats",0))),fmt_playtime(int(record.get("seconds",0))),"level attempts" if key == "story" else "attempts",format_result_number(int(record.get("runs",0)))]
+   text = "%s\nBest score: %s pts\nLongest distance: %sm\nMost treats: %s\nLongest time: %s\nRecorded %s: %s" % [display_mode(key),format_result_number(int(record.get("best",0))),format_result_number(int(record.get("distance",0))),format_result_number(int(record.get("treats",0))),format_hud_elapsed(int(record.get("seconds",0))),"level attempts" if key == "story" else "attempts",format_result_number(int(record.get("runs",0)))]
    break
  # W26 cycle 165: the daily's last clear and streak only showed on the picker
  # and the clear beat - the stats record now names them too. Display only.
@@ -6897,7 +6897,7 @@ func open_stats():
    var recent_longest := int(stats.get(str(entry.get("mode","")), {}).get("distance", 0))
    var recent_tag := " \u00b7 BEST" if recent_best > 0 and int(entry.get("score",0)) == recent_best else ""
    if recent_longest > 0 and int(entry.get("distance",0)) == recent_longest: recent_tag += " \u00b7 LONGEST"
-   recent_lines.append("%s  %s pts / %sm / %s treats / %s%s%s" % [mode_tag, format_result_number(int(entry.get("score",0))), format_result_number(int(entry.get("distance",0))), format_result_number(int(entry.get("treats",0))), fmt_playtime(int(entry.get("seconds",0))).replace(" ", "\u00a0"), recent_tag, (" \u00b7 " + when) if when != "" else ""])
+   recent_lines.append("%s  %s pts / %sm / %s treats / %s%s%s" % [mode_tag, format_result_number(int(entry.get("score",0))), format_result_number(int(entry.get("distance",0))), format_result_number(int(entry.get("treats",0))), format_hud_elapsed(int(entry.get("seconds",0))).replace(" ", "\u00a0"), recent_tag, (" \u00b7 " + when) if when != "" else ""])
   # C1932: the list quietly stopped at five runs, so a player with a long
   # history could take those five for all of it. Name the cut in the heading,
   # the way the full history popup names its own ("Showing 5 of 12").
@@ -7036,8 +7036,7 @@ func open_stats():
    # tell which chapter an attempt belongs to without counting.
    var story_level := clampi(int(r.get("level",1)), 1, LEVEL_NAMES.size())
    var details = "Level %d · %s · %s\n" % [story_level, LEVEL_NAMES[story_level - 1], str(r.get("outcome","attempt"))] if r.mode == "story" and r.has("level") else (str(r.get("outcome")) + "\n" if r.get("outcome") != null and str(r.get("outcome")) != "" else "")
-   # W26 cycle 120: history rows showed raw seconds ("95s") while the records
-   # section formats playtime (c104) - same clock, same format.
+   # Show the same precision as the live timer, including seconds past an hour.
    # W26 cycle 121: rows printed the raw save timestamp ("2026-12-11T20:41:00");
    # recent runs read better as "today" / "yesterday" / "N days ago".
    # C1935: a run took three lines (score/distance, treats/time, when) - four
@@ -7051,7 +7050,9 @@ func open_stats():
    var record_tag := " \u00b7 BEST" if mode_best > 0 and int(r.score) == mode_best else ""
    # C2026: the distance record is the other record a run can hold - mark it too.
    if mode_longest > 0 and int(r.distance) == mode_longest: record_tag += " \u00b7 LONGEST"
-   history_label.text += "%s %s pts / %sm / %s treats / %s%s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),fmt_playtime(int(r.seconds)),record_tag,details,friendly_run_date(str(r.get("completed_at","")))]
+   var duration_text := format_hud_elapsed(int(r.seconds))
+   if int(r.seconds) >= 3600: duration_text = duration_text.replace(" ", "\u00a0")
+   history_label.text += "%s %s pts / %sm / %s treats / %s%s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),duration_text,record_tag,details,friendly_run_date(str(r.get("completed_at","")))]
   clear_filter.visible = rows.is_empty() and filter.selected > 0 and not history.is_empty()
   if rows.is_empty():
    if clear_filter.visible:
@@ -7130,7 +7131,7 @@ func shown_average(rows: Array) -> String:
   for metric in sums: sums[metric] += float(row.get(metric,0))
  # W26 cycle 118: "Shown average (1 runs)" - plural agreement in the stats popup.
  # C2021: the average line grouped no thousands either.
- return "Shown average (%d %s):\n%s pts / %sm / %.1f treats / %s\n\n" % [rows.size(),"run" if rows.size() == 1 else "runs",format_result_number(roundi(sums.score/rows.size())),format_result_number(roundi(sums.distance/rows.size())),sums.treats/rows.size(),fmt_playtime(roundi(sums.seconds/rows.size()))]
+ return "Shown average (%d %s):\n%s pts / %sm / %.1f treats / %s\n\n" % [rows.size(),"run" if rows.size() == 1 else "runs",format_result_number(roundi(sums.score/rows.size())),format_result_number(roundi(sums.distance/rows.size())),sums.treats/rows.size(),format_hud_elapsed(roundi(sums.seconds/rows.size()))]
 
 # W26 cycle 163: name the real start state - a first journey is BEGIN, a
 # saved checkpoint is RESUME, endless modes START their mode. Before, a

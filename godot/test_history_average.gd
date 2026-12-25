@@ -15,5 +15,7 @@ func run():
  # C2021: four-digit averages group thousands like every other readout.
  var big = [{"mode":"normal","score":4200,"distance":640,"treats":24,"seconds":95}]
  assert("4,200 pts / 640m / 24.0 treats / 1m 35s" in g.shown_average(big), g.shown_average(big))
+ assert("1h 00m 30s" in g.shown_average([{"seconds":3601},{"seconds":3658}]))
+ assert("Longest time: 1h 00m 58s" in g.mode_records_text("normal", {"seconds":3658}))
  print("PASS shown-row averages, empty history, filter and sorted subset")
  quit()

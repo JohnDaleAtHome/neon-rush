@@ -10147,3 +10147,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Eight targeted suites passed, including new assertions for leaving both a scrolling result and a scrolling pause card. UI layout only; no gameplay tuning. Verdict: improved.
 - Commit: 6476674a.
 - Also checked keyboard on the fixed local Web export: Page Down exposed the bottom of the Chase result, Home restored the top without moving focus off Retry, and Enter started a fresh run with its full opening hint and goal. Inspected `docs/sprint-shots/c1981-web-key-home.png`, `docs/sprint-shots/c1981-web-key-summary.png`, and `docs/sprint-shots/c1981-web-key-confirm.png`.
+
+## C1982 - page to full lines after scrolling a summary by hand (Dec 25 16:10 SGT)
+- A finger or scrollbar drag can leave a line partly clipped. Paging used to preserve the partial offset, so lines stayed cut at both edges on the next page. Page Up, Page Down and More Below now align to a whole line without traveling farther than the usual page. Free scrolling and the top/bottom limits are unchanged.
+- Inspected the same 844x390 extended Chase result after Page Down: `docs/sprint-shots/c1982-page-before.png` cuts through the advice and near-miss lines; `docs/sprint-shots/c1982-page-after.png` shows whole lines. Probe `docs/sprint-probes/c1982-page-edge.gd`: with 22px lines, Page Down from 14 moved to 124 before and 110 after; Page Up from 124 moved to 14 before and 22 after. Retry stayed focused and all six actions stayed on screen.
+- Six targeted suites passed, including both paging directions from a non-aligned offset. Verdict: improved.
+- Commit: 612a63c3.

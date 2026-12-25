@@ -129,5 +129,17 @@ func run():
  assert(g.takeoff_t == 0.0 and g.land_t == 0.0 and g.player.scale == Vector3.ONE and g.player.rotation.z == 0.0)
  g._process(0.15)
  assert(g.current_action == "Run" and g.react_t == 0.0)
+ # A caught Chase run keeps its outcome title and recognizes a beaten
+ # distance record, but a tie must not claim a new record.
+ for meters in [900, 640, 500]:
+  g.mode = "chase"
+  g.stats["chase"] = {"best":4200,"distance":640,"treats":30,"seconds":70,"runs":4}
+  g.start_level()
+  g.set_process(false)
+  g.distance = meters
+  g.score = 2600
+  g.finish_run("The Shadow caught up.", "CAUGHT")
+  assert(g.message.text.begins_with("CAUGHT"))
+  assert(("New distance record: 900m" in g.message.text) == (meters == 900))
  print("PASS chip settles the best line after a run")
  quit()

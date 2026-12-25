@@ -5336,6 +5336,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # never name it once the run ends.
  if mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) < previous_distance:
   result_note += "\nBest distance %sm" % format_result_number(previous_distance)
+ elif mode == "chase" and title_override == "CAUGHT" and previous_distance > 0 and int(distance) > previous_distance:
+  # Keep the cause of the finish in the title without losing the record.
+  result_note += "\nNew distance record: %sm" % format_result_number(int(distance))
  # C1824: name how often a treat pulled the run back out of TOO CLOSE.
  # C1819: a Chase run that ended on a hazard never said how close the Shadow
  # came - the gap only lived in the live HUD. Name the run's closest gap, but

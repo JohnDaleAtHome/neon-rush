@@ -65,5 +65,29 @@ func run():
  g.dew = 1
  g._process(0.05)
  assert(g.progress_label.scale.x > 1.0)
+ # Restart while expired magnet and spent shield are still visibly fading.
+ g.magnet_time = 0.07
+ g.shield = true
+ g._process(0.05)
+ assert(g.shield_bubble.visible and g.magnet_ring.visible)
+ g.hurt()
+ g._process(0.05)
+ assert(not g.shield and g.magnet_time == 0.0 and g.magnet_fade_t > 0.0 and g.shield_pop_t > 0.0)
+ g.toggle_pause()
+ g.request_discard("restart")
+ g.request_discard("restart")
+ assert(not g.shield_bubble.visible and not g.magnet_ring.visible)
+ g._process(0.15)
+ assert(g.running and not g.shield_bubble.visible and not g.magnet_ring.visible)
+ assert(g.magnet_fade_t == 0.0 and g.shield_pop_t == 0.0)
+ # Reused aura meshes are fully armed again, without needing motion to reset them.
+ g.options.motion = true
+ g.shield = true
+ g.magnet_time = 1.0
+ g._process(0.05)
+ assert(g.shield_bubble.visible and g.magnet_ring.visible)
+ assert(g.shield_bubble.scale == Vector3.ONE and g.magnet_ring.scale == Vector3.ONE)
+ assert(is_equal_approx(g.shield_bubble.material_override.albedo_color.a, 0.22))
+ assert(is_equal_approx(g.magnet_ring.material_override.albedo_color.a, 0.55))
  print("PASS chip settles the best line after a run")
  quit()

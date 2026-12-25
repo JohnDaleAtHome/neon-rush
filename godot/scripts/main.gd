@@ -1646,6 +1646,17 @@ func start_level(play_start_cue: bool = true):
  shield = false
  shield_time = 12
  magnet_time = 0
+ # The old run's fading outlines should not suggest power-ups are active.
+ shield_pop_t = 0.0
+ magnet_fade_t = 0.0
+ if is_instance_valid(shield_bubble):
+  shield_bubble.hide()
+  shield_bubble.scale = Vector3.ONE
+  shield_bubble.material_override.albedo_color.a = 0.22
+ if is_instance_valid(magnet_ring):
+  magnet_ring.hide()
+  magnet_ring.scale = Vector3.ONE
+  magnet_ring.material_override.albedo_color.a = 0.55
  mission_phase = 0
  mission_cores = 0
  mission_time = 0

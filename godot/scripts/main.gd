@@ -7058,6 +7058,8 @@ func open_stats():
    var record_tag := " \u00b7 BEST" if mode_best > 0 and int(r.score) == mode_best else ""
    # C2026: the distance record is the other record a run can hold - mark it too.
    if mode_longest > 0 and int(r.distance) == mode_longest: record_tag += " \u00b7 LONGEST"
+   var mode_most_treats := int(stats.get(r.mode, {}).get("treats", 0))
+   if mode_most_treats > 0 and int(r.treats) == mode_most_treats: record_tag += " \u00b7 MOST\u00a0TREATS"
    var duration_text := format_hud_elapsed(int(r.seconds))
    if int(r.seconds) >= 3600: duration_text = duration_text.replace(" ", "\u00a0")
    history_label.text += "%s %s pts / %sm / %s treats / %s%s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),duration_text,record_tag,details,friendly_run_date(str(r.get("completed_at","")))]

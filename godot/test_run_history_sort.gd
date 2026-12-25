@@ -38,6 +38,16 @@ func run():
  assert("2,000 pts / 219m / 5 treats / 1m 10s \u00b7 BEST \u00b7 LONGEST" in history_label.text, history_label.text)
  assert(not "1,000 pts / 200m / 5 treats / 1m 10s \u00b7 BEST" in history_label.text, history_label.text)
  assert(g.history == saved)
+ assert(not "MOST\u00a0TREATS" in history_label.text, "a missing record cannot be inferred from the visible rows")
+ g.history[19].treats = 12
+ g.history[0].treats = 12
+ g.stats.normal.treats = 12
+ var unsorted: Array = g.history.duplicate(true)
+ order.select(3)
+ order.item_selected.emit(3)
+ assert("2,000 pts / 219m / 12 treats / 1m 10s \u00b7 BEST \u00b7 LONGEST \u00b7 MOST\u00a0TREATS" in history_label.text, history_label.text)
+ assert("1,000 pts / 200m / 12 treats / 1m 10s \u00b7 MOST\u00a0TREATS" in history_label.text, history_label.text)
+ assert(history_label.text.count("MOST\u00a0TREATS") == 2 and g.history == unsorted)
  g.queue_free()
  await process_frame
  print("PASS sorted run history puts the newest of tied runs first and leaves saved order unchanged")

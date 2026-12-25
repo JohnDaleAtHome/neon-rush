@@ -10290,3 +10290,8 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 
 ### Hourly native regression at 20:06 SGT
 - All 113/113 root suites passed on `febf0ad9` in four isolated batches (26/29/29/29), including C2001-C2004's sky and celebration layering. This is native automated coverage, not a physical-device or browser acceptance pass. A native sample of the results title at the same stage of the gold wash improved from 11.03:1 to 14.72:1; the open-sky sample stayed (55,51,25).
+
+## C2005 - hit cues no longer tint the heart count and controls (Dec 25 20:14 SGT)
+- A left or right impact still colors that side of the world. The side band and full-motion wash now sit above backdrop dimming but behind the controls and heart count, so the remaining-hearts text and hit advice stay legible. No change to damage, hit timings, fade or comfort rules.
+- Inspected `docs/sprint-shots/c2005-hit-wash-readability-{before,after}-{full,reduced}.png`, native 390x844 Story, one 3-to-2 heart hit from the left. The stripe kept its 28.6% opacity at the sampled frame; reduced motion still shows the stripe without the full-screen wash. Full-motion capture isolates the layer from wall-clock hit-stop; `test_game_feel` independently covered hit-stop and both hit directions. Probe `docs/sprint-probes/c2005-hit-wash-readability.gd`. Six targeted suites passed. Verdict: improved.
+- Commit: 408c978f.

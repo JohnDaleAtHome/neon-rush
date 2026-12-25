@@ -10104,3 +10104,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Checked the real M event with Help open and closed: the open popup kept sound off; after closing the popup, M enabled sound. Inspected the 844x390 `docs/sprint-shots/c1974-help-sound-before.png` and `docs/sprint-shots/c1974-help-sound-after.png`: the new guidance is fully visible in the scroll window.
 - Four suites passed after the copy edit: test_how_to_play (updated both wording locks), test_settings_footer, test_scroll_keys and test_popup_focus. Verdict: improved.
 - Commit: 2719724d.
+
+## C1975 - scrollbar no longer covers popup controls (Dec 25 15:01 SGT)
+- Observed in Settings: the scrollbar overlapped the rightmost 10 logical pixels of Close and covered the jump menu arrow. The shared popup frame now leaves a gutter beside the controls. Frame dimensions, scrollbar hit width, and scrolling behavior remain unchanged.
+- Settings probe at 844x390 and 320x568 measured the same change: 10 logical pixels of overlap became 10 logical pixels of separation, without a horizontal scrollbar. Inspected the 844x390 before/after pair `docs/sprint-shots/c1975-gutter-before.png` and `docs/sprint-shots/c1975-gutter-after.png`; the arrow and full focus outline now sit clear of the gold bar.
+- 9/9 targeted suites pass, including focus/resize checks for Settings and Stats, Help, Art Credits, popup paging and history navigation. This changes the shared popup gutter only, not history content or results card layout. Verdict: improved.
+- Commit: a617de05.

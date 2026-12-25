@@ -10316,3 +10316,8 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected `docs/sprint-shots/c2009-retry-steady-camera-before.png` and `docs/sprint-shots/c2009-retry-steady-camera-after.png` at 100ms into a fast native Classic Retry, 390x844. The old start wobbled with up to 0.178 world units of camera displacement over the first 100ms; after the change this was exactly zero. The normal world fade and GO remain. Probe `docs/sprint-probes/c2009-retry-steady-camera.gd`. Verdict: improved.
 - Six targeted suites passed. The hourly native run finished at 20:56:49 SGT on this change: 113/113 (26/29/29/29), including the surviving-hit shake and hit-stop checks. This is automated native coverage, not Web or physical-device acceptance.
 - Commit: 9116e2a0.
+
+## C2010 - restart no longer inherits pickup highlights (Dec 25 21:02 SGT)
+- Restart clears any score-chip or dew-progress pulse left by the previous attempt. A pickup in the new attempt still animates normally; scores, dew totals and comfort options are unchanged.
+- Inspected both pairs in `docs/sprint-shots/c2010-retry-clears-hud-pulse-*.png`. At 100ms into Classic Retry, the score chip previously rendered at 106% scale with gold tint; now it is 100% and neutral. After Story Restart, the old dew pulse previously made the fresh zero-dew line render at 107.5% and mint; now it starts at 100% with the normal objective color. Native 390x844, probe `docs/sprint-probes/c2010-retry-clears-hud-pulse.gd`. Six targeted suites passed, including a new dew pickup after Restart. Verdict: improved.
+- Commit: cd7de921.

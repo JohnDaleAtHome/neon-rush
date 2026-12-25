@@ -5452,6 +5452,10 @@ func check_new_best() -> bool:
  return false
 
 func add_run_totals():
+ # C2045: the totals block said "since the game update" - a date the player
+ # cannot check. Record the first day this browser tracked a run and name it.
+ if totals_scope == "Tracked from this engine update" and not totals.has("since"):
+  totals["since"] = daily_date()
  totals.runs += 1
  totals.distance += int(distance)
  totals.treats += collected
@@ -5591,8 +5595,11 @@ func apply_stats_data(data: Dictionary) -> bool:
  if data.get("totals") is Dictionary:
   totals_loaded = true
   for metric in totals:
+   if metric == "since": continue
    var n = data.totals.get(metric,0)
    totals[metric] = int(n) if (n is float or n is int) and n >= 0 and n < 1e14 else 0
+  var tracked_since := str(data.totals.get("since",""))
+  if tracked_since.length() == 10: totals["since"] = tracked_since
   totals_scope = str(data.get("totals_scope","Tracked from this engine update"))
  else:
   totals = {"runs":0,"distance":0,"treats":0,"seconds":0}
@@ -6851,7 +6858,8 @@ func open_stats():
   if scope_label == "Legacy totals + new engine attempts":
    scope_label = "Includes totals from before the game update"
   elif scope_label == "Tracked from this engine update":
-   scope_label = "Totals tracked since the game update"
+   var since_text := totals_since_text()
+   scope_label = "Totals tracked since %s" % since_text if since_text != "" else "Totals tracked since the game update"
   # C1936: the first line already names the scope, so the run-time line said
   # "since the game update" a second time in the same block.
   totals_label.text = "%s\n%s\n%sm · %s\u00a0treats\nRun time: %s" % [scope_label,attempts,format_result_number(totals.distance),format_result_number(totals.treats),fmt_playtime(totals.seconds)]
@@ -7058,6 +7066,21 @@ func open_stats():
 # W26 cycle 121: friendly date for history rows - "today" / "yesterday" /
 # "N days ago" for the last week, the plain date beyond that, raw text when the
 # saved value is missing or not a date.
+func totals_since_text() -> String:
+ # "2026-12-11" -> "Dec 11, 2026", or "" when the save predates the record.
+ var raw := str(totals.get("since","")).strip_edges()
+ if raw.length() != 10: return ""
+ var bits := raw.split("-")
+ if bits.size() != 3: return ""
+ for b in bits:
+  if not b.is_valid_int(): return ""
+ var month := int(bits[1])
+ var day := int(bits[2])
+ var year := int(bits[0])
+ if month < 1 or month > 12 or day < 1 or day > 31 or year < 2000: return ""
+ var names := ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+ return "%s %d, %d" % [names[month - 1], day, year]
+
 func friendly_run_date(ts: String) -> String:
  var raw := str(ts).strip_edges()
  if raw.length() < 10: return raw

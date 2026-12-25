@@ -10495,3 +10495,6 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2032-story-picker.gd` (level 4 checkpoint, three pieces): before, "STORY - Lv 4/6 Storm Sea"; after, the same plus "· 3/5 pieces". Inspected `docs/sprint-shots/c2032-story-picker-{before,after}.png` - the longer label still fits the 374px picker button on one line, nothing clipped and the menu below unmoved.
 - Regression: `test_stats_in_play` asserts the exact label with three pieces; verified it fails on the unfixed tree. Fast subset on this tree: `test_opening_card`, `test_how_to_play`, `test_campaign`, `test_browser_save`, `test_stats_in_play` 5/5 pass.
 - Commit: 1b06cfa2.
+
+## Full regression on d5351a2e (Dec 26 03:27 SGT)
+- 113/113: 112 suites through the runner in `/tmp/logs-sw41` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2031 and C2032. Automated native coverage only, no Web or physical-device acceptance.

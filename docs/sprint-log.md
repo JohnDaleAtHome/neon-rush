@@ -10177,3 +10177,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Used the actual jump to this section on a rendered 844x390 screen. The jump still opened at offset 146, all prior keyboard instructions fit, and the new two-line tip was readable. Inspected `docs/sprint-shots/c1986-controller-help-before.png` and `docs/sprint-shots/c1986-controller-help-after.png`; probe `docs/sprint-probes/c1986-controller-help.gd`.
 - Hourly native regression started 16:49 SGT and completed at 16:55:08 SGT, two minutes after the previous completion plus one hour. The first parallel attempt was slow; resumed sequentially and verified 113 distinct PASS verdicts (11 initial, then 22/39/41). No changes to input mappings or gameplay. Verdict: improved.
 - Commit: a9dd3ace.
+
+## C1987 - a controller can page through Help (Dec 25 17:01 SGT)
+- D-pad and confirm reached Help controls but could skip long text sections between them. While Help is the active popup, the right and left shoulder buttons now page down and up without changing the focused control. A section picker remains in control while open. The shortcut is listed in Help and does not change inputs in play or in other popups.
+- At 844x390, synthetic native joypad events previously moved the offset 0→0; right shoulder now moves 0→377, exposing the Touch heading, and left shoulder returns 377→0. Inspected `docs/sprint-shots/c1987-help-pad-before.png` and `docs/sprint-shots/c1987-help-pad-after.png`; probe `docs/sprint-probes/c1987-help-pad-page.gd`. No hardware controller claim.
+- Six targeted suites passed on the final code, including both shoulder events and unchanged keyboard paging. Verdict: improved.
+- Commit: 2e00bc5e.

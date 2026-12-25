@@ -10214,3 +10214,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Native paused Chase at 844x390: both versions paged to 377. Before, the focused Back to Pause button disappeared and the next confirm closed Settings. After, the gold focus outline moved to the visible Show Moons and Sky Stars switch, confirm changed only that switch, and a second press restored it; the run stayed paused. Left shoulder restored the top with visible focus. Inspected `docs/sprint-shots/c1992-settings-page-focus-before.png` and `docs/sprint-shots/c1992-settings-page-focus-after.png`; probe `docs/sprint-probes/c1992-settings-page-focus.gd`. Synthetic native controller input only.
 - Six targeted suites passed, and the updated scroll-keys suite additionally checks visible focus paging to both ends. Verdict: improved.
 - Commit: ec205afa.
+
+## C1993 - controller reading focus on text-only Help pages (Dec 25 18:01 SGT)
+- When a shoulder page moves the focused control offscreen, Help now focuses a visible control or, on text-only pages, the reading window itself. Two static gold lines mark the focused window without moving text or adding a Tab stop. The east-button Back shortcut still returns to Settings.
+- Native 844x390 Help entered from Settings: both versions paged to offset 377. Before, no focus was visible and pressing south closed Help (popup depth 2→1). After, the reading window held focus and south kept Help open (2→2). Left shoulder returned to a visible top control, and east returned to the How to Play button in Settings. Inspected `docs/sprint-shots/c1993-help-reader-focus-before.png` and `docs/sprint-shots/c1993-help-reader-focus-after.png`; probe `docs/sprint-probes/c1993-help-reader-focus.gd`. Synthetic native input only.
+- Six targeted suites passed; re-ran scroll keys and Help after the final two-line focus style. Verdict: improved.
+- Commit: aea13456.

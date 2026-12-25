@@ -8,7 +8,7 @@ print('remote', remote, 'as of',datetime.datetime.now(z).isoformat(timespec='sec
 # A follow-up fix that completes an already-counted improvement is real work
 # but not an independent improvement: it is listed here so the day's counted
 # total does not double-count one player-facing change across several commits.
-followup={ '2026-12-26': ['53372b81','2ad00696'] }
+followup={ '2026-12-26': ['53372b81','2ad00696','16a83fa7'] }
 exclude={ '2026-12-11': ['4de1849','1a0850d'], '2026-12-12': ['7428f49','0094744','c7546d3'], '2026-12-16': ['76384b0','b9f71bf','f405378','d254636','575d10e','8b19cc1'], '2026-12-20':['88734eca'], '2026-12-21':['a7571a0b','b42a27fe'] }
 log=run('git','show',f'{remote}:docs/sprint-log.md')
 for line in log.splitlines():

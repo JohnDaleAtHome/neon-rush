@@ -10655,3 +10655,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2052-history-seconds.gd` illustrates the previous identical labels and the new distinct times, in descending order. Inspected both 390x844 screenshots in `docs/sprint-shots/`; the long duration stays together when a history row wraps.
 - Targeted 4/4. Full native regression 113/113 on exact code commit 801f1269, verified before push (`/tmp/logs-sw57`). No deployment or release.
 - Commit: 801f1269.
+
+## Mission gather cue correction (Dec 26, SGT; uncounted)
+- C1947-C1949 said the gather phase spawned arches. The current spawn branch selects low blocks only until Frost Crossing: the seeded probe recorded 40 low blocks / 0 arches during gather, and 17 low blocks / 23 arches during the crossing. Decorative arches in the background are not hazards.
+- The opening banner, pause card and generic retry now teach the low-block input, including Space as a keyboard option in either control layout. Frost Crossing still teaches both hazards. No change to spawning or balance. The synthetic pause probe sets the objective to 5/6 directly; its frozen live HUD still shows 0/6 in both captures.
+- Evidence: `docs/sprint-probes/mission-gather-hazards.gd` and inspected 390x844 before/after images under `docs/sprint-shots/mission-gather-*.png`. Both input layouts are covered by the regression assertions.
+- Full native regression 113/113 on exact code commit 16a83fa7 (`/tmp/logs-sw58`), recorded before push. This corrects the earlier instruction changes and does not count as an independent improvement. No deployment or release.
+- Commit: 16a83fa7.

@@ -59,7 +59,7 @@ var stats: Dictionary = {}
 var totals: Dictionary = {"runs":0,"distance":0,"treats":0,"seconds":0}
 var totals_loaded = false
 var totals_scope = "Tracked from this engine update"
-var options: Dictionary = {"sound": false, "light": false, "cbsafe": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
+var options: Dictionary = {"sound": false, "volume": "full", "light": false, "cbsafe": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
 var audio_players: Array[AudioStreamPlayer] = []
 var music_player: AudioStreamPlayer
 # W26 cycle 216: world music used to slam in at full volume on a track swap.
@@ -1584,7 +1584,7 @@ func apply_music():
   saved_music_position = 0.0
   # A fresh world can start from a silent menu or retry card.
   music_fade_t = 1.0 if options.sound else 0.0
-  music_player.volume_db = -40.0 if options.sound else -16.0
+  music_player.volume_db = (-40.0 + volume_offset()) if options.sound else (-16.0 + volume_offset())
   if was_playing and options.sound: music_player.play()
 
 func daily_date() -> String:
@@ -2557,7 +2557,7 @@ func update_feel(dt: float):
  # Music fades should finish even when motion effects are disabled.
  if music_fade_t > 0.0:
   music_fade_t = maxf(0.0, music_fade_t - dt)
-  if is_instance_valid(music_player): music_player.volume_db = -16.0 - 24.0 * music_fade_t
+  if is_instance_valid(music_player): music_player.volume_db = -16.0 + volume_offset() - 24.0 * music_fade_t
  # W26 cycle 219: subtle speed FOV - the view widens ~5.5% from cruise to
  # top speed, selling the ramp without touching gameplay numbers. Reduced
  # motion / light mode keep the static frame.
@@ -5716,6 +5716,7 @@ func validated_options(data: Dictionary) -> Dictionary:
  if data.get("hand") in ["left","center","right"]: valid.hand = data.hand
  if data.get("color") in ["pink","mint","violet"]: valid.color = data.color
  if data.get("shape") in ["rabbit","sphere","diamond"]: valid.shape = data.shape
+ if data.get("volume") in ["full","low"]: valid.volume = data.volume
  if data.get("last_mode") in mode_names: valid.last_mode = data.last_mode
  if (data.get("swipe") is float or data.get("swipe") is int) and float(data.swipe) in [30.0,45.0,65.0]: valid.swipe = int(data.swipe)
  return valid
@@ -5782,11 +5783,15 @@ func resume_music():
  music_player.play(saved_music_position)
  saved_music_position = 0.0
 
+func volume_offset() -> float:
+ # C2040: sound was only on or off, so music and cues always played at one level.
+ return 0.0 if options.get("volume","full") == "full" else -9.0
+
 func sound(kind: String, pitch: float = 1.0, volume_db: float = -8.0):
  if not options.sound: return
  var p = AudioStreamPlayer.new()
  p.stream = load("res://assets/" + kind + ".wav")
- p.volume_db = volume_db
+ p.volume_db = volume_db + volume_offset()
  p.pitch_scale = pitch
  add_child(p)
  audio_players.append(p)
@@ -6508,8 +6513,22 @@ func open_settings():
   refresh_sound_button.call()
  )
  list.add_child(settings_sound)
+ var settings_volume := CheckButton.new()
+ settings_volume.name = "SettingsVolume"
+ settings_volume.text = "Low sound volume"
+ settings_volume.custom_minimum_size.y = 42
+ settings_volume.button_pressed = options.get("volume","full") == "low"
+ settings_volume.toggled.connect(func(on):
+  options.volume = "low" if on else "full"
+  save_options()
+  # The running track changes level now, not at the next track swap.
+  if is_instance_valid(music_player): music_player.volume_db = -16.0 + volume_offset() - 24.0 * music_fade_t
+  # A soft confirmation so the new level is audible right away.
+  if options.sound: sound("coin", 1.47, -18.0)
+ )
+ list.add_child(settings_volume)
  var sound_note := Label.new()
- sound_note.text = "Sound starts off each time you open the game."
+ sound_note.text = "Sound starts off each time you open the game.\nVolume applies to music and run cues."
  sound_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(sound_note)
  var display_heading = settings_heading(list, "RUN CUES AND SCENERY", settings_headings, settings_jump)

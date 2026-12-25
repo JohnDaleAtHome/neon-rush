@@ -9921,3 +9921,10 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
   carries the chapter in the mode picker ("STORY - Lv 2/6 Silver Dunes"), directly
   under RETRY CHECKPOINT, so the extra line only repeated what was on screen. The
   finding is closed: the retry card does name the chapter, just in the picker.
+
+## Full 112-suite sweep - Dec 25 11:49 SGT (after C1952-C1954)
+- 112/112 passed, 0 failed (`/tmp/logs-sw12`; chunks of 21/41/50).
+- Covers the chase banner cue (C1952), the story level names in the run history
+  (C1953) and in the recent list (C1954): test_stats_in_play, test_story_voice,
+  test_run_history_* and test_stats_labels are all green inside the sweep.
+- Slowest: test_difficulty_matrix 31.6s, test_session_proxies 13.0s.

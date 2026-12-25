@@ -46,12 +46,18 @@ func run():
  row.get_child(1).pressed.emit()
  assert(status.text.contains("The CSV has only column headers."))
  assert(FileAccess.get_file_as_string(csv_path).split("\n", false).size() == 1)
+ row.get_child(0).pressed.emit()
+ assert(status.text.ends_with("No recorded attempts included."))
+ g.history = [original[0]]
+ row.get_child(1).pressed.emit()
+ assert(status.text.ends_with("1 recorded attempt included."))
+ assert(FileAccess.get_file_as_string(csv_path).split("\n", false).size() == 2)
  var attempts := []
  for n in range(23, 0, -1):
   attempts.append({"mode":"normal","score":n,"distance":100,"treats":0,"seconds":10})
  assert(g.apply_stats_data({"records":{},"history":attempts}))
  row.get_child(1).pressed.emit()
- assert(status.text == "Saved neon-rush-stats.csv in the game data folder." and status.get_theme_color("font_color") == NeonHudTheme.TEXT_MAIN)
+ assert(status.text == "Saved neon-rush-stats.csv in the game data folder.\n20 recorded attempts included." and status.get_theme_color("font_color") == NeonHudTheme.TEXT_MAIN)
  var exported_csv = FileAccess.get_file_as_string(csv_path).split("\n", false)
  assert(exported_csv.size() == 21 and exported_csv[1].begins_with("normal,23,") and exported_csv[-1].begins_with("normal,4,"))
  # If the native writer cannot prepare a replacement, show failure without
@@ -72,6 +78,6 @@ func run():
  assert(exported_json.has("records") and exported_json.has("totals") and exported_json.history.size() == 20)
  assert(int(exported_json.history.front().score) == 23 and int(exported_json.history.back().score) == 4)
  assert(not exported_json.has("journey") and not exported_json.has("options"))
- assert(status.text.begins_with("Saved neon-rush-stats.json") and status.get_theme_color("font_color") == NeonHudTheme.TEXT_MAIN)
+ assert(status.text == "Saved neon-rush-stats.json in the game data folder.\n20 recorded attempts included." and status.get_theme_color("font_color") == NeonHudTheme.TEXT_MAIN)
  print("PASS CSV story level/outcome, additive columns, numeric/empty cells, comma/quote/newline escaping and no mutation")
  quit()

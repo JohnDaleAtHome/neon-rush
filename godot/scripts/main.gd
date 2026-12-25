@@ -6963,8 +6963,13 @@ func open_stats():
     export_status.text = "Download requested: " + filename
    else:
     export_status.text = "Saved %s in the game data folder." % filename
-   if kind == "CSV" and history.is_empty():
+   var attempt_count := history.size()
+   if attempt_count > 0:
+    export_status.text += "\n%d recorded %s included." % [attempt_count, "attempt" if attempt_count == 1 else "attempts"]
+   elif kind == "CSV":
     export_status.text += "\nNo recorded attempts yet. The CSV has only column headers."
+   else:
+    export_status.text += "\nNo recorded attempts included."
   )
   exports.add_child(button)
  list.add_child(exports)

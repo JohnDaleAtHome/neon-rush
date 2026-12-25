@@ -10305,3 +10305,8 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Starting a run now resets the previous run's red impact, direction band, phase shift and gold celebration overlays, reusing the Pause cleanup. The new run still gets its own world fade, with no score or timing changes.
 - Inspected `docs/sprint-shots/c2007-retry-clears-previous-wash-before.png` and `docs/sprint-shots/c2007-retry-clears-previous-wash-after.png`, native 390x844 Classic with a left-side ending hit and a personal best, at 0.183s after activating Retry. Prior overlay alpha (gold 0.183, full red 0.049, left band 0.100) dropped to zero; the same new-run fade remains at 0.476. The older world-space red burst still visible near Mochi is separate from these screen washes. Probe `docs/sprint-probes/c2007-retry-clears-previous-wash.gd`; six targeted suites passed. Verdict: improved.
 - Commit: 185cd2f1.
+
+## C2008 - Retry no longer shows particles from the previous attempt (Dec 25 20:42 SGT)
+- Starting a run removes the previous attempt's bursts, collect sparks and swipe/near-miss streaks with its floating callouts. The new run's GO text and fresh burst still appear. No balance or timing changes.
+- Inspected `docs/sprint-shots/c2008-retry-clears-old-particles-before.png` and `docs/sprint-shots/c2008-retry-clears-old-particles-after.png`. Matched 390x844 native Classic renders 0.183s into Retry: the red particles that suggested an immediate collision are gone, while the same GO callout remains. The tracked burst count dropped from two (old impact plus fresh start) to one (fresh start). Probe `docs/sprint-probes/c2008-retry-clears-old-particles.gd`; six targeted suites passed. Verdict: improved.
+- Commit: d9354ed2.

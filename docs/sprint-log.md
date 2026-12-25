@@ -10494,4 +10494,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - The checkpoint label now reads "STORY - Lv 4/6 Storm Sea · 3/5 pieces".
 - Measured with `docs/sprint-probes/c2032-story-picker.gd` (level 4 checkpoint, three pieces): before, "STORY - Lv 4/6 Storm Sea"; after, the same plus "· 3/5 pieces". Inspected `docs/sprint-shots/c2032-story-picker-{before,after}.png` - the longer label still fits the 374px picker button on one line, nothing clipped and the menu below unmoved.
 - Regression: `test_stats_in_play` asserts the exact label with three pieces; verified it fails on the unfixed tree. Fast subset on this tree: `test_opening_card`, `test_how_to_play`, `test_campaign`, `test_browser_save`, `test_stats_in_play` 5/5 pass.
-- Commit: pending at write time.
+- Commit: 1b06cfa2.

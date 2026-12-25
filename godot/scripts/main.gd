@@ -861,7 +861,9 @@ func rest_shadow_creep() -> void:
  if shadow_creep != null and is_instance_valid(shadow_creep): shadow_creep.hide()
 
 func pause_shadow_text() -> String:
- return "Shadow %.1fm%s" % [display_shadow_gap(), " (too close!)" if shadow_gap < 6.0 else " behind"]
+ # C2020: the live HUD row reads "Shadow 12.5m back"; the pause card said
+ # "behind" for the same readout. One word for one fact.
+ return "Shadow %.1fm%s" % [display_shadow_gap(), " (too close!)" if shadow_gap < 6.0 else " back"]
 
 func pause_shadow_advice() -> String:
  # C1843: between 6m and the creep's 14m start the card showed the gap and

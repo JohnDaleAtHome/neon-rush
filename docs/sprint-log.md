@@ -10260,3 +10260,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Also caught a C1996 regression in targeted QA: returning from Pause made the live backing visible before the next live HUD update. Restored the prior Resume behavior without undoing instant reflow on resize/preferences. Seven targeted suites on the final code passed, including pause guard and banner clearance.
 - Hourly native sweep on the final candidate: 113 distinct PASS as of 19:16:26 SGT (26/29/29/29 in four fresh sequential batches). Verdict: improved.
 - Commit: c0114212.
+
+## C2000 - shooting stars have a soft, fading trail (Dec 25 19:21 SGT)
+- The ambient streak now tapers away from a bright tip instead of looking like a flat stripe. It keeps the existing color, path, speed, length and comfort switches, without increasing the peak brightness in the captured frame.
+- Matched native 390x844 at 5.33s, same streak position, angle and opacity. In the same 8-bit grayscale sample boxes, the before tip/tail peaks were 142/142; after they were 142/63. Inspected `docs/sprint-shots/c2000-streak-tail-before.png` and `docs/sprint-shots/c2000-streak-tail-after.png` plus their nearest-neighbor enlargements `docs/sprint-shots/c2000-streak-tail-crop-before.png` and `docs/sprint-shots/c2000-streak-tail-crop-after.png`. Probe `docs/sprint-probes/c2000-streak-tail.gd`.
+- Five targeted suites passed, including comfort settings, Pause behavior and Guardian bonus stars. Visual validation used the native compatibility renderer, not a Web acceptance test. Verdict: improved.
+- Commit: 46aed736.

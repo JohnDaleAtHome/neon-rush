@@ -16,11 +16,13 @@ static func open(game):
  var list = game.popup_frame("HOW TO PLAY", true)
  var panel = list.get_parent().get_parent() as PanelContainer
  list.get_child(1).text = "BACK TO SETTINGS"
+ var headings: Array[Label] = []
  for section in SECTIONS:
   var heading = Label.new()
   heading.text = section[0]
   heading.add_theme_font_size_override("font_size",18)
   list.add_child(heading)
+  headings.append(heading)
   var body = Label.new()
   body.text = section[1]
   body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -32,8 +34,23 @@ static func open(game):
  close.custom_minimum_size.y = 44
  close.pressed.connect(func(): panel.queue_free())
  list.add_child(close)
+ # C1940: the reference runs several screens long, so finding one section meant
+ # scrolling through the rest. A jump list sits under the top button and scrolls
+ # straight to the chosen heading.
+ var jump := OptionButton.new()
+ jump.add_item("JUMP TO A SECTION")
+ for section in SECTIONS:
+  jump.add_item(section[0])
+ jump.custom_minimum_size.y = 44
+ var scroll := list.get_parent() as ScrollContainer
+ jump.item_selected.connect(func(index: int):
+  if index <= 0 or index > headings.size(): return
+  scroll.scroll_vertical = int(headings[index - 1].position.y)
+ )
+ list.add_child(jump)
+ list.move_child(jump, 2)
  HUD_THEME.style_popup(list)
- for i in range(2, 2 + 2 * SECTIONS.size(), 2):
-  list.get_child(i).add_theme_color_override("font_color", HUD_THEME.GOLD)
+ for heading in headings:
+  heading.add_theme_color_override("font_color", HUD_THEME.GOLD)
  list.get_child(1).grab_focus()
  return list

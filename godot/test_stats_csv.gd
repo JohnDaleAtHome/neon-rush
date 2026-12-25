@@ -54,6 +54,19 @@ func run():
  assert(status.text == "Saved neon-rush-stats.csv in the game data folder." and status.get_theme_color("font_color") == NeonHudTheme.TEXT_MAIN)
  var exported_csv = FileAccess.get_file_as_string(csv_path).split("\n", false)
  assert(exported_csv.size() == 21 and exported_csv[1].begins_with("normal,23,") and exported_csv[-1].begins_with("normal,4,"))
+ # If the native writer cannot prepare a replacement, show failure without
+ # overwriting the last good export. Retrying after the failure can replace it.
+ var last_good := FileAccess.get_file_as_string(csv_path)
+ assert(DirAccess.make_dir_absolute(csv_path + ".pending") == OK)
+ g.history = []
+ row.get_child(1).pressed.emit()
+ assert(status.text.begins_with("CSV export failed. No new file saved."), status.text)
+ assert(FileAccess.get_file_as_string(csv_path) == last_good, "a failed export must leave the last good copy intact")
+ assert(DirAccess.remove_absolute(csv_path + ".pending") == OK)
+ row.get_child(1).pressed.emit()
+ assert(status.text.contains("The CSV has only column headers."))
+ assert(FileAccess.get_file_as_string(csv_path).split("\n", false).size() == 1)
+ assert(g.apply_stats_data({"records":{},"history":attempts}))
  row.get_child(0).pressed.emit()
  var exported_json: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(data.path_join("neon-rush-stats.json")))
  assert(exported_json.has("records") and exported_json.has("totals") and exported_json.history.size() == 20)

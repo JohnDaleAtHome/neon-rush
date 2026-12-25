@@ -7220,10 +7220,9 @@ func export_stats(kind: String) -> bool:
  if OS.has_feature("web"):
   JavaScriptBridge.download_buffer(text.to_utf8_buffer(),"neon-rush-stats."+kind.to_lower(),"text/csv" if kind == "CSV" else "application/json")
   return true
- var f = FileAccess.open("user://neon-rush-stats."+kind.to_lower(),FileAccess.WRITE)
- if f == null: return false
- f.store_string(text)
- return true
+ # Verify the replacement before touching the last good export. A direct
+ # write truncates the old copy before we know the new one is complete.
+ return save_file_text("user://neon-rush-stats." + kind.to_lower(), text)
 
 func import_legacy_data():
  if not OS.has_feature("web") or FileAccess.file_exists("user://legacy-imported") or browser_restore("stats") is Dictionary: return

@@ -10577,3 +10577,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2042-cue-volume.gd`: before, cues on bus Master at -18.0 dB full and -27.0 dB low per player, so a sustained cue that sets -17.0 dB each frame stayed at full level; after, cues run on Cues at 0.0 dB full and -9.0 dB low, and a sustained cue at -17.0 dB measures -26.0 dB effective.
 - Regression: `test_cue_pass`, `test_cue_scale`, `test_hazard_cues`, `test_world_music`, `test_music_loop`, `test_settings_footer`, `test_comfort_options`, `test_motion_preference`, `test_game_feel`, `test_browser_save`, `test_stats_in_play` - 11/11 pass.
 - Commit: 2ad00696.
+
+## Full regression on 596bae10 (Dec 26 05:10 SGT)
+- 113/113 through the runner in `/tmp/logs-sw48` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, `test_game_feel` included and passing (17.83s, `GAME_FEEL_TEST_PASS`). Covers C2041 and C2042.
+
+## Counting rule: follow-ups do not double-count (Dec 26 05:11 SGT)
+- C2041 (guide sentence) and C2042 (cue bus) both complete C2040's volume feature rather than adding separate player-facing improvements, so Dec 26 counts 22, not 24. `docs/tools/sprint-count-audit.py` now carries a per-day `followup` list and prints `counted` next to `validated`; every earlier day is unchanged (counted == validated).

@@ -6131,6 +6131,10 @@ func popup_frame(title: String, wide: bool = false) -> VBoxContainer:
  # C1896: popups scroll too, and a pale default bar on the ink panel reads as
  # something left over. Give them the card's gold bar.
  style_scroll_bar(scroll.get_v_scroll_bar(), 10.0)
+ var list = VBoxContainer.new()
+ list.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+ list.add_theme_constant_override("separation",9)
+ scroll.add_child(list)
  var arrange = func():
   var viewport_size = get_viewport().get_visible_rect().size
   # C1926: a text-heavy popup (How To Play) kept the 370px column on a wide
@@ -6139,16 +6143,15 @@ func popup_frame(title: String, wide: bool = false) -> VBoxContainer:
   var width = minf(560 if wide else 370,viewport_size.x-20)
   bg.position = Vector2((viewport_size.x-width)/2,20 if viewport_size.y < 650 else 70)
   scroll.custom_minimum_size = Vector2(width-32,minf(650,viewport_size.y-(80 if viewport_size.y < 650 else 130)))
+  # The themed scrollbar overlays the list by default. Keep it out of
+  # the text and click targets, with a small clear gap even on portrait.
+  list.custom_minimum_size.x = width - 32 - scroll.get_v_scroll_bar().get_combined_minimum_size().x - 6
   bg.size = Vector2(width,minf(690,viewport_size.y-(40 if viewport_size.y < 650 else 90)))
  arrange.call()
  get_viewport().size_changed.connect(arrange)
  bg.tree_exiting.connect(func():
   if get_viewport().size_changed.is_connected(arrange): get_viewport().size_changed.disconnect(arrange)
  )
- var list = VBoxContainer.new()
- list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
- list.add_theme_constant_override("separation",9)
- scroll.add_child(list)
  var heading = Label.new()
  heading.text = title
  heading.add_theme_font_size_override("font_size",22)

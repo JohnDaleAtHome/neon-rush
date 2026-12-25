@@ -25,6 +25,11 @@ func run():
      var rect=popup.get_global_rect();var bounds=g.get_viewport().get_visible_rect()
      assert(rect.position.x>=0 and rect.position.y>=0 and rect.end.x<=bounds.end.x+1 and rect.end.y<=bounds.end.y+1)
      assert(popup.get_child(0).size.y<=rect.size.y)
+     var scroll := popup.get_child(0) as ScrollContainer
+     var bar := scroll.get_v_scroll_bar()
+     if bar.visible:
+      assert(close.get_global_rect().end.x + 4 <= bar.get_global_rect().position.x, "the scrollbar must not cover the controls")
+     assert(not scroll.get_h_scroll_bar().visible)
      assert(g.get_viewport().get_signal_connection_list("size_changed").size()==callbacks)
     for key in [KEY_P,KEY_M,KEY_LEFT,KEY_SPACE]:
      var e=InputEventKey.new();e.keycode=key;e.pressed=true;g._unhandled_key_input(e)

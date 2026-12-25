@@ -10295,3 +10295,8 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - A left or right impact still colors that side of the world. The side band and full-motion wash now sit above backdrop dimming but behind the controls and heart count, so the remaining-hearts text and hit advice stay legible. No change to damage, hit timings, fade or comfort rules.
 - Inspected `docs/sprint-shots/c2005-hit-wash-readability-{before,after}-{full,reduced}.png`, native 390x844 Story, one 3-to-2 heart hit from the left. The stripe kept its 28.6% opacity at the sampled frame; reduced motion still shows the stripe without the full-screen wash. Full-motion capture isolates the layer from wall-clock hit-stop; `test_game_feel` independently covered hit-stop and both hit directions. Probe `docs/sprint-probes/c2005-hit-wash-readability.gd`. Six targeted suites passed. Verdict: improved.
 - Commit: 408c978f.
+
+## C2006 - run-start fade no longer hides live controls (Dec 25 20:22 SGT)
+- A new run or retry still fades the world in over 0.35s. Pause, input labels and the starting objective are now readable as soon as the game accepts input. Light quality and reduced motion still skip the fade; gameplay timing is untouched.
+- Inspected `docs/sprint-shots/c2006-run-fade-controls-before.png` and `docs/sprint-shots/c2006-run-fade-controls-after.png`: matched native Classic 390x844 capture 50ms into a run, with the same 85.7% world fade. Before, the live HUD controls are almost black; after, the controls are distinct while the backdrop and in-world GO cue still fade in. Probe `docs/sprint-probes/c2006-run-fade-controls.gd`; six targeted suites passed, including ordering, pass-through and light-mode bypass. Verdict: improved.
+- Commit: 777431dc.

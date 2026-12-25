@@ -160,6 +160,12 @@ func run():
    jump.get_popup().index_pressed.emit(3)
    for i in range(3): await process_frame
    assert(jump.selected == 0 and container.scroll_vertical > 0)
+   if view == "help":
+    var heading := container.get_child(0).get_child(7) as Label
+    assert(heading.text == "STORY" and heading.has_focus())
+    assert(container.get_global_rect().encloses(heading.get_global_rect()), "Help jump focus stays onscreen")
+    var highlight := heading.get_theme_stylebox("focus") as StyleBoxFlat
+    assert(highlight != null and highlight.border_width_bottom == 2, "the Help heading shows a focus marker")
    if repeat == 0: first = container.scroll_vertical
    else: assert(container.scroll_vertical == first, "the same jump must work again after Home")
  var settings := g.popup_stack.back().get_child(0) as ScrollContainer

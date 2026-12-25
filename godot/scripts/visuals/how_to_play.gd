@@ -17,10 +17,18 @@ static func open(game):
  var panel = list.get_parent().get_parent() as PanelContainer
  list.get_child(1).text = "BACK TO SETTINGS"
  var headings: Array[Label] = []
+ var heading_focus := StyleBoxFlat.new()
+ heading_focus.draw_center = false
+ heading_focus.border_color = HUD_THEME.ACCENT
+ heading_focus.border_width_bottom = 2
+ heading_focus.set_expand_margin_all(0.0)
  for section in SECTIONS:
   var heading = Label.new()
   heading.text = section[0]
   heading.add_theme_font_size_override("font_size",18)
+  # A jump can focus the heading without adding headings to the Tab stops.
+  heading.focus_mode = Control.FOCUS_CLICK
+  heading.add_theme_stylebox_override("focus", heading_focus)
   list.add_child(heading)
   headings.append(heading)
   var body = Label.new()
@@ -57,8 +65,11 @@ static func open(game):
  var scroll := list.get_parent() as ScrollContainer
  jump.item_selected.connect(func(index: int):
   if index <= 0 or index > headings.size(): return
-  scroll.scroll_vertical = int(headings[index - 1].position.y)
+  var heading := headings[index - 1]
+  scroll.scroll_vertical = int(heading.position.y)
   jump.select(0)
+  # Run after the dropdown closes so it cannot reclaim focus offscreen.
+  heading.grab_focus.call_deferred()
  )
  list.add_child(jump)
  list.move_child(jump, 2)

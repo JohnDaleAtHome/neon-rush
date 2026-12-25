@@ -10477,4 +10477,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - With no record in that mode the picker now reads "CHILL - gentle", "CLASSIC - standard", "RUSH - fast"; as soon as a record exists the existing labels ("CLASSIC - best 4,200 pts", the gold-run and PB variants) take over unchanged, so nothing a returning player sees moves.
 - Measured with `docs/sprint-probes/c2030-picker-pace-labels.gd` (fresh profile, no records): before, items 1-3 read CHILL / CLASSIC / RUSH; after, "CHILL - gentle" / "CLASSIC - standard" / "RUSH - fast". Inspected `docs/sprint-shots/c2030-picker-{before,after}.png` - the label fits the picker button and the menu below is unmoved.
 - Regression: `test_stats_in_play` asserts the pace label with no record and the record label once one exists. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_opening_card` 3/3 pass.
-- Commit: pending at write time.
+- Commit: aeefbed7.

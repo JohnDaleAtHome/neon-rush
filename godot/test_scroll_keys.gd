@@ -80,6 +80,23 @@ func run():
  assert(line > 1.0)
  var whole: bool = is_equal_approx(fmod(float(scroll.scroll_vertical), line), 0.0)
  assert(whole, "a wheel or page must land on a line edge")
+ # A touch or thumb drag can stop halfway between lines. Ensure both paging
+ # directions align to a text line even when neither reaches a scroll edge.
+ g.message.text += "\nAdditional summary detail.".repeat(5)
+ g.adapt_layout()
+ for i in range(4): await process_frame
+ var span := int(maxf(1.0, floorf(scroll.size.y * 0.85 / line)) * line)
+ var partial := int(line / 2.0)
+ assert(bar.max_value - bar.page > span + partial)
+ scroll.scroll_vertical = partial
+ key(KEY_PAGEDOWN)
+ for i in range(3): await process_frame
+ assert(scroll.scroll_vertical == span, "PageDown aligns down without skipping an extra line")
+ scroll.scroll_vertical = span + partial
+ key(KEY_PAGEUP)
+ for i in range(3): await process_frame
+ assert(scroll.scroll_vertical == int(line), "PageUp aligns up without skipping an extra line")
+ assert(root.gui_get_focus_owner() == target, "aligning on a line edge must not move button focus")
  # Hiding the cue while it holds focus hands focus to the summary, not nowhere.
  scroll.scroll_vertical = 0
  for i in range(3): await process_frame

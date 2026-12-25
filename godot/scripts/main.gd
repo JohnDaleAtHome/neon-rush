@@ -7197,7 +7197,11 @@ func summary_page(dir: int) -> void:
  if not summary_scrolls(): return
  var lh := summary_line_height()
  var lines: float = maxf(1.0, floorf(summary_scroll.size.y * 0.85 / lh))
- summary_scroll.scroll_vertical = int(maxf(0.0, float(summary_scroll.scroll_vertical) + lines * lh * float(dir)))
+ # A touch drag or scrollbar can leave the first line partly clipped. Page
+ # to a whole line without advancing farther than a normal page.
+ var current_line := float(summary_scroll.scroll_vertical) / lh
+ var start_line := floorf(current_line) if dir > 0 else ceilf(current_line)
+ summary_scroll.scroll_vertical = int(maxf(0.0, (start_line + lines * float(dir)) * lh))
  refresh_summary_cue.call_deferred()
 
 # C1893: the page keys work wherever focus is, so a keyboard player who has

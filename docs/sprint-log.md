@@ -10597,3 +10597,6 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2044-history-heading.gd`: before, zero standalone RUN HISTORY labels and the row label's first line was "RUN HISTORY"; after, one standalone heading and the row label starts at "Showing 5 of 6 saved runs". Inspected `docs/sprint-shots/c2044-history-before.png` and `-after.png` at 390x844.
 - Regression: `test_run_history_navigation`, `test_run_history_filters`, `test_run_history_sort`, `test_run_totals`, `test_stats_labels`, `test_popup_focus`, `test_scroll_keys`, `test_stats_in_play` - 8/8 pass.
 - Commit: 5c5dede5.
+
+## Full regression on d2ba16f6 (Dec 26 05:20 SGT)
+- 113/113 through the runner in `/tmp/logs-sw49` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, `test_game_feel` included and passing (17.84s, `GAME_FEEL_TEST_PASS`). Covers C2043 and C2044.

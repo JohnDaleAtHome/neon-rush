@@ -10616,3 +10616,11 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Fast subset: `test_browser_save`, `test_opening_card`, `test_daily_ritual`, `test_remember_mode`, `test_stats_in_play`, `test_hud_telemetry` - 6/6 pass.
 - Full 113-suite on the exact game tree **8f1ce18a**: 113/113 through the runner in `/tmp/logs-sw51` (three resumable batches, `--timeout 150` for this sandbox only), no FAIL or TIMEOUT, `test_game_feel` 17.83s `GAME_FEEL_TEST_PASS`. Pushed only after this verdict.
 - Commit: 8f1ce18a.
+
+## C2047 - the story clear card names the next chapter (Dec 26 05:40 SGT)
+- A level-cleared card named the chapter just finished and nothing after it, so a player who closed the card had no idea where the journey went next. The pause card already says "Next: <chapter>".
+- Chapters 1 to 5 now end their clear card with "Next: Silver Dunes." and so on; the last chapter adds nothing.
+- Measured with `docs/sprint-probes/c2047-clear-card-next.gd` at 390x844: before, "NEON MEADOW CLEARED | The vial is full... toward the Moon."; after, the same body plus "Next: Silver Dunes.", and Shadow Comet gains "Next: Guanghan Palace.". Inspected `docs/sprint-shots/c2047-clear-before.png` and `-after.png` - the line wraps inside the card and the button does not move.
+- Fast subset: `test_campaign`, `test_bridge_payoffs`, `test_story_voice`, `test_crossing_visual`, `test_reunion_card`, `test_how_to_play` - 6/6 pass.
+- Full 113-suite on the exact game tree **8dde7b6d**: 113/113 through the runner in `/tmp/logs-sw52` (three resumable batches, `--timeout 150` for this sandbox only), no FAIL or TIMEOUT, `test_game_feel` 17.83s `GAME_FEEL_TEST_PASS`. Pushed only after this verdict.
+- Commit: 8dde7b6d.

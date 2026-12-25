@@ -2605,7 +2605,8 @@ func _process(dt):
    shoot_star.rotation = deg_to_rad(14)
    shoot_star.mouse_filter = Control.MOUSE_FILTER_IGNORE
    var sy = shoot_star_rng.randf_range(30.0, 170.0)
-   shoot_star_from = Vector2(430.0, sy)
+   # Start beyond the actual right edge, not the 390px portrait edge.
+   shoot_star_from = Vector2(get_viewport().get_visible_rect().size.x + 40.0, sy)
    shoot_star_to = Vector2(-80.0, sy + 130.0)
    shoot_star.position = shoot_star_from
    overlay_root.add_child(shoot_star)
@@ -2613,7 +2614,9 @@ func _process(dt):
    shoot_star_next = shoot_star_rng.randf_range(8.0, 16.0)
  if shoot_star != null:
   if is_instance_valid(shoot_star):
-   shoot_star_t += dt / 0.9
+   # Keep the horizontal travel speed of the original portrait streak.
+   var travel_time: float = 0.9 * (shoot_star_from.x - shoot_star_to.x) / 510.0
+   shoot_star_t += dt / travel_time
    var sk = clampf(shoot_star_t, 0.0, 1.0)
    shoot_star.position = shoot_star_from.lerp(shoot_star_to, sk)
    shoot_star.modulate.a = (1.0 - sk) * 0.9

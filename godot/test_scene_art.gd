@@ -82,6 +82,22 @@ func run():
   g._process(0.02)
   assert(is_instance_valid(g.shoot_star) == allowed, "only full-motion sky on can start a streak")
   g.clear_ambient_star()
+ # Start outside both supported screen shapes and keep the same horizontal speed.
+ g.options.stars = true
+ g.options.light = false
+ g.options.motion = false
+ g.apply_options()
+ for dim in [Vector2i(390,844), Vector2i(1082,500)]:
+  root.size = dim
+  for i in range(3): await process_frame
+  g.shoot_star_next = 0.01
+  g._process(0.02)
+  var streak: ColorRect = g.shoot_star
+  assert(is_instance_valid(streak) and g.shoot_star_from.x == root.get_visible_rect().size.x + 40.0)
+  var old_x := streak.position.x
+  g._process(0.15)
+  assert(absf(old_x - streak.position.x - 85.0) < 0.05, "viewport changes the path length, not the travel speed")
+  g.clear_ambient_star()
  g.options.stars = false
  g.apply_options()
  g.open_settings()

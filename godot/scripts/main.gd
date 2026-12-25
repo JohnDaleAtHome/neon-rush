@@ -5486,7 +5486,11 @@ func refresh_mode_bests():
  for i in range(base.size()):
   var rec = stats.get(mode_names[i], {})
   var best = int(rec.get("best", 0)) if rec is Dictionary else 0
+  var best_m = int(rec.get("distance", 0)) if rec is Dictionary else 0
   var label = base[i] if best <= 0 else "%s - best %s pts" % [base[i], format_result_number(best)]
+  # C2027: a mode whose record is a distance showed no record at all - Chase
+  # ends when the Shadow catches you, so its 820m best never appeared here.
+  if best <= 0 and best_m > 0: label = "%s - best %sm" % [base[i], format_result_number(best_m)]
   # W26 cycle 158: a journey in progress resumes at its checkpoint - name
   # that moon on the picker instead of a story best score. Display only.
   if mode_names[i] == "story" and level > 0 and level <= 5:

@@ -10447,3 +10447,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Derived from the mode's saved distance, so it works on existing saves.
 - Regression: `test_run_history_sort` now sets both records and asserts the combined tag; fast subset on this tree: `test_run_history_sort`, `test_run_history_navigation`, `test_history_average`, `test_stats_in_play` 4/4 pass.
 - Commit: 6943041c.
+
+## C2027 - the mode picker names a distance record (Dec 26 02:05 SGT)
+- The picker named each mode's best score and nothing else, so a mode whose record is a distance showed no record at all: Chase ends when the Shadow catches you, and a player with an 820m chase best saw a bare "CHASE" beside "CLASSIC - best 4,200 pts".
+- Measured with `docs/sprint-probes/c2027-picker-distance-record.gd` (Classic best 4,200; Chase best 0 with an 820m distance): before, item 4 reads "CHASE"; after, "CHASE - best 820m". Inspected `docs/sprint-shots/c2027-picker-{before,after}.png` - the longer label fits the picker button and the menu below it does not move.
+- A score record still wins when a mode has both, so no existing label changes.
+- Regression: `test_stats_in_play` now asserts "CHASE - best 820m" and the bare "CHASE" when no record exists. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_opening_card` 3/3 pass.
+- Commit: pending at write time.

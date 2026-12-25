@@ -810,5 +810,12 @@ func run():
  g.start_level()
  assert(g.score_pops.is_empty() and g.pickup_feedback == "GO!", "reduced motion retry keeps text only")
 
+ # C2027: a mode whose record is a distance still names it on the picker.
+ g.stats["chase"] = {"best": 0, "distance": 820, "treats": 12, "runs": 4, "seconds": 200}
+ g.refresh_mode_bests()
+ assert("CHASE - best 820m" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
+ g.stats["chase"] = {"best": 0, "distance": 0}
+ g.refresh_mode_bests()
+ assert("CHASE" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
  print("PASS test_stats_in_play")
  quit()

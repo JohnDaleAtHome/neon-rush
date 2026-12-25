@@ -10416,3 +10416,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 
 ## Full regression on 2842e2aa (Dec 26 00:58 SGT)
 - 113/113: 112 suites through the runner in `/tmp/logs-sw33` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2021 and C2022. Automated native coverage only, no Web or physical-device acceptance.
+
+## C2023 - the pause card names the gap to your last run (Dec 26 01:05 SGT)
+- The card compared the run to the saved best only ("Best: 4,200 pts."), so a player chasing tonight's form had no read on the run they played just before this one. It now names the gap to the previous run of the same mode, in the words the best line already uses: over, under, or matched.
+- Measured with `docs/sprint-probes/c2023-pause-last-run.gd` (Classic, best 4,200, previous run 1,110, current 1,234): before, the card ends at "Best: 4,200 pts."; after, it adds "124 pts over your last run." Inspected `docs/sprint-shots/c2023-pause-last-run-{before,after}.png` - the extra line sits inside the card with the buttons unmoved.
+- Scope: Chill, Classic, Rush, Chase and Daily (the modes with a run history worth comparing); mission and story cards are unchanged. No line appears when there is no previous run or it scored 0, so a first run reads exactly as before.
+- Regression: `test_pause_guard` now seeds a previous run and asserts over, under, matched and the empty-history case. Verified the new asserts fail on the unfixed tree. Fast subset on this tree: `test_pause_guard`, `test_daily_ritual`, `test_stats_in_play`, `test_chip_settle` 4/4 pass.
+- Commit: pending at write time.

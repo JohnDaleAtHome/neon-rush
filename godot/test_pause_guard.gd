@@ -792,5 +792,26 @@ func run():
    assert("%d %s · %sm · 0 treats" % [points, "pt" if points == 1 else "pts", g.format_result_number(int(g.distance))] in g.message.text, g.message.text)
    assert(g.running and g.paused and not g.stats.has("daily"))
    g.toggle_pause()
+ # C2023: the pause card names the gap to the previous run of the same mode.
+ g.mode = "normal"
+ g.history = [{"mode": "normal", "score": 1000, "distance": 200, "treats": 5, "seconds": 60}]
+ g.start_level()
+ g.set_process(false)
+ g.score = 1200.0
+ g.toggle_pause()
+ assert("200 pts over your last run." in g.message.text, g.message.text)
+ g.toggle_pause()
+ g.score = 900.0
+ g.toggle_pause()
+ assert("100 pts under your last run." in g.message.text, g.message.text)
+ g.toggle_pause()
+ g.score = 1000.0
+ g.toggle_pause()
+ assert("Matched your last run." in g.message.text, g.message.text)
+ g.toggle_pause()
+ g.history = []
+ g.toggle_pause()
+ assert(not "last run" in g.message.text, g.message.text)
+ g.toggle_pause()
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

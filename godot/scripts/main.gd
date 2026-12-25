@@ -1024,7 +1024,24 @@ func pause_best_lead() -> String:
     line += "\n%sm to beat best distance." % format_result_number(best_m - int(distance))
    else:
     line += "\nBest distance %sm." % format_result_number(best_m)
- return pause_tape_line() + line
+ return pause_tape_line() + line + pause_last_run_line()
+
+func pause_last_run_line() -> String:
+ # C2023: the card compared the run to your best, never to the run you played
+ # before it - the player's most recent attempt is the one they are chasing
+ # tonight. Name the gap to the previous run of this mode, in the same words
+ # the best line already uses.
+ if mode not in ["easy", "normal", "hard", "chase", "daily"]: return ""
+ for row in history:
+  if not row is Dictionary: continue
+  if str(row.get("mode", "")) != mode: continue
+  var previous := int(row.get("score", 0))
+  if previous <= 0: return ""
+  var gap := int(score) - previous
+  if gap > 0: return "\n%s %s over your last run." % [format_result_number(gap), "pt" if gap == 1 else "pts"]
+  if gap < 0: return "\n%s %s under your last run." % [format_result_number(-gap), "pt" if -gap == 1 else "pts"]
+  return "\nMatched your last run."
+ return ""
 
 func pause_shield_status() -> String:
  # Daily and the standard endless modes end on the first unshielded collision.

@@ -10498,3 +10498,10 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 
 ## Full regression on d5351a2e (Dec 26 03:27 SGT)
 - 113/113: 112 suites through the runner in `/tmp/logs-sw41` (three resumable batches, `--timeout 150` for this one-CPU sandbox only; shared defaults unchanged), no FAIL or TIMEOUT verdicts, plus `test_game_feel` run directly (rc=0, `GAME_FEEL_TEST_PASS`, zero SCRIPT ERROR lines). Covers C2031 and C2032. Automated native coverage only, no Web or physical-device acceptance.
+
+## C2033 - an unplayed Daily names its goal on the picker (Dec 26 03:30 SGT)
+- The picker named a Daily record, today's state and the streak, but a player who had never played Daily saw the bare word "DAILY" - nothing said what the mode asks for.
+- The empty state now reads "DAILY - 300m goal". Every state that already had a label (record, done today, streak, new streak) is untouched.
+- Measured with `docs/sprint-probes/c2033-picker-daily-goal.gd` (fresh profile): before, "DAILY"; after, "DAILY - 300m goal". Inspected `docs/sprint-shots/c2033-daily-picker-{before,after}.png` - one line in the picker button, menu unmoved.
+- Regression: `test_stats_in_play` asserts the goal label for an unplayed Daily. Fast subset on this tree: `test_stats_in_play`, `test_browser_save`, `test_daily_ritual` 3/3 pass.
+- Commit: pending at write time.

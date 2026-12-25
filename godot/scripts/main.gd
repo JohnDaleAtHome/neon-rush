@@ -5553,6 +5553,9 @@ func refresh_mode_bests():
    elif streak >= 1 and not last_clear.is_empty() and last_clear <= yesterday:
     label = "DAILY · Day %s goal" % format_result_number(streak + 1) if last_clear == yesterday else "DAILY · New streak"
     if best > 0: label += " · PB %s" % format_result_number(best)
+   # C2033: a player who had never played Daily saw a bare "DAILY" with no
+   # hint of what it asks - name the distance.
+   if label == base[i]: label = "DAILY - %dm goal" % DAILY_GOAL
   mode_select.set_item_text(i, label)
 
 func load_stats():

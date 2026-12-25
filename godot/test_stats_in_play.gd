@@ -829,5 +829,11 @@ func run():
  g.pieces = g.PIECES.slice(0, 3)
  g.refresh_mode_bests()
  assert(g.mode_select.get_item_text(0) == "STORY - Lv 4/6 Storm Sea · 3/5 pieces", g.mode_select.get_item_text(0))
+ # C2033: an unplayed Daily names its goal instead of a bare name.
+ g.stats.erase("daily")
+ g.stats["daily_last_date"] = ""
+ g.stats["daily_streak"] = 0
+ g.refresh_mode_bests()
+ assert(g.mode_select.get_item_text(6) == "DAILY - 300m goal", g.mode_select.get_item_text(6))
  print("PASS test_stats_in_play")
  quit()

@@ -9891,3 +9891,15 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
 - Tests: 6/6 - test_stats_labels, test_run_history_filters, test_run_history_navigation,
   test_run_history_sort, test_stats_in_play, test_browser_save.
 - Commit: 269cd7db
+
+## C1954 - name the story level in the recent-runs list too (Dec 25 11:28 SGT)
+- Change: C1953 named the level in the full run history; the compact RECENT RUNS
+  list above it still showed two story runs from different chapters as identical
+  rows. Story rows now carry their level ("STORY L2  610 pts / 300m / 12 treats /
+  5m 12s · yesterday"), clamped to the six names. Non-story rows are unchanged.
+- Verified: probe `/tmp/c1954-recent.gd` with twelve seeded runs at 844x390 -
+  widest row 407px of the 512px available, no wrap; screenshot
+  `docs/sprint-shots/c1954-recent-levels-844.png`.
+- Tests: 5/5 - test_stats_labels, test_run_history_sort, test_run_history_filters,
+  test_stats_in_play, test_browser_save.
+- Commit: 6c6da97f

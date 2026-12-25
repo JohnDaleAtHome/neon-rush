@@ -5,6 +5,10 @@ run=lambda *args: subprocess.check_output(args,text=True)
 remote=run('git','ls-remote','git@github.com:JohnDaleAtHome/neon-rush.git','refs/heads/main').strip().split()[0]
 assert remote == run('git','rev-parse','HEAD').strip(), 'Remote main differs from HEAD'
 print('remote', remote, 'as of',datetime.datetime.now(z).isoformat(timespec='seconds'))
+# A follow-up fix that completes an already-counted improvement is real work
+# but not an independent improvement: it is listed here so the day's counted
+# total does not double-count one player-facing change across several commits.
+followup={ '2026-12-26': ['53372b81','2ad00696'] }
 exclude={ '2026-12-11': ['4de1849','1a0850d'], '2026-12-12': ['7428f49','0094744','c7546d3'], '2026-12-16': ['76384b0','b9f71bf','f405378','d254636','575d10e','8b19cc1'], '2026-12-20':['88734eca'], '2026-12-21':['a7571a0b','b42a27fe'] }
 log=run('git','show',f'{remote}:docs/sprint-log.md')
 for line in log.splitlines():
@@ -27,7 +31,9 @@ for d,rows in sorted(raw.items()):
  if not '2026-12-11' <= d <= datetime.datetime.now(z).date().isoformat(): continue
  xs=exclude.get(d,[])
  assert all(sum(h.startswith(x) for h,*_ in rows)==1 for x in xs),(d,xs)
+ fs=followup.get(d,[])
+ assert all(sum(h.startswith(x) for h,*_ in rows)==1 for x in fs),(d,fs)
  good=[r for r in rows if not any(r[0].startswith(x) for x in xs)]
  unmatched=[(h[:8],s) for h,s,_ in good if h[:7] not in log]
- print(d, 'raw',len(rows),'validated',len(good),'evidence',evidence[d],'exclusions',','.join(xs),'100th',good[-100][2].strftime('%H:%M:%S') if len(good)>=100 else '-')
+ print(d, 'raw',len(rows),'validated',len(good),'counted',len(good)-len(fs),'followups',','.join(fs),'evidence',evidence[d],'exclusions',','.join(xs),'100th',good[-100][2].strftime('%H:%M:%S') if len(good)>=100 else '-')
  if d >= '2026-12-17' and unmatched: print('  unmatched: ',unmatched)

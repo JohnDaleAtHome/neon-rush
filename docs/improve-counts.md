@@ -3,6 +3,12 @@
 Sprint rule: 100 validated [improve] commits per SGT day, Dec 11 2026 - Jan 19
 2027. [sprint] commits are scaffolding (log entries) and do NOT count.
 
+Counting rule (parent, Dec 26 05:06 SGT): a commit that completes an already
+counted player-facing change (its documentation, a follow-up fix to the same
+feature) is real work but not an independent improvement, and is not counted
+again. The audit script lists those per day under `followup` and prints
+`counted` alongside `validated`.
+
 Recompute with:
 TZ=Asia/Singapore git log --since='YYYY-MM-DD 00:00 +0800' --until='YYYY-MM-DD+1 00:00 +0800' --format='%s' | grep -c '^\[improve\]'
 
@@ -24,6 +30,6 @@ TZ=Asia/Singapore git log --since='YYYY-MM-DD 00:00 +0800' --until='YYYY-MM-DD+1
 | Dec 23 | 125 | final; 125 validated, no exclusions; target met at 17:10:52 SGT |
 | Dec 24 | 148 | final; 148 validated, no exclusions; target met at 21:52 SGT |
 | Dec 25 | 110 | final; 110 validated, no exclusions; target met at 20:42:26 SGT |
-| Dec 26 | 24 | day in progress; 24 validated, no exclusions; C2019 (c33f2bf2) is a real validated improvement whose subject reads 'improve:' rather than '[improve]' - the audit accepts that variant |
+| Dec 26 | 22 | day in progress; 22 counted - 24 validated commits minus 2 follow-up fixes (C2041 53372b81, C2042 2ad00696) that complete C2040's volume feature, no exclusions; C2019 (c33f2bf2) is a real validated improvement whose subject reads 'improve:' rather than '[improve]' - the audit accepts that variant |
 
-Updated at each day's end and at report time; last update Dec 26 05:06 SGT.
+Updated at each day's end and at report time; last update Dec 26 05:11 SGT.

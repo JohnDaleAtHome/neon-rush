@@ -10089,3 +10089,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Probe fired the popup's index activation path twice with a return to the top between clicks: Help / Story reached y953 then y0 before, y953 then y953 after; Settings / Motion and Effects reached y957 then y0 before, y957 then y957 after. Inspected the 844x390 Help before/after pair in `docs/sprint-shots/c1972-jump-*.png`; the prompt comes back at the top.
 - Passed test_scroll_keys (repeat jumps locked in both), test_how_to_play, test_popup_focus, and test_control_options. The Settings footer test's audio playback sometimes left a resource at teardown with the Dummy driver; its test now waits for the chime to finish and passed three clean runs. No gameplay changed. Verdict: improved.
 - Commit: f2b529f9.
+
+## C1973 - Settings jumps focus the visible destination (Dec 25 14:29 SGT)
+- Before: the Sound jump scrolled to y310 but left focus on JUMP TO A SETTING above the viewport. After: same scroll position, gold focus outline on TURN SOUND ON, and Enter acts on that button right away.
+- Inspected `docs/sprint-shots/c1973-focus-before.png` and `docs/sprint-shots/c1973-focus-after.png` (844x390): the title and action remain in view and the action gains a focus outline. The probe used the dropdown's index activation signal followed by real key events for Enter. No controller or physical touch claims.
+- Passed test_scroll_keys (all Settings jump targets now assert visible focus in their own section), test_how_to_play, test_settings_footer, test_popup_focus and test_control_options. No gameplay changed. Verdict: improved.
+- Commit: 5ee44442.

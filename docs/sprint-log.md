@@ -10009,3 +10009,16 @@ each one deliberate.
 - The mode picker's "STORY - Lv %d/6 %s" abbreviation is deliberate: the comment at
   main.gd:5329 records that longer labels pushed the whole menu off a 390px portrait
   screen. Left alone.
+
+## C1965 - one separator on the pause totals line (Dec 25 13:13 SGT)
+- Change: the pause card's run line mixed separators inside one row - "28 pts -
+  14m - 0 treats" then " · Time 1s". Every other card (story and mission pause,
+  the results breakdown, the HUD chip) uses the middle dot, so `pause_run_totals()`
+  now does too: "27 pts · 13m · 0 treats · Time 1s". Same character count, no layout
+  change.
+- Verified: probe `/tmp/c1964-pause.gd`, classic paused at 667x375 - the card reads
+  "PAUSED - your run is frozen. / CLASSIC · No shield / 27 pts · 13m · 0 treats /
+  Time 0s · Gold: 237m and 10 treats to go".
+- Tests: 4/4 after updating the three locks that quoted the old separators -
+  test_daily_ritual, test_stats_in_play, test_pause_guard, plus test_game_feel.
+- Commit: 8a534eda

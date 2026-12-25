@@ -10680,3 +10680,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2054-export-count.gd` clicks native CSV Export with two saved attempts. The inspected 390x844 captures (`docs/sprint-shots/c2054-export-*.png`) show the new count directly below the filename without covering the controls. Tests verify zero, one and 20 attempts against written data; browser-download compatibility was checked by the native regression, not by clicking a live web download.
 - Targeted 3/3. Full native regression 113/113 on exact code commit 14f4e098 (`/tmp/logs-sw61`), recorded before push. No deployment or release.
 - Commit: 14f4e098.
+
+## C2055 - show the distance needed to beat a Chase best (Dec 26, SGT)
+- The pause card previously sent a player at 190m with a 200m record after just 10m to beat it. The first new whole-meter record is 201m, so the cue now says 11m. At displayed 200m it now says the best is matched and 1m will beat it, instead of claiming a record. Actual distance scoring and saving are unchanged.
+- `docs/sprint-probes/c2055-chase-pause-distance.gd` checks 190.0, 199.9, 200.8 and 201.0m against the same 200m best. Inspected both 390x844 captures (`docs/sprint-shots/c2055-chase-pause-*.png`); the corrected line fits the pause card. Targeted 3/3 covers under, tied and new distances alongside the existing results behavior.
+- Full native regression 113/113 on exact code commit 80bc5c1e (`/tmp/logs-sw62`), recorded before push. No deployment or release.
+- Commit: 80bc5c1e.

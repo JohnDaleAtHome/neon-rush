@@ -59,6 +59,31 @@ func run():
  g.apply_options()
  assert(not g.sky_stars.visible)
  for moon in g.moons: assert(not moon.visible)
+ # The moving streak is part of the sky option, independent of bonus stars.
+ g.options.motion_system = false
+ g.options.sound = false
+ for flags in [[true,false,false], [false,false,false], [true,true,false], [true,false,true]]:
+  g.options.stars = true
+  g.options.light = false
+  g.options.motion = false
+  g.apply_options()
+  g.shoot_star_next = 0.01
+  g._process(0.02)
+  assert(is_instance_valid(g.shoot_star), "full motion with sky on still spawns the ambient streak")
+  var streak: ColorRect = g.shoot_star
+  g.options.stars = flags[0]
+  g.options.light = flags[1]
+  g.options.motion = flags[2]
+  g.apply_options()
+  var allowed: bool = flags[0] and not flags[1] and not flags[2]
+  assert(streak.visible == allowed, "the new option hides any already-visible streak")
+  g.clear_ambient_star()
+  g.shoot_star_next = 0.01
+  g._process(0.02)
+  assert(is_instance_valid(g.shoot_star) == allowed, "only full-motion sky on can start a streak")
+  g.clear_ambient_star()
+ g.options.stars = false
+ g.apply_options()
  g.open_settings()
  var list = g.popup_stack.back().get_child(0).get_child(0)
  var sky_note := ""

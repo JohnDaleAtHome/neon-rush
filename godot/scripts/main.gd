@@ -2056,6 +2056,15 @@ func flash_phase(tint: Color):
 func feel_allowed() -> bool:
  return not options.light and not reduced_motion()
 
+func ambient_star_allowed() -> bool:
+ return options.stars and feel_allowed()
+
+func clear_ambient_star():
+ if is_instance_valid(shoot_star):
+  shoot_star.hide()
+  shoot_star.queue_free()
+ shoot_star = null
+
 func hit_stop(seconds := 0.07):
  if hit_stop_active or not feel_allowed() or not running or paused: return
  hit_stop_active = true
@@ -2587,7 +2596,7 @@ func _process(dt):
   JavaScriptBridge.eval("window.neonQA="+JSON.stringify({"mode":mode,"level":level,"lane":lane,"height":height,"running":running,"paused":paused,"unlock":unlock,"pending":pending_advance,"action":action.text,"entities":debug_entities,"boss_lane":boss_lane,"boss_open":last_open,"boss_hp":boss_hp,"message":message.text,"pieces":pieces,"hearts":hearts,"dew":dew,"stats":stats,"options":options})+";",true)
  ui_clock += dt
  # W26 cycle 72: shoot the star across the top of the sky, then fade it out.
- if feel_allowed() and not paused:
+ if ambient_star_allowed() and not paused:
   shoot_star_next -= dt
   if shoot_star_next <= 0 and shoot_star == null and is_instance_valid(overlay_root):
    shoot_star = ColorRect.new()
@@ -2608,9 +2617,7 @@ func _process(dt):
    var sk = clampf(shoot_star_t, 0.0, 1.0)
    shoot_star.position = shoot_star_from.lerp(shoot_star_to, sk)
    shoot_star.modulate.a = (1.0 - sk) * 0.9
-   if shoot_star_t >= 1.0 or not feel_allowed():
-    shoot_star.queue_free()
-    shoot_star = null
+   if shoot_star_t >= 1.0 or not ambient_star_allowed(): clear_ambient_star()
   else:
    shoot_star = null
  if not paused: update_feel(dt)
@@ -6106,6 +6113,7 @@ func apply_options():
  adapt_layout()
  for moon in moons: moon.visible = options.stars and running and not paused
  if sky_stars: sky_stars.visible = options.stars and not options.light and visual_world_index not in [1,2,3,5]
+ if not ambient_star_allowed(): clear_ambient_star()
  if scenery: scenery.visible = not options.light and mode == "story" and level == 2 and visual_world_index!=2
  if animator and reduced_motion(): animator.speed_scale = 0
  elif animator and not paused: animator.speed_scale = 1

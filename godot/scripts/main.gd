@@ -2618,6 +2618,8 @@ func _process(dt):
    shoot_star.rotation = (shoot_star_from - shoot_star_to).angle()
    shoot_star.position = shoot_star_from
    overlay_root.add_child(shoot_star)
+   # Scenery belongs behind the dimmer, HUD and buttons, not over their text.
+   overlay_root.move_child(shoot_star, dimmer.get_index())
    shoot_star_t = 0.0
    shoot_star_next = shoot_star_rng.randf_range(8.0, 16.0)
  if shoot_star != null:

@@ -10195,3 +10195,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Resized the same native Chase results window from 844x390 to 390x844 with More Below focused. Before: focus became null and Enter did nothing. After: Retry took focus and Enter started a run, with all six actions still onscreen. Inspected `docs/sprint-shots/c1989-card-rotate-before.png` and `docs/sprint-shots/c1989-card-rotate-after.png`; probe `docs/sprint-probes/c1989-card-resize-focus.gd`. Native resize and synthetic Enter, not a physical rotation or controller test.
 - Six targeted suites passed, including resize from both the summary and the cue on Pause. No gameplay change. Verdict: improved.
 - Commit: 9dce461d.
+
+## C1990 - controller Back returns from Help to Settings (Dec 25 17:30 SGT)
+- The east face button closes How to Play from anywhere in the guide, restoring focus to How to Play in Settings. The shortcut leaves the section picker alone while its dropdown is open and does not close Settings, activate any control, or affect play. Help names the button.
+- Opened Help using the south button and paged to offset 377 at 844x390. Before, east left both popups open at depth 2. After, the same press returned to depth 1 with the visible How to Play button focused. Inspected `docs/sprint-shots/c1990-help-pad-back-before.png` and `docs/sprint-shots/c1990-help-pad-back-after.png`; probe `docs/sprint-probes/c1990-help-pad-back.gd`. Native synthetic inputs, no hardware or Web test for Back.
+- Five targeted suites passed, including picker isolation and two consecutive east presses that stop at Settings. Verdict: improved.
+- Commit: e87b3edc.

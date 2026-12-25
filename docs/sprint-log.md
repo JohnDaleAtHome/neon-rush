@@ -9783,3 +9783,16 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
 - Tests: 4/4 - test_art_credits, test_popup_focus, test_settings_footer,
   test_meadow_bee.
 - Commit: 5dd2d620
+
+## C1945 - one first-run prompt, not two (Dec 25 09:38 SGT)
+- Change: a fresh browser read "No run totals yet. Finish a run to start tracking
+  them." and then "No records yet in any mode. Finish a run to set your first." a
+  few lines later - the same invitation twice. When there are no totals and no mode
+  records the records block is now skipped entirely; the explainer and the per-mode
+  breakdown come back as soon as any mode has a record.
+- Verified: probe `/tmp/c1933-records.gd` (empty profile) at 844x390 - popup content
+  586 -> 461px, records label no longer added; with a record present the block is
+  unchanged (test_stats_labels locks that path). Screenshot:
+  `docs/sprint-shots/c1945-fresh-stats-after.png`.
+- Tests: 4/4 - test_stats_labels, test_stats_csv, test_run_totals, test_popup_focus.
+- Commit: 3556cd23

@@ -5665,8 +5665,8 @@ func handle_card_joypad(event: InputEventJoypadButton) -> bool:
   if not top.has_meta("controller_page_picker"): return false
   var picker := top.get_meta("controller_page_picker") as OptionButton
   if not is_instance_valid(picker) or picker.get_popup().visible: return false
-  # Like Escape, East returns from Help without hunting for its back button.
-  if event.button_index == JOY_BUTTON_B and top.has_meta("controller_back_to_settings"):
+  # Like Escape, East closes just this menu without finding its Back button.
+  if event.button_index == JOY_BUTTON_B and top.has_meta("controller_menu_back"):
    top.queue_free()
    return true
  var key: int
@@ -6271,6 +6271,7 @@ func open_settings():
  var settings_scroll := list.get_parent() as ScrollContainer
  settings_scroll.get_parent().set_meta("controller_page_picker", settings_jump)
  settings_scroll.get_parent().set_meta("controller_visible_page_focus", true)
+ settings_scroll.get_parent().set_meta("controller_menu_back", true)
  settings_jump.item_selected.connect(func(index: int):
   if index <= 0 or index > settings_headings.size(): return
   var heading := settings_headings[index - 1]

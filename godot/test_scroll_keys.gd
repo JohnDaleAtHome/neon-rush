@@ -255,8 +255,17 @@ func run():
  pad_button(JOY_BUTTON_B)
  for i in range(4): await process_frame
  assert(g.popup_stack.size() == 1 and help_action.has_focus(), "East closes only Help and returns focus to Settings")
+ settings_jump.grab_focus()
+ settings_jump.show_popup()
+ await process_frame
+ assert(settings_jump.get_popup().visible)
+ pad_button(JOY_BUTTON_B)
+ await process_frame
+ assert(g.popup_stack.size() == 1, "an open Settings dropdown blocks Back from closing the underlying menu")
+ settings_jump.get_popup().hide()
+ await process_frame
  pad_button(JOY_BUTTON_B)
  for i in range(3): await process_frame
- assert(g.popup_stack.size() == 1 and help_action.has_focus(), "the Help shortcut does not also close Settings")
+ assert(g.popup_stack.is_empty(), "the next East goes back one more menu")
  print("SCROLL KEYS OK")
  quit()

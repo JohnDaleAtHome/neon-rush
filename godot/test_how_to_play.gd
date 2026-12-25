@@ -16,7 +16,7 @@ func run():
  assert(help.SECTIONS[0][0] == "KEYBOARD & CONTROLLER")
  assert("On a supported controller: Use the D-pad to move between menu controls and the south face button to select." in help.SECTIONS[0][1])
  assert("In this guide, in Settings and on long pause or results cards, use the left and right shoulder buttons to page up and down." in help.SECTIONS[0][1])
- assert("In this guide, the east face button goes back to Settings." in help.SECTIONS[0][1])
+ assert("In this guide and in Settings, use the east face button to go back one menu." in help.SECTIONS[0][1])
  assert("Escape closes one popup at a time. With all popups closed, press P or Escape to resume." in help.SECTIONS[0][1])
  assert("Switching away pauses a live run. It stays paused when you return." in help.SECTIONS[0][1])
  assert("Sound on / off: press M when no popup is open, or use Sound in Settings." in help.SECTIONS[0][1].split("\n"))

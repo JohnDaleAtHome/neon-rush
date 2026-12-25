@@ -1077,6 +1077,8 @@ func toggle_pause():
    chain_bar.hide()
   dimmer.show()
   rest_shadow_creep()
+  # Do not let an in-flight ambient streak sweep over the frozen pause card.
+  clear_ambient_star()
   # C1922: the hit flash, the side band and the gold/phase flashes decay in
   # update_feel, which stops while paused - pausing within a third of a second
   # of a hit froze a red wash over the pause card (alpha 0.19, screen mean
@@ -1260,7 +1262,8 @@ func toggle_pause():
   if options.sound: resume_music()
  for moon in moons: moon.visible = options.stars and running and not paused
  pause_button.text = "RESUME" if paused else "PAUSE"
- adapt_layout()
+ # On Resume, the next HUD update will rebuild the backing from live data.
+ adapt_layout(false)
  # C1874: a card opens with its primary action focused, so a keyboard or
  # controller player can move through the buttons without a mouse first.
  if paused: action.grab_focus()
@@ -7417,7 +7420,7 @@ func banner_text_height() -> float:
  var metrics_h := lh * float(count) + float(message.get_theme_constant("line_spacing")) * float(count - 1)
  return maxf(min_h, metrics_h)
 
-func adapt_layout():
+func adapt_layout(reflow_live: bool = true):
  var size = get_viewport().get_visible_rect().size
  if not is_instance_valid(panel): return
  var compact = size.y < 650
@@ -7553,7 +7556,7 @@ func adapt_layout():
  controls.anchor_right = 0
  controls.offset_left = center-width/2
  controls.offset_right = center+width/2
- if running and not paused:
+ if reflow_live and running and not paused:
   # Resizes and preference changes can relayout between gameplay updates.
   # Refit the existing readouts now, without rewriting their content.
   layout_live_readouts(guardian_combat() and not finale,

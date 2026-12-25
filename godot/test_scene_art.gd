@@ -99,7 +99,14 @@ func run():
   var old_x := streak.position.x
   g._process(0.15)
   assert(absf(old_x - streak.position.x - 85.0) < 0.05, "viewport changes the path length, not the travel speed")
-  g.clear_ambient_star()
+  var next_streak: float = g.shoot_star_next
+  g.toggle_pause()
+  assert(g.shoot_star == null and not streak.visible, "the Pause card clears a streak already in flight")
+  g._process(0.1)
+  assert(g.shoot_star == null and g.shoot_star_next == next_streak, "the streak clock stops while paused")
+  g.toggle_pause()
+  g._process(0.1)
+  assert(g.shoot_star == null and g.shoot_star_next < next_streak, "Resume continues the normal streak interval")
  g.options.stars = false
  g.apply_options()
  g.open_settings()

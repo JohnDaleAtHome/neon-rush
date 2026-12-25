@@ -294,7 +294,7 @@ func run():
  g.score=237;g.distance=180;g.collected=2;g.chain_bonus=20;g.jump_bonus=15;g.risk_bonus=10
  g.elapsed=47.0
  g.hearts=1;g.guard=0.0;g.hurt()
- assert(g.message.text.contains("0\u00a0points / 0m / 0\u00a0treats / 0s"),"the results first paint starts all counters together")
+ assert(g.message.text.contains("0\u00a0pts / 0m / 0\u00a0treats / 0s"),"the results first paint starts all counters together")
  assert(g.message.text.contains("Distance: 0 pts · Treats: 0 pts"),"the first breakdown matches zero points")
  assert(g.format_breakdown_parts([1, 50, 0, 0, 0, 0]) == "Distance: 1 pt · Treats: 50 pts", "one distance point uses the singular unit")
  var opening_back_y: float = g.story_back.size.y
@@ -309,7 +309,7 @@ func run():
  var mid_lines: PackedStringArray = g.message.text.split("\n")
  var pts_idx := -1
  for i in range(mid_lines.size()):
-  if "points /" in mid_lines[i] or " point /" in mid_lines[i]: pts_idx = i
+  if "pts /" in mid_lines[i] or " pt /" in mid_lines[i]: pts_idx = i
  assert(pts_idx >= 0, "the results card names the run totals")
  assert(mid_lines[pts_idx].ends_with("/ " + expected_time), "the run time ticks with the count-up")
  var shown_pts: int = int(mid_lines[pts_idx].split(" ")[0].replace(",", ""))
@@ -459,7 +459,7 @@ func run():
  assert(absf(g.get("beat_countup_dur")-2.0)<0.001,"a big score counts over 2s")
  var big_frames=0
  while g.beat_countup_target>=0 and big_frames<3000: await process_frame; big_frames+=1
- assert(g.message.text.contains("9,000\u00a0points"),"the long count settles on the final score")
+ assert(g.message.text.contains("9,000\u00a0pts"),"the long count settles on the final score")
  g.queue_free();await process_frame
  print("GAME_FEEL_TEST_PASS: gating, burst lifecycle, hit-stop restore, camera settle, hit-direction band, frame budget baseline %.5f with %.5f" % [baseline,with_effects])
  quit()

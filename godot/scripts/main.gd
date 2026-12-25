@@ -5050,7 +5050,9 @@ func format_run_result(args: Array) -> String:
  var treats := int(args[3])
  # Keep hours and minutes (or minutes and seconds) together when the row wraps.
  var duration := str(args[4]).replace(" ", "\u00a0")
- return "%s\n%s\u00a0%s / %sm / %s\u00a0%s / %s\n%s\n%s" % [args[0], format_result_number(points), "point" if points == 1 else "points", format_result_number(int(args[2])), format_result_number(treats), "treat" if treats == 1 else "treats", duration, args[5], args[6]]
+ # C1967: the card's own breakdown two lines below says "Distance: 16 pts", and
+ # the chip says pts too - the headline spelled it out, so one card used both.
+ return "%s\n%s\u00a0%s / %sm / %s\u00a0%s / %s\n%s\n%s" % [args[0], format_result_number(points), "pt" if points == 1 else "pts", format_result_number(int(args[2])), format_result_number(treats), "treat" if treats == 1 else "treats", duration, args[5], args[6]]
 
 func finish_run(reason: String, title_override: String = "", history_outcome: String = ""):
  rest_shadow_creep()

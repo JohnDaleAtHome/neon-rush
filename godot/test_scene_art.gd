@@ -87,6 +87,14 @@ func run():
  g.options.light = false
  g.options.motion = false
  g.apply_options()
+ # Phase color washes remain visible without tinting labels or catching touches.
+ g.flash_phase(Color(1.0, 0.65, 0.35))
+ g.update_feel(1.0 / 60.0)
+ assert(g.phase_flash.visible and is_equal_approx(g.phase_flash.color.a, 0.34 * 29.0 / 30.0))
+ assert(g.phase_flash.get_index() < g.hud.get_index() and g.phase_flash.get_index() < g.dimmer.get_index())
+ assert(g.phase_flash.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+ g.update_feel(0.5)
+ assert(not g.phase_flash.visible)
  for dim in [Vector2i(390,844), Vector2i(1082,500)]:
   root.size = dim
   for i in range(3): await process_frame

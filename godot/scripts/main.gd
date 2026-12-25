@@ -2051,6 +2051,8 @@ func flash_phase(tint: Color):
   phase_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
   phase_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
   overlay_root.add_child(phase_flash)
+  # Color the world without tinting the readouts or controls on top.
+  overlay_root.move_child(phase_flash, dimmer.get_index())
  tint.a = 0.0
  phase_flash.color = tint
  phase_flash_t = 0.5

@@ -10331,3 +10331,8 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Starting a run clears the previous movement pose and one-shot animation locks. A fresh attempt starts in Run instead of carrying a flinch, landing pose or lane lean into play. The animations within an attempt, comfort behavior and actual movement parameters are unchanged.
 - Inspected `docs/sprint-shots/c2012-restart-fresh-run-pose-before.png` and `docs/sprint-shots/c2012-restart-fresh-run-pose-after.png`: native Story 390x844 at 150ms after restarting a surviving hit. Both show full hearts and GO. Before, Mochi is still in `HitReact` with 267ms on the old pose; after, Mochi is in `Run` with no old reaction timer. Probe `docs/sprint-probes/c2012-restart-fresh-run-pose.gd`. Six targeted suites passed, including ordinary jump, slide, hit and Guardian animation checks. Verdict: improved.
 - Commit: bb4b24e2.
+
+## C2013 - Retry opens at normal camera framing (Dec 25 21:32 SGT)
+- The new world is laid out using its normal starting camera view, not the previous attempt's widened speed view. An accelerated run still widens the camera normally; the player's speed and all other gameplay values stay unchanged.
+- Inspected `docs/sprint-shots/c2013-retry-starting-fov-before.png` and `docs/sprint-shots/c2013-retry-starting-fov-after.png`, matched 390x844 native Classic 150ms into Retry after seeding the previous view at the existing speed cap. Before, FOV was 83.30° on the first frame and still 82.24° at 150ms. After, Retry starts at the normal 80.07° and reaches just 80.20° from the new run's own easing. Probe `docs/sprint-probes/c2013-retry-starting-fov.gd`. Six targeted suites passed including portrait framing and moon layout. Verdict: improved.
+- Commit: f5f533b7.

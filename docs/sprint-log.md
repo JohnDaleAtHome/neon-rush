@@ -10277,3 +10277,8 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Scale the landscape arc to screen height. Before, the tail of a high-start streak crossed the terrain and looked like a glint on the roadside; after, the streak passes through the sky. Portrait path, sideways speed, option gates and frequency are unchanged.
 - Inspected `docs/sprint-shots/c2002-short-sky-streak-before.png` and `docs/sprint-shots/c2002-short-sky-streak-after.png`: same native 844x390 Classic setup, same horizontal tip location (logical x=336) near two-thirds of the pass. Before: y=257, below the projected road horizon (y=203). After: y=154, above it. `docs/sprint-probes/c2002-short-sky-streak.gd` reproduces the check. Six targeted suites passed. Verdict: improved.
 - Commit: 67901924.
+
+## C2003 - world phase washes leave readouts legible (Dec 25 19:52 SGT)
+- The world still changes color on a phase shift, but the wash now draws behind the HUD and controls. Duration, world opacity and reduced-motion/light-mode rules are unchanged. The overlay still ignores touch and mouse input.
+- Inspected the matched native 390x844 captures `docs/sprint-shots/c2003-phase-hud-contrast-before.png` and `docs/sprint-shots/c2003-phase-hud-contrast-after.png`, exercising the amber wash called by the phase code. Pause text and its backing changed from about 6.27:1 to 13.37:1 sampled contrast; an open-sky sample stayed exactly RGB (84,63,32). `docs/sprint-probes/c2003-phase-hud-contrast.gd` checks ordering and unchanged wash opacity. Six targeted suites passed. Verdict: improved.
+- Commit: 23e73efd.

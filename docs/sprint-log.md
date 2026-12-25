@@ -9863,3 +9863,19 @@ at y=350 of 375. FIRE is dimmed while the shield is closed, matching the cue.
   section still renders without clipping (`docs/sprint-shots/c1951-help-modes-844.png`).
 - Tests: test_how_to_play passes with its lock updated to the new sentence.
 - Commit: 79579abd
+
+## C1952 - the chase banner names its blocks too (Dec 25 11:09 SGT)
+- Change: chase rolls low blocks, tall blocks, arches and the bridge gap
+  (main.gd:1740), but its opening banner named only the arch and the gap, so the two
+  most common hazards went unmentioned. It now carries the endless banner's block
+  cue before the arch/gap line: "Low: JUMP/Space. Tall: LEFT/RIGHT." then "Arch:
+  SLIDE/Down · gap: JUMP/Space." (touch: "Low: swipe up/Space. Tall: side swipe/←
+  →." then "Arch: swipe down · gap: swipe up/Space.").
+- Verified: probe `/tmp/c1952-chase.gd` - 667x375 gives four banner lines with the
+  gold line clear of the backing (`docs/sprint-shots/c1952-chase-banner-667.png`);
+  320x568 gives five lines, still clear
+  (`docs/sprint-shots/c1952-chase-banner-320.png`).
+- Tests: 4/4 - test_stats_in_play (its chase banner lock updated, both variants),
+  test_story_voice (story L4's own banner is a separate string and unchanged),
+  test_systems, test_pause_guard.
+- Commit: ecc4ed3e

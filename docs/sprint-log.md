@@ -10649,3 +10649,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `test_stats_csv` blocks the temporary destination in an isolated profile. The old code bypassed staging and reported success; the fixed code reports failure, leaves the previous CSV byte-for-byte intact and succeeds on retry after the block is removed. Existing tests also check successful CSV and JSON contents. This exercises a staging failure, not a physical disk-full event.
 - Targeted 4/4. Full native regression 113/113 on exact code commit c9968f29, verified before push (`/tmp/logs-sw56`). No deployment or release.
 - Commit: c9968f29.
+
+## C2052 - keep the seconds in hour-long run stats (Dec 26, SGT)
+- The Longest survival sort compares seconds, but two runs of 1h 00m 58s and 1h 00m 01s both displayed as 1h 00m. Run history, recent runs, longest time and the shown-run average now use the same precision as the live timer. The aggregate Run time still uses compact hours and minutes.
+- `docs/sprint-probes/c2052-history-seconds.gd` illustrates the previous identical labels and the new distinct times, in descending order. Inspected both 390x844 screenshots in `docs/sprint-shots/`; the long duration stays together when a history row wraps.
+- Targeted 4/4. Full native regression 113/113 on exact code commit 801f1269, verified before push (`/tmp/logs-sw57`). No deployment or release.
+- Commit: 801f1269.

@@ -10436,4 +10436,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2025-history-record-tag.gd` (Classic best 4,200, history 4,200 / 1,110 / Daily 1,284): before, every row reads alike; after, the 4,200 Classic row and the 1,284 Daily row carry "· BEST" in both lists and the 1,110 row does not. Inspected `docs/sprint-shots/c2025-record-tag-{before,after}.png` - the tag sits after the playtime and the rows still wrap inside the frame.
 - The tag is derived from the mode's saved best, so it works on existing saves with no new fields.
 - Regression: `test_run_history_sort` now sets a mode best and asserts the tagged row and the untagged row; verified it fails on the unfixed tree. Fast subset on this tree: `test_run_history_sort`, `test_run_history_navigation`, `test_history_average`, `test_stats_in_play` 4/4 pass.
-- Commit: pending at write time.
+- Commit: 8a30295c.

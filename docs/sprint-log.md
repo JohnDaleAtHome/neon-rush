@@ -10310,3 +10310,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Starting a run removes the previous attempt's bursts, collect sparks and swipe/near-miss streaks with its floating callouts. The new run's GO text and fresh burst still appear. No balance or timing changes.
 - Inspected `docs/sprint-shots/c2008-retry-clears-old-particles-before.png` and `docs/sprint-shots/c2008-retry-clears-old-particles-after.png`. Matched 390x844 native Classic renders 0.183s into Retry: the red particles that suggested an immediate collision are gone, while the same GO callout remains. The tracked burst count dropped from two (old impact plus fresh start) to one (fresh start). Probe `docs/sprint-probes/c2008-retry-clears-old-particles.gd`; six targeted suites passed. Verdict: improved.
 - Commit: d9354ed2.
+
+## C2009 - fast Retry starts with a steady camera (Dec 25 20:52 SGT)
+- Starting a fresh attempt now clears any shake left by the previous hit and recenters the camera before the world loads. New hits can still trigger the same shake in full motion. No changes to damage, options, timing or startup fade.
+- Inspected `docs/sprint-shots/c2009-retry-steady-camera-before.png` and `docs/sprint-shots/c2009-retry-steady-camera-after.png` at 100ms into a fast native Classic Retry, 390x844. The old start wobbled with up to 0.178 world units of camera displacement over the first 100ms; after the change this was exactly zero. The normal world fade and GO remain. Probe `docs/sprint-probes/c2009-retry-steady-camera.gd`. Verdict: improved.
+- Six targeted suites passed. The hourly native run finished at 20:56:49 SGT on this change: 113/113 (26/29/29/29), including the surviving-hit shake and hit-stop checks. This is automated native coverage, not Web or physical-device acceptance.
+- Commit: 9116e2a0.

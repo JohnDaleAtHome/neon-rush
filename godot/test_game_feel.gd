@@ -363,7 +363,7 @@ func run():
  g.score=1234.75;g.update_hud()
  assert(g.hud.text.contains("1 pt to beat best"), "a fractional tie still needs one displayed point")
  g.score=4129.0;g.distance=839.0;g.update_hud()
- assert(g.hud.text.contains("Score + distance records") and g.hud.text.contains("4,129 pts") and g.hud.text.contains("839 m"),"the HUD names two broken records and keeps both live numbers")
+ assert(g.hud.text.contains("Score + distance records") and g.hud.text.contains("4,129 pts") and g.hud.text.contains("839m"),"the HUD names two broken records and keeps both live numbers")
  g.distance=312.75;g.update_hud()
  assert(g.hud.text.contains("Score record / Best 312m") and not g.hud.text.contains("distance records"),"a fractional distance tie is not a second record")
  g.distance=300.0;g.update_hud()

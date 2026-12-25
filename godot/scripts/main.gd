@@ -4403,7 +4403,10 @@ func update_hud():
   # C1919: the third cell was a bare clock ("26 m  0 treats  16s"), the last
   # HUD number with no label, while Story and Mission both say "Time 16s".
   # Name it here too so the cell reads as the run clock at a glance.
-  hud.text = "%s\n%s m  %s  Time %s\n%s" % [top_line, format_result_number(int(distance)), live_treat_count(), timer, best_line]
+  # C2018: every other distance readout writes the unit tight ("268m"): the
+  # pause card, results card, best lines and browser stats. This cell was the
+  # only one with a space, so the same number read two ways on two screens.
+  hud.text = "%s\n%sm  %s  Time %s\n%s" % [top_line, format_result_number(int(distance)), live_treat_count(), timer, best_line]
  if mode == "chase" or (mode == "story" and level == 4):
   var shadow_close: bool = shadow_gap < 6.0 and running
   # C1826: inside the band, name the treats that clear it - the live HUD is

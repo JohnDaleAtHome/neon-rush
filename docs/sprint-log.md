@@ -10446,4 +10446,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Measured with `docs/sprint-probes/c2026-history-longest-tag.gd` (Classic best 4,200 / longest 640, Daily best 1,284 / longest 300, plus a 1,110 / 210m run): before, "· BEST" only; after, the two record runs read "· BEST · LONGEST" in RECENT RUNS and RUN HISTORY and the third row is unchanged. Inspected `docs/sprint-shots/c2026-longest-tag-{before,after}.png` - the longer tag still wraps inside the frame.
 - Derived from the mode's saved distance, so it works on existing saves.
 - Regression: `test_run_history_sort` now sets both records and asserts the combined tag; fast subset on this tree: `test_run_history_sort`, `test_run_history_navigation`, `test_history_average`, `test_stats_in_play` 4/4 pass.
-- Commit: pending at write time.
+- Commit: 6943041c.

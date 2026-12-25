@@ -10412,4 +10412,4 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Every 100m the run pops its distance ("500m!", and the reduced-motion text line says the same). Past 999m that pop printed raw numbers - "1000m!" - while the HUD row one line away read "1,000m". One number, two spellings, in the same glance.
 - Measured with `docs/sprint-probes/c2022-distance-mark-thousands.gd` (same run, distance stepped to 1000.5m with the previous mark at 900m): before, pop "1000m!" against HUD "1,000m"; after, pop "1,000m!". The reduced-motion text path was checked the same way at 1,200m ("1,200m"). Inspected `docs/sprint-shots/c2022-distance-mark-{before,after}.png`.
 - Fast subset on this tree: `test_stats_in_play`, `test_hud_telemetry`, `test_bridge_payoffs`, `test_daily_ritual` 4/4 pass. Display-only change; the hourly full pass follows on the next cycle.
-- Commit: pending at write time.
+- Commit: 3014e360.

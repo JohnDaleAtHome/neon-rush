@@ -6598,7 +6598,10 @@ func open_stats():
    history_label.text += "Showing %d of %d %s\n" % [shown.size(),rows.size(),"matching runs" if filter.selected > 0 else "saved runs"] if rows.size() != 1 else "Showing 1 run\n"
    history_label.text += shown_average(shown)
   for r in shown:
-   var details = "Level %d - %s\n" % [int(r.get("level",1)),str(r.get("outcome","attempt"))] if r.mode == "story" and r.has("level") else (str(r.get("outcome")) + "\n" if r.get("outcome") != null and str(r.get("outcome")) != "" else "")
+   # C1953: a story row said only "Level 2" - name the level too, so a player can
+   # tell which chapter an attempt belongs to without counting.
+   var story_level := clampi(int(r.get("level",1)), 1, LEVEL_NAMES.size())
+   var details = "Level %d · %s · %s\n" % [story_level, LEVEL_NAMES[story_level - 1], str(r.get("outcome","attempt"))] if r.mode == "story" and r.has("level") else (str(r.get("outcome")) + "\n" if r.get("outcome") != null and str(r.get("outcome")) != "" else "")
    # W26 cycle 120: history rows showed raw seconds ("95s") while the records
    # section formats playtime (c104) - same clock, same format.
    # W26 cycle 121: rows printed the raw save timestamp ("2026-12-11T20:41:00");

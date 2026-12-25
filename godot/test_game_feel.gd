@@ -17,6 +17,7 @@ func run():
  g.mode="story";g.level=0;g.options.light=true;g.apply_options();g.start_level()
  # W26 cycle 699: light mode still names the start moment in the text channel.
  assert(g.pickup_feedback=="GO!" and g.pickup_feedback_time>0.0,"light quality gets the GO! text")
+ assert(g.run_fade==null,"light quality skips the start fade")
  g.hurt()
  await process_frame
  assert(g.find_children("FeelBurst","Node3D",true,false).is_empty(),"light quality skips bursts")
@@ -87,6 +88,8 @@ func run():
  g.options.motion_system=false;g.options.motion=false;g.options.light=false
  g.mode="story";g.level=0;g.start_level();g.apply_options()
  assert(g.pickup_feedback!="GO!","full motion keeps the pop, not the text")
+ assert(g.run_fade.visible and g.run_fade.get_index()<g.hud.get_index() and g.run_fade.get_index()<g.controls.get_index(),"world fades in behind the controls and HUD")
+ assert(g.run_fade.mouse_filter==Control.MOUSE_FILTER_IGNORE,"the startup fade does not block touch controls")
  var original_elapsed: float = g.elapsed
  g.hearts=1;g.elapsed=TAU*0.75/6.0;g.update_hud()
  assert(g.hud.modulate.g >= 0.51 and g.hud.modulate.r == 1.0 and "Last heart" in g.hud.text,"the pulse trough keeps the stats bright and the health warning explicit")

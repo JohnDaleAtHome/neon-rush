@@ -1591,6 +1591,8 @@ func start_level(play_start_cue: bool = true):
    run_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
    run_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
    overlay_root.add_child(run_fade)
+   # The scenery fades in; input labels are readable from the first frame.
+   overlay_root.move_child(run_fade, hud.get_index())
   run_fade_t = 0.35
   run_fade.modulate.a = 1.0
   run_fade.visible = true

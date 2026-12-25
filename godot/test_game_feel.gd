@@ -103,6 +103,7 @@ func run():
  g.hud_pulse_score=g.score-12.0
  g.update_feel(1.0/60.0)
  assert(g.collect_sparks.size()==1 and g.hud.self_modulate.b<0.8 and g.hud.scale.x>1.0,"a score jump paints and scales the HUD while a spark is active")
+ assert(g.collect_sparks[0].node.get_index()<g.hud.get_index() and g.collect_sparks[0].node.mouse_filter==Control.MOUSE_FILTER_IGNORE,"pickup spark flies behind readouts without intercepting controls")
  g.options.motion=true
  g.update_feel(1.0/60.0)
  assert(g.hud.self_modulate==Color.WHITE and g.hud.scale==Vector2.ONE and g.hud_pulse==0.0,"reduced motion clears the active pulse")

@@ -2471,6 +2471,8 @@ func spawn_collect_spark(world_pos: Vector3):
  c.size = Vector2(8, 8)
  c.mouse_filter = Control.MOUSE_FILTER_IGNORE
  overlay_root.add_child(c)
+ # The pickup can fly toward the counter without passing over its words.
+ overlay_root.move_child(c, hud.get_index())
  var from = camera.unproject_position(world_pos + Vector3(0, 0.6, 0)) - c.size * 0.5
  c.position = from
  collect_sparks.append({"node": c, "t": 0.0, "from": from})

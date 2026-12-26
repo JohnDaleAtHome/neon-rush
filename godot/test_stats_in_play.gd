@@ -480,18 +480,18 @@ func run():
  var saved_daily_best: int = int(g.stats.daily.best)
  g.stats.daily.best = 1234500
  g.start_level()
- assert(g.message.text == "Same route. Beat 1,234,500 pts.\nA mint shield blocks 1 hit.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the score to beat and the lane buttons")
+ assert(g.message.text == "Same route. Beat 1,234,500 pts.\nOne hit ends the run.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the score to beat and the lane buttons")
  g.stats.daily.best = 0
  g.start_level()
- assert(g.message.text == "Same route. Set your first score.\nA mint shield blocks 1 hit.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the first score goal and lane buttons")
+ assert(g.message.text == "Same route. Set your first score.\nOne hit ends the run.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the first score goal and lane buttons")
  g.options.buttons = false
  g.start_level()
- assert(g.message.text == "Same route. Set your first score.\nA mint shield blocks 1 hit.\nLow: swipe up/Space. Tall: side swipe/← →.", "Daily replay explains the same goal with swipe controls")
+ assert(g.message.text == "Same route. Set your first score.\nOne hit ends the run.\nLow: swipe up/Space. Tall: side swipe/← →.", "Daily replay explains the same goal with swipe controls")
  g.stats.daily.best = saved_daily_best
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.stats["daily_streak"] = 7
  g.start_level()
- assert(g.message.text == "Missed a day. 300m starts a new streak.\nA mint shield blocks 1 hit.\nLow: swipe up/Space. Tall: side swipe/← →.", "the expired-streak opening names the restart goal and controls")
+ assert(g.message.text == "Missed a day. 300m starts a new streak.\nOne hit ends the run.\nLow: swipe up/Space. Tall: side swipe/← →.", "the expired-streak opening names the restart goal and controls")
  g.distance = 280.2
  g.finish_run("OUT OF HEARTS")
  assert(g.message.text.contains("20m short of streak day 1"), "a returning player sees how close they came to reaching streak day 1")
@@ -501,7 +501,7 @@ func run():
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.start_level()
- assert(g.message.text == "Clear again: 300m for streak day 8.\nA mint shield blocks 1 hit.\nLow: swipe up/Space. Tall: side swipe/← →.")
+ assert(g.message.text == "Clear again: 300m for streak day 8.\nOne hit ends the run.\nLow: swipe up/Space. Tall: side swipe/← →.")
  g.options.buttons = daily_open_buttons
  assert(g.stats.daily_last_date == g.date_days_ago(1) and g.stats.daily_streak == 7)
  g.guard = 0.0

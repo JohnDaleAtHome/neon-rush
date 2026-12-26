@@ -1889,9 +1889,8 @@ func start_level(play_start_cue: bool = true):
    # W26 cycle 1812: a first-ever Daily run named only the rollover - every
    # other mode's banner states its objective, so name the clear goal here.
    daily_open = "Clear %dm. New route at local midnight." % DAILY_GOAL
-  # C1860: Daily ends on the first unshielded hit and its banner never said a
-  # mint shield can absorb one - the menu and Help both do.
-  message.text = daily_open + "\nA mint shield blocks 1 hit.\n" + NeonHudTheme.block_input_hint(options.buttons)
+  # Daily does not spawn mint shields. Teach the actual first-hit rule.
+  message.text = daily_open + "\nOne hit ends the run.\n" + NeonHudTheme.block_input_hint(options.buttons)
  elif mode != "story": message.text = NeonHudTheme.mode_hint(mode, options.buttons)
  banner_time = 7.0 if options.banners else 0.1
  story_line = STORY_INTRO_LINES[level] if mode == "story" else ""
@@ -7448,7 +7447,7 @@ func illustrated_menu_text() -> String:
    goal = "Reach %dm to restart at streak day 1." % DAILY_GOAL
   elif last_clear.is_empty() and streak == 0:
    goal = "Reach %dm for day 1 of your streak." % DAILY_GOAL
-  return "Mochi and the Moon Bridge\n\n%s\nA hit ends the run without a mint shield.\nThe route changes at local midnight." % goal
+  return "Mochi and the Moon Bridge\n\n%s\nOne hit ends the run.\nThe route changes at local midnight." % goal
  if mode == "chase":
   # C1830: the picker named hits and treats but not the clock - a player could
   # not tell why the gap closed while they played safe (the banner says it, but

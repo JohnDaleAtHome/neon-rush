@@ -87,7 +87,7 @@ func run():
  assert("SHADOW COMET: At TOO CLOSE!, grab treats to push Shadow back. The shadow creeps in 1.1m a second. Unblocked hits draw it 4.5m closer. Shields don't stop a catch. If caught, choose RETRY CHECKPOINT to restart Shadow Comet." in help.SECTIONS[5][1])
  assert("JUMP: When a low block nears, tap JUMP, press Space, Up or W, or swipe up. Stay above it in the same lane until you see +20 JUMP CLEAR. Switching lanes avoids the block but skips the bonus. Jumping waves on the Storm Sea exit gives no jump bonus." in help.SECTIONS[5][1])
  assert("SLIDE: As an arch nears, tap SLIDE, press Down or S, or swipe down. If you slid too early, slide again before the arch reaches you to stay low. A clean slide adds no points. Motion: reduced or Fewer visual effects can show a steady CLEAN SLIDE notice in the status strip instead of the moving LIMBO! pop-up." in help.SECTIONS[5][1])
- assert("One hit ends the run unless you have a shield." in help.SECTIONS[4][1].split("\n")[-1])
+ assert("One hit ends the run." in help.SECTIONS[4][1].split("\n")[-1])
  assert("A same-day replay keeps your clear and streak, even if you crash." in mode_tips[-1])
  assert("You can set or beat your Daily best even if you crash before 300m." in mode_tips[-1])
  assert("Reach 300m to clear it. Your first clear starts day 1 of your streak." in mode_tips[-1])

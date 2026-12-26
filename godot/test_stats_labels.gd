@@ -138,6 +138,22 @@ func run():
  overview = texts.filter(func(t): return t.begins_with("RECENT RUNS"))[0]
  assert(overview.count("DAILY\u00a0CLEAR") == 2 and overview.count("DAILY\u00a0REPLAY") == 2, overview)
  assert("DAILY  740 pts" in overview and g.stats_csv() == before_csv)
+ g.popup_stack.back().free()
+ var today: String = g.daily_date()
+ var yesterday: String = g.date_days_ago(1)
+ var snapshots := [[today + "T09:20:14", "today · 09:20"], [today + "T08:57:07", "today · 08:57"], [yesterday + "T23:30:59", "yesterday · 23:30"], [yesterday + "T22:40:00Z", "yesterday"], [today, "today"]]
+ g.history.clear()
+ for item in snapshots:
+  g.history.append({"mode":"normal", "score":250, "distance":123, "treats":5, "seconds":45, "completed_at":item[0]})
+ before_csv = g.stats_csv()
+ g.open_stats()
+ texts.clear()
+ collect_labels(g, texts)
+ overview = texts.filter(func(t): return t.begins_with("RECENT RUNS"))[0]
+ var overview_rows := overview.split("\n")
+ for i in range(snapshots.size()):
+  assert(overview_rows[i + 1].ends_with(snapshots[i][1]), overview)
+ assert(g.stats_csv() == before_csv)
  print("PASS independent record labels, Story level attempts, cumulative totals and no data mutation")
  quit()
 func collect_labels(node: Node, texts: Array):

@@ -7289,7 +7289,7 @@ func open_stats(focus_export: bool = false):
    if not entry is Dictionary: continue
    # C1931: the compact recent-runs list dropped when each run happened, so a
    # player had to open the full history to tell a fresh run from an old one.
-   var when := friendly_run_date(str(entry.get("completed_at","")))
+   var when := history_run_stamp(str(entry.get("completed_at","")))
    # C1954: a story row in the compact list named no level, so two runs of
    # different chapters looked identical at a glance.
    var mode_tag := display_mode(str(entry.get("mode","")))

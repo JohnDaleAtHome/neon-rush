@@ -4,6 +4,10 @@ func run():
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
  var help=load("res://scripts/visuals/how_to_play.gd")
  assert(help.SECTIONS.size()==10)
+ var modes := ""
+ for section in help.SECTIONS:
+  if section[0] == "MODES AND GOALS": modes = section[1]
+ assert(modes != "" and "Hits cost a heart as well, so three hits end the run before the Shadow reaches you." in modes, "the guide says what Chase hearts do")
  var track := ""
  for section in help.SECTIONS:
   if section[0] == "READ THE TRACK": track = section[1]

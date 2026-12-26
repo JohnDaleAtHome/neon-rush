@@ -8,6 +8,7 @@ var meadow_bale_material: StandardMaterial3D
 
 const LANES = [-2.2, 0.0, 2.2]
 const DAILY_GOAL = 300
+const DAILY_REPLAY_HIT_PREFIX = "Daily replay · "
 const DAILY_REPLAY_FINISH_OUTCOME = "Daily replay finished - today's clear was already saved"
 const BEST_TAPE_REVEAL_M = 90.0
 const FROST_CROSSING_SECONDS = 18.0
@@ -5421,7 +5422,11 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # C2024: read the previous run of this mode before this run is recorded, so
  # the card can say how the two compare.
  var previous_run_score := last_run_score_for_mode()
- record_endless_attempt(reason if history_outcome.is_empty() else history_outcome)
+ var daily_replay_hit: bool = mode == "daily" and title_override.is_empty() and str(stats.get("daily_last_date", "")) == daily_date()
+ var outcome := reason if history_outcome.is_empty() else history_outcome
+ # Keep the replay flag with the attempt, even after another day begins.
+ if daily_replay_hit and history_outcome.is_empty(): outcome = DAILY_REPLAY_HIT_PREFIX + reason
+ record_endless_attempt(outcome)
  var record: Dictionary = stats.get(mode,{"best":0})
  var is_new_best = run_best_at_start > 0 and int(score) > run_best_at_start
  # W26 cycle 103: a run that lands just short of the best read the same flat
@@ -5492,7 +5497,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   else:
    # W26 cycle 161: crashing on a same-day replay read "Nm short of the
    # ritual goal" though the goal is already cleared - name the replay.
-   if str(stats.get("daily_last_date", "")) == daily_date():
+   if daily_replay_hit:
     # W26 cycle 196: a same-day replay is a run against your own mark -
     # say when it beats the day's best score.
     beat_title = "DAILY REPLAY ENDED"
@@ -7240,8 +7245,10 @@ func open_stats(focus_export: bool = false):
    var mode_tag := display_mode(str(entry.get("mode","")))
    if str(entry.get("mode","")) == "story" and entry.has("level"):
     mode_tag += " L%d" % clampi(int(entry.get("level",1)), 1, LEVEL_NAMES.size())
-   elif str(entry.get("mode", "")) == "daily" and entry.get("outcome", "") == DAILY_REPLAY_FINISH_OUTCOME:
-    mode_tag = "DAILY\u00a0REPLAY"
+   elif str(entry.get("mode", "")) == "daily":
+    var daily_outcome := str(entry.get("outcome", ""))
+    if daily_outcome == DAILY_REPLAY_FINISH_OUTCOME or daily_outcome.begins_with(DAILY_REPLAY_HIT_PREFIX):
+     mode_tag = "DAILY\u00a0REPLAY"
    # C2021: these rows printed raw numbers ("4200 pts") while every other
    # readout in the game groups thousands ("4,200 pts") - same number, two
    # spellings, in the same popup as the records block below.

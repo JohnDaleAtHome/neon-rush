@@ -190,6 +190,18 @@ func run():
  g.hurt()
  assert(not g.running and g.hearts == 3)
  assert("DAILY REPLAY ENDED" in g.message.text and "Clear kept · 1 pt shy of best" in g.message.text)
+ assert(g.history[0].outcome.begins_with("Daily replay · ") and "ended the run." in g.history[0].outcome)
+ g.stats.daily_last_date = g.date_days_ago(1)
+ g.save_stats()
+ g.history.clear()
+ g.load_stats()
+ g.open_stats()
+ var replay_overview := g.popup_stack.back().get_child(0).get_child(0) as VBoxContainer
+ var replay_recent := replay_overview.get_children().filter(func(row): return row is Label and row.text.begins_with("RECENT RUNS"))
+ assert(replay_recent.size() == 1 and replay_recent[0].text.split("\n")[1].begins_with("DAILY\u00a0REPLAY"))
+ replay_overview.get_child(1).pressed.emit()
+ await process_frame
+ g.stats.daily_last_date = g.daily_date()
  assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
  g.start_level()
  g.distance = 182.0

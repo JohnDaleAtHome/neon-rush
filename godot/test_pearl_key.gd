@@ -10,6 +10,11 @@ func step(seconds:float):
 func _init():call_deferred("run")
 func run():
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
+ # The turtle choice previews the safe lane before the playable exit starts.
+ g.mode="story";g.level=3;g.pieces=g.PIECES.slice(0,3);g.start_level()
+ g.elapsed=g.STORY_DURATIONS[3]-0.005;g._process(1.0/60)
+ check(g.pending_advance and not g.running and g.action.text=="SPEAK KINDLY TO THE TURTLE", "timer reaches the actual turtle choice")
+ check("Center lane is clear. Pearl saves at the exit." in g.message.text and g.pieces.size()==3, "preview names safe lane and future save point")
  for light in [false,true]:
   for motion in [false,true]:
    g.options.light=light;g.options.motion_system=false;g.options.motion=motion;g.options.buttons=not light

@@ -666,7 +666,10 @@ func _ready():
   # Picking a mode leaves the current Story reset confirmation.
   fresh_button.text = "NEW STORY JOURNEY"
   fresh_button.show()
+  fit_story_mode_caption()
  )
+ mode_select.resized.connect(fit_story_mode_caption)
+ mode_select.visibility_changed.connect(fit_story_mode_caption)
  mode_select.custom_minimum_size.y = 48
  panel.add_child(mode_select)
  fresh_button = Button.new()
@@ -5699,6 +5702,20 @@ func save_stats():
  if not save_file_text("user://stats.json",JSON.stringify({"records":stats,"history":history,"totals":totals,"totals_scope":totals_scope})): set_storage_warning()
  refresh_mode_bests()
 
+func fit_story_mode_caption() -> void:
+ if mode_select.selected != 0 or level <= 0 or level >= LEVEL_NAMES.size() or not mode_select.is_visible_in_tree(): return
+ var full := mode_select.get_item_text(0)
+ var font := mode_select.get_theme_font("font")
+ var font_size := mode_select.get_theme_font_size("font_size")
+ var chrome := mode_select.get_theme_stylebox("normal").get_minimum_size().x
+ chrome += mode_select.get_theme_icon("arrow").get_width() + mode_select.get_theme_constant("arrow_margin")
+ # Keep the chapter name in the expanded list and menu preview. When it
+ # would crop the piece count on the closed button, show both counts instead.
+ var fitted := full
+ if font.get_string_size(full, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + chrome > mode_select.size.x:
+  fitted = "STORY · Lv %d/%d · %d/%d pieces" % [level + 1, LEVEL_NAMES.size(), pieces.size(), PIECES.size()]
+ if mode_select.text != fitted: mode_select.text = fitted
+
 # W26 cycle 75: the mode picker shows each mode's stored best, so a glance
 # says where the next record hunt is.
 func refresh_mode_bests():
@@ -5773,6 +5790,7 @@ func refresh_mode_bests():
    # hint of what it asks - name the distance.
    if label == base[i]: label = "DAILY - %dm goal" % DAILY_GOAL
   mode_select.set_item_text(i, label)
+ fit_story_mode_caption()
 
 func load_stats():
  var backup = browser_restore("stats")

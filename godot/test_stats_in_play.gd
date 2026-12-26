@@ -860,6 +860,22 @@ func run():
  g.pieces = g.PIECES.slice(0, 3)
  g.refresh_mode_bests()
  assert(g.mode_select.get_item_text(0) == "STORY - Lv 4/6 Storm Sea · 3/5 pieces", g.mode_select.get_item_text(0))
+ # Narrow menu caption can be shorter without changing the expanded item.
+ g.mode = "story"
+ g.level = 5
+ g.pieces = g.PIECES.duplicate()
+ g.mode_select.select(0)
+ g.refresh_mode_bests()
+ g.return_menu()
+ root.size = Vector2i(390, 844)
+ for i in range(4): await process_frame
+ assert(g.mode_select.get_item_text(0) == "STORY - Lv 6/6 Guanghan Palace · 5/5 pieces")
+ assert(g.mode_select.text == "STORY · Lv 6/6 · 5/5 pieces", g.mode_select.text)
+ g.level = 3
+ g.pieces = g.PIECES.slice(0, 3)
+ g.refresh_mode_bests()
+ assert(g.mode_select.text == "STORY - Lv 4/6 Storm Sea · 3/5 pieces", g.mode_select.text)
+
  # C2033: an unplayed Daily names its goal instead of a bare name.
  g.stats.erase("daily")
  g.stats["daily_last_date"] = ""

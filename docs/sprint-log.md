@@ -10722,3 +10722,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2061-ring-fire-priority.gd` observes a real Palace ring launch and the overlap at Guardian clock 12.0s. The button changed from mint to neutral, remained enabled, and the jump instruction stayed the same. Inspected the 390x844 before/after frames (`docs/sprint-shots/c2061-ring-fire-*.png`); both the ring and the jump cue remain readable. Regression also checks the mint cue returns after the ring is gone.
 - Targeted 4/4. Full native regression 113/113 on exact code commit 645e8c9b (`/tmp/logs-sw68`), recorded before push. No deployment or release.
 - Commit: 645e8c9b.
+
+## C2062 - name both new records on results (Dec 26, SGT)
+- When one run beats both the saved score and distance, the results headline now names both records. Distance-only still has its own headline, a whole-meter tie does not qualify, and caught Chase runs still say CAUGHT.
+- Inspected the 320x568 before/after captures under `docs/sprint-shots/c2062-two-records-*.png`. The combined headline stays on one line and results controls keep their positions. Fixture: `docs/sprint-probes/c2062-two-records.gd`; regression covers both, distance-only, the tie and caught Chase.
+- Targeted 4/4. Full native regression 113/113 on exact code commit 4c4aefcb (`/tmp/logs-sw69`), recorded before push. No deployment or release.
+- Commit: 4c4aefcb.

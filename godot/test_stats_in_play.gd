@@ -378,6 +378,14 @@ func run():
   assert(("Branch: SLIDE or Down as it nears." if buttons_enabled else "2 of 5 bridge pieces safe.\nBranch: swipe down/Down as it nears.") in g.message.text)
   assert("ice patch" not in g.message.text)
 
+ g.start_level()
+ g.guard = 0.0
+ g.hearts = 1
+ g.last_hit_kind = "low"
+ g.elapsed = float(g.STORY_DURATIONS[g.level]) - 1.1
+ g.hurt()
+ assert(g.history[0].outcome == "Checkpoint retry · 2s short of the encounter.")
+ assert("2s short of clearing Cinnamon Grove." in g.message.text)
  for buttons_enabled in [false, true]:
   g.level = 3
   g.pieces = g.PIECES.slice(0,3)

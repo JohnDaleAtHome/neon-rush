@@ -2152,7 +2152,8 @@ func hurt(side := 0.0):
    if not unlock and level in [1, 2, 3, 4]:
     var seconds_left := story_piece_seconds_left()
     if seconds_left <= 5: near_clear = seconds_left
-   record_story_attempt("checkpoint retry")
+   var retry_outcome := "Checkpoint retry · %ds short of the encounter." % near_clear if near_clear > 0 else "checkpoint retry"
+   record_story_attempt(retry_outcome)
    unlock = false
    # W26 cycle 109: checkpoint advice named standard hazards even on the
    # bridge/shadow/guardian levels - match the advice to the level.

@@ -20,12 +20,22 @@ func run():
   assert(list.get_child(1).text=="BACK TO SETTINGS" and list.get_child(1).has_focus() and button.focus_mode==Control.FOCUS_NONE)
   assert(g.overlay_root.get_child(-2).mouse_filter==Control.MOUSE_FILTER_STOP)
   var connections=g.get_viewport().size_changed.get_connections().size()
-  assert(list.get_node("ArtCreditsNotice").text==text)
+  var body := list.get_node("ArtCreditsNotice") as Label
+  var heading := list.get_node("SourceNoticeHeading") as Label
+  var source := list.get_node("SourceLicenseNotice") as Label
+  var jump := list.get_node("SourceNoticeJump") as Button
+  assert(body.text + heading.text + "\n\n" + source.text == text, "the credits split keeps the exact notice and contributor text")
+  assert(source.text == FileAccess.get_file_as_string(credits.NOTICE_PATH))
   for size in [Vector2i(390,844),Vector2i(320,568),Vector2i(844,390),Vector2i(1280,720),Vector2i(390,844)]:
    root.size=size;await process_frame;await process_frame
    assert(popup.position.x>=0 and popup.position.y>=0)
    assert(popup.position.x+popup.size.x<=g.get_viewport().get_visible_rect().size.x+.1)
    assert(popup.position.y+popup.size.y<=g.get_viewport().get_visible_rect().size.y+.1)
+   var scroll := list.get_parent() as ScrollContainer
+   jump.pressed.emit();await process_frame;await process_frame
+   assert(heading.has_focus() and scroll.get_global_rect().encloses(heading.get_global_rect()) and scroll.scroll_vertical > 0)
+   list.get_child(-2).pressed.emit();await process_frame
+   assert(scroll.scroll_vertical == 0 and list.get_child(1).has_focus())
   var close=list.get_child(-1);assert(close.text=="BACK TO SETTINGS");close.pressed.emit();await process_frame
   await process_frame
   assert(g.get_viewport().size_changed.get_connections().size()==connections-1)

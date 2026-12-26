@@ -3551,7 +3551,8 @@ func _process(dt):
    # C2047: the clear card named the chapter just finished and nothing after
    # it, so a player closing the card had no idea what came next - the pause
    # card already says "Next: <chapter>".
-   if level + 1 < LEVEL_NAMES.size(): words += "\nNext: %s." % LEVEL_NAMES[level + 1]
+   if level + 1 < LEVEL_NAMES.size():
+    words += "\nNext: %s · %s" % [LEVEL_NAMES[level + 1], chapter_goal_text(level + 1, true)]
    if music_player.playing: saved_music_position = music_player.get_playback_position()
    # C1837: the clear card's title was just the place name - say the level is
    # cleared, the way Daily, Mission and the endless modes title their beats.
@@ -7316,12 +7317,13 @@ func clamp_popup_on_screen(pm: PopupMenu) -> void:
 
 # C2087: the goal sentence for one story chapter, shared by the resume card
 # (C2084) and the reunion card so both describe a chapter the same way.
-func chapter_goal_text(chapter: int) -> String:
- if chapter >= 5: return "Calm the Guardian to reunite the moons."
+func chapter_goal_text(chapter: int, brief := false) -> String:
+ if chapter >= 5: return "reunite the moons." if brief else "Calm the Guardian to reunite the moons."
  if chapter == 0: return "Collect %d dew drops, then take the vial." % MEADOW_DEW_GOAL
- var chapter_seconds: int = STORY_DURATIONS[chapter]
  var piece_goal: String = {1: "lift the lantern", 2: "help the firefly", 3: "meet the turtle", 4: "offer a mochi"}[chapter]
- return "Survive %ds, then %s." % [chapter_seconds, piece_goal]
+ # On a clear card, keep the preview short enough to leave the encounter visible.
+ if brief: return piece_goal + "."
+ return "Survive %ds, then %s." % [STORY_DURATIONS[chapter], piece_goal]
 
 func illustrated_menu_text() -> String:
  # C2079: a finished journey fell through to the first-run card ("save your

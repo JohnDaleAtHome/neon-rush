@@ -165,6 +165,7 @@ func run():
  g.on_action()
  g.spawn_time=999.0;g._process(0.06)
  assert(g.pending_advance and g.action.text == "LIFT SILVER LANTERN" and g.pieces.size() == 1)
+ assert("Next: Cinnamon Grove · help the firefly." in g.message.text, g.message.text)
  g.level=2;g.pieces=g.PIECES.slice(0,2);g.start_level()
  g.elapsed=20.99;g.toggle_pause()
  assert("6s to Cinnamon Blossom" in g.message.text)

@@ -3095,6 +3095,7 @@ func _process(dt):
   var yesterday := date_days_ago(1)
   var extends_streak: bool = prev_daily == yesterday
   var replaying_today: bool = prev_daily == today
+  var prior_best_streak := int(stats.get("daily", {}).get("best_streak", 0))
   var restarting_streak: bool = not prev_daily.is_empty() and prev_daily < yesterday and int(stats.get("daily_streak", 0)) > 0
   if not replaying_today:
    stats["daily_streak"] = int(stats.get("daily_streak", 0)) + 1 if extends_streak else 1
@@ -3121,6 +3122,8 @@ func _process(dt):
    daily_note = "%s %s\nClear again tomorrow for day 2." % [day_one, route_caption]
   elif not replaying_today and streak >= 2:
    daily_note = "%d days in a row! %s" % [streak, route_caption]
+   if prior_best_streak > 0 and streak > prior_best_streak:
+    daily_note = "%d days in a row · new streak record!\n%s" % [streak, route_caption]
   # C2078: a same-day replay was filed in the run history as a fresh clear.
   var history_note := "Daily ritual cleared - a new seeded run arrives tomorrow"
   if replaying_today: history_note = DAILY_REPLAY_FINISH_OUTCOME

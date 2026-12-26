@@ -339,6 +339,7 @@ func run():
   g.toggle_pause(); g.request_discard(destination); g.request_discard(destination)
   assert(int(g.stats.daily.best) == old_best + 1 and g.stats.daily_streak == 4 and g.stats.daily_last_date == g.daily_date())
  # A real clear after a miss acknowledges the restart, not an extension.
+ g.stats.daily["best_streak"] = 6
  for sample in [[3, 4, 1, "Back to day 1! New route at local midnight.\nClear again tomorrow for day 2."], [3, 0, 1, "Day 1! New route at local midnight.\nClear again tomorrow for day 2."], [1, 4, 5, "5 days in a row! New route at local midnight."]]:
   g.stats["daily_last_date"] = g.date_days_ago(sample[0])
   g.stats["daily_streak"] = sample[1]
@@ -403,6 +404,7 @@ func run():
   assert(("New Daily best score!" in g.message.text) == (int(points) == 1320))
   assert(not g.stats.has("daily_last_date") and not g.stats.has("daily_streak"))
  # A finish on the prior layout distinguishes the clear just earned from the fresh route on retry.
+ g.stats.daily["best_streak"] = 8
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.start_level()
@@ -510,5 +512,16 @@ func run():
   var payload := {"records":{"daily": {"best_streak":bad,"best":100},"story":{"best_streak":9}},"history":[]}
   assert(g.apply_stats_data(payload))
   assert(not g.stats.daily.has("best_streak") and g.stats.daily.best == 100 and not g.stats.story.has("best_streak"))
+ for prior_streak_record in [0, 6, 7, 9]:
+  g.stats.daily["best_streak"] = prior_streak_record
+  g.stats["daily_last_date"] = g.date_days_ago(1)
+  g.stats["daily_streak"] = 6
+  g.start_level()
+  g.spawn_time = 999.0
+  g.distance = g.DAILY_GOAL - 0.05
+  g._process(0.025)
+  assert(("7 days in a row · new streak record!" in g.message.text) == (prior_streak_record == 6), g.message.text)
+  assert(g.stats.daily_streak == 7 and g.stats.daily.best_streak == maxi(prior_streak_record, 7))
+  assert("New route at local midnight." in g.message.text)
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

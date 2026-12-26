@@ -27,8 +27,9 @@ func run():
  assert(g.progress_label.text=="STAY GROUNDED · THEN JUMP/SPACE")
  g.options.buttons=false;g.update_hud()
  assert(g.progress_label.text=="STAY GROUNDED · THEN SWIPE UP/SPACE")
+ var opening_charge: String = g.status_label.text.get_slice(" · ", 1)
  g.toggle_pause()
- assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then swipe up/Space."))
+ assert(g.message.text.ends_with("Ring launches in %s · all lanes.\nAt the shadow bar: swipe up or Space." % opening_charge))
  g.toggle_pause()
  g.options.buttons=true;g.update_hud()
  var first_charge: String = g.status_label.text
@@ -52,9 +53,12 @@ func run():
  assert(g.status_label.text.begins_with("ECLIPSE RING CHARGING · 0.") and g.status_label.text != first_charge, g.status_label.text)
  # Pause freezes the telegraph.
  var age=g.eclipse_rings.telegraph_age
+ var later_charge: String = g.status_label.text.get_slice(" · ", 1)
  g.toggle_pause()
- assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then JUMP/Space."))
+ assert(g.message.text.ends_with("Ring launches in %s · all lanes.\nAt the shadow bar: JUMP or Space." % later_charge))
+ var frozen_summary: String = g.message.text
  for t in range(120):g._process(1.0/60)
+ assert(g.message.text == frozen_summary, "pausing keeps the countdown and instruction frozen")
  g.toggle_pause()
  assert(g.eclipse_rings.telegraph_age==age and g.eclipse_rings.telegraphing)
  for t in range(80):
@@ -191,13 +195,14 @@ func run():
  assert(g.message.text=="NO SAFE LANE" and g.progress_label.text=="STAY GROUNDED · THEN SWIPE UP/SPACE")
  g.options.buttons=true;g.update_hud()
  assert(g.message.text=="NO SAFE LANE" and g.progress_label.text=="STAY GROUNDED · THEN JUMP/SPACE")
+ var mission_charge: String = g.status_label.text.get_slice(" · ", 1)
  for remaining_hearts in [g.hearts, 1]:
   var original_hearts: int = g.hearts
   g.hearts = remaining_hearts
   g.toggle_pause()
   var health := "Last heart" if remaining_hearts == 1 else "Hearts %d" % remaining_hearts
   assert(" · %s · %s · Time\u00a0" % [health, g.score_pts_text()] in g.message.text, g.message.text)
-  assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then JUMP/Space."))
+  assert(g.message.text.ends_with("Ring launches in %s · all lanes.\nAt the shadow bar: JUMP or Space." % mission_charge))
   g.toggle_pause()
   g.hearts = original_hearts
  g.options.buttons=false;g.update_hud()

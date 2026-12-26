@@ -925,6 +925,9 @@ func guardian_closed_pause_text() -> String:
  if lane == boss_lane: return "Shield closed: you're lined up"
  return "Shield closed: line up in the %s lane" % ["left", "center", "right"][boss_lane]
 
+func ring_charge_time_left() -> float:
+ return maxi(1, ceili(10.0 * (eclipse_rings.TELEGRAPH_SECONDS - eclipse_rings.telegraph_age))) / 10.0
+
 func pause_guardian_summary() -> String:
  if finale:
   var tally := "%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
@@ -941,7 +944,8 @@ func pause_guardian_summary() -> String:
  if eclipse_ring_event == "incoming":
   shield_text = "Ring: all lanes. JUMP/Space at the shadow bar." if options.buttons else "Ring: all lanes.\nSwipe up/Space at the shadow bar."
  elif eclipse_ring_event == "telegraph":
-  shield_text = "Ring charging (all lanes).\nStay grounded, then JUMP/Space." if options.buttons else "Ring charging (all lanes).\nStay grounded, then swipe up/Space."
+  var jump_input := "JUMP or Space" if options.buttons else "swipe up or Space"
+  shield_text = "Ring launches in %.1fs · all lanes.\nAt the shadow bar: %s." % [ring_charge_time_left(), jump_input]
  elif bolt_lane >= 0:
   var dodge := guardian_bolt_dodge_hint(bolt_lane).to_lower()
   if lane != bolt_lane and last_open and boss_hits < 2 and guardian_bolt_blocks_lineup(bolt_lane): dodge = "line up after it passes"
@@ -4839,8 +4843,7 @@ func update_hud():
  if pickup_feedback == "BREATHING ROOM": pickup_status = "TREAT REPELLED SHADOW · %.1fm" % display_shadow_gap()
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_status if pickup_feedback_time > 0 else ("SHIELD + " + magnet_status) if shield and magnet_time > 0 else ("SHIELD + " + chain_status) if shield and chain > 0 else "SHIELD READY · BLOCKS 1 HIT" if shield else magnet_status if magnet_time > 0 else chain_status if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
  if running and not paused and eclipse_ring_event == "telegraph" and guardian_combat() and not finale:
-  var tenths := maxi(1, ceili(10.0 * (eclipse_rings.TELEGRAPH_SECONDS - eclipse_rings.telegraph_age)))
-  status_label.text = "ECLIPSE RING CHARGING · %.1fs" % (tenths / 10.0)
+  status_label.text = "ECLIPSE RING CHARGING · %.1fs" % ring_charge_time_left()
  # Keep the playable crossing's live safety feedback, but retire its old chapter milestone.
  if running and unlock and mode == "story":
   if not playable_sea_exit() or status_label.text == "HALFWAY TO THE TIDE PEARL":

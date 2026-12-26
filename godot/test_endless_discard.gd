@@ -118,6 +118,7 @@ func run():
   assert(g.finale_stars == stars and int(g.score) == previous_score + stars * 10)
   var final_score := int(g.score)
   var prior_completions := int(g.stats.mission.get("completions", 0))
+  var prior_best := int(g.stats.mission.get("best", 0))
   g.toggle_pause()
   g.request_discard(destination)
   assert(g.fresh_button.text == "END STARLIGHT & RESTART?" if destination == "restart" else g.menu_button.text == "END STARLIGHT & EXIT?")
@@ -125,9 +126,13 @@ func run():
   assert(g.message.text.split("\n")[1] == "Keep Run: results in %ds." % result_wait)
   var expected_stars := "Score keeps 1 star (+10 pts)." if destination == "menu" else "Score keeps 2 stars (+20 pts)."
   assert(g.message.text.ends_with("Mission clear counts in Browser Stats.\n" + expected_stars))
+  var record_phrase := "will set your first record." if prior_best == 0 else "will count as a new best."
+  assert((record_phrase in g.message.text) == (final_score > prior_best), g.message.text)
+  assert(int(g.stats.mission.get("best", 0)) == prior_best)
   assert(g.stats.mission.get("completions", 0) == prior_completions)
   g.request_discard(destination)
   assert(g.stats.mission.completions == prior_completions + 1)
+  assert(g.stats.mission.best == maxi(prior_best, final_score))
   assert(g.history[0].score == final_score and g.history[0].mode == "mission")
   var clear_outcome := "Mission cleared · Left with 1 bonus star" if destination == "menu" else "Mission cleared · Left with 2 bonus stars"
   assert(g.history[0].outcome == clear_outcome and clear_outcome in g.stats_csv())

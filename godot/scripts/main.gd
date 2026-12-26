@@ -164,6 +164,7 @@ var banner_time = 0.0
 # W26 cycle 1810: pausing while the run-start banner showed wiped it - the
 # pause card takes the message slot and resume cleared the text.
 var saved_banner_text = ""
+var live_focus_before_pause: Control
 # W26 cycle 1815: the live meter hid for the pause card and came back a frame
 # late on resume - remember what it showed so it returns with the card.
 var saved_bar_visible = false
@@ -1208,6 +1209,8 @@ func toggle_pause():
  reset_discard_prompt()
  if animator: animator.speed_scale = 0.0 if paused or reduced_motion() else 1.0
  if paused:
+  var focused := get_viewport().gui_get_focus_owner()
+  live_focus_before_pause = focused if focused != null and (focused == pause_button or controls.is_ancestor_of(focused)) else null
   # A held gameplay touch must not deliver a jump or swipe after Resume.
   reset_touch_gesture()
   saved_banner_text = message.text if banner_time > 0.0 else ""
@@ -1405,8 +1408,15 @@ func toggle_pause():
   progress_label.position.y = maxf(progress_label.position.y, message.position.y + banner_text_height() + 10.0)
  # C1874: a card opens with its primary action focused, so a keyboard or
  # controller player can move through the buttons without a mouse first.
- if paused: action.grab_focus()
- if paused: show_storage_notice.call_deferred()
+ if paused:
+  action.grab_focus()
+  show_storage_notice.call_deferred()
+ elif is_instance_valid(live_focus_before_pause):
+  # After the card hides, give keyboard/controller focus back to the live pad.
+  # Settings may have hidden the old button; Pause is still available.
+  if live_focus_before_pause.is_visible_in_tree(): live_focus_before_pause.grab_focus()
+  elif pause_button.is_visible_in_tree(): pause_button.grab_focus()
+  live_focus_before_pause = null
 
 func reset_discard_prompt():
  discard_pending = ""
@@ -1708,6 +1718,7 @@ func daily_seed() -> int:
  return hash(daily_date()) & 0x7fffffff
 
 func start_level(play_start_cue: bool = true):
+ live_focus_before_pause = null
  saved_music_position = 0.0
  if is_instance_valid(opening_card): opening_card.hide()
  if gate: gate.queue_free(); gate = null

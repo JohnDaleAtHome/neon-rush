@@ -6739,8 +6739,8 @@ func open_settings():
   var space := get_viewport().get_visible_rect().size.x - TOUCH_SIDE_WIDTH - 2.0 * TOUCH_EDGE
   hand_note.text = "Movement buttons have little room to shift here.\nFIRE still shifts when shown on its own." if space < 48.0 else "Bring buttons to either side.\nFIRE follows with Movement buttons off."
  refresh_hand_note.call()
- get_viewport().size_changed.connect(refresh_hand_note)
- hand_note.tree_exiting.connect(func(): get_viewport().size_changed.disconnect(refresh_hand_note))
+ # The note width follows the popup through the same breakpoint.
+ hand_note.resized.connect(refresh_hand_note)
  var sensitivity = OptionButton.new()
  for label in ["Lane change: short swipe","Lane change: standard swipe","Lane change: long swipe"]: sensitivity.add_item(label)
  sensitivity.selected = [30,45,65].find(int(options.swipe))

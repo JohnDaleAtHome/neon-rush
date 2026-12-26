@@ -428,5 +428,20 @@ func run():
   assert(not g.running and g.stats.daily_streak == replay_streak and g.stats.daily_last_date == g.daily_date())
   assert("DAILY REPLAY COMPLETE" in g.message.text and "Prior route finished." in g.message.text)
   assert(not "Cleared on the prior route." in g.message.text and "Next run uses today's new route." in g.message.text)
+ for scenario in [[1, true], [2, true], [1, false]]:
+  var last: String = g.date_days_ago(scenario[0])
+  g.stats.daily_last_date = last
+  g.stats.daily_streak = 7
+  g.start_level()
+  if not scenario[1]: g.rng.seed = hash(g.date_days_ago(1)) & 0x7fffffff
+  g.distance = 241.8
+  g.score = 1640
+  g.guard = 0
+  g.last_hit_kind = "low"
+  g.hurt()
+  assert(g.stats.daily_last_date == last and g.stats.daily_streak == 7)
+  assert(("Clear today to keep your streak" in g.message.text) == (scenario[0] == 1 and scenario[1]), g.message.text)
+  if not scenario[1]: assert("Next run uses today's new route." in g.message.text, g.message.text)
+  elif scenario[0] == 2: assert("short of streak day 1" in g.message.text, g.message.text)
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

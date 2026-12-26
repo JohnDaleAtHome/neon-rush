@@ -5303,6 +5303,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  if mode == "daily":
   var remaining := DAILY_GOAL - int(distance)
   var current_route: bool = rng.seed == daily_seed()
+  var can_extend_streak := false
   if not title_override.is_empty():
    result_note = "New Daily best score!" if is_new_best else "Ritual goal reached: %dm" % DAILY_GOAL
    if title_override in ["DAILY RITUAL CLEARED", "DAILY REPLAY COMPLETE"] and run_best_at_start <= 0 and int(score) > 0:
@@ -5340,6 +5341,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
      result_note = "Prior route · %dm short of today's clear" % remaining
     elif remaining > 0 and last_clear == yesterday and active_streak > 0:
      result_note = "%dm short of streak day %s" % [remaining, format_result_number(active_streak + 1)]
+     can_extend_streak = true
     elif remaining > 0 and active_streak > 0 and not last_clear.is_empty() and last_clear < yesterday:
      result_note = "%dm short of streak day 1" % remaining
     elif remaining > 0 and last_clear.is_empty() and active_streak == 0:
@@ -5351,6 +5353,8 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
    if current_route:
     if beat_title == "DAILY REPLAY ENDED" and remaining > 0 and remaining <= 25:
      result_note += "\n%dm short of finish · Same route today" % remaining
+    elif can_extend_streak:
+     result_note += "\nSame route · Clear today to keep your streak."
     else:
      result_note += "\nSame route until local midnight."
   if not current_route:

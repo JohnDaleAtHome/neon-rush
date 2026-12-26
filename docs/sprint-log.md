@@ -10878,3 +10878,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2087-reunion-goal.gd` opens the menu with one reunion recorded and prints the card. Inspected 390x844 before/after captures (`docs/sprint-shots/c2087-reunion-goal-before.png` / `-after.png`): one extra wrapped line above the artwork, nothing clipped, BEGIN JOURNEY and the rest of the stack unmoved. `test_opening_card` now asserts the new line.
 - Regression: targeted 3/3 (Opening Card, How to Play, Stats Labels), then full native regression 113/113 on exact code commit bbb474b9 (`/tmp/logs-sw96`, inventory matched the 113 root suites, 113 PASS verdicts), recorded before push. No deployment or release.
 - Commit: bbb474b9.
+
+## C2088 - name the streak length on the Daily miss card (Dec 26, SGT)
+- The keep line added in C2075 read "Same route · Clear today to keep your streak." while the line above it named streak day 8, so the length of the streak a player was protecting never appeared on the card. It now reads "Same route · Keep your 7-day streak." Same single line, display only: the clear, the saved streak date and the retry label are unchanged.
+- `docs/sprint-probes/c2088-streak-keep-line.gd` seeds a seven-day streak cleared yesterday and crashes at 241m of the 300m goal. Captured with a cleared probe profile so both sides match: 390x844 before/after (`docs/sprint-shots/c2088-streak-keep-line-before.png` / `-after.png`) show the one line unchanged in position and still on a single row, with RETRY DAILY and the menu stack unmoved. `test_daily_ritual` and `test_stats_in_play` assert the new wording.
+- Regression: targeted 2/2 (Daily Ritual, Stats in Play), then full native regression 113/113 on exact code commit f07eafc5 (`/tmp/logs-sw97`, inventory matched the 113 root suites, 113 PASS verdicts), recorded before push. No deployment or release.
+- Commit: f07eafc5.

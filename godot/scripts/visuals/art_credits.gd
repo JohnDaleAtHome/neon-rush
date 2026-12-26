@@ -24,6 +24,10 @@ static func open(game):
  var top_close: Button = list.get_child(1)
  top_close.text="BACK TO SETTINGS"
  var credits_scroll := list.get_parent() as ScrollContainer
+ panel.set_meta("controller_visible_page_focus", true)
+ panel.set_meta("keyboard_visible_page_focus", true)
+ panel.set_meta("controller_menu_back", true)
+ game.enable_popup_reading_focus(credits_scroll)
  var jump := Button.new()
  jump.name = "SourceNoticeJump"
  jump.text = "JUMP TO HAN HOUSE LICENSE"

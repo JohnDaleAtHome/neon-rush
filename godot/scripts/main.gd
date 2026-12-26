@@ -6071,7 +6071,7 @@ func handle_card_joypad(event: InputEventJoypadButton) -> bool:
    pickers = top.get_meta("controller_page_pickers")
   elif top.has_meta("controller_page_picker"):
    pickers = [top.get_meta("controller_page_picker")]
-  else:
+  elif not top.has_meta("controller_visible_page_focus"):
    return false
   for picker in pickers:
    if not is_instance_valid(picker) or picker.get_popup().visible: return false

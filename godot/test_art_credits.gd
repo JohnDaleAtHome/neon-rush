@@ -1,5 +1,17 @@
 extends SceneTree
 func _init():call_deferred("run")
+func pad(button: JoyButton):
+ for down in [true, false]:
+  var event := InputEventJoypadButton.new()
+  event.button_index = button
+  event.pressed = down
+  root.push_input(event)
+func keypress(code: Key):
+ for down in [true, false]:
+  var event := InputEventKey.new()
+  event.keycode = code
+  event.pressed = down
+  root.push_input(event)
 func run():
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
  var credits=load("res://scripts/visuals/art_credits.gd")
@@ -36,6 +48,17 @@ func run():
    assert(heading.has_focus() and scroll.get_global_rect().encloses(heading.get_global_rect()) and scroll.scroll_vertical > 0)
    list.get_child(-2).pressed.emit();await process_frame
    assert(scroll.scroll_vertical == 0 and list.get_child(1).has_focus())
+  var reader := list.get_parent() as ScrollContainer
+  pad(JOY_BUTTON_RIGHT_SHOULDER);await process_frame;await process_frame
+  assert(reader.scroll_vertical > 0 and reader.has_focus())
+  pad(JOY_BUTTON_A);await process_frame
+  assert(g.popup_stack.size() == 2 and reader.has_focus())
+  pad(JOY_BUTTON_LEFT_SHOULDER);await process_frame;await process_frame
+  assert(reader.scroll_vertical == 0 and list.get_child(1).has_focus())
+  keypress(KEY_PAGEDOWN);await process_frame;await process_frame
+  assert(reader.scroll_vertical > 0 and reader.has_focus())
+  keypress(KEY_ENTER);await process_frame
+  assert(g.popup_stack.size() == 2 and reader.has_focus())
   var close=list.get_child(-1);assert(close.text=="BACK TO SETTINGS");close.pressed.emit();await process_frame
   await process_frame
   assert(g.get_viewport().size_changed.get_connections().size()==connections-1)
@@ -52,6 +75,9 @@ func run():
   var key=InputEventAction.new();key.action="ui_accept";key.pressed=true;Input.parse_input_event(key);await process_frame
   key=InputEventAction.new();key.action="ui_accept";key.pressed=false;Input.parse_input_event(key);await process_frame;await process_frame
   assert(g.overlay_root.get_child_count()==before+2 and button.has_focus())
+  button.pressed.emit();await process_frame
+  pad(JOY_BUTTON_B);await process_frame;await process_frame
+  assert(g.popup_stack.size() == 1 and button.has_focus() and g.paused == paused)
   settings.queue_free();await process_frame
  g.queue_free();await process_frame
  print("PASS preserved notice/contributors, Settings path, four-size resize, footer/keyboard close, background focus isolation/restore, menu/pause and unchanged state")

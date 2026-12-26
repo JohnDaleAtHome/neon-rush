@@ -10788,3 +10788,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2072-history-time-record.gd` shows two runs tied at 1m 41s and a shorter 1m 30s run. Inspected 390x844 before/after captures (`docs/sprint-shots/c2072-time-record-*.png`): only the two record ties get LONGEST TIME, on their existing metadata lines, and the footer still fits. Regression also checks that absent records get no marker.
 - Targeted 4/4. Full native regression 113/113 on exact code commit 3ff2b0f6 (`/tmp/logs-sw80`), recorded before push. No deployment or release.
 - Commit: 3ff2b0f6.
+
+## C2073 - show how close a Story retry came to clearing a chapter (Dec 26, SGT)
+- A last-heart hit in the final five seconds of a timed Story chapter now names how many seconds short the player was. The saved pieces and hazard-specific retry tip still display. Earlier losses, already-open crossings and non-timed chapters keep their existing retry messages.
+- `docs/sprint-probes/c2073-story-retry-gap.gd` reproduces a Silver Dunes loss with 1.74s remaining. Inspected 390x844 before/after captures (`docs/sprint-shots/c2073-story-retry-gap-*.png`): the card adds `2s short of clearing Silver Dunes.` while the retry button and controls stay put. Native regression checks 2s, 1s and a loss outside the window, as well as the existing crossing behavior.
+- Targeted 4/4. Full native regression 113/113 on exact code commit 9bec8684 (`/tmp/logs-sw81`), recorded before push. No target time, health, checkpoint, deployment or release changes.
+- Commit: 9bec8684.

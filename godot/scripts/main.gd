@@ -2280,7 +2280,8 @@ func hurt(side := 0.0):
    # W26 cycle 1816: the mode's twist - every hit also draws the Shadow in -
    # only lived in the history row. Say it on the card that ends the run.
    var chase_note := "\nEach hit also pulled Shadow closer."
-   finish_run(chase_loss + chase_note + ("\n" + chase_fix if chase_fix != "" else ""), "", "Three hits ended the chase. Each hit also pulled the shadow closer.")
+   var chase_result := chase_loss + chase_note + ("\n" + chase_fix if chase_fix != "" else "")
+   finish_run(chase_result, "", chase_result.replace("\n", " "))
   else: finish_run("Three hits ended this journey. Try a new route.")
   # Play after the results card has stopped the run audio. Story keeps its bell.
   if mode != "story": sound("hurt", 0.82) # A run-ending hit sounds heavier than a surviving hit.

@@ -742,7 +742,7 @@ func run():
    g.hurt()
   var expected_loss: String = {"bridge": "The gap", "low": "A low block", "beam": "An arch", "tall": "A tall block"}[chase_hit[0]] + " took your last heart."
   assert(expected_loss in g.message.text and g.action.text == "RETRY CHASE")
-  assert(g.history[0].outcome.begins_with("Three hits ended the chase."))
+  assert(g.history[0].outcome == expected_loss + " Each hit also pulled Shadow closer. " + chase_hit[2])
   assert(chase_hit[2] in g.message.text, "chase result names the input for the hazard that ended it")
  g.options.buttons = retry_original_buttons
  for chase_catch in [[1, "Shadow caught you: 1 heart left."], [2, "Shadow caught you: 2 hearts left."], [3, "Shadow caught you at full health."]]:

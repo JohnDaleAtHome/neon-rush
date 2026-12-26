@@ -12,12 +12,24 @@ func run():
  assert(g.storage_warning.contains("This Browser Stats"))
  assert(g.storage_warning.contains("EXPORT JSON for records or EXPORT CSV for recent runs"))
  assert(g.storage_warning.contains("Neither restores your journey or settings."))
- var action: Button = notice.get_child(0).get_child(0).get_child(3)
+ var warning_list: VBoxContainer = notice.get_child(0).get_child(0)
+ var action := warning_list.get_node("OpenStatsFromSaveWarning") as Button
  assert(action.text == "OPEN THIS BROWSER STATS" and action.custom_minimum_size.y >= 44)
+ assert(action.has_focus() and warning_list.get_child(-1).text == "CLOSE")
  var state = [g.running, g.paused, g.elapsed, g.level]
- for mode in ["story", "normal", "chase", "mission"]: g.stats[mode] = {"best":1050,"distance":320,"runs":2}
- action.grab_focus()
- action.pressed.emit();await process_frame;await process_frame
+ var recent: Array = []
+ var records := {}
+ for mode in ["easy", "normal", "hard", "chase", "mission", "daily"]:
+  records[mode] = {"best":1050,"distance":320,"runs":2}
+  for _attempt in range(2):
+   recent.append({"mode": mode, "score": 1050, "distance": 320, "treats": 18, "seconds": 26, "outcome": "discarded"})
+ assert(g.apply_stats_data({"records": records, "history": recent}))
+ for down in [true, false]:
+  var enter := InputEventKey.new()
+  enter.keycode = KEY_ENTER
+  enter.pressed = down
+  root.push_input(enter)
+ await process_frame;await process_frame
  assert(g.popup_stack.size() == 2 and g.popup_stack[0] == notice)
  var stats_list = g.popup_stack.back().get_child(0).get_child(0)
  assert(stats_list.get_child(0).text == "THIS BROWSER STATS")
@@ -39,7 +51,7 @@ func run():
  assert(stats_list.get_child(1).has_focus() and scroll.scroll_vertical == 0)
  stats_list.get_child(1).pressed.emit();await process_frame;await process_frame
  assert(g.popup_stack == [notice] and action.has_focus())
- notice.queue_free();await process_frame;await process_frame
+ warning_list.get_child(-1).pressed.emit();await process_frame;await process_frame
  g.set_storage_warning();await process_frame
  assert(g.popup_stack.is_empty(),"Notice only once per session")
  g.open_settings();await process_frame

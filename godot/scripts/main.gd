@@ -5845,13 +5845,18 @@ func show_storage_notice():
  if not is_instance_valid(overlay_root): return
  storage_notice_shown = true
  var list = popup_frame("SAVE WARNING")
+ var close := list.get_child(1) as Button
  storage_warning_label(list)
  var stats_action = Button.new()
+ stats_action.name = "OpenStatsFromSaveWarning"
  stats_action.text = "OPEN THIS BROWSER STATS"
  stats_action.custom_minimum_size.y = 44
  stats_action.pressed.connect(func(): open_stats(true))
  list.add_child(stats_action)
+ list.move_child(close, -1)
  NeonHudTheme.style_popup(list)
+ # Default to reviewing the backup choices, not losing the one-time notice.
+ stats_action.grab_focus()
 
 func browser_backup(kind: String, data: Dictionary):
  if not OS.has_feature("web"): return
@@ -7386,17 +7391,23 @@ func open_stats(focus_export: bool = false):
  if focus_export:
   # The warning sends the player here to export, not to reread the records.
   # Follow the export control with keyboard focus; do not trigger a download.
-  exports.get_child(0).grab_focus.call_deferred()
+  focus_stats_export.call_deferred(scroll, exports)
 
-func reveal_export_result(scroll: ScrollContainer, row: HBoxContainer, status: Label) -> void:
- # The new text must wrap and the container must lay it out before measuring.
+func focus_stats_export(scroll: ScrollContainer, row: HBoxContainer) -> void:
+ if not is_instance_valid(scroll) or popup_stack.is_empty() or popup_stack.back() != scroll.get_parent(): return
+ row.get_child(0).grab_focus()
+ # A long, wrapping history can move the export row after focus auto-scrolls.
+ reveal_export_result(scroll, row, row)
+
+func reveal_export_result(scroll: ScrollContainer, row: HBoxContainer, bottom: Control) -> void:
+ # Let text wrap and the container finish layout before measuring.
  var focus := get_viewport().gui_get_focus_owner()
  await get_tree().process_frame
  if not is_instance_valid(scroll) or popup_stack.is_empty() or popup_stack.back() != scroll.get_parent(): return
  if get_viewport().gui_get_focus_owner() != focus: return
  var frame := scroll.get_global_rect()
  var above := floori(row.get_global_rect().position.y - frame.position.y)
- var below := ceili(status.get_global_rect().end.y - frame.end.y)
+ var below := ceili(bottom.get_global_rect().end.y - frame.end.y)
  # Scroll only as far as needed, keeping both retry buttons in view.
  if above < 0: scroll.scroll_vertical += above
  elif below > 0: scroll.scroll_vertical += mini(above, below)

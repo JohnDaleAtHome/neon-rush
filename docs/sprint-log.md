@@ -10794,3 +10794,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2073-story-retry-gap.gd` reproduces a Silver Dunes loss with 1.74s remaining. Inspected 390x844 before/after captures (`docs/sprint-shots/c2073-story-retry-gap-*.png`): the card adds `2s short of clearing Silver Dunes.` while the retry button and controls stay put. Native regression checks 2s, 1s and a loss outside the window, as well as the existing crossing behavior.
 - Targeted 4/4. Full native regression 113/113 on exact code commit 9bec8684 (`/tmp/logs-sw81`), recorded before push. No target time, health, checkpoint, deployment or release changes.
 - Commit: 9bec8684.
+
+## C2074 - show the window for a second near miss on pause (Dec 26, SGT)
+- After a close dodge, the pause card now shows how much time remains to make a second dodge and start the x2 streak. When the window closes, the existing total or best-streak cue takes over. Points, four-second window and hazard rules are unchanged.
+- `docs/sprint-probes/c2074-first-dodge-window.gd` earns the first +15 from an actual close dodge and pauses 0.26s later. Inspected 390x844 before/after captures (`docs/sprint-shots/c2074-dodge-window-*.png`): `Near misses 1.` becomes `Near miss · 3.7s to start an x2 streak.` in the same space. Tests cover the live first-dodge cue, the established x2 cue, expiry and unchanged score.
+- Targeted 4/4. Full native regression 113/113 on exact code commit 366c2994 (`/tmp/logs-sw82`), recorded before push. No deployment or release.
+- Commit: 366c2994.

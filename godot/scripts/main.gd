@@ -7266,7 +7266,11 @@ func open_stats(focus_export: bool = false):
   # C1932: the list quietly stopped at five runs, so a player with a long
   # history could take those five for all of it. Name the cut in the heading,
   # the way the full history popup names its own ("Showing 5 of 12").
-  recent.text = "RECENT RUNS \u00b7 %d of %d\n" % [recent_lines.size(), history.size()] if history.size() > recent_lines.size() else "RECENT RUNS\n"
+  recent.text = "RECENT RUNS\n"
+  if history.size() >= HISTORY_LIMIT:
+   recent.text = "RECENT RUNS \u00b7 %d of latest %d\n" % [recent_lines.size(), history.size()]
+  elif history.size() > recent_lines.size():
+   recent.text = "RECENT RUNS \u00b7 %d of %d\n" % [recent_lines.size(), history.size()]
   for recent_line in recent_lines:
    recent.text += recent_line + "\n"
   list.add_child(recent)

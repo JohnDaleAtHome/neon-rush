@@ -78,6 +78,18 @@ func run():
  assert("1 recorded attempt\n24m · 1\u00a0treat" in singular_rendered and not "1\u00a0treats" in singular_rendered)
  assert(singular_rendered.count("24 pts / 24m / 1 treat / 10s") == 2)
  assert(singular_rendered.count("1 pt / 1m / 0 treats / 1s") == 2)
+ assert("RECENT RUNS\n" in singular_rendered)
+ g.popup_stack.back().free()
+ var sample := g.history[0] as Dictionary
+ for count in [6, g.HISTORY_LIMIT]:
+  g.history.clear()
+  for n in range(count): g.history.append(sample.duplicate())
+  g.open_stats()
+  texts.clear()
+  collect_labels(g, texts)
+  var recent_heading := "RECENT RUNS · 5 of latest %d\n" % count if count == g.HISTORY_LIMIT else "RECENT RUNS · 5 of %d\n" % count
+  assert(recent_heading in "\n".join(texts) and g.history.size() == count)
+  g.popup_stack.back().free()
  print("PASS independent record labels, Story level attempts, cumulative totals and no data mutation")
  quit()
 func collect_labels(node: Node, texts: Array):

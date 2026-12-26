@@ -7334,6 +7334,31 @@ func open_stats(focus_export: bool = false):
   records.text = ""
  elif not empty_modes.is_empty():
   records.text += "No records yet: %s.\n\n" % ", ".join(empty_modes)
+ if not record_blocks.is_empty():
+  var records_jump := Button.new()
+  records_jump.text = "VIEW MODE RECORDS"
+  records_jump.custom_minimum_size.y = 44
+  list.add_child(records_jump)
+  list.move_child(records_jump, totals_label.get_index() + 1)
+  var records_heading := Label.new()
+  records_heading.text = "MODE RECORDS"
+  records_heading.focus_mode = Control.FOCUS_CLICK
+  records_heading.add_theme_font_size_override("font_size", 18)
+  var heading_focus := StyleBoxFlat.new()
+  heading_focus.draw_center = false
+  heading_focus.border_width_bottom = 2
+  heading_focus.border_color = NeonHudTheme.ACCENT
+  records_heading.add_theme_stylebox_override("focus", heading_focus)
+  list.add_child(records_heading)
+  records_jump.pressed.connect(func():
+   var target := scroll.scroll_vertical + floori(records_heading.get_global_rect().position.y - scroll.get_global_rect().position.y)
+   # A focus change must not scroll to the heading's old screen position.
+   var followed := scroll.follow_focus
+   scroll.follow_focus = false
+   records_heading.grab_focus()
+   scroll.follow_focus = followed
+   scroll.scroll_vertical = target
+  )
  records.add_theme_font_size_override("font_size",15)
  list.add_child(records)
  var export_note = Label.new()

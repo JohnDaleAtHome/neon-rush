@@ -24,6 +24,7 @@ func run():
  var footer := button_named(list, "BACK TO TOP")
  assert(close.has_focus() and scroll.scroll_vertical == 0)
  assert(overview != null and footer != null)
+ assert(button_named(list, "VIEW MODE RECORDS") == null, "no records shortcut for an empty records section")
  for button in [overview, footer]:
   jump.pressed.emit()
   await process_frame
@@ -43,6 +44,21 @@ func run():
   button.pressed.emit()
   await process_frame
   assert(close.has_focus() and scroll.scroll_vertical == 0)
+ g.popup_stack.back().free()
+ g.stats["normal"] = {"best":870,"distance":252,"treats":9,"seconds":70,"runs":1}
+ g.open_stats()
+ await process_frame
+ await process_frame
+ scroll = g.popup_stack.back().get_child(0) as ScrollContainer
+ list = scroll.get_child(0) as VBoxContainer
+ var records_jump := button_named(list, "VIEW MODE RECORDS")
+ assert(records_jump != null and records_jump.get_index() < button_named(list, "VIEW FULL RUN HISTORY").get_index())
+ records_jump.pressed.emit()
+ await process_frame
+ var record_heading := root.gui_get_focus_owner() as Label
+ assert(record_heading != null and record_heading.text == "MODE RECORDS" and scroll.scroll_vertical > 0)
+ assert(scroll.get_global_rect().encloses(record_heading.get_global_rect()))
+ assert("Best score: 870 pts" in list.get_child(record_heading.get_index() + 1).text)
  g.queue_free()
  await process_frame
  print("PASS run history can return to the stats overview from its start or footer without losing keyboard focus")

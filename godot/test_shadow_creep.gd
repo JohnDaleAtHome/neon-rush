@@ -43,7 +43,7 @@ func run():
  # Health stays on the score row and the warning stays on the gap row.
  g.hearts=3;g.shadow_gap=6.01;g.update_hud()
  var rows: PackedStringArray=g.hud.text.split("\n")
- assert(rows.size()==4 and rows[0].ends_with("3 HEARTS") and rows[3]=="Shadow 6.0m back")
+ assert(rows.size()==4 and rows[0].ends_with("3 HEARTS") and rows[3]=="Shadow 6.0m back · closes in <0.1s")
  assert(g.status_label.text != "GRAB TREATS TO REPEL SHADOW", "the rescue hint stays hidden outside the danger window")
  g.hearts=1;g.shadow_gap=5.99;g.update_hud()
  rows=g.hud.text.split("\n")

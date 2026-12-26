@@ -17,6 +17,8 @@ const TOUCH_SIDE_WIDTH = 360.0
 const TOUCH_EDGE = 8.0
 const RUNNER_TINTS = {"pink": Color("e7a3ba"), "mint": Color("9ed6af"), "violet": Color("ba9cdd")}
 const LEVEL_NAMES = ["Neon Meadow", "Silver Dunes", "Cinnamon Grove", "Storm Sea", "Shadow Comet", "Guanghan Palace"]
+const STORY_DURATIONS = [24, 25, 26, 27, 28]
+const MEADOW_DEW_GOAL := 6
 const PIECES = ["Moon Dew Vial", "Silver Lantern", "Cinnamon Blossom", "Tide Pearl", "Eclipse Key"]
 const CROSSING_PIECE_CUES = ["MOON DEW", "LANTERN", "BLOSSOM", "PEARL", "KEY"]
 # Story voice lines shown in the HUD, quoted from STORYLINE.md: the level
@@ -1135,7 +1137,7 @@ func gold_remaining_text(meters_left: int, treats_left: int) -> String:
  return " and ".join(remaining)
 
 func story_piece_seconds_left() -> int:
- return maxi(1, ceili([24, 25, 26, 27, 28][level] - elapsed))
+ return maxi(1, ceili(STORY_DURATIONS[level] - elapsed))
 
 func pause_story_piece_goal() -> String:
  var remaining := story_piece_seconds_left()
@@ -1232,7 +1234,7 @@ func toggle_pause():
    var goal: String = "Launch pad: %d / 6 dew" % mini(dew, 6) if level == 0 else pause_story_piece_goal()
    if level == 0 and dew == 4: goal = "Launch pad: 2 dew drops left"
    elif level == 0 and dew == 5: goal = "1 dew drop left, then take the vial"
-   elif level == 0 and dew >= 6: goal = "Moon Dew Vial ready on resume"
+   elif level == 0 and dew >= MEADOW_DEW_GOAL: goal = "Moon Dew Vial ready on resume"
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s" % score_pts_text() if level > 0 else ""]
    if level > 0: message.text += pause_best_lead()
   elif mode == "mission":
@@ -3538,11 +3540,11 @@ func _process(dt):
     # Mark the start of the fight while the Palace music fades in.
     sound("bell", 0.8)
   # Story chapters 2 to 5 end on a timer; say so at the halfway point.
-  if mode == "story" and level in [1, 2, 3, 4] and not path_half_announced and elapsed >= [24,25,26,27,28][level] / 2.0:
+  if mode == "story" and level in [1, 2, 3, 4] and not path_half_announced and elapsed >= STORY_DURATIONS[level] / 2.0:
    path_half_announced = true
    pickup_feedback = "HALFWAY TO THE %s" % PIECES[level].to_upper()
    pickup_feedback_time = 1.8
-  if mode == "story" and ((level == 0 and dew >= 6) or (level > 0 and elapsed >= [24,25,26,27,28][level])):
+  if mode == "story" and ((level == 0 and dew >= MEADOW_DEW_GOAL) or (level > 0 and elapsed >= STORY_DURATIONS[level])):
    pending_advance = true
    var choice = ["TAKE MOON DEW VIAL", "LIFT SILVER LANTERN", "HELP THE FIREFLY", "SPEAK KINDLY TO THE TURTLE", "OFFER A MOCHI"][level]
    var words = ["The vial is full. Moon Dew lights the launch pad. Bell's ringing louder. That way, toward the Moon.", "Chang'e's lantern lies in the dunes. Her footprints. I'm on the right path.", "A firefly is caught in crystal vines. Free it before asking Wu Gang for the blossom.", "A sleepy moon-turtle guards the pearl. Wake a friend with a kind word.", "The shadow corners Mochi. You don't have to be dark alone. Have a mochi."][level]
@@ -4579,7 +4581,7 @@ func update_hud():
    # W26 cycle 59: story levels fill the slot with level progress - dew
    # gathered on L0, the path timer on L1-4, the crossing on the unlock
    # walk - mirroring the progress line that was numeric-only.
-   var story_frac = unlock_time / 5.0 if unlock else dew / 6.0 if level == 0 else elapsed / [24,25,26,27,28][level]
+   var story_frac = unlock_time / 5.0 if unlock else float(dew) / MEADOW_DEW_GOAL if level == 0 else elapsed / STORY_DURATIONS[level]
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(story_frac, 0.0, 1.0)
    chain_bar.color = Color("2e7e4a") if options.light else Color("9fffc8")
@@ -7316,7 +7318,8 @@ func clamp_popup_on_screen(pm: PopupMenu) -> void:
 # (C2084) and the reunion card so both describe a chapter the same way.
 func chapter_goal_text(chapter: int) -> String:
  if chapter >= 5: return "Calm the Guardian to reunite the moons."
- var chapter_seconds: int = [0, 24, 25, 26, 27, 28][chapter]
+ if chapter == 0: return "Collect %d dew drops, then take the vial." % MEADOW_DEW_GOAL
+ var chapter_seconds: int = STORY_DURATIONS[chapter]
  var piece_goal: String = {1: "lift the lantern", 2: "help the firefly", 3: "meet the turtle", 4: "offer a mochi"}[chapter]
  return "Survive %ds, then %s." % [chapter_seconds, piece_goal]
 
@@ -7329,7 +7332,7 @@ func illustrated_menu_text() -> String:
   if journey_best > 0: reunion = "You reunited the moons · best %s pts." % format_result_number(journey_best)
   # C2087: the reunion card offered a new journey without saying what its first
   # chapter asks, so a returning player began Level 1 blind.
-  return "Mochi and the Moon Bridge\n\n%s\nBegin a new journey in Neon Meadow.\nLevel 1 of %d: %s\nFinish a level to save its piece again." % [reunion, LEVEL_NAMES.size(), chapter_goal_text(1)]
+  return "Mochi and the Moon Bridge\n\n%s\nBegin a new journey in Neon Meadow.\nLevel 1 of %d: %s\nFinish a level to save its piece again." % [reunion, LEVEL_NAMES.size(), chapter_goal_text(0)]
  if mode == "story" and level > 0 and level < LEVEL_NAMES.size():
   # C2084: a returning player saw the checkpoint and the pieces but not what
   # the chapter asks, and the pause card's version of that goal is not visible

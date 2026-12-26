@@ -28,7 +28,7 @@ func run():
  g.return_menu()
  assert("You reunited the moons · best 4,321 pts." in g.message.text and "Begin a new journey in Neon Meadow." in g.message.text, g.message.text)
  # C2087: the reunion card names what a new journey's first chapter asks.
- assert("Level 1 of 6: Survive 24s, then lift the lantern." in g.message.text, g.message.text)
+ assert("Level 1 of 6: Collect 6 dew drops, then take the vial." in g.message.text, g.message.text)
  assert(not "save your first piece" in g.message.text and g.action.text == "BEGIN JOURNEY")
  g.stats["story"].erase("reunions")
  g.return_menu()

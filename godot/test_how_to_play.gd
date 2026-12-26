@@ -160,7 +160,9 @@ func run():
  g.return_menu()
  assert("Resume Level 3 of 6: Cinnamon Grove.\n2 of 5 bridge pieces saved." in g.message.text)
  # C2084: the resume card also names what the chapter asks for.
- assert("Survive 25s, then help the firefly." in g.message.text, g.message.text)
+ assert("Survive 26s, then help the firefly." in g.message.text, g.message.text)
+ for case in [[1, 25, "lift the lantern"], [2, 26, "help the firefly"], [3, 27, "meet the turtle"], [4, 28, "offer a mochi"]]:
+  assert(g.chapter_goal_text(case[0]) == "Survive %ds, then %s." % [case[1], case[2]])
  g.level = 5
  g.pieces = g.PIECES.duplicate()
  g.return_menu()

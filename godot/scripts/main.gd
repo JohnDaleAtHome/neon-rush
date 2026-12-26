@@ -878,6 +878,9 @@ func _unhandled_key_input(event):
   get_viewport().set_input_as_handled()
   return
  if not event.is_pressed() or event.is_echo(): return
+ if event.keycode == KEY_ESCAPE and cancel_story_reset():
+  get_viewport().set_input_as_handled()
+  return
  match event.keycode:
   KEY_LEFT, KEY_A: input_action(-1)
   KEY_RIGHT, KEY_D: input_action(1)
@@ -1417,6 +1420,16 @@ func reset_discard_prompt():
  fresh_button.text = "NEW STORY JOURNEY"
  menu_button.text = "DISCARD RUN & GO TO MENU"
 
+func cancel_story_reset() -> bool:
+ if running or not popup_stack.is_empty() or mode_select.get_popup().visible: return false
+ if not fresh_button.is_visible_in_tree() or fresh_button.text != "ERASE STORY SAVE & RESTART?": return false
+ fresh_button.text = "NEW STORY JOURNEY"
+ if opening_card.visible: message.text = illustrated_menu_text()
+ adapt_layout()
+ # Return to the safe primary action, not the now disarmed reset button.
+ action.grab_focus()
+ return true
+
 func on_fresh_pressed():
  if paused:
   request_discard("restart")
@@ -1428,7 +1441,7 @@ func on_fresh_pressed():
   fresh_button.text = "ERASE STORY SAVE & RESTART?"
   if is_instance_valid(opening_card) and opening_card.visible and level < LEVEL_NAMES.size():
    var piece_label := "piece" if pieces.size() == 1 else "pieces"
-   message.text = "Mochi and the Moon Bridge\n\nErase Story save at %s?\nLose %d %s. Restart in %s.\nSwitch modes to cancel." % [LEVEL_NAMES[level], pieces.size(), piece_label, LEVEL_NAMES[0]]
+   message.text = "Mochi and the Moon Bridge\n\nErase Story save at %s?\nLose %d %s. Restart in %s.\nCancel: Esc, B / Circle, or switch modes." % [LEVEL_NAMES[level], pieces.size(), piece_label, LEVEL_NAMES[0]]
    adapt_layout()
   return
  mode = "story"
@@ -6172,6 +6185,9 @@ func _input(event):
    if event.pressed: input_action(PAD_ACTIONS[event.button_index])
    get_viewport().set_input_as_handled()
    return
+ if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_B and cancel_story_reset():
+  get_viewport().set_input_as_handled()
+  return
  if event is InputEventJoypadButton and handle_card_joypad(event):
   get_viewport().set_input_as_handled()
   return

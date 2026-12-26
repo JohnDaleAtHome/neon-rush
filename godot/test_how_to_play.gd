@@ -46,7 +46,7 @@ func run():
  assert(save_steps[1].begins_with("RETRY:") and save_steps[4].begins_with("BACKUPS:"))
  assert("Bridge pieces from earlier levels are kept." in save_steps[1])
  assert(save_steps[2] == "EXIT TO MENU: your attempt ends, but your last checkpoint stays saved. Finish the crossing to save the new piece.")
- assert(save_steps[3].begins_with(g.fresh_button.text + ": tap ERASE STORY SAVE & RESTART?") and "delete your checkpoint and start over in the Meadow" in save_steps[3] and save_steps[3].ends_with("Switch modes to cancel."))
+ assert(save_steps[3].begins_with(g.fresh_button.text + ": tap ERASE STORY SAVE & RESTART?") and "delete your checkpoint and start over in the Meadow" in save_steps[3] and save_steps[3].ends_with("Press Esc or the controller’s east face button to cancel. Switching modes also cancels."))
  assert("In THIS BROWSER STATS, EXPORT JSON and EXPORT CSV save stats, not a restorable journey save." in save_steps[4])
  assert("If you see SAVE WARNING, use OPEN THIS BROWSER STATS before leaving to export your records." in save_steps[4])
  assert(help.SECTIONS[-1][0] == "GUARDIAN FIGHTS")
@@ -230,9 +230,28 @@ func run():
  g.fresh_button.pressed.emit()
  assert(g.mode == "chase" and g.action.text == "START CHASE")
  assert(g.fresh_button.text == "ERASE STORY SAVE & RESTART?" and g.level == 2 and g.pieces.size() == 2)
- assert("Erase Story save at Cinnamon Grove?\nLose 2 pieces. Restart in Neon Meadow.\nSwitch modes to cancel." in g.message.text)
+ assert("Erase Story save at Cinnamon Grove?\nLose 2 pieces. Restart in Neon Meadow.\nCancel: Esc, B / Circle, or switch modes." in g.message.text)
  g.load_checkpoint()
  assert(g.level == 2 and g.pieces.size() == 2)
+ var east := InputEventJoypadButton.new()
+ east.button_index = JOY_BUTTON_B
+ east.pressed = true
+ root.push_input(east)
+ assert(not g.running and g.fresh_button.text == "NEW STORY JOURNEY" and g.action.has_focus())
+ assert("Erase Story save" not in g.message.text and g.mode == "chase")
+ g.fresh_button.pressed.emit()
+ g.open_settings()
+ root.push_input(east)
+ await process_frame
+ assert(g.popup_stack.is_empty() and g.fresh_button.text == "ERASE STORY SAVE & RESTART?")
+ var escape := InputEventKey.new()
+ escape.keycode = KEY_ESCAPE
+ escape.pressed = true
+ root.push_input(escape)
+ assert(not g.running and g.fresh_button.text == "NEW STORY JOURNEY" and g.action.has_focus())
+ g.load_checkpoint()
+ assert(g.level == 2 and g.pieces.size() == 2)
+ g.fresh_button.pressed.emit()
  var daily_index: int = g.mode_names.find("daily")
  g.mode_select.select(daily_index)
  g.mode_select.item_selected.emit(daily_index)

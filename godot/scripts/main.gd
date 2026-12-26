@@ -5401,8 +5401,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # C1850: Chase names the distance record it fell short of (c1841); the
  # endless modes mark the same record with a gold tape in the HUD and then
  # never name it once the run ends.
+ # C2080: the card names how short every other goal was (streak, gold, first
+ # clear) but the distance record only stated the record - add the gap.
  if mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) < previous_distance:
-  result_note += "\nBest distance %sm" % format_result_number(previous_distance)
+  result_note += "\nBest distance %sm · %sm short" % [format_result_number(previous_distance), format_result_number(previous_distance - int(distance))]
  elif mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) == previous_distance:
   result_note += "\nMatched best distance: %sm" % format_result_number(previous_distance)
  elif mode == "chase" and title_override == "CAUGHT" and previous_distance > 0 and int(distance) > previous_distance:

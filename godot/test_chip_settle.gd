@@ -143,6 +143,8 @@ func run():
   assert(("(NEW BEST)" in g.message.text) == (meters == 900))
   assert(("New distance record: 900m" in g.message.text) == (meters == 900))
   assert(("Matched best distance: 640m" in g.message.text) == (int(meters) == 640))
+  # C2080: a run short of the saved distance names the gap beside the record.
+  if int(meters) == 500: assert("Best distance 640m · 140m short" in g.message.text, g.message.text)
  for tie_mode in ["easy", "normal", "hard"]:
   g.mode = tie_mode
   g.stats[tie_mode] = {"best":400,"distance":160,"treats":3,"seconds":40,"runs":1}

@@ -6363,6 +6363,14 @@ func apply_options():
  elif animator and not paused: animator.speed_scale = 1
  apply_bunny_tint(bunny)
  apply_runner_shape()
+ for popup in popup_stack:
+  var note := popup.find_child("MotionStatusNote", true, false) as Label
+  if is_instance_valid(note): note.text = motion_status_text()
+
+func motion_status_text() -> String:
+ var effective := "Reduced motion is active." if reduced_motion() else "Full motion is active."
+ if options.light and not reduced_motion(): effective += " Fewer visual effects is on."
+ return effective + "\nSystem follows your device in a browser. Reduced skips shake and score count-up."
 
 func apply_runner_shape():
  bunny.visible = options.shape == "rabbit"
@@ -6658,7 +6666,8 @@ func open_settings():
  )
  list.add_child(motion_choice)
  var motion_note = Label.new()
- motion_note.text = "System follows your device's reduced-motion setting in a browser.\nReduced also skips shake and count-up."
+ motion_note.name = "MotionStatusNote"
+ motion_note.text = motion_status_text()
  motion_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(motion_note)
  var stats_heading = settings_heading(list, "RUN STATS", settings_headings, settings_jump)

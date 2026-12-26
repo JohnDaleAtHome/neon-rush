@@ -10872,3 +10872,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2086-help-daily-tape.gd` opens the guide and prints the tape line. Inspected 390x844 before/after captures (`docs/sprint-shots/c2086-help-tape-before.png` / `-after.png`): one extra wrapped line in the READ THE TRACK block, no clipping, later sections still fit the page. `test_how_to_play` now asserts the new sentence.
 - Regression: targeted 3/3 (How to Play, Opening Card, Pause Guard), then full native regression 113/113 on exact code commit 2bc0e731 (`/tmp/logs-sw95`, inventory matched the 113 root suites, 113 PASS verdicts), recorded before push. No deployment or release.
 - Commit: 2bc0e731.
+
+## C2087 - name the first chapter goal on the reunion card (Dec 26, SGT)
+- A finished journey's menu card said "You reunited the moons", offered a new journey, and then never said what Level 1 asks, so a returning player started it blind. The resume card got that goal line in C2084; the reunion card did not. The card now adds "Level 1 of 6: Survive 24s, then lift the lantern." above the save line. The goal sentence moved into one `chapter_goal_text()` helper so both cards describe a chapter the same way; the resume card's words are unchanged.
+- `docs/sprint-probes/c2087-reunion-goal.gd` opens the menu with one reunion recorded and prints the card. Inspected 390x844 before/after captures (`docs/sprint-shots/c2087-reunion-goal-before.png` / `-after.png`): one extra wrapped line above the artwork, nothing clipped, BEGIN JOURNEY and the rest of the stack unmoved. `test_opening_card` now asserts the new line.
+- Regression: targeted 3/3 (Opening Card, How to Play, Stats Labels), then full native regression 113/113 on exact code commit bbb474b9 (`/tmp/logs-sw96`, inventory matched the 113 root suites, 113 PASS verdicts), recorded before push. No deployment or release.
+- Commit: bbb474b9.

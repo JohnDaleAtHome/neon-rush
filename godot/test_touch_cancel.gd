@@ -1,7 +1,7 @@
 extends SceneTree
 func _init():call_deferred('run')
-func touch(g,pressed:bool,canceled:bool=false,index:int=0):
- var e=InputEventScreenTouch.new();e.index=index;e.position=Vector2(195,400);e.pressed=pressed;e.canceled=canceled;g._input(e)
+func touch(g,pressed:bool,canceled:bool=false,index:int=0,at:=Vector2(195,400)):
+ var e=InputEventScreenTouch.new();e.index=index;e.position=at;e.pressed=pressed;e.canceled=canceled;g._input(e)
 func run():
  var g=load('res://scenes/main.tscn').instantiate();root.add_child(g);await process_frame;g.set_process(false);g.mode='story';g.level=0;g.pieces=[];g.options.tap=true
  for moved in [false,true]:
@@ -34,5 +34,20 @@ func run():
  touch(g,false);assert(g.velocity==9 and not g.touch_active)
  g.start_level();touch(g,true);g.paused=true;touch(g,false)
  assert(g.velocity==0 and not g.touch_active and g.touch_index==-1)
+ # A partial swipe is not a tap, even if the touch returns to its start.
+ var anchor:=Vector2(195,400);var partial:=anchor+Vector2(0,34)
+ g.start_level();touch(g,true);drag.position=partial;g._input(drag)
+ assert(g.touch_moved and g.velocity==0 and g.slide_time==0)
+ drag.position=anchor;g._input(drag);touch(g,false)
+ assert(g.velocity==0 and g.slide_time==0)
+ # Release displacement still counts if the device did not deliver a drag.
+ g.start_level();touch(g,true);touch(g,false,false,0,partial)
+ assert(g.velocity==0 and g.slide_time==0)
+ # A little jitter is fine, and the same long drag still reaches slide.
+ g.start_level();touch(g,true);drag.position=anchor+Vector2(5,4);g._input(drag)
+ touch(g,false,false,0,drag.position);assert(g.velocity==9)
+ g.start_level();touch(g,true);drag.position=partial;g._input(drag)
+ drag.position=anchor+Vector2(0,66);g._input(drag);touch(g,false,false,0,drag.position)
+ assert(g.slide_time>0 and g.velocity==0)
  g.queue_free();await process_frame
  print('TOUCH_CANCEL_PASS canceled tap/drag/idle/stale release no action, new normal tap works, existing jump/slide preserved');quit()

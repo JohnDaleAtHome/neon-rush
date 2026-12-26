@@ -16,6 +16,7 @@ const HISTORY_LIMIT = 20
 const STARTING_HEARTS = 3
 const TOUCH_SIDE_WIDTH = 360.0
 const TOUCH_EDGE = 8.0
+const TAP_DRIFT_SQUARED = 18.0 * 18.0
 const RUNNER_TINTS = {"pink": Color("e7a3ba"), "mint": Color("9ed6af"), "violet": Color("ba9cdd")}
 const LEVEL_NAMES = ["Neon Meadow", "Silver Dunes", "Cinnamon Grove", "Storm Sea", "Shadow Comet", "Guanghan Palace"]
 const STORY_DURATIONS = [24, 25, 26, 27, 28]
@@ -6107,10 +6108,14 @@ func _input(event):
    touch_active = true
    touch_moved = false
   elif touch_active and event.index == touch_index:
-   if running and not paused and options.tap and not touch_moved and tap_in_play_area(event.position): input_action(0)
+   var near_press: bool = touch_origin.distance_squared_to(event.position) <= TAP_DRIFT_SQUARED
+   if running and not paused and options.tap and not touch_moved and near_press and tap_in_play_area(event.position): input_action(0)
    reset_touch_gesture()
  elif event is InputEventScreenDrag and running and not paused and touch_active and event.index == touch_index:
   var delta = event.position - touch_origin
+  # A partial swipe must not turn into a jump on release. Keep its original
+  # anchor so the same drag can still reach the unchanged swipe threshold.
+  if delta.length_squared() > TAP_DRIFT_SQUARED: touch_moved = true
   if absf(delta.x) > int(options.swipe) and absf(delta.x) > absf(delta.y):
    input_action(1 if delta.x > 0 else -1)
    touch_origin = event.position

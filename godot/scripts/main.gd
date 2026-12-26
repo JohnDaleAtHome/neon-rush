@@ -375,6 +375,8 @@ var story_line = ""
 var story_line_time = 0.0
 var boss_hp = 4
 var guardian_waver_announced = false
+const GUARDIAN_SHIELD_CYCLE := 4.8
+const GUARDIAN_SHIELD_OPEN_AT := 2.4
 var boss_clock = 0.0
 var guardian_aim=preload("res://scripts/guardian_aim.gd").new()
 var shadow_bolt=preload("res://scripts/visuals/shadow_bolt.gd")
@@ -967,7 +969,10 @@ func pause_guardian_summary() -> String:
    shield_text += "\n2 hits landed. Wait for next opening."
  elif last_open:
   if boss_hits >= 2:
-   shield_text = "2 hits landed. Wait for the shield to reopen."
+   # This window is already spent. Read the next opening from the same
+   # clock as the shield, and leave hazard advice above in priority order.
+   var until_reopen := GUARDIAN_SHIELD_CYCLE + GUARDIAN_SHIELD_OPEN_AT - fmod(boss_clock, GUARDIAN_SHIELD_CYCLE)
+   shield_text = "2 hits landed. Next opening in %.1fs." % (ceili(until_reopen * 10.0) / 10.0)
   else:
    var opening := "Final hit" if boss_hp == 1 else "Shield open"
    if lane == boss_lane:
@@ -3583,7 +3588,7 @@ func _process(dt):
    update_star_storm(dt)
   else:
    boss_clock += dt
-   var opened = fmod(boss_clock, 4.8) >= 2.4
+   var opened = fmod(boss_clock, GUARDIAN_SHIELD_CYCLE) >= GUARDIAN_SHIELD_OPEN_AT
    if opened and not last_open:
     boss_hits = 0
     sound("shield_open", 1.24 if boss_hp == 1 else 1.0) # One hit left to open the finale.
@@ -3591,15 +3596,15 @@ func _process(dt):
     sound("powerdown", 1.35, -19.0) # Leave room for the aimed-bolt warning.
    last_open = opened
    if not opened:
-    boss_lane = int(boss_clock / 2.4) % 3
+    boss_lane = int(boss_clock / GUARDIAN_SHIELD_OPEN_AT) % 3
    boss.position.x = lerpf(boss.position.x, LANES[boss_lane], minf(1, dt * 4))
    update_guardian_art(opened)
    spawn_time -= dt
    # Mission ring windows replace the ordinary wave, matching the Story rule.
-   if spawn_time <= 0 and not opened and not (mode=="mission" and mission_phase==2 and eclipse_rings.is_ring_window(int(boss_clock/4.8))): spawn_wave(); spawn_time = 2.3
+   if spawn_time <= 0 and not opened and not (mode=="mission" and mission_phase==2 and eclipse_rings.is_ring_window(int(boss_clock / GUARDIAN_SHIELD_CYCLE))): spawn_wave(); spawn_time = 2.3
    if mode=="story" and level==5:
     # Ring windows replace the aimed bolt instead of stacking both attacks.
-    if eclipse_rings.is_ring_window(int(boss_clock/4.8)):
+    if eclipse_rings.is_ring_window(int(boss_clock / GUARDIAN_SHIELD_CYCLE)):
      guardian_aim_event="none"
      guardian_aim.reset()
     else:
@@ -4216,7 +4221,7 @@ func _process(dt):
  if running: update_hud()
 
 func update_guardian_aim(dt:float):
- var event=guardian_aim.step(dt,not last_open,int(boss_clock/4.8),lane)
+ var event=guardian_aim.step(dt,not last_open,int(boss_clock / GUARDIAN_SHIELD_CYCLE),lane)
  if event.event=="warn":
   guardian_aim_event="warning"
   sound("bolt_warning")
@@ -4264,7 +4269,7 @@ func clear_ring_ghost():
  ring_ghost=null
 
 func update_eclipse_rings(dt:float):
- var event=eclipse_rings.step(dt,not last_open,int(boss_clock/4.8))
+ var event=eclipse_rings.step(dt,not last_open,int(boss_clock / GUARDIAN_SHIELD_CYCLE))
  if event.event=="telegraph":
   eclipse_ring_event="telegraph"
   # Show where the ring will appear while it charges: a dim silhouette at the

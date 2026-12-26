@@ -161,7 +161,10 @@ func run():
  land_hits(g,2)
  assert(g.boss_hp==2 and g.boss_hits==2)
  g.toggle_pause()
- assert(g.message.text.ends_with("2 hits landed. Wait for the shield to reopen."))
+ assert(g.message.text.ends_with("2 hits landed. Next opening in 4.1s."))
+ var clock_at_pause: float = g.boss_clock
+ g._process(0.5)
+ assert(g.boss_clock == clock_at_pause and g.message.text.ends_with("Next opening in 4.1s."))
  g.toggle_pause()
  next_open_window(g)
  g.toggle_pause()

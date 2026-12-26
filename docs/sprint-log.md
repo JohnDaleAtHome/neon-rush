@@ -10746,3 +10746,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2065-tape-remaining.gd` compares a 227.2m Classic pause against a 240m record. Inspected 390x844 captures (`docs/sprint-shots/c2065-tape-remaining-*.png`): `Gold tape at 240m.` becomes `Gold tape at 240m · 13m ahead.` on the same line; controls keep their bounds. Tests cover the reveal boundary, a fractional meter below and above the tape, and a true record.
 - Targeted 3/3. Full native regression 113/113 on exact code commit 1c9752f0 (`/tmp/logs-sw72`), recorded before push. No deployment or release.
 - Commit: 1c9752f0.
+
+## C2066 - preview runner colors in the tint picker (Dec 26, SGT)
+- The settings picker now shows a color swatch beside each named runner tint. It uses the existing runner palette, so players can compare pink, mint and violet before applying a choice. Names, existing materials and Gold behavior stay the same.
+- `docs/sprint-probes/c2066-tint-swatches.gd` opens the actual Settings dropdown with mint selected. Inspected 390x844 before/after captures (`docs/sprint-shots/c2066-tint-swatches-*.png`); all three swatches and the selection mark are distinct while the labels and dropdown still fit. The pixel probe and regression match all three icon centers to the existing palette.
+- Targeted 3/3. Full native regression 113/113 on exact code commit 1ef67457 (`/tmp/logs-sw73`), recorded before push. No deployment or release.
+- Commit: 1ef67457.

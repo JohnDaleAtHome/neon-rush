@@ -1664,8 +1664,10 @@ func story_discard_outcome(restarting: bool) -> String:
 # The Mission clear is earned before the optional Starlight round.
 func endless_discard_outcome(restarting: bool) -> String:
  if mode == "mission" and finale and boss_hp <= 0:
-  if finale_stars == 0: return "Mission cleared · Left Starlight early"
-  return "Mission cleared · Left with %d bonus %s" % [finale_stars, "star" if finale_stars == 1 else "stars"]
+  if finale_stars == 0:
+   return "Mission cleared · Restarted during Starlight" if restarting else "Mission cleared · Left Starlight early"
+  var action_note := "Restarted" if restarting else "Left"
+  return "Mission cleared · %s with %d bonus %s" % [action_note, finale_stars, "star" if finale_stars == 1 else "stars"]
  return "discarded for restart" if restarting else "discarded"
 
 func return_menu():

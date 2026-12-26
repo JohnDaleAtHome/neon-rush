@@ -107,7 +107,7 @@ func run():
   g.input_action(3)
   for i in range(18): g._process(1.0 / 60.0)
   assert(g.finale and g.boss_hp == 0)
-  assert(g.endless_discard_outcome(destination == "restart") == "Mission cleared · Left Starlight early")
+  assert(g.endless_discard_outcome(destination == "restart") == ("Mission cleared · Restarted during Starlight" if destination == "restart" else "Mission cleared · Left Starlight early"))
   var stars := 1 if destination == "menu" else 2
   var previous_score := int(g.score)
   for n in range(stars):
@@ -138,7 +138,7 @@ func run():
   assert(g.stats.mission.completions == prior_completions + 1)
   assert(g.stats.mission.best == maxi(prior_best, final_score))
   assert(g.history[0].score == final_score and g.history[0].mode == "mission")
-  var clear_outcome := "Mission cleared · Left with 1 bonus star" if destination == "menu" else "Mission cleared · Left with 2 bonus stars"
+  var clear_outcome := "Mission cleared · Left with 1 bonus star" if destination == "menu" else "Mission cleared · Restarted with 2 bonus stars"
   assert(g.history[0].outcome == clear_outcome and clear_outcome in g.stats_csv())
  for example in [["easy", "menu", 0.0, 284.0], ["normal", "restart", 0.8, 1326.0]]:
   g.mode = example[0]

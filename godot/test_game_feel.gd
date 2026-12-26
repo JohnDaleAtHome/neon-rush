@@ -432,6 +432,16 @@ func run():
  await process_frame
  assert(not g.shield and not shield_ring.visible,"the ring goes when the shield is spent")
  assert(g.status_label.text == "HIT BLOCKED · SHIELD USED" and g.hearts == 3, "ordinary shield saves name what got spent without taking a heart")
+ for shield_case in [["easy", "low", "LOW"], ["normal", "tall", "TALL"], ["hard", "low", "LOW"]]:
+  g.mode = shield_case[0]
+  g.start_level()
+  g.guard = 0.0
+  g.shield = true
+  g.last_hit_kind = shield_case[1]
+  g.hurt()
+  g.update_hud()
+  assert(g.running and not g.shield and g.hearts == 3)
+  assert(g.status_label.text == shield_case[2] + " BLOCK STOPPED · SHIELD USED")
  g.queue_free();await process_frame
  # W26 cycle 726: shield held + magnet running names both on the status
  # line - the time-critical magnet countdown was masked by SHIELD READY.

@@ -10776,3 +10776,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected 390x844 before/after captures (`docs/sprint-shots/c2070-history-clock-*.png`) from `docs/sprint-probes/c2070-history-local-clock.gd`. The two identical Classic rows change from `today` and `today` to `today · 09:20` and `today · 08:57`. Both times fit on the existing lines. Regression also checks midnight, date-only and UTC/offset imports.
 - Targeted 4/4 before the import guard, then full native regression 113/113 on exact code commit 0847bf51 (`/tmp/logs-sw78`), recorded before push. No deployment or release.
 - Commit: 0847bf51.
+
+## C2071 - take save warnings directly to export controls (Dec 26, SGT)
+- Opening This Browser Stats from SAVE WARNING now scrolls to JSON and CSV and puts keyboard focus on EXPORT JSON. It does not create a download. Back to Stats Overview is visible beside this destination even without saved run rows. Ordinary Stats opens at the top as before.
+- `docs/sprint-probes/c2071-save-warning-export-jump.gd` seeds four records blocks above export. Inspected 390x844 before/after captures (`docs/sprint-shots/c2071-save-export-*.png`): focus moved from CLOSE at scroll 0 to EXPORT JSON with both export options and the overview shortcut onscreen. Regression verifies no file is written on opening, no run/pause changes, and nested focus returns to the warning.
+- Targeted 4/4. Full native regression 113/113 on exact code commit 998c69e2 (`/tmp/logs-sw79`), recorded before push. No deployment or release.
+- Commit: 998c69e2.

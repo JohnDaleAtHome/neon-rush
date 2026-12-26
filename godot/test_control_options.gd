@@ -9,6 +9,11 @@ func key(code: Key, repeat := false):
  event = InputEventKey.new()
  event.keycode = code
  root.push_input(event)
+func pad(button: JoyButton, pressed: bool):
+ var event := InputEventJoypadButton.new()
+ event.button_index = button
+ event.pressed = pressed
+ root.push_input(event)
 func run():
  var g=load("res://scenes/main.tscn").instantiate()
  root.add_child(g)
@@ -39,6 +44,18 @@ func run():
  assert(g.paused and g.action.has_focus(), "Enter still activates Pause")
  key(KEY_ENTER)
  assert(not g.paused, "the paused card still activates Resume")
+ pad(JOY_BUTTON_DPAD_LEFT, false)
+ assert(g.lane == 2, "releasing a pad button cannot move Mochi")
+ pad(JOY_BUTTON_DPAD_LEFT, true)
+ assert(g.lane == 1, "the D-pad changes lanes during play")
+ pad(JOY_BUTTON_START, true)
+ assert(g.paused and g.action.has_focus(), "Start opens Pause")
+ pad(JOY_BUTTON_DPAD_RIGHT, true)
+ assert(g.lane == 1, "the D-pad does not move Mochi on a paused card")
+ g.action.grab_focus()
+ pad(JOY_BUTTON_A, true)
+ pad(JOY_BUTTON_A, false)
+ assert(not g.paused, "south still activates Resume")
  g.return_menu()
  g.open_settings()
  await process_frame

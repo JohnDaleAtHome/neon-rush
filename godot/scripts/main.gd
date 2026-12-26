@@ -6130,6 +6130,16 @@ func _input(event):
    if event.pressed and not event.echo: input_action(MOVEMENT_KEYS[event.keycode])
    get_viewport().set_input_as_handled()
    return
+ if event is InputEventJoypadButton and running and not paused and popup_stack.is_empty():
+  const PAD_ACTIONS := {JOY_BUTTON_DPAD_LEFT: -1, JOY_BUTTON_DPAD_RIGHT: 1, JOY_BUTTON_DPAD_UP: 0, JOY_BUTTON_DPAD_DOWN: 2, JOY_BUTTON_X: 3}
+  if event.button_index == JOY_BUTTON_START:
+   if event.pressed: toggle_pause()
+   get_viewport().set_input_as_handled()
+   return
+  if PAD_ACTIONS.has(event.button_index) and (not unlock or playable_sea_exit()):
+   if event.pressed: input_action(PAD_ACTIONS[event.button_index])
+   get_viewport().set_input_as_handled()
+   return
  if event is InputEventJoypadButton and handle_card_joypad(event):
   get_viewport().set_input_as_handled()
   return

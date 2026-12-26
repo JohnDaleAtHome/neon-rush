@@ -275,6 +275,24 @@ func run():
   assert(g.action.text == "START DAILY" and example[2] in g.message.text)
   assert(g.message.text.ends_with("One hit ends the run.\nThe route changes at local midnight."))
   assert(not g.running and g.stats.daily_streak == example[1])
+ # A paused replay can become an eligible prior route when the day changes.
+ g.stats["daily_last_date"] = g.daily_date()
+ g.stats["daily_streak"] = 7
+ g.start_level()
+ g.distance = 282.0
+ g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+ assert(g.paused and "Daily replay: 18m to finish" in g.message.text)
+ g.stats["daily_last_date"] = g.date_days_ago(1)
+ g.rng.seed = g.daily_seed() + 1
+ g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+ assert(g.paused and g.running and g.distance == 282.0 and g.stats.daily_streak == 7)
+ assert("Prior route: 18m to today's clear" in g.message.text and "Today's clear and 7-day streak are kept." not in g.message.text)
+ assert("Goal: reach 300m" in g.hud.text and not "Cleared" in g.hud.text)
+ g.request_discard("restart")
+ var rollover_confirmation: String = g.message.text
+ g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+ assert(g.message.text == rollover_confirmation and g.action.text == "KEEP RUN")
+ g.return_menu()
  # Restart/exit confirmation explains which streak goal is still possible.
  for destination in ["restart", "menu"]:
   g.stats.erase("daily_last_date")

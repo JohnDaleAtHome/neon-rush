@@ -4554,6 +4554,36 @@ func hud_has_extra_metrics() -> bool:
  # The safe finale no longer has a Guardian health row to fit.
  return not finale and (mode == "chase" or (mode == "story" and level in [4, 5]) or (mode == "mission" and mission_phase == 2))
 
+func daily_hud_goal_line(best_pts: int) -> String:
+ var best_line := "Goal: reach %dm" % DAILY_GOAL
+ # After clearing the fixed distance, a replay can beat the score.
+ var last_clear := str(stats.get("daily_last_date", ""))
+ if last_clear == daily_date():
+  if running and best_pts > 0 and int(score) > best_pts:
+   best_line = "Cleared · Best beaten"
+  elif running and best_pts > 0:
+   var points_left: int = best_pts - int(score) + 1
+   var replay_finish: bool = distance >= DAILY_GOAL - 25.0 and distance < DAILY_GOAL and rng.seed == daily_seed()
+   if points_left <= 25 or replay_finish:
+    best_line = "Cleared · %s %s to beat best" % [format_result_number(points_left), "pt" if points_left == 1 else "pts"]
+   else:
+    best_line = "Cleared · Best %s pts" % format_result_number(best_pts)
+  elif running and best_pts <= 0 and int(score) <= 0 and rng.seed == daily_seed():
+   best_line = "Cleared · Set a score"
+  else:
+   best_line = "Cleared" + (" · Best %s pts" % format_result_number(best_pts) if best_pts > 0 else "")
+ else:
+  best_line = "Goal: reach %dm" % DAILY_GOAL
+  var streak := int(stats.get("daily_streak", 0))
+  var yesterday := date_days_ago(1)
+  if running and last_clear == yesterday and streak >= 1 and distance < DAILY_GOAL and rng.seed == daily_seed():
+   best_line = "%dm to streak day %s" % [DAILY_GOAL - int(distance), format_result_number(streak + 1)]
+  elif running and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and distance < DAILY_GOAL and rng.seed == daily_seed():
+   best_line = "%dm to streak day 1" % (DAILY_GOAL - int(distance))
+  elif running and last_clear.is_empty() and streak == 0 and distance < DAILY_GOAL and rng.seed == daily_seed():
+   best_line = "%dm to start a streak" % (DAILY_GOAL - int(distance))
+ return best_line
+
 func update_hud():
  var timer := format_hud_elapsed(int(elapsed))
  if running and not paused and mode == "story" and level == 5 and guardian_feedback_time > 0: message.text = ""
@@ -4618,33 +4648,7 @@ func update_hud():
    var points_left: int = best_pts - int(score) + 1
    if points_left <= 25:
     best_line = "%d %s to beat best" % [points_left, "pt" if points_left == 1 else "pts"]
-  if mode == "daily":
-   # After clearing the fixed distance, a replay can beat the score.
-   var last_clear := str(stats.get("daily_last_date", ""))
-   if last_clear == daily_date():
-    if running and best_pts > 0 and int(score) > best_pts:
-     best_line = "Cleared · Best beaten"
-    elif running and best_pts > 0:
-     var points_left: int = best_pts - int(score) + 1
-     var replay_finish: bool = distance >= DAILY_GOAL - 25.0 and distance < DAILY_GOAL and rng.seed == daily_seed()
-     if points_left <= 25 or replay_finish:
-      best_line = "Cleared · %s %s to beat best" % [format_result_number(points_left), "pt" if points_left == 1 else "pts"]
-     else:
-      best_line = "Cleared · Best %s pts" % format_result_number(best_pts)
-    elif running and best_pts <= 0 and int(score) <= 0 and rng.seed == daily_seed():
-     best_line = "Cleared · Set a score"
-    else:
-     best_line = "Cleared" + (" · Best %s pts" % format_result_number(best_pts) if best_pts > 0 else "")
-   else:
-    best_line = "Goal: reach %dm" % DAILY_GOAL
-    var streak := int(stats.get("daily_streak", 0))
-    var yesterday := date_days_ago(1)
-    if running and last_clear == yesterday and streak >= 1 and distance < DAILY_GOAL and rng.seed == daily_seed():
-     best_line = "%dm to streak day %s" % [DAILY_GOAL - int(distance), format_result_number(streak + 1)]
-    elif running and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and distance < DAILY_GOAL and rng.seed == daily_seed():
-     best_line = "%dm to streak day 1" % (DAILY_GOAL - int(distance))
-    elif running and last_clear.is_empty() and streak == 0 and distance < DAILY_GOAL and rng.seed == daily_seed():
-     best_line = "%dm to start a streak" % (DAILY_GOAL - int(distance))
+  if mode == "daily": best_line = daily_hud_goal_line(best_pts)
   # Keep Chase health alongside the score so the danger row is only about the shadow.
   var top_line := "%s  %s %s" % [display_mode(mode), format_result_number(int(score)), "pt" if int(score) == 1 else "pts"]
   if mode == "chase":
@@ -6301,6 +6305,12 @@ func _notification(what):
    if mode == "daily":
     action.text = start_action_label()
     message.text = illustrated_menu_text()
+  elif running and paused and mode == "daily" and discard_pending.is_empty():
+   # The first two chip rows still describe the frozen run. Only the goal
+   # is date-sensitive; do not lay out the hidden live meters while paused.
+   var goal := daily_hud_goal_line(int(stats.get("daily", {}).get("best", 0)))
+   hud.text = "%s\n%s\n%s" % [hud.text.get_slice("\n", 0), hud.text.get_slice("\n", 1), goal]
+   refresh_pause_summary()
   apply_options()
  if what == NOTIFICATION_APPLICATION_FOCUS_OUT and running and not paused: toggle_pause()
 

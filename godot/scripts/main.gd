@@ -5697,7 +5697,7 @@ func show_storage_notice():
  var stats_action = Button.new()
  stats_action.text = "OPEN THIS BROWSER STATS"
  stats_action.custom_minimum_size.y = 44
- stats_action.pressed.connect(open_stats)
+ stats_action.pressed.connect(func(): open_stats(true))
  list.add_child(stats_action)
  NeonHudTheme.style_popup(list)
 
@@ -6887,7 +6887,7 @@ func fmt_playtime(sec: int) -> String:
  if sec < 3600: return "%dm %02ds" % [sec / 60, sec % 60]
  return "%dh %02dm" % [sec / 3600, (sec % 3600) / 60]
 
-func open_stats():
+func open_stats(focus_export: bool = false):
  # C1930: the stats popup is all wrapped paragraphs (recent runs, records,
  # export note); the wide frame keeps those lines from wrapping.
  var list = popup_frame("THIS BROWSER STATS", true)
@@ -7026,7 +7026,7 @@ func open_stats():
  export_status.add_theme_font_size_override("font_size",14)
  list.add_child(export_status)
  var history_top: Button
- if history_jump != null:
+ if history_jump != null or focus_export:
   history_top = Button.new()
   history_top.text = "BACK TO STATS OVERVIEW"
   history_top.custom_minimum_size.y = 44
@@ -7142,6 +7142,10 @@ func open_stats():
   list.add_child(back_to_top)
   back_to_top.pressed.connect(show_stats_overview)
  NeonHudTheme.style_popup(list)
+ if focus_export:
+  # The warning sends the player here to export, not to reread the records.
+  # Follow the export control with keyboard focus; do not trigger a download.
+  exports.get_child(0).grab_focus.call_deferred()
 
 # W26 cycle 121: friendly date for history rows - "today" / "yesterday" /
 # "N days ago" for the last week, the plain date beyond that, raw text when the

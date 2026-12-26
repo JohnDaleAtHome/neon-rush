@@ -15,8 +15,9 @@ func run():
  var action: Button = notice.get_child(0).get_child(0).get_child(3)
  assert(action.text == "OPEN THIS BROWSER STATS" and action.custom_minimum_size.y >= 44)
  var state = [g.running, g.paused, g.elapsed, g.level]
+ for mode in ["story", "normal", "chase", "mission"]: g.stats[mode] = {"best":1050,"distance":320,"runs":2}
  action.grab_focus()
- action.pressed.emit();await process_frame
+ action.pressed.emit();await process_frame;await process_frame
  assert(g.popup_stack.size() == 2 and g.popup_stack[0] == notice)
  var stats_list = g.popup_stack.back().get_child(0).get_child(0)
  assert(stats_list.get_child(0).text == "THIS BROWSER STATS")
@@ -26,7 +27,16 @@ func run():
    for button in row.get_children():
     if button is Button and button.text.begins_with("EXPORT "): export_labels.append(button.text)
  assert(export_labels == ["EXPORT JSON", "EXPORT CSV"], "Save warning must match the buttons it sends the player to")
- assert(stats_list.get_child(1).has_focus() and [g.running, g.paused, g.elapsed, g.level] == state)
+ var scroll: ScrollContainer = stats_list.get_parent()
+ var focused := root.gui_get_focus_owner() as Button
+ assert(focused != null and focused.text == "EXPORT JSON")
+ assert(scroll.scroll_vertical > 0 and focused.get_global_rect().intersection(scroll.get_global_rect()).size.y >= focused.size.y - 1.0)
+ assert(not FileAccess.file_exists("user://neon-rush-stats.json"), "Opening the export controls must not export automatically")
+ assert([g.running, g.paused, g.elapsed, g.level] == state)
+ var overview := stats_list.get_children().filter(func(child): return child is Button and child.text == "BACK TO STATS OVERVIEW")[0] as Button
+ overview.pressed.emit()
+ await process_frame
+ assert(stats_list.get_child(1).has_focus() and scroll.scroll_vertical == 0)
  stats_list.get_child(1).pressed.emit();await process_frame;await process_frame
  assert(g.popup_stack == [notice] and action.has_focus())
  notice.queue_free();await process_frame;await process_frame

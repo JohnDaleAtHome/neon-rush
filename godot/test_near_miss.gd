@@ -15,6 +15,10 @@ func run():
  assert(g.running and g.risk_bonus == 0)
  g._process(0.08)
  assert(g.risk_bonus == 15 and g.pickup_feedback == "+15 NEAR MISS")
+ g.toggle_pause()
+ assert("Near miss · 4.0s to start an x2 streak." in g.message.text and "Near misses 1." not in g.message.text, g.message.text)
+ assert(g.risk_bonus == 15 and g.near_miss_streak == 1)
+ g.toggle_pause()
  g._process(0.08)
  assert(g.risk_bonus == 15)
  var far = g.box(Vector3.ONE,Vector3(2.2,0,0),Color.WHITE)
@@ -29,6 +33,11 @@ func run():
  g._process(0.08)
  assert(g.near_miss_streak == 2 and g.pickup_feedback == "+15 NEAR MISS x2")
  assert(g.risk_bonus == 30)
+ assert("Near-miss streak x2" in g.pause_near_miss_line())
+ var previous_elapsed: float = g.elapsed
+ g.elapsed = g.near_miss_last + 4.01
+ assert(g.pause_near_miss_line() == "")
+ g.elapsed = previous_elapsed
  var help = load("res://scripts/visuals/how_to_play.gd").SECTIONS[5][1]
  assert(g.status_label.text.get_slice(" x", 0) in help)
  assert(g.status_label.text.get_slice(" ", 3) in help)

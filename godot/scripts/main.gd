@@ -964,8 +964,11 @@ func pause_run_totals() -> String:
 func pause_near_miss_line() -> String:
  # The x2/x3 near-miss bonus only shows in the pickup pop, so a paused player
  # cannot tell whether the streak is still alive.
- if near_miss_streak < 2 or elapsed - near_miss_last >= 4.0: return ""
- return "\nNear-miss streak x%d · %.1fs left." % [near_miss_streak, 4.0 - (elapsed - near_miss_last)]
+ var left: float = 4.0 - (elapsed - near_miss_last)
+ if near_miss_streak < 1 or left <= 0.0: return ""
+ if near_miss_streak == 1:
+  return "\nNear miss · %.1fs to start an x2 streak." % maxf(0.1, left)
+ return "\nNear-miss streak x%d · %.1fs left." % [near_miss_streak, left]
 
 func pause_shadow_escape_line() -> String:
  # C1822: pausing inside TOO CLOSE told the player to grab treats but not how
@@ -997,7 +1000,7 @@ func pause_near_miss_total_line() -> String:
  # pause card said nothing about them even though the results card counts
  # them (c1818). Name the run total when no streak line already does.
  if not mode in ["easy", "normal", "hard", "chase"]: return ""
- if near_miss_total <= 0: return ""
+ if near_miss_total <= 0 or (near_miss_total == 1 and not pause_near_miss_line().is_empty()): return ""
  if near_miss_streak >= 2 and elapsed - near_miss_last < 4.0: return ""
  if best_near_miss_streak >= 2: return ""
  return "\nNear misses %d." % near_miss_total

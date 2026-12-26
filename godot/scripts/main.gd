@@ -7310,7 +7310,12 @@ func open_stats(focus_export: bool = false):
  var refresh = func():
   var rows = history.duplicate()
   if filter.selected > 0: rows = rows.filter(func(r): return r.mode == mode_names[filter.selected-1])
-  if order.selected > 0:
+  # Sorting has no effect with zero or one match. Keep the selected
+  # order so it comes back when the player returns to a longer list.
+  var can_sort: bool = rows.size() > 1
+  if not can_sort and order.has_focus(): filter.grab_focus()
+  order.visible = can_sort
+  if can_sort and order.selected > 0:
    var key = ["","score","distance","treats","seconds"][order.selected]
    # Godot's sort is not stable. Order equal metrics by their position in
    # the newest-first history, even if older saves have no reliable date.

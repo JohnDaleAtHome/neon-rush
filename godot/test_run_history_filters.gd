@@ -20,25 +20,27 @@ func run():
  var order := selectors[1] as OptionButton
  var clear := list.get_children().filter(func(child): return child is Button and child.text == "SHOW RUNS FROM ALL MODES")[0] as Button
  var summary := list.get_child(clear.get_index() - 1) as Label
- assert(not clear.visible)
+ assert(not clear.visible and order.visible)
+ order.select(1)
+ order.item_selected.emit(1)
+ order.grab_focus()
  assert(filter.get_item_text(0) == "History: all modes")
  assert(filter.get_item_text(1) == "STORY (1)" and filter.get_item_text(3) == "CLASSIC (1)")
  assert(filter.get_item_text(4) == "RUSH (0)")
  filter.select(1)
  filter.item_selected.emit(1)
+ assert(not order.visible and filter.has_focus() and order.selected == 1)
  assert(not clear.visible and "STORY 870 pts" in summary.text and "CLASSIC" not in summary.text)
- order.select(1)
- order.item_selected.emit(1)
  filter.select(4)
  filter.item_selected.emit(4)
- assert(clear.visible and "No saved runs for RUSH." in summary.text)
+ assert(not order.visible and clear.visible and "No saved runs for RUSH." in summary.text)
  g.stats["hard"] = {"best": 5000, "runs": 7}
  filter.item_selected.emit(4)
  assert(clear.visible and "No recent runs for RUSH. Your records are still in the stats overview." in summary.text)
  assert(g.stats.hard.best == 5000 and g.history == saved)
  clear.grab_focus()
  clear.pressed.emit()
- assert(filter.has_focus() and filter.selected == 0 and order.selected == 1)
+ assert(filter.has_focus() and filter.selected == 0 and order.visible and order.selected == 1)
  assert(not clear.visible and summary.text.find("CLASSIC 1050 pts") < summary.text.find("STORY 870 pts"))
  assert(g.history == saved and "across all modes are kept" not in summary.text)
  for i in range(g.HISTORY_LIMIT - saved.size()):
@@ -65,7 +67,8 @@ func run():
  filter.item_selected.emit(4)
  clear = list.get_children().filter(func(child): return child is Button and child.text == "SHOW RUNS FROM ALL MODES")[0] as Button
  summary = list.get_child(clear.get_index() - 1) as Label
- assert(not clear.visible and "No saved runs yet." in summary.text)
+ assert(not clear.visible and not list.get_children().filter(func(child): return child is OptionButton)[1].visible)
+ assert("No saved runs yet." in summary.text)
  g.queue_free()
  await process_frame
  print("PASS an empty mode filter provides a direct reset, preserves sorting and leaves history unchanged")

@@ -535,5 +535,19 @@ func run():
   assert(("7 days in a row · new streak record!" in g.message.text) == (prior_streak_record == 6), g.message.text)
   assert(g.stats.daily_streak == 7 and g.stats.daily.best_streak == maxi(prior_streak_record, 7))
   assert("New route at local midnight." in g.message.text)
+ # The snapshot on the main menu must be refreshed if the player returns
+ # after the clear's date is no longer today. Do not touch result cards.
+ var result_text: String = g.message.text
+ g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+ assert(g.message.text == result_text)
+ g.mode_select.select(g.mode_names.find("daily"))
+ g.return_menu()
+ assert(g.action.text == "REPLAY DAILY")
+ g.stats["daily_last_date"] = g.date_days_ago(1)
+ var focus_save: Dictionary = g.stats.duplicate(true)
+ g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+ assert(g.action.text == "START DAILY" and "8 days in a row" in g.message.text)
+ assert("Day 8 goal" in g.mode_select.get_item_text(g.mode_names.find("daily")))
+ assert(g.stats == focus_save and not g.running)
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

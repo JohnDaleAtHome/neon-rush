@@ -6289,7 +6289,14 @@ func tap_in_play_area(point: Vector2) -> bool:
  return true
 
 func _notification(what):
- if what == NOTIFICATION_APPLICATION_FOCUS_IN: apply_options()
+ if what == NOTIFICATION_APPLICATION_FOCUS_IN:
+  # Returning after midnight can leave the illustrated menu showing yesterday's clear.
+  if not running and is_instance_valid(opening_card) and opening_card.visible:
+   refresh_mode_bests()
+   if mode == "daily":
+    action.text = start_action_label()
+    message.text = illustrated_menu_text()
+  apply_options()
  if what == NOTIFICATION_APPLICATION_FOCUS_OUT and running and not paused: toggle_pause()
 
 func create_guardian() -> MeshInstance3D:

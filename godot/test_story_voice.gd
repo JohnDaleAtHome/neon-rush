@@ -46,7 +46,7 @@ func run():
     g.start_level()
     var bees := "Bees: LEFT/RIGHT to dodge." if buttons_enabled else "Bees: swipe sideways or Left/Right."
     var bales := "Bales: JUMP/Space." if buttons_enabled else "Bales: swipe up/Space."
-    assert(g.message.text == "Get 6 dew drops. " + bales + "\n" + bees + "\nA mint shield blocks 1 hit.", "first chapter names the jump and lane-change inputs")
+    assert(g.message.text == "Get 6 dew drops. " + bales + "\n" + bees + "\nHits cost hearts.", "first chapter names the jump and lane-change inputs")
    g.options.buttons = saved_buttons
    g.start_level()
   if lvl==1:
@@ -85,7 +85,7 @@ func run():
     g.options.buttons = buttons_enabled
     g.start_level()
     var gap := "All-lane gap: JUMP/Space as bridge falls." if buttons_enabled else "All-lane gap: swipe up/Space as bridge falls."
-    assert(g.message.text == "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA shield won't stop it.\n" + gap, "Shadow Comet explains shadow pressure and the bridge controls")
+    assert(g.message.text == "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA catch ends the run.\n" + gap, "Shadow Comet explains shadow pressure and the bridge controls")
    g.options.buttons = saved_buttons
    g.start_level()
   g._process(1./60)

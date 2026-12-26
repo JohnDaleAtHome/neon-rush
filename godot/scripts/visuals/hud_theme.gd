@@ -58,9 +58,8 @@ const LEVEL_HINTS := [
 
 static func story_hint(level: int, buttons: bool) -> String:
 	if level == 0:
-		# C1863: the first chapter is where a new player meets the mint bubble,
-		# and the banner named only the hazards - say what the shield does.
-		return "Get 6 dew drops. " + ("Bales: JUMP/Space.\nBees: LEFT/RIGHT to dodge.\nA mint shield blocks 1 hit." if buttons else "Bales: swipe up/Space.\nBees: swipe sideways or Left/Right.\nA mint shield blocks 1 hit.")
+		# Meadow starts with hearts, not the endless-mode mint pickups.
+		return "Get 6 dew drops. " + ("Bales: JUMP/Space.\nBees: LEFT/RIGHT to dodge.\nHits cost hearts." if buttons else "Bales: swipe up/Space.\nBees: swipe sideways or Left/Right.\nHits cost hearts.")
 	if level == 1:
 		return "Craters: " + ("JUMP or Space.\nSerpents: use LEFT/RIGHT." if buttons else "swipe up or Space.\nSerpents: swipe sideways or Left/Right.")
 	if level == 2:
@@ -70,9 +69,8 @@ static func story_hint(level: int, buttons: bool) -> String:
 	if level == 3:
 		return "Whirlpools: " + ("JUMP or Space.\nLightning arches: SLIDE or Down." if buttons else "swipe up or Space.\nLightning arches: swipe down or Down key.")
 	if level == 4:
-		# C1858: the chapter runs the same Shadow as Chase - say the same caveat
-		# about the shield that the Chase banner and Help now carry.
-		return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA shield won't stop it.\n" + ("All-lane gap: JUMP/Space as bridge falls." if buttons else "All-lane gap: swipe up/Space as bridge falls.")
+		# Shadow can end this chapter even when hearts remain.
+		return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA catch ends the run.\n" + ("All-lane gap: JUMP/Space as bridge falls." if buttons else "All-lane gap: swipe up/Space as bridge falls.")
 	return LEVEL_HINTS[level]
 
 
@@ -86,14 +84,13 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 			# C1952: chase rolls low and tall blocks as well as arches and the bridge
 			# gap (main.gd:1740), but the banner named only the last two - the two most
 			# common hazards went unmentioned. Name them like the endless banner does.
-			return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA shield won't stop it.\n" + block_input_hint(buttons) + ("\nArch: SLIDE/Down · gap: JUMP/Space." if buttons else "\nArch: swipe down · gap: swipe up/Space.")
+			return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA catch ends the run.\n" + block_input_hint(buttons) + ("\nArch: SLIDE/Down · gap: JUMP/Space." if buttons else "\nArch: swipe down · gap: swipe up/Space.")
 		"mission":
-			# C1861: the mission runs on hearts and a mint shield absorbs a hit,
-			# but the opening banner named neither - Help and the pause card do.
+			# The Mission runs on hearts and does not spawn mint pickups.
 			# C1947: the banner named only low blocks, but the mission also puts
 			# arches on the track (the menu and the frost phase name both), so a new
 			# player met the first arch with no cue.
-			return "Gather 6 mochi to open the Frost Crossing.\nA mint shield blocks 1 hit.\n" + ("Low blocks: JUMP or Space." if buttons else "Low blocks: swipe up or Space.")
+			return "Gather 6 mochi to open the Frost Crossing.\nHits cost hearts.\n" + ("Low blocks: JUMP or Space." if buttons else "Low blocks: swipe up or Space.")
 		_:
 			# C1859: the endless banner named the magnet but not the shield, so a
 			# mint bubble read as decoration; the menu and Help both explain it.

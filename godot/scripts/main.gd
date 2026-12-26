@@ -1122,8 +1122,7 @@ func display_mode_with_pace(mode_key: String) -> String:
 
 func pause_shield_status() -> String:
  # Daily and the standard endless modes end on the first unshielded collision.
- # C2085: "Shield ready" never said what a shield does, while the Daily and
- # Mission banners say "A mint shield blocks 1 hit." Use the same words.
+ # C2085: "Shield ready" never said what it did. Name the single hit.
  return "Shield blocks 1 hit" if shield else "No shield"
 
 func pause_magnet_status() -> String:
@@ -2209,7 +2208,7 @@ func hurt(side := 0.0):
    if last_hit_kind == "tall" and not options.buttons: chase_fix = "Tall: side swipe or Left/Right. No jump."
    if last_hit_kind == "bridge": chase_fix = bridge_retry_tip()
    var chase_hazard: String = {"bridge": "The gap", "low": "A low block", "beam": "An arch", "tall": "A tall block"}.get(last_hit_kind, "")
-   var chase_loss := chase_hazard + " took your last heart." if not chase_hazard.is_empty() else "Out of hearts. Grab a shield to block a hit."
+   var chase_loss := chase_hazard + " took your last heart." if not chase_hazard.is_empty() else "Out of hearts."
    # W26 cycle 1816: the mode's twist - every hit also draws the Shadow in -
    # only lived in the history row. Say it on the card that ends the run.
    var chase_note := "\nEach hit also pulled Shadow closer."
@@ -7452,7 +7451,7 @@ func illustrated_menu_text() -> String:
   # C1830: the picker named hits and treats but not the clock - a player could
   # not tell why the gap closed while they played safe (the banner says it, but
   # the menu is where Chase is chosen).
-  return "Mochi and the Moon Bridge\n\nTreats repel Shadow. It gains 1.1m a second.\nEach lost heart draws it in 4.5m.\nShield blocks a hit, not Shadow.\nGold goal: 250m and 10 treats."
+  return "Mochi and the Moon Bridge\n\nTreats repel Shadow. It gains 1.1m a second.\nEach lost heart draws it in 4.5m.\nA catch ends the run.\nGold goal: 250m and 10 treats."
  if mode in ["easy", "normal", "hard"]:
   var pace: String = {"easy": "gentle", "normal": "standard", "hard": "fast"}[mode]
   # C1831: close dodges are the mode's second scoring route and the picker

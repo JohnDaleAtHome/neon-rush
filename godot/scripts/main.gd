@@ -7229,7 +7229,9 @@ func open_stats(focus_export: bool = false):
    scope_label = "Includes totals from before the game update"
   elif scope_label == "Tracked from this engine update":
    var since_text := totals_since_text()
-   scope_label = "Totals tracked since %s" % since_text if since_text != "" else "Totals tracked since the game update"
+   if since_text != "": scope_label = "Totals tracked since %s" % since_text
+   elif totals.has("since"): scope_label = "Tracking start date unavailable"
+   else: scope_label = "Totals tracked since the game update"
   # C1936: the first line already names the scope, so the run-time line said
   # "since the game update" a second time in the same block.
   totals_label.text = "%s\n%s\n%sm · %s\nRun time: %s" % [scope_label,attempts,format_result_number(totals.distance),treat_count_text(int(totals.treats), "\u00a0"),fmt_playtime(totals.seconds)]
@@ -7525,9 +7527,16 @@ func totals_since_text() -> String:
  var month := int(bits[1])
  var day := int(bits[2])
  var year := int(bits[0])
- if month < 1 or month > 12 or day < 1 or day > 31 or year < 2000: return ""
+ if year < 2000 or bits[0] != "%04d" % year or bits[1] != "%02d" % month or bits[2] != "%02d" % day: return ""
+ if not valid_calendar_date(year, month, day): return ""
  var names := ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
  return "%s %d, %d" % [names[month - 1], day, year]
+
+func valid_calendar_date(year: int, month: int, day: int) -> bool:
+ if year < 1 or month < 1 or month > 12 or day < 1: return false
+ var leap := year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+ var month_lengths := [31,29 if leap else 28,31,30,31,30,31,31,30,31,30,31]
+ return day <= month_lengths[month - 1]
 
 func friendly_run_date(ts: String) -> String:
  var raw := str(ts).strip_edges()
@@ -7540,10 +7549,7 @@ func friendly_run_date(ts: String) -> String:
  var year := int(bits[0])
  var month := int(bits[1])
  var day := int(bits[2])
- if year < 1 or month < 1 or month > 12 or day < 1: return raw
- var leap := year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
- var month_lengths := [31,29 if leap else 28,31,30,31,30,31,31,30,31,30,31]
- if day > month_lengths[month - 1]: return raw
+ if not valid_calendar_date(year, month, day): return raw
  var run_noon := {"year": year, "month": month, "day": day, "hour": 12, "minute": 0, "second": 0}
  var t := Time.get_date_dict_from_system()
  var today_noon := {"year": t.year, "month": t.month, "day": t.day, "hour": 12, "minute": 0, "second": 0}

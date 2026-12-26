@@ -60,6 +60,18 @@ func run():
  # C1934: the modes with no record are named on one line after the real ones.
  assert("No records yet: CHILL, CLASSIC, RUSH, CHASE, MISSION, DAILY." in rendered)
  assert(g.totals == {"runs":1234,"distance":98765,"treats":12345,"seconds":100} and g.stats.story == snapshot)
+ for raw_date in ["2026-02-29", "2024-04-31", "2100-02-29", "2024-+1-01"]:
+  g.totals.since = raw_date
+  assert(g.totals_since_text().is_empty())
+ assert(g.totals.since == "2024-+1-01")
+ g.popup_stack.back().free()
+ g.open_stats()
+ texts.clear()
+ collect_labels(g, texts)
+ assert("Tracking start date unavailable\n1,234 recorded attempts" in "\n".join(texts))
+ g.totals.since = "2024-02-29"
+ assert(g.totals_since_text() == "Feb 29, 2024")
+ g.totals.erase("since")
  g.popup_stack.back().free()
  assert(g.apply_stats_data({"records":{"normal":record},"history":[]}))
  assert(g.totals.runs == 0 and g.history.is_empty())

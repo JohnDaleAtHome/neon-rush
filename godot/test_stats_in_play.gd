@@ -320,6 +320,15 @@ func run():
   var bee_hint := "Bee swarm: LEFT/RIGHT. No jump." if buttons_enabled else "Bee swarm: side swipe/← →. No jump."
   assert("Neon Meadow restarts: 6 dew to the vial.\n" + bee_hint in g.message.text)
   assert("Hay bale" not in g.message.text)
+  g.start_level()
+  g.dew = 5
+  g.guard = 0.0
+  g.hearts = 1
+  g.last_hit_kind = "low"
+  g.hurt()
+  assert("Dew drops: 5 of 6. Retry starts at 0.\n" + bale_hint in g.message.text, g.message.text)
+  g.on_action()
+  assert(g.running and g.level == 0 and g.dew == 0 and g.pieces.is_empty())
  g.options.buttons = meadow_original_buttons
  g.level = 1
  g.pieces = g.PIECES.slice(0,1)

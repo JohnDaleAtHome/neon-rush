@@ -2179,7 +2179,10 @@ func hurt(side := 0.0):
    var kept := checkpoint_pieces_text()
    # C1833: level 1 gathers dew, not bridge pieces - "No bridge pieces to lose
    # yet" said nothing about the meadow restarting.
-   if level == 0 and pieces.is_empty(): kept = "Neon Meadow restarts: 6 dew to the vial."
+   if level == 0 and pieces.is_empty():
+    kept = "Neon Meadow restarts: %d dew to the vial." % MEADOW_DEW_GOAL
+    if dew > 0 and dew < MEADOW_DEW_GOAL:
+     kept = "Dew drops: %d of %d. Retry starts at 0." % [dew, MEADOW_DEW_GOAL]
    # W26 cycle 1814: the palace fight only opens with all five pieces safe, so
    # the full piece count was noise on a fight retry - name the Guardian's
    # remaining lights, as mission failures already do (c183).

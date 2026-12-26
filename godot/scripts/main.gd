@@ -1398,14 +1398,9 @@ func toggle_pause():
   if options.sound: resume_music()
  for moon in moons: moon.visible = options.stars and running and not paused
  pause_button.text = "RESUME" if paused else "PAUSE"
- # On Resume, the next HUD update will rebuild the backing from live data.
- adapt_layout(false)
- # C2019: resuming restores the opening banner, but adapt_layout parks the
- # objective line at its base y and the live reflow only runs on the next HUD
- # update, so the line drew through the banner's last hint line (20px of
- # overlap at 390x844). Lift it under the banner now, by the C1906 rule.
- if running and not paused and message.text != "":
-  progress_label.position.y = maxf(progress_label.position.y, message.position.y + banner_text_height() + 10.0)
+ # Resume must lay out the restored status strip, banner and objective
+ # together now. Do not wait for a gameplay tick to restore their backings.
+ adapt_layout()
  # C1874: a card opens with its primary action focused, so a keyboard or
  # controller player can move through the buttons without a mouse first.
  if paused:

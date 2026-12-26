@@ -51,7 +51,9 @@ func run():
  g.pause_button.pressed.emit()
  assert(g.running and not g.paused and g.discard_pending == "" and g.elapsed == 1)
  assert(g.pause_button.text == "PAUSE" and g.pause_button.size.x == 92.0)
- assert(not g.story_back.visible)
+ assert(g.story_back.visible and g.story_back.position.y == g.message.position.y - 4.0, "Resume replaces the pause backing with the live banner backing")
+ assert(g.story_back.get_rect().end.y > g.progress_label.position.y, "the live backing also covers the objective")
+ assert(g.status_back.visible and g.status_back.get_rect().end.y < g.message.position.y, "the restored status strip stays above the banner")
  # C2019: resuming restores the opening banner, so the objective line must
  # sit under it rather than through its last hint line.
  assert(g.progress_label.position.y >= g.message.position.y + g.banner_text_height() + 9.0, "objective line clears the resumed banner")

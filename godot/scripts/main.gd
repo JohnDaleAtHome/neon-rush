@@ -13,6 +13,8 @@ const FROST_CROSSING_SECONDS = 18.0
 # C2043: the run history keeps a fixed window; name the cap where a player sees it.
 const HISTORY_LIMIT = 20
 const STARTING_HEARTS = 3
+const TOUCH_SIDE_WIDTH = 360.0
+const TOUCH_EDGE = 8.0
 const RUNNER_TINTS = {"pink": Color("e7a3ba"), "mint": Color("9ed6af"), "violet": Color("ba9cdd")}
 const LEVEL_NAMES = ["Neon Meadow", "Silver Dunes", "Cinnamon Grove", "Storm Sea", "Shadow Comet", "Guanghan Palace"]
 const PIECES = ["Moon Dew Vial", "Silver Lantern", "Cinnamon Blossom", "Tide Pearl", "Eclipse Key"]
@@ -6729,9 +6731,16 @@ func open_settings():
  hand.item_selected.connect(func(i): options.hand = ["center","left","right"][i]; save_options(); apply_options())
  list.add_child(hand)
  var hand_note = Label.new()
- hand_note.text = "Bring buttons to either side.\nFIRE follows with Movement buttons off."
+ hand_note.name = "HandPositionNote"
  hand_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(hand_note)
+ var refresh_hand_note := func():
+  # A move of less than one 24px icon width from center is easy to miss.
+  var space := get_viewport().get_visible_rect().size.x - TOUCH_SIDE_WIDTH - 2.0 * TOUCH_EDGE
+  hand_note.text = "Movement buttons have little room to shift here.\nFIRE still shifts when shown on its own." if space < 48.0 else "Bring buttons to either side.\nFIRE follows with Movement buttons off."
+ refresh_hand_note.call()
+ get_viewport().size_changed.connect(refresh_hand_note)
+ hand_note.tree_exiting.connect(func(): get_viewport().size_changed.disconnect(refresh_hand_note))
  var sensitivity = OptionButton.new()
  for label in ["Lane change: short swipe","Lane change: standard swipe","Lane change: long swipe"]: sensitivity.add_item(label)
  sensitivity.selected = [30,45,65].find(int(options.swipe))
@@ -7876,8 +7885,9 @@ func adapt_layout(reflow_live: bool = true):
  status_label.position.x = (size.x-350)/2
  progress_label.position.x = (size.x-350)/2
  var fire_only = not options.buttons and guardian_combat()
- var width = minf(96,size.x-16) if fire_only else minf(480,size.x-16) if options.hand == "center" else minf(360,size.x-16)
- var center = size.x/2 if options.hand == "center" else width/2+8 if options.hand == "left" else size.x-width/2-8
+ var available: float = size.x - 2.0 * TOUCH_EDGE
+ var width := minf(96, available) if fire_only else minf(480, available) if options.hand == "center" else minf(TOUCH_SIDE_WIDTH, available)
+ var center = size.x/2 if options.hand == "center" else width/2 + TOUCH_EDGE if options.hand == "left" else size.x - width/2 - TOUCH_EDGE
  controls.anchor_left = 0
  controls.anchor_right = 0
  controls.offset_left = center-width/2

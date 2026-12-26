@@ -621,6 +621,14 @@ func run():
  g._process(0.4)
  assert(g.magnet_time == 1.7 and g.chain_time == 3.5)
  g.on_action()
+ for expiry in [[0.04, 0.07, "Magnet <0.1s", "Next treat: +25 pts · <0.1s left."], [0.1, 0.1, "Magnet 0.1s", "Next treat: +25 pts within 0.1s."], [0.0, 0.07, "1 treat to magnet (<0.1s)", ""], [0.0, 0.0, "", ""]]:
+  g.magnet_time = expiry[0]; g.chain_time = expiry[1]
+  g.toggle_pause()
+  assert((expiry[2] in g.message.text) if not expiry[2].is_empty() else ("to magnet" not in g.message.text and "Magnet " not in g.message.text))
+  assert((expiry[3] in g.message.text) if not expiry[3].is_empty() else "+25 pts" not in g.message.text)
+  g._process(0.4)
+  assert(g.magnet_time == expiry[0] and g.chain_time == expiry[1])
+  g.on_action()
  for destination in ["menu", "restart"]:
   g.mode = "normal";g.start_level();g.spawn_time = 999.0
   for example in [[1, 2.4, 0.0, "Your current attempt will end."], [2, 0.0, 0.0, "Your current attempt will end."], [2, 2.4, 1.7, "Your current attempt will end."], [2, 2.4, 0.0, "Keep Run: 1 treat to a magnet."]]:

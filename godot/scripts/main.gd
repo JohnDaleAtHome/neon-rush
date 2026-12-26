@@ -1155,17 +1155,21 @@ func pause_shield_status() -> String:
  # C2085: "Shield ready" never said what it did. Name the single hit.
  return "Shield blocks 1 hit" if shield else "No shield"
 
+func pause_power_up_time(seconds: float) -> String:
+ return "<0.1s" if seconds < 0.1 else "%.1fs" % seconds
+
 func pause_magnet_status() -> String:
- return "Magnet %.1fs" % maxf(0.1, magnet_time)
+ return "Magnet %s" % pause_power_up_time(magnet_time)
 
 func pause_active_magnet_bonus() -> String:
  if magnet_time <= 0.0 or chain != 2 or chain_time <= 0.0: return ""
  # The bonus belongs to the chain, even if the magnet runs out first.
- return "\nNext treat: +25 pts within %.1fs." % maxf(0.1, chain_time)
+ if chain_time < 0.1: return "\nNext treat: +25 pts · %s left." % pause_power_up_time(chain_time)
+ return "\nNext treat: +25 pts within %s." % pause_power_up_time(chain_time)
 
 func pause_chain_status() -> String:
  var left: int = 3 - chain
- return "%d %s to magnet (%.1fs)" % [left, "treat" if left == 1 else "treats", maxf(0.1, chain_time)]
+ return "%d %s to magnet (%s)" % [left, "treat" if left == 1 else "treats", pause_power_up_time(chain_time)]
 
 func sound_button_label() -> String:
  # C2082: the pause card is the quick sound control, and it never named the Low

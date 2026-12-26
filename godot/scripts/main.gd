@@ -2118,6 +2118,10 @@ func hurt(side := 0.0):
     retry_cause = comet_hazard + " took your last heart.\n"
    if near_clear > 0:
     retry_cause += "%ds short of clearing %s.\n" % [near_clear, LEVEL_NAMES[level]]
+   elif not unlock:
+    # C2081: the failure card named the hazard but never the chapter it rang in;
+    # the near-clear line above already names it when that line fires.
+    retry_cause = "Level %d of %d: %s.\n" % [level + 1, LEVEL_NAMES.size(), LEVEL_NAMES[level]] + retry_cause
    show_beat("The silver bell rings", retry_cause + kept + retry_separator + level_advice, "RETRY CHECKPOINT")
    sound("bell")
   # W26 cycle 108: a chase ending on three hits read as a generic journey

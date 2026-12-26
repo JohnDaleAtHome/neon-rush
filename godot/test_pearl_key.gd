@@ -64,6 +64,22 @@ func run():
    check(g.level==4 and g.pieces==g.PIECES.slice(0,4) and not g.unlock,"clear lane completes once")
    check(g.totals.runs==runs+1,"one completion record")
    g.load_checkpoint();check(g.level==4 and g.pieces.size()==4,"completion checkpoint")
+ # A new center target does not mean the runner has reached the safe lane.
+ for direction in [-1, 1]:
+  sea(); g.input_action(direction); step(0.7)
+  g.input_action(-direction); g._process(1.0/60)
+  check(g.lane==1 and absf(g.player.position.x)>1.2 and g.progress_label.text.ends_with("MOVING TO CENTER"), "HUD distinguishes steering toward center from arriving there")
+  g.toggle_pause()
+  var frozen_x: float = g.player.position.x
+  var frozen_time: float = g.unlock_time
+  check("Moving to center" in g.message.text, "Pause names the center movement in progress")
+  for destination in ["menu", "restart"]:
+   g.request_discard(destination)
+   check(g.message.text.ends_with("Keep Run: finish moving to center."), "Keep Run does not claim the runner is already inside center")
+  g._process(0.5)
+  check(g.player.position.x==frozen_x and g.unlock_time==frozen_time, "all cards keep the same crossing state")
+  g.on_action();step(0.3)
+  check(g.hearts==3 and g.progress_label.text.ends_with("PEARL SAVES AT EXIT"), "reaching center restores the save cue without altering the crossing")
  # A grounded wave hit; last life returns to old checkpoint, no pearl.
  g.options.buttons=false
  sea();g.hearts=1;g.input_action(-1);var runs=g.totals.runs

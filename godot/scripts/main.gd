@@ -1223,7 +1223,7 @@ func pause_mission_summary() -> String:
 func story_crossing_pause_summary() -> String:
  var crossing := "Bridge crossing: %ds left" % crossing_seconds_left()
  if playable_sea_exit():
-  var safe_lane := "Center lane clear"
+  var safe_lane := "Moving to center" if sea_exit_moving_to_center() else "Center lane clear"
   if lane == 0: safe_lane = "RIGHT/→ to center" if options.buttons else "Swipe right/→ to center"
   elif lane == 2: safe_lane = "LEFT/← to center" if options.buttons else "Swipe left/← to center"
   crossing = "Crossing %d%% · %s" % [mini(100, int(unlock_time / 5 * 100)), safe_lane]
@@ -1631,6 +1631,7 @@ func request_discard(destination: String):
    var save_note := "Finish the crossing to save it."
    if playable_sea_exit():
     save_note = ["Keep Run: move right to center.", "Keep Run: stay in the center.", "Keep Run: move left to center."][lane]
+    if sea_exit_moving_to_center(): save_note = "Keep Run: finish moving to center."
    elif crossing_left in [1, 2]:
     save_note = "Keep Run: saves in %ds." % crossing_left
    message.text += "\nYou lose the unsaved %s.\n%s" % [PIECES[level], save_note]
@@ -4532,6 +4533,11 @@ func guardian_max_hp() -> int:
 func playable_sea_exit() -> bool:
  return unlock and mode == "story" and level == 3
 
+func sea_exit_moving_to_center() -> bool:
+ # The lane target changes immediately. Keep saying that Mochi is moving
+ # until she is physically inside the center lane's half-width.
+ return lane == 1 and absf(player.position.x - LANES[1]) >= (LANES[2] - LANES[1]) * 0.5
+
 func mission_guardian_intro() -> String:
  return "Match its lane: LEFT/RIGHT or ←/→.\nFIRE or F: 2 hits per shield opening." if options.buttons else "Match its lane: swipe left/right or ←/→.\nFIRE or F: 2 hits per shield opening."
 
@@ -4898,7 +4904,7 @@ func update_hud():
    progress_label.text = shadow_caption % display_shadow_gap()
  elif unlock:
   if playable_sea_exit():
-   var route := "PEARL SAVES AT EXIT"
+   var route := "MOVING TO CENTER" if sea_exit_moving_to_center() else "PEARL SAVES AT EXIT"
    if lane == 0: route = "RIGHT/→ TO CENTER" if options.buttons else "SWIPE RIGHT/→ TO CENTER"
    elif lane == 2: route = "LEFT/← TO CENTER" if options.buttons else "SWIPE LEFT/← TO CENTER"
    progress_label.text = "CROSSING %d%% · %s" % [mini(100, int(unlock_time / 5 * 100)), route]

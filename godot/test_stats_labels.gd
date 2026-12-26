@@ -145,6 +145,20 @@ func run():
  assert(overview.count("DAILY\u00a0CLEAR") == 2 and overview.count("DAILY\u00a0REPLAY") == 2, overview)
  assert("DAILY  740 pts" in overview and g.stats_csv() == before_csv)
  g.popup_stack.back().free()
+ g.history.assign([
+  {"mode":"story", "level":6, "score":640, "distance":239, "treats":0, "seconds":51, "outcome":"reunion"},
+  {"mode":"story", "level":1, "score":382, "distance":191, "treats":0, "seconds":27, "outcome":"level complete"},
+  {"mode":"story", "level":1, "score":382, "distance":191, "treats":0, "seconds":27, "outcome":"checkpoint retry"},
+  {"mode":"story", "level":4, "score":660, "distance":249, "treats":3, "seconds":52},
+ ])
+ before_csv = g.stats_csv()
+ g.open_stats()
+ texts.clear()
+ collect_labels(g, texts)
+ overview = texts.filter(func(t): return t.begins_with("RECENT RUNS"))[0]
+ assert("STORY L6\u00a0REUNION  640 pts" in overview and "STORY L1\u00a0CLEAR  382 pts" in overview)
+ assert("STORY L1  382 pts" in overview and "STORY L4  660 pts" in overview and g.stats_csv() == before_csv)
+ g.popup_stack.back().free()
  var today: String = g.daily_date()
  var yesterday: String = g.date_days_ago(1)
  var snapshots := [[today + "T09:20:14", "today · 09:20"], [today + "T08:57:07", "today · 08:57"], [yesterday + "T23:30:59", "yesterday · 23:30"], [yesterday + "T22:40:00Z", "yesterday"], [today, "today"]]

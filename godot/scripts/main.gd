@@ -7315,6 +7315,9 @@ func open_stats(focus_export: bool = false):
    var mode_tag := display_mode(str(entry.get("mode","")))
    if str(entry.get("mode","")) == "story" and entry.has("level"):
     mode_tag += " L%d" % clampi(int(entry.get("level",1)), 1, LEVEL_NAMES.size())
+    var story_outcome := str(entry.get("outcome", ""))
+    if story_outcome == "level complete": mode_tag += "\u00a0CLEAR"
+    elif story_outcome == "reunion": mode_tag += "\u00a0REUNION"
    elif str(entry.get("mode", "")) == "daily":
     var daily_outcome := str(entry.get("outcome", ""))
     if daily_outcome == DAILY_REPLAY_FINISH_OUTCOME or daily_outcome.begins_with(DAILY_REPLAY_HIT_PREFIX):

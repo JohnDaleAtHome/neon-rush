@@ -10740,3 +10740,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2064-history-filter-counts.gd` opens the actual dropdown with four attempts across three modes. Inspected 390x844 before/after captures (`docs/sprint-shots/c2064-filters-*.png`); all eight choices remain visible with no change to the dropdown bounds. Story, Classic and Daily show 1, 2 and 1; absent modes show 0. Tests cover counts, the empty history, keyboard focus and scrolling.
 - Targeted 3/3. Full native regression 113/113 on exact code commit 192b4367 (`/tmp/logs-sw71`), recorded before push. No deployment or release.
 - Commit: 192b4367.
+
+## C2065 - show the distance still to go to the gold tape on pause (Dec 26, SGT)
+- When the saved distance tape is within its existing reveal range, the pause card names how far ahead it is as well as the target. Reaching the tape without beating the recorded whole meter gets its own cue. Outside that range and after passing the record, the old cues stay. No distance threshold or movement changed.
+- `docs/sprint-probes/c2065-tape-remaining.gd` compares a 227.2m Classic pause against a 240m record. Inspected 390x844 captures (`docs/sprint-shots/c2065-tape-remaining-*.png`): `Gold tape at 240m.` becomes `Gold tape at 240m · 13m ahead.` on the same line; controls keep their bounds. Tests cover the reveal boundary, a fractional meter below and above the tape, and a true record.
+- Targeted 3/3. Full native regression 113/113 on exact code commit 1c9752f0 (`/tmp/logs-sw72`), recorded before push. No deployment or release.
+- Commit: 1c9752f0.

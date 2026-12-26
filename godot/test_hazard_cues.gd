@@ -22,5 +22,26 @@ func run():
    # Tall cues sit above the hazard body so the action word stays clear
    # of tall authored art (review 2026-11-30: serpent occluded the word).
    assert(cue.global_position.y > hazard.global_position.y if kind in ["low","tall"] else is_equal_approx(cue.global_position.y,hazard.global_position.y))
+ g.mode = "normal"
+ g.start_level()
+ g.banner_time = 0.0
+ g.message.text = ""
+ g.status_label.text = ""
+ g.progress_label.text = ""
+ var hazard = g.box(Vector3(1.4,0.8,1.2), Vector3(g.LANES[2],0.4,-1.4), g.hazard_color("low"))
+ hazard.set_meta("kind", "low")
+ g.add_cue(hazard, "low")
+ g.entities.append(hazard)
+ var cue := hazard.get_meta("action_cue") as Label3D
+ g.refresh_hazard_cues()
+ assert(cue.visible and hazard.visible)
+ var before := g.camera.unproject_position(cue.global_position) as Vector2
+ var elapsed: float = g.elapsed
+ g.toggle_pause()
+ assert(not cue.visible and hazard.visible)
+ g.refresh_hazard_cues()
+ assert(not cue.visible)
+ g.toggle_pause()
+ assert(cue.visible and cue.text == "JUMP" and g.camera.unproject_position(cue.global_position) == before and g.elapsed == elapsed)
  print("PASS actionable upright JUMP/SLIDE/DODGE cues, including rotated low hazards and sea waves")
  quit()

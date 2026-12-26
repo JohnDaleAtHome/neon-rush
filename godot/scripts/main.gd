@@ -1306,6 +1306,8 @@ func toggle_pause():
  # Resume must lay out the restored status strip, banner and objective
  # together now. Do not wait for a gameplay tick to restore their backings.
  adapt_layout()
+ # Action words belong to live play. Refresh on both edges without a game tick.
+ refresh_hazard_cues()
  # C1874: a card opens with its primary action focused, so a keyboard or
  # controller player can move through the buttons without a mouse first.
  if paused:
@@ -5127,7 +5129,7 @@ func scale_hazard_cue(label: Label3D):
  # finish_run. Scale math still refreshes in every state so resizes stay
  # honest; only the word's visibility is gated on a live run. A retry
  # rebuilds hazards and re-cues them once the loop refreshes again.
- label.visible = running and not camera.is_position_behind(label.global_position) and screen_top>=banner_bottom+14.0
+ label.visible = running and not paused and not camera.is_position_behind(label.global_position) and screen_top>=banner_bottom+14.0
 
 func refresh_hazard_cues():
  for hazard in entities:

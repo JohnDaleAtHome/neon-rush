@@ -1637,10 +1637,17 @@ func request_discard(destination: String):
   return
  if destination == "restart":
   if elapsed > 0:
-   if mode == "story": record_story_attempt("discarded for restart")
+   if mode == "story": record_story_attempt(story_discard_outcome(true))
    else: record_endless_attempt(endless_discard_outcome(true))
   start_level()
  else: return_menu()
+
+# Story Starlight can end without reaching the reunion. Keep that distinct
+# from a checkpoint discard or a completed journey in the saved attempt.
+func story_discard_outcome(restarting: bool) -> String:
+ if finale and boss_hp <= 0:
+  return "Restarted during Starlight · Reunion skipped" if restarting else "Left during Starlight · Reunion skipped"
+ return "discarded for restart" if restarting else "discarded"
 
 # The Mission clear is earned before the optional Starlight round.
 func endless_discard_outcome(restarting: bool) -> String:
@@ -1653,7 +1660,7 @@ func return_menu():
  clear_encounter()
  reset_discard_prompt()
  if elapsed > 0 and not campaign_run_recorded:
-  if mode == "story": record_story_attempt("discarded")
+  if mode == "story": record_story_attempt(story_discard_outcome(false))
   else: record_endless_attempt(endless_discard_outcome(false))
  running = false
  paused = false

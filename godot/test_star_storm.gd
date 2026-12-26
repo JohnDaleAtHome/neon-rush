@@ -148,7 +148,25 @@ func run():
  # Storm completes into the reunion card.
  for t in range(400):g._process(1.0/60)
  assert(not g.finale and g.action.text=="NEW JOURNEY" and g.boss==null)
- assert(g.hearts==1)
+ assert(g.hearts==1 and g.history[0].outcome == "reunion")
+ var reunions: int = g.stats.story.reunions
+ for destination in ["menu", "restart"]:
+  open_story_fight(g)
+  assert(g.story_discard_outcome(destination == "restart") == ("discarded for restart" if destination == "restart" else "discarded"))
+  g.boss_hp = 1
+  g.boss_clock = 2.5; g._process(0.01); g.lane = g.boss_lane; g.player.position.x = g.LANES[g.lane]; g.boss.position.x = g.player.position.x
+  land_hits(g, 1)
+  assert(g.finale and g.boss_hp == 0)
+  var prior_count: int = g.history.size()
+  var kept_score := int(g.score)
+  g.toggle_pause()
+  g.request_discard(destination)
+  assert(g.history.size() == prior_count)
+  g.request_discard(destination)
+  g.load_stats()
+  var expected := "Restarted during Starlight · Reunion skipped" if destination == "restart" else "Left during Starlight · Reunion skipped"
+  assert(g.history.size() == prior_count + 1 and g.history[0].outcome == expected and g.history[0].score == kept_score)
+  assert(expected in g.stats_csv() and g.stats.story.reunions == reunions and g.pieces.size() == 5)
  g.stop_audio();g.queue_free();await process_frame
 
  # Mission variant: the same storm closes a Mission phase 2 win.

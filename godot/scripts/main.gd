@@ -2018,6 +2018,10 @@ func hurt(side := 0.0):
  if hearts <= 0:
   if mode == "story":
    var lost_sea_crossing := playable_sea_exit()
+   var near_clear := 0
+   if not unlock and level in [1, 2, 3, 4]:
+    var seconds_left := story_piece_seconds_left()
+    if seconds_left <= 5: near_clear = seconds_left
    record_story_attempt("checkpoint retry")
    unlock = false
    # W26 cycle 109: checkpoint advice named standard hazards even on the
@@ -2077,6 +2081,8 @@ func hurt(side := 0.0):
    if comet_hazard_hint:
     var comet_hazard: String = {"low": "A low block", "beam": "An arch", "tall": "A tall block"}[last_hit_kind]
     retry_cause = comet_hazard + " took your last heart.\n"
+   if near_clear > 0:
+    retry_cause += "%ds short of clearing %s.\n" % [near_clear, LEVEL_NAMES[level]]
    show_beat("The silver bell rings", retry_cause + kept + retry_separator + level_advice, "RETRY CHECKPOINT")
    sound("bell")
   # W26 cycle 108: a chase ending on three hits read as a generic journey

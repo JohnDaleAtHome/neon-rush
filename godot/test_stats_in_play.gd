@@ -387,6 +387,19 @@ func run():
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 3)
   assert("3 of 5 bridge pieces safe.\n" + ("Lightning gate: SLIDE/Down as it nears." if buttons_enabled else "Lightning gate: swipe down/↓ as it nears.") in g.message.text)
   assert("whirlpool" not in g.message.text)
+ # A near clear reports the gap without changing the saved checkpoint.
+ for remaining in [[23.26, "2s short of clearing Silver Dunes."], [24.95, "1s short of clearing Silver Dunes."], [19.5, ""]]:
+  g.level = 1
+  g.pieces = g.PIECES.slice(0, 1)
+  g.start_level()
+  g.elapsed = remaining[0]
+  g.guard = 0.0
+  g.hearts = 1
+  g.last_hit_kind = "tall"
+  g.hurt()
+  assert(("short of clearing" in g.message.text) == (remaining[1] != ""), g.message.text)
+  assert(remaining[1] == "" or remaining[1] in g.message.text, g.message.text)
+  assert("1 of 5 bridge pieces safe." in g.message.text and g.level == 1, g.message.text)
  g.options.buttons = buttons_before_branch
  for hit_case in [[0, "low", "HAY BALE"], [0, "tall", "BEE SWARM"], [1, "low", "CRATER"], [1, "tall", "SERPENT"], [1, "beam", "ARCH"], [2, "low", "ICE PATCH"], [2, "beam", "BRANCH"], [3, "low", "WHIRLPOOL"], [3, "beam", "LIGHTNING GATE"]]:
   g.level = hit_case[0]

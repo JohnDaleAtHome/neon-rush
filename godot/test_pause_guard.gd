@@ -447,7 +447,7 @@ func run():
  g.options.buttons = true
  g.stats["mission"] = {"best": 0, "distance": 300, "treats": 20, "seconds": 18, "runs": 1}
  g.toggle_pause()
- assert(g.message.text.ends_with("Phase 2 / 3: Frost Moon Crossing\nDodge until Guardian wakes: 7s\nLast heart · 1,284 pts · Elapsed 1m 07s\nArch: SLIDE or Down.\nLow block: JUMP or Space."))
+ assert(g.message.text.ends_with("Phase 2 / 3: Frost Crossing\nDodge until Guardian wakes: 7s\nLast heart · 1,284 pts · Elapsed 1m 07s\nArch: SLIDE or Down.\nLow block: JUMP or Space."))
  assert_pause_back(g)
  g._process(2)
  assert(g.mission_time == 11.0 and g.elapsed == 67.9)

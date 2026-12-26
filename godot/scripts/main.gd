@@ -1231,7 +1231,7 @@ func toggle_pause():
     var crossing_controls := pause_frost_crossing_controls()
     var crossing_left := mission_wake_seconds()
     var crossing_goal := ("Guardian wakes %ds after resume." if crossing_left <= 3 else "Dodge until Guardian wakes: %ds") % crossing_left
-    message.text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Moon Crossing\n%s\n%s · %s · Elapsed %s\n%s" % [crossing_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), crossing_controls]
+    message.text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Crossing\n%s\n%s · %s · Elapsed %s\n%s" % [crossing_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), crossing_controls]
     message.text += pause_best_lead()
    elif mission_phase == 2:
     message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()

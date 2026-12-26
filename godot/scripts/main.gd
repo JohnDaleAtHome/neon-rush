@@ -5406,7 +5406,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
     if beat_title == "DAILY REPLAY ENDED" and remaining > 0 and remaining <= 25:
      result_note += "\n%dm short of finish · Same route today" % remaining
     elif can_extend_streak:
-     result_note += "\nSame route · Clear today to keep your streak."
+     # C2088: the keep line said "your streak" without the number the card had
+     # just named a day of, so the length of the streak stayed invisible.
+     result_note += "\nSame route · Keep your %d-day streak." % int(stats.get("daily_streak", 0))
     else:
      result_note += "\nSame route until local midnight."
   if not current_route:

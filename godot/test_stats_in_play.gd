@@ -511,7 +511,7 @@ func run():
  g.hurt()
  assert("18m short of streak day 8" in g.message.text and g.action.text == "RETRY DAILY")
  # C2075: a streak still alive from yesterday now says today's clear keeps it.
- assert("Same route · Clear today to keep your streak." in g.message.text)
+ assert("Same route · Keep your 7-day streak." in g.message.text)
  assert(not "Same route until local midnight." in g.message.text)
  assert(g.stats.daily_streak == 7 and g.stats.daily_last_date == g.date_days_ago(1))
  g.start_level()

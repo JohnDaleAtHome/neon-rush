@@ -443,7 +443,7 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.stats.daily_last_date == last and g.stats.daily_streak == 7)
-  assert(("Clear today to keep your streak" in g.message.text) == (scenario[0] == 1 and scenario[1]), g.message.text)
+  assert(("Keep your 7-day streak" in g.message.text) == (scenario[0] == 1 and scenario[1]), g.message.text)
   if not scenario[1]: assert("Next run uses today's new route." in g.message.text, g.message.text)
   elif scenario[0] == 2: assert("short of streak day 1" in g.message.text, g.message.text)
  # C2076: the Daily finish line is a mint tape on the track, and the gold tape

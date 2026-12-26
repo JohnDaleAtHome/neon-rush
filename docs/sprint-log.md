@@ -10770,3 +10770,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2069-ring-charge-clock.gd` observes a real Palace charge 0.33s into the unchanged 1.2s telegraph. Inspected 390x844 before/after captures (`docs/sprint-shots/c2069-ring-charge-*.png`): the added `0.9s` fits on the same line with reduced motion, and the grounded instruction is unchanged. Tests cover progression, pause, launch and Mission.
 - Targeted 4/4. Full native regression 113/113 on exact code commit 46395274 (`/tmp/logs-sw77`), recorded before push. No deployment or release.
 - Commit: 46395274.
+
+## C2070 - distinguish same-day attempts by time in run history (Dec 26, SGT)
+- The full run history shows the saved local time next to `today` or `yesterday`. Two attempts with identical metrics can now be told apart at a glance. Date-only, older, malformed and zone-marked timestamps keep the previous day label; no clock setting, export contents or sorting changed.
+- Inspected 390x844 before/after captures (`docs/sprint-shots/c2070-history-clock-*.png`) from `docs/sprint-probes/c2070-history-local-clock.gd`. The two identical Classic rows change from `today` and `today` to `today · 09:20` and `today · 08:57`. Both times fit on the existing lines. Regression also checks midnight, date-only and UTC/offset imports.
+- Targeted 4/4 before the import guard, then full native regression 113/113 on exact code commit 0847bf51 (`/tmp/logs-sw78`), recorded before push. No deployment or release.
+- Commit: 0847bf51.

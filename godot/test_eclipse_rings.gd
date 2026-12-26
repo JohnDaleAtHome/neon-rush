@@ -31,7 +31,8 @@ func run():
  assert(g.message.text.ends_with("Ring charging (all lanes).\nStay grounded, then swipe up/Space."))
  g.toggle_pause()
  g.options.buttons=true;g.update_hud()
- assert(g.status_label.text=="ECLIPSE RING CHARGING")
+ var first_charge: String = g.status_label.text
+ assert(first_charge.begins_with("ECLIPSE RING CHARGING · 1."), first_charge)
  # The charging silhouette stands at the spawn point, dim and off the entity list.
  assert(g.ring_ghost!=null and is_instance_valid(g.ring_ghost))
  assert(g.ring_ghost.has_node("GhostBar") and g.ring_ghost.has_node("GhostTorus"))
@@ -48,6 +49,7 @@ func run():
  assert(g.eclipse_ring_event=="telegraph" and g.ring_ghost!=null)
  var ghost_e2=g.ring_ghost.get_node("GhostTorus").material_override.emission_energy_multiplier
  assert(ghost_e2>ghost_e1)
+ assert(g.status_label.text.begins_with("ECLIPSE RING CHARGING · 0.") and g.status_label.text != first_charge, g.status_label.text)
  # Pause freezes the telegraph.
  var age=g.eclipse_rings.telegraph_age
  g.toggle_pause()
@@ -60,6 +62,7 @@ func run():
  assert(g.eclipse_ring_event=="incoming")
  assert(g.ring_ghost==null)
  assert(g.message.text=="ECLIPSE RING - ALL LANES")
+ assert(not "RING CHARGING" in g.status_label.text, g.status_label.text)
  var ring_buttons: bool = g.options.buttons
  g.options.buttons = true
  g.update_hud()
@@ -198,7 +201,7 @@ func run():
   g.toggle_pause()
   g.hearts = original_hearts
  g.options.buttons=false;g.update_hud()
- assert(g.status_label.text=="ECLIPSE RING CHARGING")
+ assert(g.status_label.text.begins_with("ECLIPSE RING CHARGING · "), g.status_label.text)
  # A ring that takes the last heart gets its own actionable Mission retry tip.
  g.hearts=1;g.shield=false;g.guard=0.0
  var saw_mission_launch := false

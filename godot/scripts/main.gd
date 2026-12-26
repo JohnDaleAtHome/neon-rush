@@ -4192,8 +4192,6 @@ func update_eclipse_rings(dt:float):
   ring_ghost=eclipse_ring_visual.build_ghost()
   ring_ghost.position=Vector3(0,0.4,-18)
   add_child(ring_ghost)
-  guardian_feedback="ECLIPSE RING CHARGING"
-  guardian_feedback_time=1.2
   sound("ring_telegraph")
  if event.event=="launch":
   eclipse_ring_event="incoming"
@@ -4752,6 +4750,9 @@ func update_hud():
  # but not how far back the Shadow now sits.
  if pickup_feedback == "BREATHING ROOM": pickup_status = "TREAT REPELLED SHADOW · %.1fm" % display_shadow_gap()
  status_label.text = guardian_feedback if guardian_feedback_time > 0 and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) else pickup_status if pickup_feedback_time > 0 else ("SHIELD + " + magnet_status) if shield and magnet_time > 0 else ("SHIELD + " + chain_status) if shield and chain > 0 else "SHIELD READY · BLOCKS 1 HIT" if shield else magnet_status if magnet_time > 0 else chain_status if chain > 0 else story_line if (mode == "story" and running and story_line_time > 0) else ""
+ if running and not paused and eclipse_ring_event == "telegraph" and guardian_combat() and not finale:
+  var tenths := maxi(1, ceili(10.0 * (eclipse_rings.TELEGRAPH_SECONDS - eclipse_rings.telegraph_age)))
+  status_label.text = "ECLIPSE RING CHARGING · %.1fs" % (tenths / 10.0)
  # Keep the playable crossing's live safety feedback, but retire its old chapter milestone.
  if running and unlock and mode == "story":
   if not playable_sea_exit() or status_label.text == "HALFWAY TO THE TIDE PEARL":

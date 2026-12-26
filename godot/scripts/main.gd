@@ -1150,6 +1150,27 @@ func pause_story_piece_goal() -> String:
   if level == 4: return "%ds to offer a mochi" % remaining
  return "%ds to %s" % [remaining, PIECES[level]]
 
+func pause_mission_summary() -> String:
+ var text: String
+ var health := "Last heart" if hearts == 1 else "Hearts %d" % hearts
+ if mission_phase == 1:
+  var crossing_controls := pause_frost_crossing_controls()
+  var crossing_left := mission_wake_seconds()
+  var crossing_goal := ("Guardian wakes %ds after resume." if crossing_left <= 3 else "Dodge until Guardian wakes: %ds") % crossing_left
+  text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Crossing\n%s\n%s · %s · Elapsed %s\n%s" % [crossing_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), crossing_controls]
+ elif mission_phase == 2:
+  text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
+ elif mission_cores >= 6:
+  text = "PAUSED - your run is frozen.\nAll six mochi found.\nFrost crossing starts on resume.\n%s · %s · Time %s" % [health, score_pts_text(), format_hud_elapsed(int(elapsed))]
+  text += "\n" + mission_frost_controls()
+ else:
+  # C1869: the HUD names the count as found / total ("Mochi 4 / 6"); the pause
+  # card named only what was left, so a paused player read a different number.
+  var mochi_goal := "Mochi 5 / 6 · last one opens Frost Crossing." if mission_cores == 5 else "Mochi %d / 6 · %d left to open the crossing." % [mission_cores, 6 - mission_cores]
+  # The gather phase spawns only low blocks; slide advice begins at Frost Crossing.
+  text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s · Time %s\n%s" % [mochi_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
+ return text + pause_best_lead()
+
 func toggle_pause():
  if not running: return
  paused = not paused
@@ -1238,27 +1259,7 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s" % score_pts_text() if level > 0 else ""]
    if level > 0: message.text += pause_best_lead()
   elif mode == "mission":
-   var health := "Last heart" if hearts == 1 else "Hearts %d" % hearts
-   if mission_phase == 1:
-    var crossing_controls := pause_frost_crossing_controls()
-    var crossing_left := mission_wake_seconds()
-    var crossing_goal := ("Guardian wakes %ds after resume." if crossing_left <= 3 else "Dodge until Guardian wakes: %ds") % crossing_left
-    message.text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Crossing\n%s\n%s · %s · Elapsed %s\n%s" % [crossing_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), crossing_controls]
-    message.text += pause_best_lead()
-   elif mission_phase == 2:
-    message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
-    message.text += pause_best_lead()
-   elif mission_cores >= 6:
-    message.text = "PAUSED - your run is frozen.\nAll six mochi found.\nFrost crossing starts on resume.\n%s · %s · Time %s" % [health, score_pts_text(), format_hud_elapsed(int(elapsed))]
-    message.text += "\n" + mission_frost_controls()
-    message.text += pause_best_lead()
-   else:
-    # C1869: the HUD names the count as found / total ("Mochi 4 / 6"); the pause
-    # card named only what was left, so a paused player read a different number.
-    var mochi_goal := "Mochi 5 / 6 · last one opens Frost Crossing." if mission_cores == 5 else "Mochi %d / 6 · %d left to open the crossing." % [mission_cores, 6 - mission_cores]
-    # The gather phase spawns only low blocks; slide advice begins at Frost Crossing.
-    message.text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s · Time %s\n%s" % [mochi_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
-    message.text += pause_best_lead()
+   message.text = pause_mission_summary()
   elif mode == "daily":
    var last_clear := str(stats.get("daily_last_date", ""))
    var retry := last_clear == daily_date()
@@ -6790,9 +6791,13 @@ func open_settings():
    options[key] = on
    save_options()
    apply_options()
-   if key == "buttons" and mode == "mission" and not running and opening_card.visible:
-    message.text = illustrated_menu_text()
-    adapt_layout()
+   if key == "buttons" and mode == "mission":
+    if running and paused and message.text.begins_with("PAUSED - your run is frozen."):
+     message.text = pause_mission_summary()
+     adapt_layout()
+    elif not running and opening_card.visible:
+     message.text = illustrated_menu_text()
+     adapt_layout()
   )
   list.add_child(button)
   if key == "buttons":

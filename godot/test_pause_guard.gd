@@ -448,6 +448,19 @@ func run():
  g.stats["mission"] = {"best": 0, "distance": 300, "treats": 20, "seconds": 18, "runs": 1}
  g.toggle_pause()
  assert(g.message.text.ends_with("Phase 2 / 3: Frost Crossing\nDodge until Guardian wakes: 7s\nLast heart · 1,284 pts · Elapsed 1m 07s\nArch: SLIDE or Down.\nLow block: JUMP or Space."))
+ g.open_settings()
+ var settings := g.popup_stack.back().get_child(0).get_child(0) as VBoxContainer
+ var movement: CheckButton
+ for child in settings.get_children():
+  if child is CheckButton and child.text == "Movement buttons": movement = child
+ assert(movement != null)
+ movement.button_pressed = false
+ assert(g.message.text.ends_with("Arch: swipe down or Down key.\nLow block: swipe up or Space."), g.message.text)
+ movement.button_pressed = true
+ assert(g.message.text.ends_with("Arch: SLIDE or Down.\nLow block: JUMP or Space."), g.message.text)
+ settings.get_child(1).pressed.emit()
+ await process_frame
+ assert(g.paused and g.mission_time == 11.0 and g.elapsed == 67.9 and g.score == 1284)
  assert_pause_back(g)
  g._process(2)
  assert(g.mission_time == 11.0 and g.elapsed == 67.9)

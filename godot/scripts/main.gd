@@ -3009,7 +3009,10 @@ func _process(dt):
    daily_note = "%s %s\nClear again tomorrow for day 2." % [day_one, route_caption]
   elif not replaying_today and streak >= 2:
    daily_note = "%d days in a row! %s" % [streak, route_caption]
-  finish_run(daily_note, daily_title, "Daily ritual cleared - a new seeded run arrives tomorrow")
+  # C2078: a same-day replay was filed in the run history as a fresh clear.
+  var history_note := "Daily ritual cleared - a new seeded run arrives tomorrow"
+  if replaying_today: history_note = "Daily replay finished - today's clear was already saved"
+  finish_run(daily_note, daily_title, history_note)
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).
   if feel_allowed(): flash_gold_beat()

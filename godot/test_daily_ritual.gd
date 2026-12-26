@@ -428,6 +428,9 @@ func run():
   assert(not g.running and g.stats.daily_streak == replay_streak and g.stats.daily_last_date == g.daily_date())
   assert("DAILY REPLAY COMPLETE" in g.message.text and "Prior route finished." in g.message.text)
   assert(not "Cleared on the prior route." in g.message.text and "Next run uses today's new route." in g.message.text)
+  # C2078: the run history files a same-day replay as a replay, not a fresh clear.
+  assert(str(g.history[0].get("outcome","")) == "Daily replay finished - today's clear was already saved", str(g.history[0].get("outcome","")))
+ assert(g.history.any(func(r): return str(r.get("outcome","")) == "Daily ritual cleared - a new seeded run arrives tomorrow"), "a real clear keeps its history line")
  for scenario in [[1, true], [2, true], [1, false]]:
   var last: String = g.date_days_ago(scenario[0])
   g.stats.daily_last_date = last

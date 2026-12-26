@@ -266,11 +266,16 @@ func run():
  assert(not g.last_open and g.boss_lane==0 and g.lane==1)
  assert(g.progress_label.text=="SHIELD CLOSED - LINE UP LEFT")
  g.toggle_pause()
- assert(g.message.text.ends_with("Shield closed: line up in the left lane"))
+ var frozen_clock: float = g.boss_clock
+ var opening_eta := ceili((g.GUARDIAN_SHIELD_OPEN_AT - frozen_clock) * 10.0) / 10.0
+ var opening_note := "Shield opens in %.1fs." % opening_eta
+ assert(g.message.text.ends_with("Shield closed: line up in the left lane\n" + opening_note))
+ g._process(0.5)
+ assert(g.boss_clock == frozen_clock and g.message.text.ends_with(opening_note))
  g.toggle_pause();g.input_action(-1);g.update_hud()
  assert(g.progress_label.text=="LINED UP · WAIT TO FIRE")
  g.toggle_pause()
- assert(g.message.text.ends_with("Shield closed: you're lined up"))
+ assert(g.message.text.ends_with("Shield closed: you're lined up\n" + opening_note))
  g.toggle_pause()
  for t in range(130):g._process(1.0/60)
  assert(g.last_open and g.lane==g.boss_lane)

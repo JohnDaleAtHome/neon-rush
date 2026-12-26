@@ -1004,6 +1004,8 @@ func pause_guardian_summary() -> String:
     shield_text = "%s: move %s.\nThen tap FIRE or press F." % [opening, ["left", "to center", "right"][boss_lane]]
  elif boss_clock > 0.0:
   shield_text = guardian_closed_pause_text()
+  var until_open := GUARDIAN_SHIELD_OPEN_AT - fmod(boss_clock, GUARDIAN_SHIELD_CYCLE)
+  shield_text += "\nShield opens in %.1fs." % (ceili(until_open * 10.0) / 10.0)
  var health := "Last heart" if hearts == 1 else "Hearts %d" % hearts
  # C1867: the fight summary named the boss, the hearts and the clock but not
  # the run's points, though the HUD beside it does (C1866 did the same for

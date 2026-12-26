@@ -105,6 +105,14 @@ func run():
  assert(g.action.text == "REPLAY DAILY")
  assert("New Daily best score!" not in g.message.text, "an ordinary replay does not announce a record")
  assert("Daily best: %s pts" % g.format_result_number(int(g.stats.daily.best)) in g.message.text, "a completed replay shows the best score to beat")
+ g.open_stats()
+ var overview := g.popup_stack.back().get_child(0).get_child(0) as VBoxContainer
+ var recent := ""
+ for row in overview.get_children():
+  if row is Label and row.text.begins_with("RECENT RUNS"): recent = row.text
+ assert(recent.count("DAILY\u00a0REPLAY  ") == 1 and recent.count("DAILY  ") == 1, recent)
+ overview.get_child(1).pressed.emit()
+ await process_frame
  var prior_best: int = g.stats["daily"]["best"]
  g.start_level()
  g.spawn_time = 999.0

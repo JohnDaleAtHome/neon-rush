@@ -8,6 +8,7 @@ var meadow_bale_material: StandardMaterial3D
 
 const LANES = [-2.2, 0.0, 2.2]
 const DAILY_GOAL = 300
+const DAILY_REPLAY_FINISH_OUTCOME = "Daily replay finished - today's clear was already saved"
 const BEST_TAPE_REVEAL_M = 90.0
 const FROST_CROSSING_SECONDS = 18.0
 # C2043: the run history keeps a fixed window; name the cap where a player sees it.
@@ -3032,7 +3033,7 @@ func _process(dt):
    daily_note = "%d days in a row! %s" % [streak, route_caption]
   # C2078: a same-day replay was filed in the run history as a fresh clear.
   var history_note := "Daily ritual cleared - a new seeded run arrives tomorrow"
-  if replaying_today: history_note = "Daily replay finished - today's clear was already saved"
+  if replaying_today: history_note = DAILY_REPLAY_FINISH_OUTCOME
   finish_run(daily_note, daily_title, history_note)
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).
@@ -7016,6 +7017,8 @@ func open_stats(focus_export: bool = false):
    var mode_tag := display_mode(str(entry.get("mode","")))
    if str(entry.get("mode","")) == "story" and entry.has("level"):
     mode_tag += " L%d" % clampi(int(entry.get("level",1)), 1, LEVEL_NAMES.size())
+   elif str(entry.get("mode", "")) == "daily" and entry.get("outcome", "") == DAILY_REPLAY_FINISH_OUTCOME:
+    mode_tag = "DAILY\u00a0REPLAY"
    # C2021: these rows printed raw numbers ("4200 pts") while every other
    # readout in the game groups thousands ("4,200 pts") - same number, two
    # spellings, in the same popup as the records block below.

@@ -538,7 +538,7 @@ func run():
   assert(g.message.text.ends_with(gold_case[3]))
   if g.mode != "chase":
    # C2031: the mode line names the endless mode's pace, like the picker.
-   assert(g.message.text.split("\n")[1] == "%s · %s" % [g.display_mode_with_pace(g.mode), "Shield ready" if g.shield else "No shield"])
+   assert(g.message.text.split("\n")[1] == "%s · %s" % [g.display_mode_with_pace(g.mode), "Shield blocks 1 hit" if g.shield else "No shield"])
    assert(g.message.text.split("\n")[3].begins_with("Time %s · " % ("1m 04s" if g.mode == "hard" else "16s")))
   g._process(2.0)
   assert(g.elapsed == elapsed_at_pause)
@@ -598,7 +598,7 @@ func run():
  g.chain = 2
  g.chain_time = 3.0
  g.toggle_pause()
- assert("Shield ready · Magnet 1.4s · Next treat +25 pts" in g.message.text)
+ assert("Shield blocks 1 hit · Magnet 1.4s · Next treat +25 pts" in g.message.text)
  assert(g.message.text.ends_with("Grab treats. Shield won't stop Shadow."))
  assert_pause_back(g)
  g.on_action()

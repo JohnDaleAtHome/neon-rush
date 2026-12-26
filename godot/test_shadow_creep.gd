@@ -80,12 +80,12 @@ func run():
  g.toggle_pause()
  g.shield=true;g.magnet_time=1.5
  g.toggle_pause()
- assert(g.message.text.ends_with("Shield ready · Magnet 1.5s\nGrab treats. Shield won't stop Shadow."))
+ assert(g.message.text.ends_with("Shield blocks 1 hit · Magnet 1.5s\nGrab treats. Shield won't stop Shadow."))
  assert("Last heart  /  Shadow 5.7m (too close!)" in g.message.text, "the last-heart warning leads the danger row even with a shield")
  g.toggle_pause();g.guard=0.0;g.hurt()
  assert(not g.shield and g.hearts==1 and is_equal_approx(g.shadow_gap,5.7))
  g.toggle_pause()
- assert(not "Shield ready" in g.message.text and "Magnet 1.5s" in g.message.text)
+ assert(not "Shield blocks 1 hit" in g.message.text and "Magnet 1.5s" in g.message.text)
  g.toggle_pause()
  g.magnet_time=0.0;g.chain=2;g.chain_time=2.25
  g.toggle_pause()

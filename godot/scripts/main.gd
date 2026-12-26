@@ -1103,7 +1103,9 @@ func display_mode_with_pace(mode_key: String) -> String:
 
 func pause_shield_status() -> String:
  # Daily and the standard endless modes end on the first unshielded collision.
- return "Shield ready" if shield else "No shield"
+ # C2085: "Shield ready" never said what a shield does, while the Daily and
+ # Mission banners say "A mint shield blocks 1 hit." Use the same words.
+ return "Shield blocks 1 hit" if shield else "No shield"
 
 func pause_magnet_status() -> String:
  return "Magnet %.1fs" % maxf(0.1, magnet_time)

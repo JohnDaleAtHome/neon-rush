@@ -909,6 +909,10 @@ func pause_shadow_text() -> String:
  # "behind" for the same readout. One word for one fact.
  return "Shadow %.1fm%s" % [display_shadow_gap(), " (too close!)" if shadow_gap < 6.0 else " back"]
 
+func shadow_warning_eta() -> String:
+ var seconds: float = (shadow_gap - 6.0) / 1.1
+ return "<0.1s" if seconds < 0.1 else "%.1fs" % seconds
+
 func pause_shadow_advice() -> String:
  # C1843: between 6m and the creep's 14m start the card showed the gap and
  # said nothing about the clock behind it - the Shadow closes 1.1m a second
@@ -917,7 +921,7 @@ func pause_shadow_advice() -> String:
  if shadow_gap >= 6.0:
   # C1853: the rate told the player how fast the gap closed but not how long
   # they had - the band starts at 6m, so the wait is (gap - 6) / 1.1 seconds.
-  return "\nTOO CLOSE in %.1fs · a treat buys 1.4m." % ((shadow_gap - 6.0) / 1.1)
+  return "\nTOO CLOSE in %s · a treat buys 1.4m." % shadow_warning_eta()
  return "\nGrab treats. Shield won't stop Shadow." if shield else "\nGrab treats to push Shadow back."
 
 func starlight_seconds_left() -> int:
@@ -4605,13 +4609,9 @@ func update_hud():
   if shadow_close:
    var needed := ceili((6.0 - shadow_gap) / 1.4)
    close_note += " %d treat%s" % [needed, "" if needed == 1 else "s"]
-  elif running and shadow_gap >= 6.11 and shadow_gap < 14.0:
-   # 6.11m is the first gap whose countdown rounds to 0.1s; closer than that
-   # the row would read "closes in 0.0s" right before the band starts.
-   # C1923: the pause card names the seconds until the gap turns dangerous
-   # (C1853); the live HUD, where the player actually is, only said "back".
-   # Same wording, so the two read as one voice.
-   close_note = " back \u00b7 closes in %.1fs" % ((shadow_gap - 6.0) / 1.1)
+  elif running and shadow_gap < 14.0:
+   # Keep the warning visible right up to the band without showing 0.0s.
+   close_note = " back · closes in %s" % shadow_warning_eta()
   hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), close_note]
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).

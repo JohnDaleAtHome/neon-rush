@@ -45,6 +45,16 @@ func run():
  # gap turns dangerous, the same number the pause card gives.
  assert(g.hud.text.ends_with("Shadow 7.5m back \u00b7 closes in 1.4s"), g.hud.text)
  assert(g.hud.text.count("Shadow") == 1, "the countdown stays on the shadow line")
+ # The last tenth still warns without rounding to zero or claiming a catch.
+ g.shadow_gap = 6.02
+ g.update_hud()
+ assert(g.hud.text.ends_with("Shadow 6.0m back · closes in <0.1s"), g.hud.text)
+ g.toggle_pause()
+ assert("TOO CLOSE in <0.1s" in g.message.text, g.message.text)
+ g.toggle_pause()
+ g._process(0.05)
+ assert(is_equal_approx(g.shadow_gap, 5.965) and "TOO CLOSE! 1 treat" in g.hud.text)
+
  # One treat out of the band counts one breathing room and names the new gap.
  g.shadow_gap = 5.0
  g._process(0.01)

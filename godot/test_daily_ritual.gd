@@ -443,5 +443,25 @@ func run():
   assert(("Clear today to keep your streak" in g.message.text) == (scenario[0] == 1 and scenario[1]), g.message.text)
   if not scenario[1]: assert("Next run uses today's new route." in g.message.text, g.message.text)
   elif scenario[0] == 2: assert("short of streak day 1" in g.message.text, g.message.text)
+ # C2076: the Daily finish line is a mint tape on the track, and the gold tape
+ # already marks the goal when the saved best distance is the goal itself.
+ g.stats.daily = {"best": 1200, "distance": 240, "treats": 6, "seconds": 30, "runs": 3}
+ g.stats.daily_last_date = g.date_days_ago(1)
+ g.stats.daily_streak = 2
+ g.start_level()
+ assert(g.goal_tape_dist == g.DAILY_GOAL and g.goal_tape == null, "the goal tape starts hidden")
+ g.spawn_time = 999.0
+ g.distance = 288.0
+ g._process(0.016)
+ assert(g.goal_tape != null and is_instance_valid(g.goal_tape), "the finish line shows on approach")
+ assert(abs(g.goal_tape.position.z + (g.DAILY_GOAL - g.distance)) < 1.0, "the finish line sits at the goal")
+ g.stats.daily["distance"] = g.DAILY_GOAL
+ g.start_level()
+ assert(g.goal_tape_dist == -1 and g.goal_tape == null, "a saved best at the goal leaves the gold tape to mark it")
+ g.mode = "normal"
+ g.stats["normal"] = {"best": 100, "distance": 100, "treats": 2, "seconds": 20, "runs": 1}
+ g.start_level()
+ assert(g.goal_tape_dist == -1 and g.goal_tape == null, "endless modes keep only the gold tape")
+ g.mode = "daily"
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

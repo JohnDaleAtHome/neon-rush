@@ -59,6 +59,10 @@ var new_best_announced = false
 # the stored best distance in endless modes; crossing it earns a celebration.
 var best_tape: Node3D = null
 var best_tape_dist = -1
+# C2076: the Daily ends at a fixed distance, so its finish line gets its own
+# mint tape instead of leaving the goal invisible on the track.
+var goal_tape: Node3D = null
+var goal_tape_dist = -1
 var shield = false
 var shield_time = 12.0
 var magnet_time = 0.0
@@ -419,6 +423,27 @@ var world_sun: DirectionalLight3D
 var visual_world_index := 0
 var visual_light_enabled := false
 var visual_world_ready := false
+
+func build_tape(accent: Color) -> Node3D:
+ # C2076: the personal-best tape (c66/c76) and the Daily goal tape are the same
+ # checkered finish line in different colors - one builder keeps them in step.
+ var tape := Node3D.new()
+ var accent_mat = material(accent)
+ accent_mat.emission_enabled = true
+ accent_mat.emission = accent
+ accent_mat.emission_energy_multiplier = 2.0
+ var dark_mat = material(Color("241c30"))
+ tape.set_meta("gold_mat", accent_mat)
+ for r in range(2):
+  for c in range(12):
+   var sq = MeshInstance3D.new()
+   var smesh = BoxMesh.new()
+   smesh.size = Vector3(0.55, 0.06, 1.5)
+   sq.mesh = smesh
+   sq.material_override = accent_mat if (r + c) % 2 == 0 else dark_mat
+   sq.position = Vector3(-3.025 + c * 0.55, 0.05, -0.75 + r * 1.5)
+   tape.add_child(sq)
+ return tape
 
 func material(color: Color, glow = false) -> StandardMaterial3D:
  var m = StandardMaterial3D.new()
@@ -1733,6 +1758,13 @@ func start_level(play_start_cue: bool = true):
  if best_tape != null and is_instance_valid(best_tape): best_tape.queue_free()
  best_tape = null
  best_tape_dist = int(stats.get(mode, {}).get("distance", 0)) if mode in ["easy", "normal", "hard", "daily"] else -1
+ if goal_tape != null and is_instance_valid(goal_tape): goal_tape.queue_free()
+ goal_tape = null
+ # C2076: Daily is won at a fixed 300m, yet the only tape on the track marked
+ # the saved best distance - a player whose best was short of the goal ran the
+ # last stretch with no finish line in sight. The gold tape already marks the
+ # goal when the best distance is the goal itself.
+ goal_tape_dist = DAILY_GOAL if mode == "daily" and best_tape_dist != DAILY_GOAL else -1
  shield = false
  shield_time = 12
  magnet_time = 0
@@ -3187,25 +3219,24 @@ func _process(dt):
    if best_tape == null:
     # W26 cycle 76: checkered finish-line tape - gold/dark squares read as a
     # finish line up close while the gold band still reads at distance.
-    best_tape = Node3D.new()
-    var gold_mat = material(Color("ffd76a"))
-    gold_mat.emission_enabled = true
-    gold_mat.emission = Color("ffd76a")
-    gold_mat.emission_energy_multiplier = 2.0
-    var dark_mat = material(Color("241c30"))
-    best_tape.set_meta("gold_mat", gold_mat)
-    for r in range(2):
-     for c in range(12):
-      var sq = MeshInstance3D.new()
-      var smesh = BoxMesh.new()
-      smesh.size = Vector3(0.55, 0.06, 1.5)
-      sq.mesh = smesh
-      sq.material_override = gold_mat if (r + c) % 2 == 0 else dark_mat
-      sq.position = Vector3(-3.025 + c * 0.55, 0.05, -0.75 + r * 1.5)
-      best_tape.add_child(sq)
+    # C2076: the checker builder is shared with the Daily goal tape.
+    best_tape = build_tape(Color("ffd76a"))
     add_child(best_tape)
    best_tape.position.z = -tape_left
    if feel_allowed(): best_tape.get_meta("gold_mat").emission_energy_multiplier = 1.2 + 0.8 * sin(elapsed * 6.0)
+ # C2076: reveal the Daily finish line the same way the gold tape reveals.
+ if goal_tape_dist > 0 and running:
+  var goal_left = goal_tape_dist - distance
+  if goal_left <= 0:
+   if goal_tape != null and is_instance_valid(goal_tape): goal_tape.queue_free()
+   goal_tape = null
+   goal_tape_dist = -1
+  elif goal_left < BEST_TAPE_REVEAL_M:
+   if goal_tape == null:
+    goal_tape = build_tape(Color("9fffc8"))
+    add_child(goal_tape)
+   goal_tape.position.z = -goal_left
+   if feel_allowed(): goal_tape.get_meta("gold_mat").emission_energy_multiplier = 1.2 + 0.8 * sin(elapsed * 6.0 + 1.6)
  player.position.x = lerpf(player.position.x, LANES[lane], minf(1, dt * 12))
  jump_buffer = maxf(0, jump_buffer - dt)
  var jump_takeoff_now: bool = height <= 0.01 and velocity > 0.0

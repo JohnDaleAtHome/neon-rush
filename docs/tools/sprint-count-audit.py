@@ -10,6 +10,8 @@ print('remote', remote, 'as of',datetime.datetime.now(z).isoformat(timespec='sec
 # total does not double-count one player-facing change across several commits.
 followup={ '2026-12-26': ['53372b81','2ad00696','16a83fa7','8fdf9de3'] }
 exclude={ '2026-12-11': ['4de1849','1a0850d'], '2026-12-12': ['7428f49','0094744','c7546d3'], '2026-12-16': ['76384b0','b9f71bf','f405378','d254636','575d10e','8b19cc1'], '2026-12-20':['88734eca'], '2026-12-21':['a7571a0b','b42a27fe'], '2026-12-25':['ab775ebe','10debf36','913e2676','79579abd'] }
+# The initial Story goal cards gave incorrect objectives before the 7c1b4615 fix.
+exclude['2026-12-26']=['185a1342','bbb474b9']
 log=run('git','show',f'{remote}:docs/sprint-log.md')
 for line in log.splitlines():
  if line.startswith('### Cycle 901 '):

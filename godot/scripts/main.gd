@@ -4682,7 +4682,7 @@ func update_hud():
    else:
     best_line = "Score record / Best %sm" % format_result_number(best_m)
   elif running and best_m > 0 and int(distance) > best_m:
-   best_line = "Distance record · Best %s" % format_result_number(best_pts) if best_pts > 0 else "Distance record"
+   best_line = "Distance record · Best %s %s" % [format_result_number(best_pts), "pt" if best_pts == 1 else "pts"] if best_pts > 0 else "Distance record"
   elif running and best_pts > 0 and mode in ["easy", "normal", "hard", "chase"]:
    var points_left: int = best_pts - int(score) + 1
    if points_left <= 25:

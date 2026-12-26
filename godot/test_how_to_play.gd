@@ -73,7 +73,7 @@ func run():
  assert("Show lane dividers in Settings" in help.SECTIONS[5][1])
  assert("Look for JUMP, SLIDE or DODGE on approaching obstacles." in help.SECTIONS[5][1])
  assert("Get another less than 4 seconds later and the streak rises (x2, x3, and so on). Each block is still worth 15 points." in help.SECTIONS[5][1])
- assert("Gold checkered tape marks your best distance in Chill, Classic, Rush and Daily. It only appears after you’ve saved a distance in that mode. It is safe to cross. Crossing it shows BEST DISTANCE! In Daily, 300m is still the clear goal." in help.SECTIONS[5][1])
+ assert("Gold checkered tape marks your best distance in Chill, Classic, Rush and Daily. It only appears after you’ve saved a distance in that mode. It is safe to cross. Crossing it shows BEST DISTANCE! In Daily, a mint checkered tape marks the 300m clear goal, and the gold tape marks your saved best when it sits short of that goal." in help.SECTIONS[5][1])
  assert("HEARTS (Story, Chase, Mission): SHIELD USED means you spent the shield, not a heart. Look for the hazard before it, like LOW BLOCK STOPPED and ARCH BLOCKED in Chase. If you lose a heart and keep running, the notice names the hazard and hearts left." in help.SECTIONS[5][1])
  assert(help.SECTIONS[5][1].split("\n")[-1] == "STAR BRIDGE (Chase and Shadow Comet): the crack warns you to get ready. With sound on, you hear it too. Stay grounded while the bridge is cracked. When it falls, tap JUMP, press Space or swipe up. The gap spans all three lanes. GAP HIT BLOCKED · SHIELD USED means you spent a shield. GAP HIT: -1 HEART means you lost a heart.")
  var mode_tips: PackedStringArray = help.SECTIONS[4][1].split("\n")

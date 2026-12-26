@@ -7310,6 +7310,14 @@ func clamp_popup_on_screen(pm: PopupMenu) -> void:
  var screen: Vector2 = get_viewport().get_visible_rect().size
  pm.position = Vector2i(pm.position.x, mini(pm.position.y, maxi(4, int(screen.y - pm.size.y - 4))))
 
+# C2087: the goal sentence for one story chapter, shared by the resume card
+# (C2084) and the reunion card so both describe a chapter the same way.
+func chapter_goal_text(chapter: int) -> String:
+ if chapter >= 5: return "Calm the Guardian to reunite the moons."
+ var chapter_seconds: int = [0, 24, 25, 26, 27, 28][chapter]
+ var piece_goal: String = {1: "lift the lantern", 2: "help the firefly", 3: "meet the turtle", 4: "offer a mochi"}[chapter]
+ return "Survive %ds, then %s." % [chapter_seconds, piece_goal]
+
 func illustrated_menu_text() -> String:
  # C2079: a finished journey fell through to the first-run card ("save your
  # first piece"), so the menu never acknowledged the reunion it had recorded.
@@ -7317,17 +7325,14 @@ func illustrated_menu_text() -> String:
   var journey_best := int(stats.get("story", {}).get("best", 0))
   var reunion := "You reunited the moons."
   if journey_best > 0: reunion = "You reunited the moons · best %s pts." % format_result_number(journey_best)
-  return "Mochi and the Moon Bridge\n\n%s\nBegin a new journey in Neon Meadow.\nFinish a level to save its piece again." % reunion
+  # C2087: the reunion card offered a new journey without saying what its first
+  # chapter asks, so a returning player began Level 1 blind.
+  return "Mochi and the Moon Bridge\n\n%s\nBegin a new journey in Neon Meadow.\nLevel 1 of %d: %s\nFinish a level to save its piece again." % [reunion, LEVEL_NAMES.size(), chapter_goal_text(1)]
  if mode == "story" and level > 0 and level < LEVEL_NAMES.size():
   # C2084: a returning player saw the checkpoint and the pieces but not what
   # the chapter asks, and the pause card's version of that goal is not visible
   # from the menu. Name the chapter goal under the saved pieces.
-  var chapter_goal := "Calm the Guardian to reunite the moons."
-  if level < 5:
-   var chapter_seconds: int = [0, 24, 25, 26, 27, 28][level]
-   var piece_goal: String = {1: "lift the lantern", 2: "help the firefly", 3: "meet the turtle", 4: "offer a mochi"}[level]
-   chapter_goal = "Survive %ds, then %s." % [chapter_seconds, piece_goal]
-  return "Mochi and the Moon Bridge\n\nResume Level %d of %d: %s.\n%d of %d bridge pieces saved.\n%s" % [level + 1, LEVEL_NAMES.size(), LEVEL_NAMES[level], pieces.size(), PIECES.size(), chapter_goal]
+  return "Mochi and the Moon Bridge\n\nResume Level %d of %d: %s.\n%d of %d bridge pieces saved.\n%s" % [level + 1, LEVEL_NAMES.size(), LEVEL_NAMES[level], pieces.size(), PIECES.size(), chapter_goal_text(level)]
  if mode == "mission":
   var obstacle_input := "Low block: JUMP. Arch: SLIDE." if options.buttons else "Low block: swipe up. Arch: swipe down."
   return "Mochi and the Moon Bridge\n\nGather 6 mochi to open Frost Crossing.\n%s\nSurvive %ds to face the Guardian." % [obstacle_input, int(FROST_CROSSING_SECONDS)]

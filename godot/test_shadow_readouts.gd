@@ -43,17 +43,30 @@ func run():
  g.update_hud()
  # C1923: inside the 6-14m band the live HUD also names the seconds until the
  # gap turns dangerous, the same number the pause card gives.
- assert(g.hud.text.ends_with("Shadow 7.5m back \u00b7 closes in 1.4s"), g.hud.text)
+ assert(g.hud.text.ends_with("Shadow 7.5m · closes in 1.4s"), g.hud.text)
  assert(g.hud.text.count("Shadow") == 1, "the countdown stays on the shadow line")
  # The last tenth still warns without rounding to zero or claiming a catch.
  g.shadow_gap = 6.02
  g.update_hud()
- assert(g.hud.text.ends_with("Shadow 6.0m back · closes in <0.1s"), g.hud.text)
+ assert(g.hud.text.ends_with("Shadow 6.0m · closes in <0.1s"), g.hud.text)
  g.toggle_pause()
  assert("TOO CLOSE in <0.1s" in g.message.text, g.message.text)
  g.toggle_pause()
  g._process(0.05)
  assert(is_equal_approx(g.shadow_gap, 5.965) and "TOO CLOSE! 1 treat" in g.hud.text)
+ # C2192: every state of the shadow row clears the pause button's column, so
+ # the treat count that clears the band is never hidden behind it.
+ var shadow_font: Font = g.hud.get_theme_default_font()
+ var shadow_size: int = g.hud.get_theme_font_size("font_size")
+ var shadow_limit: float = g.pause_button.position.x - 12.0 - g.hud.position.x
+ for gap in [20.0, 13.9, 12.4, 9.0, 6.02, 5.99, 4.2, 2.6]:
+  g.shadow_gap = gap
+  g.update_hud()
+  var shadow_rows: PackedStringArray = g.hud.text.split("\n")
+  var shadow_row: String = str(shadow_rows[shadow_rows.size() - 1])
+  var row_width: float = shadow_font.get_string_size(shadow_row, HORIZONTAL_ALIGNMENT_LEFT, -1, shadow_size).x
+  assert(row_width <= shadow_limit, "shadow row %s is %.1f wide, over the %.1f it may use" % [shadow_row, row_width, shadow_limit])
+ g.shadow_gap = 2.6
 
  # One treat out of the band counts one breathing room and names the new gap.
  g.shadow_gap = 5.0
@@ -88,7 +101,8 @@ func run():
   g._process(0.01)
   var unrounded: float = g.closest_shadow_gap
   assert(g.running and is_equal_approx(unrounded, float(example[0]) - 0.011))
-  assert(("Shadow " + example[1]) in g.hud.text)
+  # C2192: inside the band the cue leads, so the gap trails the treat count.
+  assert(example[1] in g.hud.text)
   for i in range(3): treat(g)
   assert(g.shadow_reliefs == 1)
   g.toggle_pause()

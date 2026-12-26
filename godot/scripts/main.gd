@@ -4717,14 +4717,19 @@ func update_hud():
   var shadow_close: bool = shadow_gap < 6.0 and running
   # C1826: inside the band, name the treats that clear it - the live HUD is
   # where the player is, and pausing to read the card costs time.
-  var close_note := " - TOO CLOSE!" if shadow_close else " back"
+  # C2192: the old single row grew to 289px at 390 wide and ran 31px past the
+  # pause button's left edge, so the treat count that clears the band sat under
+  # the button at the moment it mattered. Lead with the cue and trail the gap:
+  # "TOO CLOSE! 1 treat · 5.9m" is 219px. The countdown row drops only the
+  # " back" ("Shadow 12.4m · closes in 5.8s", 240px). The far row is unchanged.
   if shadow_close:
    var needed := ceili((6.0 - shadow_gap) / 1.4)
-   close_note += " %d treat%s" % [needed, "" if needed == 1 else "s"]
+   hud.text += "\nTOO CLOSE! %d treat%s · %.1fm" % [needed, "" if needed == 1 else "s", display_shadow_gap()]
   elif running and shadow_gap < 14.0:
    # Keep the warning visible right up to the band without showing 0.0s.
-   close_note = " back · closes in %s" % shadow_warning_eta()
-  hud.text += "\nShadow %.1fm%s" % [display_shadow_gap(), close_note]
+   hud.text += "\nShadow %.1fm · closes in %s" % [display_shadow_gap(), shadow_warning_eta()]
+  else:
+   hud.text += "\nShadow %.1fm back" % display_shadow_gap()
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).
  # W26 cycle 186: the fight is won once the finale starts - stop printing

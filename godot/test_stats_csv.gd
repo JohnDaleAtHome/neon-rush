@@ -25,7 +25,8 @@ func run():
    row = child
  assert(row != null and row.get_child(1).text == "EXPORT CSV")
  var export_note: Label = row.get_parent().get_child(row.get_index() - 1)
- assert(export_note.text.contains("last 20 recorded attempts") and export_note.text.contains("same recent attempts"))
+ assert(export_note.text.contains("No attempts yet") and export_note.text.contains("Column headers only"))
+ assert(export_note.text.contains("Neither restores your Story save or settings."))
  for size in [Vector2i(320,568), Vector2i(844,390)]:
   root.size = size
   await process_frame
@@ -79,5 +80,22 @@ func run():
  assert(int(exported_json.history.front().score) == 23 and int(exported_json.history.back().score) == 4)
  assert(not exported_json.has("journey") and not exported_json.has("options"))
  assert(status.text == "Saved neon-rush-stats.json in the game data folder.\n20 recorded attempts included." and status.get_theme_color("font_color") == NeonHudTheme.TEXT_MAIN)
+ g.open_stats()
+ await process_frame
+ assert("your latest 20 recorded attempts" in preview_text(g))
+ g.history = [original[0]]
+ g.open_stats()
+ await process_frame
+ assert("1 recorded attempt." in preview_text(g))
+ g.history = original
+ g.open_stats()
+ await process_frame
+ assert("2 recorded attempts." in preview_text(g))
  print("PASS CSV story level/outcome, additive columns, numeric/empty cells, comma/quote/newline escaping and no mutation")
  quit()
+
+func preview_text(g) -> String:
+ var list = g.popup_stack.back().get_child(0).get_child(0)
+ for child in list.get_children():
+  if child is Label and child.text.begins_with("JSON:"): return child.text
+ return ""

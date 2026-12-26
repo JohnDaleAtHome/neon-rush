@@ -6951,7 +6951,15 @@ func open_stats():
  records.add_theme_font_size_override("font_size",15)
  list.add_child(records)
  var export_note = Label.new()
- export_note.text = "JSON: Records, totals and your last 20 recorded attempts.\nCSV: The same recent attempts for a spreadsheet.\nNeither restores your Story save or settings."
+ var export_count := history.size()
+ if export_count == 0:
+  export_note.text = "JSON: Records and totals. No attempts yet.\nCSV: Column headers only."
+ elif export_count == 1:
+  export_note.text = "JSON: Records, totals and 1 recorded attempt.\nCSV: The same attempt for a spreadsheet."
+ else:
+  var recent_attempts := "your latest %d" % export_count if export_count >= HISTORY_LIMIT else str(export_count)
+  export_note.text = "JSON: Records, totals and %s recorded attempts.\nCSV: The same attempts for a spreadsheet." % recent_attempts
+ export_note.text += "\nNeither restores your Story save or settings."
  export_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(export_note)
  var exports = HBoxContainer.new()

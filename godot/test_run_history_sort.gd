@@ -48,6 +48,20 @@ func run():
  assert("2,000 pts / 219m / 12 treats / 1m 10s \u00b7 BEST \u00b7 LONGEST \u00b7 MOST\u00a0TREATS" in history_label.text, history_label.text)
  assert("1,000 pts / 200m / 12 treats / 1m 10s \u00b7 MOST\u00a0TREATS" in history_label.text, history_label.text)
  assert(history_label.text.count("MOST\u00a0TREATS") == 2 and g.history == unsorted)
+ assert(not "LONGEST\u00a0TIME" in history_label.text)
+ order.select(4)
+ order.item_selected.emit(4)
+ assert(not "LONGEST\u00a0TIME" in history_label.text, "No saved time record cannot be inferred from this list")
+ g.history[19].seconds = 101
+ g.history[3].seconds = 101
+ g.stats.normal.seconds = 101
+ var time_sorted_snapshot = g.history.duplicate(true)
+ order.item_selected.emit(4)
+ assert(rows_are_ordered(history_label.text, [3,19,0,1,2], g))
+ assert(history_label.text.count("LONGEST\u00a0TIME") == 2 and g.history == time_sorted_snapshot)
+ order.select(0)
+ order.item_selected.emit(0)
+ assert(not "LONGEST\u00a0TIME" in history_label.text)
  g.queue_free()
  await process_frame
  print("PASS sorted run history puts the newest of tied runs first and leaves saved order unchanged")

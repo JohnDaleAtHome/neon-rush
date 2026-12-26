@@ -947,7 +947,8 @@ func live_starlight_cue() -> String:
  return "%d %s CAUGHT · +%s PTS" % [finale_stars, "STAR" if finale_stars == 1 else "STARS", format_result_number(starlight_points())]
 
 func guardian_closed_pause_text() -> String:
- if lane == boss_lane: return "Shield closed: you're lined up"
+ if lane == boss_lane:
+  return "Shield closed: you're lined up" if guardian_shot_lined_up() else "Shield closed: finish lining up"
  return "Shield closed: line up in the %s lane" % ["left", "center", "right"][boss_lane]
 
 func ring_charge_time_left() -> float:
@@ -4513,7 +4514,8 @@ func guardian_lineup_fire_cue(opening: String) -> String:
 func guardian_shield_cue() -> String:
  if not last_open:
   if guardian_combat() and boss_clock > 0.0:
-   if lane == boss_lane: return "LINED UP · WAIT TO FIRE"
+   if lane == boss_lane:
+    return "LINED UP · WAIT TO FIRE" if guardian_shot_lined_up() else "SHIELD CLOSED · FINISH LINING UP"
    return "SHIELD CLOSED - LINE UP %s" % ["LEFT", "CENTER", "RIGHT"][boss_lane]
   return "SHIELD CLOSED - ALIGN AND WAIT"
  if boss_hits >= 2: return "WAIT FOR OPENING - %d HIT%s LEFT" % [boss_hp, "" if boss_hp == 1 else "S"]

@@ -9,7 +9,12 @@ func run():
  assert(g.guardian_shield_cue()=="SHIELD CLOSED - LINE UP LEFT", "the quiet Story cue names the Guardian lane")
  var original_lane: int = g.lane
  g.lane=g.boss_lane
+ var original_x: float = g.player.position.x
+ g.player.position.x = g.boss.position.x + 1.4
+ assert(g.guardian_shield_cue()=="SHIELD CLOSED · FINISH LINING UP", "selecting the lane does not align an off-center runner")
+ g.player.position.x = g.boss.position.x
  assert(g.guardian_shield_cue()=="LINED UP · WAIT TO FIRE", "the quiet Story cue confirms alignment")
+ g.player.position.x = original_x
  g.lane=original_lane
  g.options.buttons=false;g.update_hud()
  assert(g.progress_label.text=="SHIELD CLOSED · SWIPE UP/SPACE NEAR BOLT")
@@ -34,8 +39,12 @@ func run():
  g.toggle_pause()
  assert(g.message.text.ends_with("Bolt in center: stay clear\nShield closed: line up after the bolt"), "do not lead the player through a center bolt")
  g.toggle_pause()
- g.lane=g.boss_lane;g.update_hud()
- assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="LINED UP · WAIT TO FIRE")
+ g.lane=g.boss_lane
+ original_x = g.player.position.x
+ g.player.position.x = g.boss.position.x - 1.4
+ g.update_hud()
+ assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD CLOSED · FINISH LINING UP")
+ g.player.position.x = original_x
  g.lane=1;g.update_hud();assert(g.message.text=="BOLT IN CENTER - LEFT/RIGHT OR JUMP")
  assert(g.progress_label.text=="SHIELD CLOSED · JUMP/SPACE NEAR BOLT")
  var release_at_pause: float = g.boss_clock
@@ -142,9 +151,12 @@ func run():
   assert(g.message.text.ends_with("Bolt in %s: stay clear\nShield closed: line up in the %s lane" % [bolt_name, safe_name]))
   g.toggle_pause()
   g.lane=g.boss_lane
+  original_x = g.player.position.x
+  g.player.position.x = g.boss.position.x
   g.toggle_pause()
   assert(g.message.text.ends_with("Bolt in %s: stay clear\nShield closed: you're lined up" % bolt_name))
   g.toggle_pause()
+  g.player.position.x = original_x
   g.lane=edge;g.update_hud()
   assert(g.message.text==("BOLT IN LEFT - RIGHT OR JUMP" if edge==0 else "BOLT IN RIGHT - LEFT OR JUMP"))
   assert(g.progress_label.text=="SHIELD CLOSED · JUMP/SPACE NEAR BOLT")
@@ -273,11 +285,16 @@ func run():
  g._process(0.5)
  assert(g.boss_clock == frozen_clock and g.message.text.ends_with(opening_note))
  g.toggle_pause();g.input_action(-1);g.update_hud()
- assert(g.progress_label.text=="LINED UP · WAIT TO FIRE")
+ assert(g.progress_label.text=="SHIELD CLOSED · FINISH LINING UP" and not g.guardian_shot_lined_up())
  g.toggle_pause()
- assert(g.message.text.ends_with("Shield closed: you're lined up\n" + opening_note))
+ assert(g.message.text.ends_with("Shield closed: finish lining up\n" + opening_note))
  g.toggle_pause()
- for t in range(130):g._process(1.0/60)
+ for t in range(20): g._process(1.0/60)
+ assert(not g.last_open and g.guardian_shot_lined_up() and g.progress_label.text=="LINED UP · WAIT TO FIRE")
+ g.toggle_pause()
+ assert("Shield closed: you're lined up" in g.message.text)
+ g.toggle_pause()
+ for t in range(110):g._process(1.0/60)
  assert(g.last_open and g.lane==g.boss_lane)
  assert(g.progress_label.text=="SHIELD OPEN · FIRE NOW (F)")
  assert(g.fire_button.modulate.r < g.fire_button.modulate.g, "lined-up FIRE has a mint cue")

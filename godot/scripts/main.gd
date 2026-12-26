@@ -7345,6 +7345,8 @@ func open_stats(focus_export: bool = false):
  list.add_child(history_heading)
  var filter = OptionButton.new()
  filter.add_item("History: all modes")
+ # An empty history gives every mode the same answer. Skip the no-op picker.
+ filter.visible = not history.is_empty()
  var history_counts := {}
  for row in history:
   var key := str(row.get("mode", ""))

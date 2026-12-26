@@ -20,7 +20,7 @@ func run():
  var order := selectors[1] as OptionButton
  var clear := list.get_children().filter(func(child): return child is Button and child.text == "SHOW RUNS FROM ALL MODES")[0] as Button
  var summary := list.get_child(clear.get_index() - 1) as Label
- assert(not clear.visible and order.visible)
+ assert(filter.visible and not clear.visible and order.visible)
  order.select(1)
  order.item_selected.emit(1)
  order.grab_focus()
@@ -63,8 +63,10 @@ func run():
  list = g.popup_stack.back().get_child(0).get_child(0) as VBoxContainer
  filter = list.get_children().filter(func(child): return child is OptionButton)[0] as OptionButton
  assert(filter.get_item_text(1) == "STORY (0)" and filter.get_item_text(3) == "CLASSIC (0)")
- filter.select(4)
- filter.item_selected.emit(4)
+ assert(not filter.visible, "no mode has attempts to filter")
+ var csv := list.find_children("*", "Button", true, false).filter(func(child): return child.text == "EXPORT CSV")[0] as Button
+ csv.grab_focus()
+ assert(csv.find_next_valid_focus() != filter, "empty mode filter stays out of keyboard navigation")
  clear = list.get_children().filter(func(child): return child is Button and child.text == "SHOW RUNS FROM ALL MODES")[0] as Button
  summary = list.get_child(clear.get_index() - 1) as Label
  assert(not clear.visible and not list.get_children().filter(func(child): return child is OptionButton)[1].visible)

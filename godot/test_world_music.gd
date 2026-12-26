@@ -23,6 +23,24 @@ func run():
   assert(g.music_player.stream.resource_path==paths[level],"level %d plays its moon loop" % level)
  g.mode="normal";g.level=0;g.start_level()
  assert(g.music_player.stream.resource_path=="res://assets/music.wav","non-story modes keep the base loop")
+ # The first mixer frame must use the selected level, not wait for a frame tick.
+ g.options.sound=true;g.options.volume="low";g.start_level()
+ assert(is_equal_approx(g.music_player.volume_db,-25.0-24.0*g.music_fade_t))
+ g.update_feel(1.0);g.toggle_pause()
+ assert(not g.music_player.playing)
+ g.toggle_pause()
+ assert(g.music_player.playing and is_equal_approx(g.music_player.volume_db,-30.76))
+ g.update_feel(0.016)
+ assert(is_equal_approx(g.music_player.volume_db,-30.376))
+ g.update_feel(1.0);g.toggle_sound()
+ assert(not g.music_player.playing)
+ g.toggle_sound()
+ assert(g.music_player.playing and is_equal_approx(g.music_player.volume_db,-30.76))
+ g.options.volume="full";g.update_feel(1.0);g.toggle_pause();g.toggle_pause()
+ assert(g.music_player.playing and is_equal_approx(g.music_player.volume_db,-21.76))
+ g.stop_audio()
+ await create_timer(0.15).timeout
  g.queue_free();await process_frame
+ await create_timer(0.15).timeout
  print("WORLD_MUSIC_TEST_PASS: 6 loops load in contract, per-level wiring, non-story fallback")
  quit()

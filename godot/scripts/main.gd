@@ -5931,7 +5931,7 @@ func toggle_sound():
 func resume_music():
  # Ease back from silence without shortening an in-progress track fade.
  music_fade_t = maxf(music_fade_t, 0.24)
- music_player.volume_db = -16.0 - 24.0 * music_fade_t
+ music_player.volume_db = -16.0 + volume_offset() - 24.0 * music_fade_t
  music_player.play(saved_music_position)
  saved_music_position = 0.0
 

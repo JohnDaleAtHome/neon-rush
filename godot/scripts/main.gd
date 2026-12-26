@@ -957,7 +957,7 @@ func pause_guardian_summary() -> String:
   if finale_stars > 0: tally += " · +%s bonus pts" % format_result_number(starlight_points())
   var seconds_left := starlight_seconds_left()
   var advice := "LEFT/RIGHT under stars. Safe to miss." if options.buttons else "Swipe/← → for bonus stars. Safe to miss."
-  var next := "Reunion begins after Starlight." if mode == "story" else "Guardian calmed. Enjoy the starlight!"
+  var next := "Reunion begins after Starlight." if mode == "story" else "Mission clear · Results after Starlight."
   # C1868: the starlight pause named the stars and the clock but not the
   # run's points, the same gap C1866 and C1867 closed on the other cards.
   return "%s\n%s · %s · %ds left\n%s" % [next, score_pts_text(), tally, seconds_left, advice]

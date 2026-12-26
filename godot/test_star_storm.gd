@@ -177,7 +177,7 @@ func run():
  assert(g.hud.text.begins_with("MISSION 3/3 · STARLIGHT\n"))
  assert("Bonus only" in g.hud.text and not "heart" in g.hud.text.to_lower())
  g.toggle_pause()
- assert("Guardian calmed. Enjoy the starlight!" in g.message.text and "0 stars caught" in g.message.text)
+ assert("Mission clear · Results after Starlight." in g.message.text and "0 stars caught" in g.message.text)
  assert(g.message.text.ends_with("Swipe/← → for bonus stars. Safe to miss."))
  g.toggle_pause()
  var live_countdown := {}

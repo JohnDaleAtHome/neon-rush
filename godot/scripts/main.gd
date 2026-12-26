@@ -7114,7 +7114,7 @@ func open_stats():
    if mode_most_treats > 0 and int(r.treats) == mode_most_treats: record_tag += " \u00b7 MOST\u00a0TREATS"
    var duration_text := format_hud_elapsed(int(r.seconds))
    if int(r.seconds) >= 3600: duration_text = duration_text.replace(" ", "\u00a0")
-   history_label.text += "%s %s pts / %sm / %s treats / %s%s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),duration_text,record_tag,details,friendly_run_date(str(r.get("completed_at","")))]
+   history_label.text += "%s %s pts / %sm / %s treats / %s%s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),duration_text,record_tag,details,history_run_stamp(str(r.get("completed_at","")))]
   clear_filter.visible = rows.is_empty() and filter.selected > 0 and not history.is_empty()
   if rows.is_empty():
    if clear_filter.visible:
@@ -7185,6 +7185,19 @@ func friendly_run_date(ts: String) -> String:
  if days == 1: return "yesterday"
  if days < 7: return "%d days ago" % days
  return date_part
+
+func history_run_stamp(ts: String) -> String:
+ var day := friendly_run_date(ts)
+ var saved := ts.strip_edges()
+ # Local attempts use the 19-character, zone-free engine timestamp. Some
+ # imported attempts use UTC or offsets, so do not show those as local times.
+ if day not in ["today", "yesterday"] or saved.length() != 19 or saved[10] != "T" or saved[16] != ":": return day
+ var clock := saved.substr(11, 5)
+ if clock[2] != ":" or not clock.left(2).is_valid_int() or not clock.right(2).is_valid_int(): return day
+ var hour := int(clock.left(2))
+ var minute := int(clock.right(2))
+ if hour < 0 or hour >= 24 or minute < 0 or minute >= 60: return day
+ return "%s · %02d:%02d" % [day, hour, minute]
 
 func shown_average(rows: Array) -> String:
  if rows.is_empty(): return ""

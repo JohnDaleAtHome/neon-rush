@@ -6657,7 +6657,9 @@ func open_settings():
  var settings_scroll := list.get_parent() as ScrollContainer
  settings_scroll.get_parent().set_meta("controller_page_picker", settings_jump)
  settings_scroll.get_parent().set_meta("controller_visible_page_focus", true)
+ settings_scroll.get_parent().set_meta("keyboard_visible_page_focus", true)
  settings_scroll.get_parent().set_meta("controller_menu_back", true)
+ enable_popup_reading_focus(settings_scroll)
  settings_jump.item_selected.connect(func(index: int):
   if index <= 0 or index > settings_headings.size(): return
   var heading := settings_headings[index - 1]

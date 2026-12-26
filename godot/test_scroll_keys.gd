@@ -188,6 +188,22 @@ func run():
  var settings_list := settings.get_child(0) as VBoxContainer
  var settings_jump := settings_list.get_child(2) as OptionButton
  key(KEY_HOME)
+ await process_frame
+ settings_list.get_child(1).grab_focus()
+ key(KEY_PAGEDOWN)
+ await process_frame
+ var key_focus := root.gui_get_focus_owner() as BaseButton
+ assert(settings.scroll_vertical > 0 and key_focus is CheckButton)
+ assert(settings.get_global_rect().encloses(key_focus.get_global_rect()), "keyboard paging focuses a visible Settings control")
+ var prior_key_toggle := key_focus.button_pressed
+ key(KEY_ENTER)
+ assert(g.popup_stack.size() == 1 and key_focus.button_pressed != prior_key_toggle, "Enter activates the visible toggle, not hidden Back")
+ key(KEY_ENTER)
+ assert(key_focus.button_pressed == prior_key_toggle)
+ key(KEY_END)
+ await process_frame
+ assert(settings.get_global_rect().encloses(root.gui_get_focus_owner().get_global_rect()))
+ key(KEY_HOME)
  settings_jump.grab_focus()
  await process_frame
  pad_button(JOY_BUTTON_RIGHT_SHOULDER)

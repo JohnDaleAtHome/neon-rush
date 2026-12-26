@@ -4569,8 +4569,8 @@ func update_hud():
  if fire_button != null and is_instance_valid(fire_button):
   var fire_fight = (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)
   if fire_fight and running and not paused:
-   if last_open and boss_hits < 2 and (lane != boss_lane or (mode == "story" and approaching_guardian_bolt_lane() == lane)):
-    # Keep FIRE available, but reserve mint for players lined up in a clear lane.
+   if last_open and boss_hits < 2 and (eclipse_ring_event == "incoming" or lane != boss_lane or (mode == "story" and approaching_guardian_bolt_lane() == lane)):
+    # Keep FIRE available, but do not give an urgent fire cue over the all-lane jump.
     fire_button.modulate = Color.WHITE
    elif last_open and boss_hits < 2:
     var fire_glow = 0.5 + 0.5 * sin(elapsed * 10.0) if feel_allowed() else 0.65

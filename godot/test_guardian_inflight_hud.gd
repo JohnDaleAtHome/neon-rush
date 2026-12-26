@@ -191,6 +191,13 @@ func run():
  g.toggle_pause();g.update_hud()
  assert(g.progress_label.text=="SHIELD OPEN · FIRE NOW (F)")
  assert(g.fire_button.modulate.r < 1.0, "lined-up Story FIRE has the mint cue")
+ g.eclipse_ring_event = "incoming"
+ g.update_hud()
+ assert(g.progress_label.text == "JUMP/SPACE AT THE SHADOW BAR")
+ assert(g.fire_button.modulate == Color.WHITE and not g.fire_button.disabled, "the ring jump has priority without blocking FIRE")
+ g.eclipse_ring_event = "none"
+ g.update_hud()
+ assert(g.fire_button.modulate.r < 1.0 and g.progress_label.text == "SHIELD OPEN · FIRE NOW (F)", "the fire cue returns after the ring clears")
  g.boss_hp=1;g.update_hud()
  assert(g.progress_label.text=="FINAL HIT · FIRE NOW (F)")
  for goal in range(3):

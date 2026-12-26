@@ -5,6 +5,8 @@ func run():
  var help=load("res://scripts/visuals/how_to_play.gd")
  assert(help.SECTIONS.size()==9)
  assert(help.SECTIONS[-3][0] == "RECORDS & HISTORY" and "· BEST marks the run" in help.SECTIONS[-3][1] and "· LONGEST" in help.SECTIONS[-3][1])
+ assert("VIEW FULL RUN HISTORY under RECENT RUNS" in help.SECTIONS[-3][1])
+ assert("· MOST TREATS means most treats" in help.SECTIONS[-3][1] and "With Longest survival selected, · LONGEST TIME" in help.SECTIONS[-3][1])
  assert("EXPORT JSON saves records, totals and recent runs. EXPORT CSV saves only recent runs for a spreadsheet." in help.SECTIONS[-3][1])
  assert("previous run of the same mode" in help.SECTIONS[-3][1])
  assert("the pause card repeats that pace" in help.SECTIONS[4][1] and "gold runs" in help.SECTIONS[4][1])

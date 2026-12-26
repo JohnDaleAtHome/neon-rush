@@ -159,10 +159,13 @@ func run():
  assert(g.LEVEL_NAMES[2] in g.mode_select.get_item_text(0))
  g.return_menu()
  assert("Resume Level 3 of 6: Cinnamon Grove.\n2 of 5 bridge pieces saved." in g.message.text)
+ # C2084: the resume card also names what the chapter asks for.
+ assert("Survive 25s, then help the firefly." in g.message.text, g.message.text)
  g.level = 5
  g.pieces = g.PIECES.duplicate()
  g.return_menu()
  assert("Resume Level 6 of 6: Guanghan Palace.\n5 of 5 bridge pieces saved." in g.message.text)
+ assert("Calm the Guardian to reunite the moons." in g.message.text, g.message.text)
  g.level = 2
  g.pieces = g.PIECES.slice(0, 2)
  g.return_menu()

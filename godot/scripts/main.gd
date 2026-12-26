@@ -7326,9 +7326,11 @@ func open_stats(focus_export: bool = false):
  records.add_theme_font_size_override("font_size",15)
  list.add_child(records)
  var export_note = Label.new()
+ var has_record_summary := not no_totals or not record_blocks.is_empty()
  var export_count := history.size()
  if export_count == 0:
-  export_note.text = "JSON: Records and totals. No attempts yet.\nCSV: Column headers only."
+  var empty_export := "No individual runs saved." if has_record_summary else "No attempts yet."
+  export_note.text = "JSON: Records and totals. %s\nCSV: Column headers only." % empty_export
  elif export_count == 1:
   export_note.text = "JSON: Records, totals and 1 recorded attempt.\nCSV: The same attempt for a spreadsheet."
  else:
@@ -7362,7 +7364,7 @@ func open_stats(focus_export: bool = false):
     if attempt_count > 0:
      export_status.text += "\n%d recorded %s included." % [attempt_count, "attempt" if attempt_count == 1 else "attempts"]
     elif kind == "CSV":
-     export_status.text += "\nNo recorded attempts yet. The CSV has only column headers."
+     export_status.text += "\nNo individual runs saved. The CSV has only column headers." if has_record_summary else "\nNo recorded attempts yet. The CSV has only column headers."
     else:
      export_status.text += "\nNo recorded attempts included."
    reveal_export_result(scroll, exports, export_status)
@@ -7487,7 +7489,7 @@ func open_stats(focus_export: bool = false):
     else:
      history_label.text = "No saved runs for %s." % name_for_mode
    else:
-    history_label.text = "No saved runs yet."
+    history_label.text = "No individual runs saved. Check the overview for your records and totals." if has_record_summary else "No saved runs yet."
    if not retention.is_empty(): history_label.text += "\n" + retention
  clear_filter.pressed.connect(func():
   filter.select(0)

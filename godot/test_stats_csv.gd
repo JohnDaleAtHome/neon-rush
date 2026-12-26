@@ -112,6 +112,10 @@ func run():
  g.open_stats()
  await process_frame
  assert("2 recorded attempts." in preview_text(g))
+ assert(g.apply_stats_data({"records":{},"history":[],"totals":{"runs":30,"distance":5000}}))
+ g.open_stats()
+ await process_frame
+ assert("No individual runs saved." in preview_text(g) and "No attempts yet." not in preview_text(g))
  print("PASS CSV story level/outcome, additive columns, numeric/empty cells, comma/quote/newline escaping and no mutation")
  quit()
 

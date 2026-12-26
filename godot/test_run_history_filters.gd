@@ -74,7 +74,7 @@ func run():
  clear = list.get_children().filter(func(child): return child is Button and child.text == "SHOW RUNS FROM ALL MODES")[0] as Button
  summary = list.get_child(clear.get_index() - 1) as Label
  assert(not clear.visible and not list.get_children().filter(func(child): return child is OptionButton)[1].visible)
- assert("No saved runs yet." in summary.text)
+ assert(summary.text == "No individual runs saved. Check the overview for your records and totals.")
  g.queue_free()
  await process_frame
  print("PASS an empty mode filter provides a direct reset, preserves sorting and leaves history unchanged")

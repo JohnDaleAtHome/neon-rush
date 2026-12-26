@@ -10758,3 +10758,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected 390x844 captures (`docs/sprint-shots/c2067-button-position-*.png`) from `docs/sprint-probes/c2067-button-position-width.gd`. The new guidance is visible under Button position. The native test checks the text and left/right control bounds in 390x844 and 844x390 and preserves the resize and focus checks.
 - A local correction kept the resize handler scoped to the note rather than adding a viewport listener. Targeted 4/4 and full native regression 113/113 on exact final code commit c48cf3ab (`/tmp/logs-sw75`), recorded before push. No deployment or release. Count once.
 - Improvement commit: a7a13d65. Final tested code commit: c48cf3ab.
+
+## C2068 - show which motion setting is active (Dec 26, SGT)
+- The Settings motion note names the active motion level so players can see what System preference resolves to. If full motion is active but Fewer visual effects is on, the note says so. The buttons, saved preference and motion behavior are unchanged.
+- Inspected 390x844 before/after captures (`docs/sprint-shots/c2068-motion-status-*.png`) from `docs/sprint-probes/c2068-motion-status.gd`. A simulated reduced system preference now shows `Reduced motion is active.` below the same selection. Native tests check that the open note updates between full, full with fewer effects, and reduced. This is not a browser OS preference test.
+- Targeted 3/3. Full native regression 113/113 on exact code commit 60daf1bd (`/tmp/logs-sw76`), recorded before push. No deployment or release.
+- Commit: 60daf1bd.

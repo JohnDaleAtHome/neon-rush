@@ -7284,6 +7284,13 @@ func clamp_popup_on_screen(pm: PopupMenu) -> void:
  pm.position = Vector2i(pm.position.x, mini(pm.position.y, maxi(4, int(screen.y - pm.size.y - 4))))
 
 func illustrated_menu_text() -> String:
+ # C2079: a finished journey fell through to the first-run card ("save your
+ # first piece"), so the menu never acknowledged the reunion it had recorded.
+ if mode == "story" and level == 0 and int(stats.get("story", {}).get("reunions", 0)) > 0:
+  var journey_best := int(stats.get("story", {}).get("best", 0))
+  var reunion := "You reunited the moons."
+  if journey_best > 0: reunion = "You reunited the moons · best %s pts." % format_result_number(journey_best)
+  return "Mochi and the Moon Bridge\n\n%s\nBegin a new journey in Neon Meadow.\nFinish a level to save its piece again." % reunion
  if mode == "story" and level > 0 and level < LEVEL_NAMES.size():
   return "Mochi and the Moon Bridge\n\nResume Level %d of %d: %s.\n%d of %d bridge pieces saved." % [level + 1, LEVEL_NAMES.size(), LEVEL_NAMES[level], pieces.size(), PIECES.size()]
  if mode == "mission":

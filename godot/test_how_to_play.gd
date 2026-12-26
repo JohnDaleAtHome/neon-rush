@@ -33,7 +33,6 @@ func run():
  # C1923, so the reference and the HUD row say the same thing.
  assert("From 14m the HUD row also counts down, like closes in 2.7s, so you can see the band coming before it starts. At TOO CLOSE! the HUD row names the treats that clear the band instead." in help.SECTIONS[4][1])
  assert("TOO CLOSE in is the time until the warning, not the catch." in help.SECTIONS[4][1])
- assert("At 2.5m the Shadow catches you, even with hearts left." in help.SECTIONS[4][1])
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")
  assert("From Silver Dunes through Shadow Comet, survive until the timer ends. PATH TO shows your progress. SURVIVE counts down the last five seconds." in help.SECTIONS[2][1])
  assert("Gather six dew drops in the Meadow on Earth, then choose TAKE MOON DEW VIAL." in help.SECTIONS[2][1])
@@ -84,7 +83,7 @@ func run():
  assert("1 TREAT TO +25 means the next catch scores 25 bonus points but won’t refill the magnet timer." in mode_tips[1])
  assert("It shrinks 1.1m a second. Hits pull the Shadow 4.5m closer; a treat pushes it back 1.4m." in mode_tips[3])
  assert("TREAT REPELLED SHADOW · 6.4m means a treat pushed the Shadow back: the number is the new gap, clear of the TOO CLOSE! warning." in mode_tips[3])
- assert("A catch ends the run even with hearts left." in mode_tips[3])
+ assert("At 2.5m the Shadow catches you, even with hearts left." in mode_tips[3])
  assert("SHIELD (Chill, Classic, Rush): grab a mint bubble. SHIELD UP · BLOCKS 1 HIT confirms your shield is ready. SHIELD HELD · NO EXTRA CHARGE means spare bubbles don’t stack. SHIELD USED? Grab another bubble. SHIELD + MAGNET means both are active. When the magnet fades, you still have the shield." in help.SECTIONS[4][1])
  assert("SHADOW COMET: At TOO CLOSE!, grab treats to push Shadow back. The shadow creeps in 1.1m a second. Hits draw it 4.5m closer. If caught, choose RETRY CHECKPOINT to restart Shadow Comet." in help.SECTIONS[5][1])
  assert("JUMP: When a low block nears, tap JUMP, press Space, Up or W, or swipe up. Stay above it in the same lane until you see +20 JUMP CLEAR. Switching lanes avoids the block but skips the bonus. Jumping waves on the Storm Sea exit gives no jump bonus." in help.SECTIONS[5][1])

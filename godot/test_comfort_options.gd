@@ -29,6 +29,26 @@ func run():
  g.feel_bursts[0].node.queue_free()
  g.feel_bursts.clear()
 
+ # Switching either comfort control retires already-visible motion-only art.
+ g.set_process(false)
+ for opt in ["light", "motion"]:
+  g.options.light=false;g.options.motion=false
+  g.mode="normal";g.start_level()
+  g.spawn_score_pop(Vector3(0,2,0), "+50", Color.WHITE)
+  g.spawn_burst(Vector3.ZERO, Color.WHITE, 4)
+  g.spawn_whoosh(1)
+  var pop: Label3D = g.score_pops[0].node
+  var burst: Node3D = g.feel_bursts.back().node
+  assert(pop.visible and burst.visible and not g.whooshes.is_empty())
+  g.toggle_pause()
+  g.options[opt]=true;g.apply_options()
+  assert(g.score_pops.is_empty() and g.feel_bursts.is_empty() and g.whooshes.is_empty())
+  assert(not pop.visible and not burst.visible, "retire effects in the same frame")
+  g.toggle_pause();g.update_feel(0.016)
+  assert(g.score_pops.is_empty() and g.feel_bursts.is_empty())
+  g.options[opt]=false;g.apply_options()
+  assert(g.score_pops.is_empty(), "enabling motion does not revive stale pop-ups")
+
  # 2. hand option shifts the touch-control cluster
  var size = g.get_viewport().get_visible_rect().size
  g.options.hand = "center"

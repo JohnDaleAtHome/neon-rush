@@ -1729,12 +1729,7 @@ func start_level(play_start_cue: bool = true):
  progress_pulse_dew = 0
  progress_label.scale = Vector2.ONE
  progress_label.self_modulate = Color.WHITE
- for effects in [score_pops, feel_bursts, collect_sparks, whooshes]:
-  for effect in effects:
-   if is_instance_valid(effect.node):
-    effect.node.hide()
-    effect.node.queue_free()
-  effects.clear()
+ clear_transient_feel()
  if mode == "daily": rng.seed = daily_seed()
  clear_encounter()
  for item in entities: item.queue_free()
@@ -2267,6 +2262,17 @@ func clear_ambient_star():
   shoot_star.hide()
   shoot_star.queue_free()
  shoot_star = null
+
+func clear_transient_feel():
+ # These effects normally retire in update_feel, below its comfort-mode exit.
+ # Clearing them when switching modes prevents motion-only art hanging in place.
+ for effects in [score_pops, feel_bursts, dust_puffs, land_rings, apex_sparks, whooshes]:
+  for effect in effects:
+   if is_instance_valid(effect.node):
+    effect.node.hide()
+    effect.node.queue_free()
+  effects.clear()
+ clear_pickup_sparks()
 
 func clear_pickup_sparks():
  # C2015: a spark in flight is a one-shot effect for the run it was earned in.
@@ -6480,6 +6486,7 @@ func apply_options():
  if visual_world_ready and visual_light_enabled != bool(options.light):
   apply_world(visual_world_index)
  apply_system_motion()
+ if not feel_allowed(): clear_transient_feel()
  if not is_instance_valid(controls): return
  refresh_touch_controls()
  controls.offset_top = -110 if options.large else -88

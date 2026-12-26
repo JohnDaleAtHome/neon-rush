@@ -7141,18 +7141,19 @@ func open_stats(focus_export: bool = false):
    if not export_stats(kind):
     export_status.add_theme_color_override("font_color", NeonHudTheme.ACCENT)
     export_status.text = "%s export failed. No new file saved.\n" % kind + "Check free space and write access to the game data folder, then retry."
-    return
-   if OS.has_feature("web"):
-    export_status.text = "Download requested: " + filename
    else:
-    export_status.text = "Saved %s in the game data folder." % filename
-   var attempt_count := history.size()
-   if attempt_count > 0:
-    export_status.text += "\n%d recorded %s included." % [attempt_count, "attempt" if attempt_count == 1 else "attempts"]
-   elif kind == "CSV":
-    export_status.text += "\nNo recorded attempts yet. The CSV has only column headers."
-   else:
-    export_status.text += "\nNo recorded attempts included."
+    if OS.has_feature("web"):
+     export_status.text = "Download requested: " + filename
+    else:
+     export_status.text = "Saved %s in the game data folder." % filename
+    var attempt_count := history.size()
+    if attempt_count > 0:
+     export_status.text += "\n%d recorded %s included." % [attempt_count, "attempt" if attempt_count == 1 else "attempts"]
+    elif kind == "CSV":
+     export_status.text += "\nNo recorded attempts yet. The CSV has only column headers."
+    else:
+     export_status.text += "\nNo recorded attempts included."
+   reveal_export_result(scroll, exports, export_status)
   )
   exports.add_child(button)
  list.add_child(exports)
@@ -7291,6 +7292,19 @@ func open_stats(focus_export: bool = false):
   # The warning sends the player here to export, not to reread the records.
   # Follow the export control with keyboard focus; do not trigger a download.
   exports.get_child(0).grab_focus.call_deferred()
+
+func reveal_export_result(scroll: ScrollContainer, row: HBoxContainer, status: Label) -> void:
+ # The new text must wrap and the container must lay it out before measuring.
+ var focus := get_viewport().gui_get_focus_owner()
+ await get_tree().process_frame
+ if not is_instance_valid(scroll) or popup_stack.is_empty() or popup_stack.back() != scroll.get_parent(): return
+ if get_viewport().gui_get_focus_owner() != focus: return
+ var frame := scroll.get_global_rect()
+ var above := floori(row.get_global_rect().position.y - frame.position.y)
+ var below := ceili(status.get_global_rect().end.y - frame.end.y)
+ # Scroll only as far as needed, keeping both retry buttons in view.
+ if above < 0: scroll.scroll_vertical += above
+ elif below > 0: scroll.scroll_vertical += mini(above, below)
 
 # W26 cycle 121: friendly date for history rows - "today" / "yesterday" /
 # "N days ago" for the last week, the plain date beyond that, raw text when the

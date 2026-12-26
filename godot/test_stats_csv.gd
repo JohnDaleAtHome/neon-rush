@@ -80,8 +80,29 @@ func run():
  assert(int(exported_json.history.front().score) == 23 and int(exported_json.history.back().score) == 4)
  assert(not exported_json.has("journey") and not exported_json.has("options"))
  assert(status.text == "Saved neon-rush-stats.json in the game data folder.\n20 recorded attempts included." and status.get_theme_color("font_color") == NeonHudTheme.TEXT_MAIN)
- g.open_stats()
+ # A keyboard user can activate an export at the bottom of the viewport.
+ # Reveal the new result by scrolling, without moving focus from retry.
+ g.open_stats(true)
+ for i in range(4): await process_frame
+ var active_scroll := g.popup_stack.back().get_child(0) as ScrollContainer
+ var active_list := active_scroll.get_child(0) as VBoxContainer
+ var export_button := root.gui_get_focus_owner() as Button
+ assert(export_button != null and export_button.text == "EXPORT JSON")
+ var active_row := export_button.get_parent() as HBoxContainer
+ var active_status := active_list.get_child(active_row.get_index() + 1) as Label
+ active_scroll.scroll_vertical += ceili(active_row.get_global_rect().end.y - active_scroll.get_global_rect().end.y) + 6
  await process_frame
+ await process_frame
+ var initial_offset := active_scroll.scroll_vertical
+ assert(active_scroll.get_global_rect().encloses(active_row.get_global_rect()))
+ export_button.pressed.emit()
+ for i in range(4): await process_frame
+ assert(active_scroll.scroll_vertical > initial_offset and export_button.has_focus())
+ assert(active_scroll.get_global_rect().encloses(active_row.get_global_rect().merge(active_status.get_global_rect())))
+ var visible_offset := active_scroll.scroll_vertical
+ export_button.pressed.emit()
+ for i in range(4): await process_frame
+ assert(active_scroll.scroll_vertical == visible_offset, "Do not scroll again when the result is already visible")
  assert("your latest 20 recorded attempts" in preview_text(g))
  g.history = [original[0]]
  g.open_stats()

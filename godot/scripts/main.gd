@@ -7468,7 +7468,7 @@ func open_stats(focus_export: bool = false):
     if mode_time > 0 and int(r.seconds) == mode_time:
      stamp += (" \u00b7 " if not stamp.is_empty() else "") + "LONGEST\u00a0TIME"
    history_label.text += "%s %s%s\n%s%s\n\n" % [display_mode(r.mode),history_run_metrics(r, false),record_tag,details,stamp]
-  clear_filter.visible = rows.is_empty() and filter.selected > 0 and not history.is_empty()
+  clear_filter.visible = filter.selected > 0 and not history.is_empty()
   if rows.is_empty():
    if clear_filter.visible:
     var mode_key: String = mode_names[filter.selected - 1]
@@ -7482,8 +7482,10 @@ func open_stats(focus_export: bool = false):
    if not retention.is_empty(): history_label.text += "\n" + retention
  clear_filter.pressed.connect(func():
   filter.select(0)
-  filter.grab_focus()
   refresh.call()
+  filter.grab_focus()
+  # With Show all on, the reset button can be many rows below the picker.
+  scroll.ensure_control_visible.call_deferred(filter)
  )
  filter.item_selected.connect(func(_i): refresh.call())
  order.item_selected.connect(func(_i): refresh.call())

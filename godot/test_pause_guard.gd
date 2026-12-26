@@ -48,6 +48,27 @@ func run():
  assert(g.pause_button.text == "KEEP RUN")
  assert(is_equal_approx(g.pause_button.get_rect().end.x, g.get_viewport().get_visible_rect().size.x - 12.0))
  assert(g.message.text == "Exit Story Level 3 to the main menu?\nKeep Run: 25s to help the firefly.\n1,650 pts will set your first record.\nCheckpoint kept: Cinnamon Grove.\n2 of 5 bridge pieces kept.")
+ # Back disarms the confirmation and returns focus to the safe Pause action.
+ for use_pad in [false, true]:
+  var destination: String = "restart" if use_pad else "menu"
+  if g.discard_pending != destination: g.request_discard(destination)
+  var back: InputEvent
+  if use_pad:
+   back = InputEventJoypadButton.new()
+   back.button_index = JOY_BUTTON_B
+  else:
+   back = InputEventKey.new()
+   back.keycode = KEY_ESCAPE
+  back.pressed = true
+  root.push_input(back)
+  back.pressed = false
+  root.push_input(back)
+  assert(g.running and g.paused and g.elapsed == 1 and g.discard_pending == "")
+  assert(g.action.has_focus() and g.action.text == "RESUME RUN" and g.pause_button.text == "RESUME")
+  assert("25s to help the firefly" in g.message.text and "Exit" not in g.message.text)
+  assert(g.fresh_button.text == "RESTART RUN" and g.menu_button.text == "DISCARD RUN & GO TO MENU")
+  assert(not g.stats.has("story") or int(g.stats.story.best) < 1650)
+ g.request_discard("menu")
  g.pause_button.pressed.emit()
  assert(g.running and not g.paused and g.discard_pending == "" and g.elapsed == 1)
  assert(g.pause_button.text == "PAUSE" and g.pause_button.size.x == 92.0)

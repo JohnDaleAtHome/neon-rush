@@ -23,7 +23,7 @@ func run():
  assert("On a supported controller: Use the D-pad to move between menu controls and the south face button to select." in help.SECTIONS[0][1])
  assert("In this guide, in Settings and on long pause or results cards, use the left and right shoulder buttons to page up and down." in help.SECTIONS[0][1])
  assert("In this guide and in Settings, use the east face button to go back one menu." in help.SECTIONS[0][1])
- assert("Escape closes one popup at a time. With all popups closed, press P or Escape to resume." in help.SECTIONS[0][1])
+ assert("Escape closes one popup at a time. At a restart or exit prompt, Escape or the east face button goes back to Pause without resuming. On the normal Pause card, press P or Escape to resume." in help.SECTIONS[0][1])
  assert("Switching away pauses a live run. It stays paused when you return." in help.SECTIONS[0][1])
  assert("Sound on / off: press M when no popup is open, or use Sound in Settings. Low sound volume in Settings keeps music and run cues quieter without muting them." in help.SECTIONS[0][1].split("\n"))
  assert("Lane change in Settings: choose short swipe for less finger travel, or long swipe if you change lanes by accident. One long drag can move you two lanes. For one lane, lift your finger after the move." in help.SECTIONS[1][1])

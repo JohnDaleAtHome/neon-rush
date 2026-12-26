@@ -881,7 +881,7 @@ func _unhandled_key_input(event):
   get_viewport().set_input_as_handled()
   return
  if not event.is_pressed() or event.is_echo(): return
- if event.keycode == KEY_ESCAPE and cancel_story_reset():
+ if event.keycode == KEY_ESCAPE and (cancel_pause_discard() or cancel_story_reset()):
   get_viewport().set_input_as_handled()
   return
  match event.keycode:
@@ -1272,118 +1272,7 @@ func toggle_pause():
   fresh_button.text = "RESTART RUN"
   fresh_button.show()
   menu_button.show()
-  # W26 cycle 54: pause shows the run so far, not just that it is frozen.
-  # W26 cycle 111: the summary named endless pts/m/treats on every mode -
-  # story/mission/chase now name their own run state (display only).
-  # W26 cycle 116: pausing mid-guardian-fight showed dew/mochi - irrelevant
-  # during the boss; the fight's state is guardian HP and hearts.
-  if mode == "story" and unlock:
-   message.text = story_crossing_pause_summary()
-  elif mode == "story" and level == 4:
-   # C1866: Shadow Comet was the one story pause that never named the run's
-   # points, though its HUD shows them and the other story levels pause with
-   # the score on the card.
-   message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · %s · Time %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), score_pts_text(), format_hud_elapsed(int(elapsed)), pause_shadow_text(), hearts]
-   message.text += pause_closest_shadow_line()
-   # C1851: Chase names the treats that clear TOO CLOSE (c1822); Shadow Comet
-   # runs the same Shadow and the same 1.4m a treat, and never did.
-   message.text += pause_shadow_escape_line()
-   message.text += pause_shadow_advice()
-   message.text += pause_best_lead()
-  elif mode == "story" and level == 5:
-   message.text = story_guardian_pause_summary()
-  elif mode == "story":
-   var goal: String = "Launch pad: %d / 6 dew" % mini(dew, 6) if level == 0 else pause_story_piece_goal()
-   if level == 0 and dew == 4: goal = "Launch pad: 2 dew drops left"
-   elif level == 0 and dew == 5: goal = "1 dew drop left, then take the vial"
-   elif level == 0 and dew >= MEADOW_DEW_GOAL: goal = "Moon Dew Vial ready on resume"
-   message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s" % score_pts_text() if level > 0 else ""]
-   if level > 0: message.text += pause_best_lead()
-  elif mode == "mission":
-   message.text = pause_mission_summary()
-  elif mode == "daily":
-   var last_clear := str(stats.get("daily_last_date", ""))
-   var retry := last_clear == daily_date()
-   var yesterday := date_days_ago(1)
-   var streak := int(stats.get("daily_streak", 0))
-   var remaining := maxi(0, DAILY_GOAL - int(distance))
-   var current_route: bool = rng.seed == daily_seed()
-   var ritual := "Daily replay: %dm to finish" % remaining if retry else "Daily Ritual: %dm to clear" % remaining
-   if not current_route:
-    ritual = "Prior replay: %dm to finish" % remaining if retry else "Prior route: %dm to today's clear" % remaining
-   if remaining > 0 and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and current_route:
-    ritual = "%dm to streak day 1" % remaining
-   elif remaining > 0 and last_clear.is_empty() and streak == 0 and current_route:
-    ritual = "%dm to start a streak" % remaining
-   elif remaining > 0 and last_clear == yesterday and streak > 0 and current_route:
-    ritual = "%dm to streak day %s" % [remaining, format_result_number(streak + 1)]
-   var best_pts := int(stats.get("daily", {}).get("best", 0))
-   # Daily is the one mode won by distance, yet its pause card was also the
-   # only one that never named the distance run so far. Use the same
-   # pts - m - treats line as Chill, Classic, Rush and Chase.
-   var totals := "%s · Time %s" % [pause_run_totals(), format_hud_elapsed(int(elapsed))]
-   var protection := "Shield blocks 1 hit" if shield else "No shield"
-   message.text = "PAUSED - your run is frozen.\n%s · %s\n%s" % [ritual, protection, totals]
-   if magnet_time > 0.0: message.text += "\n" + pause_magnet_status()
-   elif chain > 0 and chain_time > 0.0: message.text += "\n" + pause_chain_status()
-   message.text += pause_tape_line()
-   if retry:
-    var needs_first_score: bool = best_pts <= 0 and int(score) <= 0 and current_route
-    if needs_first_score:
-     message.text += "\nClear kept · Set your first score."
-    elif streak > 1:
-     message.text += "\nToday's clear and %s-day streak are kept." % format_result_number(streak)
-    else:
-     message.text += "\nToday's clear is kept."
-   if not retry and best_pts > 0 and int(score) > best_pts:
-    var lead := int(score) - best_pts
-    message.text += "\n%s %s over Daily best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
-   elif not retry and best_pts > 0 and int(score) == best_pts:
-    message.text += "\nDaily best matched · 1 pt to beat it"
-   elif not retry and best_pts > 0 and (best_pts - int(score)) * 10 <= best_pts:
-    message.text += "\n%s pts to beat Daily best" % format_result_number(best_pts - int(score) + 1)
-   elif not retry and best_pts > 0:
-    message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
-   if retry and best_pts > 0:
-    var ahead := int(score) - best_pts
-    if ahead > 0:
-     message.text += "\n%s %s over Daily best." % [format_result_number(ahead), "pt" if ahead == 1 else "pts"]
-    elif ahead == 0:
-     message.text += "\nDaily best matched · 1 pt to beat it"
-    elif -ahead * 10 <= best_pts or (remaining > 0 and remaining <= 25 and current_route):
-     message.text += "\n%s pts to beat Daily best" % format_result_number(1 - ahead)
-    else:
-     message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
-  elif mode == "chase":
-   var danger := "Last heart  /  %s" % pause_shadow_text() if hearts == 1 else "%s  /  Hearts %d" % [pause_shadow_text(), hearts]
-   message.text = "PAUSED - your run is frozen.\n%s\n%s\nTime %s · %s" % [danger, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
-   message.text += pause_closest_shadow_line()
-   message.text += pause_shadow_escape_line()
-   if guard > 0.0:
-    # Never round this short window up; it only blocks hits, not a catch.
-    var guard_left := "%.1fs" % (floorf(guard * 10.0) / 10.0) if guard >= 0.1 else "<0.1s"
-    message.text += "\nHit protection: %s · Doesn't stop Shadow." % guard_left
-   var power_ups := PackedStringArray()
-   if shield: power_ups.append(pause_shield_status())
-   if magnet_time > 0.0: power_ups.append(pause_magnet_status())
-   elif chain > 0 and chain_time > 0.0: power_ups.append(pause_chain_status())
-   if not power_ups.is_empty(): message.text += "\n" + " · ".join(power_ups)
-   message.text += pause_active_magnet_bonus()
-   message.text += pause_shadow_advice()
-   message.text += pause_near_miss_line()
-   message.text += pause_best_streak_line()
-   message.text += pause_near_miss_total_line()
-   message.text += pause_best_lead()
-  else:
-   var power_ups := pause_shield_status()
-   if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()
-   elif chain > 0 and chain_time > 0.0: power_ups += " · " + pause_chain_status()
-   message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\nTime %s · %s" % [display_mode_with_pace(mode), power_ups, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
-   message.text += pause_active_magnet_bonus()
-   message.text += pause_near_miss_line()
-   message.text += pause_best_streak_line()
-   message.text += pause_near_miss_total_line()
-   message.text += pause_best_lead()
+  refresh_pause_summary()
  else:
   progress_label.show()
   status_label.show()
@@ -1418,10 +1307,136 @@ func toggle_pause():
   elif pause_button.is_visible_in_tree(): pause_button.grab_focus()
   live_focus_before_pause = null
 
+func refresh_pause_summary():
+ # W26 cycle 54: pause shows the run so far, not just that it is frozen.
+ # W26 cycle 111: the summary named endless pts/m/treats on every mode -
+ # story/mission/chase now name their own run state (display only).
+ # W26 cycle 116: pausing mid-guardian-fight showed dew/mochi - irrelevant
+ # during the boss; the fight's state is guardian HP and hearts.
+ if mode == "story" and unlock:
+  message.text = story_crossing_pause_summary()
+ elif mode == "story" and level == 4:
+  # C1866: Shadow Comet was the one story pause that never named the run's
+  # points, though its HUD shows them and the other story levels pause with
+  # the score on the card.
+  message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · %s · Time %s\n%s  /  Hearts %d" % [level + 1, LEVEL_NAMES[level], pause_story_piece_goal(), score_pts_text(), format_hud_elapsed(int(elapsed)), pause_shadow_text(), hearts]
+  message.text += pause_closest_shadow_line()
+  # C1851: Chase names the treats that clear TOO CLOSE (c1822); Shadow Comet
+  # runs the same Shadow and the same 1.4m a treat, and never did.
+  message.text += pause_shadow_escape_line()
+  message.text += pause_shadow_advice()
+  message.text += pause_best_lead()
+ elif mode == "story" and level == 5:
+  message.text = story_guardian_pause_summary()
+ elif mode == "story":
+  var goal: String = "Launch pad: %d / 6 dew" % mini(dew, 6) if level == 0 else pause_story_piece_goal()
+  if level == 0 and dew == 4: goal = "Launch pad: 2 dew drops left"
+  elif level == 0 and dew == 5: goal = "1 dew drop left, then take the vial"
+  elif level == 0 and dew >= MEADOW_DEW_GOAL: goal = "Moon Dew Vial ready on resume"
+  message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s" % score_pts_text() if level > 0 else ""]
+  if level > 0: message.text += pause_best_lead()
+ elif mode == "mission":
+  message.text = pause_mission_summary()
+ elif mode == "daily":
+  var last_clear := str(stats.get("daily_last_date", ""))
+  var retry := last_clear == daily_date()
+  var yesterday := date_days_ago(1)
+  var streak := int(stats.get("daily_streak", 0))
+  var remaining := maxi(0, DAILY_GOAL - int(distance))
+  var current_route: bool = rng.seed == daily_seed()
+  var ritual := "Daily replay: %dm to finish" % remaining if retry else "Daily Ritual: %dm to clear" % remaining
+  if not current_route:
+   ritual = "Prior replay: %dm to finish" % remaining if retry else "Prior route: %dm to today's clear" % remaining
+  if remaining > 0 and streak > 0 and not last_clear.is_empty() and last_clear < yesterday and current_route:
+   ritual = "%dm to streak day 1" % remaining
+  elif remaining > 0 and last_clear.is_empty() and streak == 0 and current_route:
+   ritual = "%dm to start a streak" % remaining
+  elif remaining > 0 and last_clear == yesterday and streak > 0 and current_route:
+   ritual = "%dm to streak day %s" % [remaining, format_result_number(streak + 1)]
+  var best_pts := int(stats.get("daily", {}).get("best", 0))
+  # Daily is the one mode won by distance, yet its pause card was also the
+  # only one that never named the distance run so far. Use the same
+  # pts - m - treats line as Chill, Classic, Rush and Chase.
+  var totals := "%s · Time %s" % [pause_run_totals(), format_hud_elapsed(int(elapsed))]
+  var protection := "Shield blocks 1 hit" if shield else "No shield"
+  message.text = "PAUSED - your run is frozen.\n%s · %s\n%s" % [ritual, protection, totals]
+  if magnet_time > 0.0: message.text += "\n" + pause_magnet_status()
+  elif chain > 0 and chain_time > 0.0: message.text += "\n" + pause_chain_status()
+  message.text += pause_tape_line()
+  if retry:
+   var needs_first_score: bool = best_pts <= 0 and int(score) <= 0 and current_route
+   if needs_first_score:
+    message.text += "\nClear kept · Set your first score."
+   elif streak > 1:
+    message.text += "\nToday's clear and %s-day streak are kept." % format_result_number(streak)
+   else:
+    message.text += "\nToday's clear is kept."
+  if not retry and best_pts > 0 and int(score) > best_pts:
+   var lead := int(score) - best_pts
+   message.text += "\n%s %s over Daily best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
+  elif not retry and best_pts > 0 and int(score) == best_pts:
+   message.text += "\nDaily best matched · 1 pt to beat it"
+  elif not retry and best_pts > 0 and (best_pts - int(score)) * 10 <= best_pts:
+   message.text += "\n%s pts to beat Daily best" % format_result_number(best_pts - int(score) + 1)
+  elif not retry and best_pts > 0:
+   message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
+  if retry and best_pts > 0:
+   var ahead := int(score) - best_pts
+   if ahead > 0:
+    message.text += "\n%s %s over Daily best." % [format_result_number(ahead), "pt" if ahead == 1 else "pts"]
+   elif ahead == 0:
+    message.text += "\nDaily best matched · 1 pt to beat it"
+   elif -ahead * 10 <= best_pts or (remaining > 0 and remaining <= 25 and current_route):
+    message.text += "\n%s pts to beat Daily best" % format_result_number(1 - ahead)
+   else:
+    message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
+ elif mode == "chase":
+  var danger := "Last heart  /  %s" % pause_shadow_text() if hearts == 1 else "%s  /  Hearts %d" % [pause_shadow_text(), hearts]
+  message.text = "PAUSED - your run is frozen.\n%s\n%s\nTime %s · %s" % [danger, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
+  message.text += pause_closest_shadow_line()
+  message.text += pause_shadow_escape_line()
+  if guard > 0.0:
+   # Never round this short window up; it only blocks hits, not a catch.
+   var guard_left := "%.1fs" % (floorf(guard * 10.0) / 10.0) if guard >= 0.1 else "<0.1s"
+   message.text += "\nHit protection: %s · Doesn't stop Shadow." % guard_left
+  var power_ups := PackedStringArray()
+  if shield: power_ups.append(pause_shield_status())
+  if magnet_time > 0.0: power_ups.append(pause_magnet_status())
+  elif chain > 0 and chain_time > 0.0: power_ups.append(pause_chain_status())
+  if not power_ups.is_empty(): message.text += "\n" + " · ".join(power_ups)
+  message.text += pause_active_magnet_bonus()
+  message.text += pause_shadow_advice()
+  message.text += pause_near_miss_line()
+  message.text += pause_best_streak_line()
+  message.text += pause_near_miss_total_line()
+  message.text += pause_best_lead()
+ else:
+  var power_ups := pause_shield_status()
+  if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()
+  elif chain > 0 and chain_time > 0.0: power_ups += " · " + pause_chain_status()
+  message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\nTime %s · %s" % [display_mode_with_pace(mode), power_ups, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
+  message.text += pause_active_magnet_bonus()
+  message.text += pause_near_miss_line()
+  message.text += pause_best_streak_line()
+  message.text += pause_near_miss_total_line()
+  message.text += pause_best_lead()
+
 func reset_discard_prompt():
  discard_pending = ""
  fresh_button.text = "NEW STORY JOURNEY"
  menu_button.text = "DISCARD RUN & GO TO MENU"
+
+func cancel_pause_discard() -> bool:
+ if not running or not paused or discard_pending.is_empty() or not popup_stack.is_empty(): return false
+ reset_discard_prompt()
+ action.text = "RESUME RUN"
+ pause_button.text = "RESUME"
+ fresh_button.text = "RESTART RUN"
+ refresh_pause_summary()
+ adapt_layout()
+ if summary_scrolls(): summary_page_key(KEY_HOME)
+ action.grab_focus()
+ return true
 
 func cancel_story_reset() -> bool:
  if running or not popup_stack.is_empty() or mode_select.get_popup().visible: return false
@@ -6203,7 +6218,7 @@ func _input(event):
    if event.pressed: input_action(PAD_ACTIONS[event.button_index])
    get_viewport().set_input_as_handled()
    return
- if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_B and cancel_story_reset():
+ if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_B and (cancel_pause_discard() or cancel_story_reset()):
   get_viewport().set_input_as_handled()
   return
  if event is InputEventJoypadButton and handle_card_joypad(event):

@@ -1010,7 +1010,10 @@ func pause_guardian_summary() -> String:
  return "Guardian %d / %d · %s · %s · Time\u00a0%s\n%s" % [boss_hp, guardian_max_hp(), health, score_pts_text(), fight_clock, shield_text]
 
 func live_treat_count() -> String:
- return "%s %s" % [format_result_number(collected), "treat" if collected == 1 else "treats"]
+ return treat_count_text(collected)
+
+func treat_count_text(count: int, separator := " ") -> String:
+ return "%s%s%s" % [format_result_number(count), separator, "treat" if count == 1 else "treats"]
 
 func score_pts_text() -> String:
  return "%s %s" % [format_result_number(int(score)), "pt" if int(score) == 1 else "pts"]
@@ -7226,7 +7229,7 @@ func open_stats(focus_export: bool = false):
    scope_label = "Totals tracked since %s" % since_text if since_text != "" else "Totals tracked since the game update"
   # C1936: the first line already names the scope, so the run-time line said
   # "since the game update" a second time in the same block.
-  totals_label.text = "%s\n%s\n%sm · %s\u00a0treats\nRun time: %s" % [scope_label,attempts,format_result_number(totals.distance),format_result_number(totals.treats),fmt_playtime(totals.seconds)]
+  totals_label.text = "%s\n%s\n%sm · %s\nRun time: %s" % [scope_label,attempts,format_result_number(totals.distance),treat_count_text(int(totals.treats), "\u00a0"),fmt_playtime(totals.seconds)]
  list.add_child(totals_label)
  # W26 cycle 85: recent-run history - the last 5 recorded attempts up top,
  # so the popup shows how runs are trending, not only lifetime records.
@@ -7256,7 +7259,7 @@ func open_stats(focus_export: bool = false):
    var recent_longest := int(stats.get(str(entry.get("mode","")), {}).get("distance", 0))
    var recent_tag := " \u00b7 BEST" if recent_best > 0 and int(entry.get("score",0)) == recent_best else ""
    if recent_longest > 0 and int(entry.get("distance",0)) == recent_longest: recent_tag += " \u00b7 LONGEST"
-   recent_lines.append("%s  %s pts / %sm / %s treats / %s%s%s" % [mode_tag, format_result_number(int(entry.get("score",0))), format_result_number(int(entry.get("distance",0))), format_result_number(int(entry.get("treats",0))), format_hud_elapsed(int(entry.get("seconds",0))).replace(" ", "\u00a0"), recent_tag, (" \u00b7 " + when) if when != "" else ""])
+   recent_lines.append("%s  %s%s%s" % [mode_tag, history_run_metrics(entry), recent_tag, (" \u00b7 " + when) if when != "" else ""])
   # C1932: the list quietly stopped at five runs, so a player with a long
   # history could take those five for all of it. Name the cut in the heading,
   # the way the full history popup names its own ("Showing 5 of 12").
@@ -7448,9 +7451,7 @@ func open_stats(focus_export: bool = false):
     var mode_time := int(stats.get(r.mode, {}).get("seconds", 0))
     if mode_time > 0 and int(r.seconds) == mode_time:
      stamp += (" \u00b7 " if not stamp.is_empty() else "") + "LONGEST\u00a0TIME"
-   var duration_text := format_hud_elapsed(int(r.seconds))
-   if int(r.seconds) >= 3600: duration_text = duration_text.replace(" ", "\u00a0")
-   history_label.text += "%s %s pts / %sm / %s treats / %s%s\n%s%s\n\n" % [display_mode(r.mode),format_result_number(int(r.score)),format_result_number(int(r.distance)),format_result_number(int(r.treats)),duration_text,record_tag,details,stamp]
+   history_label.text += "%s %s%s\n%s%s\n\n" % [display_mode(r.mode),history_run_metrics(r, false),record_tag,details,stamp]
   clear_filter.visible = rows.is_empty() and filter.selected > 0 and not history.is_empty()
   if rows.is_empty():
    if clear_filter.visible:
@@ -7558,6 +7559,13 @@ func history_run_stamp(ts: String) -> String:
  var minute := int(clock.right(2))
  if hour < 0 or hour >= 24 or minute < 0 or minute >= 60: return day
  return "%s · %02d:%02d" % [day, hour, minute]
+
+func history_run_metrics(row: Dictionary, keep_short_time_together := true) -> String:
+ var points := int(row.get("score", 0))
+ var seconds := int(row.get("seconds", 0))
+ var duration := format_hud_elapsed(seconds)
+ if keep_short_time_together or seconds >= 3600: duration = duration.replace(" ", "\u00a0")
+ return "%s %s / %sm / %s / %s" % [format_result_number(points), "pt" if points == 1 else "pts", format_result_number(int(row.get("distance", 0))), treat_count_text(int(row.get("treats", 0))), duration]
 
 func shown_average(rows: Array) -> String:
  # A single result already names those values in the attempt row.

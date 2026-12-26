@@ -69,11 +69,15 @@ func run():
  assert("No run totals yet. Finish a run to start tracking them." in texts)
  assert("CLASSIC\nBest score: 1,028 pts" in "\n".join(texts))
  g.popup_stack.back().free()
- g.totals = {"runs":1,"distance":24,"treats":2,"seconds":10}
+ g.totals = {"runs":1,"distance":24,"treats":1,"seconds":10}
+ g.history.assign([{"mode":"normal","score":24,"distance":24,"treats":1,"seconds":10}, {"mode":"normal","score":1,"distance":1,"treats":0,"seconds":1}])
  g.open_stats()
  texts.clear()
  collect_labels(g, texts)
- assert("1 recorded attempt\n24m · 2\u00a0treats" in "\n".join(texts))
+ var singular_rendered := "\n".join(texts)
+ assert("1 recorded attempt\n24m · 1\u00a0treat" in singular_rendered and not "1\u00a0treats" in singular_rendered)
+ assert(singular_rendered.count("24 pts / 24m / 1 treat / 10s") == 2)
+ assert(singular_rendered.count("1 pt / 1m / 0 treats / 1s") == 2)
  print("PASS independent record labels, Story level attempts, cumulative totals and no data mutation")
  quit()
 func collect_labels(node: Node, texts: Array):

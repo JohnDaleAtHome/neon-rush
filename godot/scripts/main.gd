@@ -1203,6 +1203,23 @@ func pause_mission_summary() -> String:
   text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s · Time %s\n%s" % [mochi_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
  return text + pause_best_lead()
 
+func story_crossing_pause_summary() -> String:
+ var crossing := "Bridge crossing: %ds left" % crossing_seconds_left()
+ if playable_sea_exit():
+  var safe_lane := "Center lane clear"
+  if lane == 0: safe_lane = "RIGHT/→ to center" if options.buttons else "Swipe right/→ to center"
+  elif lane == 2: safe_lane = "LEFT/← to center" if options.buttons else "Swipe left/← to center"
+  crossing = "Crossing %d%% · %s" % [mini(100, int(unlock_time / 5 * 100)), safe_lane]
+ var hearts_note := ""
+ if playable_sea_exit(): hearts_note = " · Last heart" if hearts == 1 else " · Hearts %d" % hearts
+ var paused_title := "PAUSED - Pearl saves at the exit." if playable_sea_exit() else "PAUSED - your run is frozen."
+ var text := "%s\n%s\nNext: %s%s" % [paused_title, crossing, LEVEL_NAMES[level + 1], hearts_note]
+ if playable_sea_exit(): return text + "\n" + pause_sea_exit_controls()
+ return text + "\nNo moves needed.\n%s saves on arrival." % PIECES[level]
+
+func story_guardian_pause_summary() -> String:
+ return "PAUSED - your run is frozen.\n" + pause_guardian_summary() + pause_best_lead()
+
 func toggle_pause():
  if not running: return
  paused = not paused
@@ -1260,19 +1277,7 @@ func toggle_pause():
   # W26 cycle 116: pausing mid-guardian-fight showed dew/mochi - irrelevant
   # during the boss; the fight's state is guardian HP and hearts.
   if mode == "story" and unlock:
-   var crossing := "Bridge crossing: %ds left" % crossing_seconds_left()
-   if playable_sea_exit():
-    var safe_lane := "Center lane clear"
-    if lane == 0: safe_lane = "RIGHT/→ to center" if options.buttons else "Swipe right/→ to center"
-    elif lane == 2: safe_lane = "LEFT/← to center" if options.buttons else "Swipe left/← to center"
-    crossing = "Crossing %d%% · %s" % [mini(100, int(unlock_time / 5 * 100)), safe_lane]
-   var hearts_note := ""
-   if playable_sea_exit(): hearts_note = " · Last heart" if hearts == 1 else " · Hearts %d" % hearts
-   var paused_title := "PAUSED - Pearl saves at the exit." if playable_sea_exit() else "PAUSED - your run is frozen."
-   message.text = "%s\n%s\nNext: %s%s" % [paused_title, crossing, LEVEL_NAMES[level + 1], hearts_note]
-   if playable_sea_exit():
-    message.text += "\n" + pause_sea_exit_controls()
-   else: message.text += "\nNo moves needed.\n%s saves on arrival." % PIECES[level]
+   message.text = story_crossing_pause_summary()
   elif mode == "story" and level == 4:
    # C1866: Shadow Comet was the one story pause that never named the run's
    # points, though its HUD shows them and the other story levels pause with
@@ -1285,8 +1290,7 @@ func toggle_pause():
    message.text += pause_shadow_advice()
    message.text += pause_best_lead()
   elif mode == "story" and level == 5:
-   message.text = "PAUSED - your run is frozen.\n" + pause_guardian_summary()
-   message.text += pause_best_lead()
+   message.text = story_guardian_pause_summary()
   elif mode == "story":
    var goal: String = "Launch pad: %d / 6 dew" % mini(dew, 6) if level == 0 else pause_story_piece_goal()
    if level == 0 and dew == 4: goal = "Launch pad: 2 dew drops left"
@@ -6930,11 +6934,16 @@ func open_settings():
    options[key] = on
    save_options()
    apply_options()
-   if key == "buttons" and mode == "mission":
-    if running and paused and message.text.begins_with("PAUSED - your run is frozen."):
-     message.text = pause_mission_summary()
-     adapt_layout()
-    elif not running and opening_card.visible:
+   if key == "buttons":
+    if running and paused and discard_pending.is_empty():
+     var summary := ""
+     if mode == "mission": summary = pause_mission_summary()
+     elif playable_sea_exit(): summary = story_crossing_pause_summary()
+     elif mode == "story" and level == 5: summary = story_guardian_pause_summary()
+     if not summary.is_empty():
+      message.text = summary
+      adapt_layout()
+    elif mode == "mission" and not running and opening_card.visible:
      message.text = illustrated_menu_text()
      adapt_layout()
   )

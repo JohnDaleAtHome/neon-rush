@@ -889,5 +889,40 @@ func run():
  g._process(0.08)
  g.toggle_pause()
  assert(not "Hit protection" in g.message.text)
+ # Changing the touch layout does not require resuming Story to get accurate controls.
+ g.mode = "story"
+ for chapter in [3, 5]:
+  g.level = chapter
+  g.pieces = g.PIECES.slice(0, chapter)
+  g.options.buttons = true
+  g.start_level()
+  if chapter == 3: g.begin_unlock()
+  g._process(1.0 / 60.0)
+  g.toggle_pause()
+  var original_summary: String = g.message.text
+  var original_clock: float = g.elapsed
+  g.open_settings()
+  var popup: PanelContainer = g.popup_stack.back()
+  var layout_toggle: CheckButton
+  for child in popup.get_child(0).get_child(0).get_children():
+   if child is CheckButton and child.text == "Movement buttons": layout_toggle = child
+  assert(layout_toggle != null and layout_toggle.button_pressed)
+  layout_toggle.button_pressed = false
+  assert("swipe up" in g.message.text and "swipe up" not in original_summary)
+  layout_toggle.button_pressed = true
+  assert(g.message.text == original_summary)
+  popup.queue_free()
+  await process_frame
+  assert(g.paused and g.elapsed == original_clock)
+  g.request_discard("restart")
+  var confirmation: String = g.message.text
+  g.open_settings()
+  popup = g.popup_stack.back()
+  for child in popup.get_child(0).get_child(0).get_children():
+   if child is CheckButton and child.text == "Movement buttons": layout_toggle = child
+  layout_toggle.button_pressed = false
+  assert(g.discard_pending == "restart" and g.message.text == confirmation)
+  popup.queue_free()
+  await process_frame
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

@@ -7204,11 +7204,22 @@ func settings_heading(list: VBoxContainer, text: String, headings: Array, jump: 
  return heading
 
 func mode_records_text(key: String, record: Dictionary) -> String:
- var text := "%s: No records yet" % display_mode(key)
- for metric in ["best", "distance", "treats", "seconds", "runs", "reunions", "completions", "golds"]:
-  if int(record.get(metric, 0)) > 0:
-   text = "%s\nBest score: %s pts\nLongest distance: %sm\nMost treats: %s\nLongest time: %s\nRecorded %s: %s" % [display_mode(key),format_result_number(int(record.get("best",0))),format_result_number(int(record.get("distance",0))),format_result_number(int(record.get("treats",0))),format_hud_elapsed(int(record.get("seconds",0))),"level attempts" if key == "story" else "attempts",format_result_number(int(record.get("runs",0)))]
-   break
+ var name := display_mode(key)
+ var lines := PackedStringArray([name])
+ var attempts := int(record.get("runs", 0))
+ var best := int(record.get("best", 0))
+ var longest := int(record.get("distance", 0))
+ var most_treats := int(record.get("treats", 0))
+ var longest_time := int(record.get("seconds", 0))
+ # Old saves can have a standalone score or distance record with no attempt
+ # count. Their other zeroes are defaults, not recorded measurements.
+ if attempts > 0 or best > 0: lines.append("Best score: %s pts" % format_result_number(best))
+ if attempts > 0 or longest > 0: lines.append("Longest distance: %sm" % format_result_number(longest))
+ if attempts > 0 or most_treats > 0: lines.append("Most treats: %s" % format_result_number(most_treats))
+ if attempts > 0 or longest_time > 0: lines.append("Longest time: %s" % format_hud_elapsed(longest_time))
+ if attempts > 0:
+  lines.append("Recorded %s: %s" % ["level attempts" if key == "story" else "attempts", format_result_number(attempts)])
+ var text := "\n".join(lines)
  # W26 cycle 165: the daily's last clear and streak only showed on the picker
  # and the clear beat - the stats record now names them too. Display only.
  if key == "story" and int(record.get("reunions",0)) > 0:
@@ -7219,6 +7230,7 @@ func mode_records_text(key: String, record: Dictionary) -> String:
   text += "\nGold runs: %s" % format_result_number(int(record.get("golds",0)))
  if key == "mission" and int(record.get("completions",0)) > 0:
   text += "\nMissions completed: %s" % format_result_number(int(record.get("completions",0)))
+ if text == name: text += ": No records yet"
  if key == "daily":
   var last_clear := str(stats.get("daily_last_date", ""))
   if last_clear != "":

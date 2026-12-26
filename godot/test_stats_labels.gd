@@ -21,7 +21,10 @@ func run():
  assert(g.mode_records_text("mission", {}) == "MISSION: No records yet")
  assert(g.mode_records_text("story", {"best": 0, "runs": 0}) == "STORY: No records yet")
  assert("Recorded attempts: 1" in g.mode_records_text("normal", {"runs": 1}))
- assert("Best score: 25 pts" in g.mode_records_text("normal", {"best": 25}))
+ assert(g.mode_records_text("normal", {"best": 25, "distance": 0, "treats": 0, "seconds": 0, "runs": 0}) == "CLASSIC\nBest score: 25 pts")
+ assert(g.mode_records_text("easy", {"distance": 12, "runs": 0}) == "CHILL\nLongest distance: 12m")
+ assert(g.mode_records_text("hard", {"distance": 34, "treats": 2, "seconds": 5}) == "RUSH\nLongest distance: 34m\nMost treats: 2\nLongest time: 5s")
+ assert("Most treats: 0\nLongest time: 0s\nRecorded attempts: 1" in g.mode_records_text("normal", {"runs": 1}))
  for age in [-1, 0, 1, 3]:
   g.stats["daily_last_date"] = g.date_days_ago(age)
   g.stats["daily_streak"] = 4

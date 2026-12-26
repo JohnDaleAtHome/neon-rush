@@ -501,5 +501,14 @@ func run():
  assert(not "Longest streak" in g.mode_records_text("daily", g.stats.daily))
  g.stats.daily["best_streak"] = 9
  assert("Longest streak: 9 days" in g.mode_records_text("daily", g.stats.daily))
+ g.save_stats()
+ g.stats.clear()
+ g.load_stats()
+ assert(int(g.stats.daily.get("best_streak", 0)) == 9 and int(g.stats.daily_streak) == 7)
+ assert("Longest streak: 9 days" in g.mode_records_text("daily", g.stats.daily))
+ for bad in [-1, 0, 1.5, "9", 1e9, null]:
+  var payload := {"records":{"daily": {"best_streak":bad,"best":100},"story":{"best_streak":9}},"history":[]}
+  assert(g.apply_stats_data(payload))
+  assert(not g.stats.daily.has("best_streak") and g.stats.daily.best == 100 and not g.stats.story.has("best_streak"))
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

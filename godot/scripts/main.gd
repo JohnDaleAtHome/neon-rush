@@ -5845,6 +5845,10 @@ func apply_stats_data(data: Dictionary) -> bool:
    for metric in ["best","distance","treats","seconds","runs","reunions","completions","golds"]:
     var n = v.get(metric,0)
     record[metric] = int(n) if (n is float or n is int) and n >= 0 and n < 1e12 else 0
+   if key == "daily":
+    var best_streak = v.get("best_streak")
+    if (best_streak is int or best_streak is float) and best_streak >= 1 and best_streak < 1e9 and best_streak == floor(best_streak):
+     record["best_streak"] = int(best_streak)
    stats[key] = record
  # These keys describe Daily progress across sessions, not per-mode records.
  var last_daily = records.get("daily_last_date")

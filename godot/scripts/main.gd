@@ -107,6 +107,7 @@ var touch_origin = Vector2.ZERO
 var touch_active = false
 var touch_index = -1
 var touch_moved = false
+var held_lane_sticks: Dictionary = {}
 var scenery: Node3D
 var side_planes: Array[MeshInstance3D] = []
 var env_world: WorldEnvironment
@@ -473,6 +474,7 @@ func box(size: Vector3, pos: Vector3, color: Color) -> MeshInstance3D:
  return m
 
 func _ready():
+ Input.joy_connection_changed.connect(func(device, _connected): held_lane_sticks.erase(device))
  # Godot's default focus map includes a D-pad but no confirm button here.
  # Keep the keyboard bindings and let the south button activate focused UI.
  var confirm := InputEventJoypadButton.new()
@@ -6134,7 +6136,23 @@ func focus_visible_popup_control(scroll: ScrollContainer) -> void:
  if scroll.focus_mode != Control.FOCUS_NONE:
   scroll.grab_focus()
 
+func handle_lane_stick(event: InputEventJoypadMotion) -> bool:
+ if event.axis != JOY_AXIS_LEFT_X: return false
+ var live: bool = running and not paused and popup_stack.is_empty() and (not unlock or playable_sea_exit())
+ var tilt := absf(event.axis_value)
+ # The gap between these thresholds ignores drift and jitter around a tilt.
+ # Track it in menus too so a held stick cannot move Mochi on Resume.
+ if tilt <= 0.35:
+  held_lane_sticks.erase(event.device)
+ elif tilt >= 0.60 and not held_lane_sticks.has(event.device):
+  held_lane_sticks[event.device] = true
+  if live: input_action(-1 if event.axis_value < 0 else 1)
+ return live
+
 func _input(event):
+ if event is InputEventJoypadMotion and handle_lane_stick(event):
+  get_viewport().set_input_as_handled()
+  return
  # During play, actions take priority over focus navigation on the live pad.
  # Tab and Enter can still choose and activate a button; menus keep their keys.
  if event is InputEventKey and running and not paused and popup_stack.is_empty() and (not unlock or playable_sea_exit()):

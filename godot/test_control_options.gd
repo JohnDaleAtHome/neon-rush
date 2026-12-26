@@ -14,6 +14,11 @@ func pad(button: JoyButton, pressed: bool):
  event.button_index = button
  event.pressed = pressed
  root.push_input(event)
+func stick(value: float, axis := JOY_AXIS_LEFT_X):
+ var event := InputEventJoypadMotion.new()
+ event.axis = axis
+ event.axis_value = value
+ root.push_input(event)
 func run():
  var g=load("res://scenes/main.tscn").instantiate()
  root.add_child(g)
@@ -83,6 +88,30 @@ func run():
  pad(JOY_BUTTON_START, true)
  pad(JOY_BUTTON_START, false)
  assert(not g.paused and g.distance == before_resume, "Start resumes the same run without choosing Restart")
+ stick(0.26)
+ stick(-0.22)
+ stick(0.8, JOY_AXIS_LEFT_Y)
+ assert(g.lane == 1)
+ stick(-0.8)
+ assert(g.lane == 0 and g.pause_button.has_focus())
+ stick(0.52)
+ stick(0.88)
+ assert(g.lane == 0, "a held tilt does not repeat or reverse until recentered")
+ stick(0.0)
+ stick(0.8)
+ assert(g.lane == 1)
+ stick(0.0)
+ pad(JOY_BUTTON_START, true)
+ pad(JOY_BUTTON_START, false)
+ stick(0.8)
+ assert(g.paused and g.lane == 1)
+ pad(JOY_BUTTON_START, true)
+ pad(JOY_BUTTON_START, false)
+ stick(0.9)
+ assert(not g.paused and g.lane == 1, "a tilt held from Pause does not move on Resume")
+ stick(0.0)
+ stick(0.86)
+ assert(g.lane == 2)
  g.return_menu()
  g.open_settings()
  await process_frame

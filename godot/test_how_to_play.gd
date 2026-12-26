@@ -19,6 +19,7 @@ func run():
  assert("Press just before landing to jump again as you touch down." in help.SECTIONS[0][1])
  assert(help.SECTIONS[0][0] == "KEYBOARD & CONTROLLER")
  assert("D-pad left/right moves, up jumps, down slides where available" in help.SECTIONS[0][1] and "west face button" in help.SECTIONS[0][1] and "Start/Options pauses" in help.SECTIONS[0][1])
+ assert("Center it before moving again." in help.SECTIONS[0][1])
  assert("On a supported controller: Use the D-pad to move between menu controls and the south face button to select." in help.SECTIONS[0][1])
  assert("In this guide, in Settings and on long pause or results cards, use the left and right shoulder buttons to page up and down." in help.SECTIONS[0][1])
  assert("In this guide and in Settings, use the east face button to go back one menu." in help.SECTIONS[0][1])

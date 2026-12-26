@@ -7230,19 +7230,18 @@ func mode_records_text(key: String, record: Dictionary) -> String:
   text += "\nGold runs: %s" % format_result_number(int(record.get("golds",0)))
  if key == "mission" and int(record.get("completions",0)) > 0:
   text += "\nMissions completed: %s" % format_result_number(int(record.get("completions",0)))
- if text == name: text += ": No records yet"
  if key == "daily":
   var last_clear := str(stats.get("daily_last_date", ""))
+  var streak := int(stats.get("daily_streak", 0)) if last_clear != "" else 0
+  var best_streak := int(record.get("best_streak", 0))
   if last_clear != "":
    text += "\nLast clear: " + friendly_run_date(last_clear)
-   var streak := int(stats.get("daily_streak", 0))
    var yesterday := date_days_ago(1)
    var active_streak := last_clear in [daily_date(), yesterday]
    if streak > 0:
     var days_text := "1 day" if streak == 1 else "%d days" % streak
     text += "\n%s: %s" % ["Current streak" if active_streak else "Streak at last clear", days_text]
     # C2083: name the best streak the player has reached when it beats the live one.
-    var best_streak := int(stats.get("daily", {}).get("best_streak", 0))
     if best_streak > streak:
      text += "\nLongest streak: %d days" % best_streak
     if last_clear < yesterday:
@@ -7255,9 +7254,12 @@ func mode_records_text(key: String, record: Dictionary) -> String:
       text += "\nClear today for a new %s-day record." % next_day
      else:
       text += "\nClear today to reach day %s." % next_day
-  elif int(stats.get("daily_streak", 0)) == 0 and int(record.get("runs", 0)) > 0:
+  if streak <= 0 and best_streak > 0:
+   # A saved personal best is still a record without a last-clear date.
+   text += "\nLongest streak: %s" % ("1 day" if best_streak == 1 else "%d days" % best_streak)
+  elif last_clear == "" and best_streak <= 0 and attempts > 0:
    text += "\nNo clear yet. Reach %dm for day 1." % DAILY_GOAL
- return text
+ return "%s: No records yet" % name if text == name else text
 
 # W26 cycle 104: tracked playtime read as raw seconds ("152340 seconds")
 # - format it as h/m so the totals line stays readable as it grows.

@@ -34,6 +34,16 @@ func run():
  touch(g,false);assert(g.velocity==9 and not g.touch_active)
  g.start_level();touch(g,true);g.paused=true;touch(g,false)
  assert(g.velocity==0 and not g.touch_active and g.touch_index==-1)
+ # A pause ends the live gesture even if the finger outlasts Resume.
+ g.start_level();touch(g,true);g.toggle_pause();g.toggle_pause();touch(g,false)
+ assert(not g.touch_active and g.velocity==0 and g.lane==1)
+ g.start_level();touch(g,true);g.toggle_pause();g.toggle_pause()
+ drag.position=Vector2(280,400);g._input(drag);touch(g,false,false,0,drag.position)
+ assert(g.lane==1 and g.velocity==0, 'pre-pause drags must not move the runner after Resume')
+ touch(g,true);g._input(drag);touch(g,false,false,0,drag.position)
+ assert(g.lane==2, 'fresh post-pause drags remain available')
+ g.start_level();g.input_action(0);g.toggle_pause();g.toggle_pause()
+ assert(g.velocity==9, 'pause must not cancel a jump that has already started')
  # A partial swipe is not a tap, even if the touch returns to its start.
  var anchor:=Vector2(195,400);var partial:=anchor+Vector2(0,34)
  g.start_level();touch(g,true);drag.position=partial;g._input(drag)

@@ -1199,6 +1199,8 @@ func toggle_pause():
  reset_discard_prompt()
  if animator: animator.speed_scale = 0.0 if paused or reduced_motion() else 1.0
  if paused:
+  # A held gameplay touch must not deliver a jump or swipe after Resume.
+  reset_touch_gesture()
   saved_banner_text = message.text if banner_time > 0.0 else ""
   progress_label.hide()
   status_label.hide()

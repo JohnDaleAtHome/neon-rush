@@ -1095,15 +1095,17 @@ func pause_tape_line() -> String:
 
 func pause_best_lead() -> String:
  var saved_best := int(stats.get(mode, {}).get("best", 0))
- if mode not in ["easy", "normal", "hard", "chase", "mission", "story"] or saved_best <= 0: return ""
+ if mode not in ["easy", "normal", "hard", "chase", "mission", "story"]: return ""
  var line := ""
- if int(score) < saved_best:
-  if (saved_best - int(score)) * 10 <= saved_best: line = "\n%s pts to beat best." % format_result_number(saved_best - int(score) + 1)
-  else: line = "\nBest: %s pts." % format_result_number(saved_best)
- elif int(score) == saved_best: line = "\nBest matched · 1 pt to beat it"
- else:
-  var lead := int(score) - saved_best
-  line = "\n%s %s over best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
+ # A saved distance does not depend on having a saved score.
+ if saved_best > 0:
+  if int(score) < saved_best:
+   if (saved_best - int(score)) * 10 <= saved_best: line = "\n%s pts to beat best." % format_result_number(saved_best - int(score) + 1)
+   else: line = "\nBest: %s pts." % format_result_number(saved_best)
+  elif int(score) == saved_best: line = "\nBest matched · 1 pt to beat it"
+  else:
+   var lead := int(score) - saved_best
+   line = "\n%s %s over best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
  # C1832: Chase is won by surviving, and the pause card named only the score
  # record. Name the distance record too, with the gap when it is close.
  if mode == "chase":
@@ -1118,7 +1120,7 @@ func pause_best_lead() -> String:
     line += "\n%sm to beat best distance." % format_result_number(meters_to_match + 1)
    else:
     line += "\nBest distance %sm." % format_result_number(best_m)
- return pause_tape_line() + line + pause_last_run_line()
+ return pause_tape_line() + line + (pause_last_run_line() if saved_best > 0 else "")
 
 func last_run_score_for_mode() -> int:
  # C2024: the newest recorded run of this mode, or 0 when there is none.

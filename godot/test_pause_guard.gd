@@ -906,6 +906,16 @@ func run():
   g.distance = item[0]
   assert(g.pause_tape_line().strip_edges() == item[1], g.pause_tape_line())
  assert(g.stats.normal.distance == 240)
+ # Distance-only profiles still have a record tape, even without a score.
+ g.stats.normal = {"distance": 240, "runs": 4}
+ g.distance = 227.2
+ g.toggle_pause()
+ assert("Gold tape at 240m · 13m ahead." in g.message.text and "Best: 0" not in g.message.text)
+ g.toggle_pause()
+ g.stats.erase("normal")
+ g.toggle_pause()
+ assert("Gold tape" not in g.message.text and "Best: 0" not in g.message.text)
+ g.toggle_pause()
  # Preview a new distance best without writing it until the player confirms.
  for discard in [["chase", "restart"], ["normal", "menu"]]:
   g.mode = discard[0]

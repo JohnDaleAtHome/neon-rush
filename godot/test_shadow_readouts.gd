@@ -129,6 +129,11 @@ func run():
  g.toggle_pause()
  assert("Distance record · best 200m." in g.message.text, g.message.text)
  g.toggle_pause()
+ g.stats["chase"] = {"distance": 200, "runs": 4}
+ g.distance = 190.0
+ g.toggle_pause()
+ assert("11m to beat best distance." in g.message.text and "Best: 0" not in g.message.text, g.message.text)
+ g.toggle_pause()
  # The streak callout holds longer than the first dodge's.
  g.mode = "normal"
  g.start_level()

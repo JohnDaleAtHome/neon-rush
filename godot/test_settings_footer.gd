@@ -40,6 +40,12 @@ func run():
    await create_timer(confirmation.stream.get_length() / confirmation.pitch_scale + 0.15).timeout
    sound.pressed.emit()
    assert(not g.options.sound and sound.text == "TURN SOUND ON" and sound.icon == g.sound_button.icon)
+   # C2082: the sound button names the Low sound volume setting, in both places.
+   var volume: CheckButton = list.get_node("SettingsVolume")
+   volume.button_pressed = true
+   assert(g.sound_button.text == "TURN SOUND ON · LOW VOLUME" and sound.text == g.sound_button.text, g.sound_button.text)
+   volume.button_pressed = false
+   assert(g.sound_button.text == "TURN SOUND ON" and sound.text == g.sound_button.text)
    assert(g.audio_players.is_empty())
    var back_to_top: Button = list.get_child(-3)
    var gold: CheckButton = list.get_child(-5)

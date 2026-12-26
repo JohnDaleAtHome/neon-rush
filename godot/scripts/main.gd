@@ -666,7 +666,7 @@ func _ready():
  fresh.pressed.connect(on_fresh_pressed)
  panel.add_child(fresh)
  sound_button = Button.new()
- sound_button.text = "TURN SOUND ON"
+ sound_button.text = sound_button_label()
  sound_button.icon = SOUND_MUTED_ICON
  sound_button.custom_minimum_size.y = 44
  sound_button.pressed.connect(toggle_sound)
@@ -1111,6 +1111,14 @@ func pause_magnet_status() -> String:
 func pause_chain_status() -> String:
  var left: int = 3 - chain
  return "%d %s to magnet (%.1fs)" % [left, "treat" if left == 1 else "treats", maxf(0.1, chain_time)]
+
+func sound_button_label() -> String:
+ # C2082: the pause card is the quick sound control, and it never named the Low
+ # sound volume setting - a paused player could not tell which level was live.
+ # The Settings SOUND page copies this label, so the two stay in step.
+ var label := "TURN SOUND OFF" if options.sound else "TURN SOUND ON"
+ if str(options.get("volume", "full")) != "full": label += " · LOW VOLUME"
+ return label
 
 func pause_gold_goal() -> String:
  var meters_left := maxi(0, 250 - int(distance))
@@ -5860,7 +5868,7 @@ func load_music_loop(path: String) -> AudioStreamWAV:
 
 func toggle_sound():
  options.sound = not options.sound
- sound_button.text = "TURN SOUND OFF" if options.sound else "TURN SOUND ON"
+ sound_button.text = sound_button_label()
  sound_button.icon = SOUND_ON_ICON if options.sound else SOUND_MUTED_ICON
  # W26 cycle 217: turning sound on was silent - chime so the player hears
  # the toggle take effect.
@@ -6639,6 +6647,9 @@ func open_settings():
  settings_volume.toggled.connect(func(on):
   options.volume = "low" if on else "full"
   save_options()
+  # C2082: the sound button names the level it will play at.
+  sound_button.text = sound_button_label()
+  refresh_sound_button.call()
   # The running track changes level now, not at the next track swap.
   apply_cue_volume()
   if is_instance_valid(music_player): music_player.volume_db = -16.0 + volume_offset() - 24.0 * music_fade_t

@@ -7132,7 +7132,11 @@ func open_settings():
  list.add_child(gold)
  if not gold_unlocked:
   var gold_hint = Label.new()
-  gold_hint.text = "In one run: reach 250m and collect 10 treats.\nModes: CHILL, CLASSIC, RUSH or CHASE.\nGold turns on while you're still running. You can turn it off here after unlocking it."
+  var gold_context := "Modes: CHILL, CLASSIC, RUSH or CHASE."
+  if running and paused and mode in ["easy", "normal", "hard", "chase"]:
+   var remaining := gold_remaining_text(maxi(0, 250 - int(distance)), maxi(0, 10 - collected))
+   if not remaining.is_empty(): gold_context = "This run: %s to go." % remaining
+  gold_hint.text = "In one run: reach 250m and collect 10 treats.\n%s\nGold turns on while you're still running. You can turn it off here after unlocking it." % gold_context
   gold_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
   list.add_child(gold_hint)
  else:

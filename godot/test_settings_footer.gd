@@ -10,6 +10,8 @@ func run():
   if state == "paused":
    g.mode = "normal"
    g.start_level()
+   g.distance = 239.8
+   g.collected = 9
    g.toggle_pause()
    assert(g.running and g.paused and g.action.text == "RESUME RUN")
   elif state == "result":
@@ -61,6 +63,7 @@ func run():
    assert(scroll.scroll_vertical == 0 and list.get_child(2).has_focus())
    assert(gold.disabled and gold.text == "Gold accents (locked)")
    assert("250m and collect 10 treats" in hint.text and "while you're still running" in hint.text and "turn it off here after unlocking it" in hint.text)
+   assert(("This run: 11m and 1 treat to go." if state == "paused" else "Modes: CHILL, CLASSIC, RUSH or CHASE.") in hint.text)
    var exit := footer if use_footer else top
    exit.pressed.emit()
    await process_frame

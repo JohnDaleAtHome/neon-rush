@@ -6122,6 +6122,14 @@ func focus_visible_popup_control(scroll: ScrollContainer) -> void:
   scroll.grab_focus()
 
 func _input(event):
+ # During play, actions take priority over focus navigation on the live pad.
+ # Tab and Enter can still choose and activate a button; menus keep their keys.
+ if event is InputEventKey and running and not paused and popup_stack.is_empty() and (not unlock or playable_sea_exit()):
+  const MOVEMENT_KEYS := {KEY_LEFT: -1, KEY_RIGHT: 1, KEY_UP: 0, KEY_SPACE: 0, KEY_DOWN: 2}
+  if MOVEMENT_KEYS.has(event.keycode):
+   if event.pressed and not event.echo: input_action(MOVEMENT_KEYS[event.keycode])
+   get_viewport().set_input_as_handled()
+   return
  if event is InputEventJoypadButton and handle_card_joypad(event):
   get_viewport().set_input_as_handled()
   return

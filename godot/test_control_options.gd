@@ -1,5 +1,14 @@
 extends SceneTree
 func _init(): call_deferred("run")
+func key(code: Key, repeat := false):
+ var event := InputEventKey.new()
+ event.keycode = code
+ event.pressed = true
+ event.echo = repeat
+ root.push_input(event)
+ event = InputEventKey.new()
+ event.keycode = code
+ root.push_input(event)
 func run():
  var g=load("res://scenes/main.tscn").instantiate()
  root.add_child(g)
@@ -15,6 +24,22 @@ func run():
   g.options.hand = hand
   g.apply_options()
   assert(g.controls.offset_left >= 0 and g.controls.offset_right <= g.get_viewport().get_visible_rect().size.x)
+ g.mode = "chase"
+ g.start_level()
+ var pad_jump: Button = g.controls.get_child(1)
+ pad_jump.grab_focus()
+ key(KEY_RIGHT)
+ assert(g.lane == 2 and pad_jump.has_focus(), "the arrow moves Mochi, not pad focus")
+ key(KEY_LEFT,true)
+ assert(g.lane == 2, "a repeated arrow does not move a second time")
+ g.pause_button.grab_focus()
+ key(KEY_SPACE)
+ assert(g.velocity > 0.0 and not g.paused, "Space jumps when Pause has focus")
+ key(KEY_ENTER)
+ assert(g.paused and g.action.has_focus(), "Enter still activates Pause")
+ key(KEY_ENTER)
+ assert(not g.paused, "the paused card still activates Resume")
+ g.return_menu()
  g.open_settings()
  await process_frame
  var note = g.popup_stack.back().find_child("HandPositionNote", true, false)

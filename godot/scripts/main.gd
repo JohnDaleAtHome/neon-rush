@@ -7492,13 +7492,13 @@ func history_run_stamp(ts: String) -> String:
  return "%s · %02d:%02d" % [day, hour, minute]
 
 func shown_average(rows: Array) -> String:
- if rows.is_empty(): return ""
+ # A single result already names those values in the attempt row.
+ if rows.size() < 2: return ""
  var sums = {"score":0.0,"distance":0.0,"treats":0.0,"seconds":0.0}
  for row in rows:
   for metric in sums: sums[metric] += float(row.get(metric,0))
- # W26 cycle 118: "Shown average (1 runs)" - plural agreement in the stats popup.
  # C2021: the average line grouped no thousands either.
- return "Shown average (%d %s):\n%s pts / %sm / %.1f treats / %s\n\n" % [rows.size(),"run" if rows.size() == 1 else "runs",format_result_number(roundi(sums.score/rows.size())),format_result_number(roundi(sums.distance/rows.size())),sums.treats/rows.size(),format_hud_elapsed(roundi(sums.seconds/rows.size()))]
+ return "Shown average (%d runs):\n%s pts / %sm / %.1f treats / %s\n\n" % [rows.size(),format_result_number(roundi(sums.score/rows.size())),format_result_number(roundi(sums.distance/rows.size())),sums.treats/rows.size(),format_hud_elapsed(roundi(sums.seconds/rows.size()))]
 
 # W26 cycle 163: name the real start state - a first journey is BEGIN, a
 # saved checkpoint is RESUME, endless modes START their mode. Before, a

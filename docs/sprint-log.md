@@ -10752,3 +10752,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2066-tint-swatches.gd` opens the actual Settings dropdown with mint selected. Inspected 390x844 before/after captures (`docs/sprint-shots/c2066-tint-swatches-*.png`); all three swatches and the selection mark are distinct while the labels and dropdown still fit. The pixel probe and regression match all three icon centers to the existing palette.
 - Targeted 3/3. Full native regression 113/113 on exact code commit 1ef67457 (`/tmp/logs-sw73`), recorded before push. No deployment or release.
 - Commit: 1ef67457.
+
+## C2067 - explain touch button positioning on narrow screens (Dec 26, SGT)
+- Settings now explains when movement buttons have little room to shift sideways, while the solo FIRE button can still move. The note updates when the screen width changes. Control dimensions, position calculations and preferences are unchanged.
+- Inspected 390x844 captures (`docs/sprint-shots/c2067-button-position-*.png`) from `docs/sprint-probes/c2067-button-position-width.gd`. The new guidance is visible under Button position. The native test checks the text and left/right control bounds in 390x844 and 844x390 and preserves the resize and focus checks.
+- A local correction kept the resize handler scoped to the note rather than adding a viewport listener. Targeted 4/4 and full native regression 113/113 on exact final code commit c48cf3ab (`/tmp/logs-sw75`), recorded before push. No deployment or release. Count once.
+- Improvement commit: a7a13d65. Final tested code commit: c48cf3ab.

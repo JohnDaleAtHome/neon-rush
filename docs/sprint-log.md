@@ -10764,3 +10764,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected 390x844 before/after captures (`docs/sprint-shots/c2068-motion-status-*.png`) from `docs/sprint-probes/c2068-motion-status.gd`. A simulated reduced system preference now shows `Reduced motion is active.` below the same selection. Native tests check that the open note updates between full, full with fewer effects, and reduced. This is not a browser OS preference test.
 - Targeted 3/3. Full native regression 113/113 on exact code commit 60daf1bd (`/tmp/logs-sw76`), recorded before push. No deployment or release.
 - Commit: 60daf1bd.
+
+## C2069 - show the Guardian ring charge countdown (Dec 26, SGT)
+- The charge notice shows tenths of a second until the ring launches. When it launches the countdown clears and the existing shadow-bar jump cue takes over. It is a launch clock, not an instruction to jump at zero. No attack timing, input or collision rules changed.
+- `docs/sprint-probes/c2069-ring-charge-clock.gd` observes a real Palace charge 0.33s into the unchanged 1.2s telegraph. Inspected 390x844 before/after captures (`docs/sprint-shots/c2069-ring-charge-*.png`): the added `0.9s` fits on the same line with reduced motion, and the grounded instruction is unchanged. Tests cover progression, pause, launch and Mission.
+- Targeted 4/4. Full native regression 113/113 on exact code commit 46395274 (`/tmp/logs-sw77`), recorded before push. No deployment or release.
+- Commit: 46395274.

@@ -30,6 +30,12 @@ func run():
   assert(daily_record.contains("Last clear: ") and g.stats["daily_streak"] == 4)
   assert(daily_record.contains("Clear today to reach day 5.") == (age == 1))
   assert(daily_record.contains("Clear 300m today to restart at day 1.") == (age == 3))
+ g.stats["daily_last_date"] = g.date_days_ago(1)
+ for spec in [[0, "Clear today to reach day 5."], [3, "Clear today to reach day 5."], [4, "Clear today for a new 5-day record."], [5, "Clear today to match your 5-day record."], [6, "Clear today to reach day 5."]]:
+  g.stats.daily = {"best_streak": spec[0]}
+  assert(g.mode_records_text("daily", g.stats.daily).ends_with(spec[1]))
+  assert(g.stats.daily.best_streak == spec[0] and g.stats.daily_streak == 4)
+ g.stats.erase("daily")
  g.stats["daily_streak"] = 1
  for age in [0, 1]:
   g.stats["daily_last_date"] = g.date_days_ago(age)

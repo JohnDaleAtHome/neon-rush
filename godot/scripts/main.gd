@@ -7230,7 +7230,13 @@ func mode_records_text(key: String, record: Dictionary) -> String:
     if last_clear < yesterday:
      text += "\nClear %dm today to restart at day 1." % DAILY_GOAL
     elif last_clear == yesterday:
-     text += "\nClear today to reach day %s." % format_result_number(streak + 1)
+     var next_day := format_result_number(streak + 1)
+     if best_streak == streak + 1:
+      text += "\nClear today to match your %s-day record." % next_day
+     elif best_streak == streak:
+      text += "\nClear today for a new %s-day record." % next_day
+     else:
+      text += "\nClear today to reach day %s." % next_day
   elif int(stats.get("daily_streak", 0)) == 0 and int(record.get("runs", 0)) > 0:
    text += "\nNo clear yet. Reach %dm for day 1." % DAILY_GOAL
  return text

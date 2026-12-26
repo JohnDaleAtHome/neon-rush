@@ -378,6 +378,7 @@ var boss_hp = 4
 var guardian_waver_announced = false
 const GUARDIAN_SHIELD_CYCLE := 4.8
 const GUARDIAN_SHIELD_OPEN_AT := 2.4
+const GUARDIAN_SHOT_ALIGNMENT := 1.2
 var boss_clock = 0.0
 var guardian_aim=preload("res://scripts/guardian_aim.gd").new()
 var shadow_bolt=preload("res://scripts/visuals/shadow_bolt.gd")
@@ -963,7 +964,9 @@ func pause_guardian_summary() -> String:
    shield_text = "%s: %s" % [bolt_place, dodge]
    if not bolt_warning and last_open and boss_hits < 2 and lane != bolt_lane and not guardian_bolt_blocks_lineup(bolt_lane):
     var opening := "Final hit" if boss_hp == 1 else "Shield open"
-    var fire_step := "tap FIRE or press F" if lane == boss_lane else "move %s, then fire" % ["left", "to center", "right"][boss_lane]
+    var fire_step := "move %s, then fire" % ["left", "to center", "right"][boss_lane]
+    if lane == boss_lane:
+     fire_step = "tap FIRE or press F" if guardian_shot_lined_up() else "finish lining up, then fire"
     shield_text += "\n%s: %s" % [opening, fire_step]
    elif not bolt_warning and not last_open:
     var setup := "Shield closed: line up after the bolt" if guardian_bolt_blocks_lineup(bolt_lane) else guardian_closed_pause_text()
@@ -979,7 +982,7 @@ func pause_guardian_summary() -> String:
   else:
    var opening := "Final hit" if boss_hp == 1 else "Shield open"
    if lane == boss_lane:
-    shield_text = "%s: lined up. Tap FIRE or press F." % opening
+    shield_text = "%s: lined up. Tap FIRE or press F." % opening if guardian_shot_lined_up() else "%s: finish lining up, then fire." % opening
    else:
     shield_text = "%s: move %s.\nThen tap FIRE or press F." % [opening, ["left", "to center", "right"][boss_lane]]
  elif boss_clock > 0.0:
@@ -3746,7 +3749,7 @@ func _process(dt):
     comet_bridge.warn(item)
   if kind == "shot":
    if item.position.z <= -18:
-    if (not finale) and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and last_open and boss_hits < 2 and absf(item.position.x - boss.position.x) < 1.2:
+    if (not finale) and ((mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)) and last_open and boss_hits < 2 and absf(item.position.x - boss.position.x) < GUARDIAN_SHOT_ALIGNMENT:
      boss_hp -= 1
      boss_hits += 1
      # W26 cycle 100: a mid-fight beat once the guardian starts to waver.
@@ -3766,7 +3769,7 @@ func _process(dt):
       begin_finale()
       return
     elif not finale:
-     if is_instance_valid(boss) and (not last_open or boss_hits >= 2) and absf(item.position.x - boss.position.x) < 1.2:
+     if is_instance_valid(boss) and (not last_open or boss_hits >= 2) and absf(item.position.x - boss.position.x) < GUARDIAN_SHOT_ALIGNMENT:
       # A spent green window thuds lower than hitting the closed shield.
       sound("shield_absorb", 1.41 if last_open else 1.65, -17.0 if bolt_launched_now or ring_launched_now or eclipse_ring_event == "telegraph" or guardian_aim_event == "warning" else -8.0)
       if feel_allowed(): boss_ring_pop_t = 0.18
@@ -4414,8 +4417,13 @@ func approaching_guardian_bolt_lane() -> int:
 func guardian_bolt_approaching() -> bool:
  return approaching_guardian_bolt_lane() >= 0
 
+func guardian_shot_lined_up() -> bool:
+ # A lane input changes the target immediately. Shots start from the real
+ # runner position while it is still moving, so wait for the existing hit width.
+ return lane == boss_lane and (not is_instance_valid(boss) or absf(player.position.x - boss.position.x) < GUARDIAN_SHOT_ALIGNMENT)
+
 func guardian_ready_cue(opening: String) -> String:
- return "%s · FIRE NOW (F)" % opening
+ return "%s · FIRE NOW (F)" % opening if guardian_shot_lined_up() else "%s · FINISH LINING UP" % opening
 
 func guardian_lineup_fire_cue(opening: String) -> String:
  return "%s · MOVE %s, FIRE (F)" % [opening, ["LEFT", "TO CENTER", "RIGHT"][boss_lane]]
@@ -4697,7 +4705,7 @@ func update_hud():
  if fire_button != null and is_instance_valid(fire_button):
   var fire_fight = (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)
   if fire_fight and running and not paused:
-   if last_open and boss_hits < 2 and (eclipse_ring_event == "incoming" or lane != boss_lane or (mode == "story" and approaching_guardian_bolt_lane() == lane)):
+   if last_open and boss_hits < 2 and (eclipse_ring_event == "incoming" or not guardian_shot_lined_up() or (mode == "story" and approaching_guardian_bolt_lane() == lane)):
     # Keep FIRE available, but do not give an urgent fire cue over the all-lane jump.
     fire_button.modulate = Color.WHITE
    elif last_open and boss_hits < 2:

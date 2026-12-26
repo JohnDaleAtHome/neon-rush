@@ -70,7 +70,7 @@ func run():
  g.options.buttons=false;g.update_hud()
  assert(g.progress_label.text=="SHIELD OPEN · SWIPE UP/SPACE NEAR BOLT")
  g.options.buttons=true;g.update_hud()
- g.lane=g.boss_lane;g.update_hud()
+ g.lane=g.boss_lane;g.player.position.x=g.boss.position.x;g.update_hud()
  assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN · FIRE NOW (F)")
  assert(g.fire_button.modulate.r < 1.0, "a bolt in another lane does not suppress the mint cue")
  g.toggle_pause()
@@ -110,7 +110,7 @@ func run():
  assert(g.progress_label.text=="WAIT FOR OPENING - 1 HIT LEFT")
  g.boss_hits=0;g.update_hud()
  assert(g.progress_label.text=="FINAL HIT · MOVE LEFT, FIRE (F)")
- g.lane=0;g.update_hud()
+ g.lane=0;g.player.position.x=g.boss.position.x;g.update_hud()
  assert(g.progress_label.text=="FINAL HIT · FIRE NOW (F)")
  g.mode="story";g.level=5
  for edge in [0,2]:
@@ -187,8 +187,14 @@ func run():
  g.toggle_pause()
  g.input_action(-1)
  g.toggle_pause()
- assert(g.message.text.ends_with("Shield open: lined up. Tap FIRE or press F."))
+ assert(g.message.text.ends_with("Shield open: finish lining up, then fire."))
  g.toggle_pause();g.update_hud()
+ assert(g.progress_label.text=="SHIELD OPEN · FINISH LINING UP")
+ assert(g.fire_button.modulate == Color.WHITE and not g.fire_button.disabled)
+ g.boss_hp=1;g.update_hud()
+ assert(g.progress_label.text=="FINAL HIT · FINISH LINING UP")
+ g.boss_hp=3
+ for t in range(12):g._process(1.0/60)
  assert(g.progress_label.text=="SHIELD OPEN · FIRE NOW (F)")
  assert(g.fire_button.modulate.r < 1.0, "lined-up Story FIRE has the mint cue")
  g.eclipse_ring_event = "incoming"

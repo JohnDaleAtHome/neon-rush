@@ -869,5 +869,23 @@ func run():
   g.request_discard(discard[1])
   assert(g.stats[discard[0]].distance == 241 and g.stats[discard[0]].runs == 5)
   assert(g.running == (discard[1] == "restart"))
+ # The short post-hit window should be visible while frozen, but not promise
+ # protection from the Shadow or round time up.
+ g.mode = "chase"
+ g.start_level()
+ g.spawn_time = 999.0
+ g.guard = 0.597
+ g.toggle_pause()
+ assert("Hit protection: 0.5s · Doesn't stop Shadow." in g.message.text)
+ g._process(0.4)
+ assert(g.guard == 0.597)
+ g.toggle_pause()
+ g.guard = 0.059
+ g.toggle_pause()
+ assert("Hit protection: <0.1s · Doesn't stop Shadow." in g.message.text)
+ g.toggle_pause()
+ g._process(0.08)
+ g.toggle_pause()
+ assert(not "Hit protection" in g.message.text)
  print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
  quit()

@@ -1342,6 +1342,10 @@ func toggle_pause():
    message.text = "PAUSED - your run is frozen.\n%s\n%s\nTime %s · %s" % [danger, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
    message.text += pause_closest_shadow_line()
    message.text += pause_shadow_escape_line()
+   if guard > 0.0:
+    # Never round this short window up; it only blocks hits, not a catch.
+    var guard_left := "%.1fs" % (floorf(guard * 10.0) / 10.0) if guard >= 0.1 else "<0.1s"
+    message.text += "\nHit protection: %s · Doesn't stop Shadow." % guard_left
    var power_ups := PackedStringArray()
    if shield: power_ups.append(pause_shield_status())
    if magnet_time > 0.0: power_ups.append(pause_magnet_status())

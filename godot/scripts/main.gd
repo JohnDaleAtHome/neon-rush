@@ -1006,9 +1006,12 @@ func pause_near_miss_line() -> String:
  # cannot tell whether the streak is still alive.
  var left: float = 4.0 - (elapsed - near_miss_last)
  if near_miss_streak < 1 or left <= 0.0: return ""
+ # Keep a live sliver distinct from an expired streak, without implying
+ # that the player gets a full tenth when they resume.
+ var time_left := "<0.1s" if left < 0.1 else "%.1fs" % left
  if near_miss_streak == 1:
-  return "\nNear miss · %.1fs to start an x2 streak." % maxf(0.1, left)
- return "\nNear-miss streak x%d · %.1fs left." % [near_miss_streak, left]
+  return "\nNear miss · %s to start an x2 streak." % time_left
+ return "\nNear-miss streak x%d · %s left." % [near_miss_streak, time_left]
 
 func pause_shadow_escape_line() -> String:
  # C1822: pausing inside TOO CLOSE told the player to grab treats but not how

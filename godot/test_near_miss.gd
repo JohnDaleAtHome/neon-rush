@@ -35,6 +35,13 @@ func run():
  assert(g.risk_bonus == 30)
  assert("Near-miss streak x2" in g.pause_near_miss_line())
  var previous_elapsed: float = g.elapsed
+ g.elapsed = g.near_miss_last + 3.82
+ assert("0.2s left." in g.pause_near_miss_line())
+ g.elapsed = g.near_miss_last + 3.984
+ assert(g.pause_near_miss_line() == "\nNear-miss streak x2 · <0.1s left.")
+ g.near_miss_streak = 1
+ assert(g.pause_near_miss_line() == "\nNear miss · <0.1s to start an x2 streak.")
+ g.near_miss_streak = 2
  g.elapsed = g.near_miss_last + 4.01
  assert(g.pause_near_miss_line() == "")
  g.elapsed = previous_elapsed

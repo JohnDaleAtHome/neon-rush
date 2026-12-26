@@ -4,6 +4,10 @@ func run():
  var g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame;g.set_process(false)
  var help=load("res://scripts/visuals/how_to_play.gd")
  assert(help.SECTIONS.size()==10)
+ var track := ""
+ for section in help.SECTIONS:
+  if section[0] == "READ THE TRACK": track = section[1]
+ assert(track != "" and "The thin bar under the run stats fills with the current goal: dew on the Meadow" in track and "switches to the Shadow gap once your Gold goal is met" in track, "the guide explains the progress bar every mode shares")
  assert(help.SECTIONS[-3][0] == "RECORDS & HISTORY" and "· BEST marks the run" in help.SECTIONS[-3][1] and "· LONGEST" in help.SECTIONS[-3][1])
  assert("VIEW FULL RUN HISTORY under RECENT RUNS" in help.SECTIONS[-3][1])
  assert("· MOST TREATS means most treats" in help.SECTIONS[-3][1] and "With Longest survival selected, · LONGEST TIME" in help.SECTIONS[-3][1])

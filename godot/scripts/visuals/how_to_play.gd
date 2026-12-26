@@ -62,6 +62,7 @@ static func open(game):
  panel.set_meta("controller_page_picker", jump)
  panel.set_meta("controller_menu_back", true)
  panel.set_meta("controller_visible_page_focus", true)
+ panel.set_meta("keyboard_visible_page_focus", true)
  # Return keyboard focus too; otherwise it stays on the invisible footer.
  to_top.pressed.connect(func():
   scroll_top.scroll_vertical = 0

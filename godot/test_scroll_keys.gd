@@ -127,6 +127,10 @@ func run():
  key(KEY_PAGEDOWN)
  for i in range(3): await process_frame
  assert(popup_scroll.scroll_vertical > 0, "PageDown must page an open popup")
+ assert(popup_scroll.has_focus(), "keyboard paging lands on the text-only Help reading area")
+ key(KEY_ENTER)
+ await process_frame
+ assert(g.popup_stack.size() == 1 and popup_scroll.has_focus(), "Enter must not close Help through an offscreen Back button")
  key(KEY_END)
  for i in range(3): await process_frame
  assert(is_equal_approx(float(popup_scroll.scroll_vertical), popup_scroll.get_v_scroll_bar().max_value - popup_scroll.get_v_scroll_bar().page), "End must reach the bottom of a popup")

@@ -120,8 +120,12 @@ func run():
   var prior_completions := int(g.stats.mission.get("completions", 0))
   var prior_best := int(g.stats.mission.get("best", 0))
   g.toggle_pause()
+  assert(g.fresh_button.text == "END STARLIGHT & RESTART" and g.menu_button.text == "END STARLIGHT & GO TO MENU")
   g.request_discard(destination)
   assert(g.fresh_button.text == "END STARLIGHT & RESTART?" if destination == "restart" else g.menu_button.text == "END STARLIGHT & EXIT?")
+  assert(g.cancel_pause_discard())
+  assert(g.fresh_button.text == "END STARLIGHT & RESTART" and g.menu_button.text == "END STARLIGHT & GO TO MENU")
+  g.request_discard(destination)
   var result_wait: int = maxi(1, ceili(g.star_storm.DURATION - g.star_storm.age))
   assert(g.message.text.split("\n")[1] == "Keep Run: results in %ds." % result_wait)
   var expected_stars := "Score keeps 1 star (+10 pts)." if destination == "menu" else "Score keeps 2 stars (+20 pts)."

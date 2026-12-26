@@ -128,6 +128,7 @@ func run():
  assert(g.star_storm.age==age and g.finale and g.finale_stars==stars_at_pause)
  assert(g.elapsed == run_clock and g.message.text == paused_copy)
  for destination in ["menu", "restart"]:
+  assert(g.fresh_button.text == "END STARLIGHT & RESTART" and g.menu_button.text == "END STARLIGHT & GO TO MENU")
   g.request_discard(destination)
   var retained := "%d of %d bridge pieces kept." % [g.pieces.size(), g.PIECES.size()]
   if destination == "menu": retained = "Checkpoint kept: %s.\n" % g.LEVEL_NAMES[g.level] + retained

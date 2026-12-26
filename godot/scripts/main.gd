@@ -1278,7 +1278,7 @@ func toggle_pause():
   panel.show()
   action.text = "RESUME RUN"
   mode_select.hide()
-  fresh_button.text = "RESTART RUN"
+  set_pause_exit_labels()
   fresh_button.show()
   menu_button.show()
   refresh_pause_summary()
@@ -1436,12 +1436,21 @@ func reset_discard_prompt():
  fresh_button.text = "NEW STORY JOURNEY"
  menu_button.text = "DISCARD RUN & GO TO MENU"
 
+func set_pause_exit_labels(destination := "") -> void:
+ var ending_starlight: bool = finale and (mode == "story" or (mode == "mission" and boss_hp <= 0))
+ if ending_starlight:
+  fresh_button.text = "END STARLIGHT & RESTART?" if destination == "restart" else "END STARLIGHT & RESTART"
+  menu_button.text = "END STARLIGHT & EXIT?" if destination == "menu" else "END STARLIGHT & GO TO MENU"
+ else:
+  fresh_button.text = "DISCARD & RESTART?" if destination == "restart" else "RESTART RUN"
+  menu_button.text = "DISCARD & EXIT TO MENU?" if destination == "menu" else "DISCARD RUN & GO TO MENU"
+
 func cancel_pause_discard() -> bool:
  if not running or not paused or discard_pending.is_empty() or not popup_stack.is_empty(): return false
  reset_discard_prompt()
  action.text = "RESUME RUN"
  pause_button.text = "RESUME"
- fresh_button.text = "RESTART RUN"
+ set_pause_exit_labels()
  refresh_pause_summary()
  adapt_layout()
  if summary_scrolls(): summary_page_key(KEY_HOME)
@@ -1490,8 +1499,7 @@ func request_discard(destination: String):
   discard_pending = destination
   action.text = "KEEP RUN"
   pause_button.text = action.text
-  fresh_button.text = "DISCARD & RESTART?" if destination == "restart" else "RESTART RUN"
-  menu_button.text = "DISCARD & EXIT TO MENU?" if destination == "menu" else "DISCARD RUN & GO TO MENU"
+  set_pause_exit_labels(destination)
   var daily_replay: bool = mode == "daily" and str(stats.get("daily_last_date", "")) == daily_date()
   var prompt := "Return to the main menu?"
   if destination == "menu" and mode == "daily":
@@ -1587,9 +1595,6 @@ func request_discard(destination: String):
    elif mission_phase > 0: message.text += "\nRestart at 0 of 6 mochi."
    elif mission_cores > 0: message.text += "\nLose %d mochi. Restart at 0 of 6." % mission_cores
   var story_starlight: bool = mode == "story" and finale
-  if cleared_mission or story_starlight:
-   if destination == "restart": fresh_button.text = "END STARLIGHT & RESTART?"
-   else: menu_button.text = "END STARLIGHT & EXIT?"
   if story_starlight: message.text += "\nEnding now skips the Reunion."
   if cleared_mission: message.text += "\nMission clear counts in Browser Stats."
   if (cleared_mission or story_starlight) and finale_stars > 0:

@@ -373,12 +373,12 @@ func run():
  assert(is_equal_approx(g.magnet_time,2.4))
  assert("Daily replay: 1m to finish · Shield blocks 1 hit" in g.message.text)
  assert("\nToday's clear and 7-day streak are kept.\n" in g.message.text)
- assert(g.message.text.ends_with("Daily best matched · 1 pt to beat it"))
+ assert(("Daily best matched · 1 pt to beat it" in g.message.text.split("\n")))
  assert_pause_back(g)
  g.on_action()
  g.score = 3432.5
  g.toggle_pause()
- assert(g.message.text.ends_with("19 pts to beat Daily best"))
+ assert(("19 pts to beat Daily best" in g.message.text.split("\n")))
  assert_pause_back(g)
  g.on_action()
  g.score = 3000.0
@@ -386,7 +386,7 @@ func run():
   g.distance = sample[0]
   g.rng.seed = g.daily_seed() if sample[1] else g.daily_seed() + 1
   g.toggle_pause()
-  assert(g.message.text.ends_with(sample[2]), "pause replay score context at %s: %s" % [sample, g.message.text])
+  assert((sample[2] in g.message.text.split("\n")), "pause replay score context at %s: %s" % [sample, g.message.text])
   g.on_action()
  g.rng.seed = g.daily_seed()
  g.stats.daily.best = 0
@@ -394,21 +394,21 @@ func run():
   g.score = sample[0]
   g.rng.seed = g.daily_seed() if sample[1] else g.daily_seed() + 1
   g.toggle_pause()
-  assert(g.message.text.ends_with(sample[2]) and g.stats.daily.best == 0)
+  assert((sample[2] in g.message.text.split("\n")) and g.stats.daily.best == 0)
   assert_pause_back(g)
   g.on_action()
  g.stats.daily.best = 3450
  g.rng.seed = g.daily_seed()
  g.score = 3451.0
  g.toggle_pause()
- assert(g.message.text.ends_with("1 pt over Daily best.") and int(g.stats.daily.best) == 3450)
+ assert(("1 pt over Daily best." in g.message.text.split("\n")) and int(g.stats.daily.best) == 3450)
  assert_pause_back(g)
  g.on_action()
  assert(not g.paused and g.score == 3451.0 and g.distance == 299.8 and g.shield)
  g.score = 4129.0
  g.elapsed = 12.0
  g.toggle_pause()
- assert(g.message.text.ends_with("679 pts over Daily best."))
+ assert(("679 pts over Daily best." in g.message.text.split("\n")))
  assert_pause_back(g)
  g.stats["daily_streak"] = 4
  g.on_fresh_pressed()

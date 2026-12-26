@@ -567,5 +567,23 @@ func run():
  assert(g.action.text == "START DAILY" and "8 days in a row" in g.message.text)
  assert("Day 8 goal" in g.mode_select.get_item_text(g.mode_names.find("daily")))
  assert(g.stats == focus_save and not g.running)
+ # Daily Pause compares the immediately previous Daily attempt, not a newer
+ # run in a different mode. If the previous attempt was the best, one line is enough.
+ g.mode = "daily"
+ g.stats.daily["best"] = 1200
+ g.start_level()
+ g.history = [{"mode":"normal", "score":910}, {"mode":"daily", "score":660}]
+ g.score = 810.0
+ g.toggle_pause()
+ assert("Best Daily score: 1,200 pts" in g.message.text and "150 pts over your last run." in g.message.text, g.message.text)
+ g.score = 659.0
+ g.refresh_pause_summary()
+ assert("1 pt under your last run." in g.message.text)
+ g.score = 660.0
+ g.refresh_pause_summary()
+ assert("Matched your last run." in g.message.text)
+ g.history[1]["score"] = 1200
+ g.refresh_pause_summary()
+ assert("Best Daily score: 1,200 pts" in g.message.text and not "your last run" in g.message.text)
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

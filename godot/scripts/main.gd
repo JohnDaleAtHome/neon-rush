@@ -1397,6 +1397,7 @@ func refresh_pause_summary():
     message.text += "\n%s pts to beat Daily best" % format_result_number(1 - ahead)
    else:
     message.text += "\nBest Daily score: %s pts" % format_result_number(best_pts)
+  message.text += pause_last_run_line()
  elif mode == "chase":
   var danger := "Last heart  /  %s" % pause_shadow_text() if hearts == 1 else "%s  /  Hearts %d" % [pause_shadow_text(), hearts]
   message.text = "PAUSED - your run is frozen.\n%s\n%s\nTime %s · %s" % [danger, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]

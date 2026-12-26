@@ -275,6 +275,18 @@ func run():
  var stats_scroll := stats_panel.get_child(0) as ScrollContainer
  var stats_pickers: Array = stats_panel.get_meta("controller_page_pickers")
  assert(stats_pickers.size() == 2)
+ var initial_stats_focus := root.gui_get_focus_owner()
+ key(KEY_PAGEDOWN)
+ await process_frame
+ var keyboard_target := root.gui_get_focus_owner()
+ assert(stats_scroll.scroll_vertical > 0, "PageDown scrolls the Stats overview")
+ assert(keyboard_target != initial_stats_focus and stats_scroll.get_global_rect().encloses(keyboard_target.get_global_rect()), "PageDown moves focus off the hidden Close button")
+ key(KEY_ENTER)
+ await process_frame
+ assert(g.popup_stack.back() == stats_panel, "Enter does not close Stats from a different page")
+ key(KEY_HOME)
+ await process_frame
+ assert(stats_scroll.scroll_vertical == 0 and stats_scroll.get_global_rect().encloses(root.gui_get_focus_owner().get_global_rect()), "Home returns to the overview with visible focus")
  pad_button(JOY_BUTTON_RIGHT_SHOULDER)
  await process_frame
  assert(stats_scroll.scroll_vertical > 0, "the shoulder pages the Stats overview")

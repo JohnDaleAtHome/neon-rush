@@ -863,8 +863,11 @@ func input_action(code: int):
 func _unhandled_key_input(event):
  if not popup_stack.is_empty():
   if event.is_pressed() and not event.is_echo():
-   if event.keycode == KEY_ESCAPE: popup_stack.back().queue_free()
-   else: popup_page_key(event.keycode)
+   var top: PanelContainer = popup_stack.back()
+   if event.keycode == KEY_ESCAPE: top.queue_free()
+   elif popup_page_key(event.keycode) and top.has_meta("keyboard_visible_page_focus"):
+    # Page keys must not leave Enter targeting an offscreen Stats action.
+    focus_visible_popup_control(top.get_child(0) as ScrollContainer)
   get_viewport().set_input_as_handled()
   return
  if not event.is_pressed() or event.is_echo(): return
@@ -7177,6 +7180,7 @@ func open_stats(focus_export: bool = false):
  stats_popup.set_meta("controller_page_pickers", [filter, order])
  stats_popup.set_meta("controller_menu_back", true)
  stats_popup.set_meta("controller_visible_page_focus", true)
+ stats_popup.set_meta("keyboard_visible_page_focus", true)
  enable_popup_reading_focus(scroll)
  var limit = CheckButton.new()
  list.add_child(limit)

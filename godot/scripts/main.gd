@@ -13,6 +13,7 @@ const FROST_CROSSING_SECONDS = 18.0
 # C2043: the run history keeps a fixed window; name the cap where a player sees it.
 const HISTORY_LIMIT = 20
 const STARTING_HEARTS = 3
+const RUNNER_TINTS = {"pink": Color("e7a3ba"), "mint": Color("9ed6af"), "violet": Color("ba9cdd")}
 const LEVEL_NAMES = ["Neon Meadow", "Silver Dunes", "Cinnamon Grove", "Storm Sea", "Shadow Comet", "Guanghan Palace"]
 const PIECES = ["Moon Dew Vial", "Silver Lantern", "Cinnamon Blossom", "Tide Pearl", "Eclipse Key"]
 const CROSSING_PIECE_CUES = ["MOON DEW", "LANTERN", "BLOSSOM", "PEARL", "KEY"]
@@ -6388,7 +6389,7 @@ func apply_runner_shape():
   arrays[Mesh.ARRAY_NORMAL] = normals
   mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
   runner_variant.mesh = mesh
- var color = Color("9ed6af") if options.color == "mint" else Color("ba9cdd") if options.color == "violet" else Color("e7a3ba")
+ var color = RUNNER_TINTS.get(options.color, RUNNER_TINTS.pink)
  if options.gold and gold_unlocked: color = Color("ffdc78")
  runner_variant.material_override = material(color,true)
 
@@ -6398,7 +6399,7 @@ func apply_bunny_tint(node: Node):
    var src = node.mesh.surface_get_material(i)
    if src is StandardMaterial3D and String(src.resource_name) in ["Bunny_Secondary", "Eye_White"]:
     var m = src.duplicate()
-    if String(src.resource_name) == "Bunny_Secondary": m.albedo_color = Color("9ed6af") if options.color == "mint" else Color("ba9cdd") if options.color == "violet" else Color("e7a3ba")
+    if String(src.resource_name) == "Bunny_Secondary": m.albedo_color = RUNNER_TINTS.get(options.color, RUNNER_TINTS.pink)
     if String(src.resource_name) == "Eye_White" and options.gold and gold_unlocked:
      m.albedo_color = Color("ffdc78")
      m.vertex_color_use_as_albedo = false
@@ -6742,7 +6743,11 @@ func open_settings():
  list.add_child(swipe_note)
  var runner_heading = settings_heading(list, "RUNNER APPEARANCE", settings_headings, settings_jump)
  var colors = OptionButton.new()
- for label in ["Runner tint: pink","Runner tint: mint","Runner tint: violet"]: colors.add_item(label)
+ for key in ["pink", "mint", "violet"]:
+  var swatch := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
+  swatch.fill_rect(Rect2i(1, 0, 14, 16), RUNNER_TINTS[key])
+  swatch.fill_rect(Rect2i(0, 1, 16, 14), RUNNER_TINTS[key])
+  colors.add_icon_item(ImageTexture.create_from_image(swatch), "Runner tint: " + key)
  colors.selected = ["pink","mint","violet"].find(options.color)
  colors.item_selected.connect(func(i): options.color = ["pink","mint","violet"][i]; save_options(); apply_options())
  list.add_child(colors)

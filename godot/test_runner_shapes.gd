@@ -20,7 +20,11 @@ func run():
  for child in list.get_children():
   if child is CheckButton and child.text == "Gold accents": gold = child
   if child is OptionButton and child.get_item_text(0) == "Runner tint: pink": tint = child
- assert(gold != null and tint != null)
+ assert(gold != null and tint != null and tint.selected == 1)
+ for i in range(tint.item_count):
+  var icon := tint.get_item_icon(i)
+  assert(icon != null and icon.get_size() == Vector2(16, 16))
+  assert(icon.get_image().get_pixel(8, 8).is_equal_approx(Color(["e7a3ba", "9ed6af", "ba9cdd"][i])))
  var note: Label = list.get_node("GoldTintNote")
  assert(not note.visible)
  gold.button_pressed = true

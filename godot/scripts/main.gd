@@ -2881,6 +2881,9 @@ func _process(dt):
    beat_countup_args[6] = format_breakdown_parts(shown_parts)
   var prior_lines := message.get_line_count()
   message.text = beat_countup_title + "\n\n" + format_run_result(beat_countup_args)
+  # The animated numbers are still the same card. Reflow a newly wrapped
+  # bonus row without sending a player who has paged down back to the top.
+  if summary_scrolls(): summary_scroll_last_text = message.text
   # The zeroed first frame can be shorter than the final breakdown.
   # Keep the backing and Retry button clear of newly visible bonus lines.
   if message.get_line_count() != prior_lines: adapt_layout()

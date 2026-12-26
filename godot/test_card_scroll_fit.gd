@@ -205,5 +205,32 @@ func run():
  assert(buttons_inside(g), "portrait keeps every action on screen")
  assert(not g.summary_scrolls(), "a card that fits does not scroll")
  assert(g.message.position.y == 145.0, "the portrait message keeps its anchor: %s" % g.message.position.y)
+ # Counting a score in a short card can add a wrapped bonus row mid-read.
+ root.size = Vector2i(1082, 500)
+ for i in range(4): await process_frame
+ g.options.motion_system = false
+ g.options.motion = false
+ long_chase(g)
+ g.score = 8120
+ g.chain_bonus = 25
+ g.jump_bonus = 15
+ g.risk_bonus = 15
+ g.finish_run("A tall block caught you.", "RUN OVER", "Tall block. Switch lanes.")
+ for i in range(4): await process_frame
+ assert(g.summary_scrolls() and g.beat_countup_target == 8120)
+ g.summary_cue.pressed.emit()
+ var read_offset := int(g.summary_scroll.scroll_vertical)
+ var lines_before := int(g.message.get_line_count())
+ assert(read_offset > 0)
+ g._process(0.2)
+ for i in range(4): await process_frame
+ assert(g.message.get_line_count() > lines_before, "the animated bonus grows the card")
+ assert(g.summary_scroll.scroll_vertical == read_offset, "reflow does not reset the page")
+ g._process(2.0)
+ assert(g.beat_countup_target < 0 and g.summary_scroll.scroll_vertical == read_offset, "the score settles without moving the reader")
+ long_chase(g)
+ g.finish_run("A tall block caught you.", "RUN OVER", "Tall block. Switch lanes.")
+ for i in range(4): await process_frame
+ assert(g.summary_scrolls() and g.summary_scroll.scroll_vertical == 0, "a new result still starts at the top")
  print("PASS card scroll fit: short screens keep every action and scroll the summary")
  quit()

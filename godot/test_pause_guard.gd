@@ -34,7 +34,7 @@ func run():
  assert(g.collect_sparks.is_empty() and not live_spark.visible, "pause clears an in-flight pickup spark")
  assert(g.hud_pulse == 0.0 and g.hud.scale == Vector2.ONE and g.hud.self_modulate == Color.WHITE, "pause rests the score chip pulse")
  assert(g.progress_pulse == 0.0 and g.progress_label.scale == Vector2.ONE and g.progress_label.self_modulate == Color.WHITE, "pause rests the dew line pulse")
- assert(g.message.text.split("\n")[2] == "25s to Cinnamon Blossom · Time 1s", g.message.text)
+ assert(g.message.text.split("\n")[2] == "25s to help the firefly · Time 1s", g.message.text)
  g._process(2)
  assert(g.elapsed == 1)
  assert(not g.progress_label.visible and not g.status_label.visible)
@@ -47,7 +47,7 @@ func run():
  assert(g.running and g.paused and g.elapsed == 1 and g.action.text == "KEEP RUN")
  assert(g.pause_button.text == "KEEP RUN")
  assert(is_equal_approx(g.pause_button.get_rect().end.x, g.get_viewport().get_visible_rect().size.x - 12.0))
- assert(g.message.text == "Exit Story Level 3 to the main menu?\nKeep Run: 25s to Cinnamon Blossom.\n1,650 pts will set your first record.\nCheckpoint kept: Cinnamon Grove.\n2 of 5 bridge pieces kept.")
+ assert(g.message.text == "Exit Story Level 3 to the main menu?\nKeep Run: 25s to help the firefly.\n1,650 pts will set your first record.\nCheckpoint kept: Cinnamon Grove.\n2 of 5 bridge pieces kept.")
  g.pause_button.pressed.emit()
  assert(g.running and not g.paused and g.discard_pending == "" and g.elapsed == 1)
  assert(g.pause_button.text == "PAUSE" and g.pause_button.size.x == 92.0)
@@ -63,7 +63,7 @@ func run():
  g.on_fresh_pressed()
  assert(g.running and g.paused and g.fresh_button.text == "DISCARD & RESTART?")
  assert(g.pause_button.text == "KEEP RUN")
- assert(g.message.text == "Restart Level 3: Cinnamon Grove?\nKeep Run: 25s to Cinnamon Blossom.\n1,650 pts will set your first record.\n2 of 5 bridge pieces kept.")
+ assert(g.message.text == "Restart Level 3: Cinnamon Grove?\nKeep Run: 25s to help the firefly.\n1,650 pts will set your first record.\n2 of 5 bridge pieces kept.")
  assert_pause_back(g)
  g.on_fresh_pressed()
  assert(g.running and not g.paused and g.elapsed == 0 and g.level == 2 and g.pieces.size() == 2)
@@ -77,7 +77,7 @@ func run():
  assert(not g.running and not g.paused and g.fresh_button.text == "NEW STORY JOURNEY")
  assert(g.stats.story.runs == before+2)
  assert(g.level == 2 and g.pieces == g.PIECES.slice(0,2))
- for early in [[1, 19.0, "Keep Run: 6s to Silver Lantern."], [3, 22.1, "Keep Run: 5s to meet the turtle."]]:
+ for early in [[1, 19.0, "Keep Run: 6s to lift the lantern."], [3, 22.1, "Keep Run: 5s to meet the turtle."]]:
   g.level = early[0]
   g.pieces = g.PIECES.slice(0, g.level)
   g.start_level()
@@ -169,7 +169,7 @@ func run():
  assert("Last heart   Bridge 4 / 5" in g.hud.text and "Shadow 4.2m" in g.hud.text)
  g.toggle_pause()
  # C1851: Shadow Comet names the treats that clear the TOO CLOSE band too.
- assert("14s to Eclipse Key · 0 pts · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\n2 more treats to clear TOO CLOSE.\nGrab treats to push Shadow back." in g.message.text, g.message.text)
+ assert("14s to offer a mochi · 0 pts · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\n2 more treats to clear TOO CLOSE.\nGrab treats to push Shadow back." in g.message.text, g.message.text)
  assert_pause_back(g)
  g._process(2)
  assert(g.elapsed == 14.0 and is_equal_approx(g.shadow_gap, 4.2))
@@ -182,7 +182,7 @@ func run():
  g.on_action()
  assert(not g.paused and g.shield)
  g.shield = false
- for edge in [[14.0, 6.0, "Keep Run: 14s to Eclipse Key."], [24.9, 6.0, "Keep Run: 4s to offer a mochi."], [24.9, 5.99, "Keep Run: Shadow close. Grab treats."], [25.0, 4.2, "Keep Run: 3s to offer a mochi."]]:
+ for edge in [[14.0, 6.0, "Keep Run: 14s to offer a mochi."], [24.9, 6.0, "Keep Run: 4s to offer a mochi."], [24.9, 5.99, "Keep Run: Shadow close. Grab treats."], [25.0, 4.2, "Keep Run: 3s to offer a mochi."]]:
   g.elapsed = edge[0];g.shadow_gap = edge[1]
   for destination in ["menu", "restart"]:
    g.toggle_pause()

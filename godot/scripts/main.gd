@@ -1172,15 +1172,8 @@ func story_piece_seconds_left() -> int:
  return maxi(1, ceili(STORY_DURATIONS[level] - elapsed))
 
 func pause_story_piece_goal() -> String:
- var remaining := story_piece_seconds_left()
- if remaining <= 5:
-  if level == 1: return "%ds to lift the lantern" % remaining
-  if level == 2: return "%ds to help the firefly" % remaining
-  if level == 3: return "%ds to meet the turtle" % remaining
-  # C1840: "4s to mochi offer" was not a sentence - match the other levels'
-  # verb phrasing (and the OFFER A MOCHI button).
-  if level == 4: return "%ds to offer a mochi" % remaining
- return "%ds to %s" % [remaining, PIECES[level]]
+ # The timer opens a choice; it does not award the piece yet.
+ return "%ds to %s" % [story_piece_seconds_left(), story_encounter_goal(level)]
 
 func pause_mission_summary() -> String:
  var text: String
@@ -7492,12 +7485,15 @@ func clamp_popup_on_screen(pm: PopupMenu) -> void:
  var screen: Vector2 = get_viewport().get_visible_rect().size
  pm.position = Vector2i(pm.position.x, mini(pm.position.y, maxi(4, int(screen.y - pm.size.y - 4))))
 
+func story_encounter_goal(chapter: int) -> String:
+ return {1: "lift the lantern", 2: "help the firefly", 3: "meet the turtle", 4: "offer a mochi"}[chapter]
+
 # C2087: the goal sentence for one story chapter, shared by the resume card
 # (C2084) and the reunion card so both describe a chapter the same way.
 func chapter_goal_text(chapter: int, brief := false) -> String:
  if chapter >= 5: return "reunite the moons." if brief else "Calm the Guardian to reunite the moons."
  if chapter == 0: return "Collect %d dew drops, then take the vial." % MEADOW_DEW_GOAL
- var piece_goal: String = {1: "lift the lantern", 2: "help the firefly", 3: "meet the turtle", 4: "offer a mochi"}[chapter]
+ var piece_goal := story_encounter_goal(chapter)
  # On a clear card, keep the preview short enough to leave the encounter visible.
  if brief: return piece_goal + "."
  return "Survive %ds, then %s." % [STORY_DURATIONS[chapter], piece_goal]

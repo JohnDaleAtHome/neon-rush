@@ -1565,16 +1565,23 @@ func request_discard(destination: String):
  if destination == "restart":
   if elapsed > 0:
    if mode == "story": record_story_attempt("discarded for restart")
-   else: record_endless_attempt("discarded for restart")
+   else: record_endless_attempt(endless_discard_outcome(true))
   start_level()
  else: return_menu()
+
+# The Mission clear is earned before the optional Starlight round.
+func endless_discard_outcome(restarting: bool) -> String:
+ if mode == "mission" and finale and boss_hp <= 0:
+  if finale_stars == 0: return "Mission cleared · Left Starlight early"
+  return "Mission cleared · Left with %d bonus %s" % [finale_stars, "star" if finale_stars == 1 else "stars"]
+ return "discarded for restart" if restarting else "discarded"
 
 func return_menu():
  clear_encounter()
  reset_discard_prompt()
  if elapsed > 0 and not campaign_run_recorded:
   if mode == "story": record_story_attempt("discarded")
-  else: record_endless_attempt("discarded")
+  else: record_endless_attempt(endless_discard_outcome(false))
  running = false
  paused = false
  for item in entities: item.queue_free()

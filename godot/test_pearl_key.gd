@@ -82,6 +82,15 @@ func run():
  sea();g.input_action(-1);g.toggle_pause()
  check("RIGHT/→ to center" in g.message.text and g.lane==0,"wave lane pause names the safe right button and key")
  g.toggle_pause()
+ # The pause card points out a near hazard only in the current lane.
+ g.options.buttons = true
+ sea();step(2.0);g.input_action(-1);g.toggle_pause()
+ check("Left wave ahead: JUMP or Space.\nRight arch: SLIDE or Down." in g.message.text, "near wave is first when paused in its lane")
+ g.options.buttons = false
+ sea();step(3.4);g.input_action(1);g.toggle_pause()
+ check("Right arch ahead: swipe down or Down key.\nLeft wave: swipe up or Space." in g.message.text, "near arch is first and names the active swipes")
+ sea();step(2.9);g.input_action(-1);g.toggle_pause()
+ check("Left wave ahead" not in g.message.text, "a wave already passed does not warn again")
  # A scripted crossing has no hazard instructions.
  g.mode="story";g.level=0;g.pieces=[];g.start_level();g.begin_unlock();g.toggle_pause()
  check(g.message.text.begins_with("PAUSED - your run is frozen.\nBridge crossing:") and g.message.text.ends_with("No moves needed.\nMoon Dew Vial saves on arrival.") and "Waves:" not in g.message.text,"scripted crossing says no input is needed")

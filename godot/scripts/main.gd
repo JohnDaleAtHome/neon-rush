@@ -1244,7 +1244,7 @@ func toggle_pause():
    var paused_title := "PAUSED - Pearl saves at the exit." if playable_sea_exit() else "PAUSED - your run is frozen."
    message.text = "%s\n%s\nNext: %s%s" % [paused_title, crossing, LEVEL_NAMES[level + 1], hearts_note]
    if playable_sea_exit():
-    message.text += "\nLeft wave: JUMP or Space.\nRight arch: SLIDE or Down." if options.buttons else "\nLeft wave: swipe up or Space.\nRight arch: swipe down or Down key."
+    message.text += "\n" + pause_sea_exit_controls()
    else: message.text += "\nNo moves needed.\n%s saves on arrival." % PIECES[level]
   elif mode == "story" and level == 4:
    # C1866: Shadow Comet was the one story pause that never named the run's
@@ -4409,6 +4409,17 @@ func playable_sea_exit() -> bool:
 
 func mission_guardian_intro() -> String:
  return "Match its lane: LEFT/RIGHT or ←/→.\nFIRE or F: 2 hits per shield opening." if options.buttons else "Match its lane: swipe left/right or ←/→.\nFIRE or F: 2 hits per shield opening."
+
+func pause_sea_exit_controls() -> String:
+ var jump_input := "JUMP or Space." if options.buttons else "swipe up or Space."
+ var slide_input := "SLIDE or Down." if options.buttons else "swipe down or Down key."
+ # Prioritize the approaching obstacle in the current lane, not one the
+ # player has already passed. The center-route hint remains the safe option.
+ for hazard in entities:
+  if hazard.get_meta("lane", -1) != lane or hazard.position.z < -8.0 or hazard.position.z >= 0.0: continue
+  if hazard.get_meta("kind", "") == "low": return "Left wave ahead: %s\nRight arch: %s" % [jump_input, slide_input]
+  if hazard.get_meta("kind", "") == "beam": return "Right arch ahead: %s\nLeft wave: %s" % [slide_input, jump_input]
+ return "Left wave: %s\nRight arch: %s" % [jump_input, slide_input]
 
 func pause_frost_crossing_controls() -> String:
  var arch_input := "SLIDE or Down." if options.buttons else "swipe down or Down key."

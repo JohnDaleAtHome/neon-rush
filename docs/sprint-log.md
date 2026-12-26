@@ -10782,3 +10782,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2071-save-warning-export-jump.gd` seeds four records blocks above export. Inspected 390x844 before/after captures (`docs/sprint-shots/c2071-save-export-*.png`): focus moved from CLOSE at scroll 0 to EXPORT JSON with both export options and the overview shortcut onscreen. Regression verifies no file is written on opening, no run/pause changes, and nested focus returns to the warning.
 - Targeted 4/4. Full native regression 113/113 on exact code commit 998c69e2 (`/tmp/logs-sw79`), recorded before push. No deployment or release.
 - Commit: 998c69e2.
+
+## C2072 - mark the saved time record in survival-sorted history (Dec 26, SGT)
+- Sorting Run History by Longest survival now labels runs that match a positive saved time record, including ties. It does not treat the top visible row as a record when the true record aged out. Other sort views and the saved row order are unchanged.
+- `docs/sprint-probes/c2072-history-time-record.gd` shows two runs tied at 1m 41s and a shorter 1m 30s run. Inspected 390x844 before/after captures (`docs/sprint-shots/c2072-time-record-*.png`): only the two record ties get LONGEST TIME, on their existing metadata lines, and the footer still fits. Regression also checks that absent records get no marker.
+- Targeted 4/4. Full native regression 113/113 on exact code commit 3ff2b0f6 (`/tmp/logs-sw80`), recorded before push. No deployment or release.
+- Commit: 3ff2b0f6.

@@ -82,11 +82,9 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   NEW BEST cue (C1959/C1961), the gold goal line in the run ("EARN GOLD:"),
   the gold checkered tape in the guide, and a distance-record results title
   ("<MODE> DISTANCE RECORD").
-- Open candidates for a future cycle: the results title names only the distance
-  record when a run sets both a distance record and a new best score; the export
-  note still hardcodes "your last 20 recorded attempts" instead of
-  HISTORY_LIMIT; the pause card offers only on/off sound while Settings now has
-  a volume level.
+- C2062 now names both records when both are beaten; C2063 previews the actual
+  number of exported attempts. The pause card offers only on/off sound while
+  Settings now has a volume level; see C2040 before revisiting this.
 
 ## C1961 - chip-settle regression test, level-cleared card verified (Dec 25 12:39 SGT)
 - Added `godot/test_chip_settle.gd`: for easy, normal, hard and chase it starts a

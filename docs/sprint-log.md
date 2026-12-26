@@ -10728,3 +10728,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected the 320x568 before/after captures under `docs/sprint-shots/c2062-two-records-*.png`. The combined headline stays on one line and results controls keep their positions. Fixture: `docs/sprint-probes/c2062-two-records.gd`; regression covers both, distance-only, the tie and caught Chase.
 - Targeted 4/4. Full native regression 113/113 on exact code commit 4c4aefcb (`/tmp/logs-sw69`), recorded before push. No deployment or release.
 - Commit: 4c4aefcb.
+
+## C2063 - preview what the stats exports will contain (Dec 26, SGT)
+- Before clicking JSON or CSV, the player can see how many saved attempts the file will include. When there are none, the preview says so and explains the CSV will contain column headers only. A full history says the latest 20. File formats and data are unchanged.
+- Inspected 390x844 before/after captures under `docs/sprint-shots/c2063-export-preview-*.png` from `docs/sprint-probes/c2063-export-preview.gd`. The empty history previously advertised 20 attempts; the corrected note is one line shorter and both buttons stay visible. Native regression asserts empty, singular, plural and capped cases, plus export file contents.
+- Targeted 2/2, then full native regression 113/113 on exact code commit c51505db (`/tmp/logs-sw70`), recorded before push. No deployment or release.
+- Commit: c51505db.

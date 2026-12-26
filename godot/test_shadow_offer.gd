@@ -24,6 +24,8 @@ func run():
    g.layout_encounter(size)
    assert(actor.position.is_equal_approx(pos) and art.position.is_equal_approx(local))
    assert(g.story_props[1].position.is_equal_approx(labelpos))
+   if size == Vector2(844,390):
+    assert(g.camera.unproject_position(labelpos).is_equal_approx(Vector2(size.x / 2.0, size.y * 0.65)), "the caption sits below the landscape vignette")
    assert(is_equal_approx(art.scale.x,1.45 if size==Vector2(844,390) else 1.0))
    assert(g.pieces==pieces and g.pending_advance and not g.running)
  g.on_action()

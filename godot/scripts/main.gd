@@ -6367,8 +6367,11 @@ func layout_encounter(size: Vector2):
  if level in [0,1,2,3] and wide and size.y>=600:
   for prop in story_props:
    if prop is Label3D: prop.position=camera.project_position(Vector2(size.x/2,size.y*0.43),8.0)
- if level==4 and wide and size.y>=600:
-  story_props[1].position=camera.project_position(Vector2(size.x/2,size.y*.37),8.0)
+ if level == 4 and wide:
+  # The short card now has a third story line for the next chapter. Put the
+  # caption below the Shadow pair, clear of that line and the action button.
+  var caption_y := size.y * (0.65 if raised else 0.37)
+  story_props[1].position = camera.project_position(Vector2(size.x / 2.0, caption_y), 8.0)
 
 func decorate_hazard(hazard: MeshInstance3D, kind: String):
  if kind == "tall" and mode == "story" and level == 1:

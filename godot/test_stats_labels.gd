@@ -102,6 +102,21 @@ func run():
   var recent_heading := "RECENT RUNS · 5 of latest %d\n" % count if count == g.HISTORY_LIMIT else "RECENT RUNS · 5 of %d\n" % count
   assert(recent_heading in "\n".join(texts) and g.history.size() == count)
   g.popup_stack.back().free()
+ g.history.assign([
+  {"mode":"mission", "score":870, "distance":252, "treats":6, "seconds":40, "outcome":"Mission complete! Mochi gathered, frost crossed, guardian calmed. 0 starlight caught."},
+  {"mode":"mission", "score":800, "distance":240, "treats":6, "seconds":39, "outcome":"Mission cleared · Left Starlight early"},
+  {"mode":"mission", "score":790, "distance":230, "treats":6, "seconds":37, "outcome":"Mission cleared · Left with 1 bonus star"},
+  {"mode":"mission", "score":940, "distance":280, "treats":6, "seconds":45, "outcome":"discarded"},
+  {"mode":"mission", "score":920, "distance":260, "treats":6, "seconds":42},
+ ])
+ var before_csv: String = g.stats_csv()
+ g.open_stats()
+ texts.clear()
+ collect_labels(g, texts)
+ var overview: String = texts.filter(func(t): return t.begins_with("RECENT RUNS"))[0]
+ assert(overview.count("MISSION\u00a0CLEAR") == 3, overview)
+ assert("MISSION  940 pts" in overview and "MISSION  920 pts" in overview)
+ assert(g.stats_csv() == before_csv)
  print("PASS independent record labels, Story level attempts, cumulative totals and no data mutation")
  quit()
 func collect_labels(node: Node, texts: Array):

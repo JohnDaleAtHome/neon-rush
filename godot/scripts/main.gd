@@ -7284,6 +7284,12 @@ func open_stats(focus_export: bool = false):
     var daily_outcome := str(entry.get("outcome", ""))
     if daily_outcome == DAILY_REPLAY_FINISH_OUTCOME or daily_outcome.begins_with(DAILY_REPLAY_HIT_PREFIX):
      mode_tag = "DAILY\u00a0REPLAY"
+   elif str(entry.get("mode", "")) == "mission":
+    var mission_outcome := str(entry.get("outcome", ""))
+    # A clear remains a clear when the player leaves optional Starlight early.
+    # Mark only saved clears, never infer one from a high score or distance.
+    if mission_outcome.begins_with("Mission complete! ") or mission_outcome.begins_with("Mission cleared · "):
+     mode_tag = "MISSION\u00a0CLEAR"
    # C2021: these rows printed raw numbers ("4200 pts") while every other
    # readout in the game groups thousands ("4,200 pts") - same number, two
    # spellings, in the same popup as the records block below.

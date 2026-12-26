@@ -644,6 +644,20 @@ func run():
   assert("Best 150" in g.message.text)
   assert((gold_case[2] in g.message.text) if gold_case[2] != "" else ("Gold:" not in g.message.text))
 
+ # A far miss on the first attempt teaches the locked Gold goal, without
+ # adding another line to later results or displacing the near-goal shortfall.
+ var old_gold_unlocked: bool = g.gold_unlocked
+ for example in [[false, 0, 79.0, 2, true], [false, 1, 79.0, 2, false], [true, 0, 79.0, 2, false], [false, 0, 240.0, 9, false]]:
+  g.gold_unlocked = example[0]
+  g.stats["easy"] = {"best": 0, "distance": 0, "treats": 0, "seconds": 0, "runs": example[1]}
+  g.start_level()
+  g.distance = example[2]
+  g.collected = example[3]
+  g.finish_run("test")
+  assert(("Unlock Gold: 250m + 10 treats in one run." in g.message.text) == example[4], g.message.text)
+  if example[2] == 240.0: assert("Gold: 10m and 1 treat short" in g.message.text)
+ g.gold_unlocked = old_gold_unlocked
+
  # Read out the near-best margin with the right unit and cutoff.
  for near_case in [[1001, 1000, "1 point short!"], [100, 90, "10 points short!"], [99, 89, ""], [1000, 1000, "Best 1,000 pts - matched!"], [25000, 23900, "Best 25,000 pts - 1,100 points short!"], [0, 0, ""]]:
   g.stats["easy"] = {"best": near_case[0], "distance": 0, "treats": 0, "seconds": 0, "runs": 1}

@@ -5365,6 +5365,9 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   elif distance >= 225.0 and distance < 250.0 and collected >= 8 and collected < 10:
    var missing := 10 - int(collected)
    result_note += "\nGold: %dm and %d %s short" % [250 - int(distance), missing, "treat" if missing == 1 else "treats"]
+  elif not gold_unlocked and int(record.get("runs", 0)) == 1:
+   # A first run that ended early did not show what its Gold tracker was for.
+   result_note += "\nUnlock Gold: 250m + 10 treats in one run."
  if mode == "daily":
   var remaining := DAILY_GOAL - int(distance)
   var current_route: bool = rng.seed == daily_seed()

@@ -4933,6 +4933,9 @@ func update_hud():
   if finale:
    var starlight_left := starlight_seconds_left()
    message.text = ("STARLIGHT · %ds LEFT" if starlight_left <= 3 else "THE SKY CLEARS · %ds LEFT") % starlight_left
+   # The tally replaces the opening movement hint after the first catch.
+   if finale_stars > 0:
+    message.text += " · LEFT/RIGHT" if options.buttons else " · SWIPE/← →"
    progress_label.text=live_starlight_cue()
   elif guardian_aim_event=="warning":
    var in_aim_lane: bool = lane == guardian_aim.target_lane

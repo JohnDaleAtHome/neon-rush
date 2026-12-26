@@ -8,6 +8,7 @@ var meadow_bale_material: StandardMaterial3D
 
 const LANES = [-2.2, 0.0, 2.2]
 const DAILY_GOAL = 300
+const BEST_TAPE_REVEAL_M = 90.0
 const FROST_CROSSING_SECONDS = 18.0
 # C2043: the run history keeps a fixed window; name the cap where a player sees it.
 const HISTORY_LIMIT = 20
@@ -1003,6 +1004,11 @@ func pause_tape_line() -> String:
  if mode not in ["easy", "normal", "hard", "daily"]: return ""
  var best_m := int(stats.get(mode, {}).get("distance", 0))
  if best_m <= 0: return ""
+ var meters_to_tape: float = best_m - distance
+ if meters_to_tape > 0.0 and meters_to_tape < BEST_TAPE_REVEAL_M:
+  return "\nGold tape at %sm · %sm ahead." % [format_result_number(best_m), format_result_number(ceili(meters_to_tape))]
+ if int(distance) == best_m:
+  return "\nGold tape reached · 1m to beat best."
  return "\nGold tape at %sm%s." % [format_result_number(best_m), " · passed" if int(distance) > best_m else ""]
 
 func pause_best_lead() -> String:
@@ -3165,7 +3171,7 @@ func _process(dt):
    if feel_allowed():
     spawn_score_pop(player.position + Vector3(0, 1.8, 0), "BEST DISTANCE!", Color("ffd76a"), true)
     spawn_burst(player.position + Vector3(0, 1.1, 0), Color("ffd76a"), 10, 2.6, 3.0)
-  elif tape_left < 90:
+  elif tape_left < BEST_TAPE_REVEAL_M:
    if best_tape == null:
     # W26 cycle 76: checkered finish-line tape - gold/dark squares read as a
     # finish line up close while the gold band still reads at distance.

@@ -824,6 +824,14 @@ func run():
  g.toggle_pause()
  g.stats.erase("normal")
  g.history = []
+ # A visible tape names the gap as well as the target; reaching the whole
+ # meter does not yet beat the recorded distance.
+ g.mode = "normal"
+ g.stats.normal = {"best":1000, "distance":240, "runs":4}
+ for item in [[150.0, "Gold tape at 240m."], [227.2, "Gold tape at 240m · 13m ahead."], [239.9, "Gold tape at 240m · 1m ahead."], [240.8, "Gold tape reached · 1m to beat best."], [241.0, "Gold tape at 240m · passed."]]:
+  g.distance = item[0]
+  assert(g.pause_tape_line().strip_edges() == item[1], g.pause_tape_line())
+ assert(g.stats.normal.distance == 240)
  # Preview a new distance best without writing it until the player confirms.
  for discard in [["chase", "restart"], ["normal", "menu"]]:
   g.mode = discard[0]

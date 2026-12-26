@@ -168,8 +168,11 @@ func run():
  g.toggle_pause()
  assert(g.message.text.contains("Shield blocks 1 hit"))
  var tape_line := ""
- if int(g.stats.get("daily", {}).get("distance", 0)) > 0:
-  tape_line = "\nGold tape at %sm." % g.format_result_number(int(g.stats.daily.distance))
+ var recorded_distance := int(g.stats.get("daily", {}).get("distance", 0))
+ if recorded_distance >= g.DAILY_GOAL:
+  tape_line = "\nMint tape marks the %dm finish." % g.DAILY_GOAL
+ elif recorded_distance > 0:
+  tape_line = "\nGold tape at %sm." % g.format_result_number(recorded_distance)
  assert(("1,284 pts · %sm · 1 treat · Time 1m 08s" % g.format_result_number(int(g.distance)) + tape_line + "\nToday's clear is kept.\nBest Daily score: %s pts" % g.format_result_number(recorded_best)) in g.message.text)
  g._process(2.0)
  assert(g.elapsed == 68.9)
@@ -454,21 +457,29 @@ func run():
   assert(("Keep your 7-day streak" in g.message.text) == (scenario[0] == 1 and scenario[1]), g.message.text)
   if not scenario[1]: assert("Next run uses today's new route." in g.message.text, g.message.text)
   elif scenario[0] == 2: assert("short of streak day 1" in g.message.text, g.message.text)
- # C2076: the Daily finish line is a mint tape on the track, and the gold tape
- # already marks the goal when the saved best distance is the goal itself.
+ # Keep mint at the Daily finish even when a recorded run reached it.
+ # A long frame can record a distance past the finish, not a new target.
  g.stats.daily = {"best": 1200, "distance": 240, "treats": 6, "seconds": 30, "runs": 3}
  g.stats.daily_last_date = g.date_days_ago(1)
  g.stats.daily_streak = 2
  g.start_level()
  assert(g.goal_tape_dist == g.DAILY_GOAL and g.goal_tape == null, "the goal tape starts hidden")
  g.spawn_time = 999.0
- g.distance = 288.0
+ g.distance = 232.0
  g._process(0.016)
  assert(g.goal_tape != null and is_instance_valid(g.goal_tape), "the finish line shows on approach")
  assert(abs(g.goal_tape.position.z + (g.DAILY_GOAL - g.distance)) < 1.0, "the finish line sits at the goal")
- g.stats.daily["distance"] = g.DAILY_GOAL
- g.start_level()
- assert(g.goal_tape_dist == -1 and g.goal_tape == null, "a saved best at the goal leaves the gold tape to mark it")
+ assert(g.best_tape != null and is_instance_valid(g.best_tape), "an earlier distance record still has a gold tape")
+ for record_m in [g.DAILY_GOAL, g.DAILY_GOAL + 1]:
+  g.stats.daily["distance"] = record_m
+  g.start_level()
+  g.spawn_time = 999.0
+  g.distance = 292.0
+  g._process(0.016)
+  assert(g.goal_tape_dist == g.DAILY_GOAL and is_instance_valid(g.goal_tape) and g.best_tape == null and g.best_tape_dist == -1, "the clear line stays mint and has no overlapping gold marker")
+  g.toggle_pause()
+  assert("Mint tape marks the 300m finish." in g.message.text and "Gold tape" not in g.message.text, "Pause does not give an unreachable tape target")
+  assert(int(g.stats.daily.distance) == record_m, "the saved distance is unchanged")
  g.mode = "normal"
  g.stats["normal"] = {"best": 100, "distance": 100, "treats": 2, "seconds": 20, "runs": 1}
  g.start_level()

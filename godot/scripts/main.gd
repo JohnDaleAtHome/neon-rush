@@ -1040,6 +1040,7 @@ func pause_tape_line() -> String:
  # The gold tape marks the saved best distance; name where it sits.
  if mode not in ["easy", "normal", "hard", "daily"]: return ""
  var best_m := int(stats.get(mode, {}).get("distance", 0))
+ if mode == "daily" and best_m >= DAILY_GOAL: return "\nMint tape marks the %dm finish." % DAILY_GOAL
  if best_m <= 0: return ""
  var meters_to_tape: float = best_m - distance
  if meters_to_tape > 0.0 and meters_to_tape < BEST_TAPE_REVEAL_M:
@@ -1782,11 +1783,10 @@ func start_level(play_start_cue: bool = true):
  best_tape_dist = int(stats.get(mode, {}).get("distance", 0)) if mode in ["easy", "normal", "hard", "daily"] else -1
  if goal_tape != null and is_instance_valid(goal_tape): goal_tape.queue_free()
  goal_tape = null
- # C2076: Daily is won at a fixed 300m, yet the only tape on the track marked
- # the saved best distance - a player whose best was short of the goal ran the
- # last stretch with no finish line in sight. The gold tape already marks the
- # goal when the best distance is the goal itself.
- goal_tape_dist = DAILY_GOAL if mode == "daily" and best_tape_dist != DAILY_GOAL else -1
+ # Daily finishes at 300m even if a long frame records 301m or more. Keep
+ # one mint finish line, and draw gold only for an earlier reachable record.
+ if mode == "daily" and best_tape_dist >= DAILY_GOAL: best_tape_dist = -1
+ goal_tape_dist = DAILY_GOAL if mode == "daily" else -1
  shield = false
  shield_time = 12
  magnet_time = 0

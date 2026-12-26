@@ -5255,7 +5255,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # Name the distance record after the live HUD disappears, without
  # adding a line to the compact results card.
  if title_override.is_empty() and mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) > previous_distance:
-  beat_title = "%s DISTANCE RECORD" % display_mode(mode)
+  beat_title = ("%s SCORE + DISTANCE RECORDS" if is_new_best else "%s DISTANCE RECORD") % display_mode(mode)
  # C1862: the results best line was the last place a score appeared without its
  # unit ("Best 320 - first record!"); the HUD and the pause card say pts.
  var best_unit := " pt" if int(record.best) == 1 else " pts"

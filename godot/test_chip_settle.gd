@@ -137,9 +137,10 @@ func run():
   g.start_level()
   g.set_process(false)
   g.distance = meters
-  g.score = 2600
+  g.score = 4300 if meters == 900 else 2600
   g.finish_run("The Shadow caught up.", "CAUGHT")
   assert(g.message.text.begins_with("CAUGHT"))
+  assert(("(NEW BEST)" in g.message.text) == (meters == 900))
   assert(("New distance record: 900m" in g.message.text) == (meters == 900))
   assert(("Matched best distance: 640m" in g.message.text) == (int(meters) == 640))
  for tie_mode in ["easy", "normal", "hard"]:
@@ -152,5 +153,14 @@ func run():
   g.finish_run("A hit ended the run.")
   assert(g.message.text.begins_with(g.display_mode(tie_mode) + " RUN COMPLETE"))
   assert("Matched best distance: 160m" in g.message.text and int(g.stats[tie_mode].distance) == 160)
+ for result in [[401, 161, "CLASSIC SCORE + DISTANCE RECORDS"], [400, 161, "CLASSIC DISTANCE RECORD"], [401, 160.9, "CLASSIC RUN COMPLETE"]]:
+  g.mode = "normal"
+  g.stats.normal = {"best":400,"distance":160,"treats":3,"seconds":40,"runs":1}
+  g.start_level()
+  g.set_process(false)
+  g.score = result[0]
+  g.distance = result[1]
+  g.finish_run("A hit ended the run.")
+  assert(g.message.text.get_slice("\n", 0) == result[2], g.message.text)
  print("PASS chip settles the best line after a run")
  quit()

@@ -7011,7 +7011,12 @@ func open_stats():
  list.add_child(history_heading)
  var filter = OptionButton.new()
  filter.add_item("History: all modes")
- for key in mode_names: filter.add_item(display_mode(key))
+ var history_counts := {}
+ for row in history:
+  var key := str(row.get("mode", ""))
+  history_counts[key] = int(history_counts.get(key, 0)) + 1
+ for key in mode_names:
+  filter.add_item("%s (%d)" % [display_mode(key), int(history_counts.get(key, 0))])
  list.add_child(filter)
  if history_jump != null:
   history_jump.pressed.connect(func():

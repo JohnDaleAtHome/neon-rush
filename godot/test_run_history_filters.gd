@@ -21,6 +21,9 @@ func run():
  var clear := list.get_children().filter(func(child): return child is Button and child.text == "SHOW RUNS FROM ALL MODES")[0] as Button
  var summary := list.get_child(clear.get_index() - 1) as Label
  assert(not clear.visible)
+ assert(filter.get_item_text(0) == "History: all modes")
+ assert(filter.get_item_text(1) == "STORY (1)" and filter.get_item_text(3) == "CLASSIC (1)")
+ assert(filter.get_item_text(4) == "RUSH (0)")
  filter.select(1)
  filter.item_selected.emit(1)
  assert(not clear.visible and "STORY 870 pts" in summary.text and "CLASSIC" not in summary.text)
@@ -45,6 +48,7 @@ func run():
  await process_frame
  list = g.popup_stack.back().get_child(0).get_child(0) as VBoxContainer
  filter = list.get_children().filter(func(child): return child is OptionButton)[0] as OptionButton
+ assert(filter.get_item_text(1) == "STORY (0)" and filter.get_item_text(3) == "CLASSIC (0)")
  filter.select(4)
  filter.item_selected.emit(4)
  clear = list.get_children().filter(func(child): return child is Button and child.text == "SHOW RUNS FROM ALL MODES")[0] as Button

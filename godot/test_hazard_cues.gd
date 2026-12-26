@@ -43,5 +43,16 @@ func run():
  assert(not cue.visible)
  g.toggle_pause()
  assert(cue.visible and cue.text == "JUMP" and g.camera.unproject_position(cue.global_position) == before and g.elapsed == elapsed)
+ for kind in ["low", "beam"]:
+  var obstacle = g.box(Vector3(1.4,0.4,1.2), Vector3(g.LANES[2], 0.4 if kind == "low" else 1.65, 1.09), g.hazard_color(kind))
+  obstacle.set_meta("kind", kind)
+  g.add_cue(obstacle, kind)
+  g.entities.append(obstacle)
+  var word := obstacle.get_meta("action_cue") as Label3D
+  g.refresh_hazard_cues()
+  assert(word.visible)
+  obstacle.position.z = 1.1
+  g.refresh_hazard_cues()
+  assert(not word.visible and obstacle.visible)
  print("PASS actionable upright JUMP/SLIDE/DODGE cues, including rotated low hazards and sea waves")
  quit()

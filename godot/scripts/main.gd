@@ -5140,9 +5140,9 @@ func refresh_hazard_cues():
     var bridge_label := "JUMP" if hazard.get_meta("collapsed", false) else "WAIT" if hazard.get_meta("warned", false) else "BRIDGE"
     if cue.text != bridge_label: cue.text = bridge_label
    var bolt_cleared: bool = hazard.get_meta("guardian_aim", false) and jump_scored.has(hazard.get_instance_id())
-   # Once a tall block has passed the contact window, DODGE contradicts the clear.
-   var tall_passed: bool = hazard.get_meta("kind", "") == "tall" and hazard.position.z >= 1.1
-   if hazard.get_meta("ring_judged", false) or bolt_cleared or tall_passed:
+   # An ordinary obstacle stops asking for an input once it has passed contact.
+   var obstacle_passed: bool = hazard.position.z >= 1.1 and hazard.get_meta("kind", "") in ["low", "beam", "tall"]
+   if hazard.get_meta("ring_judged", false) or bolt_cleared or obstacle_passed:
     cue.hide()
    else:
     scale_hazard_cue(cue)

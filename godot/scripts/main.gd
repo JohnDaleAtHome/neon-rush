@@ -33,6 +33,7 @@ const STORY_OUTRO_LINES = ["\"Bell's ringing louder. That way \u2014 toward the 
 const COLORS = [Color("194b36"), Color("a49db7"), Color("745032"), Color("184b68"), Color("38253f"), Color("b18c67")]
 var mode = "story"
 var discard_pending = ""
+var daily_discard_context_shown: Array = []
 var fresh_button: Button
 var guardian_feedback = ""
 var guardian_feedback_time = 0.0
@@ -1442,6 +1443,7 @@ func refresh_pause_summary():
 
 func reset_discard_prompt():
  discard_pending = ""
+ daily_discard_context_shown = []
  fresh_button.text = "NEW STORY JOURNEY"
  menu_button.text = "DISCARD RUN & GO TO MENU"
 
@@ -1502,10 +1504,16 @@ func on_fresh_pressed():
 func discard_guardian_goal() -> String:
  return "Keep Run: %d %s to beat the Guardian." % [boss_hp, "hit" if boss_hp == 1 else "hits"]
 
+func daily_discard_context() -> Array:
+ return [daily_date(), str(stats.get("daily_last_date", "")), int(stats.get("daily_streak", 0)), rng.seed]
+
 func request_discard(destination: String):
  if not running or not paused: return
- if discard_pending != destination:
+ var daily_context := daily_discard_context() if mode == "daily" else []
+ # Do not confirm yesterday's wording if the route or clear status changed.
+ if discard_pending != destination or daily_context != daily_discard_context_shown:
   discard_pending = destination
+  daily_discard_context_shown = daily_context
   action.text = "KEEP RUN"
   pause_button.text = action.text
   set_pause_exit_labels(destination)
@@ -6344,12 +6352,15 @@ func _notification(what):
    if mode == "daily":
     action.text = start_action_label()
     message.text = illustrated_menu_text()
-  elif running and paused and mode == "daily" and discard_pending.is_empty():
+  elif running and paused and mode == "daily":
    # The first two chip rows still describe the frozen run. Only the goal
    # is date-sensitive; do not lay out the hidden live meters while paused.
    var goal := daily_hud_goal_line(int(stats.get("daily", {}).get("best", 0)))
    hud.text = "%s\n%s\n%s" % [hud.text.get_slice("\n", 0), hud.text.get_slice("\n", 1), goal]
-   refresh_pause_summary()
+   if discard_pending.is_empty(): refresh_pause_summary()
+   elif daily_discard_context() != daily_discard_context_shown:
+    request_discard(discard_pending)
+    if popup_stack.is_empty(): action.grab_focus() # Keep Run is the safe default after the wording changes.
   apply_options()
  if what == NOTIFICATION_APPLICATION_FOCUS_OUT and running and not paused: toggle_pause()
 

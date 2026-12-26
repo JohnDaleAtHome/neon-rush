@@ -293,6 +293,32 @@ func run():
  g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
  assert(g.message.text == rollover_confirmation and g.action.text == "KEEP RUN")
  g.return_menu()
+ # If the day changes with a confirmation already open, refresh the wording
+ # without ending the run. Also check a second press without a focus event.
+ for destination in ["restart", "menu"]:
+  g.stats["daily_last_date"] = g.daily_date()
+  g.stats["daily_streak"] = 7
+  g.start_level()
+  g.distance = 282.0
+  g.update_hud()
+  g.toggle_pause()
+  g.request_discard(destination)
+  assert("18m to finish the replay" in g.message.text and "Today's clear and 7-day streak are kept." in g.message.text)
+  g.stats["daily_last_date"] = g.date_days_ago(1)
+  var old_seed := hash(g.date_days_ago(1)) & 0x7fffffff
+  g.rng.seed = old_seed
+  var frozen: Dictionary = g.stats.duplicate(true)
+  if destination == "restart": g.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+  else: g.request_discard(destination)
+  assert(g.running and g.paused and g.discard_pending == destination and g.action.text == "KEEP RUN")
+  assert(g.distance == 282.0 and g.rng.seed == old_seed and g.stats == frozen)
+  assert("Prior route: 18m to today's clear." in g.message.text and "Day 8 is still possible with a clear today." in g.message.text)
+  assert("replay" not in g.message.text and "Today's clear and" not in g.message.text)
+  if destination == "restart":
+   assert("Restart at 0m on today's new route." in g.message.text and "Cleared" not in g.hud.text)
+  g.on_action()
+  assert(g.running and not g.paused and g.distance == 282.0 and g.rng.seed == old_seed)
+  g.return_menu()
  # Restart/exit confirmation explains which streak goal is still possible.
  for destination in ["restart", "menu"]:
   g.stats.erase("daily_last_date")

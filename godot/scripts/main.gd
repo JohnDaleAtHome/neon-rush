@@ -5027,6 +5027,11 @@ func add_cue(hazard: Node3D, kind: String):
  # cyan SLIDE, magenta DODGE; Okabe-Ito set when the colorblind-safe
  # palette option is on - the same palette as the hazard bodies).
  label.modulate = hazard_color(kind)
+ label.set_meta("palette_kind", kind)
+ # World-specific painted or textured materials are not interchangeable
+ # with the palette-colored default obstacle bodies.
+ if hazard is MeshInstance3D and hazard.material_override is StandardMaterial3D and hazard.material_override.albedo_color == label.modulate:
+  hazard.set_meta("palette_body", true)
  label.font_size = 44
  label.pixel_size = 0.008
  label.rotation.z = -hazard.rotation.z
@@ -6535,12 +6540,23 @@ func refresh_touch_controls():
  # are inert once the guardian falls - hide it for the celebration.
  controls.get_child(4).visible = guardian_combat() and not finale
 
+func refresh_track_palette() -> void:
+ for hazard in entities:
+  if not is_instance_valid(hazard) or not hazard.has_meta("action_cue"): continue
+  var cue: Label3D = hazard.get_meta("action_cue")
+  if not is_instance_valid(cue): continue
+  var tint := hazard_color(cue.get_meta("palette_kind"))
+  cue.modulate = tint
+  if hazard.has_meta("palette_body"):
+   hazard.material_override.albedo_color = tint
+
 func apply_options():
  if visual_world_ready and visual_light_enabled != bool(options.light):
   apply_world(visual_world_index)
  apply_system_motion()
  if not feel_allowed(): clear_transient_feel()
  if not is_instance_valid(controls): return
+ refresh_track_palette()
  refresh_touch_controls()
  controls.offset_top = -110 if options.large else -88
  for child in controls.get_children(): child.custom_minimum_size.y = 78 if options.large else 56

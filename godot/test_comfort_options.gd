@@ -79,23 +79,45 @@ func run():
  assert(safe_low == Color("f0e442") and safe_beam == Color("56b4e9") and safe_tall == Color("d55e00"), "safe palette is the Okabe-Ito-derived set")
  # the three safe kinds stay mutually distinct
  assert(safe_low != safe_beam and safe_beam != safe_tall and safe_low != safe_tall, "safe kinds mutually distinct")
- # a spawned hazard carries the safe palette on body and cue
+ # Both an approaching hazard and a new spawn follow the chosen palette.
+ g.set_process(false)
  g.options.light = false
- g.mode = "daily"
+ g.options.cbsafe = false
+ g.mode = "normal"
  g.start_level()
- await process_frame
- var hazard = null
- for e in g.entities:
-  if e.has_meta("action_cue"): hazard = e; break
- if hazard != null:
-  var kind = "low"
-  # cue label color must match the shared palette for the hazard's kind
-  var cue = hazard.get_meta("action_cue")
-  var kinds = ["low", "beam", "tall", "bridge"]
-  var matched = false
-  for k in kinds:
-   if cue.modulate == g.hazard_color(k): matched = true; kind = k; break
-  assert(matched, "cue label color comes from hazard_color for some kind")
+ g.spawn_wave()
+ var hazard: MeshInstance3D = g.entities[0]
+ var kind: String = hazard.get_meta("kind")
+ var cue: Label3D = hazard.get_meta("action_cue")
+ var original_tint: Color = cue.modulate
+ var original_position: Vector3 = hazard.position
+ g.toggle_pause()
+ g.options.cbsafe = true
+ g.apply_options()
+ assert(cue.modulate != original_tint and cue.modulate == g.hazard_color(kind))
+ assert(hazard.material_override.albedo_color == cue.modulate and hazard.position == original_position)
+ g.toggle_pause()
+ var prior_count: int = g.entities.size()
+ g.spawn_wave()
+ var new_hazard: MeshInstance3D = g.entities[prior_count]
+ assert(new_hazard.get_meta("action_cue").modulate == g.hazard_color(new_hazard.get_meta("kind")))
+ g.options.cbsafe = false
+ g.apply_options()
+ assert(hazard.material_override.albedo_color == original_tint and cue.modulate == original_tint)
+ # The Meadow's textured bale keeps its world art while the JUMP label changes.
+ g.mode = "story"
+ g.level = 0
+ g.pieces = []
+ g.start_level()
+ g.spawn_wave()
+ var bale: MeshInstance3D = g.entities[0]
+ assert(bale.get_meta("kind") == "low")
+ var bale_mat: StandardMaterial3D = bale.material_override
+ var bale_tint := bale_mat.albedo_color
+ g.options.cbsafe = true
+ g.apply_options()
+ assert(bale.material_override == bale_mat and bale_mat.albedo_texture != null and bale_mat.albedo_color == bale_tint)
+ assert(bale.get_meta("action_cue").modulate == safe_low)
  g.options.cbsafe = false
 
  # The same clean slide earns no bonus across motion settings. Comfort

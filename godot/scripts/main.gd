@@ -3056,6 +3056,7 @@ func _process(dt):
   # C2078: a same-day replay was filed in the run history as a fresh clear.
   var history_note := "Daily ritual cleared - a new seeded run arrives tomorrow"
   if replaying_today: history_note = DAILY_REPLAY_FINISH_OUTCOME
+  elif not current_route: history_note = "Daily ritual cleared on the prior route"
   finish_run(daily_note, daily_title, history_note)
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).

@@ -753,7 +753,7 @@ func run():
   assert(not g.running and g.hearts == chase_catch[0] and g.action.text == "RETRY CHASE")
   var advice := "Shadow gains 1.1m a second. Grab treats." if chase_catch[0] == 3 else "Treats repel Shadow. Hits draw it in."
   assert((chase_catch[1] + "\n" + advice) in g.message.text and "Out of hearts" not in g.message.text)
-  assert(g.history[0].outcome == "The shadow caught up. Treats push it back.")
+  assert(g.history[0].outcome == chase_catch[1] + " " + advice)
  g.mode = "easy"
 
  # The deepest compact result leaves the stats button fully on screen.

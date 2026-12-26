@@ -3591,7 +3591,7 @@ func _process(dt):
     catch_result += "\n" + advice
     # W26 cycle 1808: a catch read "CHASE RUN COMPLETE", the same headline as
     # a run that simply ended. Name what ended it.
-    finish_run(catch_result, "CAUGHT", "The shadow caught up. Treats push it back.")
+    finish_run(catch_result, "CAUGHT", catch_result.replace("\n", " "))
     sound("hurt", 0.65) # The shadow reaching you sounds lower than a collision.
    return
  var ring_launched_now := false

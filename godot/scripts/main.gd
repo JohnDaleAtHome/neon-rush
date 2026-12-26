@@ -1159,21 +1159,21 @@ func pause_shield_status() -> String:
  # C2085: "Shield ready" never said what it did. Name the single hit.
  return "Shield blocks 1 hit" if shield else "No shield"
 
-func pause_power_up_time(seconds: float) -> String:
+func power_up_time(seconds: float) -> String:
  return "<0.1s" if seconds < 0.1 else "%.1fs" % seconds
 
 func pause_magnet_status() -> String:
- return "Magnet %s" % pause_power_up_time(magnet_time)
+ return "Magnet %s" % power_up_time(magnet_time)
 
 func pause_active_magnet_bonus() -> String:
  if magnet_time <= 0.0 or chain != 2 or chain_time <= 0.0: return ""
  # The bonus belongs to the chain, even if the magnet runs out first.
- if chain_time < 0.1: return "\nNext treat: +25 pts · %s left." % pause_power_up_time(chain_time)
- return "\nNext treat: +25 pts within %s." % pause_power_up_time(chain_time)
+ if chain_time < 0.1: return "\nNext treat: +25 pts · %s left." % power_up_time(chain_time)
+ return "\nNext treat: +25 pts within %s." % power_up_time(chain_time)
 
 func pause_chain_status() -> String:
  var left: int = 3 - chain
- return "%d %s to magnet (%s)" % [left, "treat" if left == 1 else "treats", pause_power_up_time(chain_time)]
+ return "%d %s to magnet (%s)" % [left, "treat" if left == 1 else "treats", power_up_time(chain_time)]
 
 func sound_button_label() -> String:
  # C2082: the pause card is the quick sound control, and it never named the Low
@@ -5006,7 +5006,9 @@ func update_hud():
   status_label.text += " | +25 CHAIN"
  elif pickup_feedback_time <= 0 and magnet_time > 0 and chain == 2 and chain_time > 0 and mode in ["easy", "normal", "hard", "chase"]:
   if shield and magnet_time < 1.0: status_label.text = "SHIELD + MAGNET %.1fs" % maxf(0.1, magnet_time)
-  status_label.text += " · 1 TREAT TO +25"
+  # The chain can expire before the magnet stops pulling. Show its own time.
+  var bonus_separator := "\n" if shield else " · "
+  status_label.text += bonus_separator + ("1 TREAT TO +25 (%s)" % power_up_time(chain_time))
  # W26 cycle 53: typewriter reveal for story intro lines - each level opens
  # with its line writing itself in (~30 chars/sec) instead of appearing
  # fully formed. Crossing lines are complete when they appear so the short

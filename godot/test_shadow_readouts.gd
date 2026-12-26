@@ -69,6 +69,23 @@ func run():
  var card: String = g.message.text
  assert("Closest Shadow 4.2m" in card, card)
  assert("Closest Shadow 4.2m · breathing room earned 1 time" in card, card)
+ # A historical near-catch must not round to the catch threshold, and a
+ # near-warning escape must not read as if Shadow never entered the band.
+ for example in [[2.531, "2.6m"], [5.991, "5.9m"]]:
+  g.start_level()
+  g.spawn_time = 999.0
+  g.shadow_gap = example[0]
+  g._process(0.01)
+  var unrounded: float = g.closest_shadow_gap
+  assert(g.running and is_equal_approx(unrounded, float(example[0]) - 0.011))
+  assert(("Shadow " + example[1]) in g.hud.text)
+  for i in range(3): treat(g)
+  assert(g.shadow_reliefs == 1)
+  g.toggle_pause()
+  assert(("Closest Shadow " + example[1]) in g.message.text and g.closest_shadow_gap <= unrounded)
+  g.toggle_pause()
+  g.finish_run("A tall block took your last heart.")
+  assert(("Closest Shadow " + example[1]) in g.message.text)
  # C1832: the pause card names the Chase distance record, with the gap when
  # the run is within a tenth of it and the record once it passes.
  g.mode = "chase"

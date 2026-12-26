@@ -888,10 +888,12 @@ func mission_wake_seconds() -> int:
  return maxi(1, int(ceil(FROST_CROSSING_SECONDS - mission_time)))
 
 func display_shadow_gap() -> float:
- # An uncaught run must not display the catch threshold prematurely.
- if shadow_gap > 2.5 and shadow_gap < 2.6: return 2.6
- # Do not round a dangerous gap up to the safe threshold.
- return minf(shadow_gap, 5.9) if shadow_gap < 6.0 else shadow_gap
+ return shadow_gap_readout(shadow_gap)
+
+func shadow_gap_readout(gap: float) -> float:
+ # Live and closest-gap readouts stay on the same side of each threshold.
+ if gap > 2.5 and gap < 2.6: return 2.6
+ return minf(gap, 5.9) if gap < 6.0 else gap
 
 func rest_shadow_creep() -> void:
  # C1921: the creep's gradient covers the lower half of the screen, which is
@@ -1029,7 +1031,7 @@ func pause_closest_shadow_line() -> String:
  if closest_shadow_gap > 14.0: return ""
  # Right after a close call the two numbers are the same - say it once.
  if absf(closest_shadow_gap - shadow_gap) < 0.05: return ""
- return "\nClosest Shadow %.1fm." % closest_shadow_gap
+ return "\nClosest Shadow %.1fm." % shadow_gap_readout(closest_shadow_gap)
 
 func pause_best_streak_line() -> String:
  # C1804 names a live streak inside its four-second window; once that closes
@@ -5500,7 +5502,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  if mode == "chase":
   var shadow_bits := PackedStringArray()
   if title_override != "CAUGHT" and closest_shadow_gap <= 14.0:
-   shadow_bits.append("Closest Shadow %.1fm" % closest_shadow_gap)
+   shadow_bits.append("Closest Shadow %.1fm" % shadow_gap_readout(closest_shadow_gap))
   if shadow_reliefs > 0:
    shadow_bits.append("breathing room earned %d %s" % [shadow_reliefs, "time" if shadow_reliefs == 1 else "times"])
   if not shadow_bits.is_empty(): result_note += "\n" + " · ".join(shadow_bits)

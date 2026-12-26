@@ -577,7 +577,7 @@ func run():
  g.chain = 2
  g.chain_time = 3.5
  g.toggle_pause()
- assert("Magnet 1.7s" in g.message.text and g.message.text.ends_with("Next treat: +25 bonus pts."))
+ assert("Magnet 1.7s" in g.message.text and g.message.text.ends_with("Next treat: +25 pts within 3.5s."))
  assert_pause_back(g)
  g._process(0.4)
  assert(g.magnet_time == 1.7 and g.chain_time == 3.5)
@@ -611,13 +611,17 @@ func run():
  g.chain = 2
  g.chain_time = 3.0
  g.toggle_pause()
- assert("Shield blocks 1 hit · Magnet 1.4s · Next treat +25 pts" in g.message.text)
+ assert("Shield blocks 1 hit · Magnet 1.4s\nNext treat: +25 pts within 3.0s." in g.message.text)
  assert(g.message.text.ends_with("Grab treats. Shield won't stop Shadow."))
  assert_pause_back(g)
  g.on_action()
+ g.chain_time = 0.7
+ g.toggle_pause()
+ assert("Next treat: +25 pts within 0.7s." in g.message.text)
+ g.on_action()
  g.chain_time = 0.0
  g.toggle_pause()
- assert("Next treat +25 pts" not in g.message.text)
+ assert("Next treat: +25 pts" not in g.message.text)
  g.on_fresh_pressed()
  assert(g.message.text == "Restart the Chase?\nKeep Run: Shadow close. Grab treats.\nShadow: 4.2m now, 20m on restart.\nRestart loses shield and magnet.")
  assert(is_equal_approx(g.shadow_gap, 4.2) and g.elapsed == 14.0)

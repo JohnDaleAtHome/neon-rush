@@ -1113,6 +1113,11 @@ func pause_shield_status() -> String:
 func pause_magnet_status() -> String:
  return "Magnet %.1fs" % maxf(0.1, magnet_time)
 
+func pause_active_magnet_bonus() -> String:
+ if magnet_time <= 0.0 or chain != 2 or chain_time <= 0.0: return ""
+ # The bonus belongs to the chain, even if the magnet runs out first.
+ return "\nNext treat: +25 pts within %.1fs." % maxf(0.1, chain_time)
+
 func pause_chain_status() -> String:
  var left: int = 3 - chain
  return "%d %s to magnet (%.1fs)" % [left, "treat" if left == 1 else "treats", maxf(0.1, chain_time)]
@@ -1323,8 +1328,8 @@ func toggle_pause():
    if shield: power_ups.append(pause_shield_status())
    if magnet_time > 0.0: power_ups.append(pause_magnet_status())
    elif chain > 0 and chain_time > 0.0: power_ups.append(pause_chain_status())
-   if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: power_ups.append("Next treat +25 pts")
    if not power_ups.is_empty(): message.text += "\n" + " · ".join(power_ups)
+   message.text += pause_active_magnet_bonus()
    message.text += pause_shadow_advice()
    message.text += pause_near_miss_line()
    message.text += pause_best_streak_line()
@@ -1335,7 +1340,7 @@ func toggle_pause():
    if magnet_time > 0.0: power_ups += " · " + pause_magnet_status()
    elif chain > 0 and chain_time > 0.0: power_ups += " · " + pause_chain_status()
    message.text = "PAUSED - your run is frozen.\n%s · %s\n%s\nTime %s · %s" % [display_mode_with_pace(mode), power_ups, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
-   if magnet_time > 0.0 and chain == 2 and chain_time > 0.0: message.text += "\nNext treat: +25 bonus pts."
+   message.text += pause_active_magnet_bonus()
    message.text += pause_near_miss_line()
    message.text += pause_best_streak_line()
    message.text += pause_near_miss_total_line()

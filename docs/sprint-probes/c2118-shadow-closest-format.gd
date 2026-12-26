@@ -36,6 +36,9 @@ func run():
  assert(not g.running and "tall block took your last heart" in g.message.text and label in g.message.text)
  print("Closest raw gap=", g.closest_shadow_gap, " result label=", label, " score=", int(g.score), " reliefs=", g.shadow_reliefs)
  for i in range(6): await process_frame
+ if g.summary_scrolls():
+  g.summary_page_key(KEY_END)
+  for i in range(3): await process_frame
  await RenderingServer.frame_post_draw
  assert(root.get_texture().get_image().save_png("/downloads/c2118-shadow-closest-%s-%s.png" % [args[0],args[1]]) == OK)
  quit()

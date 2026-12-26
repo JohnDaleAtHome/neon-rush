@@ -5996,9 +5996,15 @@ func handle_card_joypad(event: InputEventJoypadButton) -> bool:
  var paging_popup := not popup_stack.is_empty()
  if paging_popup:
   var top: PanelContainer = popup_stack.back()
-  if not top.has_meta("controller_page_picker"): return false
-  var picker := top.get_meta("controller_page_picker") as OptionButton
-  if not is_instance_valid(picker) or picker.get_popup().visible: return false
+  var pickers: Array
+  if top.has_meta("controller_page_pickers"):
+   pickers = top.get_meta("controller_page_pickers")
+  elif top.has_meta("controller_page_picker"):
+   pickers = [top.get_meta("controller_page_picker")]
+  else:
+   return false
+  for picker in pickers:
+   if not is_instance_valid(picker) or picker.get_popup().visible: return false
   # Like Escape, East closes just this menu without finding its Back button.
   if event.button_index == JOY_BUTTON_B and top.has_meta("controller_menu_back"):
    top.queue_free()
@@ -6016,6 +6022,18 @@ func handle_card_joypad(event: InputEventJoypadButton) -> bool:
   return paged
  if not panel.visible or mode_select.get_popup().visible: return false
  return summary_page_key(key)
+
+func enable_popup_reading_focus(scroll: ScrollContainer) -> void:
+ # A page with only text can take focus without adding a Tab stop.
+ scroll.focus_mode = Control.FOCUS_CLICK
+ var plain := scroll.get_theme_stylebox("panel")
+ var reader_ring := card_focus_style()
+ for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+  reader_ring.set_content_margin(side, 0.0)
+ reader_ring.border_width_left = 0
+ reader_ring.border_width_right = 0
+ scroll.focus_entered.connect(func(): scroll.add_theme_stylebox_override("panel", reader_ring))
+ scroll.focus_exited.connect(func(): scroll.add_theme_stylebox_override("panel", plain))
 
 func focus_visible_popup_control(scroll: ScrollContainer) -> void:
  # Keep an onscreen control focused; otherwise move focus into the new page
@@ -7151,6 +7169,12 @@ func open_stats(focus_export: bool = false):
  var order = OptionButton.new()
  for title in ["Newest","Top score","Longest distance","Most treats","Longest survival"]: order.add_item(title)
  list.add_child(order)
+ # Both pickers keep control of Back and shoulders while their menus are open.
+ var stats_popup := scroll.get_parent()
+ stats_popup.set_meta("controller_page_pickers", [filter, order])
+ stats_popup.set_meta("controller_menu_back", true)
+ stats_popup.set_meta("controller_visible_page_focus", true)
+ enable_popup_reading_focus(scroll)
  var limit = CheckButton.new()
  list.add_child(limit)
  var history_label = Label.new()

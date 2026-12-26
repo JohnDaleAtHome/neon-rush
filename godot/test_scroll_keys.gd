@@ -267,5 +267,32 @@ func run():
  pad_button(JOY_BUTTON_B)
  for i in range(3): await process_frame
  assert(g.popup_stack.is_empty(), "the next East goes back one more menu")
+ # Stats has two dropdowns and can page into text-only history.
+ g.stats_button.grab_focus()
+ g.stats_button.pressed.emit()
+ for i in range(4): await process_frame
+ var stats_panel := g.popup_stack.back() as PanelContainer
+ var stats_scroll := stats_panel.get_child(0) as ScrollContainer
+ var stats_pickers: Array = stats_panel.get_meta("controller_page_pickers")
+ assert(stats_pickers.size() == 2)
+ pad_button(JOY_BUTTON_RIGHT_SHOULDER)
+ await process_frame
+ assert(stats_scroll.scroll_vertical > 0, "the shoulder pages the Stats overview")
+ pad_button(JOY_BUTTON_LEFT_SHOULDER)
+ await process_frame
+ assert(stats_scroll.scroll_vertical == 0)
+ for picker in stats_pickers:
+  picker.grab_focus()
+  picker.show_popup()
+  await process_frame
+  assert(picker.get_popup().visible)
+  pad_button(JOY_BUTTON_B)
+  await process_frame
+  assert(g.popup_stack.back() == stats_panel)
+  picker.get_popup().hide()
+  await process_frame
+ pad_button(JOY_BUTTON_B)
+ for i in range(3): await process_frame
+ assert(g.popup_stack.is_empty() and g.stats_button.has_focus(), "Back closes Stats and returns focus")
  print("SCROLL KEYS OK")
  quit()

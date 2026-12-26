@@ -68,16 +68,7 @@ static func open(game):
   jump.grab_focus()
  )
  var scroll := list.get_parent() as ScrollContainer
- # A text-only page takes controller focus without putting a new stop in Tab order.
- scroll.focus_mode = Control.FOCUS_CLICK
- var plain := scroll.get_theme_stylebox("panel")
- var reader_ring := game.card_focus_style() as StyleBoxFlat
- for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
-  reader_ring.set_content_margin(side, 0.0)
- reader_ring.border_width_left = 0
- reader_ring.border_width_right = 0
- scroll.focus_entered.connect(func(): scroll.add_theme_stylebox_override("panel", reader_ring))
- scroll.focus_exited.connect(func(): scroll.add_theme_stylebox_override("panel", plain))
+ game.enable_popup_reading_focus(scroll)
  jump.item_selected.connect(func(index: int):
   if index <= 0 or index > headings.size(): return
   var heading := headings[index - 1]

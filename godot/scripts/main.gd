@@ -1628,7 +1628,7 @@ func return_menu():
  for foot in footprints: foot.queue_free()
  footprints.clear()
  stop_audio()
- show_beat("Mochi and the Moon Bridge", "Start in %s.\nFinish the level to save your first piece." % LEVEL_NAMES[0], start_action_label(), true)
+ show_beat("Mochi and the Moon Bridge", "Start in %s.\n%s\nThe vial is your first bridge piece." % [LEVEL_NAMES[0], chapter_goal_text(0)], start_action_label(), true)
  mode_select.show()
  menu_button.hide()
  pause_button.hide()

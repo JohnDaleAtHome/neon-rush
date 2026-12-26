@@ -21,7 +21,7 @@ func run():
  assert(not g.opening_card.visible)
  g.show_beat("RUN COMPLETE","Done","RETRY RUN");assert(not g.opening_card.visible)
  g.return_menu()
- assert(g.action.text == "BEGIN JOURNEY" and "Start in Neon Meadow.\nFinish the level to save your first piece." in g.message.text)
+ assert(g.action.text == "BEGIN JOURNEY" and "Start in Neon Meadow.\nCollect 6 dew drops, then take the vial.\nThe vial is your first bridge piece." in g.message.text)
  # C2079: a finished journey's menu card acknowledges the reunion instead of
  # reading like a first run.
  g.stats["story"] = {"best": 4321, "runs": 9, "reunions": 1}
@@ -29,10 +29,10 @@ func run():
  assert("You reunited the moons · best 4,321 pts." in g.message.text and "Begin a new journey in Neon Meadow." in g.message.text, g.message.text)
  # C2087: the reunion card names what a new journey's first chapter asks.
  assert("Level 1 of 6: Collect 6 dew drops, then take the vial." in g.message.text, g.message.text)
- assert(not "save your first piece" in g.message.text and g.action.text == "BEGIN JOURNEY")
+ assert(not "The vial is your first bridge piece." in g.message.text and g.action.text == "BEGIN JOURNEY")
  g.stats["story"].erase("reunions")
  g.return_menu()
- assert("Start in Neon Meadow.\nFinish the level to save your first piece." in g.message.text)
+ assert("Start in Neon Meadow.\nCollect 6 dew drops, then take the vial.\nThe vial is your first bridge piece." in g.message.text)
  for dims in [Vector2i(390,844),Vector2i(844,500),Vector2i(1280,800)]:
   root.size=dims;await process_frame;g.adapt_layout()
   assert(g.opening_card.visible)

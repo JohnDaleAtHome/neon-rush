@@ -10716,3 +10716,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2060-mission-picker-time.gd` selects Mission without starting it. Inspected 844x390 captures (`docs/sprint-shots/c2060-mission-*.png`); the duration still fits on one line above the start button. Picker assertions cover button and swipe layouts, and the Mission regression covers phase transitions.
 - Targeted 4/4. Full native regression 113/113 on exact code commit 38486f38 (`/tmp/logs-sw67`), recorded before push. No balance, deployment or release changes.
 - Commit: 38486f38.
+
+## C2061 - put the Guardian ring jump ahead of the fire cue (Dec 26, SGT)
+- An incoming all-lane ring can overlap the open shield. The HUD already said to jump, but the mint FIRE highlight still invited a shot. FIRE now stays neutral during that overlap, then returns to mint when the ring clears and the player is still lined up for an open shield. The button remains available throughout; no combat, timing or input rules changed.
+- `docs/sprint-probes/c2061-ring-fire-priority.gd` observes a real Palace ring launch and the overlap at Guardian clock 12.0s. The button changed from mint to neutral, remained enabled, and the jump instruction stayed the same. Inspected the 390x844 before/after frames (`docs/sprint-shots/c2061-ring-fire-*.png`); both the ring and the jump cue remain readable. Regression also checks the mint cue returns after the ring is gone.
+- Targeted 4/4. Full native regression 113/113 on exact code commit 645e8c9b (`/tmp/logs-sw68`), recorded before push. No deployment or release.
+- Commit: 645e8c9b.

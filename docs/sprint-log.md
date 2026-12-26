@@ -10734,3 +10734,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - Inspected 390x844 before/after captures under `docs/sprint-shots/c2063-export-preview-*.png` from `docs/sprint-probes/c2063-export-preview.gd`. The empty history previously advertised 20 attempts; the corrected note is one line shorter and both buttons stay visible. Native regression asserts empty, singular, plural and capped cases, plus export file contents.
 - Targeted 2/2, then full native regression 113/113 on exact code commit c51505db (`/tmp/logs-sw70`), recorded before push. No deployment or release.
 - Commit: c51505db.
+
+## C2064 - show saved attempt counts in the history mode filter (Dec 26, SGT)
+- Every mode in the history filter now shows how many of its attempts are saved, so players can spot empty modes before selecting them. The all-modes option, order, sorting and filtering behavior did not change.
+- `docs/sprint-probes/c2064-history-filter-counts.gd` opens the actual dropdown with four attempts across three modes. Inspected 390x844 before/after captures (`docs/sprint-shots/c2064-filters-*.png`); all eight choices remain visible with no change to the dropdown bounds. Story, Classic and Daily show 1, 2 and 1; absent modes show 0. Tests cover counts, the empty history, keyboard focus and scrolling.
+- Targeted 3/3. Full native regression 113/113 on exact code commit 192b4367 (`/tmp/logs-sw71`), recorded before push. No deployment or release.
+- Commit: 192b4367.

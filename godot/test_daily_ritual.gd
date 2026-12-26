@@ -466,5 +466,18 @@ func run():
  g.start_level()
  assert(g.goal_tape_dist == -1 and g.goal_tape == null, "endless modes keep only the gold tape")
  g.mode = "daily"
+ # C2083: the longest streak reached is kept, and the stats block names it
+ # only while it beats the live streak.
+ g.stats.daily["best_streak"] = 2
+ g.stats["daily_last_date"] = g.date_days_ago(1)
+ g.stats["daily_streak"] = 6
+ g.start_level()
+ g.spawn_time = 999.0
+ g.distance = g.DAILY_GOAL - 0.05
+ g._process(0.025)
+ assert(g.stats.daily_streak == 7 and int(g.stats.daily.get("best_streak", 0)) == 7, str(g.stats.daily))
+ assert(not "Longest streak" in g.mode_records_text("daily", g.stats.daily))
+ g.stats.daily["best_streak"] = 9
+ assert("Longest streak: 9 days" in g.mode_records_text("daily", g.stats.daily))
  print("DAILY_RITUAL_TEST_PASS: deterministic seed, goal finish, first clear, restarting a streak, same-day replay and discard guidance")
  quit()

@@ -3002,6 +3002,10 @@ func _process(dt):
   var restarting_streak: bool = not prev_daily.is_empty() and prev_daily < yesterday and int(stats.get("daily_streak", 0)) > 0
   if not replaying_today:
    stats["daily_streak"] = int(stats.get("daily_streak", 0)) + 1 if extends_streak else 1
+   # C2083: keep the longest streak ever reached - the stats block only ever
+   # showed the live one, so a personal best streak left no record.
+   if stats.get("daily") is Dictionary and int(stats.daily.get("best_streak", 0)) < int(stats["daily_streak"]):
+    stats.daily["best_streak"] = int(stats["daily_streak"])
   stats["daily_last_date"] = today
   var daily_title := "DAILY REPLAY COMPLETE" if replaying_today else "DAILY RITUAL CLEARED"
   var current_route: bool = rng.seed == daily_seed()
@@ -6936,6 +6940,10 @@ func mode_records_text(key: String, record: Dictionary) -> String:
    if streak > 0:
     var days_text := "1 day" if streak == 1 else "%d days" % streak
     text += "\n%s: %s" % ["Current streak" if active_streak else "Streak at last clear", days_text]
+    # C2083: name the best streak the player has reached when it beats the live one.
+    var best_streak := int(stats.get("daily", {}).get("best_streak", 0))
+    if best_streak > streak:
+     text += "\nLongest streak: %d days" % best_streak
     if last_clear < yesterday:
      text += "\nClear %dm today to restart at day 1." % DAILY_GOAL
     elif last_clear == yesterday:

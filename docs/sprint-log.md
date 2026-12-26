@@ -10860,3 +10860,9 @@ portrait 320x568 dense card also loses its last control"). The scrolling summary
 - `docs/sprint-probes/c2084-story-resume-goal.gd` resumes Cinnamon Grove with two pieces saved. Inspected 390x844 before/after captures (`docs/sprint-shots/c2084-resume-goal-before.png` / `-after.png`): one new line above the artwork, RESUME JOURNEY and the rest of the stack unmoved. The probe also prints the Guanghan Palace card. `test_how_to_play` now checks both goal lines.
 - Regression: targeted 3/3 (How to Play, Opening Card, Systems), then full native regression 113/113 on exact code commit 185a1342 (`/tmp/logs-sw93`, inventory matched the 113 root suites, 113 PASS verdicts), recorded before push. No deployment or release.
 - Commit: 185a1342.
+
+## C2085 - say what a shield does on the pause card (Dec 26, SGT)
+- The pause card said only "Shield ready" in the endless and Chase modes, while the Daily and Mission opening banners say "A mint shield blocks 1 hit." A paused player who had just picked one up could not tell from the card what it would do. The card now uses the banner's words. The shield's effect, its single hit and the Chase advice line under it are unchanged.
+- `docs/sprint-probes/c2085-pause-shield-wording.gd` pauses a Classic run at 140m holding a shield. Inspected 390x844 before/after captures (`docs/sprint-shots/c2085-pause-shield-before.png` / `-after.png`): "Shield ready" becomes "Shield blocks 1 hit" on the same mode line, with the totals, gold line and buttons unmoved. `test_pause_guard` and `test_shadow_creep` now assert the shared wording in both the mode line and the Chase power-up row.
+- Regression: targeted 2/2 after the wording updates (Pause Guard, Shadow Creep; Daily Ritual and How to Play also passed before them), then full native regression 113/113 on exact code commit 0fe84f29 (`/tmp/logs-sw94`, inventory matched the 113 root suites, 113 PASS verdicts), recorded before push. No deployment or release.
+- Commit: 0fe84f29.

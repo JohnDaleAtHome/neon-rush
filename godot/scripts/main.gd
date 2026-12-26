@@ -892,7 +892,10 @@ func _unhandled_key_input(event):
   KEY_DOWN, KEY_S: input_action(2)
   KEY_F: input_action(3)
   KEY_M: toggle_sound()
-  KEY_P, KEY_ESCAPE: toggle_pause()
+  KEY_P:
+   # Like controller Start, the Pause shortcut cannot bypass a confirmation.
+   if discard_pending.is_empty(): toggle_pause()
+  KEY_ESCAPE: toggle_pause()
   KEY_PAGEDOWN, KEY_PAGEUP, KEY_HOME, KEY_END: summary_page_key(event.keycode)
 
 func mission_wake_seconds() -> int:

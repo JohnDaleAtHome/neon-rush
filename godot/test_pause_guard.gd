@@ -48,6 +48,22 @@ func run():
  assert(g.pause_button.text == "KEEP RUN")
  assert(is_equal_approx(g.pause_button.get_rect().end.x, g.get_viewport().get_visible_rect().size.x - 12.0))
  assert(g.message.text == "Exit Story Level 3 to the main menu?\nKeep Run: 25s to help the firefly.\n1,650 pts will set your first record.\nCheckpoint kept: Cinnamon Grove.\n2 of 5 bridge pieces kept.")
+ # P toggles the plain Pause card but does not skip either confirmation.
+ var pause_key := InputEventKey.new()
+ pause_key.keycode = KEY_P
+ for choice in ["restart", "menu"]:
+  g.request_discard(choice)
+  var kept_text: String = g.message.text
+  for pressed in [true, false]:
+   pause_key.pressed = pressed
+   root.push_input(pause_key)
+  assert(g.paused and g.discard_pending == choice and g.message.text == kept_text and g.elapsed == 1)
+ g.cancel_pause_discard()
+ for expected_pause in [false, true]:
+  for pressed in [true, false]:
+   pause_key.pressed = pressed
+   root.push_input(pause_key)
+  assert(g.paused == expected_pause and g.elapsed == 1)
  # Back disarms the confirmation and returns focus to the safe Pause action.
  for use_pad in [false, true]:
   var destination: String = "restart" if use_pad else "menu"

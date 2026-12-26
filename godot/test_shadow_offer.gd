@@ -5,9 +5,11 @@ func run():
  await process_frame
  g.set_process(false);g.mode="story";g.level=4;g.pieces=g.PIECES.slice(0,4);g.start_level()
  var pieces=g.pieces.duplicate()
- g.pending_advance=true
- g.show_beat(g.LEVEL_NAMES[4],"The shadow corners Mochi. You don't have to be dark alone. Have a mochi.","OFFER A MOCHI")
- g.show_story_encounter(4)
+ g.spawn_time=999.0;g.elapsed=27.96;g.shadow_gap=3.2
+ g._process(0.02)
+ assert(g.running and g.shadow_creep.visible and "TOO CLOSE!" in g.hud.text)
+ g._process(0.03)
+ assert(g.pending_advance and not g.running and not g.shadow_creep.visible)
  var actor=g.story_props[0]
  var art=actor.get_node("ShadowKindnessOffer") as Sprite3D
  assert(art.texture.get_width()==656 and art.texture.get_height()==518)
@@ -27,6 +29,11 @@ func run():
  g.on_action()
  assert(g.unlock and g.player.visible and g.story_props.is_empty())
  assert(g.level==4 and g.pieces==pieces)
+ var frozen_gap: float=g.shadow_gap
+ g._process(0.1)
+ assert(g.shadow_gap==frozen_gap and not g.shadow_creep.visible and not "Shadow 3" in g.hud.text)
+ assert(g.hud.modulate==Color.WHITE and "ECLIPSE KEY" in g.message.text)
+
  await process_frame
  assert(not is_instance_valid(actor))
  for which in [2,3]:

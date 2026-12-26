@@ -1626,6 +1626,7 @@ func show_beat(title: String, words: String, label: String, illustrated_menu: bo
  message.show()
  dimmer.show()
  running = false
+ rest_shadow_creep()
  for moon in moons: moon.hide()
  stop_audio()
  status_label.text = ""
@@ -4601,7 +4602,9 @@ func update_hud():
   # pause card, results card, best lines and browser stats. This cell was the
   # only one with a space, so the same number read two ways on two screens.
   hud.text = "%s\n%sm  %s  Time %s\n%s" % [top_line, format_result_number(int(distance)), live_treat_count(), timer, best_line]
- if mode == "chase" or (mode == "story" and level == 4):
+ # The kindness offer ends the chase. The scripted bridge has no Shadow timer.
+ var shadow_hud: bool = mode == "chase" or (mode == "story" and level == 4 and not unlock)
+ if shadow_hud:
   var shadow_close: bool = shadow_gap < 6.0 and running
   # C1826: inside the band, name the treats that clear it - the live HUD is
   # where the player is, and pausing to read the card costs time.
@@ -4725,7 +4728,7 @@ func update_hud():
   # Keep the whole stats chip readable at the reddest point of the pulse.
   var warn_p = 0.76 + 0.24 * sin(elapsed * 6.0) if feel_allowed() else 0.75
   hud.modulate = Color(1.0, warn_p, warn_p)
- elif (mode == "chase" or (mode == "story" and level == 4)) and running and shadow_gap < 6.0:
+ elif shadow_hud and running and shadow_gap < 6.0:
   # W26 cycle 1813: inside the TOO CLOSE! band the gap is the number that
   # decides the run - tint the chip the same warm red as the last-heart
   # warning so the corner of the eye catches it. Steady under light mode or

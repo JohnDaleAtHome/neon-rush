@@ -7209,13 +7209,12 @@ func open_stats(focus_export: bool = false):
   limit.visible = rows.size() > 5
   limit.text = "Show all %d runs" % rows.size()
   var shown = rows if limit.button_pressed else rows.slice(0,5)
+  # A mode filter searches the same recent window, not the mode's lifetime.
+  var retention := "Only the last %d runs across all modes are kept." % HISTORY_LIMIT if history.size() >= HISTORY_LIMIT else ""
   history_label.text = ""
   if not shown.is_empty():
    history_label.text += "Showing %d of %d %s\n" % [shown.size(),rows.size(),"matching runs" if filter.selected > 0 else "saved runs"] if rows.size() != 1 else "Showing 1 run\n"
-   # C2043: the totals above count every attempt, so a long-running save showed
-   # "356 recorded attempts" next to a 20-run history with no word on the cap.
-   if rows.size() >= HISTORY_LIMIT:
-    history_label.text += "Only the last %d runs are kept.\n" % HISTORY_LIMIT
+   if not retention.is_empty(): history_label.text += retention + "\n"
    history_label.text += shown_average(shown)
   for r in shown:
    # C1953: a story row said only "Level 2" - name the level too, so a player can
@@ -7257,6 +7256,7 @@ func open_stats(focus_export: bool = false):
      history_label.text = "No saved runs for %s." % name_for_mode
    else:
     history_label.text = "No saved runs yet."
+   if not retention.is_empty(): history_label.text += "\n" + retention
  clear_filter.pressed.connect(func():
   filter.select(0)
   filter.grab_focus()

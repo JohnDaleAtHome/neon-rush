@@ -40,7 +40,19 @@ func run():
  clear.pressed.emit()
  assert(filter.has_focus() and filter.selected == 0 and order.selected == 1)
  assert(not clear.visible and summary.text.find("CLASSIC 1050 pts") < summary.text.find("STORY 870 pts"))
- assert(g.history == saved)
+ assert(g.history == saved and "across all modes are kept" not in summary.text)
+ for i in range(g.HISTORY_LIMIT - saved.size()):
+  g.history.append(saved[1].duplicate())
+ var retention := "Only the last %d runs across all modes are kept." % g.HISTORY_LIMIT
+ filter.item_selected.emit(0)
+ assert(retention in summary.text, "the all-mode history explains its limit")
+ filter.select(1)
+ filter.item_selected.emit(1)
+ assert("Showing 1 run" in summary.text and retention in summary.text, "a nonempty filter searches the same window")
+ filter.select(4)
+ filter.item_selected.emit(4)
+ assert(clear.visible and retention in summary.text and "Your records are still in the stats overview." in summary.text, "an empty filter explains why older records can still exist")
+ assert(g.history.size() == g.HISTORY_LIMIT and g.stats.hard.best == 5000)
  g.popup_stack.back().queue_free()
  await process_frame
  g.history.clear()

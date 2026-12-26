@@ -512,16 +512,26 @@ func run():
   obstacle.set_meta("lane", fixture[1])
   frost_obstacles.append(obstacle)
   g.entities.append(obstacle)
+ g.banner_time = 0.0
+ g.update_hud()
+ assert(g.message.text == "Low block ahead: JUMP or Space.\nArch: SLIDE or Down.", g.message.text)
+ var frost_x: float = g.player.position.x
+ g.player.position.x = g.LANES[(g.lane + 1) % 3]
+ g.update_hud()
+ assert(g.message.text == g.mission_frost_controls(), g.message.text)
+ g.player.position.x = frost_x
  g.toggle_pause()
  assert(g.message.text.ends_with("Low block ahead: JUMP or Space.\nArch: SLIDE or Down."))
  g._process(1.0)
  assert(frost_obstacles[1].position.z == -3.0 and g.mission_time == 11.0)
  g.on_action()
+ assert(g.message.text == "Low block ahead: JUMP or Space.\nArch: SLIDE or Down.", g.message.text)
  frost_obstacles[1].position.z = -9.0
  g.options.buttons = false
  g.toggle_pause()
  assert(g.message.text.ends_with("Arch ahead: swipe down or Down key.\nLow block: swipe up or Space."))
  g.on_action()
+ assert(g.message.text == "Arch ahead: swipe down or Down key.\nLow block: swipe up or Space.", g.message.text)
  for obstacle in frost_obstacles:
   g.entities.erase(obstacle)
   obstacle.queue_free()

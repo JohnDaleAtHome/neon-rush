@@ -1203,7 +1203,7 @@ func pause_mission_summary() -> String:
  var text: String
  var health := "Last heart" if hearts == 1 else "Hearts %d" % hearts
  if mission_phase == 1:
-  var crossing_controls := pause_frost_crossing_controls()
+  var crossing_controls := frost_crossing_controls()
   var crossing_left := mission_wake_seconds()
   var crossing_goal := ("Guardian wakes %ds after resume." if crossing_left <= 3 else "Dodge until Guardian wakes: %ds") % crossing_left
   text = "PAUSED - your run is frozen.\nPhase 2 / 3: Frost Crossing\n%s\n%s · %s · Elapsed %s\n%s" % [crossing_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), crossing_controls]
@@ -1299,7 +1299,7 @@ func toggle_pause():
   if message.text == "" and saved_banner_text != "":
    message.text = saved_banner_text
   saved_banner_text = ""
-  if mode == "mission" and mission_phase == 1: message.text = mission_frost_controls()
+  if mode == "mission" and mission_phase == 1: message.text = live_frost_crossing_controls()
   elif mode == "mission" and mission_phase == 2 and not finale and banner_time > 0.0: message.text = mission_guardian_intro()
   story_back.hide()
   if chain_bar != null and saved_bar_visible:
@@ -4552,7 +4552,7 @@ func pause_sea_exit_controls() -> String:
   if hazard.get_meta("kind", "") == "beam": return "Right arch ahead: %s\nLeft wave: %s" % [slide_input, jump_input]
  return "Left wave: %s\nRight arch: %s" % [jump_input, slide_input]
 
-func pause_frost_crossing_controls() -> String:
+func frost_crossing_controls(live := false) -> String:
  var arch_input := "SLIDE or Down." if options.buttons else "swipe down or Down key."
  var low_input := "JUMP or Space." if options.buttons else "swipe up or Space."
  # Highlight only a nearby obstacle ahead in the current lane. This does not predict a collision.
@@ -4562,11 +4562,19 @@ func pause_frost_crossing_controls() -> String:
   var kind: String = item.get_meta("kind", "")
   var z: float = item.position.z
   if kind not in ["beam", "low"] or item.get_meta("lane", -1) != lane or z < nearest_z or z >= 0.0: continue
+  # A lane tap changes the target immediately; wait for physical alignment
+  # before calling out an obstacle while play is active.
+  if live and absf(item.position.x - player.position.x) >= 1.0: continue
   nearest = kind
   nearest_z = z
  if nearest == "low": return "Low block ahead: %s\nArch: %s" % [low_input, arch_input]
  if nearest == "beam": return "Arch ahead: %s\nLow block: %s" % [arch_input, low_input]
+ if live: return mission_frost_controls()
  return "Arch: %s\nLow block: %s" % [arch_input, low_input]
+
+func live_frost_crossing_controls() -> String:
+ if banner_time > 0.0: return mission_frost_controls()
+ return frost_crossing_controls(true)
 
 func mission_frost_controls() -> String:
  if not options.buttons: return "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."
@@ -4854,7 +4862,7 @@ func update_hud():
    var left := mission_wake_seconds()
    progress_label.text = ("GUARDIAN WAKES IN %ds" if left <= 3 else "FROST CROSSING · GUARDIAN IN %ds") % left
   if mission_phase == 1 and not paused and banner_time <= 0.0:
-   message.text = mission_frost_controls()
+   message.text = live_frost_crossing_controls()
  elif mode == "mission" and running and mission_phase == 2:
   if finale:
    progress_label.text = live_starlight_cue()

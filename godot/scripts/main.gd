@@ -2248,9 +2248,11 @@ func hurt(side := 0.0):
    elif mission_phase == 1:
     var impact := ""
     if last_hit_kind == "beam":
+     reason = "An arch ended the mission at Frost Crossing. Slide as it nears."
      impact = "Arch hit · "
      retry_advice = "SLIDE or Down as it nears." if options.buttons else "Swipe down or press Down as it nears."
     elif last_hit_kind == "low":
+     reason = "A low block ended the mission at Frost Crossing. Jump as it nears."
      impact = "Low block hit · "
      retry_advice = "JUMP or Space as it nears." if options.buttons else "Swipe up or Space as it nears."
     retry_advice = "%s%ds short of the Guardian.\n%s" % [impact, mission_wake_seconds(), retry_advice]

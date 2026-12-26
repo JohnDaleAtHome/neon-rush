@@ -57,7 +57,7 @@ func run():
  assert(guardian_steps.size() == 9)
  for i in range(guardian_steps.size()):
   assert(guardian_steps[i].begins_with(["SHIELD:", "FINAL HIT:", "MISSED SHOT:", "STORY:", "AIMED BOLT:", "ECLIPSE RING:", "AFTER THE FIGHT:", "STORY ENDING:", "MISSION:"][i]))
- assert(guardian_steps[0] == "SHIELD: in Story and Mission, LINE UP names the Guardian’s lane. LINED UP means you are in the right lane; wait for FIRE NOW, then press F or tap FIRE. The shot must reach the Guardian before the shield closes. After two hits in one opening, WAIT FOR OPENING means hold fire until the shield opens again.")
+ assert(guardian_steps[0] == "SHIELD: in Story and Mission, LINE UP names the Guardian’s lane. LINED UP means you chose the right lane. FINISH LINING UP means you are still moving into position. Wait for FIRE NOW, then press F or tap FIRE. The shot must reach the Guardian before the shield closes. After two hits in one opening, WAIT FOR OPENING means hold fire until the shield opens again.")
  assert(guardian_steps[8] == "MISSION: Let Starlight finish to see your results. If you choose END STARLIGHT & EXIT? or END STARLIGHT & RESTART?, your clear and earned bonus points still count.")
  assert(guardian_steps[1] == "FINAL HIT: One more hit wins the fight. If the cue says MOVE, change lanes first; fire at FIRE NOW.")
  assert(guardian_steps[2] == "MISSED SHOT: Missed - lined up now means the last shot was off-lane. Try again at FIRE NOW.")
@@ -109,7 +109,7 @@ func run():
  assert(guardian_steps[7] == "STORY ENDING: Stay until Starlight ends to see the Reunion. Leaving or restarting skips the Reunion in this attempt. If you opened a restart or exit prompt, choose KEEP RUN.")
  var text=""
  for section in help.SECTIONS:text+=section[0]+section[1]
- for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","press M when no popup is open","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Button position to left or right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","REPLAY DAILY runs today’s route again after a clear.","not bridge pieces","current level again","not a restorable journey save","After two hits in one opening, WAIT FOR OPENING","BOLT AIM marks the lane to avoid","it covers every lane","When a tall obstacle nears, switch lanes"]:assert(required in text)
+ for required in ["A / D","Space","Down arrow or S","F during Guardian","P or Escape","press M when no popup is open","Switching away pauses a live run","Swipe left / right","FIRE stays visible","set Button position to left or right","Tap PAUSE, then RESUME to continue.","RUSH fast","250m and 10 treats","Clear it on consecutive days to build a streak.","REPLAY DAILY runs today’s route again after a clear.","not bridge pieces","current level again","not a restorable journey save","FINISH LINING UP means you are still moving into position.","After two hits in one opening, WAIT FOR OPENING","BOLT AIM marks the lane to avoid","it covers every lane","When a tall obstacle nears, switch lanes"]:assert(required in text)
  for paused in [false,true]:
   if paused:
    g.start_level();g.toggle_pause()

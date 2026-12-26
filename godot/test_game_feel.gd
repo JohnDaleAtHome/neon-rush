@@ -352,8 +352,15 @@ func run():
  assert(pts_idx >= 0, "the results card names the run totals")
  assert(mid_lines[pts_idx].ends_with("/ " + expected_time), "the run time ticks with the count-up")
  var shown_pts: int = int(mid_lines[pts_idx].split(" ")[0].replace(",", ""))
+ var breakdown_idx := pts_idx + 1
+ while breakdown_idx < mid_lines.size() and not mid_lines[breakdown_idx].begins_with("Distance: "):
+  breakdown_idx += 1
+ assert(breakdown_idx < mid_lines.size(), "the results card names the distance and treat points")
+ var breakdown_lines := [mid_lines[breakdown_idx]]
+ if breakdown_idx + 1 < mid_lines.size() and mid_lines[breakdown_idx + 1].begins_with("+"):
+  breakdown_lines.append(mid_lines[breakdown_idx + 1])
  var parts_sum := 0
- for ln in [mid_lines[pts_idx + 2], mid_lines[pts_idx + 3]]:
+ for ln in breakdown_lines:
   for tok in ln.replace("\u00a0", " ").replace(",", "").split(" "):
    if tok.is_valid_int(): parts_sum += int(tok)
  assert(parts_sum==shown_pts,"the count-up breakdown adds up mid-count")

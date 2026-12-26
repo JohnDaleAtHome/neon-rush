@@ -111,7 +111,7 @@ func run():
  var recent := ""
  for row in overview.get_children():
   if row is Label and row.text.begins_with("RECENT RUNS"): recent = row.text
- assert(recent.count("DAILY\u00a0REPLAY  ") == 1 and recent.count("DAILY  ") == 1, recent)
+ assert(recent.count("DAILY\u00a0REPLAY  ") == 1 and recent.count("DAILY\u00a0CLEAR  ") == 1, recent)
  overview.get_child(1).pressed.emit()
  await process_frame
  var prior_best: int = g.stats["daily"]["best"]

@@ -8,6 +8,8 @@ var meadow_bale_material: StandardMaterial3D
 
 const LANES = [-2.2, 0.0, 2.2]
 const DAILY_GOAL = 300
+const DAILY_CLEAR_OUTCOME = "Daily ritual cleared - a new seeded run arrives tomorrow"
+const DAILY_PRIOR_CLEAR_OUTCOME = "Daily ritual cleared on the prior route"
 const DAILY_REPLAY_HIT_PREFIX = "Daily replay · "
 const DAILY_REPLAY_FINISH_OUTCOME = "Daily replay finished - today's clear was already saved"
 const BEST_TAPE_REVEAL_M = 90.0
@@ -3145,9 +3147,9 @@ func _process(dt):
    if prior_best_streak > 0 and streak > prior_best_streak:
     daily_note = "%d days in a row · new streak record!\n%s" % [streak, route_caption]
   # C2078: a same-day replay was filed in the run history as a fresh clear.
-  var history_note := "Daily ritual cleared - a new seeded run arrives tomorrow"
+  var history_note := DAILY_CLEAR_OUTCOME
   if replaying_today: history_note = DAILY_REPLAY_FINISH_OUTCOME
-  elif not current_route: history_note = "Daily ritual cleared on the prior route"
+  elif not current_route: history_note = DAILY_PRIOR_CLEAR_OUTCOME
   finish_run(daily_note, daily_title, history_note)
   # W26 cycle 92: the daily ritual is the mode's payoff - give it the same
   # gold beat-screen flash a new best earns (c58).
@@ -7291,6 +7293,8 @@ func open_stats(focus_export: bool = false):
     var daily_outcome := str(entry.get("outcome", ""))
     if daily_outcome == DAILY_REPLAY_FINISH_OUTCOME or daily_outcome.begins_with(DAILY_REPLAY_HIT_PREFIX):
      mode_tag = "DAILY\u00a0REPLAY"
+    elif daily_outcome in [DAILY_CLEAR_OUTCOME, DAILY_PRIOR_CLEAR_OUTCOME]:
+     mode_tag = "DAILY\u00a0CLEAR"
    elif str(entry.get("mode", "")) == "mission":
     var mission_outcome := str(entry.get("outcome", ""))
     # A clear remains a clear when the player leaves optional Starlight early.

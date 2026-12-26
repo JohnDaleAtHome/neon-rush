@@ -117,6 +117,21 @@ func run():
  assert(overview.count("MISSION\u00a0CLEAR") == 3, overview)
  assert("MISSION  940 pts" in overview and "MISSION  920 pts" in overview)
  assert(g.stats_csv() == before_csv)
+ g.popup_stack.back().free()
+ g.history.assign([
+  {"mode":"daily", "score":780, "distance":300, "treats":6, "seconds":42, "outcome":"Daily ritual cleared - a new seeded run arrives tomorrow"},
+  {"mode":"daily", "score":770, "distance":300, "treats":6, "seconds":41, "outcome":"Daily ritual cleared on the prior route"},
+  {"mode":"daily", "score":765, "distance":300, "treats":6, "seconds":40, "outcome":"Daily replay finished - today's clear was already saved"},
+  {"mode":"daily", "score":750, "distance":160, "treats":3, "seconds":39, "outcome":"Daily replay · Low block"},
+  {"mode":"daily", "score":740, "distance":300, "treats":6, "seconds":38},
+ ])
+ before_csv = g.stats_csv()
+ g.open_stats()
+ texts.clear()
+ collect_labels(g, texts)
+ overview = texts.filter(func(t): return t.begins_with("RECENT RUNS"))[0]
+ assert(overview.count("DAILY\u00a0CLEAR") == 2 and overview.count("DAILY\u00a0REPLAY") == 2, overview)
+ assert("DAILY  740 pts" in overview and g.stats_csv() == before_csv)
  print("PASS independent record labels, Story level attempts, cumulative totals and no data mutation")
  quit()
 func collect_labels(node: Node, texts: Array):

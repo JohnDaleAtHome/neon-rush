@@ -5069,6 +5069,13 @@ func update_hud():
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(story_frac, 0.0, 1.0)
    chain_bar.color = Color("2e7e4a") if options.light else Color("9fffc8")
+   # C2289: the bar is the chapter's own clock on levels 2-5, and it drained to
+   # nothing in the same mint as always - nothing on screen said the chapter was
+   # about to end. The last three seconds warm it toward hot, the way the magnet
+   # and chain windows already do (steady under light mode / reduced motion).
+   if level in [1, 2, 3, 4] and story_piece_seconds_left() <= 3:
+    var closing = 0.5 + 0.5 * sin(elapsed * 14.0) if feel_allowed() else 0.6
+    chain_bar.color = (Color("2e7e4a") if options.light else Color("9fffc8")).lerp(Color("ff5a3c"), closing)
   elif mode == "mission":
    # W26 cycle 60: mission bar - mochi gathered in P0, the survive timer in
    # P1 (P2 uses the red boss HP bar above). Purple, the mochi tint.

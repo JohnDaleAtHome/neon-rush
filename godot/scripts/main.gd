@@ -7693,7 +7693,12 @@ func open_stats(focus_export: bool = false):
    history_label.text += "Showing %d of %d %s\n" % [shown.size(),rows.size(),"matching runs" if filter.selected > 0 else "saved runs"] if rows.size() != 1 else "Showing 1 run\n"
    if not retention.is_empty(): history_label.text += retention + "\n"
    history_label.text += shown_average(shown)
-  for r in shown:
+  for rank in range(shown.size()):
+   var r = shown[rank]
+   # C2208: a sorted list said nothing about the order it was in - the top row
+   # of Top score looked like any other row. Number the rows while a sort is on.
+   var row_name := display_mode(r.mode)
+   if order.selected > 0: row_name = "#%d %s" % [rank + 1, row_name]
    # C1953: a story row said only "Level 2" - name the level too, so a player can
    # tell which chapter an attempt belongs to without counting.
    var story_level := clampi(int(r.get("level",1)), 1, LEVEL_NAMES.size())
@@ -7724,7 +7729,7 @@ func open_stats(focus_export: bool = false):
     var mode_time := int(stats.get(r.mode, {}).get("seconds", 0))
     if mode_time > 0 and int(r.seconds) == mode_time:
      stamp += (" \u00b7 " if not stamp.is_empty() else "") + "LONGEST\u00a0TIME"
-   history_label.text += "%s %s\n%s%s%s\n\n" % [display_mode(r.mode),history_run_metrics(r, false),record_tag,details,stamp]
+   history_label.text += "%s %s\n%s%s%s\n\n" % [row_name,history_run_metrics(r, false),record_tag,details,stamp]
   clear_filter.visible = filter.selected > 0 and not history.is_empty()
   if rows.is_empty():
    if clear_filter.visible:

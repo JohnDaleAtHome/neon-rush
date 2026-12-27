@@ -23,12 +23,15 @@ func run():
  order.item_selected.emit(1)
  var expected := [19, 0, 1, 2, 3]
  assert(rows_are_ordered(history_label.text, expected, g))
+ # C2208: a sorted list numbers its rows, and the newest view numbers nothing.
+ assert("#1 CLASSIC 2,000 pts" in history_label.text and "#2 CLASSIC 1,000 pts" in history_label.text, history_label.text)
  expand.button_pressed = true
  expected.append_array(range(4, 19))
  assert(rows_are_ordered(history_label.text, expected, g))
  order.select(0)
  order.item_selected.emit(0)
  assert(rows_are_ordered(history_label.text, range(20), g))
+ assert(not "#1 " in history_label.text, "the newest view numbers nothing")
  # C2025: the row that still holds the mode's best score is marked, and the
  # others are not.
  # C2026: the distance record gets its own mark, and a run can hold both.

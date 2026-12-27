@@ -215,3 +215,7 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   (`/downloads/c1961-crossing.png`, not committed): "NEON MEADOW CLEARED", the
   three-line body, the world label "FULL MOON DEW VIAL" on the vial prop and the
   TAKE MOON DEW VIAL button all fit; nothing clipped, no change needed.
+
+## Counting rule for same-class follow-ups (Dec 28, parent ruling)
+- The counter is `docs/tools/sprint-count-audit.py`; its `followup` dict removes commits that complete an already-counted change. A cycle does not have to call itself a follow-up to be one: read it against the rest of the day. The first fix in a class counts, and every later cycle that only completes, extends or rewrites that same class is a follow-up.
+- Applied to Dec 28: C2307 (copy rewritten because of C2400), C2323 and C2324 (the caption-placement class opened by C2322) are follow-ups. Where a judgement call could go either way, mark it a follow-up - a lower honest number beats a padded one.

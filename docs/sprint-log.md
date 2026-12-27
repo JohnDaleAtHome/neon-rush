@@ -11734,3 +11734,11 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Measured with `docs/sprint-probes/c2247-guide-chip.gd`: the widest label in the guide after the change is 235px against a 427px scroll width, so the new paragraph wraps rather than clipping, at 320x568. The C2243 large-text sweep (54 screens) still reports no clipped or off-viewport text.
 - `test_how_to_play.gd` now asserts the chip paragraph is present and that it names the fight's hit count and the Meadow's points.
 - Verdict: improved; the guide is text, so the evidence is the width measurement plus the assertions rather than a frame that would only show a paragraph of prose. Full native regression 113/113 on the exact candidate `f9e2d843` (`/tmp/logs-c2247g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+
+## C2248 - the star landing ring draws in light mode too (Dec 27, SGT)
+- The ring under a falling star was hidden outright in light mode, so a light-mode player in the Starlight finale had no read on where any star would come down, and none of C2245 or C2246's lane cue applied to them.
+- The ring now draws in both themes. The dark theme keeps its gold, and the light theme uses a dark ochre that holds up against the pale track, with the same rule as before: the ring you can catch is brighter and a third wider, the others stay plain.
+- Measured with `docs/sprint-probes/c2248-light-ring.gd` in light mode, one star in the runner's lane and one beside it: before, both print `no_marker` (no ring exists at all); after, the runner's-lane ring prints visible=true, colour (0.290, 0.196, 0.031, a=0.92), scale (1.3, 1.0, 1.3), and the neighbour prints visible=true, colour (0.541, 0.416, 0.165, a=0.5), scale (1.0, 1.0, 1.0). Frames: `docs/sprint-shots/c2248-light-ring-{before,after}-320x568.png`.
+- `test_star_storm.gd` asserted the ring was hidden in light mode; it now asserts the ring draws there with a dark tint.
+- Verdict: improved, measured. Live build still f074efc3 - undeployed. No deployment or release.

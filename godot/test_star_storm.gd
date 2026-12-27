@@ -81,8 +81,9 @@ func run():
  star.position.x = g.player.position.x
  g._process(1.0/60.0)
  assert(marker.material_override.albedo_color.a > 0.8 and marker.material_override.albedo_color.r > 0.9 and marker.material_override.albedo_color.b > 0.6 and marker.scale.x > 1.2)
+ # C2248: the ring draws in light mode too, in a dark ochre instead of gold.
  g.options.light=true;g._process(1.0/60.0)
- assert(not marker.visible)
+ assert(marker.visible and marker.material_override.albedo_color.v < 0.5)
  g.options.light=false
  # Catch: pull a star into the runner's reach; +10 and counted.
  var score_before=int(g.score)

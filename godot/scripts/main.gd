@@ -3880,33 +3880,38 @@ func _process(dt):
    item.position.y -= 4.0 * dt
    # Keep ground position readable in reduced motion without the pulse.
    var mk = item.get_meta("marker") if item.has_meta("marker") else null
-   if mk != null: mk.visible = not options.light
-   if not options.light:
-    if mk == null:
-     mk = MeshInstance3D.new()
-     var cyl = CylinderMesh.new()
-     cyl.top_radius = 0.55
-     cyl.bottom_radius = 0.55
-     cyl.height = 0.02
-     mk.mesh = cyl
-     var mmat = StandardMaterial3D.new()
-     mmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-     mmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-     mmat.albedo_color = Color("ffce6a", 0.5)
-     mk.material_override = mmat
-     item.add_child(mk)
-     item.set_meta("marker", mk)
-    mk.position = Vector3(0, 0.06 - item.position.y, 0)
-    # C2245: the ring under a falling star is the only read on whether that
-    # star is in your lane, and every ring looked the same. The one you can
-    # still catch brightens and warms; the others stay as they were. Display
-    # only - the catch window itself is untouched.
-    var mine: bool = absf(item.position.x - player.position.x) < 1.3
-    var ring_a: float = 0.35 + 0.2 * sin(elapsed * 4.0) if feel_allowed() else 0.5
-    mk.material_override.albedo_color = Color("ffeeb0", minf(0.95, ring_a + 0.42)) if mine else Color("ffce6a", ring_a)
-    # C2246: brightness alone is a colour cue. The ring you can catch is also a
-    # third wider, so the read survives the colourblind palette and a dim phone.
-    mk.scale = Vector3(1.3, 1.0, 1.3) if mine else Vector3.ONE
+   if mk == null:
+    mk = MeshInstance3D.new()
+    var cyl = CylinderMesh.new()
+    cyl.top_radius = 0.55
+    cyl.bottom_radius = 0.55
+    cyl.height = 0.02
+    mk.mesh = cyl
+    var mmat = StandardMaterial3D.new()
+    mmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    mmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    mmat.albedo_color = Color("ffce6a", 0.5)
+    mk.material_override = mmat
+    item.add_child(mk)
+    item.set_meta("marker", mk)
+   # C2248: light mode hid the landing ring outright, so a light-mode player had
+   # no read at all on where a star comes down. It draws in both themes now: the
+   # dark theme keeps its gold, the light theme uses a dark ochre that holds up
+   # against the pale track.
+   mk.visible = true
+   mk.position = Vector3(0, 0.06 - item.position.y, 0)
+   # C2245: the ring under a falling star is the only read on whether that
+   # star is in your lane, and every ring looked the same. The one you can
+   # still catch brightens and warms; the others stay as they were. Display
+   # only - the catch window itself is untouched.
+   var mine: bool = absf(item.position.x - player.position.x) < 1.3
+   var ring_a: float = 0.35 + 0.2 * sin(elapsed * 4.0) if feel_allowed() else 0.5
+   var ring_plain := Color("8a6a2a") if options.light else Color("ffce6a")
+   var ring_mine := Color("4a3208") if options.light else Color("ffeeb0")
+   mk.material_override.albedo_color = Color(ring_mine, minf(0.95, ring_a + 0.42)) if mine else Color(ring_plain, ring_a)
+   # C2246: brightness alone is a colour cue. The ring you can catch is also a
+   # third wider, so the read survives the colourblind palette and a dim phone.
+   mk.scale = Vector3(1.3, 1.0, 1.3) if mine else Vector3.ONE
    if feel_allowed():
     # W26 cycle 55: a short light streak above the falling star sells the
     # drop instead of a cube hovering down the sky.

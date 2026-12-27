@@ -11666,3 +11666,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Evidence, normal play first: `docs/sprint-shots/c2239-cell-{before,after}-320x568.png` are the same Storm Sea frame at 320x568 with the cell before and after. Staged probe behind them: `docs/sprint-probes/c2239-story-cell.gd` reads the HUD at 0.5s, 12s and 22s into the chapter and confirms level 0 still shows the piece tally and level 5 its hit count. Not a real-phone or human playtest.
 - `test_pause_guard.gd` asserted the constant piece tally at level 3; it now asserts the hearts cell plus the seconds-left cell, which is the rule itself.
 - Verdict: improved, measured and visible in normal play. Full native regression 113/113 on the exact candidate `e2c7907a` (`/tmp/logs-c2239g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2240 - the Mission fight carries the same hit count (Dec 27, SGT, follow-up to C2238 - not counted)
+- C2238 gave the Palace fight's HUD the opening's hit count. The Mission guardian is the same fight with four lights, and its HUD was the one screen in either mode where mid-opening progress could only be read by pausing.
+- Its row now reads "Hearts 3  Pts 19  Hits 1 / 2" beside the Guardian's remaining lights. Measured with `docs/sprint-probes/c2240-mission-fight-hud.gd`: 0 and 1 hits print as "Hits 0 / 2" and "Hits 1 / 2", and the chip grows to 192px against the 350px column (the widest HUD row measured in the C2193 audit is 263px), so nothing crowds or clips.
+- Display only: no timing, hit cap, damage or spawn value touched, and the mochi and crossing rows are unchanged.
+- Counted as a follow-up, not an independent improvement: it applies C2238's cell to the other mode that runs the same fight.
+- Verdict: improved. Full native regression 113/113 on the exact candidate `8adcec04` (`/tmp/logs-c2240g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

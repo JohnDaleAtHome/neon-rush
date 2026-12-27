@@ -120,6 +120,15 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   "A catch ends the run." (the catch is the mode's defining threat; the hearts
   rule is the guide's job, done in C2191 - do not double-count it).
 
+- C2260 probe guard: `docs/sprint-probes/c2260-ring-contrast.gd` pins the star at its
+  far spawn point (z=-11, y=5.0) because that is the smallest the lane cue ever
+  gets, and it holds the player by setting `player.position.x` directly. A copy of
+  it with the star moved to z=-3 reported `mine=false` for the player's own lane,
+  so the auto-steer had moved the player off that x by the time the frame was
+  taken. A near-landing measurement needs the player frozen (`set_process(false)`
+  on the player, or `g.set_physics_process(false)` plus a manual x set right
+  before the capture), not just an x assignment at setup.
+
 ## C1961 - chip-settle regression test, level-cleared card verified (Dec 25 12:39 SGT)
 - Added `godot/test_chip_settle.gd`: for easy, normal, hard and chase it starts a
   run, sets a score/distance, calls `finish_run` and asserts the HUD chip's best row

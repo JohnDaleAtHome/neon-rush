@@ -12250,3 +12250,5 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Pause card at 320x568, 844x390 and 568x320: one column on a phone, two on landscape, every button on screen with the run totals above it. `/tmp/look/c2335-pause-l*.png`.
 - Settings at 568x320 and 320x568: the panel scrolls (its own scrollbar), sections in order, no row clipped mid-height. `/tmp/look/c2337-settings-*.png`.
 - Verdict: no change needed, nothing counted. Do not re-open any of these without a frame showing a real problem.
+- Opening hint card, chapters 3 and 5, at 568x320 and 320x568 (`/tmp/look/c2338-intro-l*-*.png`): the objective banner ("PATH TO ECLIPSE KEY: 1%") prints on the card's lower edge at 568x320, and just below it with room to spare at 320x568. No word is covered at either size and the card's own lines read, so nothing was changed; a short-landscape frame where the banner covers a card line would be the trigger to revisit.
+- Also closed the C2330 loose end: the in-flight banner sits in the sky band above the road at 844x390 and never reaches a hazard or its action word (`/tmp/look/c2331-l2-f700.png`).

@@ -7204,6 +7204,13 @@ func layout_encounter(size: Vector2):
  if level in [0,1] and wide and size.y < 600:
   for prop in story_props:
    if prop is Label3D: prop.position=camera.project_position(Vector2(size.x/2,size.y*0.60),8.0)
+ # C2323: levels 2 and 3 had the same collision on a short wide window -
+ # "TRAPPED FIREFLY" and "SLEEPY MOON-TURTLE" printed through the points line -
+ # but their props sit close under the card, so the caption only needs to drop
+ # to just below the text rather than into the band the lower levels use.
+ if level in [2,3] and wide and size.y < 600:
+  for prop in story_props:
+   if prop is Label3D: prop.position=camera.project_position(Vector2(size.x/2,size.y*0.44),8.0)
  if level == 4:
   # The short card now has a third story line for the next chapter. Put the
   # caption below the Shadow pair, clear of that line and the action button.

@@ -3932,7 +3932,12 @@ func _process(dt):
    var ring_a: float = 0.35 + 0.2 * sin(elapsed * 4.0) if feel_allowed() else 0.5
    var ring_plain := Color("8a6a2a") if options.light else Color("ffce6a")
    var ring_mine := Color("4a3208") if options.light else Color("ffeeb0")
-   mk.material_override.albedo_color = Color(ring_mine, minf(0.95, ring_a + 0.42)) if mine else Color(ring_plain, ring_a)
+   # C2274: the catchable ring was already at full brightness, so the only way
+   # to widen the read at the moment it matters is to let the other lanes recede:
+   # as a star closes, the rings you cannot catch fade, so the one that is yours
+   # stands out against them instead of against the track alone. Display only.
+   var near: float = clampf(1.0 - absf(item.position.z) / 11.0, 0.0, 1.0)
+   mk.material_override.albedo_color = Color(ring_mine, minf(0.95, ring_a + 0.42)) if mine else Color(ring_plain, ring_a * (1.0 - 0.45 * near))
    # C2246: brightness alone is a colour cue. The ring you can catch is also a
    # third wider, so the read survives the colourblind palette and a dim phone.
    mk.scale = Vector3(1.3, 1.0, 1.3) if mine else Vector3.ONE

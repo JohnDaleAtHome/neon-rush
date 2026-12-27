@@ -1527,6 +1527,11 @@ func refresh_pause_summary():
   message.text += pause_best_streak_line()
   message.text += pause_near_miss_total_line()
   message.text += pause_best_lead()
+  # C2281: the results card names the top speed the run reached (C2277); the
+  # pause card is where a player checks how a run is going while it is still
+  # live, so it names the same number.
+  if top_speed_reached >= run_base_speed + 2.0:
+   message.text += "\nTop speed: %d m/s" % int(round(top_speed_reached))
 
 func reset_discard_prompt():
  discard_pending = ""

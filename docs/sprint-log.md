@@ -11910,3 +11910,9 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Same line, same wording, on the Chase results card when no hazard reached the runner.
 - Measured with `docs/sprint-probes/c2280-chase-clean.gd`: a caught run with no hits reads "... | Best 260 pts - first record! | No hits taken. | Unlock Gold: ..."; the same run after a hit reads the card without the line. Frame at 320x568: `docs/sprint-shots/c2280-chase-clean-320x568.png`.
 - Verdict: improved, measured, visible. Display only. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2280g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2281 - the pause card names the run's top speed (Dec 27, SGT)
+- C2277 put the top speed on the results card. The pause card is where a player checks how a run is going while it is still live, and it did not name the same number even though the run already tracks it.
+- The endless pause card now ends with "Top speed: 19 m/s" once the run has climbed at least 2 m/s above its start, and stays as it was otherwise.
+- Measured with `docs/sprint-probes/c2281-pause-top-speed.gd`: a paused Classic run at a tracked 19 reads "... | Time 3s - Gold: 192m and 10 treats to go | Top speed: 19 m/s"; a run that never ramped reads the same card without the line.
+- Verdict: improved, measured, visible. Display only. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2281g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

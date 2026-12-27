@@ -11563,3 +11563,9 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Counted as a follow-up, not an independent improvement: it extends the C2224 layout fix to the two other cards that had it, so the day's counted total does not move.
 - Verdict: improved. Exact candidate `3fab5e19` passed the full native regression 113/113 (`/tmp/logs-c2225g`, 113 logs, one PASS verdict each), recorded before push. No deployment or release.
 
+## C2226 - one action word per lane queue (Dec 27, SGT)
+- Two hazards queued in the same lane (a bale at 9.0m, a beam 0.6m behind it) project their action words onto the same pixels, so "JUMP" and "SLIDE" overprinted into a single unreadable word at exactly the moment both instructions mattered. The player gets one word that reads as neither action.
+- Now the nearest hazard in a lane owns its word while a second hazard sits within 2.5m behind it; the queued hazard's word appears as soon as the near one passes and drops its cue (the existing contact-window rule). Hazards in different lanes are never overprinted, so they keep both words.
+- Readability only: no change to spawn rate, lane positions, warning windows, cue colour, the hurt rule or scoring. The queued hazard is still fully visible in the world and still hurts; only its floating word waits.
+- Reproduced with `docs/sprint-probes/c2226-cue-stack.gd` (story level 0, spawns suppressed, one low hazard at z -9.0 and one beam at z -9.6 in lane 0): `docs/sprint-shots/c2226-cue-stack-{before,after}-{320x568,844x390}.png`. Before, both words render on top of each other; after, one clean "JUMP" at both sizes with the queued cue hidden (`visible=false`). Not a real-phone or human playtest.
+- Verdict: improved. Exact candidate `e7dda29b` passed the full native regression 113/113 (`/tmp/logs-c2226g`, 113 logs, one PASS verdict each), recorded before push. No deployment or release.

@@ -2,6 +2,7 @@ extends Node3D
 # Animation for the collapsing star bridge. mode "warn": the star inlays
 # flicker as a crack warning. mode "collapse": the deck tips and sinks
 # away, leaving the gap. Visual only; contact rules live in main.gd.
+const MotionPref := preload("res://scripts/visuals/motion_pref.gd")
 var mode: String = "warn"
 var _t: float = 0.0
 var _mats: Array = []
@@ -15,6 +16,13 @@ func _process(delta):
  if mode=="warn" and get_parent().global_position.z < -30.0:
   return
  _t += delta
+ # C2400: reduced motion keeps the warning inlays lit and solid. The collapse
+ # itself still plays, because it is the shape of the gap the player must read.
+ if mode=="warn" and MotionPref.quiet(self):
+  for m in _mats:
+   if m.emission_enabled: m.emission_energy_multiplier = 2.2
+  get_parent().visible = true
+  return
  if mode=="warn":
   var pulse = 0.55+0.45*abs(sin(_t*14.0))
   for m in _mats:

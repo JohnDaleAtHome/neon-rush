@@ -11988,3 +11988,8 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2289g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
 
 - Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769
+
+## C2290 - endless warning lead: measured, then rejected (Dec 28, SGT)
+- Candidate: an endless-mode hazard leaves less warning time as the speed ramps (23/32/38 m/s), so a lane readout on the HUD might be needed to give a decision window the approach distance cannot.
+- Measured instead of assumed, with `docs/sprint-probes/c2290-frustum-lead.gd`, which asks the real camera (`is_position_in_frustum`, fov 75, camera at z 8.5) how far out a hazard in each lane is on screen: all three lanes enter the frustum at 60m or beyond, so the on-screen lead is 2.61s at 23 m/s, 1.88s at 32 m/s and 1.58s at 38 m/s. Story's 12 m/s gets 5.0s and level 4's 16 m/s gets 3.75s.
+- Verdict: rejected. The fastest endless speed still gives a hazard 1.58s on screen before it reaches the player, which is a decision window, not a gap. The remaining doubt is legibility at 60m, not warning time, and a HUD lane readout would duplicate a hazard that is already visible for a second and a half while adding clutter to the corner a player reads under pressure. No code change. If the endless case comes up again, measure legibility at distance, not lead.

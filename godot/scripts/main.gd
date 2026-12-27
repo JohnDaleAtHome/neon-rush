@@ -6499,10 +6499,18 @@ func cue_bus_index() -> int:
 func apply_cue_volume():
  AudioServer.set_bus_volume_db(cue_bus_index(), volume_offset())
 
+# C2259: every cue called load() again on the hot path. The resource cache makes
+# that a lookup rather than a disk read, but it is still a call per cue on the
+# frame that fires it; keep the streams once.
+var cue_streams := {}
 func sound(kind: String, pitch: float = 1.0, volume_db: float = -8.0):
  if not options.sound: return
+ var stream = cue_streams.get(kind)
+ if stream == null:
+  stream = load("res://assets/" + kind + ".wav")
+  cue_streams[kind] = stream
  var p = AudioStreamPlayer.new()
- p.stream = load("res://assets/" + kind + ".wav")
+ p.stream = stream
  p.bus = "Cues"
  p.volume_db = volume_db
  p.pitch_scale = pitch

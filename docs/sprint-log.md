@@ -11819,3 +11819,9 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - The sentence now reads "...kept in THIS BROWSER STATS; a clear that beats it says so on its results card."
 - Measured with `docs/sprint-probes/c2247-guide-chip.gd`: the widest label in the guide is 235px against a 427px scroll width, so the longer sentence wraps rather than clipping at 320x568. `test_how_to_play.gd` asserts both halves of the sentence.
 - Verdict: improved; text only, so the evidence is the width measurement and the assertion. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2258g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2259 - cues stop re-loading their stream on every fire (Dec 27, SGT)
+- `sound()` called `load("res://assets/<kind>.wav")` for every cue it fired. The engine's resource cache makes that a lookup rather than a disk read, but it is still a call on the frame that fires the cue, and a pickup burst can fire a dozen on one frame.
+- The stream is now kept in a small dictionary after the first use; every other line of `sound()` is unchanged, so overlapping cues, pitch and volume behave exactly as before.
+- Measured with `docs/sprint-probes/c2259-cue-cache.gd` (2000 cues over five clips): 63.1 us per cue before, 54.3 us after, about 14% off. Most of what is left is the per-cue AudioStreamPlayer node, which this cycle does not touch.
+- Verdict: kept as a cost-only change - it makes nothing visible, so it is not claimed as a player-facing improvement. Strictly cheaper, no behaviour change, all four audio tests (cue pass, music loop, shadow bell, settings footer) still assert the same streams and player counts. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2259g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

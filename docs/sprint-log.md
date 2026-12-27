@@ -12269,3 +12269,8 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Does NEW STORY JOURNEY wipe a saved journey on one tap? No. With a journey in progress it only arms the button ("ERASE STORY SAVE & RESTART?") and the card names the level and how many pieces are lost, so a second tap is required (W26 cycle 190).
 - Does the menu say where a returning player is? Yes. `fit_story_mode_caption` swaps the Story row to the chapter name and piece count, and falls back to "STORY · Lv 3/6 · 2/5 pieces" when the name would crop it, so the closed row always carries progress.
 - Verdict: nothing to change, nothing counted. Do not re-open without a frame or a measurement showing the failure.
+
+## C2345 - the four non-Story modes at a phone and a short desktop size (Dec 28, SGT, no change)
+- Framed Classic, Chase and Mission mid-run at 320x568 and the Daily results card at 844x390 - modes that had only been swept at tablet sizes. HUD block, power-up chip, banner stack (advice plus progress line), action words and the button row all fit and stay readable; the Daily card's title, breakdown lines, retry button, mode row and secondary buttons fit at 844x390.
+- Two things looked like defects and are not: the doubled "SLIDE" words in the Chase frame are two hazards in different lanes, which C2314-C2316 deliberately keep visible, and the "Distance: 78 pts" line on the Daily card is the points breakdown (2 pts a metre against the 39m above it), not a mislabelled distance.
+- Verdict: no change needed, nothing counted.

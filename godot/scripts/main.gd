@@ -4066,7 +4066,14 @@ func _process(dt):
    stars_this_frame += 1
    spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffb347"), 9, 2.2, 2.6)
    entities.erase(item); item.queue_free(); continue
-  if item.position.z > 10 or (kind == "star" and item.position.y < 0.15): entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue
+  if item.position.z > 10 or (kind == "star" and item.position.y < 0.15):
+   # C2241: a star that reached the ground just vanished, the same silent pop as
+   # a despawn. A short dust puff where it lands reads it as a star that came
+   # down, not one that failed - the cue already says safe to miss. Reduced
+   # motion keeps the plain fade.
+   if kind == "star" and item.position.y < 0.15 and feel_allowed():
+    spawn_dust(Vector3(item.position.x, 0.12, item.position.z))
+   entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue
   if kind == "bridge":
    # Full-width collapsed bridge: any lane, grounded runner is caught.
    if item.get_meta("collapsed", false) and absf(item.position.z) < 1.1 and height < 0.65:

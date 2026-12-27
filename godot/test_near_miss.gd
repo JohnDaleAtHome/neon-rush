@@ -99,5 +99,39 @@ func run():
  assert(g.message.text.begins_with("GOLD EARNED"))
  var stored: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("user://options.json"))
  assert(stored.gold_unlocked and not stored.gold)
- print("PASS close dodge only, once-per-hazard near miss, score breakdown and visible run goal")
+ # C2195: the run's best streak is now the mode's record to chase.
+ g.mode = "normal"
+ g.stats.erase("normal")
+ g.start_level()
+ g.spawn_time = 999
+ assert(g.best_near_miss_record == 0 and not g.streak_record_announced)
+ for i in range(3):
+  var record_hazard: Node3D = g.box(Vector3.ONE, Vector3(1.4, 0, 0), Color.WHITE)
+  record_hazard.set_meta("kind", "tall")
+  g.entities.append(record_hazard)
+  g._process(0.08)
+ assert(g.near_miss_streak == 3 and g.pickup_feedback.ends_with(" · BEST YET"), g.pickup_feedback)
+ assert(g.streak_record_announced, "passing the saved streak announces once")
+ var record_hazard4: Node3D = g.box(Vector3.ONE, Vector3(1.4, 0, 0), Color.WHITE)
+ record_hazard4.set_meta("kind", "tall")
+ g.entities.append(record_hazard4)
+ g._process(0.08)
+ assert(g.near_miss_streak == 4 and not g.pickup_feedback.ends_with(" · BEST YET"), g.pickup_feedback)
+ g.finish_run("A tall block took your last heart.")
+ assert(int(g.stats.normal.get("near_best", 0)) == 4, str(g.stats.normal))
+ assert("best streak x4 · best yet" in g.message.text, g.message.text)
+ # A later run that falls short keeps the record and claims nothing.
+ g.start_level()
+ g.spawn_time = 999
+ assert(g.best_near_miss_record == 4)
+ for i in range(3):
+  var short_hazard: Node3D = g.box(Vector3.ONE, Vector3(1.4, 0, 0), Color.WHITE)
+  short_hazard.set_meta("kind", "tall")
+  g.entities.append(short_hazard)
+  g._process(0.08)
+ assert(not g.streak_record_announced and not g.pickup_feedback.ends_with(" · BEST YET"), g.pickup_feedback)
+ g.finish_run("A tall block took your last heart.")
+ assert(int(g.stats.normal.get("near_best", 0)) == 4 and not "best yet" in g.message.text, g.message.text)
+ assert("Best near-miss streak: x4" in g.mode_records_text("normal", g.stats.normal))
+ print("PASS close dodge only, once-per-hazard near miss, score breakdown, run goal and near-miss record")
  quit()

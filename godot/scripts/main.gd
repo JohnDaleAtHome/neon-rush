@@ -194,6 +194,10 @@ var near_miss_last = -99.0
 var best_near_miss_streak = 0
 # W26 cycle 1807: how many close dodges the run banked, for the results card.
 var near_miss_total = 0
+# C2195: the saved per-mode best streak the run is chasing, and whether this
+# run already called out passing it.
+var best_near_miss_record = 0
+var streak_record_announced = false
 var dew = 0
 var path_half_announced = false
 var level = 0
@@ -1920,6 +1924,9 @@ func start_level(play_start_cue: bool = true):
  near_miss_last = -99.0
  best_near_miss_streak = 0
  near_miss_total = 0
+ var saved_near: Dictionary = stats.get(mode, {}) if stats.get(mode) is Dictionary else {}
+ best_near_miss_record = int(saved_near.get("near_best", 0))
+ streak_record_announced = false
  dew = 0
  height = 0
  velocity = 0
@@ -3905,6 +3912,12 @@ func _process(dt):
      near_miss_last = elapsed
      best_near_miss_streak = maxi(best_near_miss_streak, near_miss_streak)
      near_miss_total += 1
+     # C2195: passing the saved record is the one moment worth its own callout -
+     # until now a streak had no reward beat beyond the multiplier itself.
+     var beat_streak_record := false
+     if near_miss_streak >= 3 and near_miss_streak > best_near_miss_record and not streak_record_announced:
+      streak_record_announced = true
+      beat_streak_record = true
      # W26 cycle 202: the +15 near-miss was the only reward beat with no
      # chime - every pickup, shield and save chimes. Sound the dodge too.
      # A deeper starting note separates a close dodge from a collected treat.
@@ -3917,6 +3930,9 @@ func _process(dt):
      # C1828: a multiplier is more to read than a bare callout, so the streak
      # notice stays up longer than the first dodge's.
      pickup_feedback_time = 1.2 if near_miss_streak >= 2 else 0.9
+     if beat_streak_record:
+      pickup_feedback += " · BEST YET"
+      pickup_feedback_time = 1.7
   if kind == "low" and absf(item.position.z) < 1.1 and height > 0.65 and absf(item.position.x - player.position.x) < 1.0:
    item.set_meta("jump_clear",true)
   if not playable_sea_exit() and item.position.z > 1.1 and kind == "low" and item.get_meta("jump_clear",false) and height > 0.65 and absf(item.position.x - player.position.x) < 1.0 and not jump_scored.has(item.get_instance_id()):
@@ -5463,6 +5479,9 @@ func record_endless_attempt(outcome := ""):
  # how often it is met, not only the best numbers (mirrors c173/c178).
  if run_goal and mode in ["easy","normal","hard","chase"]:
   record.golds = int(record.get("golds",0)) + 1
+ # C2195: keep the run's best near-miss streak as the mode's record to chase.
+ if mode in ["easy","normal","hard","chase"]:
+  record.near_best = maxi(int(record.get("near_best",0)), best_near_miss_streak)
  stats[mode] = record
  add_run_totals()
  var row = {"mode":mode,"score":int(score),"distance":int(distance),"treats":collected,"seconds":int(elapsed),"completed_at":Time.get_datetime_string_from_system()}
@@ -5649,6 +5668,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # run's best near-miss streak on the results card (display only).
  if best_near_miss_streak >= 2 and mode in ["easy", "normal", "hard", "chase"]:
   result_note += "\nNear misses %d · best streak x%d" % [near_miss_total, best_near_miss_streak]
+  if best_near_miss_streak > best_near_miss_record: result_note += " · best yet"
  # C1818: close dodges spaced more than four seconds apart never build a
  # streak, so the card above stayed silent about them even when the run was
  # full of them. Name the count on its own when there was no streak.
@@ -5926,7 +5946,7 @@ func apply_stats_data(data: Dictionary) -> bool:
   var v = records.get(key,{})
   if v is Dictionary:
    var record = {}
-   for metric in ["best","distance","treats","seconds","runs","reunions","completions","golds"]:
+   for metric in ["best","distance","treats","seconds","runs","reunions","completions","golds","near_best"]:
     var n = v.get(metric,0)
     record[metric] = int(n) if (n is float or n is int) and n >= 0 and n < 1e12 else 0
    if key == "daily":
@@ -7272,6 +7292,8 @@ func mode_records_text(key: String, record: Dictionary) -> String:
  # and the clear beat - the stats record now names them too. Display only.
  if key == "story" and int(record.get("reunions",0)) > 0:
   text += "\nJourneys completed: %s" % format_result_number(int(record.get("reunions",0)))
+ if key in ["easy","normal","hard","chase"] and int(record.get("near_best",0)) >= 3:
+  text += "\nBest near-miss streak: x%s" % format_result_number(int(record.get("near_best",0)))
  if key in ["easy","normal","hard","chase"] and int(record.get("golds",0)) > 0:
   # C2037: the results card and the picker call these "gold runs"; the records
   # block called them "gold goals met" - one count, one name.

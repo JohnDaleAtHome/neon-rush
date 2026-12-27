@@ -953,6 +953,13 @@ func _unhandled_key_input(event):
   KEY_DOWN, KEY_S: input_action(2)
   KEY_F: input_action(3)
   KEY_M: toggle_sound()
+  KEY_R:
+   # C2284: after a run ends, a keyboard player had to Tab to the card's own
+   # button to retry. R runs that button - but only when the card's action is a
+   # retry, never the story beat that advances the journey, and never over a
+   # discard confirmation.
+   if not running and panel.visible and not paused and not pending_advance and discard_pending.is_empty():
+    on_action()
   KEY_P:
    # Like controller Start, the Pause shortcut cannot bypass a confirmation.
    if discard_pending.is_empty(): toggle_pause()

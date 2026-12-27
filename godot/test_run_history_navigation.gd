@@ -59,6 +59,51 @@ func run():
  assert(record_heading != null and record_heading.text == "MODE RECORDS" and scroll.scroll_vertical > 0)
  assert(scroll.get_global_rect().encloses(record_heading.get_global_rect()))
  assert("Best score: 870 pts" in list.get_child(record_heading.get_index() + 1).text)
+ # C2204: a long list kept its pixel offset across a new sort or filter, so the
+ # view landed in the middle of a differently ordered set. It returns to the top.
+ g.popup_stack.back().free()
+ var long_rows: Array = []
+ for i in range(20):
+  long_rows.append({"mode":"normal","score":100 + i * 37,"distance":40 + i * 11,"treats":i % 9,"seconds":60 + i * 3,"completed_at":"2026-12-2%dT08:0%d:00" % [1 + i % 9, i % 10]})
+ g.history = long_rows
+ g.stats["normal"] = {"best":803,"distance":249,"treats":8,"seconds":117,"runs":20}
+ g.open_stats()
+ await process_frame
+ await process_frame
+ scroll = g.popup_stack.back().get_child(0) as ScrollContainer
+ list = scroll.get_child(0) as VBoxContainer
+ button_named(list, "VIEW FULL RUN HISTORY").pressed.emit()
+ await process_frame
+ await process_frame
+ var sort_picker: OptionButton = null
+ var mode_picker: OptionButton = null
+ var show_all: CheckButton = null
+ var run_heading: Label = null
+ for child in list.get_children():
+  if child is OptionButton and str(child.text).begins_with("History:"): mode_picker = child
+  elif child is OptionButton and str(child.text) == "Newest": sort_picker = child
+  elif child is CheckButton: show_all = child
+  elif child is Label and str(child.text) == "RUN HISTORY": run_heading = child
+ assert(sort_picker != null and mode_picker != null and show_all != null and run_heading != null)
+ show_all.button_pressed = true
+ await process_frame
+ await process_frame
+ var top_of_list := int(run_heading.position.y) - 53
+ scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
+ await process_frame
+ assert(scroll.scroll_vertical > top_of_list + 200, "the long list scrolls past its top")
+ sort_picker.select(1)
+ sort_picker.item_selected.emit(1)
+ await process_frame
+ await process_frame
+ assert(absi(scroll.scroll_vertical - top_of_list) <= 1, "a new sort returns the list to its top")
+ scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
+ await process_frame
+ mode_picker.select(3)
+ mode_picker.item_selected.emit(3)
+ await process_frame
+ await process_frame
+ assert(absi(scroll.scroll_vertical - top_of_list) <= 1, "a new mode filter returns the list to its top")
  g.queue_free()
  await process_frame
  print("PASS run history can return to the stats overview from its start or footer without losing keyboard focus")

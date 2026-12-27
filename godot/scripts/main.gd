@@ -7642,7 +7642,7 @@ func open_stats(focus_export: bool = false):
  clear_filter.text = "SHOW RUNS FROM ALL MODES"
  clear_filter.custom_minimum_size.y = 44
  list.add_child(clear_filter)
- var refresh = func():
+ var refresh = func(reset_view := false):
   var rows = history.duplicate()
   if filter.selected > 0: rows = rows.filter(func(r): return r.mode == mode_names[filter.selected-1])
   # Sorting has no effect with zero or one match. Keep the selected
@@ -7722,8 +7722,13 @@ func open_stats(focus_export: bool = false):
   # With Show all on, the reset button can be many rows below the picker.
   scroll.ensure_control_visible.call_deferred(filter)
  )
- filter.item_selected.connect(func(_i): refresh.call())
- order.item_selected.connect(func(_i): refresh.call())
+ # C2204: a new filter or sort kept the old pixel offset, so a long list
+ # jumped to the middle of a differently ordered set. Return to the top.
+ var reselect = func(_i):
+  refresh.call(true)
+  scroll.set_deferred("scroll_vertical", int(history_top.position.y))
+ filter.item_selected.connect(reselect)
+ order.item_selected.connect(reselect)
  limit.toggled.connect(func(_on): refresh.call())
  refresh.call()
  if history_jump != null:

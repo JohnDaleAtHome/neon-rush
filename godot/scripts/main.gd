@@ -78,7 +78,7 @@ var stats: Dictionary = {}
 var totals: Dictionary = {"runs":0,"distance":0,"treats":0,"seconds":0}
 var totals_loaded = false
 var totals_scope = "Tracked from this engine update"
-var options: Dictionary = {"sound": false, "volume": "full", "light": false, "cbsafe": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "bigcues": false, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
+var options: Dictionary = {"sound": false, "volume": "full", "light": false, "cbsafe": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "bigcues": false, "softercreep": false, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
 var audio_players: Array[AudioStreamPlayer] = []
 var music_player: AudioStreamPlayer
 # W26 cycle 216: world music used to slam in at full volume on a track swap.
@@ -3750,6 +3750,10 @@ func _process(dt):
   if shadow_creep != null and is_instance_valid(shadow_creep):
    if not shadow_creep.visible: shadow_creep.show()
    var ck = clampf((14.0 - shadow_gap) / 11.5, 0.0, 1.0)
+   # C2301: the creep reaches 0.85 alpha, which is the point - but it is also
+   # the whole lower screen going dark, and a player who needs the track clear
+   # had no way to ask for less. Opt-in only; the default is untouched.
+   if options.get("softercreep", false): ck = minf(ck, 0.55)
    shadow_creep.modulate.a = ck * (0.85 + 0.15 * sin(elapsed * 5.0)) if feel_allowed() else ck * 0.85
    # W26 cycle 83: inside the TOO CLOSE! window the creep flushes red and
    # pulses harder - the danger escalation reads before the text is parsed.
@@ -7550,7 +7554,7 @@ func open_settings():
  sound_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(sound_note)
  var display_heading = settings_heading(list, "RUN CUES AND SCENERY", settings_headings, settings_jump)
- for entry in [["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["bigcues","Bigger action words"],["cbsafe","Colorblind-friendly hazard colors"],["light","Fewer visual effects"]]:
+ for entry in [["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["bigcues","Bigger action words"],["softercreep","Softer Shadow dimming"],["cbsafe","Colorblind-friendly hazard colors"],["light","Fewer visual effects"]]:
   var key: String = entry[0]
   if key == "light":
    var motion_heading = settings_heading(list, "MOTION AND EFFECTS", settings_headings, settings_jump)

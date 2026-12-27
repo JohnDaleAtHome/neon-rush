@@ -11987,7 +11987,7 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Display only - chapter lengths, spawns, hazards and scoring are untouched, and no gameplay `rng` call is added.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2289g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
 
-- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 4528c018, C2300 02c45638
+- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 4528c018, C2300 02c45638, C2301 C2301HASH
 
 ## C2290 - endless warning lead: measured, then rejected (Dec 28, SGT)
 - Candidate: an endless-mode hazard leaves less warning time as the speed ramps (23/32/38 m/s), so a lane readout on the HUD might be needed to give a decision window the approach distance cannot.
@@ -12058,3 +12058,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Measured with `docs/sprint-probes/c2300-bigger-cues.gd`, which reads a real hazard cue's on-screen height at 34m, 15m and 6m: off, 16.0px at all three; on, 20.0px at all three (scale 4.31 at 34m against 3.45 before). Matched normal-play frames at 320x568 with the same hazard in the same place: `docs/sprint-shots/c2300-cue-default.png` and `docs/sprint-shots/c2300-cue-big.png`.
 - Help's VISUAL COMFORT section names the toggle and says it changes nothing else; `test_how_to_play.gd` asserts the sentence, and `test_cue_scale.gd`'s default-size assertions are unchanged and green.
 - Verdict: improved, measured, visible. Opt-in only, no gameplay numbers touched, no new motion. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2300g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2301 - opt-in softer Shadow dimming (Dec 28, SGT)
+- The Shadow's screen-edge creep is the chapter's best warning and its heaviest: at the catch distance it darkens the whole lower screen at 0.85-0.95 alpha. For a player who needs the track clear - and especially on a dim phone - there was no way to ask for less without turning effects off entirely, which also removes the warning.
+- New opt-in toggle, "Softer Shadow dimming". On, the creep's alpha is capped at 0.55; the warning, the colour and the timing are unchanged, it simply stops before it swamps the road. Off, nothing changes at all.
+- Measured with `docs/sprint-probes/c2301-softer-creep.gd` on a real Shadow Comet run: at a 3.0m gap the creep reads 0.918 alpha with the option off and 0.513 with it on; at 9.0m, 0.400 against 0.309. Frames at 320x568 at the 3.0m gap: `docs/sprint-shots/c2301-creep-full.png` and `docs/sprint-shots/c2301-creep-soft.png`, where the lane lines and the bridge label stay readable in the softer version.
+- Help's VISUAL COMFORT section names the toggle; `test_how_to_play.gd` asserts the sentence.
+- Verdict: improved, measured, visible. Opt-in only, no gameplay numbers or cue timings touched. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2301g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

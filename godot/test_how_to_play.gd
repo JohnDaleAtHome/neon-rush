@@ -26,6 +26,8 @@ func run():
  assert("In the browser, Motion: system preference follows your device’s reduced-motion setting." in help.SECTIONS[-2][1])
  assert("the low-heart warning stays red without pulsing" in help.SECTIONS[-2][1])
  assert("Yellow run stats text in Settings" in help.SECTIONS[-2][1])
+ # C2301: the visual comfort section documents the opt-in lighter Shadow creep.
+ assert("If the Shadow's darkening hides the track, turn on Softer Shadow dimming: the warning still shows, at about half strength." in help.SECTIONS[-2][1])
  assert("If stats take up too much space, try Smaller run stats text. It keeps the same counters. Chase, Shadow Comet and Guardian fights already use the smaller size." in help.SECTIONS[-2][1])
  assert("For a simpler sky, turn off Show moons and sky stars. To keep moons but hide sky stars, leave it on and choose Fewer visual effects. Neither setting hides collectible stars in the Guardian bonus round." in help.SECTIONS[-2][1])
  assert("Try Colorblind-friendly hazard colors in Settings. JUMP, SLIDE and DODGE labels stay the same in either palette." in help.SECTIONS[-2][1])

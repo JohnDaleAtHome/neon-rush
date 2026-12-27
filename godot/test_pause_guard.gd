@@ -200,11 +200,11 @@ func run():
  g.shadow_gap = 4.2
  g.hearts = 2
  g.update_hud()
- assert("Hearts 2   Bridge 4 / 5" in g.hud.text and not "Last heart" in g.hud.text)
+ assert("Hearts 2   " in g.hud.text and "s left" in g.hud.text and not "Last heart" in g.hud.text, "C2239: the timed chapter counts seconds left in the cell that used to repeat the piece tally")
  g.hearts = 1
  g.update_hud()
  # C2192: inside the band the danger row leads with the cue, gap trailing.
- assert("Last heart   Bridge 4 / 5" in g.hud.text and "TOO CLOSE!" in g.hud.text and "· 4.2m" in g.hud.text)
+ assert("Last heart   " in g.hud.text and "s left" in g.hud.text and "TOO CLOSE!" in g.hud.text and "· 4.2m" in g.hud.text)
  g.toggle_pause()
  # C1851: Shadow Comet names the treats that clear the TOO CLOSE band too.
  assert("14s to offer a mochi · 0 pts · Time 14s\nShadow 4.2m (too close!)  /  Hearts 1\n2 more treats to clear TOO CLOSE.\nGrab treats to push Shadow back." in g.message.text, g.message.text)

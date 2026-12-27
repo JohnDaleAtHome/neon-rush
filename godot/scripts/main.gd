@@ -4795,6 +4795,10 @@ func update_hud():
   # there instead - the one number the fight turns on.
   var second := "Bridge %d / 5" % pieces.size()
   if level == 5 and not finale: second = "Hits %d / 2" % boss_hits
+  # C2239: from the Dunes on, every piece in the cell is already carried, so it
+  # never changed. The timed chapters turn on the clock, so that cell now counts
+  # the seconds left instead - the bar shows the fraction, not the number.
+  elif level in [1, 2, 3, 4]: second = "%ds left" % story_piece_seconds_left()
   hud.text = "STORY  %d / 6 %s\n%s   %s\n%s   Time %s" % [level + 1, LEVEL_NAMES[level], hearts_line, second, third, timer]
  elif mode == "mission":
   # W26 cycle 187: the mochi count is done from phase 1 on - a pinned

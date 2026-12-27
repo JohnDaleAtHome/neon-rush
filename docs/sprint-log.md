@@ -11547,3 +11547,5 @@ Gate record (owner): the four landed commits `e86f6b60`, `f4928a58`, `008d1d46`,
 - `test_guardian_aim.gd` now asserts the in-lane emphasis (fill 0.62, rails 1.0), the cool-down to 0.28 after stepping out, and that reduced motion holds each state instead of pulsing it.
 - Verdict: improved, modest but measured: the difference is a clear red-density jump in the lane the player occupies, and the strongest lever (a bigger fill alpha) was taken; anything further would need new geometry. Targeted suites 5/5 on this tree (`/tmp/logs-c2223s`: guardian_aim, guardian_feedback, game_feel, motion_preference, comfort_options); the hourly full 113-suite gate is due next cycle. No deployment or release.
 
+Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native regression 113/113 (`/tmp/logs-c2223g`, 113 logs, one PASS verdict each), run 13:40-13:43 SGT. Docs-only follow-up, no code change, no deployment.
+

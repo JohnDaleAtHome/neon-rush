@@ -219,3 +219,8 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
 ## Counting rule for same-class follow-ups (Dec 28, parent ruling)
 - The counter is `docs/tools/sprint-count-audit.py`; its `followup` dict removes commits that complete an already-counted change. A cycle does not have to call itself a follow-up to be one: read it against the rest of the day. The first fix in a class counts, and every later cycle that only completes, extends or rewrites that same class is a follow-up.
 - Applied to Dec 28: C2307 (copy rewritten because of C2400), C2323 and C2324 (the caption-placement class opened by C2322) are follow-ups. Where a judgement call could go either way, mark it a follow-up - a lower honest number beats a padded one.
+
+## Batching the push gate (Dec 28, parent)
+- This agent stays the only pusher; the parallel agent and the third agent have no push route.
+- Do not run a suite per patch. Apply every waiting patch (plus this agent's own change for the cycle) as separate commits on one tree, run the 113 suite once on the combined tree, push, and bisect only if that single run fails.
+- Record the tested combined commit in the log before the push, the same way a single cycle is recorded. The count stays honest: each applied patch is its own [improve] commit and is judged against the counting rule above.

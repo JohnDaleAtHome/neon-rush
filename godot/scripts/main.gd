@@ -164,6 +164,8 @@ var speed = 12.0
 # C2271: the speed the run started at, so the run cycle can keep pace with the
 # ramp instead of skating under a fixed cadence.
 var run_base_speed := 12.0
+# C2277: the fastest the run actually got, so the card can report the ramp.
+var top_speed_reached := 12.0
 # W26 cycle 35: highest FASTER! milestone already announced this run.
 var speed_mark = 0
 var top_speed_announced = false
@@ -2029,6 +2031,7 @@ func start_level(play_start_cue: bool = true):
  prev_lane = lane
  speed = 16 if mode == "story" and level == 4 else 10 if mode == "easy" else 19 if mode == "hard" else 14 if mode != "story" else 12
  run_base_speed = speed
+ top_speed_reached = speed
  speed_mark = 0
  top_speed_announced = false
  guard = 0
@@ -3372,6 +3375,7 @@ func _process(dt):
  var ramp_note: AudioStreamPlayer = null
  if mode in ["easy", "normal", "hard"]:
   speed = minf(23 if mode == "easy" else 38 if mode == "hard" else 32, speed + dt * (0.2 if mode == "easy" else 0.42 if mode == "hard" else 0.35))
+  top_speed_reached = maxf(top_speed_reached, speed)
   if animator: animator.speed_scale = anim_speed_scale()
   # W26 cycle 105: easy (23) and hard (38) reach their speed caps with no
   # callout - only normal's cap (32) coincides with a FASTER! milestone.
@@ -6028,6 +6032,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # clear) but the distance record only stated the record - add the gap.
  if mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) < previous_distance:
   result_note += "\nBest distance %sm · %sm short" % [format_result_number(previous_distance), format_result_number(previous_distance - int(distance))]
+ # C2277: the endless modes call out TOP SPEED and FASTER mid-run, then the card
+ # that ends the run never said what speed the run reached.
+ if mode in ["easy", "normal", "hard"] and top_speed_reached >= run_base_speed + 2.0:
+  result_note += "\nTop speed: %d m/s" % int(round(top_speed_reached))
  elif mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) == previous_distance:
   result_note += "\nMatched best distance: %sm" % format_result_number(previous_distance)
  elif mode == "chase" and title_override == "CAUGHT" and previous_distance > 0 and int(distance) > previous_distance:

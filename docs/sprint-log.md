@@ -11812,3 +11812,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - `docs/sprint-probes/c2233-overflow-sweep.gd` (menu, settings, guide, every mode's play/pause/results at 320x568, 390x844 and 844x390): no clipped or off-viewport text.
 - `docs/sprint-probes/c2243-large-text-sweep.gd` (nine mode and chapter states x play/pause/results at 320x568 and 844x390, with large text on): 54 screens, no clipped or off-viewport text.
 - No code change; nothing to fix.
+
+
+## C2258 - the guide says where a fastest clear is announced (Dec 27, SGT)
+- C2253 made the Mission results card name a clear that beats the fastest time. The guide still ended its Mission paragraph at "kept in THIS BROWSER STATS", so the new results line had no explanation anywhere the player could read it.
+- The sentence now reads "...kept in THIS BROWSER STATS; a clear that beats it says so on its results card."
+- Measured with `docs/sprint-probes/c2247-guide-chip.gd`: the widest label in the guide is 235px against a 427px scroll width, so the longer sentence wraps rather than clipping at 320x568. `test_how_to_play.gd` asserts both halves of the sentence.
+- Verdict: improved; text only, so the evidence is the width measurement and the assertion. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2258g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

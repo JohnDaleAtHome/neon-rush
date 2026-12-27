@@ -7341,7 +7341,10 @@ func open_settings():
    effects_note.text = "Skips camera shake and score count-up."
    effects_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(effects_note)
+ # C2233: the dropdowns were 39px tall while every button around them is 44 -
+ # under the 44px touch-target size the rest of the settings already meet.
  var motion_choice = OptionButton.new()
+ motion_choice.custom_minimum_size.y = 44
  for label in ["Motion: system preference","Motion: full","Motion: reduced"]: motion_choice.add_item(label)
  motion_choice.selected = 0 if options.motion_system else 2 if options.motion else 1
  motion_choice.item_selected.connect(func(i):
@@ -7431,6 +7434,7 @@ func open_settings():
    tap_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(tap_note)
  var hand = OptionButton.new()
+ hand.custom_minimum_size.y = 44
  for title in ["Button position: centered","Button position: left","Button position: right"]: hand.add_item(title)
  hand.selected = ["center","left","right"].find(options.hand)
  hand.item_selected.connect(func(i): options.hand = ["center","left","right"][i]; save_options(); apply_options())
@@ -7447,6 +7451,7 @@ func open_settings():
  # The note width follows the popup through the same breakpoint.
  hand_note.resized.connect(refresh_hand_note)
  var sensitivity = OptionButton.new()
+ sensitivity.custom_minimum_size.y = 44
  for label in ["Lane change: short swipe","Lane change: standard swipe","Lane change: long swipe"]: sensitivity.add_item(label)
  sensitivity.selected = [30,45,65].find(int(options.swipe))
  sensitivity.item_selected.connect(func(i): options.swipe = [30,45,65][i]; save_options())
@@ -7457,6 +7462,7 @@ func open_settings():
  list.add_child(swipe_note)
  var runner_heading = settings_heading(list, "RUNNER APPEARANCE", settings_headings, settings_jump)
  var colors = OptionButton.new()
+ colors.custom_minimum_size.y = 44
  for key in ["pink", "mint", "violet"]:
   var swatch := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
   swatch.fill_rect(Rect2i(1, 0, 14, 16), RUNNER_TINTS[key])
@@ -7474,6 +7480,7 @@ func open_settings():
  refresh_tint_note.call()
  list.add_child(tint_note)
  var shape_choice = OptionButton.new()
+ shape_choice.custom_minimum_size.y = 44
  for label in ["Runner: Moon Rabbit","Runner: Sphere","Runner: Diamond"]: shape_choice.add_item(label)
  shape_choice.selected = ["rabbit","sphere","diamond"].find(options.shape)
  shape_choice.item_selected.connect(func(i):

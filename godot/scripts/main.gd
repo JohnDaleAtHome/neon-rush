@@ -5584,7 +5584,7 @@ func refresh_hazard_cues():
    else:
     scale_hazard_cue(cue)
  deoverlap_hazard_cues()
- dim_far_adjacent_cues()
+ dim_far_cues()
 
 # C2226: two hazards queued in one lane project their action words onto the
 # same few pixels - "JUMP" and "SLIDE" overprinted into one unreadable word
@@ -5625,15 +5625,17 @@ func deoverlap_hazard_cues():
    var behind_cue: Label3D = live[j][2]
    if behind_cue.visible: behind_cue.hide()
 
-# C2314: same-lane queues were handled by C2226/C2227, but two hazards in
-# adjacent lanes project their action words a few pixels apart once they are
-# far out - a normal-play frame at 48m showed two JUMP words overprinted into
-# one smeared word. Past CUE_FAR_DIM_M the farther of the pair dims so the
-# nearer word reads on its own, and it returns to full strength as it nears.
+# C2314: same-lane queues were handled by C2226/C2227 inside 5.2m, but two
+# hazards in adjacent lanes project their action words a few pixels apart once
+# they are far out - a normal-play frame at 48m showed two JUMP words
+# overprinted into one smeared word. Past CUE_FAR_DIM_M the farther of the pair
+# dims so the nearer word reads on its own, and it returns to full strength as
+# it nears. C2315 widened it from adjacent lanes to any lane, because a
+# same-lane pair further apart than the queue gap overprints the same way.
 const CUE_FAR_DIM_M := 25.0
 const CUE_FAR_DIM_ALPHA := 0.4
 
-func dim_far_adjacent_cues():
+func dim_far_cues():
  var live: Array = []
  for hazard in entities:
   if not is_instance_valid(hazard) or not hazard.has_meta("action_cue") or not hazard.has_meta("lane"): continue
@@ -5650,7 +5652,9 @@ func dim_far_adjacent_cues():
     var near: Node3D = other[0]
     if near.position.z <= hazard.position.z: continue
     if near.position.z >= -CUE_FAR_DIM_M: continue
-    if absi(int(near.get_meta("lane")) - int(hazard.get_meta("lane"))) != 1: continue
+    # C2315: no lane test here. A same-lane pair further apart than the 5.2m
+    # queue gap overprints at range exactly the same way, and the nearest
+    # visible word is the one worth reading in both cases.
     dim = true
     break
   var c: Color = cue.modulate

@@ -25,6 +25,13 @@ func run():
  g.entities.erase(b)
  g.refresh_hazard_cues()
  print("FAR_ALONE a=%.2f" % _alpha(a))
+ # C2315: the same overprint happens to a SAME-lane pair further apart than the
+ # 5.2m queue gap - C2226 only hides a queued word inside that gap.
+ g.entities.append(b)
+ b.set_meta("lane", 1)
+ a.position.z = -40.0; b.position.z = -46.0
+ g.refresh_hazard_cues()
+ print("FAR_SAME_LANE near_a=%.2f far_a=%.2f" % [_alpha(a), _alpha(b)])
  quit(0)
 func _hazard(g, lane: int, z: float) -> MeshInstance3D:
  var h := MeshInstance3D.new()

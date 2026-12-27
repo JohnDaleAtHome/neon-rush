@@ -3897,7 +3897,13 @@ func _process(dt):
      item.add_child(mk)
      item.set_meta("marker", mk)
     mk.position = Vector3(0, 0.06 - item.position.y, 0)
-    mk.material_override.albedo_color.a = 0.35 + 0.2 * sin(elapsed * 4.0) if feel_allowed() else 0.5
+    # C2245: the ring under a falling star is the only read on whether that
+    # star is in your lane, and every ring looked the same. The one you can
+    # still catch brightens and warms; the others stay as they were. Display
+    # only - the catch window itself is untouched.
+    var mine: bool = absf(item.position.x - player.position.x) < 1.3
+    var ring_a: float = 0.35 + 0.2 * sin(elapsed * 4.0) if feel_allowed() else 0.5
+    mk.material_override.albedo_color = Color("ffeeb0", minf(0.95, ring_a + 0.42)) if mine else Color("ffce6a", ring_a)
    if feel_allowed():
     # W26 cycle 55: a short light streak above the falling star sells the
     # drop instead of a cube hovering down the sky.

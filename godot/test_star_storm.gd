@@ -68,11 +68,19 @@ func run():
  assert(star != null)
  assert(star.get_node("StarCore") != null and star.get_node("StarPoint") != null and star.get_node("StarTail") != null)
  var marker = star.get_meta("marker")
+ # C2245: the ring brightens only for a star in the runner's own lane, so hold
+ # this star in another lane for the steady-alpha checks.
+ star.position.x = g.player.position.x + 2.2
+ g._process(1.0/60.0)
  assert(marker.visible and is_equal_approx(marker.material_override.albedo_color.a, 0.5))
  assert(not star.has_meta("trail") and is_equal_approx(marker.global_position.y, 0.06))
  var previous_z: float = marker.global_position.z
  g._process(1.0/60.0)
  assert(marker.global_position.z > previous_z and is_equal_approx(marker.material_override.albedo_color.a, 0.5))
+ # In the runner's lane the same ring is brighter and warmer.
+ star.position.x = g.player.position.x
+ g._process(1.0/60.0)
+ assert(marker.material_override.albedo_color.a > 0.8 and marker.material_override.albedo_color.r > 0.9 and marker.material_override.albedo_color.b > 0.6)
  g.options.light=true;g._process(1.0/60.0)
  assert(not marker.visible)
  g.options.light=false

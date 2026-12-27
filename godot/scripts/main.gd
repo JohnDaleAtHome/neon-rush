@@ -7207,7 +7207,9 @@ func open_settings():
  # group is created, because some groups depend on the platform.
  var settings_headings: Array[Label] = []
  var settings_jump := OptionButton.new()
- settings_jump.add_item("JUMP TO A SETTING")
+ # C2235: the list holds section headings (SOUND, RUN STATS, ...), not
+ # individual settings - the guide's equivalent already says SECTION.
+ settings_jump.add_item("JUMP TO A SECTION")
  settings_jump.custom_minimum_size.y = 44
  settings_jump.visible = false
  var settings_scroll := list.get_parent() as ScrollContainer

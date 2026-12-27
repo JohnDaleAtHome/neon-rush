@@ -195,6 +195,9 @@ var early_bee_done = false
 # nowhere else) never opens L4 - the first wave is always a familiar hazard.
 var l4_first_wave_done = false
 var hearts = STARTING_HEARTS
+# C2275: how many times a hazard reached the runner this run, absorbed or not.
+# A chapter cleared without one is worth saying so on the card.
+var run_hits := 0
 var near_miss_streak = 0
 var near_miss_last = -99.0
 # W26 cycle 1806: the streak is a moment; keep the run's best for the results card.
@@ -2000,6 +2003,7 @@ func start_level(play_start_cue: bool = true):
  mission_time = 0
  spawn_time = 1.5
  hearts = STARTING_HEARTS
+ run_hits = 0
  near_miss_streak = 0
  near_miss_last = -99.0
  best_near_miss_streak = 0
@@ -2164,6 +2168,7 @@ func bridge_retry_tip() -> String:
  return "All-lane gap: JUMP/Space as bridge falls." if options.buttons else "All-lane gap: swipe up/Space as bridge falls."
 
 func hurt(side := 0.0):
+ run_hits += 1
  if not running or paused or guard > 0: return
  # Keep the impact clear if a ground shuffle is still playing.
  duck_lane_shuffle()
@@ -3806,6 +3811,10 @@ func _process(dt):
    # score the player just earned - it left with the HUD. Name it on the card.
    if int(score) > 0:
     words = "%s\n%s this chapter" % [words, score_pts_text()]
+   # C2275: the card named the chapter, the score and what comes next, but never
+   # that the player got through without a single hazard reaching them.
+   if run_hits == 0:
+    words += "\nNo hits taken."
    if level + 1 < LEVEL_NAMES.size():
     words += "\nNext: %s · %s" % [LEVEL_NAMES[level + 1], chapter_goal_text(level + 1, true)]
    if music_player.playing: saved_music_position = music_player.get_playback_position()

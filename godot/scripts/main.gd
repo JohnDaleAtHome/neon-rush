@@ -5112,6 +5112,12 @@ func update_hud():
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(distance / DAILY_GOAL, 0.0, 1.0)
    chain_bar.color = Color("2e5f7e") if options.light else Color("9fd8ff")
+   # C2302: the Daily's own goal line already names the last 25m ("FINISH",
+   # "TODAY'S CLEAR"); the bar kept the same flat blue through it, so the one
+   # moment the route asks for a last push looked like any other stretch.
+   if DAILY_GOAL - distance <= 25.0:
+    var daily_closing = 0.5 + 0.5 * sin(elapsed * 14.0) if feel_allowed() else 0.6
+    chain_bar.color = (Color("2e5f7e") if options.light else Color("9fd8ff")).lerp(Color("ff5a3c"), daily_closing)
   elif magnet_time > 0:
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(magnet_time / 3.0, 0.0, 1.0)

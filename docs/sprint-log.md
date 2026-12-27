@@ -11987,7 +11987,7 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Display only - chapter lengths, spawns, hazards and scoring are untouched, and no gameplay `rng` call is added.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2289g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
 
-- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 4528c018, C2300 02c45638, C2301 0c7a4bfb
+- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 4528c018, C2300 02c45638, C2301 0c7a4bfb, C2302 C2302HASH
 
 ## C2290 - endless warning lead: measured, then rejected (Dec 28, SGT)
 - Candidate: an endless-mode hazard leaves less warning time as the speed ramps (23/32/38 m/s), so a lane readout on the HUD might be needed to give a decision window the approach distance cannot.
@@ -12065,3 +12065,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Measured with `docs/sprint-probes/c2301-softer-creep.gd` on a real Shadow Comet run: at a 3.0m gap the creep reads 0.918 alpha with the option off and 0.513 with it on; at 9.0m, 0.400 against 0.309. Frames at 320x568 at the 3.0m gap: `docs/sprint-shots/c2301-creep-full.png` and `docs/sprint-shots/c2301-creep-soft.png`, where the lane lines and the bridge label stay readable in the softer version.
 - Help's VISUAL COMFORT section names the toggle; `test_how_to_play.gd` asserts the sentence.
 - Verdict: improved, measured, visible. Opt-in only, no gameplay numbers or cue timings touched. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2301g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2302 - the Daily bar warms over its last 25m (Dec 28, SGT)
+- The Daily's own goal line already changes for the last 25m ("FINISH", "TODAY'S CLEAR", "STREAK DAY 2"), but the bar under it stayed the same flat blue from start to goal, so the stretch that asks for one last push looked like any other.
+- Inside 25m the bar now warms toward hot coral, the same treatment the Story chapters (C2289) and the frost crossing (C2296) got, steady under reduced motion and unchanged in light mode's own blue as the base.
+- Measured with `docs/sprint-probes/c2302-daily-bar.gd` on a real Daily run started at 250m: unpatched the peak red is 0.624 for the whole route; patched it stays 0.624 above 25m out and reaches 1.000 inside it. Frame at 320x568: `docs/sprint-shots/c2302-daily-hot-320x568.png` at 24.6m remaining.
+- Counted as a follow-up to C2289/C2296 (same cue, another mode), not an independent improvement.
+- Verdict: improved, measured, visible. Display only - the 300m goal, the route, the seed and the rollover are untouched. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2302g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

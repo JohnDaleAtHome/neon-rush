@@ -5628,33 +5628,29 @@ func deoverlap_hazard_cues():
 # C2314: same-lane queues were handled by C2226/C2227 inside 5.2m, but two
 # hazards in adjacent lanes project their action words a few pixels apart once
 # they are far out - a normal-play frame at 48m showed two JUMP words
-# overprinted into one smeared word. Past CUE_FAR_DIM_M the farther of the pair
-# dims so the nearer word reads on its own, and it returns to full strength as
-# it nears. C2315 widened it from adjacent lanes to any lane, because a
-# same-lane pair further apart than the queue gap overprints the same way.
+# overprinted into one smeared word. C2315 widened it from adjacent lanes to
+# any lane. C2316 dropped the requirement that the nearer word also be far:
+# a landscape frame showed a SLIDE at 12.5m and a JUMP at 36.5m landing 15px
+# apart, so what matters is that the farther word is small and close to
+# another word, not how far the nearer one is. The nearest word in a cluster
+# keeps full strength; a word past CUE_FAR_DIM_M that has any nearer visible
+# word dims, and returns to full strength as it closes.
 const CUE_FAR_DIM_M := 25.0
 const CUE_FAR_DIM_ALPHA := 0.4
 
 func dim_far_cues():
  var live: Array = []
  for hazard in entities:
-  if not is_instance_valid(hazard) or not hazard.has_meta("action_cue") or not hazard.has_meta("lane"): continue
+  if not is_instance_valid(hazard) or not hazard.has_meta("action_cue"): continue
   var cue: Label3D = hazard.get_meta("action_cue")
   if not is_instance_valid(cue) or not cue.visible: continue
-  live.append([hazard, cue])
- for entry in live:
-  var hazard: Node3D = entry[0]
-  var cue: Label3D = entry[1]
+  live.append([hazard.position.z, cue])
+ live.sort_custom(func(a, b): return a[0] > b[0])
+ for i in range(live.size()):
+  var cue: Label3D = live[i][1]
   var dim := false
-  if hazard.position.z < -CUE_FAR_DIM_M:
-   for other in live:
-    if other[1] == cue: continue
-    var near: Node3D = other[0]
-    if near.position.z <= hazard.position.z: continue
-    if near.position.z >= -CUE_FAR_DIM_M: continue
-    # C2315: no lane test here. A same-lane pair further apart than the 5.2m
-    # queue gap overprints at range exactly the same way, and the nearest
-    # visible word is the one worth reading in both cases.
+  if live[i][0] < -CUE_FAR_DIM_M:
+   for j in range(i):
     dim = true
     break
   var c: Color = cue.modulate

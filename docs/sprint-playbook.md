@@ -70,12 +70,19 @@ then push. If testing stalls, keep preparing local changes instead of pushing
 early. Docs-only [sprint] commits may follow a verified tree unchanged.
 
 ## Idea queue (append as found; newest at the bottom)
-- HUD chip best line freezes at "First run - set a record!" on the results
-  screen while the card below says "Best 168 pts - first record!" - update_hud()
-  only runs while running (main.gd:3961). Refreshing it at the end of finish_run
-  would sync them, but update_hud also writes message.text in mission/boss paths
-  (main.gd:4461-4536), so it needs a guard or a chip-only refresh. Not attempted
-  yet (C1936 skipped it for that reason).
+- RESOLVED (checked Dec 28): the HUD chip best line freezing on the results
+  screen was fixed by C1959 - finish_run rewrites just the best row from the
+  saved record for the endless modes, without re-running update_hud. Do not
+  re-open; Story, Mission and Daily chips carry no best row to go stale.
+- PROPOSAL for Vic (needs his call, do not build unilaterally): the Shadow has
+  no body. On Shadow Comet and Chase it exists only as a HUD number and the
+  screen-edge creep - nothing on the track shows what is chasing you. A
+  silhouette behind the player, fading in as the gap closes, is the one visual
+  the chapter is missing. Art direction is Vic's, so this is a proposal first.
+- PROPOSAL for Vic: near-miss rewards (+15, streak callouts) exist only in the
+  endless modes. Story timed chapters acknowledge nothing for a hair's-breadth
+  dodge. Adding the cue there needs a scoring decision (pay it, or acknowledge
+  it without points), which is Vic's taste, not a display change.
 - A CLASSIC-mode results card still offers "NEW STORY JOURNEY" in its button
   stack. Menu composition, not a bug - Vic's call before changing it.
 - Guard for probes: mode strings are internal ("easy"/"normal"/"hard"), not

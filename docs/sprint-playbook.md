@@ -20,6 +20,12 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
    - Visual: rendered before/after screenshots via xvfb-run (reuse
      tools/w25_*_capture.gd patterns or a gameplay capture), inspected
      directly, attached in the log entry.
+   - Evidence for anything the user may see (parent standing rule, Dec 27
+     15:55 SGT): lead with a matched normal-play before/after at a
+     representative size (320x568 phone, 844x390 desktop). An isolated probe
+     shot is labelled as a probe and paired with normal gameplay. Keep source
+     build, live build and human-playtest status separate - the live build
+     lags the source until a deploy Vic approves.
    - Feel/logic: a targeted probe under godot/tools/ with measured values.
    Verdict must be 'improved' with the evidence, else rework or revert.
    Never commit a non-improvement.

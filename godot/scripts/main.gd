@@ -169,6 +169,8 @@ var top_speed_reached := 12.0
 # C2278: how many of each power-up the run picked up, so the card can summarise.
 var magnets_taken := 0
 var shields_taken := 0
+# C2282: how many hits a shield absorbed, so the card can credit them.
+var shield_saves := 0
 # W26 cycle 35: highest FASTER! milestone already announced this run.
 var speed_mark = 0
 var top_speed_announced = false
@@ -2042,6 +2044,7 @@ func start_level(play_start_cue: bool = true):
  top_speed_reached = speed
  magnets_taken = 0
  shields_taken = 0
+ shield_saves = 0
  speed_mark = 0
  top_speed_announced = false
  guard = 0
@@ -2189,6 +2192,7 @@ func hurt(side := 0.0):
  hit_stop(0.08)
  if shield:
   shield = false
+  shield_saves += 1
   guard = 0.8
   # W26 cycle 95: route the save message through pickup_feedback - a direct
   # status_label write was recomputed by update_hud within a frame, so the
@@ -6055,6 +6059,8 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
   result_note += "\nBest distance %sm · %sm short" % [format_result_number(previous_distance), format_result_number(previous_distance - int(distance))]
  # C2278: the card listed records and goals but never the power-ups the run
  # leaned on, though every pickup is a visible moment in the run.
+ if mode in ["easy", "normal", "hard", "chase"] and shield_saves > 0:
+  result_note += "\nShield saved you %d %s" % [shield_saves, "time" if shield_saves == 1 else "times"]
  if mode in ["easy", "normal", "hard", "chase"] and (magnets_taken > 0 or shields_taken > 0):
   var power_bits := PackedStringArray()
   if magnets_taken > 0: power_bits.append("%d %s" % [magnets_taken, "magnet" if magnets_taken == 1 else "magnets"])

@@ -11916,3 +11916,9 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - The endless pause card now ends with "Top speed: 19 m/s" once the run has climbed at least 2 m/s above its start, and stays as it was otherwise.
 - Measured with `docs/sprint-probes/c2281-pause-top-speed.gd`: a paused Classic run at a tracked 19 reads "... | Time 3s - Gold: 192m and 10 treats to go | Top speed: 19 m/s"; a run that never ramped reads the same card without the line.
 - Verdict: improved, measured, visible. Display only. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2281g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2282 - the results card credits the hits a shield absorbed (Dec 28, SGT)
+- A shield absorbing a hit is a visible moment ("SHIELD SAVED YOU") and it is the whole point of the pickup, but the card that ends the run never said it happened.
+- The run counts shield saves, and the card adds "Shield saved you 2 times" (singular for one) for the endless modes and Chase, above the power-up line C2278 added.
+- Measured with `docs/sprint-probes/c2282-shield-saves.gd`: with two saves the card reads "... | Unlock Gold: ... | Shield saved you 2 times | Picked up 1 magnet | Distance: ..."; a run with no save reads the card without that line. Frame at 320x568: `docs/sprint-shots/c2282-shield-saves-320x568.png`. Counted as a follow-up to C2278's run-fact card work, not an independent improvement.
+- Verdict: improved, measured, visible. Display only. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2282g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

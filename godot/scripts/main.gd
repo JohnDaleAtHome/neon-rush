@@ -123,6 +123,8 @@ var stats_panel: PanelContainer
 var history: Array = []
 var gold_unlocked = false
 var run_goal = false
+# C2200: when this run met the gold goal, for the mode's fastest-gold record.
+var gold_at = -1.0
 # W26 cycle 71: one-time callout when the 10-treat leg of the endless gold
 # goal lands - the 250m leg already pops distance milestones, this was silent.
 var treat_goal_announced = false
@@ -1944,6 +1946,7 @@ func start_level(play_start_cue: bool = true):
  near_miss_last = -99.0
  best_near_miss_streak = 0
  near_miss_total = 0
+ gold_at = -1.0
  var saved_near: Dictionary = stats.get(mode, {}) if stats.get(mode) is Dictionary else {}
  best_near_miss_record = int(saved_near.get("near_best", 0))
  streak_record_announced = false
@@ -3221,6 +3224,7 @@ func _process(dt):
  var gold_just_unlocked: bool = not run_goal and distance >= 250 and collected >= 10 and mode not in ["story","mission","daily"]
  if gold_just_unlocked:
   run_goal = true
+  if gold_at < 0.0: gold_at = elapsed
   var first_gold: bool = not gold_unlocked
   if first_gold:
    gold_unlocked = true
@@ -5513,6 +5517,11 @@ func record_endless_attempt(outcome := ""):
  # C2195: keep the run's best near-miss streak as the mode's record to chase.
  if mode in ["easy","normal","hard","chase"]:
   record.near_best = maxi(int(record.get("near_best",0)), best_near_miss_streak)
+ # C2200: the time a run took to meet the gold goal is a record to beat.
+ if mode in ["easy","normal","hard","chase"] and gold_at >= 0.0:
+  var gold_secs := int(gold_at)
+  var prior_gold := int(record.get("gold_fastest", 0))
+  if prior_gold <= 0 or gold_secs < prior_gold: record.gold_fastest = gold_secs
  # C2197: a Chase run that survived a close Shadow is a skill record - the
  # catch itself does not count, and the readout only matters inside 14m.
  if mode == "chase" and not shadow_caught_this_run and closest_shadow_gap <= 14.0:
@@ -5984,7 +5993,7 @@ func apply_stats_data(data: Dictionary) -> bool:
   var v = records.get(key,{})
   if v is Dictionary:
    var record = {}
-   for metric in ["best","distance","treats","seconds","runs","reunions","completions","golds","near_best","fastest"]:
+   for metric in ["best","distance","treats","seconds","runs","reunions","completions","golds","near_best","fastest","gold_fastest"]:
     var n = v.get(metric,0)
     record[metric] = int(n) if (n is float or n is int) and n >= 0 and n < 1e12 else 0
    var closest_value = v.get("closest")
@@ -7341,6 +7350,8 @@ func mode_records_text(key: String, record: Dictionary) -> String:
   text += "\nGold runs: %s" % format_result_number(int(record.get("golds",0)))
  if key == "mission" and int(record.get("completions",0)) > 0:
   text += "\nMissions completed: %s" % format_result_number(int(record.get("completions",0)))
+ if key in ["easy","normal","hard","chase"] and int(record.get("gold_fastest",0)) > 0:
+  text += "\nFastest gold: %s" % format_hud_elapsed(int(record.get("gold_fastest",0)))
  if key == "chase" and float(record.get("closest",0.0)) > 0.0:
   text += "\nClosest Shadow survived: %.1fm" % shadow_gap_readout(float(record.get("closest",0.0)))
  if key == "mission" and int(record.get("fastest",0)) > 0:

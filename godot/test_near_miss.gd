@@ -85,6 +85,7 @@ func run():
  g.update_hud()
  assert(g.progress_label.text == "GOLD: 1M TO GO" and g.chain_bar.visible)
  g.distance = 250
+ g.elapsed = 40.0
  g._process(0.01)
  assert(g.run_goal and g.progress_label.text == "GOLD EARNED")
  assert(g.gold_unlocked and g.options.gold and g.message.text.begins_with("GOLD ACCENTS UNLOCKED"))
@@ -133,5 +134,24 @@ func run():
  g.finish_run("A tall block took your last heart.")
  assert(int(g.stats.normal.get("near_best", 0)) == 4 and not "best yet" in g.message.text, g.message.text)
  assert("Best near-miss streak: x4" in g.mode_records_text("normal", g.stats.normal))
- print("PASS close dodge only, once-per-hazard near miss, score breakdown, run goal and near-miss record")
+ # C2200: the time a run took to meet the gold goal becomes the mode's record.
+ g.mode = "normal"
+ g.stats.erase("normal")
+ for spec in [[100.0, 100], [80.0, 80]]:
+  g.start_level()
+  g.set_process(false)
+  g.distance = 250.0
+  g.collected = 10
+  g.elapsed = spec[0]
+  g._process(0.01)
+  assert(g.run_goal and is_equal_approx(g.gold_at, spec[0] + 0.01))
+  g.finish_run("A tall block took your last heart.")
+  assert(int(g.stats.normal.get("gold_fastest", 0)) == spec[1], str(g.stats.normal))
+ g.start_level()
+ g.set_process(false)
+ g.elapsed = 60.0
+ g.finish_run("A tall block took your last heart.")
+ assert(int(g.stats.normal.get("gold_fastest", 0)) == 80, "a run without gold leaves the record")
+ assert("Fastest gold: 1m 20s" in g.mode_records_text("normal", g.stats.normal))
+ print("PASS close dodge only, once-per-hazard near miss, score breakdown, run goal, near-miss record and fastest gold")
  quit()

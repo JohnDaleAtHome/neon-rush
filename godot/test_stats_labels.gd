@@ -18,6 +18,10 @@ func run():
  # C2196: a Mission clear keeps the fastest clear time.
  assert(g.mode_records_text("mission", {"completions":1,"fastest":95}).ends_with("Missions completed: 1\nFastest clear: 1m 35s"))
  assert(not "Fastest clear" in g.mode_records_text("mission", {"completions":1}))
+ # C2200: the time a run took to meet the gold goal is a record too.
+ for mode in ["easy", "normal", "hard", "chase"]:
+  assert(g.mode_records_text(mode, {"gold_fastest":100}).ends_with("Fastest gold: 1m 40s"))
+  assert(not "Fastest gold" in g.mode_records_text(mode, {"golds":1}))
  for mode in ["easy", "normal", "hard", "chase"]:
   assert(g.mode_records_text(mode, {"golds":1010}).ends_with("Gold runs: 1,010"))
   assert(g.mode_records_text(mode, {"golds":1}).ends_with("Gold runs: 1"))

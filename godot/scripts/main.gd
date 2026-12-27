@@ -5943,6 +5943,11 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # wording, on the card that ends the run.
  if mode == "mission" and boss_hp <= 0 and run_hits == 0:
   result_note += "\nNo hits taken."
+ # C2279: a Mission clear runs through the Starlight bonus round, and the card
+ # that ends the run never said how many stars it caught - only the exit prompt
+ # and the reunion card did.
+ if mode == "mission" and boss_hp <= 0 and finale_stars > 0:
+  result_note += "\nStarlight: %d %s · +%s pts" % [finale_stars, "star" if finale_stars == 1 else "stars", format_result_number(starlight_points())]
  # W26 cycle 182: a run that met the 250m + 10 treats gold goal ended with
  # the same results note as any other - the mid-run unlock message is long
  # gone by then. Name the achievement on the results screen too.

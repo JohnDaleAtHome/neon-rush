@@ -161,6 +161,9 @@ var slide_time = 0.0
 # W26 cycle 37: the bunny rolls into lane changes, easing back to upright.
 var lane_lean = 0.0
 var speed = 12.0
+# C2271: the speed the run started at, so the run cycle can keep pace with the
+# ramp instead of skating under a fixed cadence.
+var run_base_speed := 12.0
 # W26 cycle 35: highest FASTER! milestone already announced this run.
 var speed_mark = 0
 var top_speed_announced = false
@@ -1300,11 +1303,19 @@ func story_crossing_pause_summary() -> String:
 func story_guardian_pause_summary() -> String:
  return "PAUSED - your run is frozen.\n" + pause_guardian_summary() + pause_best_lead()
 
+# C2271: endless runs ramp from their start speed to a cap (easy 10-23, normal
+# 14-32, hard 19-38), but the runner's run cycle played at one cadence the whole
+# way, so the legs skated once the ramp was a third of the way up. The cycle now
+# follows the ground speed, capped so the top of the ramp does not spin.
+func anim_speed_scale() -> float:
+ if paused or reduced_motion(): return 0.0
+ return clampf(speed / maxf(run_base_speed, 0.001), 1.0, 1.6)
+
 func toggle_pause():
  if not running: return
  paused = not paused
  reset_discard_prompt()
- if animator: animator.speed_scale = 0.0 if paused or reduced_motion() else 1.0
+ if animator: animator.speed_scale = anim_speed_scale()
  if paused:
   var focused := get_viewport().gui_get_focus_owner()
   live_focus_before_pause = focused if focused != null and (focused == pause_button or controls.is_ancestor_of(focused)) else null
@@ -2013,6 +2024,7 @@ func start_level(play_start_cue: bool = true):
  lane = 1
  prev_lane = lane
  speed = 16 if mode == "story" and level == 4 else 10 if mode == "easy" else 19 if mode == "hard" else 14 if mode != "story" else 12
+ run_base_speed = speed
  speed_mark = 0
  top_speed_announced = false
  guard = 0
@@ -3355,6 +3367,7 @@ func _process(dt):
  var ramp_note: AudioStreamPlayer = null
  if mode in ["easy", "normal", "hard"]:
   speed = minf(23 if mode == "easy" else 38 if mode == "hard" else 32, speed + dt * (0.2 if mode == "easy" else 0.42 if mode == "hard" else 0.35))
+  if animator: animator.speed_scale = anim_speed_scale()
   # W26 cycle 105: easy (23) and hard (38) reach their speed caps with no
   # callout - only normal's cap (32) coincides with a FASTER! milestone.
   var speed_cap = 23.0 if mode == "easy" else 38.0 if mode == "hard" else 32.0
@@ -7147,8 +7160,7 @@ func apply_options():
  if sky_stars: sky_stars.visible = options.stars and not options.light and visual_world_index not in [1,2,3,5]
  if not ambient_star_allowed(): clear_ambient_star()
  if scenery: scenery.visible = not options.light and mode == "story" and level == 2 and visual_world_index!=2
- if animator and reduced_motion(): animator.speed_scale = 0
- elif animator and not paused: animator.speed_scale = 1
+ if animator: animator.speed_scale = anim_speed_scale()
  apply_bunny_tint(bunny)
  apply_runner_shape()
  for popup in popup_stack:

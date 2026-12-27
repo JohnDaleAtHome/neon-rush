@@ -30,9 +30,18 @@ func run():
    g._process(.2)
    assert(h.position==pos and g.elapsed==elapsed)
    var a=g.camera.unproject_position(c.global_position);var b=g.camera.unproject_position(c.global_position+Vector3.UP*c.font_size*c.pixel_size)
-   assert(absf(c.scale.x-clampf(16./a.distance_to(b),1.,4.))<.001)
+   # C2231: this block sits in the player's lane, so its word reads a step larger.
+   assert(absf(c.scale.x-clampf(16./a.distance_to(b),1.,4.)*g.CUE_IN_LANE_SCALE)<.001)
    g.paused=false;g._process(.016)
    assert(h.position!=pos and absf(c.global_rotation.z)<.001)
+ # C2231: step one lane over and the same cue drops back to the plain scale.
+ assert(g.lane==1, "the sway block sits in the player's lane")
+ g.lane=0;g.refresh_hazard_cues()
+ var oa=g.camera.unproject_position(c.global_position);var ob=g.camera.unproject_position(c.global_position+Vector3.UP*c.font_size*c.pixel_size)
+ assert(absf(c.scale.x-clampf(16./oa.distance_to(ob),1.,4.))<.001, "a cue outside the player's lane keeps the plain scale")
+ g.lane=1;g.refresh_hazard_cues()
+ var ba=g.camera.unproject_position(c.global_position);var bb=g.camera.unproject_position(c.global_position+Vector3.UP*c.font_size*c.pixel_size)
+ assert(absf(c.scale.x-clampf(16./ba.distance_to(bb),1.,4.)*g.CUE_IN_LANE_SCALE)<.001, "stepping back into the lane restores the in-lane step")
  # A block can still be in camera after it can no longer hit the player.
  h.position.z=1.09;g.refresh_hazard_cues()
  assert(c.visible,"DODGE still applies inside the contact window")

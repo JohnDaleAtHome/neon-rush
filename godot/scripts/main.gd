@@ -5318,12 +5318,21 @@ func add_cue(hazard: Node3D, kind: String):
  hazard.set_meta("action_cue",label)
  scale_hazard_cue(label)
 
+const CUE_IN_LANE_SCALE := 1.25
+
 func scale_hazard_cue(label: Label3D):
  if camera == null or not label.is_inside_tree(): return
  var base=camera.unproject_position(label.global_position)
  var top=camera.unproject_position(label.global_position+Vector3.UP*label.font_size*label.pixel_size)
  var pixels=base.distance_to(top)
  var s=clampf(16.0/maxf(pixels,0.01),1.0,4.0)
+ # C2231: the hazard that can actually hit you is the one to read first. A
+ # cue in the player's own lane reads a step larger than the same cue in a
+ # lane the player is not standing in, so the act-now word wins the glance
+ # without moving, flashing or recolouring anything.
+ var hazard := label.get_parent()
+ if hazard != null and hazard.has_meta("lane") and int(hazard.get_meta("lane")) == lane:
+  s *= CUE_IN_LANE_SCALE
  label.scale=Vector3.ONE*s
  # W25: keep action cues clear of the top banner stack. A far cue rides high
  # on screen (its label is vertically centered on the anchor), so when its

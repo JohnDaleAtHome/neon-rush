@@ -4052,6 +4052,9 @@ func _process(dt):
    # W26 cycle 82: ring clears get the same burst juice as jump/limbo clears (c81).
    spawn_burst(player.position + Vector3(0, 1.2, 0), Color("d5a8ff"), 6, 1.7, 2.0)
    pickup_feedback_time = 0.9
+  if kind == "star" and not item.get_meta("miss_cue", false) and item.position.z >= -2.6 and absf(item.position.x - player.position.x) > 1.3:
+   item.set_meta("miss_cue", true)
+   if feel_allowed(): spawn_dust(Vector3(item.position.x, 0.12, item.position.z))
   if kind == "star" and absf(item.position.z) < 1.4 and absf(item.position.x - player.position.x) < 1.3 and item.position.y < 2.0:
    score += 10
    finale_stars += 1
@@ -4074,8 +4077,6 @@ func _process(dt):
    # a despawn. A short dust puff where it lands reads it as a star that came
    # down, not one that failed - the cue already says safe to miss. Reduced
    # motion keeps the plain fade.
-   if kind == "star" and item.position.y < 0.15 and feel_allowed():
-    spawn_dust(Vector3(item.position.x, 0.12, item.position.z))
    entities.erase(item); jump_scored.erase(item.get_instance_id()); item.queue_free(); continue
   if kind == "bridge":
    # Full-width collapsed bridge: any lane, grounded runner is caught.

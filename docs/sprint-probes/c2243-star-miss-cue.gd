@@ -27,9 +27,12 @@ func run():
   for puff in g.dust_puffs:
    var n = puff.get("node")
    if n != null and is_instance_valid(n) and absf(n.position.x - star_x) < 0.9:
+    var vp: Vector2 = root.get_visible_rect().size
     var sp: Vector2 = g.camera.unproject_position(n.position)
-    var in_view: bool = sp.x >= 0.0 and sp.x <= 320.0 and sp.y >= 0.0 and sp.y <= 568.0
-    print("CUE frame=%d world=%s screen=%s in_view=%s" % [f, str(n.position), str(sp), str(in_view)])
+    # The capture image is 320x568 but the viewport is the project's own size;
+    # judge on-screen-ness against the viewport and report the image fraction.
+    var in_view: bool = sp.x >= 0.0 and sp.x <= vp.x and sp.y >= 0.0 and sp.y <= vp.y
+    print("CUE frame=%d world=%s screen=%s vp=%s frac=(%.2f,%.2f) in_view=%s" % [f, str(n.position), str(sp), str(vp), sp.x / vp.x, sp.y / vp.y, str(in_view)])
     seen = f
     break
   if seen >= 0: break

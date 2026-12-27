@@ -29,6 +29,8 @@ func run():
  assert("If stats take up too much space, try Smaller run stats text. It keeps the same counters. Chase, Shadow Comet and Guardian fights already use the smaller size." in help.SECTIONS[-2][1])
  assert("For a simpler sky, turn off Show moons and sky stars. To keep moons but hide sky stars, leave it on and choose Fewer visual effects. Neither setting hides collectible stars in the Guardian bonus round." in help.SECTIONS[-2][1])
  assert("Try Colorblind-friendly hazard colors in Settings. JUMP, SLIDE and DODGE labels stay the same in either palette." in help.SECTIONS[-2][1])
+ # C2300: the visual comfort section documents the opt-in cue size step.
+ assert("If the JUMP, SLIDE and DODGE words are hard to read at speed, turn on Bigger action words in Settings: it makes those words larger without changing anything else." in help.SECTIONS[-2][1])
  assert("Turn off Run-start hints in Settings to clear the opening tip sooner on your next run. Story lines and mid-run notices still show." in help.SECTIONS[-2][1])
  assert("Press just before landing to jump again as you touch down." in help.SECTIONS[0][1])
  assert(help.SECTIONS[0][0] == "KEYBOARD & CONTROLLER")

@@ -78,7 +78,7 @@ var stats: Dictionary = {}
 var totals: Dictionary = {"runs":0,"distance":0,"treats":0,"seconds":0}
 var totals_loaded = false
 var totals_scope = "Tracked from this engine update"
-var options: Dictionary = {"sound": false, "volume": "full", "light": false, "cbsafe": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
+var options: Dictionary = {"sound": false, "volume": "full", "light": false, "cbsafe": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "bigcues": false, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
 var audio_players: Array[AudioStreamPlayer] = []
 var music_player: AudioStreamPlayer
 # W26 cycle 216: world music used to slam in at full volume on a track swap.
@@ -5523,7 +5523,12 @@ func scale_hazard_cue(label: Label3D):
  var base=camera.unproject_position(label.global_position)
  var top=camera.unproject_position(label.global_position+Vector3.UP*label.font_size*label.pixel_size)
  var pixels=base.distance_to(top)
- var s=clampf(16.0/maxf(pixels,0.01),1.0,4.0)
+ # C2300: an opt-in size step for the action words. Default stays the 16px
+ # target the cue has always used; the toggle lifts it to 20px for players who
+ # lose the word against the track at speed, with the ceiling raised to match.
+ var cue_target := 20.0 if options.get("bigcues", false) else 16.0
+ var cue_ceiling := 5.0 if options.get("bigcues", false) else 4.0
+ var s=clampf(cue_target/maxf(pixels,0.01),1.0,cue_ceiling)
  # C2231: the hazard that can actually hit you is the one to read first. A
  # cue in the player's own lane reads a step larger than the same cue in a
  # lane the player is not standing in, so the act-now word wins the glance
@@ -7545,7 +7550,7 @@ func open_settings():
  sound_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  list.add_child(sound_note)
  var display_heading = settings_heading(list, "RUN CUES AND SCENERY", settings_headings, settings_jump)
- for entry in [["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["cbsafe","Colorblind-friendly hazard colors"],["light","Fewer visual effects"]]:
+ for entry in [["stars","Show moons and sky stars"],["guides","Show lane dividers"],["banners","Run-start hints"],["bigcues","Bigger action words"],["cbsafe","Colorblind-friendly hazard colors"],["light","Fewer visual effects"]]:
   var key: String = entry[0]
   if key == "light":
    var motion_heading = settings_heading(list, "MOTION AND EFFECTS", settings_headings, settings_jump)

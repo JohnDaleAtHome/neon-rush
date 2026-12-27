@@ -11987,7 +11987,7 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Display only - chapter lengths, spawns, hazards and scoring are untouched, and no gameplay `rng` call is added.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2289g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
 
-- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 4528c018
+- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 4528c018, C2300 C2300HASH
 
 ## C2290 - endless warning lead: measured, then rejected (Dec 28, SGT)
 - Candidate: an endless-mode hazard leaves less warning time as the speed ramps (23/32/38 m/s), so a lane readout on the HUD might be needed to give a decision window the approach distance cannot.
@@ -12051,3 +12051,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Frames at 320x568, normal play: `docs/sprint-shots/c2299-edge-8.0m.png` (just appearing, 7.7m on the HUD), `c2299-edge-4.5m.png` (clearly present), `c2299-edge-4.0m.png` (inside TOO CLOSE, dominant). Fade runs from 9m to 3m, alpha 0.34 to 0.86, and nothing pulses, so reduced motion needs no special case.
 - What the first pass taught: a dark body at low alpha dissolves into the dark track, which is why the rim exists; and a fade that only starts at 8m leaves the shape invisible at the moment the HUD starts counting down, so the ramp now starts a metre earlier.
 - Status: awaiting Vic's call on whether the Shadow gets a body at all, and on its proportions. Nothing merged, nothing counted. `main.gd` is untouched.
+
+## C2300 - opt-in bigger action words (Dec 28, SGT)
+- The JUMP/SLIDE/DODGE word is held at a 16px on-screen target (C2231 and the cue scaler). That suits most players, but there was no way to ask for a larger word, and the word is the one thing you must read at speed. Settings offered no size step for it.
+- New opt-in toggle, "Bigger action words", in RUN CUES AND SCENERY. On, the cue target rises to 20px with the scale ceiling raised from 4x to 5x so far cues still reach it; off, nothing changes at all - the default is the same 16px target the game has always used.
+- Measured with `docs/sprint-probes/c2300-bigger-cues.gd`, which reads a real hazard cue's on-screen height at 34m, 15m and 6m: off, 16.0px at all three; on, 20.0px at all three (scale 4.31 at 34m against 3.45 before). Matched normal-play frames at 320x568 with the same hazard in the same place: `docs/sprint-shots/c2300-cue-default.png` and `docs/sprint-shots/c2300-cue-big.png`.
+- Help's VISUAL COMFORT section names the toggle and says it changes nothing else; `test_how_to_play.gd` asserts the sentence, and `test_cue_scale.gd`'s default-size assertions are unchanged and green.
+- Verdict: improved, measured, visible. Opt-in only, no gameplay numbers touched, no new motion. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2300g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

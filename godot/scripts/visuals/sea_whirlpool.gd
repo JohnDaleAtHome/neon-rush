@@ -4,6 +4,10 @@ extends RefCounted
 # (visual rotation only, inside the low envelope 1.4 x 0.8 x 1.2). The
 # caller keeps lane, metas and cue. Contact rule unchanged: hurts on the
 # ground, cleared by a jump.
+# C2216: the rings are pale foam with a bright throat and a raised outer lip,
+# so the hazard reads at 844x390 and 320x568 instead of vanishing into the
+# paving. Geometry stays inside the same envelope; nothing about the hurt
+# zone, the cue or the spin changes.
 
 static func _shade(albedo: Color, glow: Color, energy: float, alpha: float=1.0) -> StandardMaterial3D:
  var m=StandardMaterial3D.new()
@@ -20,8 +24,8 @@ static func _shade(albedo: Color, glow: Color, energy: float, alpha: float=1.0) 
 static func build(hazard: MeshInstance3D):
  hazard.mesh=null
  hazard.rotation=Vector3.ZERO
- var foam_mat=_shade(Color("f2faff"),Color("bfe4ff"),1.6,0.95)
- var water_mat=_shade(Color("22445e"),Color("17334a"),0.25)
+ var foam_mat=_shade(Color("dff4ff"),Color("c9ecff"),1.6,0.95)
+ var water_mat=_shade(Color("3f8299"),Color("2f6f86"),0.55)
  # Dark funnel at the center, nearly flush with the water surface.
  var funnel=MeshInstance3D.new()
  var disc=CylinderMesh.new()
@@ -34,6 +38,34 @@ static func build(hazard: MeshInstance3D):
  funnel.material_override=_shade(Color("0d2033"),Color("123246"),0.4)
  funnel.name="Funnel"
  hazard.add_child(funnel)
+ # A bright throat ring keeps the dark hole crisp against the pale rings.
+ var throat=MeshInstance3D.new()
+ var throat_mesh=TorusMesh.new()
+ throat_mesh.inner_radius=0.19
+ throat_mesh.outer_radius=0.26
+ throat_mesh.rings=8
+ throat_mesh.ring_segments=18
+ throat.mesh=throat_mesh
+ throat.position=Vector3(0,-0.355,0)
+ throat.scale=Vector3(1,0.42,0.85)
+ throat.material_override=foam_mat
+ throat.name="Throat"
+ hazard.add_child(throat)
+ # Raised foam lip on the outer rim: at the shallow camera angle a flat ring
+ # alone has almost no silhouette, and this 14cm band is what carries the
+ # whirlpool's read from 16m out.
+ var lip=MeshInstance3D.new()
+ var lip_mesh=TorusMesh.new()
+ lip_mesh.inner_radius=0.52
+ lip_mesh.outer_radius=0.64
+ lip_mesh.rings=10
+ lip_mesh.ring_segments=22
+ lip.mesh=lip_mesh
+ lip.position=Vector3(0,-0.33,0)
+ lip.scale=Vector3(1,1.0,0.85)
+ lip.material_override=_shade(Color("cfeefb"),Color("b7e4f7"),1.2)
+ lip.name="Lip"
+ hazard.add_child(lip)
  # Three spinning foam rings shrinking toward the funnel.
  var rings=[[0.58,-0.30,1.0],[0.42,-0.33,-1.4],[0.27,-0.355,1.9]]
  for i in range(3):
@@ -53,8 +85,11 @@ static func build(hazard: MeshInstance3D):
   torus.name="Water%d" % i
   ring_node.add_child(torus)
   # Foam blobs on the ring make the spin visible.
-  for j in range(3):
-   var a=j*TAU/3.0+i*0.7
+  # C2216: four per ring instead of three, so a ring reads as a foam circle
+  # rather than a few specks. Blob size is unchanged and the count stays low
+  # because each blob is its own draw call.
+  for j in range(4):
+   var a=j*TAU/4.0+i*0.7
    var blob=MeshInstance3D.new()
    var b=SphereMesh.new()
    b.radial_segments=6

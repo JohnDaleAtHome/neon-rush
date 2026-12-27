@@ -220,7 +220,7 @@ func run():
  var crash_gap: int = recorded_best - int(g.score)
  assert(not g.running and crash_gap * 10 > recorded_best)
  assert(("Clear kept · %s pts shy of best" % g.format_result_number(crash_gap)) in g.message.text)
- assert("Same route until local midnight." in g.message.text and g.action.text == "REPLAY DAILY")
+ assert("Same route for another " in g.message.text and g.action.text == "REPLAY DAILY")
  assert(g.stats.daily.best == recorded_best and g.stats.daily_streak == 1)
  for example in [[false, 0, "Clear kept · Replay to set a score."], [false, 1450, "Clear kept · First Daily score!"], [true, 0, "Replay to set your first score."], [true, 1450, "First Daily score!"]]:
   g.stats.daily.best = 0
@@ -239,7 +239,7 @@ func run():
   if example[0] and example[1] == 0:
    assert("DAILY REPLAY COMPLETE" in g.message.text and "Daily best: 0 pts" not in g.message.text)
   elif example[1] == 0:
-   assert("DAILY REPLAY ENDED" in g.message.text and "Same route until local midnight." in g.message.text)
+   assert("DAILY REPLAY ENDED" in g.message.text and "Same route for another " in g.message.text)
  g.stats.daily.best = recorded_best
  g.return_menu()
  var preview := "Reach %dm to clear the Daily Ritual.\nOne hit ends the run.\nThe route changes at local midnight." % g.DAILY_GOAL
@@ -416,7 +416,7 @@ func run():
   g.last_hit_kind = "low"
   g.hurt()
   assert(g.message.text.begins_with("DAILY REPLAY ENDED") and g.action.text == "REPLAY DAILY")
-  var route_message := "%dm short of finish · Same route today" % missed if missed <= 25 else "Same route until local midnight."
+  var route_message := "%dm short of finish · Same route today" % missed if missed <= 25 else "Same route for another "
   assert(route_message in g.message.text and g.stats.daily_streak == 7)
  for missed in [18, 26]:
   g.start_level()

@@ -1876,6 +1876,16 @@ func apply_music():
   music_player.volume_db = (-40.0 + volume_offset()) if options.sound else (-16.0 + volume_offset())
   if was_playing and options.sound: music_player.play()
 
+# C2285: the Daily card said the route lasts until local midnight without saying
+# how long that is; a player deciding whether to start now wants the clock.
+func daily_route_eta() -> String:
+ var now := Time.get_time_dict_from_system()
+ var left: int = 86400 - (int(now.hour) * 3600 + int(now.minute) * 60 + int(now.second))
+ var hours: int = left / 3600
+ var mins: int = (left % 3600) / 60
+ if hours > 0: return "%dh %dm" % [hours, mins]
+ return "%dm" % maxi(1, mins)
+
 func daily_date() -> String:
  var d = Time.get_date_dict_from_system()
  return "%04d-%02d-%02d" % [d.year, d.month, d.day]
@@ -6052,7 +6062,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
      # just named a day of, so the length of the streak stayed invisible.
      result_note += "\nSame route · Keep your %d-day streak." % int(stats.get("daily_streak", 0))
     else:
-     result_note += "\nSame route until local midnight."
+     result_note += "\nSame route for another %s." % daily_route_eta()
   if not current_route:
    if beat_title == "DAILY REPLAY ENDED" and remaining > 0 and remaining <= 25:
     result_note += "\n%dm short of finish · New route next" % remaining

@@ -5095,6 +5095,13 @@ func update_hud():
    chain_bar.visible = running and not paused
    chain_bar.size.x = 180.0 * clampf(mission_frac, 0.0, 1.0)
    chain_bar.color = Color("6a5a8a") if options.light else Color("d5a8ff")
+   # C2296: the frost crossing already rings its last three seconds (C2288) and
+   # the Story chapters warm their bar for the same window (C2289); the Mission
+   # phase that shares the bell kept a flat purple bar, so the cue the player
+   # hears had no counterpart on screen. Same swing, same steady fallback.
+   if mission_phase == 1 and mission_wake_seconds() <= 3:
+    var crossing_closing = 0.5 + 0.5 * sin(elapsed * 14.0) if feel_allowed() else 0.6
+    chain_bar.color = (Color("6a5a8a") if options.light else Color("d5a8ff")).lerp(Color("ff5a3c"), crossing_closing)
   elif mode == "daily":
    # W26 cycle 61: daily bar - distance toward the 300m ritual goal (daily
    # never builds chains, so the slot is free; text was numeric-only).

@@ -11987,7 +11987,7 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Display only - chapter lengths, spawns, hazards and scoring are untouched, and no gameplay `rng` call is added.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2289g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
 
-- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd
+- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 C2296HASH
 
 ## C2290 - endless warning lead: measured, then rejected (Dec 28, SGT)
 - Candidate: an endless-mode hazard leaves less warning time as the speed ramps (23/32/38 m/s), so a lane readout on the HUD might be needed to give a decision window the approach distance cannot.
@@ -12026,3 +12026,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Measured with `docs/sprint-probes/c2295-shadow-catch-wording.gd`, which walks a real Shadow Comet run into the Shadow at full hearts and at one heart and prints the card: unpatched the full-health card reads "Shadow caught you: 3 hearts left."; patched it reads "Shadow caught you at full health.", and the one-heart card is unchanged in both. Frame at 320x568: `docs/sprint-shots/c2295-catch-320x568.png`.
 - Copy only - the 2.5m catch, the 1.1m/s drain, the hearts and the retry are untouched. `test_stats_in_play.gd` asserted the old full-health string and now asserts the new one; `test_shadow_creep.gd`'s one-heart assertion is unchanged and still green.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2295g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2296 - the frost crossing bar warms as the Guardian wakes (Dec 28, SGT)
+- The Mission's frost crossing rings a rising bell on its last three seconds (C2288), and the Story chapters warm their progress bar for the same window (C2289). The crossing itself kept a flat purple bar from start to empty, so the phase the player hears had no counterpart on screen.
+- Its last three seconds now swing the bar toward hot coral (steady-warm under reduced motion, light mode keeps its own purple as the base), the same treatment the Story chapters got.
+- Measured with `docs/sprint-probes/c2296-crossing-bar.gd`, which reaches a real crossing and records the bar's red channel: unpatched the peak red is 0.835 for the whole crossing; patched it stays 0.835 before the window and reaches 1.000 inside it. Frames at 320x568: `docs/sprint-shots/c2296-crossing-before-320x568.png` (flat purple at 3s) and `docs/sprint-shots/c2296-crossing-320x568.png` (warming at 3s on the patched tree).
+- Display only: the 18s crossing, the Guardian's wake, spawns and scoring are untouched, and no gameplay `rng` call is added.
+- Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2296g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

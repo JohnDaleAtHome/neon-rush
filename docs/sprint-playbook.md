@@ -54,6 +54,10 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
 - A second task agent works play-feel in parallel. It owns cycle numbers
   C2400-C2499; this agent continues C2306 upward. Never take a number outside
   your block.
+- A third task agent (added Dec 28, parent) works correctness, performance,
+  web-export/input robustness and save edge cases. It owns C2500-C2599. Same
+  handling as the parallel agent: it prepares patches, this agent rebases, runs
+  the 113-suite on the combined tree and pushes.
 - This agent is the only pusher. The parallel agent prepares commits and hands
   them over (format-patch or a branch); nothing reaches origin/main except
   through this agent, after the 113-suite on the exact tree.

@@ -91,6 +91,19 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
 - C2062 now names both records when both are beaten; C2063 previews the actual
   number of exported attempts. The pause card offers only on/off sound while
   Settings now has a volume level; see C2040 before revisiting this.
+- C2233/C2234/C2235 audits (checked, no change needed, do not
+  re-investigate): no clipped or out-of-viewport text on menu, settings,
+  guide, nine gameplay states, their pause cards and results cards at
+  320x568/390x844/844x390 (`docs/sprint-probes/c2233-overflow-sweep.gd`); no
+  enabled control under the 44px touch target on those surfaces after
+  C2233/C2234 (`docs/sprint-probes/c2233-tap-targets.gd`); no UI text below
+  12px; settings description contrast 13:1; the TOO CLOSE creep does not dim
+  the HUD chip (3/255) and barely touches the action words (4.12:1 to 3.93:1,
+  `docs/sprint-probes/c2232-creep-contrast.gd`); the story caption, status
+  strip and starlight countdown stack without overlapping in the finale; the
+  mission guardian wake's lesson is not missing from story mode in a way a
+  banner could fix (the story fight opens under a live bolt warning within a
+  frame, so a long lesson banner would be overwritten immediately).
 - C2193/C2194 audit (checked, no change needed, do not re-investigate):
   HUD chip width in every mode and state against the pause button (C2192 fixed
   the only overrun, the Chase danger row; the widest remaining row is the

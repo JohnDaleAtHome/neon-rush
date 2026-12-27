@@ -5380,6 +5380,12 @@ func add_cue(hazard: Node3D, kind: String):
  label.font_size = 44
  label.pixel_size = 0.008
  label.rotation.z = -hazard.rotation.z
+ # C2266: the action word sat straight on the scene with no outline, so over the
+ # pale dunes or a bright sky the one word you must read at a glance was the
+ # lowest-contrast thing on screen. Points pops have carried a dark outline for
+ # ages; the act-now words get one too.
+ label.outline_size = 7
+ label.outline_modulate = Color(0.05, 0.05, 0.06, 0.9)
  # Tall cues ride just above the envelope top so the full action word
  # clears the hazard body in every animated pose (the dunes serpent's
  # head reaches y 1.05; the envelope top is 1.25).

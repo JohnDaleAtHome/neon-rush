@@ -4446,10 +4446,36 @@ func update_guardian_aim(dt:float):
    wmat.albedo_color = Color("d55e00", 0.28) if options.get("cbsafe", false) else Color("ff5a4a", 0.28)
    bolt_warn_strip.material_override = wmat
    bolt_warn_strip.position = Vector3(LANES[event.lane], 0.05, -7.0)
+   # C2222: the fill alone is a soft band that blends into the ice paving, so
+   # the aimed lane had no readable edges. Two bright rails sit on the lane
+   # boundaries: the fill still says "this lane", the rails say exactly where
+   # it starts and ends, which is what a player steering out of it needs.
+   # A pale warm edge, not another red: against the red fill it reads as the
+   # lane's outline instead of a wider smear of the same colour.
+   var rail_tint: Color = Color("ffe9c9", 0.88) if options.get("cbsafe", false) else Color("ffc27a", 0.88)
+   for side in [-0.855, 0.855]:
+    var rail = MeshInstance3D.new()
+    var rmesh = BoxMesh.new()
+    rmesh.size = Vector3(0.16, 0.03, 16.0)
+    rail.mesh = rmesh
+    var rmat = StandardMaterial3D.new()
+    rmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    rmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    rmat.albedo_color = rail_tint
+    rail.material_override = rmat
+    rail.position = Vector3(side, 0.012, 0.0)
+    bolt_warn_strip.add_child(rail)
    add_child(bolt_warn_strip)
  if bolt_warn_strip != null and is_instance_valid(bolt_warn_strip):
   # The pulse itself stays feel-gated; the steady strip does not flash.
-  bolt_warn_strip.material_override.albedo_color.a = 0.18 + 0.14 * sin(elapsed * 10.0) if feel_allowed() else 0.28
+  var warn_pulse: float = 0.18 + 0.14 * sin(elapsed * 10.0) if feel_allowed() else 0.28
+  bolt_warn_strip.material_override.albedo_color.a = warn_pulse
+  # C2222: the edge rails carry the same beat as the fill, a little brighter so
+  # the lane boundary stays the strongest line of the three.
+  var rail_alpha: float = clampf(warn_pulse * 2.6, 0.66, 0.95)
+  for rail in bolt_warn_strip.get_children():
+   if rail is MeshInstance3D and rail.material_override != null:
+    rail.material_override.albedo_color.a = rail_alpha
  if (event.event=="launch" or last_open) and bolt_warn_strip != null:
   if is_instance_valid(bolt_warn_strip): bolt_warn_strip.queue_free()
   bolt_warn_strip = null

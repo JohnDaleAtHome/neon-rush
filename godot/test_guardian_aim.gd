@@ -29,6 +29,18 @@ func run():
  # W26 cycle 695: default red keeps its launch color.
  var dc=g.bolt_warn_strip.material_override.albedo_color
  assert(abs(dc.r-1.0)<0.001 and abs(dc.g-Color("ff5a4a").g)<0.001 and abs(dc.b-Color("ff5a4a").b)<0.001)
+ # C2222: the aimed lane carries two bright edge rails so its boundaries read
+ # against the ice paving. The rails sit on the lane edges, span the strip and
+ # stay clearly brighter than the fill.
+ var rails=[]
+ for c in g.bolt_warn_strip.get_children():
+  if c is MeshInstance3D: rails.append(c)
+ assert(rails.size()==2)
+ for r in rails:
+  assert(abs(abs(r.position.x)-0.855)<0.01)
+  assert(r.mesh is BoxMesh and abs(r.mesh.size.z-16.0)<0.01)
+  assert(r.material_override.albedo_color.a > g.bolt_warn_strip.material_override.albedo_color.a + 0.2)
+ assert(abs(rails[0].position.x+rails[1].position.x)<0.01)
  for t in range(20):g._process(1.0/60)
  assert(g.bolt_warn_strip!=null and abs(g.bolt_warn_strip.material_override.albedo_color.a-steady)<0.001)
  g.options.motion_system=true
@@ -41,6 +53,14 @@ func run():
  assert(g.guardian_aim_event=="warning" and g.bolt_warn_strip!=null)
  var cc=g.bolt_warn_strip.material_override.albedo_color
  assert(abs(cc.r-Color("d55e00").r)<0.001 and abs(cc.g-Color("d55e00").g)<0.001 and abs(cc.b-Color("d55e00").b)<0.001)
+ # C2222: the colorblind-safe palette swaps the rail tint with the fill so the
+ # edge stays distinct from the vermillion band.
+ var cbsafe_rails=[]
+ for c in g.bolt_warn_strip.get_children():
+  if c is MeshInstance3D: cbsafe_rails.append(c)
+ assert(cbsafe_rails.size()==2)
+ for r in cbsafe_rails:
+  assert(abs(r.material_override.albedo_color.r-Color("ffe9c9").r)<0.001)
  g.options.cbsafe=false
  # Existing two-hit cap and next-window win, with new loop active.
  g.boss_clock=2.5;g._process(.01);g.lane=g.boss_lane;g.player.position.x=g.LANES[g.lane]

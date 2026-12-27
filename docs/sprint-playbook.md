@@ -120,6 +120,16 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   "A catch ends the run." (the catch is the mode's defining threat; the hearts
   rule is the guide's job, done in C2191 - do not double-count it).
 
+- Probe trap (C2268): `options.light` is the "Fewer visual effects" quality
+  switch (main.gd:81, 7401), not a light theme - there is no light theme. A
+  probe that flips it renders the same dark scene, so any contrast comparison
+  built on it measures nothing. Also: reading a control's font/panel colours
+  with get_theme_color/get_theme_stylebox returns the theme default, not the
+  per-instance override the game applies, so it can report a 1.01 contrast ratio
+  for text that renders at 16:1. Measure rendered pixels, not theme values.
+  The real numbers for the run's own text (C2268, dark scene): HUD 17.5:1,
+  status strip 16.2:1, message banner 15.8:1 - all well clear, nothing to fix.
+
 - Undocumented on-screen labels, found by diffing every all-caps string literal in
   main.gd against the guide text (C2264 did NO SAFE LANE). Worth a guide line or a
   clearer label, in rough order of how confusing they are mid-run: BREATHING ROOM

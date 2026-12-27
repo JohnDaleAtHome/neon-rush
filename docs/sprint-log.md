@@ -11549,3 +11549,10 @@ Gate record (owner): the four landed commits `e86f6b60`, `f4928a58`, `008d1d46`,
 
 Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native regression 113/113 (`/tmp/logs-c2223g`, 113 logs, one PASS verdict each), run 13:40-13:43 SGT. Docs-only follow-up, no code change, no deployment.
 
+## C2224 - the Shadow caption no longer sits on the portrait clear card (Dec 27, SGT)
+- On the level-4 clear card the last summary line ("Next: Guanghan Palace - reunite the moons.") ran through the crossing scene's 3D caption "A SHADOW, ALONE". At 320x568 the caption covered the words "Guanghan Palace" - the one line that tells a new player where the story goes next. Landscape already lifted the caption below the Shadow pair (0.65 or 0.37 of the height); portrait kept the vignette-centred position and landed on the text.
+- Portrait now uses the same below-the-pair placement at 62% of the screen height. Layout only: no text, geometry, flow, timing or scoring change; the landscape and raised-landscape placements are untouched, and the card's own text and button are unchanged.
+- Rendered from a real 1,760-frame run of Shadow Comet to the clear card (probe `docs/sprint-probes/c2224-offer-caption.gd`, story level 4, spawns suppressed, shadow held at 60m): `docs/sprint-shots/c2224-offer-caption-{before,after}-{320x568,390x844,844x390}.png`. Portrait before/after shows the caption moving from the "Next:" line to the clear band below the pair; the 844x390 frame is identical in both sets. Not a real-phone or human playtest.
+- `test_shadow_offer.gd` now asserts the portrait caption position for 320x568 and 390x844. Checked both ways: with the fix the suite passes, without it the run never reaches its exit and times out (the assertion fires) - so the new assertion bites.
+- Verdict: improved, a real readability fix on the smallest phone size. Targeted suites 3/3 on this tree (`/tmp/logs-c2224s`: shadow_offer, reunion_card, card_scroll_fit) plus the two single-suite runs used for the before/after check; the hourly full 113-suite gate was run on the C2223 tree at 13:43 and is due again next cycle. No deployment or release.
+

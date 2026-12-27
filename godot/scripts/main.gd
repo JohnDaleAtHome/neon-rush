@@ -5869,6 +5869,11 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  var best_unit := " pt" if int(record.best) == 1 else " pts"
  var result_note := "Best %s%s%s" % [format_result_number(int(record.best)), best_unit, best_suffix]
  if int(record.best) <= 0: result_note = "No best score yet."
+ # C2254: a defeat in the Guardian fight named the hazard and the totals but
+ # never how far into the fight it ended, so a player deciding whether to retry
+ # could not see how close the Guardian was to falling.
+ if (mode == "mission" and mission_phase == 2 and boss_hp > 0) or (mode == "story" and level == 5 and not finale and boss_hp > 0):
+  result_note += "\nGuardian: %d of %d lights left." % [boss_hp, guardian_max_hp()]
  # W26 cycle 182: a run that met the 250m + 10 treats gold goal ended with
  # the same results note as any other - the mid-run unlock message is long
  # gone by then. Name the achievement on the results screen too.

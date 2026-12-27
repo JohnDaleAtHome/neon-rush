@@ -7221,12 +7221,18 @@ func layout_encounter(size: Vector2):
  elif not wide and level in [0,1]:
   # C2225: the same overlap on the two chapter cards that have it - Neon
   # Meadow's "FULL MOON DEW VIAL" covered "Next: Silver Dunes" outright at
-  # 320x568, and Silver Dunes' caption crowded the line under it. Levels 2 and
-  # 3 already sat clear, and level 3's caption would land on the turtle, so
-  # only these two move.
+  # 320x568, and Silver Dunes' caption crowded the line under it.
+  # C2324: 0.62 of the height was calibrated on a 568-tall phone and over-shot
+  # everywhere else - on a 768- or 1024-tall window it dropped the caption
+  # about 100px past its own prop, so "FULL MOON DEW VIAL" floated on empty
+  # road with the vial well above it. The vignette itself is pinned at the
+  # middle of the window, so a shorter step (0.545) keeps the caption just
+  # under the prop it names at any not-wide size. Levels 2 and 3 stay on the
+  # vignette centre: their props sit closer under the card, and level 3's
+  # turtle would take the caption at a phone's height.
   for prop in story_props:
    if prop is Label3D:
-    prop.position = camera.project_position(Vector2(size.x / 2.0, size.y * 0.62), 8.0)
+    prop.position = camera.project_position(Vector2(size.x / 2.0, size.y * 0.545), 8.0)
 
 func decorate_hazard(hazard: MeshInstance3D, kind: String):
  if kind == "tall" and mode == "story" and level == 1:

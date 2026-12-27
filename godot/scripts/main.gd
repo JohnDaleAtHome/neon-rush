@@ -5883,6 +5883,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # hazard but not how many drops the run had gathered.
  if mode == "story" and level == 0 and not unlock and dew < MEADOW_DEW_GOAL:
   result_note += "\nDew: %d of %d collected." % [mini(dew, MEADOW_DEW_GOAL), MEADOW_DEW_GOAL]
+ # C2257: a Mission defeat before the Guardian wakes named the hazard and the
+ # totals but not which of the three phases the run reached.
+ if mode == "mission" and mission_phase < 2:
+  result_note += "\nReached: %s." % ["Mochi gathering", "Frost Crossing"][clampi(mission_phase, 0, 1)]
  # W26 cycle 182: a run that met the 250m + 10 treats gold goal ended with
  # the same results note as any other - the mid-run unlock message is long
  # gone by then. Name the achievement on the results screen too.

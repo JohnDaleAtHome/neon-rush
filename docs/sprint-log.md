@@ -11798,3 +11798,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - The card now ends with "Dew: 3 of 6 collected." (or 0 of 6), unless the vial was already taken. Nothing else on the card changes.
 - Measured with `docs/sprint-probes/c2256-meadow-defeat.gd`: before, neither a 3-dew nor a 0-dew defeat mentions the dew; after, they read "Dew: 3 of 6 collected." and "Dew: 0 of 6 collected.". Frame at 320x568: `docs/sprint-shots/c2256-meadow-defeat-{before,after}-320x568.png`.
 - Verdict: improved, measured and visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2256g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+
+## C2257 - a Mission defeat names the phase the run reached (Dec 27, SGT)
+- The Mission runs three phases and a defeat before the Guardian wakes named the hazard and the totals but not how far the run got. C2254 gave the Guardian fight its lights-left line; the two earlier phases had nothing.
+- A defeat in the mochi phase now ends "Reached: Mochi gathering." and one during the crossing "Reached: Frost Crossing." The Guardian phase keeps its lights-left line, and a clear is unchanged.
+- Measured with `docs/sprint-probes/c2257-mission-phase.gd`: before, neither a phase-1 nor a phase-2 defeat mentions the phase; after, they read "Reached: Mochi gathering." and "Reached: Frost Crossing.". Frame at 320x568: `docs/sprint-shots/c2257-mission-phase-{before,after}-320x568.png`.
+- Verdict: improved, measured and visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2257g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

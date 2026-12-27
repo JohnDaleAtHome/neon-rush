@@ -120,6 +120,19 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   "A catch ends the run." (the catch is the mode's defining threat; the hearts
   rule is the guide's job, done in C2191 - do not double-count it).
 
+- Feel features checked as already present (do not re-propose, C2272): the camera
+  widens its FOV with run speed (main.gd:2878, 0.055 of base across the ramp);
+  lane changes ease in with a lean (player.position.x lerp dt*12, rotation.z =
+  lane_lean*0.28); the jump is a three-part animation (Jump takeoff, Jump_Idle in
+  air, Jump_Land on touchdown); the endless speed ramp already feeds the run
+  cycle since C2271; treat pickups carry pitch variants (coin 1.0/1.12/1.16/1.28/
+  1.31/1.34 for chain, height and vial-fill cases); the lane-shuffle cue ducks
+  itself while a jump or swipe is in flight; the results card counts the score up;
+  hit-stop, hurt flash, camera shake, land dust and land ring are all in and
+  feel-gated; the story beats for levels 1-5 each build a prop (vial, lantern,
+  firefly, turtle) and the Palace has the Guardian, so no level is missing its
+  beat.
+
 - Probe trap (C2268): `options.light` is the "Fewer visual effects" quality
   switch (main.gd:81, 7401), not a light theme - there is no light theme. A
   probe that flips it renders the same dark scene, so any contrast comparison

@@ -11845,3 +11845,9 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - The ECLIPSE RING entry now says the status line counts it down as ECLIPSE RING CHARGING and the message reads NO SAFE LANE, stay grounded; the launch notice is unchanged.
 - Measured with `docs/sprint-probes/c2263-guide-bridge.gd` (the C2247 probe pointed at the GUARDIAN FIGHTS section): widest label 235px against a 427px scroll column, nothing clipped. Frame: `docs/sprint-shots/c2264-guide-no-safe-lane-320x568.png`. `test_how_to_play.gd` asserts the sentence verbatim.
 - Verdict: improved, text only, so the evidence is the width measurement plus the assertion. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2264g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2265 - the guide says what the sixth mochi does (Dec 27, SGT)
+- The MISSION entry said the sixth mochi opens Frost Crossing, but not that it also shifts the sky and starts the 18s countdown - the two things the player actually sees happen at that moment (the THE SKY SHIFTS pop, then the crossing clock).
+- It now reads: the sixth mochi shifts the sky to the crossing and starts an 18s countdown; slide and jump until it ends and the Guardian wakes.
+- Measured with `docs/sprint-probes/c2247-guide-chip.gd` on the MODES AND GOALS section: widest label 235px against a 427px scroll column, nothing clipped. Frame: `docs/sprint-shots/c2265-guide-sky-shifts-320x568.png`. `test_how_to_play.gd` asserts the sentence verbatim.
+- Verdict: improved, text only. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2265g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

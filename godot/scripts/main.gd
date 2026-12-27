@@ -5874,6 +5874,11 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # could not see how close the Guardian was to falling.
  if (mode == "mission" and mission_phase == 2 and boss_hp > 0) or (mode == "story" and level == 5 and not finale and boss_hp > 0):
   result_note += "\nGuardian: %d of %d lights left." % [boss_hp, guardian_max_hp()]
+ # C2255: a defeat on a timed chapter named the hazard but not how much of the
+ # chapter the player survived, which is the only progress those levels have.
+ if mode == "story" and level in [1, 2, 3, 4] and not unlock and elapsed < STORY_DURATIONS[level]:
+  var chapter_secs := int(STORY_DURATIONS[level])
+  result_note += "\nSurvived %ds of %ds." % [mini(chapter_secs, int(elapsed)), chapter_secs]
  # W26 cycle 182: a run that met the 250m + 10 treats gold goal ended with
  # the same results note as any other - the mid-run unlock message is long
  # gone by then. Name the achievement on the results screen too.

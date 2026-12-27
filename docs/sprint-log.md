@@ -11784,3 +11784,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - That card now carries one line: "Guardian: 3 of 4 lights left." in the Mission fight and "Guardian: 2 of 3 lights left." in the Palace fight. A cleared fight adds nothing, since the clear card already owns that moment.
 - Measured with `docs/sprint-probes/c2254-mission-defeat.gd`: before, none of the defeat cards mention the Guardian's state; after, the Mission defeat at 3 hits reads "Guardian: 3 of 4 lights left." and at 1 hit "Guardian: 1 of 4 lights left.", the Palace defeat reads "Guardian: 2 of 3 lights left.", and the cleared Mission card is unchanged. Frame at 320x568: `docs/sprint-shots/c2254-guardian-lights-{before,after}-320x568.png`.
 - Verdict: improved, measured and visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2254g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+
+## C2255 - a defeat on a timed chapter says how much of it was survived (Dec 27, SGT)
+- The timed story chapters (Silver Dunes through Shadow Comet) are won by lasting to the end of a timer, and their results card named the hazard and the totals but never the timer. A player who died at 14s of 26s saw no sign of how far along the chapter they were.
+- The defeat card now ends with "Survived 14s of 26s.", using the chapter's own duration. It only appears when the chapter was not finished, so a clear card and the Meadow (which has dew, not a timer) are unchanged.
+- Measured with `docs/sprint-probes/c2255-chapter-defeat.gd`: before, none of three chapter defeats (Silver Dunes at 14s, Shadow Comet at 21s, Dunes at 24s) mention the timer; after, they read "Survived 14s of 26s.", "Survived 21s of 28s." and "Survived 24s of 25s.". Frame at 320x568: `docs/sprint-shots/c2255-chapter-defeat-{before,after}-320x568.png`.
+- Verdict: improved, measured and visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2255g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

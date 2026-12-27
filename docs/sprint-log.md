@@ -11987,7 +11987,7 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Display only - chapter lengths, spawns, hazards and scoring are untouched, and no gameplay `rng` call is added.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2289g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
 
-- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa
+- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 C2292HASH
 
 ## C2290 - endless warning lead: measured, then rejected (Dec 28, SGT)
 - Candidate: an endless-mode hazard leaves less warning time as the speed ramps (23/32/38 m/s), so a lane readout on the HUD might be needed to give a decision window the approach distance cannot.
@@ -12000,3 +12000,9 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Measured with `docs/sprint-probes/c2291-treat-push.gd`, which walks a real level-4 run, parks the gap at 4.0m and hands the player a treat: unpatched the feedback stays empty; patched it reads "SHADOW PUSHED · 1 MORE TREAT FOR ROOM". The escape case is unchanged in both - a treat from 5.2m still reads BREATHING ROOM, so the new line only fills the case that was silent. Matched normal-play frames at 320x568: `docs/sprint-shots/c2291-push-before-320x568.png` and `docs/sprint-shots/c2291-push-after-320x568.png`.
 - Display only: the 1.4m push, the 1.1m/s drain, the 6m band, the catch distance and the treat spawns are untouched, and no gameplay `rng` call is added.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2291g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2292 - the Shadow push line fits one line on a phone (Dec 28, SGT)
+- C2291's line read "SHADOW PUSHED · 1 MORE TREAT FOR ROOM" and wrapped after "FOR" at 320x568, so the feedback took two rows and pushed the chapter's own message text down with it - the very moment a player is dodging.
+- Shortened to "SHADOW PUSHED · 1 TREAT CLEARS IT" (or "2 TREATS CLEAR IT"), which says the same thing in 33 characters and holds one line at 320x568: `docs/sprint-shots/c2292-push-line-320x568.png` shows the line intact with the message text starting below it.
+- Counted as a follow-up to C2291 (same line, layout fix), not an independent improvement.
+- Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2292g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

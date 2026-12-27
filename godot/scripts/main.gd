@@ -4322,7 +4322,7 @@ func _process(dt):
       # too small to catch mid-dodge. Name the push and what clears the band,
       # using the same 1.4m-per-treat maths the pause card already states.
       var more := maxi(1, ceili((6.0 - shadow_gap) / 1.4))
-      pickup_feedback = "SHADOW PUSHED · %d MORE %s FOR ROOM" % [more, "TREAT" if more == 1 else "TREATS"]
+      pickup_feedback = "SHADOW PUSHED · %d %s CLEARS IT" % [more, "TREAT" if more == 1 else "TREATS"]
       pickup_feedback_time = 1.4
     entities.erase(item); item.queue_free()
    elif kind == "shield" and (swept.get("contact",false) or height < 1.8):

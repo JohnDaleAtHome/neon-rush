@@ -172,7 +172,7 @@ func run():
   assert(g.mission_phase == 1 and g.progress_label.text == checkpoint[1], "the last three seconds name the next stage without starting it")
  g._process(18.1)
  assert(g.mission_phase == 2 and g.boss != null)
- assert(g.message.text == "Match its lane: LEFT/RIGHT or ←/→.\nFIRE or F: 2 hits per shield opening." and g.banner_time == 5.0, "the Mission guardian wake teaches alignment, timing and the hit cap")
+ assert(g.message.text == "Match its lane: LEFT/RIGHT or ←/→.\nTap FIRE: 2 hits per shield opening." and g.banner_time == 5.0, "the Mission guardian wake teaches alignment, timing and the hit cap")
  var wake_instructions: String = g.message.text
  g.toggle_pause();g.toggle_pause()
  assert(g.message.text == wake_instructions and g.banner_time == 5.0, "resuming restores the active Guardian instructions without restarting the banner")

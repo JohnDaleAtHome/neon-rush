@@ -4684,7 +4684,10 @@ func sea_exit_moving_to_center() -> bool:
  return lane == 1 and absf(player.position.x - LANES[1]) >= (LANES[2] - LANES[1]) * 0.5
 
 func mission_guardian_intro() -> String:
- return "Match its lane: LEFT/RIGHT or ←/→.\nFIRE or F: 2 hits per shield opening." if options.buttons else "Match its lane: swipe left/right or ←/→.\nFIRE or F: 2 hits per shield opening."
+ # C2232: the fight's opening lesson named the F key on touch layouts too.
+ # The button line already branches; the fire line now names the button the
+ # player actually has, so the first instruction of the fight is followable.
+ return "Match its lane: LEFT/RIGHT or ←/→.\nTap FIRE: 2 hits per shield opening." if options.buttons else "Match its lane: swipe left/right or ←/→.\nFIRE or F: 2 hits per shield opening."
 
 func pause_sea_exit_controls() -> String:
  var jump_input := "JUMP or Space." if options.buttons else "swipe up or Space."

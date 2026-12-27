@@ -7121,11 +7121,17 @@ func popup_frame(title: String, wide: bool = false) -> VBoxContainer:
   # document ran 7,490px tall. Wide popups may use up to 560px.
   var width = minf(560 if wide else 370,viewport_size.x-20)
   bg.position = Vector2((viewport_size.x-width)/2,20 if viewport_size.y < 650 else 70)
-  scroll.custom_minimum_size = Vector2(width-32,minf(650,viewport_size.y-(80 if viewport_size.y < 650 else 130)))
+  # C2228: the 690px frame cap left the bottom of a tall portrait phone empty
+  # (64px on 390x844) while the settings list needed 2,540px of scrolling. Tall
+  # screens now use the height they have, keeping a 20px bottom margin; anything
+  # under 780px tall keeps the old 690 cap.
+  var available_h = viewport_size.y-(40 if viewport_size.y < 650 else 90)
+  var frame_h = available_h if viewport_size.y >= 780 else minf(690,available_h)
+  scroll.custom_minimum_size = Vector2(width-32,minf(650 if viewport_size.y < 780 else frame_h-32,viewport_size.y-(80 if viewport_size.y < 650 else 130)))
   # The themed scrollbar overlays the list by default. Keep it out of
   # the text and click targets, with a small clear gap even on portrait.
   list.custom_minimum_size.x = width - 32 - scroll.get_v_scroll_bar().get_combined_minimum_size().x - 6
-  bg.size = Vector2(width,minf(690,viewport_size.y-(40 if viewport_size.y < 650 else 90)))
+  bg.size = Vector2(width,frame_h)
  arrange.call()
  get_viewport().size_changed.connect(arrange)
  bg.tree_exiting.connect(func():

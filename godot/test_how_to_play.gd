@@ -18,6 +18,10 @@ func run():
  assert("EXPORT JSON saves records, totals and recent runs. EXPORT CSV saves only recent runs for a spreadsheet." in help.SECTIONS[-3][1])
  assert("previous run of the same mode" in help.SECTIONS[-3][1])
  assert("the pause card repeats that pace" in help.SECTIONS[4][1] and "gold runs" in help.SECTIONS[4][1])
+ # C2247: the chip's rows are named in the guide, including the cells added
+ # in C2238, C2239 and C2242.
+ assert("THE RUN STATS CHIP names the mode and your points on top" in help.SECTIONS[5][1])
+ assert("the Guardian's opening hits in a fight" in help.SECTIONS[5][1] and "your points on the Meadow" in help.SECTIONS[5][1])
  assert(help.SECTIONS[-2][0] == "VISUAL COMFORT" and "Motion: reduced" in help.SECTIONS[-2][1] and "Fewer visual effects" in help.SECTIONS[-2][1])
  assert("In the browser, Motion: system preference follows your device’s reduced-motion setting." in help.SECTIONS[-2][1])
  assert("the low-heart warning stays red without pulsing" in help.SECTIONS[-2][1])

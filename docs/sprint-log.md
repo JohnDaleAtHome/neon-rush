@@ -11726,3 +11726,11 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - `test_star_storm.gd` now asserts the plain ring's scale for a neighbour-lane star and both the brighter colour and the wider scale for one in the runner's lane.
 - Counted as a follow-up to C2245, not an independent improvement.
 - Verdict: improved, measured. Full native regression 113/113 on the exact candidate `314ea535` (`/tmp/logs-c2246g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+
+## C2247 - the guide names the run stats chip (Dec 27, SGT)
+- The chip above the track has changed a lot this session (C2238 the fight's hit count, C2239 the chapter seconds, C2242 the Meadow's points), and the Help reference still described only the bar under it. A player who wanted to know what the middle row means had nowhere to read it.
+- READ THE TRACK now opens with the chip: the mode and points on top (Chase adds hearts), the row under it carrying whatever that mode turns on (seconds left in a timed chapter, the Guardian's opening hits in a fight, the mochi count in Mission, points on the Meadow and in Mission once the mochi are gathered), and the rows below carrying the dew count on the Meadow, the distance, treats and clock in the endless modes and Daily, with the record or today's goal as the last line there. Every one of those cells was read off the live HUD before writing it down.
+- Measured with `docs/sprint-probes/c2247-guide-chip.gd`: the widest label in the guide after the change is 235px against a 427px scroll width, so the new paragraph wraps rather than clipping, at 320x568. The C2243 large-text sweep (54 screens) still reports no clipped or off-viewport text.
+- `test_how_to_play.gd` now asserts the chip paragraph is present and that it names the fight's hit count and the Meadow's points.
+- Verdict: improved; the guide is text, so the evidence is the width measurement plus the assertions rather than a frame that would only show a paragraph of prose. Live build still f074efc3 - undeployed. No deployment or release.

@@ -4645,11 +4645,17 @@ func guardian_shot_lined_up() -> bool:
  # runner position while it is still moving, so wait for the existing hit width.
  return lane == boss_lane and (not is_instance_valid(boss) or absf(player.position.x - boss.position.x) < GUARDIAN_SHOT_ALIGNMENT)
 
+# C2230: "(F)" is a keyboard hint. On a phone the FIRE button is on screen and
+# there is no F key, so the fight's most urgent line now names the button the
+# player actually has. Keyboard and controller layouts keep the key hint.
+func guardian_fire_word() -> String:
+ return "TAP FIRE" if options.buttons else "FIRE (F)"
+
 func guardian_ready_cue(opening: String) -> String:
- return "%s · FIRE NOW (F)" % opening if guardian_shot_lined_up() else "%s · FINISH LINING UP" % opening
+ return "%s · %s NOW" % [opening, guardian_fire_word()] if guardian_shot_lined_up() else "%s · FINISH LINING UP" % opening
 
 func guardian_lineup_fire_cue(opening: String) -> String:
- return "%s · MOVE %s, FIRE (F)" % [opening, ["LEFT", "TO CENTER", "RIGHT"][boss_lane]]
+ return "%s · MOVE %s, %s" % [opening, ["LEFT", "TO CENTER", "RIGHT"][boss_lane], guardian_fire_word()]
 
 func guardian_shield_cue() -> String:
  if not last_open:

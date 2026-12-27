@@ -80,7 +80,7 @@ func run():
  assert(g.progress_label.text=="SHIELD OPEN · SWIPE UP/SPACE NEAR BOLT")
  g.options.buttons=true;g.update_hud()
  g.lane=g.boss_lane;g.player.position.x=g.boss.position.x;g.update_hud()
- assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN · FIRE NOW (F)")
+ assert(g.message.text=="BOLT IN CENTER - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN · TAP FIRE NOW")
  assert(g.fire_button.modulate.r < 1.0, "a bolt in another lane does not suppress the mint cue")
  g.toggle_pause()
  assert(g.message.text.ends_with("Bolt in center: stay clear\nShield open: tap FIRE or press F"))
@@ -118,9 +118,9 @@ func run():
  g.boss_hp=1;g.update_hud()
  assert(g.progress_label.text=="WAIT FOR OPENING - 1 HIT LEFT")
  g.boss_hits=0;g.update_hud()
- assert(g.progress_label.text=="FINAL HIT · MOVE LEFT, FIRE (F)")
+ assert(g.progress_label.text=="FINAL HIT · MOVE LEFT, TAP FIRE")
  g.lane=0;g.player.position.x=g.boss.position.x;g.update_hud()
- assert(g.progress_label.text=="FINAL HIT · FIRE NOW (F)")
+ assert(g.progress_label.text=="FINAL HIT · TAP FIRE NOW")
  g.mode="story";g.level=5
  for edge in [0,2]:
   g.start_level();g.lane=edge;g._process(1.0/60)
@@ -178,12 +178,12 @@ func run():
  assert(g.message.text=="BOLT IN LEFT - STAY CLEAR" and g.progress_label.text=="SHIELD OPEN · LINE UP AFTER BOLT")
  for t in range(40):g._process(1.0/60)
  assert(g.last_open and not g.guardian_bolt_approaching() and g.hearts==3)
- assert(g.message.text=="" and g.progress_label.text=="SHIELD OPEN · MOVE LEFT, FIRE (F)")
+ assert(g.message.text=="" and g.progress_label.text=="SHIELD OPEN · MOVE LEFT, TAP FIRE")
  assert(g.fire_button.modulate == Color.WHITE and not g.fire_button.disabled, "off-lane Story FIRE stays available without the mint cue")
  g.boss_lane=2;g.update_hud()
- assert(g.progress_label.text=="SHIELD OPEN · MOVE RIGHT, FIRE (F)")
+ assert(g.progress_label.text=="SHIELD OPEN · MOVE RIGHT, TAP FIRE")
  g.lane=2;g.boss_lane=1;g.update_hud()
- assert(g.progress_label.text=="SHIELD OPEN · MOVE TO CENTER, FIRE (F)")
+ assert(g.progress_label.text=="SHIELD OPEN · MOVE TO CENTER, TAP FIRE")
  g.lane=1;g.boss_lane=0
  g.toggle_pause()
  assert(g.message.text.ends_with("Shield open: move left.\nThen tap FIRE or press F."))
@@ -207,7 +207,7 @@ func run():
  assert(g.progress_label.text=="FINAL HIT · FINISH LINING UP")
  g.boss_hp=3
  for t in range(12):g._process(1.0/60)
- assert(g.progress_label.text=="SHIELD OPEN · FIRE NOW (F)")
+ assert(g.progress_label.text=="SHIELD OPEN · TAP FIRE NOW")
  assert(g.fire_button.modulate.r < 1.0, "lined-up Story FIRE has the mint cue")
  g.eclipse_ring_event = "incoming"
  g.update_hud()
@@ -215,12 +215,12 @@ func run():
  assert(g.fire_button.modulate == Color.WHITE and not g.fire_button.disabled, "the ring jump has priority without blocking FIRE")
  g.eclipse_ring_event = "none"
  g.update_hud()
- assert(g.fire_button.modulate.r < 1.0 and g.progress_label.text == "SHIELD OPEN · FIRE NOW (F)", "the fire cue returns after the ring clears")
+ assert(g.fire_button.modulate.r < 1.0 and g.progress_label.text == "SHIELD OPEN · TAP FIRE NOW", "the fire cue returns after the ring clears")
  g.boss_hp=1;g.update_hud()
- assert(g.progress_label.text=="FINAL HIT · FIRE NOW (F)")
+ assert(g.progress_label.text=="FINAL HIT · TAP FIRE NOW")
  for goal in range(3):
   g.boss_lane=goal;g.lane=(goal+1)%3;g.update_hud()
-  assert(g.progress_label.text=="FINAL HIT · MOVE %s, FIRE (F)" % ["LEFT", "TO CENTER", "RIGHT"][goal])
+  assert(g.progress_label.text=="FINAL HIT · MOVE %s, TAP FIRE" % ["LEFT", "TO CENTER", "RIGHT"][goal])
  g.lane=0;g.boss_lane=0
  g.boss_hits=2
  g.toggle_pause()
@@ -296,10 +296,10 @@ func run():
  g.toggle_pause()
  for t in range(110):g._process(1.0/60)
  assert(g.last_open and g.lane==g.boss_lane)
- assert(g.progress_label.text=="SHIELD OPEN · FIRE NOW (F)")
+ assert(g.progress_label.text=="SHIELD OPEN · TAP FIRE NOW")
  assert(g.fire_button.modulate.r < g.fire_button.modulate.g, "lined-up FIRE has a mint cue")
  g.input_action(1);g.update_hud()
- assert(g.progress_label.text=="SHIELD OPEN · MOVE LEFT, FIRE (F)")
+ assert(g.progress_label.text=="SHIELD OPEN · MOVE LEFT, TAP FIRE")
  assert(g.fire_button.modulate == Color.WHITE, "off-lane FIRE stays neutral without disabling it")
  g.input_action(-1)
  g.toggle_pause()

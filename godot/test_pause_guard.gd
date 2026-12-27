@@ -990,5 +990,28 @@ func run():
   assert(g.discard_pending == "restart" and g.message.text == confirmation)
   popup.queue_free()
   await process_frame
- print("PASS pause discard confirmation, keep run, restart checkpoint, menu and one-attempt accounting")
+ # C2198: a pause card longer than its slot pushes the buttons down and keeps
+ # clear of them instead of drawing over the Resume button.
+ g.mode = "chase"
+ g.stats["chase"] = {"best": 4200, "distance": 640, "treats": 30, "seconds": 70, "runs": 4}
+ g.start_level()
+ g.set_process(false)
+ g.score = 2600.0
+ g.distance = 512.0
+ g.elapsed = 61.0
+ g.shadow_gap = 8.2
+ g.closest_shadow_gap = 6.1
+ g.guard = 1.2
+ g.magnet_time = 1.5
+ g.toggle_pause()
+ var pause_font: Font = g.message.get_theme_default_font()
+ var pause_fs: int = g.message.get_theme_font_size("font_size")
+ var pause_lines: int = g.message.get_line_count()
+ var pause_text_h: float = pause_font.get_height(pause_fs) * pause_lines + g.message.get_theme_constant("line_spacing") * maxi(0, pause_lines - 1)
+ assert(pause_lines >= 9, "the long card is the case under test: %d lines" % pause_lines)
+ assert(g.action.get_global_rect().position.y - (g.message.position.y + pause_text_h) >= 8.0, "a long pause card keeps clear of its buttons")
+ assert(g.message.position.y >= g.hud.position.y + g.hud.get_minimum_size().y, "the summary stays below the live HUD chip")
+ assert(g.action.get_global_rect().end.y <= root.get_visible_rect().size.y)
+ g.toggle_pause()
+ print("PASS pause discard confirmation, keep run, restart checkpoint, menu, one-attempt accounting and long-card clearance")
  quit()

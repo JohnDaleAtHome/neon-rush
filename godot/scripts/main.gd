@@ -8514,6 +8514,25 @@ func adapt_layout(reflow_live: bool = true):
    message.position.y = minf(message.position.y, maxf(15.0, latest_panel_y - text_room))
    panel.position.y = maxf(message.position.y + text_room, minf(panel.position.y, latest_panel_y))
    summary_rect = Rect2(message.position, Vector2(message.size.x, text_room))
+  elif paused:
+   # C2198: a pause card that outgrows its slot drew its last line over the
+   # Resume button (Chase at 320x568 with a guard window and a power-up made
+   # ten lines and a -37px gap). Give the summary room: push the button column
+   # down while the screen has space below it, then lift the text only as far
+   # as the live HUD allows, and keep 8px clear either way.
+   var text_need: float = text_height + spacing + 8.0
+   var text_floor: float = 15.0
+   if hud.visible:
+    text_floor = maxf(text_floor, hud.position.y + hud.get_minimum_size().y + 8.0)
+   var room_below: float = panel.position.y - text_floor
+   if text_need > room_below:
+    var panel_bottom: float = panel.position.y + panel.get_combined_minimum_size().y
+    var push: float = minf(text_need - room_below, size.y - 8.0 - panel_bottom)
+    panel.position.y += maxf(0.0, push)
+   var pause_room: float = panel.position.y - 8.0 - (text_height + spacing)
+   if message.position.y > pause_room:
+    message.position.y = maxf(text_floor, pause_room)
+    summary_rect = Rect2(message.position, Vector2(message.size.x, text_height + spacing))
   story_back.position = summary_rect.position - Vector2(4, 4)
   story_back.size = Vector2(summary_rect.size.x + 8.0, minf(summary_rect.size.y + 8.0, panel.position.y - story_back.position.y - 8.0))
   story_back.show()

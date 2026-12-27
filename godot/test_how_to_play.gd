@@ -93,7 +93,7 @@ func run():
  assert("Get another less than 4 seconds later and the streak rises (x2, x3, and so on). Each block is still worth 15 points." in help.SECTIONS[5][1])
  assert("Gold checkered tape marks your best distance in Chill, Classic, Rush and Daily. It only appears after you’ve saved a distance in that mode. It is safe to cross. Crossing it shows BEST DISTANCE! In Daily, a mint checkered tape marks the 300m clear goal, and the gold tape marks your saved best when it sits short of that goal." in help.SECTIONS[5][1])
  assert("HEARTS (Story, Chase, Mission): If you lose a heart and keep running, the notice names the hazard and hearts left." in help.SECTIONS[5][1])
- assert(help.SECTIONS[5][1].split("\n")[-1] == "STAR BRIDGE (Chase and Shadow Comet): the crack warns you to get ready. With sound on, you hear it too. Stay grounded while the bridge is cracked. When it falls, tap JUMP, press Space or swipe up. The gap spans all three lanes. GAP HIT: -1 HEART means you lost a heart.")
+ assert(help.SECTIONS[5][1].split("\n")[-1] == "STAR BRIDGE (Chase and Shadow Comet): the bridge ahead is labelled BRIDGE. When it cracks the label reads WAIT, and the crack warns you to get ready. With sound on, you hear it too. Stay grounded while the bridge is cracked. When it falls the label reads JUMP: tap JUMP, press Space or swipe up. The gap spans all three lanes. GAP HIT: -1 HEART means you lost a heart.")
  var mode_tips: PackedStringArray = help.SECTIONS[4][1].split("\n")
  assert("An unshielded hit ends the run in all three." in mode_tips[0])
  assert(mode_tips[1].begins_with("MAGNET") and mode_tips[2].begins_with("SHIELD (Chill, Classic, Rush):"))

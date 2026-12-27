@@ -12252,3 +12252,14 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Verdict: no change needed, nothing counted. Do not re-open any of these without a frame showing a real problem.
 - Opening hint card, chapters 3 and 5, at 568x320 and 320x568 (`/tmp/look/c2338-intro-l*-*.png`): the objective banner ("PATH TO ECLIPSE KEY: 1%") prints on the card's lower edge at 568x320, and just below it with room to spare at 320x568. No word is covered at either size and the card's own lines read, so nothing was changed; a short-landscape frame where the banner covers a card line would be the trigger to revisit.
 - Also closed the C2330 loose end: the in-flight banner sits in the sky band above the road at 844x390 and never reaches a hazard or its action word (`/tmp/look/c2331-l2-f700.png`).
+
+## C2338/C2340 - menu and ending card at the sizes never framed (Dec 28, SGT, no change)
+- Menu at 568x320 (short landscape) and 360x640 (small portrait): art panel, subtitle and all six buttons fit, nothing clipped or overlapped. At 568x320 the art panel runs to the bottom edge of the window; it reads as a full-bleed image rather than a bordered card, which is the layout's intended short-landscape behaviour, not a cut-off frame. `/tmp/look/c2339-menu-568x320.png`, `/tmp/look/c2339-menu-360x640.png`.
+- Story ending card ("The Mooncake of Reunion") at 320x568, 568x320 and 844x390: art panel, epilogue text and the three buttons (New Journey / Main Menu / Settings) all fit at every size, with the epilogue wrapping to three lines on a phone and two on landscape. `/tmp/look/c2340-ending-*.png`. Reached with a probe that sets the finale state directly rather than playing chapter 6.
+- Verdict: no change needed, nothing counted.
+
+## C2339 - the dimmed far action word: measured, not changed (Dec 28, SGT, rejected)
+- C2314-C2316 dim any action word past 25m that has a nearer visible word to 0.40 alpha, so the word about to matter keeps the glance. At 41m in Storm Sea the dimmed "SLIDE" reads as a hollow dark ghost: the outline is the only part of the word with any weight and the amber/cyan fill sinks into the water behind it.
+- Measured a raise to 0.55 on the same frame (level 3, frame 205, only the dim alpha changed): mean luminance of the pixels that changed moves 7.7% (0.280 to 0.302), and the 5th/95th-percentile contrast inside the word's box does not move at all (3.92 against 3.93). The fill is a small part of a 16px word at that distance, so alpha is not the lever.
+- The dim is deliberate depth ordering and 0.55 buys almost nothing measurable, so nothing changed. A frame showing a far word that cannot be read at all when it is the only cue in its lane would be the trigger to revisit - that is a different case from this one, where a nearer word is on screen and owns the glance.
+- Verdict: rejected, reverted (no edit was made). Nothing counted. Probe `/tmp/c2342-dim.gd` (scratch).

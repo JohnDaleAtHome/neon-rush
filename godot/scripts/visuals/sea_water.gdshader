@@ -30,6 +30,15 @@ void fragment(){
   float facets=smoothstep(0.55,0.95,sin(p.y*1.8+sin(p.x*0.7)+drift));
   facets*=smoothstep(-0.1,0.6,sin(p.x*1.5+p.y*0.6)+sin(p.x*0.5-p.y*0.8)*0.5);
   water+=vec3(0.13,0.19,0.21)*glint*facets*(1.0-smoothstep(100.0,280.0,-p.y));
+  // C2216: foam where the sea meets the causeway so the track edge reads at
+  // 844x390 and 320x568. A steady crest plus a slow swell, keyed to the same
+  // reduced-motion flag as the rest of this shader.
+  float shore=1.0-smoothstep(3.4,8.2,abs(p.x));
+  float chop=sin(p.y*1.9+sin(p.x*0.9+p.y*0.35)*1.3+TIME*float(animate)*1.2)*0.5+0.5;
+  chop*=0.65+0.35*sin(p.y*0.55-p.x*0.7);
+  float breakers=smoothstep(0.5,0.98,chop)*shore;
+  water=mix(water,vec3(0.60,0.78,0.85),breakers*0.55);
+  water=mix(water,vec3(0.70,0.85,0.90),shore*shore*0.30);
  }
  ALBEDO=water;ROUGHNESS=0.55;SPECULAR=0.35;
  EMISSION=water*0.30;

@@ -120,6 +120,18 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   "A catch ends the run." (the catch is the mode's defining threat; the hearts
   rule is the guide's job, done in C2191 - do not double-count it).
 
+- Undocumented on-screen labels, found by diffing every all-caps string literal in
+  main.gd against the guide text (C2264 did NO SAFE LANE). Worth a guide line or a
+  clearer label, in rough order of how confusing they are mid-run: BREATHING ROOM
+  (Chase treat relief, the status strip already explains it as TREAT REPELLED
+  SHADOW, so check before adding), THE SKY SHIFTS (Mission phase change pop),
+  PEARL SAVES AT EXIT (Storm Sea exit), TRAPPED FIREFLY and SLEEPY MOON-TURTLE
+  (story props), SKY TREAT, TREAT SHOWER, DOUBLE CATCH! +20 / TRIPLE CATCH! +30,
+  SO CLOSE! CHAIN LOST, TOP SPEED! / FASTER! / 1 MORE! (combo pops), GOLD EARNED.
+  Button labels (RUN HISTORY, MODE RECORDS, BACK TO PAUSE MENU, ...) need nothing.
+  Check the guide again with the same diff before writing anything - the list is a
+  snapshot from Dec 27 and C2264 removed one entry from it.
+
 - C2262 audit (checked, no change needed, do not re-investigate): the Chase
   results card deliberately omits "Closest Shadow" on a CAUGHT finish (C1819) -
   at a catch the gap is always the 2.5m threshold, so the line would repeat the

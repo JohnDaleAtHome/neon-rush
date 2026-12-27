@@ -5331,7 +5331,14 @@ func refresh_hazard_cues():
 # the moment the near hazard passes and drops its cue. Hazards in different
 # lanes are never more than a letter or two apart on screen, so both keep
 # their words.
-const CUE_QUEUE_GAP := 2.5
+#
+# C2227: 2.5 m was a guess and it stopped too early. Measured with
+# docs/sprint-probes/c2227-queue-gap.gd (word extents taken the same way
+# scale_hazard_cue takes them), two same-lane words still overlapped by
+# 12-15 px at 4 m apart - most of a 16 px portrait word - and only reached
+# zero at 6.8 m. 5.2 m keeps the worst case to 4.9 px portrait and 9.4 px
+# landscape, under 40% of a word, and portrait is clean past 6.4 m.
+const CUE_QUEUE_GAP := 5.2
 
 func deoverlap_hazard_cues():
  var live: Array = []
@@ -5345,6 +5352,10 @@ func deoverlap_hazard_cues():
  for i in range(live.size()):
   var near_z: float = live[i][0]
   var near_lane: int = int(live[i][1].get_meta("lane"))
+  # C2227: only a word the player can actually see may hide the one behind
+  # it. A passed hazard, or one whose cue dropped out of the banner zone,
+  # used to keep suppressing the queued word from up to CUE_QUEUE_GAP away.
+  if not live[i][2].visible: continue
   for j in range(i + 1, live.size()):
    var behind: Node3D = live[j][1]
    if int(behind.get_meta("lane")) != near_lane: continue

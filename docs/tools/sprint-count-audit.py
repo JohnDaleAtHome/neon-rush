@@ -8,7 +8,7 @@ print('remote', remote, 'as of',datetime.datetime.now(z).isoformat(timespec='sec
 # A follow-up fix that completes an already-counted improvement is real work
 # but not an independent improvement: it is listed here so the day's counted
 # total does not double-count one player-facing change across several commits.
-followup={ '2026-12-26': ['53372b81','2ad00696','16a83fa7','8fdf9de3','26f91393','69a23eda'], '2026-12-27': ['c19d9085','cfd01e70','30773401','161c42ab','3b74e0bc','c5d6f503'], '2026-12-28': ['57d54b26','26570287','42f7e6f7','27920dcf','2599a040','2b1abf57','22553994','0110d593','8859c75c','36baf470','5000e54a'] }
+followup={ '2026-12-26': ['53372b81','2ad00696','16a83fa7','8fdf9de3','26f91393','69a23eda'], '2026-12-27': ['c19d9085','cfd01e70','30773401','161c42ab','3b74e0bc','c5d6f503'], '2026-12-28': ['57d54b26','26570287','42f7e6f7','27920dcf','2599a040','c57a0f73','2b1abf57','22553994','0110d593','8859c75c','36baf470','5000e54a'] }
 exclude={ '2026-12-11': ['4de1849','1a0850d'], '2026-12-12': ['7428f49','0094744','c7546d3'], '2026-12-16': ['76384b0','b9f71bf','f405378','d254636','575d10e','8b19cc1'], '2026-12-20':['88734eca'], '2026-12-21':['a7571a0b','b42a27fe'], '2026-12-25':['ab775ebe','10debf36','913e2676','79579abd'] }
 # The initial Story goal cards gave incorrect objectives before the 7c1b4615 fix.
 exclude['2026-12-26']=['185a1342','bbb474b9']
@@ -40,3 +40,16 @@ for d,rows in sorted(raw.items()):
  counted=[r for r in good if not any(r[0].startswith(f) for f in fs)]
  print(d, 'raw',len(rows),'validated',len(good),'counted',len(counted),'followups',','.join(fs),'evidence',evidence[d],'exclusions',','.join(xs),'100th',counted[-100][2].strftime('%H:%M:%S') if len(counted)>=100 else '-')
  if d >= '2026-12-17' and unmatched: print('  unmatched: ',unmatched)
+ # C2320: the follow-up dict is hand-maintained and has already drifted once
+ # (a follow-up commit left out of it counts as an independent improvement).
+ # Flag any commit whose own log entry calls itself a follow-up but is not in
+ # the dict, so the drift shows up here instead of in the number.
+ heads=re.findall(r'^## (C[0-9]{4}[a-z]?) - ([^\n]*)$', log, re.M)
+ follow_words=set()
+ for cid, title in heads:
+  if 'follow-up' in title.lower(): follow_words.add(cid)
+ drifting=[]
+ for h,s,_ in counted:
+  m=re.match(r'\[improve\] .*\((C[0-9]{4}[a-z]?)', s)
+  if m and m.group(1) in follow_words: drifting.append((h[:8], m.group(1)))
+ if drifting: print('  maybe_followup: ', drifting)

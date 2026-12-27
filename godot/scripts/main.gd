@@ -52,6 +52,9 @@ var chain_bonus = 0
 var chain_reward_time := 0.0
 var jump_bonus = 0
 var jump_buffer = 0.0
+# C2319: jump has carried a 0.12s buffer since the start; a slide tapped just
+# before landing was dropped outright. The slide now buffers the same way.
+var slide_buffer = 0.0
 var risk_bonus = 0
 var pickup_feedback = ""
 # W26 cycle 94: the endless death advice names the remedy for the hazard
@@ -912,6 +915,9 @@ func input_action(code: int):
    land_t = 0.0 # a fresh jump takes over from the landing clip cleanly
    if feel_allowed(): takeoff_t = 0.3; play_animation("Jump")
   else: jump_buffer = 0.12
+ elif code == 2 and height > 0.01 and mode in ["story", "mission", "chase"]:
+  # C2319: airborne slide input lands on touchdown instead of vanishing.
+  slide_buffer = 0.12
  elif code == 2 and height <= 0.01 and mode in ["story", "mission", "chase"]:
   # A renewed input extends the same slide without stacking another cue.
   if slide_time <= 0.0:
@@ -2058,6 +2064,7 @@ func start_level(play_start_cue: bool = true):
  height = 0
  velocity = 0
  jump_buffer = 0
+ slide_buffer = 0
  slide_time = 0
  fire_time = 0
  reset_touch_gesture()
@@ -3561,6 +3568,7 @@ func _process(dt):
    if feel_allowed(): goal_tape.get_meta("gold_mat").emission_energy_multiplier = 1.2 + 0.8 * sin(elapsed * 6.0 + 1.6)
  player.position.x = lerpf(player.position.x, LANES[lane], minf(1, dt * 12))
  jump_buffer = maxf(0, jump_buffer - dt)
+ slide_buffer = maxf(0, slide_buffer - dt)
  var jump_takeoff_now: bool = height <= 0.01 and velocity > 0.0
  velocity -= (19 if mode == "story" and level == 1 else 26) * dt
  if height > 0.05: air_latch = true
@@ -3580,6 +3588,10 @@ func _process(dt):
   if jump_buffer > 0:
    input_action(0)
    jump_takeoff_now = velocity > 0.0
+  elif slide_buffer > 0:
+   # C2319: the slide the player asked for a moment before touchdown.
+   slide_buffer = 0
+   input_action(2)
  player.position.y = height
  var grounded_slide_end: bool = slide_ended and height == 0.0 and velocity <= 0.0
  if guard > 0 and guard_bubble == null and is_instance_valid(player):

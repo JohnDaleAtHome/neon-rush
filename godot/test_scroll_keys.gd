@@ -49,6 +49,11 @@ func run():
  for i in range(3): await process_frame
  dense_card(g)
  for i in range(8): await process_frame
+ # C2215: the paired secondary actions give a landscape card more room, so the
+ # summary is doubled to stay taller than the window this suite needs.
+ g.message.text = g.message.text + "\n" + g.message.text
+ g.adapt_layout()
+ for i in range(8): await process_frame
  var scroll: ScrollContainer = g.summary_scroll
  assert(g.summary_scrolls() and scroll.visible)
  var bar := scroll.get_v_scroll_bar()

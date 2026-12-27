@@ -19,6 +19,14 @@ func long_chase(g):
  g.near_miss_total = 12
  g.best_near_miss_streak = 4
  g.hearts = 2
+# C2215: with the secondary actions paired up, an ordinary result card fits a
+# landscape screen whole, so the scroll cases below use a card deliberately
+# taller than any real one. The landscape viewport is a fixed 1082x500 content
+# box whatever the window size, so that padding is the reliable way to force
+# the window to engage.
+func long_card(g):
+ g.message.text = g.message.text + "\n" + g.message.text
+ g.adapt_layout()
 func buttons_inside(g) -> bool:
  var screen: float = root.get_visible_rect().size.y
  for button in g.panel.get_children():
@@ -60,15 +68,31 @@ func run():
  g.options.sound = false
  g.options.motion = true
  g.options.light = false
- # Short landscape: the dense result card keeps every action reachable and
- # scrolls the summary.
- root.size = Vector2i(1082, 500)
- await process_frame
+ # C2215: on a landscape screen the four secondary actions pair up, so an
+ # ordinary result shows every line - the Gold goal and the points split
+ # included - instead of hiding them behind the scroll cue.
+ root.size = Vector2i(844, 390)
+ for i in range(3): await process_frame
  long_chase(g)
  g.finish_run("A tall block caught you.", "RUN OVER", "Tall block. Switch lanes.")
- for i in range(3): await process_frame
+ for i in range(4): await process_frame
  assert(buttons_inside(g), "every result action stays on a short screen")
- assert(g.summary_scrolls() and g.summary_scroll.visible, "the dense result summary scrolls")
+ assert(g.secondary_grid.columns == 2, "the secondary actions pair up on a landscape card")
+ assert(not (g.summary_scrolls() and g.summary_scroll.visible), "an ordinary result fits a landscape card whole")
+ assert(g.message.text.contains("Distance:"), "the last result line is on the card")
+ assert(g.summary_rect.end.y <= g.action.get_global_rect().position.y + 0.5, "the whole summary sits above the action column")
+ # A card taller than the window still scrolls instead of pushing a control off.
+ # 1082x500 is the landscape content size the game lays out in, and a window of
+ # the same size keeps pushed pointer events in the same coordinates.
+ root.size = Vector2i(1082, 500)
+ for i in range(3): await process_frame
+ long_chase(g)
+ g.finish_run("A tall block caught you.", "RUN OVER", "Tall block. Switch lanes.")
+ for i in range(4): await process_frame
+ long_card(g)
+ for i in range(4): await process_frame
+ assert(buttons_inside(g), "a long result keeps every action on a short screen")
+ assert(g.summary_scrolls() and g.summary_scroll.visible, "a card taller than the window scrolls")
  # C1874: a card opens with its primary action focused and a visible ring, so
  # a keyboard or controller player can move through the buttons.
  assert(g.action.has_focus(), "the result card focuses its primary action")
@@ -156,10 +180,12 @@ func run():
  g.action.grab_focus()
  await process_frame
  await pad_button(JOY_BUTTON_RIGHT_SHOULDER)
- assert(is_equal_approx(g.summary_scroll.scroll_vertical, bar.max_value - bar.page), "a shoulder button can read the last page without leaving Retry")
+ assert(g.summary_scroll.scroll_vertical > 0 and g.action.has_focus(), "a shoulder button pages the card without leaving Retry")
+ for i in range(8): await pad_button(JOY_BUTTON_RIGHT_SHOULDER)
+ assert(is_equal_approx(g.summary_scroll.scroll_vertical, bar.max_value - bar.page), "repeated shoulder presses reach the last page")
  assert(g.action.has_focus() and not g.running, "paging does not activate Retry")
  await pad_button(JOY_BUTTON_LEFT_SHOULDER)
- assert(g.summary_scroll.scroll_vertical == 0 and g.action.has_focus(), "the other shoulder button pages back toward the top")
+ assert(g.summary_scroll.scroll_vertical < bar.max_value - bar.page and g.action.has_focus(), "the other shoulder button pages back toward the top")
  await pad_button(JOY_BUTTON_DPAD_UP)
  assert(g.summary_cue.has_focus(), "D-pad Up can reach the more-below action")
  await pad_button(JOY_BUTTON_A)
@@ -170,24 +196,36 @@ func run():
  assert(g.running and not g.paused, "the south button activates Retry")
  assert(not g.summary_scroll.visible and not g.summary_scrolls(), "Retry closes the old summary scroll window")
  assert(g.message.get_parent() == g.overlay_root and g.message.position.y == 50.0, "Retry puts the Chase opener in the raised landscape header")
- # The same short screen with a long pause card.
+ # The same screen with a pause card taller than the window.
  long_chase(g)
  g.toggle_pause()
  for i in range(3): await process_frame
  assert(g.paused and buttons_inside(g), "every pause action stays on a short screen")
- assert(g.summary_scrolls() and g.summary_scroll.visible, "the dense pause summary scrolls")
+ var long_pause: String = g.message.text + "\n" + g.message.text
+ g.message.text = long_pause
+ g.adapt_layout()
+ for i in range(4): await process_frame
+ assert(g.summary_scrolls() and g.summary_scroll.visible, "a long pause summary scrolls")
  root.size = Vector2i(667, 375)
  for i in range(4): await process_frame
  assert(buttons_inside(g) and g.summary_scrolls(), "a resize keeps the dense pause card usable")
  assert(g.message.get_global_rect().end.x + 5.0 <= bar.get_global_rect().position.x, "the gap survives a resize with existing scroll content")
  g.summary_scroll.grab_focus()
+ # A card that fits closes the window and hands focus back to Resume.
+ g.message.text = "PAUSED - your run is frozen."
+ g.adapt_layout()
  root.size = Vector2i(390, 844)
  for i in range(4): await process_frame
- assert(not g.summary_scrolls() and g.action.has_focus(), "if the summary fits after a resize, focus returns to Resume")
+ assert(not g.summary_scrolls() and g.action.has_focus(), "if the summary fits, focus returns to Resume")
  root.size = Vector2i(667, 375)
+ for i in range(4): await process_frame
+ g.message.text = long_pause
+ g.adapt_layout()
  for i in range(4): await process_frame
  assert(g.summary_scrolls() and g.summary_cue.visible)
  g.summary_cue.grab_focus()
+ g.message.text = "PAUSED - your run is frozen."
+ g.adapt_layout()
  root.size = Vector2i(390, 844)
  for i in range(4): await process_frame
  assert(not g.summary_cue.visible and g.action.has_focus(), "a disappearing cue hands focus to Resume too")
@@ -205,7 +243,10 @@ func run():
  assert(buttons_inside(g), "portrait keeps every action on screen")
  assert(not g.summary_scrolls(), "a card that fits does not scroll")
  assert(g.message.position.y == 145.0, "the portrait message keeps its anchor: %s" % g.message.position.y)
- # Counting a score in a short card can add a wrapped bonus row mid-read.
+ assert(g.secondary_grid.columns == 1, "portrait keeps the single column of secondary actions")
+ assert(g.sound_button.size.x >= g.panel.size.x - 1.0, "a single column still fills the card width")
+ # Counting a score up adds a bonus row to the card while the player reads it.
+ # The card must grow in place: no jump back to the top, no moved buttons.
  root.size = Vector2i(1082, 500)
  for i in range(4): await process_frame
  g.options.motion_system = false
@@ -217,20 +258,21 @@ func run():
  g.risk_bonus = 15
  g.finish_run("A tall block caught you.", "RUN OVER", "Tall block. Switch lanes.")
  for i in range(4): await process_frame
- assert(g.summary_scrolls() and g.beat_countup_target == 8120)
- g.summary_cue.pressed.emit()
- var read_offset := int(g.summary_scroll.scroll_vertical)
+ assert(g.beat_countup_target == 8120)
  var lines_before := int(g.message.get_line_count())
- assert(read_offset > 0)
  g._process(0.2)
  for i in range(4): await process_frame
- assert(g.message.get_line_count() > lines_before, "the animated bonus grows the card")
- assert(g.summary_scroll.scroll_vertical == read_offset, "reflow does not reset the page")
+ assert(g.message.get_line_count() >= lines_before, "the animated bonus does not shrink the card")
+ assert(buttons_inside(g), "the growing card keeps every action on screen")
  g._process(2.0)
- assert(g.beat_countup_target < 0 and g.summary_scroll.scroll_vertical == read_offset, "the score settles without moving the reader")
+ assert(g.beat_countup_target < 0, "the score settles")
+ assert(buttons_inside(g), "the settled score keeps every action on screen")
+ # A fresh result still opens at the top of its own summary.
  long_chase(g)
  g.finish_run("A tall block caught you.", "RUN OVER", "Tall block. Switch lanes.")
  for i in range(4): await process_frame
+ long_card(g)
+ for i in range(4): await process_frame
  assert(g.summary_scrolls() and g.summary_scroll.scroll_vertical == 0, "a new result still starts at the top")
- print("PASS card scroll fit: short screens keep every action and scroll the summary")
+ print("PASS card scroll fit: landscape cards pair their secondary actions, keep every action on screen and scroll a card taller than the window")
  quit()

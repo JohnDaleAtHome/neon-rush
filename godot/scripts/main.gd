@@ -372,6 +372,7 @@ var panel: VBoxContainer
 var summary_scroll: ScrollContainer = null
 var summary_cue: Button = null
 var summary_scroll_last_text := ""
+var summary_layout_text := ""
 var summary_top_pending := true
 var summary_rect := Rect2()
 const SUMMARY_TOUCH_SLOP := 12.0
@@ -380,6 +381,11 @@ var summary_touch_y := 0.0
 var summary_touch_start := 0
 var summary_touch_dragging := false
 var action: Button
+# C2215: on a short landscape card the four secondary actions stacked in one
+# column took 176px of a 390px screen, which left the result text a four-line
+# window that hid the Gold goal behind "more below". They pair up instead, so
+# the text keeps its lines and every button keeps its 44px target.
+var secondary_grid: GridContainer = null
 var controls: HBoxContainer
 var current_action = ""
 var guard = 0.0
@@ -693,28 +699,37 @@ func _ready():
  mode_select.visibility_changed.connect(fit_story_mode_caption)
  mode_select.custom_minimum_size.y = 48
  panel.add_child(mode_select)
+ secondary_grid = GridContainer.new()
+ secondary_grid.columns = 1
+ panel.add_child(secondary_grid)
  fresh_button = Button.new()
  var fresh = fresh_button
  fresh.text = "NEW STORY JOURNEY"
  fresh.custom_minimum_size.y = 48
+ # C2215: a grid gives each column its widest child unless the child expands,
+ # so every secondary action fills its column in one or two columns.
+ fresh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
  fresh.pressed.connect(on_fresh_pressed)
- panel.add_child(fresh)
+ secondary_grid.add_child(fresh)
  sound_button = Button.new()
  sound_button.text = sound_button_label()
  sound_button.icon = SOUND_MUTED_ICON
  sound_button.custom_minimum_size.y = 44
+ sound_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
  sound_button.pressed.connect(toggle_sound)
- panel.add_child(sound_button)
+ secondary_grid.add_child(sound_button)
  options_button = Button.new()
  options_button.text = "SETTINGS"
  options_button.custom_minimum_size.y = 44
+ options_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
  options_button.pressed.connect(open_settings)
- panel.add_child(options_button)
+ secondary_grid.add_child(options_button)
  stats_button = Button.new()
  stats_button.text = "THIS BROWSER STATS"
  stats_button.custom_minimum_size.y = 44
+ stats_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
  stats_button.pressed.connect(show_stats)
- panel.add_child(stats_button)
+ secondary_grid.add_child(stats_button)
  menu_button = Button.new()
  menu_button.text = "DISCARD RUN & GO TO MENU"
  menu_button.custom_minimum_size.y = 44
@@ -782,10 +797,12 @@ func _ready():
  # C1887: wheel turns over card controls scroll the summary; the column
  # itself also listens in the gaps between controls.
  panel.gui_input.connect(handle_card_wheel)
- for node in panel.get_children():
-  if node is Button:
-   node.add_theme_stylebox_override("focus", card_focus_style())
-   node.gui_input.connect(handle_card_wheel)
+ # C2215: the secondary actions now live in a grid, so the ring and the wheel
+ # follow them there, and the grid's own gaps pass the wheel to the summary.
+ secondary_grid.gui_input.connect(handle_card_wheel)
+ for node in card_buttons():
+  node.add_theme_stylebox_override("focus", card_focus_style())
+  node.gui_input.connect(handle_card_wheel)
  # C1881: the same ring on the controls a player reaches during a run, so the
  # focused control reads the same in play as it does on a card.
  for holder in [controls, hud]:
@@ -8523,6 +8540,18 @@ func banner_text_height() -> float:
  var metrics_h := lh * float(count) + float(message.get_theme_constant("line_spacing")) * float(count - 1)
  return maxf(min_h, metrics_h)
 
+# C2215: the card's controls, in visual order, wherever they are nested.
+func card_buttons() -> Array:
+ var found: Array = []
+ if not is_instance_valid(panel): return found
+ for node in panel.get_children():
+  if node is Button:
+   found.append(node)
+  elif node == secondary_grid:
+   for child in node.get_children():
+    if child is Button: found.append(child)
+ return found
+
 func adapt_layout(reflow_live: bool = true):
  var size = get_viewport().get_visible_rect().size
  if not is_instance_valid(panel): return
@@ -8555,6 +8584,14 @@ func adapt_layout(reflow_live: bool = true):
  message.position.x = (size.x-354)/2
  var art_card := (is_instance_valid(opening_card) and opening_card.visible) or (is_instance_valid(reunion_card) and reunion_card.visible)
  var text_result := not running and panel.visible and not pending_advance and mode_select.visible and not art_card
+ # C2215: a label measures its wrapped line count a frame after its text
+  # changes, so the first layout of a fresh card can think a dense summary
+  # fits. Re-run once with the settled count instead of leaving the card short.
+  # Only text cards need it; an extra pass while the illustrated finale card is
+  # up re-frames its staged 3D scene, so that path stays untouched.
+ if (text_result or paused) and message.text != summary_layout_text:
+  summary_layout_text = message.text
+  call_deferred("adapt_layout")
  if text_result and not narrow:
   # The mode picker's longest record can widen the result buttons. Center
   # their actual width under the result instead of the 340px default.
@@ -8598,6 +8635,18 @@ func adapt_layout(reflow_live: bool = true):
   message.position.x = (size.x - message.size.x) * 0.5
  else:
   message.remove_theme_constant_override("line_spacing")
+ # C2215: on a short landscape card the four secondary actions pair up, so the
+ # result text keeps three more lines instead of hiding the Gold goal behind
+ # the scroll cue. Every other card keeps the single column.
+ if is_instance_valid(secondary_grid):
+  var want_columns: int = 2 if (compact and size.x >= 640.0 and (text_result or paused)) else 1
+  if secondary_grid.columns != want_columns:
+   secondary_grid.columns = want_columns
+   # C2215: the card's height depends on how many rows the secondary actions
+   # take. Refresh both minimum sizes now, or the first layout after the
+   # change still measures the old column and thinks a dense card fits.
+   secondary_grid.update_minimum_size()
+   panel.update_minimum_size()
  if text_result or paused:
   # Fit the card backing to its full text and reserve space before the first button.
   var font_size := message.get_theme_font_size("font_size")
@@ -8631,8 +8680,8 @@ func adapt_layout(reflow_live: bool = true):
     # resort rather than clipping a control.
     var overflow: float = panel.position.y + panel_h + 8.0 - size.y
     var visible_buttons := 0
-    for button in panel.get_children():
-     if button is Control and button.visible: visible_buttons += 1
+    for button in card_buttons():
+     if button.visible: visible_buttons += 1
     var gap: int = panel.get_theme_constant("separation")
     if visible_buttons > 1:
      panel.add_theme_constant_override("separation", maxi(1, gap - ceili(overflow / float(visible_buttons - 1))))

@@ -11742,3 +11742,16 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Measured with `docs/sprint-probes/c2248-light-ring.gd` in light mode, one star in the runner's lane and one beside it: before, both print `no_marker` (no ring exists at all); after, the runner's-lane ring prints visible=true, colour (0.290, 0.196, 0.031, a=0.92), scale (1.3, 1.0, 1.3), and the neighbour prints visible=true, colour (0.541, 0.416, 0.165, a=0.5), scale (1.0, 1.0, 1.0). Frames: `docs/sprint-shots/c2248-light-ring-{before,after}-320x568.png`.
 - `test_star_storm.gd` asserted the ring was hidden in light mode; it now asserts the ring draws there with a dark tint.
 - Verdict: improved, measured. Full native regression 113/113 on the exact candidate `0249acb1` (`/tmp/logs-c2248g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+
+## C2249 - the guide teaches the starlight landing ring (Dec 27, SGT)
+- C2245, C2246 and C2248 built a cue the Help reference never mentioned: the ring under a falling star is brighter and wider when that star is in your lane. A player who never noticed it had no way to learn it existed.
+- AFTER THE FIGHT in GUARDIAN FIGHTS now says each star draws a ring where it will come down and that the ring under a star in your lane is brighter and wider, between the existing "Missing stars is safe." and the seconds-left sentence.
+- Measured with `docs/sprint-probes/c2247-guide-chip.gd`: the widest label in the guide is 235px against a 427px scroll width, so the added sentence wraps instead of clipping at 320x568. `test_how_to_play.gd` asserts the sentence.
+- Verdict: improved; text only, so the evidence is the width measurement and the assertion. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2249g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2250 - the starlight pause card names the ring cue (Dec 27, SGT)
+- The finale's pause card is the one screen a player reads mid-phase, and it said only "LEFT/RIGHT under stars. Safe to miss." Now it adds "The bright ring is your lane.", so the cue is explained at the moment the player is looking for it. The touch variant says the same for "Swipe/← → for bonus stars."
+- Measured with `docs/sprint-probes/c2249-pause-advice.gd` in a paused Starlight with three stars caught: before the last line reads "LEFT/RIGHT under stars. Safe to miss."; after it reads "LEFT/RIGHT under stars. The bright ring is your lane. Safe to miss." Frame at 320x568: `docs/sprint-shots/c2250-pause-advice-{before,after}-320x568.png`, where the line wraps to two lines with no clipping.
+- `test_star_storm.gd` asserts the pause summary and the touch advice verbatim; both were updated.
+- Verdict: improved, measured and visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2249g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

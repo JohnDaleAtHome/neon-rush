@@ -1003,7 +1003,9 @@ func pause_guardian_summary() -> String:
   var tally := "%d %s caught" % [finale_stars, "star" if finale_stars == 1 else "stars"]
   if finale_stars > 0: tally += " · +%s bonus pts" % format_result_number(starlight_points())
   var seconds_left := starlight_seconds_left()
-  var advice := "LEFT/RIGHT under stars. Safe to miss." if options.buttons else "Swipe/← → for bonus stars. Safe to miss."
+  # C2249: the pause card now names the ring cue C2245-C2248 added, since that
+  # is the one screen a player reads mid-phase.
+  var advice := "LEFT/RIGHT under stars. The bright ring is your lane. Safe to miss." if options.buttons else "Swipe/← → for bonus stars. The bright ring is your lane. Safe to miss."
   var next := "Reunion begins after Starlight." if mode == "story" else "Mission clear · Results after Starlight."
   # C1868: the starlight pause named the stars and the clock but not the
   # run's points, the same gap C1866 and C1867 closed on the other cards.

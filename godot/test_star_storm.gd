@@ -106,7 +106,7 @@ func run():
  for i in range(5):
   if g.controls.get_child(i).visible: shown_pads += 1
  assert(shown_pads == 2, "the starlight row is left with just the two lane pads")
- assert(g.pause_guardian_summary() == "Reunion begins after Starlight.\n%s · 1 star caught · +10 bonus pts · 5s left\nLEFT/RIGHT under stars. Safe to miss." % g.score_pts_text(), g.pause_guardian_summary())
+ assert(g.pause_guardian_summary() == "Reunion begins after Starlight.\n%s · 1 star caught · +10 bonus pts · 5s left\nLEFT/RIGHT under stars. The bright ring is your lane. Safe to miss." % g.score_pts_text(), g.pause_guardian_summary())
  # Two on one frame are a double catch, separate from the running tally.
  var pair: Array = []
  for t in range(90):
@@ -219,7 +219,7 @@ func run():
  assert("Bonus only" in g.hud.text and not "heart" in g.hud.text.to_lower())
  g.toggle_pause()
  assert("Mission clear · Results after Starlight." in g.message.text and "0 stars caught" in g.message.text)
- assert(g.message.text.ends_with("Swipe/← → for bonus stars. Safe to miss."))
+ assert(g.message.text.ends_with("Swipe/← → for bonus stars. The bright ring is your lane. Safe to miss."))
  g.toggle_pause()
  var live_countdown := {}
  for t in range(400):

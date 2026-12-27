@@ -1160,7 +1160,9 @@ func pause_best_lead() -> String:
    line = "\n%s %s over best." % [format_result_number(lead), "pt" if lead == 1 else "pts"]
  # C1832: Chase is won by surviving, and the pause card named only the score
  # record. Name the distance record too, with the gap when it is close.
- if mode == "chase":
+ # C2251: the endless modes keep a distance record as well - the HUD's best line
+ # shows it, but a paused player could not see how far off it was.
+ if mode in ["chase", "easy", "normal", "hard"]:
   var best_m := int(stats.get(mode, {}).get("distance", 0))
   if best_m > 0:
    var meters_to_match := best_m - int(distance)
@@ -1680,6 +1682,11 @@ func request_discard(destination: String):
   if cleared_mission: message.text += "\nMission clear counts in Browser Stats."
   if (cleared_mission or story_starlight) and finale_stars > 0:
    message.text += "\nScore keeps %d %s (+%s pts)." % [finale_stars, "star" if finale_stars == 1 else "stars", format_result_number(starlight_points())]
+  elif (cleared_mission or story_starlight) and finale_stars == 0:
+   # C2251: a Starlight that caught nothing said nothing about stars at all,
+   # while any catch was named. Say the phase was bonus only, so a player who
+   # caught none is not left wondering what they missed.
+   message.text += "\nStarlight: no stars this time. Bonus only."
   if not cleared_mission and destination == "menu" and mode == "mission":
    if frost_crossing_open: message.text += "\nNext Mission: gather all 6 mochi again."
    elif mission_phase > 0: message.text += "\nYour next Mission starts at 0 of 6 mochi."

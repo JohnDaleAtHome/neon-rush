@@ -11755,3 +11755,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Measured with `docs/sprint-probes/c2249-pause-advice.gd` in a paused Starlight with three stars caught: before the last line reads "LEFT/RIGHT under stars. Safe to miss."; after it reads "LEFT/RIGHT under stars. The bright ring is your lane. Safe to miss." Frame at 320x568: `docs/sprint-shots/c2250-pause-advice-{before,after}-320x568.png`, where the line wraps to two lines with no clipping.
 - `test_star_storm.gd` asserts the pause summary and the touch advice verbatim; both were updated.
 - Verdict: improved, measured and visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2249g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+
+## C2251 - leaving Starlight with no stars says so (Dec 27, SGT)
+- Ending a run during the Starlight bonus round opens a prompt that names what the ending costs. It named the stars when the player had caught some ("Score keeps 3 stars (+30 pts)") and said nothing at all when they had caught none, so a player who caught nothing could not tell whether they had missed something that counted.
+- That prompt now adds "Starlight: no stars this time. Bonus only." in the zero case. The nonzero line is unchanged, and so is every other line of the prompt.
+- Measured with `docs/sprint-probes/c2251-zero-stars.gd`, which pauses the finale and opens the exit prompt with 0 stars and with 2: before, the 0-star prompt reads "Exit Story Level 6 to the main menu? | Keep Run: 5s to Reunion. | Ending now skips the Reunion. | Checkpoint kept: Guanghan Palace. | 5 of 5 bridge pieces kept."; after it carries the new line between the Reunion line and the checkpoint line. Frame: `docs/sprint-shots/c2251-exit-starlight-{before,after}-320x568.png`.
+- Verdict: improved, measured and visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2251g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

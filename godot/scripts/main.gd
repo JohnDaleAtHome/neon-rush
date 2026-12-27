@@ -5531,6 +5531,8 @@ func record_endless_attempt(outcome := ""):
  stats[mode] = record
  add_run_totals()
  var row = {"mode":mode,"score":int(score),"distance":int(distance),"treats":collected,"seconds":int(elapsed),"completed_at":Time.get_datetime_string_from_system()}
+ # C2202: a gold run was counted but never named in the history it appears in.
+ if run_goal and mode in ["easy","normal","hard","chase"]: row["gold"] = true
  if outcome != "": row["outcome"] = outcome
  history.push_front(row)
  history = history.slice(0,HISTORY_LIMIT)
@@ -6025,6 +6027,7 @@ func apply_stats_data(data: Dictionary) -> bool:
    clean[metric] = int(n)
   if not good: continue
   clean.completed_at = str(row.get("completed_at",""))
+  if row.get("gold") == true: clean.gold = true
   if row.mode == "story" and (row.get("level") is float or row.get("level") is int) and row.level >= 1 and row.level <= 6:
    clean.level = int(row.level)
    clean.outcome = str(row.get("outcome","attempt")).left(80)
@@ -7811,7 +7814,9 @@ func history_run_metrics(row: Dictionary, keep_short_time_together := true) -> S
  var seconds := int(row.get("seconds", 0))
  var duration := format_hud_elapsed(seconds)
  if keep_short_time_together or seconds >= 3600: duration = duration.replace(" ", "\u00a0")
- return "%s %s / %sm / %s / %s" % [format_result_number(points), "pt" if points == 1 else "pts", format_result_number(int(row.get("distance", 0))), treat_count_text(int(row.get("treats", 0))), duration]
+ var line := "%s %s / %sm / %s / %s" % [format_result_number(points), "pt" if points == 1 else "pts", format_result_number(int(row.get("distance", 0))), treat_count_text(int(row.get("treats", 0))), duration]
+ if row.get("gold") == true: line += " · GOLD"
+ return line
 
 func shown_average(rows: Array) -> String:
  # A single result already names those values in the attempt row.
@@ -7920,9 +7925,9 @@ func csv_cell(value) -> String:
  return "\"" + text.replace("\"","\"\"") + "\"" if text.contains(",") or text.contains("\"") or text.contains("\n") or text.contains("\r") else text
 
 func stats_csv() -> String:
- var text = "mode,score,distance_m,treats,seconds,completed_at,story_level,outcome\n"
+ var text = "mode,score,distance_m,treats,seconds,completed_at,story_level,outcome,gold\n"
  for row in history:
-  var cells = [row.mode,row.score,row.distance,row.treats,row.seconds,row.get("completed_at",""),row.get("level","") if row.mode == "story" else "",row.get("outcome","")]
+  var cells = [row.mode,row.score,row.distance,row.treats,row.seconds,row.get("completed_at",""),row.get("level","") if row.mode == "story" else "",row.get("outcome",""),"1" if row.get("gold") == true else "0"]
   var escaped: PackedStringArray = []
   for value in cells: escaped.append(csv_cell(value))
   text += ",".join(escaped) + "\n"

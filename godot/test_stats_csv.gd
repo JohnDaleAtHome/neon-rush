@@ -8,12 +8,17 @@ func run():
  g.history = [{"mode":"story","score":1028,"distance":364,"treats":6,"seconds":30,"completed_at":"2026-11-01T02:00:00","level":2,"outcome":"level complete"},{"mode":"normal","score":10,"distance":5,"treats":0,"seconds":1,"completed_at":"date,quoted","outcome":"a \"quote\"\nand line"}]
  var original = g.history.duplicate(true)
  var csv = g.stats_csv()
- assert(csv.begins_with("mode,score,distance_m,treats,seconds,completed_at,story_level,outcome\n"))
- assert("story,1028,364,6,30,2026-11-01T02:00:00,2,level complete\n" in csv)
- assert("normal,10,5,0,1,\"date,quoted\",,\"a \"\"quote\"\"\nand line\"\n" in csv)
+ assert(csv.begins_with("mode,score,distance_m,treats,seconds,completed_at,story_level,outcome,gold\n"))
+ assert("story,1028,364,6,30,2026-11-01T02:00:00,2,level complete,0\n" in csv)
+ assert("normal,10,5,0,1,\"date,quoted\",,\"a \"\"quote\"\"\nand line\",0\n" in csv)
  assert(g.csv_cell("a\rb") == "\"a\rb\"")
  assert(g.csv_cell(0) == "0" and g.csv_cell("") == "")
  assert(g.history == original)
+ # C2202: a gold run is named in the history row and the CSV.
+ g.history = [{"mode":"normal","score":900,"distance":260,"treats":12,"seconds":95,"gold":true}]
+ assert(g.stats_csv().split("\n")[1] == "normal,900,260,12,95,,,,1", g.stats_csv())
+ assert(g.history_run_metrics(g.history[0]).ends_with(" · GOLD"), g.history_run_metrics(g.history[0]))
+ assert(not g.history_run_metrics({"mode":"normal","score":1,"distance":1,"treats":0,"seconds":1}).contains("GOLD"))
  g.history = []
  assert(g.stats_csv().split("\n").size() == 2)
  g.open_stats()

@@ -6771,6 +6771,15 @@ func layout_encounter(size: Vector2):
   # straight on that "Next:" line at 320x568 and hid "Guanghan Palace".
   var caption_y := size.y * (0.65 if raised else (0.37 if wide else 0.62))
   story_props[1].position = camera.project_position(Vector2(size.x / 2.0, caption_y), 8.0)
+ elif not wide and level in [0,1]:
+  # C2225: the same overlap on the two chapter cards that have it - Neon
+  # Meadow's "FULL MOON DEW VIAL" covered "Next: Silver Dunes" outright at
+  # 320x568, and Silver Dunes' caption crowded the line under it. Levels 2 and
+  # 3 already sat clear, and level 3's caption would land on the turtle, so
+  # only these two move.
+  for prop in story_props:
+   if prop is Label3D:
+    prop.position = camera.project_position(Vector2(size.x / 2.0, size.y * 0.62), 8.0)
 
 func decorate_hazard(hazard: MeshInstance3D, kind: String):
  if kind == "tall" and mode == "story" and level == 1:

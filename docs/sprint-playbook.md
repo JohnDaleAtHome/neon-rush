@@ -50,6 +50,21 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
   screenshots goes to the parent (one-shot wake fires 23:20). The 10-minute
   cadence continues afterward for the daily count.
 
+## Parallel agent and cycle numbering (Dec 28, parent)
+- A second task agent works play-feel in parallel. It owns cycle numbers
+  C2400-C2499; this agent continues C2306 upward. Never take a number outside
+  your block.
+- This agent is the only pusher. The parallel agent prepares commits and hands
+  them over (format-patch or a branch); nothing reaches origin/main except
+  through this agent, after the 113-suite on the exact tree.
+- Scope widened narrowly by the parent on Dec 28: small layout and visual fixes
+  on cards and menus are allowed without waiting for Vic, but only where there
+  is a real player-facing problem - no new art direction, no balance, spawns,
+  speeds or scoring, everything reversible, each with a matched normal-play
+  before/after inspected for new obstructions. Nothing is deployed.
+- Counting: the audit script stays the only counter. A follow-up to a counted
+  change is still a follow-up, however useful.
+
 ## Standing gates (unchanged)
 No deploy/release/publishing (Vic's call). No new spending. Don't contact or
 share with anyone. No messages to Vic per cycle. Balance/tuning numbers are

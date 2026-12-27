@@ -3940,6 +3940,13 @@ func _process(dt):
      tr.position = Vector3(0, 1.1, 0)
      item.add_child(tr)
      item.set_meta("trail", tr)
+     # C2260: the ground ring alone is a small mark at phone size - measured at
+     # 320x568 the whole lane cue changes about 200 pixels around the ring. The
+     # star you can catch also gets a wider, brighter streak, so the lane read is
+     # there at a glance and not only in a still crop. Display only.
+     if mine:
+      tr.material_override.albedo_color = Color("ffd98a", 0.55)
+      tr.scale = Vector3(2.4, 1.15, 2.4)
   if kind == "bridge" and not item.get_meta("collapsed", false):
    # The star bridge cracks as it nears, then drops away just ahead of
    # the runner, leaving a full-width gap that only a timed jump clears.

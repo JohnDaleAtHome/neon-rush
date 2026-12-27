@@ -4806,6 +4806,10 @@ func update_hud():
   # Show points there instead (mirrors c184's story HUD swap).
   var mission_mid := "%s  Mochi %d / 6" % [hearts_line, mission_cores]
   if mission_phase > 0: mission_mid = "%s  Pts %s" % [hearts_line, format_result_number(int(score))]
+  # C2240: the Mission fight is the same fight as the Palace one, so it carries
+  # the same opening hit count - it was the one screen in either mode where the
+  # mid-opening progress could only be read by pausing.
+  if mission_phase == 2 and not finale: mission_mid += "  Hits %d / 2" % boss_hits
   var phase_label := "STARLIGHT" if finale else ["MOCHI", "FROST", "GUARDIAN"][mission_phase] as String
   hud.text = "MISSION %d/3 · %s\n%s\nTime %s" % [mission_phase + 1, phase_label, mission_mid, timer]
  else:

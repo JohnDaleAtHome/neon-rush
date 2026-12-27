@@ -41,6 +41,27 @@ func run():
  assert(not g.totals.has("since"), "a restored save must not inherit another save's date")
  g.add_run_totals()
  assert(g.totals.runs == 8 and not g.totals.has("since"), "an eighth run must not invent the first run's date")
+ # C2205: the overview names how today went, and stays quiet on a day with no runs.
+ var now_stamp := Time.get_datetime_string_from_system()
+ g.history = [{"mode":"normal","score":1240,"distance":640,"treats":88,"seconds":900,"completed_at":now_stamp},
+  {"mode":"chase","score":2600,"distance":512,"treats":18,"seconds":61,"completed_at":now_stamp},
+  {"mode":"normal","score":900,"distance":300,"treats":20,"seconds":120,"completed_at":"2026-12-20T08:00:00"}]
+ g.totals = {"runs":3,"distance":1452,"treats":126,"seconds":1081}
+ g.totals_scope = "Tracked from this engine update"
+ g.open_stats()
+ await process_frame
+ var today_labels: Array[String] = []
+ collect_labels(g.popup_stack.back(), today_labels)
+ var today_text := "\n".join(today_labels)
+ assert("Today: 2 runs · best 2,600 pts" in today_text, today_text)
+ g.popup_stack.back().free()
+ g.history = [{"mode":"normal","score":900,"distance":300,"treats":20,"seconds":120,"completed_at":"2026-12-20T08:00:00"}]
+ g.open_stats()
+ await process_frame
+ var old_labels: Array[String] = []
+ collect_labels(g.popup_stack.back(), old_labels)
+ assert(not "\n".join(old_labels).contains("Today:"), "a day with no runs names no total")
+ g.popup_stack.back().free()
  print("PASS legacy totals, one-attempt increments, backup restore and honest missing-baseline scope")
  quit()
 

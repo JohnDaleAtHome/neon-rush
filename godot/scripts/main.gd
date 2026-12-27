@@ -7431,6 +7431,18 @@ func open_stats(focus_export: bool = false):
   # C1936: the first line already names the scope, so the run-time line said
   # "since the game update" a second time in the same block.
   totals_label.text = "%s\n%s\n%sm · %s\nRun time: %s" % [scope_label,attempts,format_result_number(totals.distance),treat_count_text(int(totals.treats), "\u00a0"),fmt_playtime(totals.seconds)]
+ # C2205: the overview named lifetime totals and per-mode records but never
+ # how today went, so a player could not tell a strong session from an old one.
+ # The newest rows are always in the saved history, so today is never truncated.
+ var today_runs: Array = []
+ for row in history:
+  if not row is Dictionary: continue
+  if history_run_stamp(str(row.get("completed_at", ""))).begins_with("today"): today_runs.append(row)
+ if not today_runs.is_empty():
+  var today_best := 0
+  for row in today_runs: today_best = maxi(today_best, int(row.get("score", 0)))
+  var today_count := "%d run" % today_runs.size() if today_runs.size() == 1 else "%s runs" % format_result_number(today_runs.size())
+  totals_label.text += "\nToday: %s · best %s pts" % [today_count, format_result_number(today_best)]
  list.add_child(totals_label)
  # W26 cycle 85: recent-run history - the last 5 recorded attempts up top,
  # so the popup shows how runs are trending, not only lifetime records.

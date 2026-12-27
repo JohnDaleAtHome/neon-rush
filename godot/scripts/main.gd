@@ -78,7 +78,7 @@ var stats: Dictionary = {}
 var totals: Dictionary = {"runs":0,"distance":0,"treats":0,"seconds":0}
 var totals_loaded = false
 var totals_scope = "Tracked from this engine update"
-var options: Dictionary = {"sound": false, "volume": "full", "light": false, "cbsafe": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "bigcues": false, "softercreep": false, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
+var options: Dictionary = {"sound": false, "volume": "full", "light": false, "cbsafe": false, "motion": false, "buttons": true, "large": false, "contrast": false, "tap": true, "swipe": 45, "stars": true, "guides": true, "compact": false, "banners": true, "bigcues": false, "softercreep": false, "nomusic": false, "hand": "center", "color": "pink", "gold": false, "last_mode": "story", "motion_system": true, "shape": "rabbit"}
 var audio_players: Array[AudioStreamPlayer] = []
 var music_player: AudioStreamPlayer
 # W26 cycle 216: world music used to slam in at full volume on a track swap.
@@ -1876,7 +1876,7 @@ func apply_music():
   # A fresh world can start from a silent menu or retry card.
   music_fade_t = 1.0 if options.sound else 0.0
   music_player.volume_db = (-40.0 + volume_offset()) if options.sound else (-16.0 + volume_offset())
-  if was_playing and options.sound: music_player.play()
+  if was_playing and music_allowed(): music_player.play()
 
 # C2285: the Daily card said the route lasts until local midnight without saying
 # how long that is; a player deciding whether to start now wants the clock.
@@ -5792,7 +5792,7 @@ func begin_unlock():
  # W26 cycle 44: golden burst + chime as the player accepts the level-complete
  # choice and the crossing begins (a burst behind the beat dimmer never read).
  if mode == "story":
-  if options.sound and not music_player.playing: resume_music()
+  if music_allowed() and not music_player.playing: resume_music()
   # The Tide Pearl calms the storm, so its crossing starts on a gentler note.
   if playable_sea_exit(): sound("star", 0.74, -13.0)
   elif level == 2: sound("star", 1.5, -12.0) # Freeing the firefly rings brighter.
@@ -6649,7 +6649,14 @@ func toggle_sound():
   stop_audio()
  elif running and not paused: resume_music()
 
+func music_allowed() -> bool:
+ # C2305: sound was all or nothing - music and run cues shared one switch, so a
+ # player who wanted the cues (or the music) had to take both. Music off keeps
+ # every cue and silences only the score.
+ return options.sound and not options.get("nomusic", false)
+
 func resume_music():
+ if not music_allowed(): return
  # Ease back from silence without shortening an in-progress track fade.
  music_fade_t = maxf(music_fade_t, 0.24)
  music_player.volume_db = -16.0 + volume_offset() - 24.0 * music_fade_t
@@ -7555,6 +7562,29 @@ func open_settings():
   if options.sound: sound("coin", 1.47, -18.0)
  )
  list.add_child(settings_volume)
+ var settings_music := CheckButton.new()
+ settings_music.name = "SettingsMusic"
+ settings_music.text = "Music off"
+ settings_music.custom_minimum_size.y = 42
+ settings_music.button_pressed = options.get("nomusic", false)
+ settings_music.toggled.connect(func(on):
+  options["nomusic"] = on
+  save_options()
+  if on:
+   # Silence the track now, keeping every run cue.
+   if is_instance_valid(music_player) and music_player.playing:
+    saved_music_position = music_player.get_playback_position()
+    music_player.stop()
+  elif options.sound and running and not paused:
+   resume_music()
+  # A soft confirmation so the change is audible right away.
+  if options.sound: sound("coin", 1.47, -18.0)
+ )
+ list.add_child(settings_music)
+ var music_note := Label.new()
+ music_note.text = "Music off keeps every run cue and silences the score."
+ music_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ list.add_child(music_note)
  var sound_note := Label.new()
  sound_note.text = "Sound starts off each time you open the game.\nVolume applies to music and run cues."
  sound_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

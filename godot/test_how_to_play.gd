@@ -44,6 +44,8 @@ func run():
  assert("Escape closes one popup at a time. At a restart or exit prompt, Escape or the east face button goes back to Pause without resuming. On the normal Pause card, press P or Escape to resume." in help.SECTIONS[0][1])
  assert("Switching away pauses a live run. It stays paused when you return." in help.SECTIONS[0][1])
  assert("Sound on / off: press M when no popup is open, or use Sound in Settings. Low sound volume in Settings keeps music and run cues quieter without muting them." in help.SECTIONS[0][1].split("\n"))
+ # C2305: the keyboard section names the music-only switch.
+ assert("Music off in Settings keeps every run cue and silences only the music." in help.SECTIONS[0][1])
  assert("Lane change in Settings: choose short swipe for less finger travel, or long swipe if you change lanes by accident. One long drag can move you two lanes. For one lane, lift your finger after the move." in help.SECTIONS[1][1])
  assert("Turn on Taller touch buttons if you want more room to tap." in help.SECTIONS[1][1])
  assert("Turn it off in Settings to avoid stray jumps. Swipe up still works." in help.SECTIONS[1][1])

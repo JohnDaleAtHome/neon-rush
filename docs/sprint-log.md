@@ -11987,7 +11987,7 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Display only - chapter lengths, spawns, hazards and scoring are untouched, and no gameplay `rng` call is added.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2289g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
 
-- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 4528c018, C2300 02c45638, C2301 0c7a4bfb, C2302 2599a040
+- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 4528c018, C2300 02c45638, C2301 0c7a4bfb, C2302 2599a040, C2305 C2305HASH
 
 ## C2290 - endless warning lead: measured, then rejected (Dec 28, SGT)
 - Candidate: an endless-mode hazard leaves less warning time as the speed ramps (23/32/38 m/s), so a lane readout on the HUD might be needed to give a decision window the approach distance cannot.
@@ -12082,3 +12082,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Not a game change. Decision pending: whether a hair's-breadth dodge in a Story chapter gets the acknowledgement the endless modes give (+15 and streak callouts), or nothing.
 - Mocked with `docs/sprint-probes/c2304-story-near-miss-mock.gd`, which draws the game's own score-pop reading "CLOSE!" in a Silver Dunes run: `docs/sprint-shots/c2304-near-miss-320x568.png`. It uses the real pop styling, so the size, outline and rise are what the player would actually see; no score is awarded, because whether the dodge pays points is the decision.
 - Open for Vic: pay it (which needs a points number, his taste) or acknowledge it without points (the frame above). Nothing merged, nothing counted.
+
+## C2305 - Music off, without losing the run cues (Dec 28, SGT)
+- Sound was all or nothing: music and every run cue shared one switch, so a player who wanted to keep the cues (or the music) had to take both, or use the low-volume step and still hear the score.
+- New "Music off" toggle in the SOUND section. On, the score is silenced and every run cue still plays; the running track stops immediately rather than at the next swap, and turning it back on mid-run resumes the track where it left off. Off, nothing changes.
+- Measured with `docs/sprint-probes/c2305-music-off.gd`: with the option off, `music_allowed()` is true and the music player is playing; with it on, both are false, a run cue still starts a new player (1 to 2), and turning sound itself off still silences cues (2 to 2). The panel renders the toggle and its note at 320x568 without clipping: `docs/sprint-shots/c2305-settings-music-320x568.png`.
+- Help's SOUND line names it on its own line, and `test_how_to_play.gd` asserts it; the existing low-volume sentence is unchanged and still asserted verbatim.
+- Verdict: improved, measured, visible. Opt-in only, no gameplay numbers touched. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2305g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

@@ -11987,7 +11987,7 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Display only - chapter lengths, spawns, hazards and scoring are untouched, and no gameplay `rng` call is added.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2289g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
 
-- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 4528c018, C2300 C2300HASH
+- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 e36598cd, C2296 4528c018, C2300 02c45638
 
 ## C2290 - endless warning lead: measured, then rejected (Dec 28, SGT)
 - Candidate: an endless-mode hazard leaves less warning time as the speed ramps (23/32/38 m/s), so a lane readout on the HUD might be needed to give a decision window the approach distance cannot.

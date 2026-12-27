@@ -156,5 +156,27 @@ func run():
  assert(g.pickup_feedback == "+15 NEAR MISS" and is_equal_approx(g.pickup_feedback_time, 0.9))
  near(g, 1.4)
  assert(g.pickup_feedback == "+15 NEAR MISS x2" and is_equal_approx(g.pickup_feedback_time, 1.2))
- print("PASS shadow readouts: closest gap, breathing rooms, HUD treat count, streak callout")
+ # C2197: a Chase run that survives a close Shadow keeps the closest gap as a
+ # record to beat; the catch itself never counts.
+ g.mode = "chase"
+ g.stats.erase("chase")
+ g.start_level()
+ g.set_process(false)
+ g.closest_shadow_gap = 7.4
+ g.shadow_gap = 9.0
+ g.finish_run("A tall block ended the run.")
+ assert(is_equal_approx(float(g.stats.chase.get("closest", 0.0)), 7.4), str(g.stats.chase))
+ g.start_level()
+ g.set_process(false)
+ g.closest_shadow_gap = 2.6
+ g.finish_run("The Shadow caught up.", "CAUGHT")
+ assert(is_equal_approx(float(g.stats.chase.get("closest", 0.0)), 7.4), "a catch never sets the record")
+ g.start_level()
+ g.set_process(false)
+ g.closest_shadow_gap = 5.1
+ g.shadow_gap = 8.0
+ g.finish_run("An arch ended the run.")
+ assert(is_equal_approx(float(g.stats.chase.get("closest", 0.0)), 5.1), str(g.stats.chase))
+ assert("Closest Shadow survived: 5.1m" in g.mode_records_text("chase", g.stats.chase))
+ print("PASS shadow readouts: closest gap, breathing rooms, HUD treat count, streak callout, survived record")
  quit()

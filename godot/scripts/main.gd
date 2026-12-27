@@ -202,6 +202,10 @@ var streak_record_announced = false
 # set a new one.
 var mission_fastest_record = 0
 var mission_new_fastest = false
+# C2197: the closest Shadow gap a Chase run survived, as a record to beat.
+var shadow_best_record = 0.0
+# C2197: a catch ends the run, so it never counts as a close gap survived.
+var shadow_caught_this_run = false
 var dew = 0
 var path_half_announced = false
 var level = 0
@@ -1938,6 +1942,9 @@ func start_level(play_start_cue: bool = true):
  var saved_mission: Dictionary = stats.get("mission", {}) if stats.get("mission") is Dictionary else {}
  mission_fastest_record = int(saved_mission.get("fastest", 0))
  mission_new_fastest = false
+ var saved_chase: Dictionary = stats.get("chase", {}) if stats.get("chase") is Dictionary else {}
+ shadow_best_record = float(saved_chase.get("closest", 0.0))
+ shadow_caught_this_run = false
  dew = 0
  height = 0
  velocity = 0
@@ -3648,6 +3655,7 @@ func _process(dt):
     catch_result += "\n" + advice
     # W26 cycle 1808: a catch read "CHASE RUN COMPLETE", the same headline as
     # a run that simply ended. Name what ended it.
+    shadow_caught_this_run = true
     finish_run(catch_result, "CAUGHT", catch_result.replace("\n", " "))
     sound("hurt", 0.65) # The shadow reaching you sounds lower than a collision.
    return
@@ -5497,6 +5505,12 @@ func record_endless_attempt(outcome := ""):
  # C2195: keep the run's best near-miss streak as the mode's record to chase.
  if mode in ["easy","normal","hard","chase"]:
   record.near_best = maxi(int(record.get("near_best",0)), best_near_miss_streak)
+ # C2197: a Chase run that survived a close Shadow is a skill record - the
+ # catch itself does not count, and the readout only matters inside 14m.
+ if mode == "chase" and not shadow_caught_this_run and closest_shadow_gap <= 14.0:
+  var survived := shadow_gap_readout(closest_shadow_gap)
+  if shadow_best_record <= 0.0 or survived < shadow_best_record:
+   record.closest = survived
  stats[mode] = record
  add_run_totals()
  var row = {"mode":mode,"score":int(score),"distance":int(distance),"treats":collected,"seconds":int(elapsed),"completed_at":Time.get_datetime_string_from_system()}
@@ -5536,6 +5550,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  var outcome := reason if history_outcome.is_empty() else history_outcome
  # Keep the replay flag with the attempt, even after another day begins.
  if daily_replay_hit and history_outcome.is_empty(): outcome = DAILY_REPLAY_HIT_PREFIX + reason
+ if title_override == "CAUGHT": shadow_caught_this_run = true
  record_endless_attempt(outcome)
  var record: Dictionary = stats.get(mode,{"best":0})
  var is_new_best = run_best_at_start > 0 and int(score) > run_best_at_start
@@ -5964,6 +5979,9 @@ func apply_stats_data(data: Dictionary) -> bool:
    for metric in ["best","distance","treats","seconds","runs","reunions","completions","golds","near_best","fastest"]:
     var n = v.get(metric,0)
     record[metric] = int(n) if (n is float or n is int) and n >= 0 and n < 1e12 else 0
+   var closest_value = v.get("closest")
+   if (closest_value is float or closest_value is int) and closest_value > 0.0 and closest_value < 100.0:
+    record["closest"] = float(closest_value)
    if key == "daily":
     var best_streak = v.get("best_streak")
     if (best_streak is int or best_streak is float) and best_streak >= 1 and best_streak < 1e9 and best_streak == floor(best_streak):
@@ -7315,6 +7333,8 @@ func mode_records_text(key: String, record: Dictionary) -> String:
   text += "\nGold runs: %s" % format_result_number(int(record.get("golds",0)))
  if key == "mission" and int(record.get("completions",0)) > 0:
   text += "\nMissions completed: %s" % format_result_number(int(record.get("completions",0)))
+ if key == "chase" and float(record.get("closest",0.0)) > 0.0:
+  text += "\nClosest Shadow survived: %.1fm" % shadow_gap_readout(float(record.get("closest",0.0)))
  if key == "mission" and int(record.get("fastest",0)) > 0:
   text += "\nFastest clear: %s" % format_hud_elapsed(int(record.get("fastest",0)))
  if key == "daily":

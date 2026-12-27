@@ -12077,3 +12077,8 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Candidate: the Daily results card names the score and the best but, I thought, never the streak the clear just extended - the number a returning player is playing for.
 - Measured with `docs/sprint-probes/c2303-daily-streak.gd`, which clears the ritual on a save with a two-day streak: the card already leads with "3 days in a row! New route at local midnight." The beat's own note covers every case - "Day 1! Clear again tomorrow for day 2.", "N days in a row!", "Your N-day streak is safe." on a replay, and the new-record variant.
 - Verdict: rejected and reverted before the regression run. The added "Streak day 3" line only repeated what the first line already said. Also checked this cycle: a 90-second Rush soak with random inputs across seven runs produced no runtime errors, and a forced 1,234,567-point results card renders without overflow at 320x568 (`docs/sprint-shots/c2303-bigscore-320x568.png`).
+
+## C2304 - Story near-miss mockup for Vic (Dec 28, SGT)
+- Not a game change. Decision pending: whether a hair's-breadth dodge in a Story chapter gets the acknowledgement the endless modes give (+15 and streak callouts), or nothing.
+- Mocked with `docs/sprint-probes/c2304-story-near-miss-mock.gd`, which draws the game's own score-pop reading "CLOSE!" in a Silver Dunes run: `docs/sprint-shots/c2304-near-miss-320x568.png`. It uses the real pop styling, so the size, outline and rise are what the player would actually see; no score is awarded, because whether the dodge pays points is the decision.
+- Open for Vic: pay it (which needs a points number, his taste) or acknowledge it without points (the frame above). Nothing merged, nothing counted.

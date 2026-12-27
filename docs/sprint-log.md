@@ -11904,3 +11904,9 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - A Mission clear with stars now adds "Starlight: 4 stars - +40 pts" (singular for one), and nothing when the round caught none.
 - Measured with `docs/sprint-probes/c2279-starlight-line.gd`: with four stars the card reads "... | No hits taken. | Starlight: 4 stars - +40 pts | Distance: ..."; with none it reads the same card without that line. Frame at 320x568: `docs/sprint-shots/c2279-starlight-line-320x568.png`.
 - Verdict: improved, measured, visible. Display only. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2279g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2280 - a Chase run that never took a hit says so (Dec 27, SGT)
+- Story and Mission clears have said "No hits taken." since C2275/C2276. A Chase run can end on the Shadow with every heart intact, and its card said nothing about it.
+- Same line, same wording, on the Chase results card when no hazard reached the runner.
+- Measured with `docs/sprint-probes/c2280-chase-clean.gd`: a caught run with no hits reads "... | Best 260 pts - first record! | No hits taken. | Unlock Gold: ..."; the same run after a hit reads the card without the line. Frame at 320x568: `docs/sprint-shots/c2280-chase-clean-320x568.png`.
+- Verdict: improved, measured, visible. Display only. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2280g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

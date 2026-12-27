@@ -5943,6 +5943,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # wording, on the card that ends the run.
  if mode == "mission" and boss_hp <= 0 and run_hits == 0:
   result_note += "\nNo hits taken."
+ # C2280: Story and Mission clears say "No hits taken."; a Chase run that ends
+ # on the Shadow without a hazard ever landing deserves the same line.
+ if mode == "chase" and run_hits == 0:
+  result_note += "\nNo hits taken."
  # C2279: a Mission clear runs through the Starlight bonus round, and the card
  # that ends the run never said how many stars it caught - only the exit prompt
  # and the reunion card did.

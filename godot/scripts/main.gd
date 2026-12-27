@@ -4898,7 +4898,10 @@ func update_hud():
  var hearts_line := "Last heart" if running and not finale and hearts == 1 else "Hearts %d" % hearts
  if finale: hearts_line = "Bonus only"
  if mode == "story" and finale:
-  hud.text = "STORY %d / 6 · STARLIGHT\n%s  Pts %s\nTime %s" % [level + 1, hearts_line, format_result_number(int(score)), timer]
+  # C2286: the run clock kept counting through the bonus round, where it times
+  # nothing - the round has its own clock and it is the only number that matters
+  # in the last eight seconds. The run time is still on the results card.
+  hud.text = "STORY %d / 6 · STARLIGHT\n%s  Pts %s\nStarlight %ds" % [level + 1, hearts_line, format_result_number(int(score)), starlight_seconds_left()]
  elif mode == "story":
   # W26 cycle 184: dew only exists on the Meadow - levels 1-5 displayed a
   # dead "Dew 0" cell. Show the run's points there instead.
@@ -4930,7 +4933,10 @@ func update_hud():
   # mid-opening progress could only be read by pausing.
   if mission_phase == 2 and not finale: mission_mid += "  Hits %d / 2" % boss_hits
   var phase_label := "STARLIGHT" if finale else ["MOCHI", "FROST", "GUARDIAN"][mission_phase] as String
-  hud.text = "MISSION %d/3 · %s\n%s\nTime %s" % [mission_phase + 1, phase_label, mission_mid, timer]
+  if finale:
+   hud.text = "MISSION %d/3 · %s\n%s\nStarlight %ds" % [mission_phase + 1, phase_label, mission_mid, starlight_seconds_left()]
+  else:
+   hud.text = "MISSION %d/3 · %s\n%s\nTime %s" % [mission_phase + 1, phase_label, mission_mid, timer]
  else:
   # W26 cycle 113: a first-ever endless run showed "Best 0 - 0m" - an empty
   # record, not a goal. Name the first run instead; recorded runs keep the

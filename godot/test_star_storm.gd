@@ -98,7 +98,7 @@ func run():
  assert(g.message.text == "THE SKY CLEARS · 5s LEFT · SWIPE/← →" and g.progress_label.text == "1 STAR CAUGHT · +10 PTS")
  g.options.buttons = true
  g.update_hud()
- assert(g.hud.text.begins_with("STORY 6 / 6 · STARLIGHT\nBonus only  Pts ") and "\nTime " in g.hud.text and "Bridge" not in g.hud.text, "the live Story finale names Starlight instead of repeating the completed bridge tally")
+ assert(g.hud.text.begins_with("STORY 6 / 6 · STARLIGHT\nBonus only  Pts ") and "\nStarlight " in g.hud.text and "Bridge" not in g.hud.text, "the live Story finale names Starlight instead of repeating the completed bridge tally")
  # C2236: the bonus round reads only LEFT/RIGHT, so the inert pads step aside.
  assert(g.controls.get_child(0).visible and g.controls.get_child(3).visible, "the starlight pads keep both lane moves")
  assert(not g.controls.get_child(1).visible and not g.controls.get_child(2).visible, "the jump and slide pads leave the starlight row")

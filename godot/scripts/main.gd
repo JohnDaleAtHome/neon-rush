@@ -5322,6 +5322,35 @@ func refresh_hazard_cues():
     cue.hide()
    else:
     scale_hazard_cue(cue)
+ deoverlap_hazard_cues()
+
+# C2226: two hazards queued in one lane project their action words onto the
+# same few pixels - "JUMP" and "SLIDE" overprinted into one unreadable word
+# exactly when both instructions mattered. The nearer hazard in a lane owns
+# the word while a second one sits close behind it; the queued word returns
+# the moment the near hazard passes and drops its cue. Hazards in different
+# lanes are never more than a letter or two apart on screen, so both keep
+# their words.
+const CUE_QUEUE_GAP := 2.5
+
+func deoverlap_hazard_cues():
+ var live: Array = []
+ for hazard in entities:
+  if not is_instance_valid(hazard) or not hazard.has_meta("action_cue") or not hazard.has_meta("lane"): continue
+  var cue: Label3D = hazard.get_meta("action_cue")
+  if not is_instance_valid(cue): continue
+  live.append([hazard.position.z, hazard, cue])
+ # Nearest hazard first: the word for the obstacle about to be hit keeps its place.
+ live.sort_custom(func(a, b): return a[0] > b[0])
+ for i in range(live.size()):
+  var near_z: float = live[i][0]
+  var near_lane: int = int(live[i][1].get_meta("lane"))
+  for j in range(i + 1, live.size()):
+   var behind: Node3D = live[j][1]
+   if int(behind.get_meta("lane")) != near_lane: continue
+   if near_z - behind.position.z > CUE_QUEUE_GAP: continue
+   var behind_cue: Label3D = live[j][2]
+   if behind_cue.visible: behind_cue.hide()
 
 func apply_world(index: int):
  visual_world_index = index

@@ -6999,8 +6999,11 @@ func refresh_touch_controls():
  # Gestures cover movement, but have no FIRE equivalent. Keep that action reachable.
  # Scripted crossings do not accept movement; the Sea exit still does.
  controls.visible = running and not paused and (not unlock or playable_sea_exit()) and (options.buttons or guardian_combat())
- for i in [0,1,3]: controls.get_child(i).visible = options.buttons
- controls.get_child(2).visible = options.buttons and mode in ["story","mission","chase"]
+ # C2236: the starlight bonus reads only LEFT/RIGHT ("LEFT/RIGHT UNDER
+ # STARS · SAFE TO MISS") - the jump and slide pads stayed on screen doing
+ # nothing, and hiding them hands their room to the two lane pads.
+ for i in [0,1,3]: controls.get_child(i).visible = options.buttons and not (finale and i == 1)
+ controls.get_child(2).visible = options.buttons and mode in ["story","mission","chase"] and not finale
  # W26 cycle 192: FIRE glowed on through the starlight finale though shots
  # are inert once the guardian falls - hide it for the celebration.
  controls.get_child(4).visible = guardian_combat() and not finale

@@ -11973,3 +11973,9 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - One soft bell now rings on each of those three seconds, rising as the round ends (1.2, 1.35, 1.5 pitch at -19 dB), and nothing before them. It rides the existing sound option, so Sound off stays silent.
 - Measured with `docs/sprint-probes/c2287-finale-ticks.gd`, which plays a real round with sound on and records the clip and second of every new audio player: the bell fires at "3s", "2s" and "1s" and at no other second, and the round still ends normally (`finale=false`).
 - Verdict: improved, measured. Sound only - the round length, spawns and scoring are untouched, and the cue is additive (no existing cue changed). Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2287g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2288 - the frost crossing rings out its last three seconds (Dec 28, SGT)
+- The Mission's 18s frost crossing drains on the HUD with no sound, then the Guardian wakes. Its last three seconds now ring the same rising bell the Starlight round got in C2287, so the phase change is heard before it lands.
+- Counted as a follow-up to C2287 (same cue, another phase), not an independent improvement.
+- Measured with `docs/sprint-probes/c2288-frost-ticks.gd`, which plays a real crossing with sound on and records the clip and second of every new audio player: the bell fires at "3s", "2s" and "1s" and at no other second, and the phase advances to the Guardian (`phase=2`) exactly as before.
+- Verdict: improved, measured. Sound only - the crossing length, spawns and the wake are untouched. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2288g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

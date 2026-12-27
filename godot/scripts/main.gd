@@ -107,6 +107,8 @@ var footprints: Array[Node3D] = []
 var mission_phase = 0
 var mission_cores = 0
 var mission_time = 0.0
+# C2288: last second the frost crossing rang, so it rings once per second.
+var frost_tick_second := 99
 var touch_origin = Vector2.ZERO
 var touch_active = false
 var touch_index = -1
@@ -2033,6 +2035,7 @@ func start_level(play_start_cue: bool = true):
  spawn_time = 1.5
  hearts = STARTING_HEARTS
  run_hits = 0
+ frost_tick_second = 99
  near_miss_streak = 0
  near_miss_last = -99.0
  best_near_miss_streak = 0
@@ -3792,6 +3795,14 @@ func _process(dt):
    if tuning.get("l4_ease", false) and mode == "story" and level == 4: spawn_time = 2.2
   if mode == "mission":
    mission_time += dt
+   # C2288: the frost crossing runs on an 18s clock with no sound as it drains;
+   # its last three seconds get the same rising bell the Starlight round rings
+   # (C2287), so the phase change is heard before it lands.
+   if mission_phase == 1:
+    var crossing_left := mission_wake_seconds()
+    if crossing_left <= 3 and crossing_left < frost_tick_second:
+     frost_tick_second = crossing_left
+     sound("bell", [1.5, 1.35, 1.2][clampi(3 - crossing_left, 0, 2)], -19.0)
    # The frost crossing is timed like a Story chapter; name its midpoint once.
    if mission_phase == 1 and not path_half_announced and mission_time >= FROST_CROSSING_SECONDS / 2.0:
     path_half_announced = true
@@ -3800,6 +3811,7 @@ func _process(dt):
    if mission_phase == 0 and mission_cores >= 6:
     mission_phase = 1
     mission_time = 0
+    frost_tick_second = 99
     # The countdown takes over as soon as the gather objective is done.
     # The frost route brings overhead arches and low blocks: say what to do, briefly.
     banner_time = 4.0

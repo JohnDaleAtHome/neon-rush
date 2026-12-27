@@ -166,6 +166,9 @@ var speed = 12.0
 var run_base_speed := 12.0
 # C2277: the fastest the run actually got, so the card can report the ramp.
 var top_speed_reached := 12.0
+# C2278: how many of each power-up the run picked up, so the card can summarise.
+var magnets_taken := 0
+var shields_taken := 0
 # W26 cycle 35: highest FASTER! milestone already announced this run.
 var speed_mark = 0
 var top_speed_announced = false
@@ -2032,6 +2035,8 @@ func start_level(play_start_cue: bool = true):
  speed = 16 if mode == "story" and level == 4 else 10 if mode == "easy" else 19 if mode == "hard" else 14 if mode != "story" else 12
  run_base_speed = speed
  top_speed_reached = speed
+ magnets_taken = 0
+ shields_taken = 0
  speed_mark = 0
  top_speed_announced = false
  guard = 0
@@ -4247,6 +4252,7 @@ func _process(dt):
       spawn_burst(player.position + Vector3(0, 1.0, 0), Color("ffd76a"), 10, 2.6, 3.0)
       if magnet_time <= 0:
        magnet_time = 3
+       magnets_taken += 1
        # A new magnet makes any still-visible fade notice obsolete.
        if pickup_feedback == "MAGNET FADED" or (not shield and pickup_feedback in ["FASTER!", "TOP SPEED!"]):
         pickup_feedback = ""
@@ -4277,6 +4283,7 @@ func _process(dt):
     # "SHIELD UP" as if it changed something - name the no-op honestly.
     var already_shielded = shield
     shield = true
+    if not already_shielded: shields_taken += 1
     # A spare shield keeps the shield tone, but it should not sound like new protection.
     if shield_pickup_gain == 0.0 or not already_shielded:
      shield_pickup_gain = -20.0 if already_shielded else -8.0
@@ -6032,6 +6039,13 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # clear) but the distance record only stated the record - add the gap.
  if mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) < previous_distance:
   result_note += "\nBest distance %sm · %sm short" % [format_result_number(previous_distance), format_result_number(previous_distance - int(distance))]
+ # C2278: the card listed records and goals but never the power-ups the run
+ # leaned on, though every pickup is a visible moment in the run.
+ if mode in ["easy", "normal", "hard", "chase"] and (magnets_taken > 0 or shields_taken > 0):
+  var power_bits := PackedStringArray()
+  if magnets_taken > 0: power_bits.append("%d %s" % [magnets_taken, "magnet" if magnets_taken == 1 else "magnets"])
+  if shields_taken > 0: power_bits.append("%d %s" % [shields_taken, "shield" if shields_taken == 1 else "shields"])
+  result_note += "\nPicked up " + " · ".join(power_bits)
  # C2277: the endless modes call out TOP SPEED and FASTER mid-run, then the card
  # that ends the run never said what speed the run reached.
  if mode in ["easy", "normal", "hard"] and top_speed_reached >= run_base_speed + 2.0:

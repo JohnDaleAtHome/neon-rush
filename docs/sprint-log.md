@@ -11987,7 +11987,7 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Display only - chapter lengths, spawns, hazards and scoring are untouched, and no gameplay `rng` call is added.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2289g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
 
-- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf
+- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 27920dcf, C2295 C2295HASH
 
 ## C2290 - endless warning lead: measured, then rejected (Dec 28, SGT)
 - Candidate: an endless-mode hazard leaves less warning time as the speed ramps (23/32/38 m/s), so a lane readout on the HUD might be needed to give a decision window the approach distance cannot.
@@ -12019,3 +12019,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Measured with `docs/sprint-probes/c2294-closest-shadow-card.gd`, which plays Shadow Comet to its timer with the road kept clear and prints the card: unpatched it ends "... | No hits taken. | Next: Guanghan Palace · reunite the moons."; patched it adds "| Closest Shadow 4.2m." before the next chapter.
 - The added line pushed the card's last row down into the scene art: at 320x568 the "Next: Guanghan Palace" line lands across the rabbits' heads, where before it sat clear of them (`docs/sprint-shots/c2294-closest-shadow-before-320x568.png` against `docs/sprint-shots/c2294-closest-shadow-320x568.png`). The fact is also already on the pause card for this chapter (pause_closest_shadow_line covers Shadow Comet), so the clear card was duplicating it at the cost of readability.
 - Verdict: rejected, reverted before the regression run, nothing committed for the candidate. If this comes back, the card needs reserved space for another row first, not a longer text block.
+
+## C2295 - the Shadow's catch reads the same in both modes (Dec 28, SGT)
+- Chase has said "Shadow caught you at full health." since W26 c201, because "3 hearts left" reads as if hearts were the cause of a catch that ends the run regardless. Shadow Comet runs the same Shadow and the same 2.5m catch, and its checkpoint card still counted hearts - one event described two ways, and the Story version was the more confusing one.
+- Both modes now share the wording: full health reads "Shadow caught you at full health.", one or two hearts still read "Shadow caught you: 1 heart left." / "2 hearts left.".
+- Measured with `docs/sprint-probes/c2295-shadow-catch-wording.gd`, which walks a real Shadow Comet run into the Shadow at full hearts and at one heart and prints the card: unpatched the full-health card reads "Shadow caught you: 3 hearts left."; patched it reads "Shadow caught you at full health.", and the one-heart card is unchanged in both. Frame at 320x568: `docs/sprint-shots/c2295-catch-320x568.png`.
+- Copy only - the 2.5m catch, the 1.1m/s drain, the hearts and the retry are untouched. `test_stats_in_play.gd` asserted the old full-health string and now asserts the new one; `test_shadow_creep.gd`'s one-heart assertion is unchanged and still green.
+- Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2295g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

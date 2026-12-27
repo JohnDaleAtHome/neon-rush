@@ -3759,7 +3759,12 @@ func _process(dt):
    else:
     shadow_creep.modulate = Color(1, 1, 1, shadow_creep.modulate.a)
   if shadow_gap <= 2.5:
-   var catch_result := "Shadow caught you: %d %s left." % [hearts, "heart" if hearts == 1 else "hearts"]
+   # C2295: Chase already said "at full health" when the Shadow caught a
+   # three-heart run (W26 c201), because "3 hearts left" reads as if hearts
+   # were the cause. Shadow Comet runs the same Shadow and the same catch, and
+   # its checkpoint card still counted hearts, so the two modes described one
+   # event two ways. One wording now, for both.
+   var catch_result := "Shadow caught you at full health." if hearts == STARTING_HEARTS else "Shadow caught you: %d %s left." % [hearts, "heart" if hearts == 1 else "hearts"]
    var advice := "Treats repel Shadow. Hits draw it in."
    if shield: advice = "Treats push Shadow back. Shields can't."
    elif hearts == STARTING_HEARTS: advice = "Shadow gains 1.1m a second. Grab treats."
@@ -3775,7 +3780,6 @@ func _process(dt):
    else:
     # W26 cycle 201: the story shadow-catch rings the bell; the chase-mode
     # catch ended the run in silence. Sound the defeat like a hazard death.
-    if hearts == STARTING_HEARTS: catch_result = "Shadow caught you at full health."
     catch_result += "\n" + advice
     # W26 cycle 1808: a catch read "CHASE RUN COMPLETE", the same headline as
     # a run that simply ended. Name what ended it.

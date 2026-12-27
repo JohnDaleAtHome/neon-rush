@@ -292,7 +292,10 @@ func run():
   g.shadow_gap = 2.5
   g._process(1.0 / 60.0)
   assert(not g.running and g.hearts == hearts_left, "a shadow catch does not use a heart")
-  var why := "Shadow caught you: %d %s left." % [hearts_left, "heart" if hearts_left == 1 else "hearts"]
+  # C2295: a catch at full health now reads "at full health" in Story too, the
+  # wording Chase has used since W26 c201 - "3 hearts left" read as if hearts
+  # were the cause of the catch.
+  var why := "Shadow caught you at full health." if hearts_left == 3 else "Shadow caught you: %d %s left." % [hearts_left, "heart" if hearts_left == 1 else "hearts"]
   var advice := "Shadow gains 1.1m a second. Grab treats." if hearts_left == 3 else "Treats repel Shadow. Hits draw it in."
   assert(why + "\n" + advice + "\n4 of 5 bridge pieces safe." in g.message.text)
   assert(g.pieces.size() == 4 and g.action.text == "RETRY CHECKPOINT")

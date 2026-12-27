@@ -5879,6 +5879,10 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  if mode == "story" and level in [1, 2, 3, 4] and not unlock and elapsed < STORY_DURATIONS[level]:
   var chapter_secs := int(STORY_DURATIONS[level])
   result_note += "\nSurvived %ds of %ds." % [mini(chapter_secs, int(elapsed)), chapter_secs]
+ # C2256: the Meadow's only progress is its dew, and a defeat there named the
+ # hazard but not how many drops the run had gathered.
+ if mode == "story" and level == 0 and not unlock and dew < MEADOW_DEW_GOAL:
+  result_note += "\nDew: %d of %d collected." % [mini(dew, MEADOW_DEW_GOAL), MEADOW_DEW_GOAL]
  # W26 cycle 182: a run that met the 250m + 10 treats gold goal ended with
  # the same results note as any other - the mid-run unlock message is long
  # gone by then. Name the achievement on the results screen too.

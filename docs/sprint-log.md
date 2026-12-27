@@ -11791,3 +11791,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - The defeat card now ends with "Survived 14s of 26s.", using the chapter's own duration. It only appears when the chapter was not finished, so a clear card and the Meadow (which has dew, not a timer) are unchanged.
 - Measured with `docs/sprint-probes/c2255-chapter-defeat.gd`: before, none of three chapter defeats (Silver Dunes at 14s, Shadow Comet at 21s, Dunes at 24s) mention the timer; after, they read "Survived 14s of 26s.", "Survived 21s of 28s." and "Survived 24s of 25s.". Frame at 320x568: `docs/sprint-shots/c2255-chapter-defeat-{before,after}-320x568.png`.
 - Verdict: improved, measured and visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2255g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+
+## C2256 - a Meadow defeat says how many dew drops the run gathered (Dec 27, SGT)
+- The Meadow is won by gathering six dew drops, and its defeat card named the hazard and the totals but never the dew. With C2254 (the fight's lights left) and C2255 (the chapter's time survived), that left the first level as the one story defeat that named no progress at all.
+- The card now ends with "Dew: 3 of 6 collected." (or 0 of 6), unless the vial was already taken. Nothing else on the card changes.
+- Measured with `docs/sprint-probes/c2256-meadow-defeat.gd`: before, neither a 3-dew nor a 0-dew defeat mentions the dew; after, they read "Dew: 3 of 6 collected." and "Dew: 0 of 6 collected.". Frame at 320x568: `docs/sprint-shots/c2256-meadow-defeat-{before,after}-320x568.png`.
+- Verdict: improved, measured and visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2256g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

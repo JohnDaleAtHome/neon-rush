@@ -11805,3 +11805,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - A defeat in the mochi phase now ends "Reached: Mochi gathering." and one during the crossing "Reached: Frost Crossing." The Guardian phase keeps its lights-left line, and a clear is unchanged.
 - Measured with `docs/sprint-probes/c2257-mission-phase.gd`: before, neither a phase-1 nor a phase-2 defeat mentions the phase; after, they read "Reached: Mochi gathering." and "Reached: Frost Crossing.". Frame at 320x568: `docs/sprint-shots/c2257-mission-phase-{before,after}-320x568.png`.
 - Verdict: improved, measured and visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2257g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+
+## QA sweep after the C2238-C2257 card and cue work (Dec 27, SGT, docs only, not counted)
+- Ran the two standing layout sweeps on the current tree, since most of the last twenty cycles added lines to cards and cells to the HUD.
+- `docs/sprint-probes/c2233-overflow-sweep.gd` (menu, settings, guide, every mode's play/pause/results at 320x568, 390x844 and 844x390): no clipped or off-viewport text.
+- `docs/sprint-probes/c2243-large-text-sweep.gd` (nine mode and chapter states x play/pause/results at 320x568 and 844x390, with large text on): 54 screens, no clipped or off-viewport text.
+- No code change; nothing to fix.

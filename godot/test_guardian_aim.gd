@@ -24,8 +24,17 @@ func run():
  for t in range(30):g._process(1.0/60)
  assert(g.guardian_aim_event=="warning")
  assert(g.bolt_warn_strip!=null and is_instance_valid(g.bolt_warn_strip))
+ # C2223: standing in the aimed lane thickens the fill; the steady reduced
+ # motion paint holds that emphasis instead of pulsing it.
+ assert(g.guardian_aim.target_lane==g.lane)
  var steady=g.bolt_warn_strip.material_override.albedo_color.a
- assert(abs(steady-0.28)<0.001)
+ assert(abs(steady-0.62)<0.001)
+ for r in g.bolt_warn_strip.get_children():
+  if r is MeshInstance3D: assert(abs(r.material_override.albedo_color.a-1.0)<0.001)
+ # Stepping out of the lane cools the paint on the same frame.
+ g.lane=2;g.player.position.x=g.LANES[2];g._process(1.0/60)
+ assert(abs(g.bolt_warn_strip.material_override.albedo_color.a-0.28)<0.001)
+ var cleared=g.bolt_warn_strip.material_override.albedo_color.a
  # W26 cycle 695: default red keeps its launch color.
  var dc=g.bolt_warn_strip.material_override.albedo_color
  assert(abs(dc.r-1.0)<0.001 and abs(dc.g-Color("ff5a4a").g)<0.001 and abs(dc.b-Color("ff5a4a").b)<0.001)
@@ -42,7 +51,7 @@ func run():
   assert(r.material_override.albedo_color.a > g.bolt_warn_strip.material_override.albedo_color.a + 0.2)
  assert(abs(rails[0].position.x+rails[1].position.x)<0.01)
  for t in range(20):g._process(1.0/60)
- assert(g.bolt_warn_strip!=null and abs(g.bolt_warn_strip.material_override.albedo_color.a-steady)<0.001)
+ assert(g.bolt_warn_strip!=null and abs(g.bolt_warn_strip.material_override.albedo_color.a-cleared)<0.001)
  g.options.motion_system=true
  for t in range(70):g._process(1.0/60)
  assert(g.bolt_warn_strip==null)

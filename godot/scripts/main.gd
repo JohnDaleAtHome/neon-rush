@@ -4469,10 +4469,19 @@ func update_guardian_aim(dt:float):
  if bolt_warn_strip != null and is_instance_valid(bolt_warn_strip):
   # The pulse itself stays feel-gated; the steady strip does not flash.
   var warn_pulse: float = 0.18 + 0.14 * sin(elapsed * 10.0) if feel_allowed() else 0.28
-  bolt_warn_strip.material_override.albedo_color.a = warn_pulse
   # C2222: the edge rails carry the same beat as the fill, a little brighter so
   # the lane boundary stays the strongest line of the three.
   var rail_alpha: float = clampf(warn_pulse * 2.6, 0.66, 0.95)
+  # C2223: the paint answers the question the player is actually asking during
+  # the warning - "am I standing in it?". While Mochi is inside the aimed lane
+  # the fill thickens and the rails go to full strength, so stepping out of the
+  # lane cools the whole strip immediately. Static intensity, no new motion, so
+  # reduced motion and light mode keep their steady strip.
+  var in_aim: bool = guardian_aim.target_lane >= 0 and abs(player.position.x - LANES[guardian_aim.target_lane]) < 0.9
+  if in_aim:
+   warn_pulse = minf(warn_pulse + 0.34, 0.62)
+   rail_alpha = 1.0
+  bolt_warn_strip.material_override.albedo_color.a = warn_pulse
   for rail in bolt_warn_strip.get_children():
    if rail is MeshInstance3D and rail.material_override != null:
     rail.material_override.albedo_color.a = rail_alpha

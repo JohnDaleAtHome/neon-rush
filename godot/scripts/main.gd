@@ -1410,7 +1410,10 @@ func refresh_pause_summary():
   if level == 0 and dew == 4: goal = "Launch pad: 2 dew drops left"
   elif level == 0 and dew == 5: goal = "1 dew drop left, then take the vial"
   elif level == 0 and dew >= MEADOW_DEW_GOAL: goal = "Moon Dew Vial ready on resume"
-  message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  Bridge %d of 5%s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, pieces.size(), "  /  %s" % score_pts_text() if level > 0 else ""]
+  # C2242: the Meadow's pause card carried the same dead "Bridge 0 of 5" cell
+  # and left out the points it earns, while every later chapter shows them.
+  var carried := "Bridge %d of 5  /  %s" % [pieces.size(), score_pts_text()] if level > 0 else score_pts_text()
+  message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  %s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, carried]
   if level > 0: message.text += pause_best_lead()
  elif mode == "mission":
   message.text = pause_mission_summary()
@@ -4801,7 +4804,12 @@ func update_hud():
   # was a constant cell on the busiest screen. Show the opening's hit count
   # there instead - the one number the fight turns on.
   var second := "Bridge %d / 5" % pieces.size()
-  if level == 5 and not finale: second = "Hits %d / 2" % boss_hits
+  # C2242: the Meadow cannot earn a bridge piece while you are running it, so
+  # "Bridge 0 / 5" was the one cell on that screen that never moved. It carries
+  # the run's points, which the Meadow awards (jump, limbo, near miss) and no
+  # screen showed until the clear card.
+  if level == 0: second = "Pts %s" % format_result_number(int(score))
+  elif level == 5 and not finale: second = "Hits %d / 2" % boss_hits
   # C2239: from the Dunes on, every piece in the cell is already carried, so it
   # never changed. The timed chapters turn on the clock, so that cell now counts
   # the seconds left instead - the bar shows the fraction, not the number.

@@ -5337,6 +5337,8 @@ func apply_world(index: int):
  if comet_visual: comet_visual.apply(index)
  if grove_visual: grove_visual.apply(index)
  if palace_visual: palace_visual.apply(index)
+ # Moon placement depends on the world, so lay them out again on every change.
+ layout_moons(get_viewport().get_visible_rect().size)
 
 func terrain_material(source: StandardMaterial3D, fog_color: Color) -> ShaderMaterial:
  var result = ShaderMaterial.new()
@@ -8704,10 +8706,12 @@ func layout_moons(size: Vector2):
   var pixel_y = maxf(265.0,size.y*0.32)+(1-i)*13.0
   # Keep celestial silhouettes below the full objective text band.
   moons[i].position = camera.project_position(Vector2(size.x*fraction,pixel_y),60.0+i*15.0)
-  if landscape and size.y<650 and ((dunes_visual and dunes_visual.active) or (sea_visual and sea_visual.active)):
+  if landscape and size.y<650 and (visual_world_index<0 or (dunes_visual and dunes_visual.active) or (sea_visual and sea_visual.active)):
    # Compact skies need satellites above the terrain, outside the text column.
-   moons[i].scale=Vector3.ONE*[0.48,0.30,0.20][i]
-   moons[i].position=camera.project_position(Vector2(size.x*[0.13,0.82,0.93][i],size.y*0.30),60.0+i*15.0)
+   # The open Moonbridge has no scenery up there, so its moons can be larger.
+   moons[i].scale=Vector3.ONE*([0.85,0.65,0.55][i] if visual_world_index<0 else [0.48,0.30,0.20][i])
+   var across: float = [0.22,0.76,0.86][i] if visual_world_index<0 else [0.13,0.82,0.93][i]
+   moons[i].position=camera.project_position(Vector2(size.x*across,size.y*0.30),60.0+i*15.0)
 
  if meadow_visual and visual_world_index==0: meadow_visual.layout_moons(size)
  if comet_visual and visual_world_index==4: comet_visual.layout_moons(size)

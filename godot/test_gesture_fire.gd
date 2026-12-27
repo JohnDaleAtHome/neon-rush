@@ -20,7 +20,10 @@ func run():
   g.toggle_pause();assert(not g.controls.visible);g.toggle_pause();assert(g.controls.visible)
   g.fire_time=0;g.controls.get_child(4).pressed.emit();assert(g.fire_time>0)
   g.options.buttons=true;g.apply_options()
-  for i in range(5):assert(g.controls.get_child(i).visible)
+  # C2237: no arch spawns in the Palace fight or the Guardian phase, so SLIDE
+  # is not shown there; the other four pads are.
+  for i in [0,1,3,4]:assert(g.controls.get_child(i).visible)
+  assert(not g.controls.get_child(2).visible,"no arch spawns here, so no SLIDE pad")
   g.options.buttons=false;g.apply_options()
  g.options.buttons=false;g.save_options();g.options.buttons=true;g.load_options();assert(not g.options.buttons)
  g.mode="story";g.level=0;g.pieces=[];g.start_level();assert(not g.controls.visible)

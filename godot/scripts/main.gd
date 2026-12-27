@@ -7003,7 +7003,12 @@ func refresh_touch_controls():
  # STARS · SAFE TO MISS") - the jump and slide pads stayed on screen doing
  # nothing, and hiding them hands their room to the two lane pads.
  for i in [0,1,3]: controls.get_child(i).visible = options.buttons and not (finale and i == 1)
- controls.get_child(2).visible = options.buttons and mode in ["story","mission","chase"] and not finale
+ # C2237: SLIDE is shown by mode, but arches only spawn in story levels 2-4,
+ # the frost crossing and chase - on the Meadow, the Dunes, the Palace and the
+ # mochi phase the pad sat on screen doing nothing. Show it only where an arch
+ # can actually arrive, and let the other pads take the room.
+ var slide_level: bool = (mode == "story" and level in [2,3,4]) or (mode == "mission" and mission_phase == 1) or mode == "chase"
+ controls.get_child(2).visible = options.buttons and slide_level and not finale
  # W26 cycle 192: FIRE glowed on through the starlight finale though shots
  # are inert once the guardian falls - hide it for the celebration.
  controls.get_child(4).visible = guardian_combat() and not finale

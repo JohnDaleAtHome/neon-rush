@@ -15,6 +15,9 @@ func run():
  assert("Recorded level attempts: 5,432" in large_record)
  assert(g.mode_records_text("story", {"reunions":1234}).ends_with("Journeys completed: 1,234"))
  assert(g.mode_records_text("mission", {"completions":5432}).ends_with("Missions completed: 5,432"))
+ # C2196: a Mission clear keeps the fastest clear time.
+ assert(g.mode_records_text("mission", {"completions":1,"fastest":95}).ends_with("Missions completed: 1\nFastest clear: 1m 35s"))
+ assert(not "Fastest clear" in g.mode_records_text("mission", {"completions":1}))
  for mode in ["easy", "normal", "hard", "chase"]:
   assert(g.mode_records_text(mode, {"golds":1010}).ends_with("Gold runs: 1,010"))
   assert(g.mode_records_text(mode, {"golds":1}).ends_with("Gold runs: 1"))

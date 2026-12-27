@@ -243,5 +243,23 @@ func run():
   g.update_hud()
   assert(("%s  1 pt" % g.display_mode(singular_mode)) in g.hud.text and not "1 pts" in g.hud.text, g.hud.text)
   g.request_discard("menu")
+ # C2196: the fastest Mission clear is saved, named on the card and kept
+ # when a later clear is slower.
+ g.stats.erase("mission")
+ for spec in [[95.0, "", 95], [130.0, "", 95], [80.0, "", 80]]:
+  g.mode = "mission"
+  g.start_level()
+  g.set_process(false)
+  g.mission_phase = 2
+  g.boss_hp = 0
+  g.elapsed = spec[0]
+  g.finish_run("The Guardian's lights went out.")
+  assert(int(g.stats.mission.get("fastest", 0)) == spec[2], str(g.stats.mission))
+ g.mode = "mission"
+ g.start_level()
+ g.set_process(false)
+ g.toggle_pause()
+ assert("Fastest clear: 1m 20s to beat." in g.message.text, g.message.text)
+ g.toggle_pause()
  print("PASS five endless-mode confirmed discards, restart/menu, totals and no duplicate accounting")
  quit()

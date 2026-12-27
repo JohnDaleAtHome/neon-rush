@@ -97,6 +97,7 @@ func run():
  assert("TREAT REPELLED SHADOW · 6.4m means a treat pushed the Shadow back: the number is the new gap, clear of the TOO CLOSE! warning." in mode_tips[3])
  assert("At 2.5m the Shadow catches you, even with hearts left." in mode_tips[3])
  assert("SHIELD (Chill, Classic, Rush): grab a mint bubble. SHIELD UP · BLOCKS 1 HIT confirms your shield is ready. SHIELD HELD · NO EXTRA CHARGE means spare bubbles don’t stack. SHIELD USED? Grab another bubble. SHIELD + MAGNET means both are active. When the magnet fades, you still have the shield." in help.SECTIONS[4][1])
+ assert("A clear also sets your fastest clear time, kept in THIS BROWSER STATS." in help.SECTIONS[4][1])
  assert("The pause and results cards keep your best streak, and THIS BROWSER STATS keeps each mode's best. The first time a run passes that best, the notice adds BEST YET." in help.SECTIONS[5][1])
  assert("SHADOW COMET: At TOO CLOSE!, grab treats to push Shadow back. The shadow creeps in 1.1m a second. Hits draw it 4.5m closer. If caught, choose RETRY CHECKPOINT to restart Shadow Comet." in help.SECTIONS[5][1])
  assert("JUMP: When a low block nears, tap JUMP, press Space, Up or W, or swipe up. Stay above it in the same lane until you see +20 JUMP CLEAR. Switching lanes avoids the block but skips the bonus. Jumping waves on the Storm Sea exit gives no jump bonus." in help.SECTIONS[5][1])

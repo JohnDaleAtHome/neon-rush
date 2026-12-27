@@ -198,6 +198,10 @@ var near_miss_total = 0
 # run already called out passing it.
 var best_near_miss_record = 0
 var streak_record_announced = false
+# C2196: the fastest Mission clear saved for this browser, and whether this run
+# set a new one.
+var mission_fastest_record = 0
+var mission_new_fastest = false
 var dew = 0
 var path_half_announced = false
 var level = 0
@@ -1225,6 +1229,10 @@ func pause_mission_summary() -> String:
   var mochi_goal := "Mochi 5 / 6 · last one opens Frost Crossing." if mission_cores == 5 else "Mochi %d / 6 · %d left to open the crossing." % [mission_cores, 6 - mission_cores]
   # The gather phase spawns only low blocks; slide advice begins at Frost Crossing.
   text = "PAUSED - your run is frozen.\nPhase 1 / 3: Gather mochi\n%s\n%s · %s · Time %s\n%s" % [mochi_goal, health, score_pts_text(), format_hud_elapsed(int(elapsed)), "Low blocks: JUMP or Space." if options.buttons else "Low blocks: swipe up or Space."]
+ # C2196: the fastest clear is the Mission's time to beat - name it while a
+ # run is paused, where there is room, instead of growing the results card.
+ if mission_fastest_record > 0:
+  text += "\nFastest clear: %s to beat." % format_hud_elapsed(mission_fastest_record)
  return text + pause_best_lead()
 
 func story_crossing_pause_summary() -> String:
@@ -1927,6 +1935,9 @@ func start_level(play_start_cue: bool = true):
  var saved_near: Dictionary = stats.get(mode, {}) if stats.get(mode) is Dictionary else {}
  best_near_miss_record = int(saved_near.get("near_best", 0))
  streak_record_announced = false
+ var saved_mission: Dictionary = stats.get("mission", {}) if stats.get("mission") is Dictionary else {}
+ mission_fastest_record = int(saved_mission.get("fastest", 0))
+ mission_new_fastest = false
  dew = 0
  height = 0
  velocity = 0
@@ -5475,6 +5486,10 @@ func record_endless_attempt(outcome := ""):
  # (display only; mirrors c173's story reunion count).
  if mode == "mission" and boss_hp <= 0:
   record.completions = int(record.get("completions",0)) + 1
+  # C2196: a Mission clear had no time to beat - name the fastest clear.
+  if mission_fastest_record <= 0 or int(elapsed) < mission_fastest_record:
+   mission_new_fastest = true
+   record.fastest = int(elapsed)
  # W26 cycle 179: the gold goal is the endless modes' run objective - count
  # how often it is met, not only the best numbers (mirrors c173/c178).
  if run_goal and mode in ["easy","normal","hard","chase"]:
@@ -5946,7 +5961,7 @@ func apply_stats_data(data: Dictionary) -> bool:
   var v = records.get(key,{})
   if v is Dictionary:
    var record = {}
-   for metric in ["best","distance","treats","seconds","runs","reunions","completions","golds","near_best"]:
+   for metric in ["best","distance","treats","seconds","runs","reunions","completions","golds","near_best","fastest"]:
     var n = v.get(metric,0)
     record[metric] = int(n) if (n is float or n is int) and n >= 0 and n < 1e12 else 0
    if key == "daily":
@@ -7300,6 +7315,8 @@ func mode_records_text(key: String, record: Dictionary) -> String:
   text += "\nGold runs: %s" % format_result_number(int(record.get("golds",0)))
  if key == "mission" and int(record.get("completions",0)) > 0:
   text += "\nMissions completed: %s" % format_result_number(int(record.get("completions",0)))
+ if key == "mission" and int(record.get("fastest",0)) > 0:
+  text += "\nFastest clear: %s" % format_hud_elapsed(int(record.get("fastest",0)))
  if key == "daily":
   var last_clear := str(stats.get("daily_last_date", ""))
   var streak := int(stats.get("daily_streak", 0)) if last_clear != "" else 0

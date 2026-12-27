@@ -2082,6 +2082,7 @@ func start_level(play_start_cue: bool = true):
  eclipse_ring_event="none"
  clear_ring_ghost()
  star_storm.reset()
+ starlight_tick_second = 99
  finale=false
  finale_stars=0
  boss_hits = 0
@@ -4667,6 +4668,7 @@ func begin_finale():
  refresh_touch_controls()
  finale_stars=0
  star_storm.reset()
+ starlight_tick_second = 99
  starlight_arrival_cue_pending = true
  guardian_aim_event="none"
  eclipse_ring_event="none"
@@ -4694,8 +4696,16 @@ func begin_finale():
  reunion.scale=Vector3.ONE*2.0
  story_props.append(reunion)
 
+# C2287: the banner switches to STARLIGHT for the last three seconds but the
+# round made no sound at all, so a player watching the track had nothing to hear
+# as it ran out. One soft bell per second, rising, in those three seconds only.
+var starlight_tick_second := 99
 func update_star_storm(dt:float):
  var event=star_storm.step(dt)
+ var left := starlight_seconds_left()
+ if left <= 3 and left < starlight_tick_second:
+  starlight_tick_second = left
+  sound("bell", [1.5, 1.35, 1.2][clampi(3 - left, 0, 2)], -19.0)
  if event.event=="spawn":
   var l=rng.randi_range(0,2)
   if starlight_arrival_cue_pending:

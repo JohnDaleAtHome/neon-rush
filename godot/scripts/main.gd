@@ -7853,6 +7853,7 @@ func open_stats(focus_export: bool = false):
  history_heading.add_theme_font_size_override("font_size", 18)
  list.add_child(history_heading)
  var filter = OptionButton.new()
+ filter.custom_minimum_size.y = 44 # C2234: same 44px touch target as the settings rows
  filter.add_item("History: all modes")
  # An empty history gives every mode the same answer. Skip the no-op picker.
  filter.visible = not history.is_empty()
@@ -7869,6 +7870,7 @@ func open_stats(focus_export: bool = false):
    scroll.scroll_vertical = int(history_top.position.y)
   )
  var order = OptionButton.new()
+ order.custom_minimum_size.y = 44 # C2234: same 44px touch target as the settings rows
  for title in ["Newest","Top score","Longest distance","Most treats","Longest survival"]: order.add_item(title)
  list.add_child(order)
  # Both pickers keep control of Back and shoulders while their menus are open.

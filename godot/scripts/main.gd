@@ -7677,7 +7677,9 @@ func open_settings():
    list.add_child(palette_note)
   if key == "light":
    var effects_note = Label.new()
-   effects_note.text = "Skips camera shake and score count-up."
+   # C2312: the note under the toggle named only two of the three things the
+   # setting now does - C2311 made it hold the scenery still as well.
+   effects_note.text = "Skips camera shake and score count-up.\nHolds the scenery still too."
    effects_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
    list.add_child(effects_note)
  # C2233: the dropdowns were 39px tall while every button around them is 44 -

@@ -113,6 +113,10 @@ var touch_origin = Vector2.ZERO
 var touch_active = false
 var touch_index = -1
 var touch_moved = false
+# C2308: a lane swipe that stops short of the threshold used to do nothing and
+# say nothing, so a player with a short thumb travel had no idea why the lane
+# never changed. Hint once per run; the Settings lane-swipe step is the fix.
+var short_swipe_hinted := false
 var held_lane_sticks: Dictionary = {}
 var scenery: Node3D
 var bridge_rail: Node3D
@@ -2057,6 +2061,7 @@ func start_level(play_start_cue: bool = true):
  slide_time = 0
  fire_time = 0
  reset_touch_gesture()
+ short_swipe_hinted = false
  lane = 1
  prev_lane = lane
  speed = 16 if mode == "story" and level == 4 else 10 if mode == "easy" else 19 if mode == "hard" else 14 if mode != "story" else 12
@@ -6884,6 +6889,15 @@ func _input(event):
   elif touch_active and event.index == touch_index:
    var near_press: bool = touch_origin.distance_squared_to(event.position) <= TAP_DRIFT_SQUARED
    if running and not paused and options.tap and not touch_moved and near_press and tap_in_play_area(event.position): input_action(0)
+   elif running and not paused and not short_swipe_hinted:
+    # C2308: moved sideways past a tap's drift, but never far enough to reach the
+    # lane threshold - the gesture is over and nothing happened. Say why, once.
+    var short_delta: Vector2 = event.position - touch_origin
+    var drift: float = sqrt(TAP_DRIFT_SQUARED)
+    if absf(short_delta.x) > drift and absf(short_delta.x) <= float(int(options.swipe)) and absf(short_delta.x) > absf(short_delta.y):
+     short_swipe_hinted = true
+     pickup_feedback = "SWIPE FURTHER FOR LANES"
+     pickup_feedback_time = 2.0
    reset_touch_gesture()
  elif event is InputEventScreenDrag and running and not paused and touch_active and event.index == touch_index:
   var delta = event.position - touch_origin

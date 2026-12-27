@@ -6890,13 +6890,25 @@ func _input(event):
    var near_press: bool = touch_origin.distance_squared_to(event.position) <= TAP_DRIFT_SQUARED
    if running and not paused and options.tap and not touch_moved and near_press and tap_in_play_area(event.position): input_action(0)
    elif running and not paused and not short_swipe_hinted:
-    # C2308: moved sideways past a tap's drift, but never far enough to reach the
-    # lane threshold - the gesture is over and nothing happened. Say why, once.
+    # C2308: moved past a tap's drift, but never far enough to reach the swipe
+    # threshold - the gesture is over and nothing happened. Say why, once.
+    # C2309: the same silence swallowed short vertical drags, and a short down
+    # swipe is the worst of the three: there is no tap fallback for a slide.
     var short_delta: Vector2 = event.position - touch_origin
     var drift: float = sqrt(TAP_DRIFT_SQUARED)
+    var short_hint := ""
     if absf(short_delta.x) > drift and absf(short_delta.x) <= float(int(options.swipe)) and absf(short_delta.x) > absf(short_delta.y):
+     short_hint = "SWIPE FURTHER FOR LANES"
+    elif absf(short_delta.y) > drift and absf(short_delta.y) <= 55.0 and absf(short_delta.y) > absf(short_delta.x):
+     if short_delta.y < 0.0:
+      short_hint = "SWIPE FURTHER TO JUMP"
+     elif mode in ["story", "mission", "chase"]:
+      # C2309: a down swipe only slides in the modes that have a slide at all;
+      # the endless modes would be told to swipe further for nothing.
+      short_hint = "SWIPE FURTHER TO SLIDE"
+    if not short_hint.is_empty():
      short_swipe_hinted = true
-     pickup_feedback = "SWIPE FURTHER FOR LANES"
+     pickup_feedback = short_hint
      pickup_feedback_time = 2.0
    reset_touch_gesture()
  elif event is InputEventScreenDrag and running and not paused and touch_active and event.index == touch_index:

@@ -178,8 +178,10 @@ func run():
  collect_labels(g, texts)
  overview = texts.filter(func(t): return t.begins_with("RECENT RUNS"))[0]
  var overview_rows := overview.split("\n")
+ # C2207: each recent run prints its metrics and then its marks and stamp.
  for i in range(snapshots.size()):
-  assert(overview_rows[i + 1].ends_with(snapshots[i][1]), overview)
+  assert(overview_rows[i * 2 + 2].ends_with(snapshots[i][1]), overview)
+  assert(overview_rows[i * 2 + 1].contains(" pts / "), overview)
  assert(g.stats_csv() == before_csv)
  print("PASS independent record labels, Story level attempts, cumulative totals and no data mutation")
  quit()

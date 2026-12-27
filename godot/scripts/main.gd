@@ -7485,20 +7485,26 @@ func open_stats(focus_export: bool = false):
    # spellings, in the same popup as the records block below.
    var recent_best := int(stats.get(str(entry.get("mode","")), {}).get("best", 0))
    var recent_longest := int(stats.get(str(entry.get("mode","")), {}).get("distance", 0))
-   # C2203: the gold tag belongs with the run's other tags, not glued to the
-   # metrics line, where it left a dangling separator before the record tags.
-   var recent_tag := " \u00b7 GOLD" if entry.get("gold") == true else ""
-   if recent_best > 0 and int(entry.get("score",0)) == recent_best: recent_tag += " \u00b7 BEST"
-   if recent_longest > 0 and int(entry.get("distance",0)) == recent_longest: recent_tag += " \u00b7 LONGEST"
-   recent_lines.append("%s  %s%s%s" % [mode_tag, history_run_metrics(entry), recent_tag, (" \u00b7 " + when) if when != "" else ""])
+   # C2207: the marks and the stamp rode the end of the metrics line, so at
+   # 320 a wrapped row left a bare separator hanging at the break. They
+   # print on a line of their own, as the full history rows do.
+   var recent_marks := PackedStringArray()
+   if entry.get("gold") == true: recent_marks.append("GOLD")
+   if recent_best > 0 and int(entry.get("score",0)) == recent_best: recent_marks.append("BEST")
+   if recent_longest > 0 and int(entry.get("distance",0)) == recent_longest: recent_marks.append("LONGEST")
+   if when != "": recent_marks.append(when)
+   recent_lines.append("%s  %s" % [mode_tag, history_run_metrics(entry)])
+   if not recent_marks.is_empty(): recent_lines.append(" \u00b7 ".join(recent_marks))
   # C1932: the list quietly stopped at five runs, so a player with a long
   # history could take those five for all of it. Name the cut in the heading,
   # the way the full history popup names its own ("Showing 5 of 12").
   recent.text = "RECENT RUNS\n"
+  # C2207: a run can print two lines now, so count runs, not lines.
+  var shown_runs := mini(5, history.size())
   if history.size() >= HISTORY_LIMIT:
-   recent.text = "RECENT RUNS \u00b7 %d of latest %d\n" % [recent_lines.size(), history.size()]
-  elif history.size() > recent_lines.size():
-   recent.text = "RECENT RUNS \u00b7 %d of %d\n" % [recent_lines.size(), history.size()]
+   recent.text = "RECENT RUNS \u00b7 %d of latest %d\n" % [shown_runs, history.size()]
+  elif history.size() > shown_runs:
+   recent.text = "RECENT RUNS \u00b7 %d of %d\n" % [shown_runs, history.size()]
   for recent_line in recent_lines:
    recent.text += recent_line + "\n"
   list.add_child(recent)

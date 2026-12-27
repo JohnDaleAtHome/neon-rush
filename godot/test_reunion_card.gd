@@ -8,8 +8,9 @@ func run():
    for large in [false,true]:
     g.mode="story";g.level=5;g.pieces=g.PIECES.duplicate();g.options.light=light;g.options.large=large;g.options.contrast=true;g.start_level();g.finale_stars=1 if light else 0;g.finish_story();await process_frame;g.adapt_layout();await process_frame
     var card=g.reunion_card
-    assert(card.starlight.visible == light)
-    assert(card.starlight.text == "Starlight · 1 bonus star · +10 pts" if light else card.starlight.text.is_empty())
+    # C2252: the bonus line names the round whether or not it paid.
+    assert(card.starlight.visible)
+    assert(card.starlight.text == ("Starlight · 1 bonus star · +10 pts" if light else "Starlight · no bonus stars"))
     assert(not "bonus star" in card.words.text)
     if light:
      assert(card.starlight.position.y > card.words.position.y + card.words.get_line_count() * card.words.get_line_height())

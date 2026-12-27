@@ -29,8 +29,11 @@ func _init(owner_game:Node):
  settings=Button.new();settings.text="SETTINGS";settings.custom_minimum_size.y=44;settings.pressed.connect(func():game.open_settings());actions.add_child(settings)
  NeonHudTheme.apply(actions,{"primary":primary})
 func show_starlight_bonus(catches: int, points: String):
- starlight.visible = catches > 0
- starlight.text = "Starlight · %d bonus %s · +%s pts" % [catches, "star" if catches == 1 else "stars", points] if catches > 0 else ""
+ # C2252: the ending card named the bonus round only when it paid, so a player
+ # who caught no stars saw the phase drop off the game's last screen. Name it
+ # either way; the amount still only appears when there is one.
+ starlight.visible = true
+ starlight.text = "Starlight · %d bonus %s · +%s pts" % [catches, "star" if catches == 1 else "stars", points] if catches > 0 else "Starlight · no bonus stars"
 
 func arrange():
  var dims=get_viewport().get_visible_rect().size

@@ -1074,6 +1074,13 @@ func pause_closest_shadow_line() -> String:
  if absf(closest_shadow_gap - shadow_gap) < 0.05: return ""
  return "\nClosest Shadow %.1fm." % shadow_gap_readout(closest_shadow_gap)
 
+func pause_shadow_record_line() -> String:
+ # C2199: the closest gap a Chase run survived only showed in THIS BROWSER
+ # STATS. Name it while paused, now that a long card clears its buttons.
+ if mode != "chase" or shadow_best_record <= 0.0: return ""
+ if shadow_gap_readout(shadow_gap) <= shadow_gap_readout(shadow_best_record): return ""
+ return "\nClosest survived: %.1fm to beat." % shadow_gap_readout(shadow_best_record)
+
 func pause_best_streak_line() -> String:
  # C1804 names a live streak inside its four-second window; once that closes
  # the run's best close dodging had no pause readout (the results card only
@@ -1432,6 +1439,7 @@ func refresh_pause_summary():
   var danger := "Last heart  /  %s" % pause_shadow_text() if hearts == 1 else "%s  /  Hearts %d" % [pause_shadow_text(), hearts]
   message.text = "PAUSED - your run is frozen.\n%s\n%s\nTime %s · %s" % [danger, pause_run_totals(), format_hud_elapsed(int(elapsed)), pause_gold_goal()]
   message.text += pause_closest_shadow_line()
+  message.text += pause_shadow_record_line()
   message.text += pause_shadow_escape_line()
   if guard > 0.0:
    # Never round this short window up; it only blocks hits, not a catch.

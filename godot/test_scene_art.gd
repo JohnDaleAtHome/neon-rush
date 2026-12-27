@@ -141,5 +141,15 @@ func run():
   "Moons only: leave on and turn on Fewer visual effects.",
   "Guardian bonus stars still appear."
  ]))
+ # The open-sky Moonbridge (Classic/Chase) has lantern rails; chapters and Light do not.
+ g.options.light = false
+ g.apply_world(-1)
+ assert(g.bridge_rail.visible and g.bridge_rail.get_child_count() == 3)
+ for piece in g.bridge_rail.get_children(): assert(piece.multimesh.instance_count == 22)
+ g.apply_world(0)
+ assert(not g.bridge_rail.visible)
+ g.options.light = true
+ g.apply_world(-1)
+ assert(not g.bridge_rail.visible)
  print("PASS six themed shader skies/terrain/lunar relief, independent moons and stars, and Settings guidance")
  quit()

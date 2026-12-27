@@ -113,6 +113,8 @@ var touch_index = -1
 var touch_moved = false
 var held_lane_sticks: Dictionary = {}
 var scenery: Node3D
+var bridge_rail: Node3D
+const RAIL_SPAN := 14.5
 var side_planes: Array[MeshInstance3D] = []
 var env_world: WorldEnvironment
 var moons: Array[MeshInstance3D] = []
@@ -599,6 +601,7 @@ func _ready():
  player_shield_ring.visible = false
  add_child(player_shield_ring)
  build_scenery()
+ build_bridge_rail()
  build_stars()
  meadow_visual = load("res://scripts/visuals/meadow_visual.gd").new()
  add_child(meadow_visual)
@@ -3119,6 +3122,8 @@ func _process(dt):
    for p in scenery.get_children():
     p.position.z += speed * dt
     if p.position.z > 10: p.position.z -= 85
+  if bridge_rail and bridge_rail.visible:
+   bridge_rail.position.z = fposmod(bridge_rail.position.z + speed * dt, RAIL_SPAN)
  distance += speed * dt
  score += speed * dt * 2
  # The Daily ritual ends at a fixed distance; say so at the halfway point.
@@ -5295,6 +5300,7 @@ func apply_world(index: int):
   moons[i].visible = options.stars and running and not paused
   moon_glows[i].modulate = Color(tint.r,tint.g,tint.b,0.18)
  if scenery: scenery.visible = index == 2 and not options.light
+ if bridge_rail: bridge_rail.visible = index < 0 and not options.light
  build_level_props(index)
  var environment = env_world.environment
  environment.fog_enabled = true
@@ -5377,6 +5383,41 @@ func build_scenery():
    canopy.position = Vector3((j-1)*0.6,3.0+j*0.40,(j%2)*0.4)
    canopy.material_override = material(Color("c27a35") if j%2 == 0 else Color("a96632"))
    tree.add_child(canopy)
+
+# Lantern rails give the open-sky Moonbridge (Classic and Chase) its own sides
+# and a sense of speed. They stand outside the track edges, clear of every lane.
+func build_bridge_rail():
+ bridge_rail = Node3D.new()
+ bridge_rail.name = "MoonbridgeRail"
+ bridge_rail.visible = false
+ add_child(bridge_rail)
+ var post = CylinderMesh.new()
+ post.top_radius = 0.07
+ post.bottom_radius = 0.11
+ post.height = 1.6
+ post.radial_segments = 8
+ post.rings = 1
+ var globe = SphereMesh.new()
+ globe.radius = 0.24
+ globe.height = 0.44
+ globe.radial_segments = 16
+ globe.rings = 8
+ var rail = BoxMesh.new()
+ rail.size = Vector3(0.07, 0.07, RAIL_SPAN)
+ # One draw per part: the lamps are evenly spaced, so the whole rail scrolls as
+ # one node and wraps every span.
+ for part in [[post, material(Color("6c5a9c")), Vector3(0, 0.8, 0)], [globe, material(Color("ffd98a"), true), Vector3(0, 1.8, 0)], [rail, material(Color("8a5c9e")), Vector3(0, 0.75, -RAIL_SPAN / 2.0)]]:
+  var many = MultiMesh.new()
+  many.transform_format = MultiMesh.TRANSFORM_3D
+  many.mesh = part[0]
+  many.instance_count = 22
+  for i in range(22):
+   var at = Vector3(-4.5 if i % 2 == 0 else 4.5, 0, 4.0 - (i / 2) * RAIL_SPAN)
+   many.set_instance_transform(i, Transform3D(Basis.IDENTITY, at + part[2]))
+  var piece = MultiMeshInstance3D.new()
+  piece.multimesh = many
+  piece.material_override = part[1]
+  bridge_rail.add_child(piece)
 
 func crossing_message() -> String:
  return ["The MOON DEW launch pad sends Mochi to the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "The Tide Pearl calms the storm.\nUse center. Pearl saves at the far end.", "ECLIPSE KEY opens the Palace.\nIt breaks one Guardian light."][level]

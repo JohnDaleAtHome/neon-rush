@@ -7360,7 +7360,7 @@ func motion_status_text() -> String:
  if options.light and not reduced_motion(): effective += " Fewer visual effects is on."
  # C2307: reduced motion also holds the scenery and hazards still (C2400/C2400b),
  # so the note no longer describes it as only shake and score count-up.
- return effective + "\nSystem follows your device in a browser. Reduced skips shake and score count-up, and holds the runner, scenery and hazards still."
+ return effective + "\nSystem follows your device in a browser. Reduced skips shake and score count-up, and holds the runner, scenery and hazards still. Fewer visual effects holds the scenery still too."
 
 func apply_runner_shape():
  bunny.visible = options.shape == "rabbit"

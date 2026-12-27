@@ -23,4 +23,8 @@ static func quiet(from: Node) -> bool:
 	if main == null: return false
 	var opts = main.get("options")
 	if opts == null: return false
-	return bool(opts.get("motion"))
+	# C2311: Fewer visual effects already turns off camera shake and the score
+	# count-up, and a player choosing it is asking for less motion, so the
+	# scenery holds still for it too. The runner's own animation stays with
+	# Motion: reduced, which is the setting that stops the character.
+	return bool(opts.get("motion")) or bool(opts.get("light"))

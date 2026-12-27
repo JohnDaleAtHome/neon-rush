@@ -2750,7 +2750,13 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color, important := false)
  var label = Label3D.new()
  label.text = text
  label.font_size = 72
- label.pixel_size = 0.012
+ # Tall screens are narrow in world units, so the landscape size covered most
+ # of the track; points pops are routine and print smaller than announcements.
+ var view := get_viewport().get_visible_rect().size
+ label.pixel_size = 0.0095 if view.y > view.x else 0.012
+ if text.begins_with("+") and text.substr(1).is_valid_int(): label.pixel_size *= 0.68
+ # The runner model sliced through the low points pop; callouts draw over it.
+ label.no_depth_test = true
  label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
  label.modulate = tint
  label.outline_size = 10

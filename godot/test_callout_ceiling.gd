@@ -45,5 +45,16 @@ func run():
   if pop.node.text=="THE GUARDIAN WAKES": announced=true
  assert(announced,"a routine pop retired the announcement")
  assert(g.score_pops.size()<=4,"callout list overran its cap")
+ # Points pops print smaller than announcements, and both shrink on tall screens.
+ var sizes := {}
+ for dim in [Vector2i(1082,500),Vector2i(390,844)]:
+  root.size=dim
+  for i in range(4): await process_frame
+  g.score_pops.clear()
+  g.spawn_score_pop(g.player.position + Vector3(0,0.7,0),"+50",Color("ffffff"))
+  g.spawn_score_pop(g.player.position + Vector3(0,2.0,0),"MAGNET!",Color("ffffff"))
+  assert(g.score_pops[0].node.pixel_size < g.score_pops[1].node.pixel_size, "points pop is not smaller at %s" % dim)
+  sizes[dim.x]=g.score_pops[1].node.pixel_size
+ assert(sizes[390] < sizes[1082], "tall-screen callouts are not smaller")
  print("PASS callouts stay below the objective line, rise is capped, long text lives longer, announcements outlive routine pops")
  quit()

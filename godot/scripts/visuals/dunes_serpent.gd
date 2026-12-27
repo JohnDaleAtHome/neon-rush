@@ -5,6 +5,8 @@ extends RefCounted
 # idle animation. Visual only: the caller keeps the tall-hazard envelope
 # (1.4 x 2.5 x 1.2), lane, sway meta and cue.
 
+const MotionPref := preload("res://scripts/visuals/motion_pref.gd")
+
 static func _shade(albedo: Color, glow: Color, energy: float) -> StandardMaterial3D:
  var m=StandardMaterial3D.new()
  m.albedo_color=albedo
@@ -46,3 +48,8 @@ static func build(hazard: MeshInstance3D):
  if anim:
   anim.play("SnakeArmature|Snake_Idle")
   anim.seek(randf()*2.0,true)
+  # C2400 follow-up: the serpent sways for as long as it is on screen, so
+  # reduced motion holds it at one frame of the idle instead. Hazards already
+  # spawned keep the setting they were built with.
+  if MotionPref.quiet(hazard):
+   anim.speed_scale = 0.0

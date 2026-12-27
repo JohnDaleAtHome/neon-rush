@@ -9,10 +9,17 @@ static func install():
  if(window[key])window[key].dispose();
  const canvas=document.querySelector('canvas');if(!canvas)return;
  const pending=new Map();
- const onRelease=e=>{for(const t of e.changedTouches){
-  const q=pending.get(t.identifier)||[];
-  q.push(e.type==='touchcancel');pending.set(t.identifier,q);
- }};
+ const onRelease=e=>{const r=canvas.getBoundingClientRect();
+  for(const t of e.changedTouches){
+   // C2221: a finger that leaves the canvas before it lifts is a stray
+   // gesture, not a tap or a swipe. The browser still reports its release to
+   // the canvas, so mark it canceled the same way a touchcancel is marked.
+   const x=t.clientX,y=t.clientY;
+   const stray=typeof x==='number'&&typeof y==='number'&&
+    (x<r.left||x>r.left+r.width||y<r.top||y>r.top+r.height);
+   const q=pending.get(t.identifier)||[];
+   q.push(e.type==='touchcancel'||stray);pending.set(t.identifier,q);
+  }};
  const state={consume(id){const q=pending.get(id);if(!q)return false;
   const canceled=q.shift();if(!q.length)pending.delete(id);return canceled;
  },dispose(){canvas.removeEventListener('touchend',onRelease,true);

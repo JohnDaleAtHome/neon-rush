@@ -5082,14 +5082,24 @@ func layout_live_readouts(guardian_meter: bool, chase_shadow_meter: bool) -> voi
  # A visible story strip pushes the message and progress labels down so nothing overlaps,
  # in compact layouts (where their base positions collide with the strip) and whenever the
  # strip wraps to two lines.
+ # The Meadow's stacked opening hints can cover the approach to all three
+ # lanes on a short landscape screen. Use the clear header space where the
+ # status chip and Pause leave enough room for the entire center column.
+ var view_size := get_viewport().get_visible_rect().size
+ var center_left := minf(status_label.position.x, minf(message.position.x, progress_label.position.x)) - 4.0
+ var center_right := maxf(status_label.get_rect().end.x, maxf(message.get_rect().end.x, progress_label.get_rect().end.x)) + 4.0
+ var chip_right := hud.position.x + maxf(hud.size.x, hud.get_minimum_size().x) * 1.12
+ var meadow_header: bool = running and not paused and not unlock and mode == "story" and level == 0 \
+   and view_size.x > view_size.y and view_size.y < 650.0 \
+   and chip_right + 12.0 <= center_left and center_right + 12.0 <= pause_button.position.x
  # Leave the Guardian chip and its inset HP bar above the combat feedback strip.
- status_label.position.y = maxf(112.0, hud.position.y + hud.get_minimum_size().y + 2.0) if guardian_meter else 112.0
+ status_label.position.y = maxf(112.0, hud.position.y + hud.get_minimum_size().y + 2.0) if guardian_meter else 18.0 if meadow_header else 112.0
  var strip_font = status_label.get_theme_default_font()
  var strip_fs = status_label.get_theme_default_font_size()
  var strip_h = 0.0 if status_label.text == "" else strip_font.get_multiline_string_size(status_label.text, HORIZONTAL_ALIGNMENT_LEFT, status_label.size.x, strip_fs).y
- var compact = get_viewport().get_visible_rect().size.y < 650
- var base_message_y = 15.0 if compact and not running else 100.0 if compact else 145.0
- var base_progress_y = 155.0 if compact else 200.0
+ var compact := view_size.y < 650.0
+ var base_message_y := 50.0 if meadow_header else 15.0 if compact and not running else 100.0 if compact else 145.0
+ var base_progress_y := 96.0 if meadow_header else 155.0 if compact else 200.0
  var pickup_meter: bool = chain_bar.visible and mode in ["easy", "normal", "hard", "chase"] and (chain > 0 or magnet_time > 0.0)
  # While a dense card scrolls, its window is owned by adapt_layout - a live
  # notice must not drag the scrolled text out of that window.

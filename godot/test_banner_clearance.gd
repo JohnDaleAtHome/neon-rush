@@ -37,5 +37,29 @@ func run():
   var lower: float=g.message.position.y+g.banner_text_height()
   assert(g.progress_label.position.y-lower>=9.0, "the Gold line has clearance before the next gameplay update")
   assert(g.story_back.get_global_rect().end.y>=g.progress_label.position.y+30.0, "the backing follows the latest readout placement")
+ # On short landscape, the Meadow opening leaves the lane horizon visible.
+ # The same banner must still clear the side controls, and portrait keeps
+ # its normal stack when it has no room alongside the stats and Pause.
+ g.mode = "story"
+ g.level = 0
+ g.start_level()
+ g.story_line = "Where the journey begins."
+ g.story_line_time = 4.0
+ g.options.motion = false
+ for dim in [Vector2i(1082,500), Vector2i(390,844), Vector2i(1082,500)]:
+  root.size = dim
+  for i in range(4): await process_frame
+  g.update_hud()
+  var height: float = root.get_visible_rect().size.y
+  if height < 650.0:
+   assert(g.status_back.get_rect().end.y < g.message.position.y, "chapter quote clears the hint")
+   assert(g.story_back.get_rect().end.y < height * 0.40, "the opening backing stays above the Meadow lane approach")
+   assert(g.story_back.position.x >= g.hud.position.x + g.hud.size.x + 12.0, "the header leaves room for the stats chip")
+   assert(g.story_back.get_rect().end.x + 12.0 <= g.pause_button.position.x, "the header leaves room for Pause")
+   assert(g.story_back.get_rect().encloses(g.chain_bar.get_rect()), "the raised header still covers the objective meter")
+   print("Meadow landscape backing: ", g.story_back.get_rect(), " of ", root.get_visible_rect().size)
+  else:
+   assert(g.status_label.position.y == 112.0, "portrait still stacks the live readouts")
+  assert(g.progress_label.position.y >= g.message.position.y + g.banner_text_height() + 9.0, "the objective clears the Meadow hint")
  print("PASS opening banner and progress line never overlap, including a live resize without a gameplay update")
  quit()

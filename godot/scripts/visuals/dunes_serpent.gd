@@ -53,3 +53,12 @@ static func build(hazard: MeshInstance3D):
   # spawned keep the setting they were built with.
   if MotionPref.quiet(hazard):
    anim.speed_scale = 0.0
+  # C2310: the hazard keeps a handle on its idle so a setting changed mid-run
+  # (pause > Settings) reaches serpents that are already on the track.
+  hazard.set_meta("serpent_anim", anim)
+
+# C2310: apply the reduced-motion setting to a serpent that is already built.
+static func refresh(hazard: Node) -> void:
+ var anim = hazard.get_meta("serpent_anim", null)
+ if anim is AnimationPlayer:
+  anim.speed_scale = 0.0 if MotionPref.quiet(hazard) else 1.0

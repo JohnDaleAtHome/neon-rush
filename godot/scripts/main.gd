@@ -7344,6 +7344,11 @@ func apply_options():
  if not ambient_star_allowed(): clear_ambient_star()
  if scenery: scenery.visible = not options.light and mode == "story" and level == 2 and visual_world_index!=2
  if animator: animator.speed_scale = anim_speed_scale()
+ # C2310: serpents already on the track follow a mid-run reduced-motion change
+ # instead of keeping the setting they were built with.
+ for entity in entities:
+  if is_instance_valid(entity) and entity.has_meta("serpent_anim"):
+   dunes_serpent.refresh(entity)
  apply_bunny_tint(bunny)
  apply_runner_shape()
  for popup in popup_stack:

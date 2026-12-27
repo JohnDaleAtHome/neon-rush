@@ -11922,3 +11922,22 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - The run counts shield saves, and the card adds "Shield saved you 2 times" (singular for one) for the endless modes and Chase, above the power-up line C2278 added.
 - Measured with `docs/sprint-probes/c2282-shield-saves.gd`: with two saves the card reads "... | Unlock Gold: ... | Shield saved you 2 times | Picked up 1 magnet | Distance: ..."; a run with no save reads the card without that line. Frame at 320x568: `docs/sprint-shots/c2282-shield-saves-320x568.png`. Counted as a follow-up to C2278's run-fact card work, not an independent improvement.
 - Verdict: improved, measured, visible. Display only. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2282g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## Counting basis for the Dec 21-27 week (Dec 28, SGT; docs only, not counted)
+- Two counting bases have been quoted for this week: raw `[improve]` tags from `git log`, and the independent count that `docs/tools/sprint-count-audit.py` produces by removing follow-up commits (work that completes an already-counted improvement) and the documented exclusions. The parent asked for one consistent basis; from the next proof onward the independent count with an explicit cutoff time is the headline, with the raw tag count as a footnote.
+- Independent count for the full week, same script and same rules as the morning audit:
+
+| SGT day | raw `[improve]` | independent (counted) |
+| --- | --- | --- |
+| Dec 21 | 135 | 133 |
+| Dec 22 | 134 | 134 |
+| Dec 23 | 125 | 125 |
+| Dec 24 | 148 | 148 |
+| Dec 25 | 110 | 106 |
+| Dec 26 | 131 | 123 |
+| Dec 27 | 113 | 107 |
+| **week** | **896** | **876** |
+
+- Sunday Dec 27 closed on both bases: raw 113 as of 23:44 SGT (last raw commit C2281, c5d6f503; no further `[improve]` commit before midnight) and independent 107 once the day's follow-ups are removed - C2276 (161c42ab) and C2280 (3b74e0bc) extend C2275's no-hit line to two more modes, C2281 (c5d6f503) extends C2277's top-speed line to the pause card, plus the three the morning audit already listed (c19d9085, cfd01e70, 30773401). C2282 (57d54b26, 00:04 on Dec 28) is the same kind of follow-up and sits in Dec 28's list.
+- Dec 27 `[improve]` commits in order, so every counted row traces to its hash: ? ef04b0a7, ? adf8174f, ? 579c837d, ? eafae149, ? eb4aa895, ? e16d5a1e, ? c208112d, ? d1e86822, ? fe87fb59, ? 1d81b982, ? c06e612d, ? 4f93df53, ? 1f6abbdd, ? c22484ed, ? 6349f70a, ? 3a25ae01, ? e7e56282, ? c3e9b65b, ? ae64070d, ? e45c0a4b, ? f18674ef, ? 00451a5a, ? 54c47d72, ? fdab0d9d, ? 0fd979cc, ? 358b6a9b, ? 2b48dc9b, ? ca9ef439, ? a10eb257, ? e22db7f2, ? 4e9fa4c2, ? 71328258, ? 5962debb, ? 8bf620a0, ? 64168690, ? 26e74ed0, ? 96e03c6c, ? 4be5aef9, ? 58e81719, ? 4e565788, ? 5c573476, ? 4846ffea, ? 0995405d, ? b8ff6db4, ? 92f27179, ? dd02d728, ? c19d9085, ? 08fc5f34, ? e12ac947, ? f9016c1b, ? cfd01e70, ? e38d8c2b, ? f9a2e045, ? 9dfb9a70, ? 30773401, ? 8fbd7912, ? f684acc0, ? c3065b3a, ? 643c4b13, ? 0951a64a, ? 5b78ede1, ? 9bd1cea8, C2222 d58c2e89, C2223 f3d76704, C2224 8c008198, C2225 3fab5e19, C2226 e7dda29b, C2227 5ac5e8b5, C2228 e090c5cf, C2229 bb45b8f9, C2230 145b8772, C2231 54ea59c1, C2232 fa1c3fd7, C2233 f5ac30df, C2234 50e30920, C2235 4c1446b8, C2236 66e904e8, C2237 ff0fb4f6, C2238 e945ed6a, C2239 e2c7907a, C2240 8adcec04, C2241 d34c4517, C2242 ce81a12c, C2244 533b92d3, C2245 8499c2e1, C2246 314ea535, C2247 f9e2d843, C2248 0249acb1, C2250 2ced41c7, C2249 85619193, C2251 09642a82, C2252 27ef8e27, C2253 b86516a3, C2254 44d8a9ab, C2255 7d26a223, C2256 20b55fc4, C2257 1fb782fe, C2258 45a3bb58, C2259 a101c335, C2260 b871b761, C2263 10fe50fe, C2264 8e34d451, C2265 b6edddc1, C2266 6fbc7da1, C2271 b4339f0b, C2274 a78c92f9, C2275 46064db2, C2276 161c42ab, C2277 28a72dfc, C2278 99d20572, C2279 06546d6e, C2280 3b74e0bc, C2281 c5d6f503
+- No change to the game in this commit. Live build still f074efc3 - undeployed.

@@ -11630,3 +11630,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Measured with `docs/sprint-probes/c2233-tap-targets.gd` extended to the results cards: menu, settings, in-run HUD, pause card, stats popup and three results cards at 320x568 and 390x844 report 0 controls under 44px, against 2 on the stats popup before this change.
 - Counted as a follow-up, not an independent improvement: it applies the C2233 criterion to two controls C2233 could not see, so the day's counted total does not move.
 - Verdict: improved. Full native regression 113/113 on the exact candidate `50e30920` (`/tmp/logs-c2234g`, 113 logs, one PASS verdict each), recorded before push. No deployment or release.
+
+## C2235 - the settings jump control names sections, not settings (Dec 27, SGT)
+- The settings dropdown was labelled "JUMP TO A SETTING" while every item under it is a section heading: SOUND, RUN CUES AND SCENERY, MOTION AND EFFECTS, RUN STATS, TOUCH LAYOUT, RUNNER APPEARANCE. A player who opened it looking for one setting (Runner tint, Tap to jump) found no setting in the list. The guide's equivalent already said "JUMP TO A SECTION".
+- The label now says SECTION. Nothing else changed: same six destinations, same order, same jump behaviour, same focus handoff after the popup closes.
+- Measured with `docs/sprint-probes/c2235-jump-label.gd`, which prints the dropdown's label against its full item list: `JUMP TO A SETTING` over the six section headings before, `JUMP TO A SECTION` after.
+- Checked and rejected this cycle, recorded so it is not re-investigated: the TOO CLOSE red creep does not tint or dim the HUD chip (mean chip colour moves by 3/255 while the playfield darkens by 16/255), and UI text contrast is not marginal (13:1 on the settings descriptions).
+- Verdict: improved, a control that named the wrong thing. Small by design - the destinations themselves were right. Full native regression 113/113 on the exact candidate `4c1446b8` (`/tmp/logs-c2235g`, 113 logs, one PASS verdict each), recorded before push. No deployment or release.

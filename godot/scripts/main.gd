@@ -361,6 +361,9 @@ var ground: MeshInstance3D
 var hud: Label
 # W26 cycle 51: chain timer bar under the status line (built in HUD setup).
 var chain_bar: ColorRect = null
+# C2229: the dim track the fill drains across, so a 24% fill reads as a
+# quarter of a meter instead of a stray dash left of the status line.
+var chain_track: ColorRect = null
 # W26 cycle 77: FIRE button mirrors the guardian shield - dimmed while closed,
 # glowing mint while the fire window is open.
 var fire_button: Button = null
@@ -769,6 +772,12 @@ func _ready():
  # W26 cycle 51: chain timer bar - a thin gold bar under the status line that
  # drains over the 4s chain window, so third-treat timing is readable at a
  # glance instead of parsing the numeric countdown mid-run.
+ chain_track = ColorRect.new()
+ chain_track.color = Color(1, 1, 1, 0.16)
+ chain_track.position = Vector2(16 + (350 - 180) / 2.0, 140)
+ chain_track.size = Vector2(180, 4)
+ chain_track.visible = false
+ root.add_child(chain_track)
  chain_bar = ColorRect.new()
  chain_bar.color = Color("ffe9a8")
  chain_bar.position = Vector2(16 + (350 - 180) / 2.0, 140)
@@ -1303,6 +1312,7 @@ func toggle_pause():
    saved_bar_visible = chain_bar.visible
    saved_bar_x = chain_bar.size.x
    chain_bar.hide()
+   if chain_track != null: chain_track.hide()
   dimmer.show()
   rest_shadow_creep()
   # Do not let an in-flight ambient streak sweep over the frozen pause card.
@@ -1353,6 +1363,7 @@ func toggle_pause():
   if chain_bar != null and saved_bar_visible:
    chain_bar.size.x = saved_bar_x
    chain_bar.show()
+   if chain_track != null: chain_track.show()
   if options.sound: resume_music()
  for moon in moons: moon.visible = options.stars and running and not paused
  pause_button.text = "RESUME" if paused else "PAUSE"
@@ -1758,7 +1769,9 @@ func show_beat(title: String, words: String, label: String, illustrated_menu: bo
  progress_label.text = ""
  story_back.hide()
  status_back.hide()
- if chain_bar != null: chain_bar.hide()
+ if chain_bar != null:
+  chain_bar.hide()
+  if chain_track != null: chain_track.hide()
  menu_button.hide()
  mode_select.visible = not pending_advance
  pause_button.hide()
@@ -4855,12 +4868,14 @@ func update_hud():
  # magnet never co-occur (magnet starts as the chain pays off), and this
  # matches the status text's magnet-first precedence.
  if chain_bar != null:
+  var bar_full := 180.0
   # W26 cycle 57: guardian fights reuse the same slot as a boss HP bar -
   # story/mission never build chains, so the slot is free there, and the
   # fight's progress was numeric-only ("Guardian 3 / 5" in the HUD chip).
   var boss_fight = (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)
   if boss_fight:
    chain_bar.visible = running and not paused and boss_hp > 0
+   bar_full = 116.0
    chain_bar.size.x = 116.0 * clampf(float(boss_hp) / float(guardian_max_hp()), 0.0, 1.0)
    chain_bar.color = Color("7e2e3a") if options.light else Color("ff6a5e")
    # W26 cycle 74: the HP bar goes green while the shield is open - "fire
@@ -4932,6 +4947,14 @@ func update_hud():
    var goal_frac = minf(clampf(distance / 250.0, 0.0, 1.0), clampf(collected / 10.0, 0.0, 1.0))
    chain_bar.size.x = 180.0 * goal_frac
    chain_bar.color = Color("8a6a1a") if options.light else Color("ffd76a")
+  # C2229: the track is the span the fill drains across - the chain window is
+  # a timing mechanic, and a shrinking line with no total told the player how
+  # much was left only by memory. Dim, static, never wider than the slot.
+  if chain_track != null:
+   chain_track.visible = chain_bar.visible
+   if chain_bar.visible:
+    chain_track.size.x = bar_full
+    chain_track.color = Color(0, 0, 0, 0.22) if options.light else Color(1, 1, 1, 0.16)
  # W26 cycle 77: FIRE mirrors the shield - dim while closed, mint glow while open.
  if fire_button != null and is_instance_valid(fire_button):
   var fire_fight = (mode == "story" and level == 5) or (mode == "mission" and mission_phase == 2)
@@ -5200,6 +5223,11 @@ func layout_live_readouts(guardian_meter: bool, chase_shadow_meter: bool) -> voi
   chain_bar.position = hud.position + Vector2(hud.get_theme_stylebox("normal").content_margin_left, hud.get_minimum_size().y - 8.0)
  else:
   chain_bar.position = Vector2(101, 140)
+ # C2229: the track is the fill's own span - it sits exactly where the fill
+ # starts and covers the full width the fill drains across, in every slot
+ # (objective meter, pickup meter, guardian HP, chain window).
+ if chain_track != null:
+  chain_track.position = chain_bar.position
  # Story text gets a quiet backing so it stays readable over busy scenery.
  # W20 fix: the status strip gets its own fitted backing and story_back
  # covers only the message/progress lines, so one status line no longer

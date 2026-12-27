@@ -485,6 +485,11 @@ func run():
  var chain_extent=g.status_label.get_theme_default_font().get_height(g.status_label.get_theme_default_font_size())
  assert(g.status_label.position.y+chain_extent<g.chain_bar.position.y and g.chain_bar.get_rect().end.y<g.message.position.y,"the chain meter fits between status and objective")
  assert(is_equal_approx(g.chain_bar.position.x+90.0,g.status_label.position.x+g.status_label.size.x/2.0),"the timer track aligns with the centered status")
+ # C2229: the fill drains across a dim track, so a partial meter shows how much
+ # of the window is left instead of a short line with nothing to measure it by.
+ assert(g.chain_track != null and g.chain_track.visible == g.chain_bar.visible,"the meter track shows exactly when its fill does")
+ assert(is_equal_approx(g.chain_track.position.x,g.chain_bar.position.x) and is_equal_approx(g.chain_track.size.x,180.0),"the track is the full span the fill drains across")
+ assert(g.chain_bar.size.x<g.chain_track.size.x,"a partial window leaves part of the track empty")
  g.queue_free();await process_frame
  # Let the magnet expire with and without an independently held shield.
  g=load("res://scenes/main.tscn").instantiate();root.add_child(g);await process_frame

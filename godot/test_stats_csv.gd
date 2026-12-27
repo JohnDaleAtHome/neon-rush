@@ -17,7 +17,7 @@ func run():
  # C2202: a gold run is named in the history row and the CSV.
  g.history = [{"mode":"normal","score":900,"distance":260,"treats":12,"seconds":95,"gold":true}]
  assert(g.stats_csv().split("\n")[1] == "normal,900,260,12,95,,,,1", g.stats_csv())
- assert(g.history_run_metrics(g.history[0]).ends_with(" · GOLD"), g.history_run_metrics(g.history[0]))
+ assert(not g.history_run_metrics(g.history[0]).contains("GOLD"), "the gold tag rides the tag line, not the metrics")
  assert(not g.history_run_metrics({"mode":"normal","score":1,"distance":1,"treats":0,"seconds":1}).contains("GOLD"))
  g.history = []
  assert(g.stats_csv().split("\n").size() == 2)

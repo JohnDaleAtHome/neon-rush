@@ -32,11 +32,12 @@ func run():
  # C2025: the row that still holds the mode's best score is marked, and the
  # others are not.
  # C2026: the distance record gets its own mark, and a run can hold both.
+ # C2203: the marks print on their own line under the metrics.
  g.stats["normal"] = {"best": 2000, "distance": 219}
  order.select(0)
  order.item_selected.emit(0)
- assert("2,000 pts / 219m / 5 treats / 1m 10s \u00b7 BEST \u00b7 LONGEST" in history_label.text, history_label.text)
- assert(not "1,000 pts / 200m / 5 treats / 1m 10s \u00b7 BEST" in history_label.text, history_label.text)
+ assert("2,000 pts / 219m / 5 treats / 1m 10s\nBEST \u00b7 LONGEST" in history_label.text, history_label.text)
+ assert(not "1,000 pts / 200m / 5 treats / 1m 10s\nBEST" in history_label.text, history_label.text)
  assert(g.history == saved)
  assert(not "MOST\u00a0TREATS" in history_label.text, "a missing record cannot be inferred from the visible rows")
  g.history[19].treats = 12
@@ -45,8 +46,8 @@ func run():
  var unsorted: Array = g.history.duplicate(true)
  order.select(3)
  order.item_selected.emit(3)
- assert("2,000 pts / 219m / 12 treats / 1m 10s \u00b7 BEST \u00b7 LONGEST \u00b7 MOST\u00a0TREATS" in history_label.text, history_label.text)
- assert("1,000 pts / 200m / 12 treats / 1m 10s \u00b7 MOST\u00a0TREATS" in history_label.text, history_label.text)
+ assert("2,000 pts / 219m / 12 treats / 1m 10s\nBEST \u00b7 LONGEST \u00b7 MOST\u00a0TREATS" in history_label.text, history_label.text)
+ assert("1,000 pts / 200m / 12 treats / 1m 10s\nMOST\u00a0TREATS" in history_label.text, history_label.text)
  assert(history_label.text.count("MOST\u00a0TREATS") == 2 and g.history == unsorted)
  assert(not "LONGEST\u00a0TIME" in history_label.text)
  order.select(4)

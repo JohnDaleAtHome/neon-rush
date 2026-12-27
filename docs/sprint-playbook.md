@@ -120,6 +120,21 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   "A catch ends the run." (the catch is the mode's defining threat; the hearts
   rule is the guide's job, done in C2191 - do not double-count it).
 
+- C2262 audit (checked, no change needed, do not re-investigate): the Chase
+  results card deliberately omits "Closest Shadow" on a CAUGHT finish (C1819) -
+  at a catch the gap is always the 2.5m threshold, so the line would repeat the
+  title; every other Chase ending names it. The Starlight HUD's third row is the
+  run clock on purpose - the live caught-star count is already in the status
+  strip ("N STARS CAUGHT / +X PTS", main.gd:992), so putting stars in the chip
+  would duplicate it. And the chip's best row IS refreshed at run end (C1959,
+  locked by test_chip_settle.gd), so the old queue entry about it freezing on
+  the results screen is closed.
+- Probe guard: a probe that assigns score/distance/collected and then calls
+  finish_run can print a results card whose summary line reads "0 pts / 0m /
+  0 treats / 0s" while the best line keeps the assigned score - the card builds
+  its summary from live run state, not from the fields you set. Audit a results
+  card by playing the run (step _process until it ends), not by assigning fields.
+
 - C2260 probe guard: `docs/sprint-probes/c2260-ring-contrast.gd` pins the star at its
   far spawn point (z=-11, y=5.0) because that is the smallest the lane cue ever
   gets, and it holds the player by setting `player.position.x` directly. A copy of

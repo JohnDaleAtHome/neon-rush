@@ -11987,7 +11987,7 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Display only - chapter lengths, spawns, hazards and scoring are untouched, and no gameplay `rng` call is added.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2289g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
 
-- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7
+- Dec 28 `[improve]` commits in order, so every counted row traces to its hash: C2282 57d54b26 (follow-up to C2281), C2283 b0ff7943, C2284 208f7e4e, C2285 b125845f, C2286 e5562c52, C2287 2661df45, C2288 26570287 (follow-up to C2287), C2289 fb665769, C2291 6fc970aa, C2292 42f7e6f7, C2293 C2293HASH
 
 ## C2290 - endless warning lead: measured, then rejected (Dec 28, SGT)
 - Candidate: an endless-mode hazard leaves less warning time as the speed ramps (23/32/38 m/s), so a lane readout on the HUD might be needed to give a decision window the approach distance cannot.
@@ -12006,3 +12006,10 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Shortened to "SHADOW PUSHED · 1 TREAT CLEARS IT" (or "2 TREATS CLEAR IT"), which says the same thing in 33 characters and holds one line at 320x568: `docs/sprint-shots/c2292-push-line-320x568.png` shows the line intact with the message text starting below it.
 - Counted as a follow-up to C2291 (same line, layout fix), not an independent improvement.
 - Verdict: improved, measured, visible. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2292g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+## C2293 - Help documents the in-band Shadow push (Dec 28, SGT)
+- C2291 added a line for the one treat case the chapter left silent, and C2292 shortened it to fit a phone. The Shadow Comet reference in HOW TO PLAY still described only the out-of-band result ("TREAT REPELLED SHADOW · 6.4m"), so a player who read the guide would not know what the new line meant.
+- The SHADOW COMET paragraph now ends: "A treat taken while still inside TOO CLOSE says SHADOW PUSHED · 1 TREAT CLEARS IT, or 2 TREATS, naming how many more clear the band." `test_how_to_play.gd` asserts the sentence, so the reference and the status strip cannot drift apart again.
+- Checked visually: the panel opens and renders at 320x568 with the guide chrome intact (`docs/sprint-shots/c2293-help-320x568.png`); the new sentence lives in the scrollable READ THE TRACK section, which the test reads in full.
+- Counted as a follow-up to C2291/C2292 (documentation parity for the same line), not an independent improvement.
+- Verdict: improved, measured. Full native regression 113/113 on the exact candidate tree (`/tmp/logs-c2293g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.

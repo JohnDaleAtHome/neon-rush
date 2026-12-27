@@ -49,6 +49,9 @@ func run():
  # C1923, so the reference and the HUD row say the same thing.
  assert("From 14m the HUD row also counts down, like TOO CLOSE in 2.7s, so you can see the band coming before it starts. At TOO CLOSE! the HUD row names the treats that clear the band instead." in help.SECTIONS[4][1])
  assert("TOO CLOSE in is the time until the warning, not the catch." in help.SECTIONS[4][1])
+ # C2293: the Shadow Comet reference documents the in-band treat push C2291
+ # added, so the Help text and the status strip say the same thing.
+ assert("A treat taken while still inside TOO CLOSE says SHADOW PUSHED · 1 TREAT CLEARS IT, or 2 TREATS, naming how many more clear the band." in help.SECTIONS[5][1])
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")
  assert("From Silver Dunes through Shadow Comet, survive until the timer ends. PATH TO shows your progress. SURVIVE counts down the last five seconds." in help.SECTIONS[2][1])
  assert("Gather six dew drops in the Meadow on Earth, then choose TAKE MOON DEW VIAL." in help.SECTIONS[2][1])

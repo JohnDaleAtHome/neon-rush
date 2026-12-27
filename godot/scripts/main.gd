@@ -206,6 +206,8 @@ var streak_record_announced = false
 # set a new one.
 var mission_fastest_record = 0
 var mission_new_fastest = false
+# C2253: the record the new fastest clear replaced, for the results line.
+var mission_prior_fastest = 0
 # C2197: the closest Shadow gap a Chase run survived, as a record to beat.
 var shadow_best_record = 0.0
 # C2197: a catch ends the run, so it never counts as a close gap survived.
@@ -4646,6 +4648,13 @@ func end_finale():
   if finale_stars > 0:
    bonus_note = "%d bonus %s caught." % [finale_stars, "star" if finale_stars == 1 else "stars"]
   finish_run("Guardian calmed. " + bonus_note, "", mission_outcome)
+  # C2253: the Mission keeps a fastest clear (C2196), and the flag for a new one
+  # was written and never read, so the run that set the record was never told.
+  if mission_new_fastest:
+   if mission_prior_fastest <= 0:
+    message.text += "\nFastest clear: %s." % format_hud_elapsed(int(elapsed))
+   else:
+    message.text += "\nFastest clear yet: %s (was %s)." % [format_hud_elapsed(int(elapsed)), format_hud_elapsed(mission_prior_fastest)]
   # The mission resolves with a reward chime distinct from individual stars.
   sound("piece", 0.89)
   # W26 cycle 93: calming the guardian is the mission's payoff - give it the
@@ -5765,7 +5774,11 @@ func record_endless_attempt(outcome := ""):
   # C2196: a Mission clear had no time to beat - name the fastest clear.
   if mission_fastest_record <= 0 or int(elapsed) < mission_fastest_record:
    mission_new_fastest = true
+   # C2253: the live record was only read at load, so a new fastest clear left
+   # the pause card naming the old time for the rest of the session.
+   mission_prior_fastest = mission_fastest_record
    record.fastest = int(elapsed)
+   mission_fastest_record = int(elapsed)
  # W26 cycle 179: the gold goal is the endless modes' run objective - count
  # how often it is met, not only the best numbers (mirrors c173/c178).
  if run_goal and mode in ["easy","normal","hard","chase"]:

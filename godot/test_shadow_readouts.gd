@@ -43,12 +43,12 @@ func run():
  g.update_hud()
  # C1923: inside the 6-14m band the live HUD also names the seconds until the
  # gap turns dangerous, the same number the pause card gives.
- assert(g.hud.text.ends_with("Shadow 7.5m · closes in 1.4s"), g.hud.text)
+ assert(g.hud.text.ends_with("Shadow 7.5m · TOO CLOSE in 1.4s"), g.hud.text)
  assert(g.hud.text.count("Shadow") == 1, "the countdown stays on the shadow line")
  # The last tenth still warns without rounding to zero or claiming a catch.
  g.shadow_gap = 6.02
  g.update_hud()
- assert(g.hud.text.ends_with("Shadow 6.0m · closes in <0.1s"), g.hud.text)
+ assert(g.hud.text.ends_with("Shadow 6.0m · TOO CLOSE in <0.1s"), g.hud.text)
  g.toggle_pause()
  assert("TOO CLOSE in <0.1s" in g.message.text, g.message.text)
  g.toggle_pause()

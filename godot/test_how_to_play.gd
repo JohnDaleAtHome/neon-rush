@@ -47,7 +47,7 @@ func run():
  assert("See “more below” on a pause or results card? Drag the summary up or tap the cue to read more. The buttons stay in place." in help.SECTIONS[1][1])
  # C1927: the CHASE section documents the live countdown the HUD gained in
  # C1923, so the reference and the HUD row say the same thing.
- assert("From 14m the HUD row also counts down, like closes in 2.7s, so you can see the band coming before it starts. At TOO CLOSE! the HUD row names the treats that clear the band instead." in help.SECTIONS[4][1])
+ assert("From 14m the HUD row also counts down, like TOO CLOSE in 2.7s, so you can see the band coming before it starts. At TOO CLOSE! the HUD row names the treats that clear the band instead." in help.SECTIONS[4][1])
  assert("TOO CLOSE in is the time until the warning, not the catch." in help.SECTIONS[4][1])
  assert(help.SECTIONS[2][0] == "STORY" and help.SECTIONS[3][0] == "STORY SAVES")
  assert("From Silver Dunes through Shadow Comet, survive until the timer ends. PATH TO shows your progress. SURVIVE counts down the last five seconds." in help.SECTIONS[2][1])

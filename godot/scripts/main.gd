@@ -4978,7 +4978,10 @@ func update_hud():
    hud.text += "\nTOO CLOSE! %d treat%s · %.1fm" % [needed, "" if needed == 1 else "s", display_shadow_gap()]
   elif running and shadow_gap < 14.0:
    # Keep the warning visible right up to the band without showing 0.0s.
-   hud.text += "\nShadow %.1fm · closes in %s" % [display_shadow_gap(), shadow_warning_eta()]
+   # C2283: "closes in" read like the time until the Shadow catches you, but the
+   # number is the time until the TOO CLOSE warning - the guide already calls it
+   # that ("TOO CLOSE in is the time until the warning, not the catch").
+   hud.text += "\nShadow %.1fm · TOO CLOSE in %s" % [display_shadow_gap(), shadow_warning_eta()]
   else:
    hud.text += "\nShadow %.1fm back" % display_shadow_gap()
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger

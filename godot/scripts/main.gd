@@ -7195,6 +7195,15 @@ func layout_encounter(size: Vector2):
  if level in [0,1,2,3] and wide and size.y>=600:
   for prop in story_props:
    if prop is Label3D: prop.position=camera.project_position(Vector2(size.x/2,size.y*0.43),8.0)
+ # C2322: the same caption move never reached phone-landscape heights, so on a
+ # short wide window the vignette caption stayed at the centre and printed over
+ # the beat text - at 844x390 "FULL MOON DEW VIAL" landed on "119 pts this
+ # chapter" and neither line could be read. Levels 0 and 1 get the clear band
+ # under the text; 2 and 3 keep their placement because their captions sit near
+ # props that a blanket move would cover.
+ if level in [0,1] and wide and size.y < 600:
+  for prop in story_props:
+   if prop is Label3D: prop.position=camera.project_position(Vector2(size.x/2,size.y*0.60),8.0)
  if level == 4:
   # The short card now has a third story line for the next chapter. Put the
   # caption below the Shadow pair, clear of that line and the action button.

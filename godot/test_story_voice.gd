@@ -125,9 +125,13 @@ func run():
  # A quick sixth pickup can carry the previous pickup cue to the story card.
  g.pickup_feedback = "ONE MORE DEW!"
  g.pickup_feedback_time = 1.6
+ g.score = 382.0
  g.dew = 6
  g._process(1.0/60.0)
  assert(g.pending_advance and not g.running and g.action.text == "TAKE MOON DEW VIAL" and g.pieces.is_empty())
+ # C2206: the clear card names the score the chapter earned, which the HUD
+ # otherwise takes away with the card.
+ assert("382 pts this chapter" in g.message.text, g.message.text)
  g.on_action();g.update_unlock(0.25)
  assert(g.unlock and g.pickup_feedback_time > 0.0)
  assert(g.status_label.text == g.STORY_OUTRO_LINES[0], "the crossing quote replaces outdated pickup feedback without touching its timer")

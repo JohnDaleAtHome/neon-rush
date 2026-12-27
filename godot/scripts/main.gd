@@ -3734,6 +3734,10 @@ func _process(dt):
    # C2047: the clear card named the chapter just finished and nothing after
    # it, so a player closing the card had no idea what came next - the pause
    # card already says "Next: <chapter>".
+   # C2206: the clear card named the chapter and what came next, but never the
+   # score the player just earned - it left with the HUD. Name it on the card.
+   if int(score) > 0:
+    words = "%s\n%s this chapter" % [words, score_pts_text()]
    if level + 1 < LEVEL_NAMES.size():
     words += "\nNext: %s · %s" % [LEVEL_NAMES[level + 1], chapter_goal_text(level + 1, true)]
    if music_player.playing: saved_music_position = music_player.get_playback_position()

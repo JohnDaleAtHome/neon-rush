@@ -5927,6 +5927,11 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # totals but not which of the three phases the run reached.
  if mode == "mission" and mission_phase < 2:
   result_note += "\nReached: %s." % ["Mochi gathering", "Frost Crossing"][clampi(mission_phase, 0, 1)]
+ # C2276: C2275 gave the Story clear card a "No hits taken." line; a Mission
+ # clear could still be flawless and say nothing about it. Same fact, same
+ # wording, on the card that ends the run.
+ if mode == "mission" and boss_hp <= 0 and run_hits == 0:
+  result_note += "\nNo hits taken."
  # W26 cycle 182: a run that met the 250m + 10 treats gold goal ended with
  # the same results note as any other - the mid-run unlock message is long
  # gone by then. Name the achievement on the results screen too.

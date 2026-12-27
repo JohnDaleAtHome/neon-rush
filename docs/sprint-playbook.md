@@ -85,6 +85,21 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
 - C2062 now names both records when both are beaten; C2063 previews the actual
   number of exported attempts. The pause card offers only on/off sound while
   Settings now has a volume level; see C2040 before revisiting this.
+- C2193/C2194 audit (checked, no change needed, do not re-investigate):
+  HUD chip width in every mode and state against the pause button (C2192 fixed
+  the only overrun, the Chase danger row; the widest remaining row is the
+  endless stats line at 263px, 12px clear); the guide, Settings, THIS BROWSER
+  STATS, the menu and the mode picker at 320x568 and 844x390 (no clipping; the
+  picker popup is 394 wide against a 390 screen, a 2px edge shave that does not
+  reach any text); the pause cards for Story, Mission and Chase at 320x568
+  (4-5 lines, no scroll); the Guardian fight HUD (the HP bar is deliberately
+  inset 8px under the chip's last row); the status strip's apparent overlap
+  with the chip (it is the chip's score pulse scaling hud to 1.112 for ~0.3s -
+  the layout box ends at 111, above the strip at 112); the Mission opening
+  banner naming only low blocks (arches spawn only in the frost crossing, so
+  the phase-0 cue is correct); and the Chase run banner still saying only
+  "A catch ends the run." (the catch is the mode's defining threat; the hearts
+  rule is the guide's job, done in C2191 - do not double-count it).
 
 ## C1961 - chip-settle regression test, level-cleared card verified (Dec 25 12:39 SGT)
 - Added `godot/test_chip_settle.gd`: for easy, normal, hard and chase it starts a

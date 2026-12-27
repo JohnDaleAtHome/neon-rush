@@ -7344,14 +7344,19 @@ func mode_records_text(key: String, record: Dictionary) -> String:
   text += "\nJourneys completed: %s" % format_result_number(int(record.get("reunions",0)))
  if key in ["easy","normal","hard","chase"] and int(record.get("near_best",0)) >= 3:
   text += "\nBest near-miss streak: x%s" % format_result_number(int(record.get("near_best",0)))
- if key in ["easy","normal","hard","chase"] and int(record.get("golds",0)) > 0:
-  # C2037: the results card and the picker call these "gold runs"; the records
-  # block called them "gold goals met" - one count, one name.
-  text += "\nGold runs: %s" % format_result_number(int(record.get("golds",0)))
+ # C2037: the results card and the picker call these "gold runs"; the records
+ # block called them "gold goals met" - one count, one name.
+ # C2201: the gold count and the fastest gold are one fact about one goal, so
+ # they share a line instead of adding a ninth line to a busy mode block.
+ var gold_runs := int(record.get("golds",0))
+ var gold_fastest := int(record.get("gold_fastest",0))
+ if key in ["easy","normal","hard","chase"] and gold_runs > 0:
+  text += "\nGold runs: %s" % format_result_number(gold_runs)
+  if gold_fastest > 0: text += " · fastest %s" % format_hud_elapsed(gold_fastest)
+ elif key in ["easy","normal","hard","chase"] and gold_fastest > 0:
+  text += "\nFastest gold: %s" % format_hud_elapsed(gold_fastest)
  if key == "mission" and int(record.get("completions",0)) > 0:
   text += "\nMissions completed: %s" % format_result_number(int(record.get("completions",0)))
- if key in ["easy","normal","hard","chase"] and int(record.get("gold_fastest",0)) > 0:
-  text += "\nFastest gold: %s" % format_hud_elapsed(int(record.get("gold_fastest",0)))
  if key == "chase" and float(record.get("closest",0.0)) > 0.0:
   text += "\nClosest Shadow survived: %.1fm" % shadow_gap_readout(float(record.get("closest",0.0)))
  if key == "mission" and int(record.get("fastest",0)) > 0:

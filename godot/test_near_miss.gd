@@ -152,6 +152,6 @@ func run():
  g.elapsed = 60.0
  g.finish_run("A tall block took your last heart.")
  assert(int(g.stats.normal.get("gold_fastest", 0)) == 80, "a run without gold leaves the record")
- assert("Fastest gold: 1m 20s" in g.mode_records_text("normal", g.stats.normal))
+ assert("Gold runs: 2 · fastest 1m 20s" in g.mode_records_text("normal", g.stats.normal), g.mode_records_text("normal", g.stats.normal))
  print("PASS close dodge only, once-per-hazard near miss, score breakdown, run goal, near-miss record and fastest gold")
  quit()

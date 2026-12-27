@@ -3891,6 +3891,16 @@ func _process(dt):
    if level + 1 < LEVEL_NAMES.size():
     words += "\nNext: %s · %s" % [LEVEL_NAMES[level + 1], chapter_goal_text(level + 1, true)]
    if music_player.playing: saved_music_position = music_player.get_playback_position()
+   # C2336: a score callout still in flight printed over the clear card's own
+   # words. A Story clear lands on the pickup that filled the vial, so the "+50"
+   # sat on "Next: Silver Dunes" at the moment the result is read. The card
+   # carries the score, so retire the callouts here. The retry card keeps its
+   # "-1 HEART" callout on purpose: that one explains the death.
+   for pop in score_pops:
+    if is_instance_valid(pop.node):
+     pop.node.hide()
+     pop.node.queue_free()
+   score_pops.clear()
    # C1837: the clear card's title was just the place name - say the level is
    # cleared, the way Daily, Mission and the endless modes title their beats.
    show_beat("%s CLEARED" % LEVEL_NAMES[level].to_upper(), words, choice)

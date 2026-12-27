@@ -43,9 +43,10 @@ func run():
  for buttons_enabled in [true, false]:
   g.options.buttons = buttons_enabled
   g.start_level()
-  # C1952: the banner also names the low and tall blocks the mode rolls.
-  var hazard_hint := "A catch ends the run.\nLow: JUMP/Space. Tall: LEFT/RIGHT.\nArch: SLIDE/Down · gap: JUMP/Space." if buttons_enabled else "A catch ends the run.\nLow: swipe up/Space. Tall: side swipe/← →.\nArch: swipe down · gap: swipe up/Space."
-  assert(g.message.text == "Shadow closes 1.1m a second. Treats push it back 1.4m.\n" + hazard_hint)
+  # The Chase opener keeps the two hazards that need special inputs clear
+  # without repeating the full guide on top of the track.
+  var hazard_hint := "Arch: SLIDE/Down · Gap: JUMP/Space." if buttons_enabled else "Arch: swipe down · Gap: swipe up."
+  assert(g.message.text == "Treats repel Shadow. Don't get caught.\n" + hazard_hint)
   var opening_text_h: float = g.message.get_theme_default_font().get_multiline_string_size(g.message.text, HORIZONTAL_ALIGNMENT_LEFT, g.message.size.x, g.message.get_theme_font_size("font_size")).y
   assert(g.progress_label.position.y >= g.message.position.y + opening_text_h, "Chase goal sits below the opening tip")
  g.options.buttons = opening_buttons

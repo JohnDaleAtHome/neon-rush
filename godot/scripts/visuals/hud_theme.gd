@@ -58,8 +58,9 @@ const LEVEL_HINTS := [
 
 static func story_hint(level: int, buttons: bool) -> String:
 	if level == 0:
-		# Meadow starts with hearts, not the endless-mode mint pickups.
-		return "Get 6 dew drops. " + ("Bales: JUMP/Space.\nBees: LEFT/RIGHT to dodge.\nHits cost hearts." if buttons else "Bales: swipe up/Space.\nBees: swipe sideways or Left/Right.\nHits cost hearts.")
+		# The dew counter and hearts chip already show the run's goal and
+		# health. Keep the moving hint to the inputs players need up ahead.
+		return "Bales: JUMP/Space.\nBees: LEFT/RIGHT." if buttons else "Bales: swipe up/Space.\nBees: side swipe/← →."
 	if level == 1:
 		return "Craters: " + ("JUMP or Space.\nSerpents: use LEFT/RIGHT." if buttons else "swipe up or Space.\nSerpents: swipe sideways or Left/Right.")
 	if level == 2:
@@ -76,15 +77,10 @@ static func story_hint(level: int, buttons: bool) -> String:
 
 static func mode_hint(mode: String, buttons: bool) -> String:
 	match mode:
-		# W26 cycle 166: the chase banner never named the shadow - the mode's
-		# defining threat read as an unexplained HUD number to new players.
 		"chase":
-			# W26 cycle 1809: the banner named treats and hits but not the clock -
-			# a new player could not tell why the gap closed while they played safe.
-			# C1952: chase rolls low and tall blocks as well as arches and the bridge
-			# gap (main.gd:1740), but the banner named only the last two - the two most
-			# common hazards went unmentioned. Name them like the endless banner does.
-			return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA catch ends the run.\n" + block_input_hint(buttons) + ("\nArch: SLIDE/Down · gap: JUMP/Space." if buttons else "\nArch: swipe down · gap: swipe up/Space.")
+			# Keep the moving track visible. The guide and the title screen
+			# explain Shadow's numbers, and hazards give their own live cues.
+			return "Treats repel Shadow. Don't get caught.\n" + ("Arch: SLIDE/Down · Gap: JUMP/Space." if buttons else "Arch: swipe down · Gap: swipe up.")
 		"mission":
 			# The Mission runs on hearts and does not spawn mint pickups.
 			# C1947: the banner named only low blocks, but the mission also puts

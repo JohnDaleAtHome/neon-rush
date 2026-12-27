@@ -5078,28 +5078,31 @@ func update_hud():
   status_label.text = "GRAB TREATS TO REPEL SHADOW"
  layout_live_readouts(guardian_meter, chase_shadow_meter)
 
+func uses_raised_run_header(view_size: Vector2) -> bool:
+ return running and not paused and not unlock and (mode == "chase" or (mode == "story" and level == 0)) \
+   and view_size.x > view_size.y and view_size.y < 650.0
+
 func layout_live_readouts(guardian_meter: bool, chase_shadow_meter: bool) -> void:
  # A visible story strip pushes the message and progress labels down so nothing overlaps,
  # in compact layouts (where their base positions collide with the strip) and whenever the
  # strip wraps to two lines.
- # The Meadow's stacked opening hints can cover the approach to all three
+ # The Meadow and Chase opening hints can cover the approach to all three
  # lanes on a short landscape screen. Use the clear header space where the
  # status chip and Pause leave enough room for the entire center column.
  var view_size := get_viewport().get_visible_rect().size
  var center_left := minf(status_label.position.x, minf(message.position.x, progress_label.position.x)) - 4.0
  var center_right := maxf(status_label.get_rect().end.x, maxf(message.get_rect().end.x, progress_label.get_rect().end.x)) + 4.0
  var chip_right := hud.position.x + maxf(hud.size.x, hud.get_minimum_size().x) * 1.12
- var meadow_header: bool = running and not paused and not unlock and mode == "story" and level == 0 \
-   and view_size.x > view_size.y and view_size.y < 650.0 \
+ var raised_run_header := uses_raised_run_header(view_size) \
    and chip_right + 12.0 <= center_left and center_right + 12.0 <= pause_button.position.x
  # Leave the Guardian chip and its inset HP bar above the combat feedback strip.
- status_label.position.y = maxf(112.0, hud.position.y + hud.get_minimum_size().y + 2.0) if guardian_meter else 18.0 if meadow_header else 112.0
+ status_label.position.y = maxf(112.0, hud.position.y + hud.get_minimum_size().y + 2.0) if guardian_meter else 18.0 if raised_run_header else 112.0
  var strip_font = status_label.get_theme_default_font()
  var strip_fs = status_label.get_theme_default_font_size()
  var strip_h = 0.0 if status_label.text == "" else strip_font.get_multiline_string_size(status_label.text, HORIZONTAL_ALIGNMENT_LEFT, status_label.size.x, strip_fs).y
  var compact := view_size.y < 650.0
- var base_message_y := 50.0 if meadow_header else 15.0 if compact and not running else 100.0 if compact else 145.0
- var base_progress_y := 96.0 if meadow_header else 155.0 if compact else 200.0
+ var base_message_y := 50.0 if raised_run_header else 15.0 if compact and not running else 100.0 if compact else 145.0
+ var base_progress_y := 96.0 if raised_run_header else 155.0 if compact else 200.0
  var pickup_meter: bool = chain_bar.visible and mode in ["easy", "normal", "hard", "chase"] and (chain > 0 or magnet_time > 0.0)
  # While a dense card scrolls, its window is owned by adapt_layout - a live
  # notice must not drag the scrolled text out of that window.
@@ -8617,8 +8620,20 @@ func adapt_layout(reflow_live: bool = true):
  if is_instance_valid(opening_card): opening_card.arrange(self)
  pause_button.size.x = maxf(92.0, pause_button.get_combined_minimum_size().x)
  pause_button.position.x = size.x - pause_button.size.x - 12.0
- status_label.position.x = (size.x-350)/2
- progress_label.position.x = (size.x-350)/2
+ # The shorter 667x375 landscape canvas needs a slimmer center column
+ # to fit beside the pulsing stats chip. Keep the live placement guard.
+ var slim_header: bool = uses_raised_run_header(size) and size.x < 960.0
+ var readout_width := 288.0 if slim_header else 350.0
+ # The live stats chip is wider than Pause. Move the middle stack slightly
+ # right on the tight canvas to leave room for its brief score pulse.
+ var readout_center: float = size.x * 0.5 + (18.0 if slim_header else 0.0)
+ if slim_header:
+  message.size.x = readout_width
+  message.position.x = readout_center - message.size.x * 0.5
+ status_label.size.x = readout_width
+ progress_label.size.x = readout_width
+ status_label.position.x = readout_center - status_label.size.x * 0.5
+ progress_label.position.x = readout_center - progress_label.size.x * 0.5
  var fire_only = not options.buttons and guardian_combat()
  var available: float = size.x - 2.0 * TOUCH_EDGE
  var width := minf(96, available) if fire_only else minf(480, available) if options.hand == "center" else minf(TOUCH_SIDE_WIDTH, available)

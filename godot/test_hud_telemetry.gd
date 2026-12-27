@@ -13,7 +13,9 @@ func run():
     await process_frame
     check(not g.hud.get_global_rect().intersects(g.pause_button.get_global_rect()),"HUD clear of pause "+mode)
     check(g.hud.get_global_rect().end.x<g.get_viewport().get_visible_rect().size.x,"HUD on screen "+mode)
-    check(g.hud.get_global_rect().end.y<=g.status_label.get_global_rect().position.y,"HUD above feedback "+mode)
+    var chip_rect: Rect2 = g.hud.get_global_rect()
+    var feedback_rect: Rect2 = g.status_label.get_global_rect()
+    check(chip_rect.end.y <= feedback_rect.position.y or chip_rect.end.x + 12.0 <= feedback_rect.position.x, "HUD clear of feedback " + mode)
     check(g.hud.get_theme_font_size("font_size")==14,"dense metrics compact font")
     g.apply_options()
     check(g.hud.get_theme_font_size("font_size")==14,"applying settings preserves the dense metrics font in "+mode)

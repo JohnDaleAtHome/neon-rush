@@ -46,7 +46,7 @@ func run():
  g.story_line = "Where the journey begins."
  g.story_line_time = 4.0
  g.options.motion = false
- for dim in [Vector2i(1082,500), Vector2i(390,844), Vector2i(1082,500)]:
+ for dim in [Vector2i(1082,500), Vector2i(667,375), Vector2i(390,844), Vector2i(1082,500)]:
   root.size = dim
   for i in range(4): await process_frame
   g.update_hud()
@@ -61,5 +61,23 @@ func run():
   else:
    assert(g.status_label.position.y == 112.0, "portrait still stacks the live readouts")
   assert(g.progress_label.position.y >= g.message.position.y + g.banner_text_height() + 9.0, "the objective clears the Meadow hint")
+ # At five seconds a Chase magnet can coexist with the opening tip. Cover
+ # the objective and show the magnet without a tall panel over the track.
+ g.mode = "chase"
+ for dim in [Vector2i(1082,500), Vector2i(667,375), Vector2i(320,568)]:
+  root.size = dim
+  for i in range(4): await process_frame
+  g.start_level()
+  g.elapsed = 5.0
+  g.distance = 71.0
+  g.magnet_time = 2.9
+  g.update_hud()
+  var height: float = root.get_visible_rect().size.y
+  assert(g.message.get_line_count() == 2, "the Chase opener keeps two readable lines")
+  assert("MAGNET" in g.status_label.text and g.chain_bar.visible, "magnet notice and timer remain visible")
+  assert(g.status_back.get_rect().end.y < g.message.position.y, "Chase magnet stays above the hint")
+  assert(g.progress_label.position.y >= g.message.position.y + g.banner_text_height() + 9.0, "Chase gold caption stays below the hint")
+  assert(g.story_back.get_rect().end.y < height * 0.35, "Chase hint and objective above the lane approach")
+  print("Chase banner: ", g.story_back.get_rect(), " of ", root.get_visible_rect().size)
  print("PASS opening banner and progress line never overlap, including a live resize without a gameplay update")
  quit()

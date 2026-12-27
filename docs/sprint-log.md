@@ -11717,3 +11717,12 @@ Gate record (owner): the C2223 tree at `c3949ef0` passed the hourly full native 
 - Measured with `docs/sprint-probes/c2245-star-marker-lane.gd`, one star in the runner's lane and one in a neighbouring lane: before, both rings print colour (1.0, 0.808, 0.416, a=0.523); after, the runner's-lane ring prints (1.0, 0.933, 0.690, a=0.938) and the neighbour still prints (1.0, 0.808, 0.416, a=0.518). Frames: `docs/sprint-shots/c2245-ring-{before,after}-320x568.png` and the zoomed pair `docs/sprint-shots/c2245-ring-pair-zoom.png` (before on top, after below).
 - `test_star_storm.gd` held a star in another lane and asserted the old steady alpha; it now asserts the steady alpha for a neighbour-lane star and the brighter, warmer ring for one in the runner's lane.
 - Verdict: improved, measured and visible in the finale. Full native regression 113/113 on the exact candidate `8499c2e1` (`/tmp/logs-c2245g`, 113 logs, one PASS verdict each), recorded before push. Live build still f074efc3 - undeployed. No deployment or release.
+
+
+## C2246 - the ring you can catch is also a third wider (Dec 27, SGT, follow-up to C2245 - not counted)
+- C2245 made the ring under a catchable star brighter and warmer, which is a colour-only cue. The game ships a colourblind-friendly hazard palette, so the read should not rest on hue alone.
+- The same ring is now 1.3x wider as well: size and brightness move together, and the neighbour lanes keep the plain 0.55-radius gold ring.
+- Measured with `docs/sprint-probes/c2245-star-marker-lane.gd`: the runner's-lane ring prints scale (1.3, 1.0, 1.3) with colour (1.0, 0.933, 0.690, a=0.938); the neighbour prints scale (1.0, 1.0, 1.0) with the original colour (1.0, 0.808, 0.416, a=0.518). Zoomed pair `docs/sprint-shots/c2246-ring-pair-zoom.png` (C2245 colour-only on top, C2246 colour and size below), frame `docs/sprint-shots/c2246-ring-after-320x568.png`.
+- `test_star_storm.gd` now asserts the plain ring's scale for a neighbour-lane star and both the brighter colour and the wider scale for one in the runner's lane.
+- Counted as a follow-up to C2245, not an independent improvement.
+- Verdict: improved, measured. Live build still f074efc3 - undeployed. No deployment or release.

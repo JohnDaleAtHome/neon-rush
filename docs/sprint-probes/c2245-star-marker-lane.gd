@@ -27,7 +27,7 @@ func run():
  for star in stars:
   var mk = star.get_meta("marker") if star.has_meta("marker") else null
   if mk == null: print("MARK lane=%s no_marker" % str(star.get_meta("lane")))
-  else: print("MARK lane=%s x=%.2f colour=%s" % [str(star.get_meta("lane")), star.position.x, str(mk.material_override.albedo_color)])
+  else: print("MARK lane=%s x=%.2f colour=%s scale=%s" % [str(star.get_meta("lane")), star.position.x, str(mk.material_override.albedo_color), str(mk.scale)])
  print("PLAYER x=%.2f" % g.player.position.x)
  root.get_viewport().get_texture().get_image().save_png("%s.png" % out)
  quit(0)

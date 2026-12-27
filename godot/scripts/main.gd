@@ -3904,6 +3904,9 @@ func _process(dt):
     var mine: bool = absf(item.position.x - player.position.x) < 1.3
     var ring_a: float = 0.35 + 0.2 * sin(elapsed * 4.0) if feel_allowed() else 0.5
     mk.material_override.albedo_color = Color("ffeeb0", minf(0.95, ring_a + 0.42)) if mine else Color("ffce6a", ring_a)
+    # C2246: brightness alone is a colour cue. The ring you can catch is also a
+    # third wider, so the read survives the colourblind palette and a dim phone.
+    mk.scale = Vector3(1.3, 1.0, 1.3) if mine else Vector3.ONE
    if feel_allowed():
     # W26 cycle 55: a short light streak above the falling star sells the
     # drop instead of a cube hovering down the sky.

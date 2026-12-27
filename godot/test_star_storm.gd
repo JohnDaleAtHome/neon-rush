@@ -72,7 +72,7 @@ func run():
  # this star in another lane for the steady-alpha checks.
  star.position.x = g.player.position.x + 2.2
  g._process(1.0/60.0)
- assert(marker.visible and is_equal_approx(marker.material_override.albedo_color.a, 0.5))
+ assert(marker.visible and is_equal_approx(marker.material_override.albedo_color.a, 0.5) and is_equal_approx(marker.scale.x, 1.0))
  assert(not star.has_meta("trail") and is_equal_approx(marker.global_position.y, 0.06))
  var previous_z: float = marker.global_position.z
  g._process(1.0/60.0)
@@ -80,7 +80,7 @@ func run():
  # In the runner's lane the same ring is brighter and warmer.
  star.position.x = g.player.position.x
  g._process(1.0/60.0)
- assert(marker.material_override.albedo_color.a > 0.8 and marker.material_override.albedo_color.r > 0.9 and marker.material_override.albedo_color.b > 0.6)
+ assert(marker.material_override.albedo_color.a > 0.8 and marker.material_override.albedo_color.r > 0.9 and marker.material_override.albedo_color.b > 0.6 and marker.scale.x > 1.2)
  g.options.light=true;g._process(1.0/60.0)
  assert(not marker.visible)
  g.options.light=false

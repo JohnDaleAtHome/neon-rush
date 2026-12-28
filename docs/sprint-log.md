@@ -13136,3 +13136,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## Dec 29 04:17 SGT - hourly regression and web portrait touch check (no patch)
 - Suite: 114/114 passed, 0 failed on 607c3181 (code identical to 99dc311d; docs only since).
 - Exported build driven in Chrome at 390x844 with real touch events: LEFT pad moved the runner to the left lane, JUMP lifted it, RIGHT pad moved it right; the run kept scoring (24 -> 56 -> 88 -> 173 pts) with the teaching card and objective line in place. Screenshots docs/sprint-shots/c2399ca-web-portrait-taps.png. No defect.
+
+## Dec 29 04:29 SGT - C2399cb [improve] dimmer fades on pause and resume
+- Feel: pausing snapped a 0.78 black wash on in one frame and resuming snapped it off. Both now fade over 0.12s, gated by the same feel setting as the other effects (options.light or reduced motion keeps the old instant cut).
+- Implementation: fade_dimmer(target, instant) sets the target and starts the wash at zero; update_dimmer_fade(dt) runs once per frame from _process so it advances while paused too. Every show/hide of the dimmer now sets a target as well, so a fade in flight cannot leave a card undimmed or a run half-dimmed.
+- Evidence: probe docs/sprint-probes/c2399cb-dimmer-fade.gd. Pause alphas 0 -> 0.46 -> 0.78 and settled; resume 0.67 -> 0.10 -> 0.0 with the wash hidden at the end. At 60fps the fade is about 7 frames.
+- Test: test_encounter_layout asserted the dimmer alpha on the frame a card appeared; it now settles the fade first (reason in a comment) and checks both the alpha and the target.
+- Suite: 114/114 passed, 0 failed on c1e9d95a.

@@ -12738,3 +12738,9 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Landscape 844x390 (1082x500): popup 412x253 at (680,243). Its right edge lands at 1092, ten content pixels past the screen edge, so the popup's own right border is shaved - the same harmless class C2193 found, and no item text reaches it: every row's text ends well short of the frame. Frame: `docs/sprint-shots/c2399z-picker-844x390.png`.
 - Rows are at their full length in this test ("CLASSIC · best 5,410 pts · 9 gold runs"), so the widest real content is what was measured, not an empty picker.
 - Verdict: no change. The 10px shave is a frame edge, not a reading problem, and the same shave on the button itself was left alone by C2193 for the same reason.
+
+## C2399aa - the guide says that row counts the crossing
+
+- What: C2399m made the run-stats row count the crossing instead of freezing at its 1s floor, and C2399o put the same seconds on the crossing's pause card. The guide still described the row as "the seconds left in a timed chapter", which is now only half true - a player watching "3s left" on the crossing would read it as chapter time. The READ THE TRACK line now reads "the seconds left in a timed chapter (on the crossing to the bridge piece that row counts the crossing itself)".
+- Evidence: `test_how_to_play.gd` passes with the new text, and the guide is a scrolling list, so the longer sentence has room (`PASS read-only control/save guidance, Settings path, nested menu/pause focus, resize, close/reopen and no state changes`). Full 114 suite on the tested tree: 114/114 passed, 0 failed (`/tmp/logs-c2399aa`). Tested commit: 79fa97c6.
+- Verdict: improved - the manual matches what the row shows. No code path changed.

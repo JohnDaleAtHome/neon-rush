@@ -156,6 +156,8 @@ var overlay_root: Control
 var progress_label: Label
 var dimmer: ColorRect
 var scene_props: Array[Node3D] = []
+# C2399ah: props that draw as one MultiMesh keep their own per-instance scroll.
+var batched_props: Array = []
 var sky_stars: MultiMeshInstance3D
 # W26 cycle 4: gentle twinkle on 36 hero stars (base transform + phase each).
 # Feel-gated: reduced motion and light quality keep the sky perfectly still.
@@ -3363,6 +3365,8 @@ func _process(dt):
   for p in scene_props:
    p.position.z += speed * dt
    if p.position.z > 10: p.position.z -= 145
+  for b in batched_props:
+   if is_instance_valid(b): b.advance(speed * dt)
   if scenery and scenery.visible:
    for p in scenery.get_children():
     p.position.z += speed * dt
@@ -9003,6 +9007,9 @@ func import_totals_once():
 func build_level_props(index: int):
  for p in scene_props: p.queue_free()
  scene_props.clear()
+ for b in batched_props:
+  if is_instance_valid(b): b.queue_free()
+ batched_props.clear()
  if festival_decor: festival_decor.clear_static()
  if index < 0 or options.light: return
  if meadow_visual and meadow_visual.build_props(self, index):

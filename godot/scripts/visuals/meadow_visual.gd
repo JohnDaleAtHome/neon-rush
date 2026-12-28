@@ -437,18 +437,30 @@ func _build_plants(main_node) -> void:
 	flower_material.set_shader_parameter("sway",0.0 if still else 0.055)
 	flower_material.set_shader_parameter("fog_color",MEADOW_FOG)
 	# Solid stems, leaves and flower heads replace the original flat cards.
+	# C2399ah: one MeshInstance3D per clump cost one draw call per clump. The
+	# clumps of one mesh scroll and bank alike, so each mesh variant becomes a
+	# single MultiMesh. Same positions, same rotations, same per-frame arithmetic.
+	var clump_meshes: Array[ArrayMesh] = []
+	var clump_entries: Array[Array] = [[],[],[]]
 	for i in range(34):
 		var side := -1 if i % 2 == 0 else 1
-		var plant := MeshInstance3D.new()
-		plant.mesh = _flower_clump(i%3,prng)
-		plant.material_override = flower_material
+		var kind := i % 3
+		var clump_mesh := _flower_clump(kind,prng)
 		var drift := int(i/4)
-		plant.position = Vector3(side*(6.0+float(i%4)*2.7+prng.randf()*2.0),0,-8.0-float(drift)*15.5-float(i%4)*0.7)
-		plant.set_meta("bank_clearance",0.0)
-		plant.position.y = _bank_height(plant.position.x,plant.position.z)
-		plant.rotation.y = prng.randf_range(-PI,PI)
-		main_node.add_child(plant)
-		main_node.scene_props.append(plant)
+		var clump_at := Vector3(side*(6.0+float(i%4)*2.7+prng.randf()*2.0),0,-8.0-float(drift)*15.5-float(i%4)*0.7)
+		clump_at.y = _bank_height(clump_at.x,clump_at.z)
+		var turn := prng.randf_range(-PI,PI)
+		clump_entries[kind].append([clump_at.x,clump_at.y,clump_at.z,Basis(Vector3.UP,turn),0.0])
+		if clump_meshes.size() <= kind:
+			clump_meshes.resize(kind+1)
+		clump_meshes[kind] = clump_mesh
+	for kind in range(3):
+		if clump_entries[kind].is_empty():
+			continue
+		var batch = load("res://scripts/visuals/meadow_batch.gd").new()
+		main_node.add_child(batch)
+		batch.setup(clump_meshes[kind],flower_material,clump_entries[kind],Callable(self,"_bank_height"))
+		main_node.batched_props.append(batch)
 	# Mid-ground fern/shrub clumps fill the banks with dimensional foliage.
 	var shrub_material := ShaderMaterial.new()
 	shrub_material.shader = load("res://scripts/visuals/meadow_foliage.gdshader")

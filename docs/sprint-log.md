@@ -13229,3 +13229,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399db - RUN STATS settings reach the live HUD (clean, no patch)
 - New probe renders one classic run twice, defaults and with "Yellow run stats text" plus "Smaller run stats text". The second HUD is visibly yellow and smaller, so both toggles are wired to the run readouts end to end. No patch.
 - Probe note recorded: a 90-frame capture without input lands on the run-over card, so the probe pins hearts each frame to hold the HUD on screen.
+
+## C2399dc - corrupt save data recovery in the browser (clean, no patch)
+- Injected invalid base64 and broken JSON into the story, stats and options save keys, then reloaded. The game came up on a normal menu with a fresh journey, no crash or hang, and recreated the keys. No patch.

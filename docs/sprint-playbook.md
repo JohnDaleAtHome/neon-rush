@@ -278,3 +278,10 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   `<meta name="theme-color">` to tint mobile browser chrome. Two lines in a shell
   file, but it is the play-feel agent's build surface and it is presentation, so
   raise it rather than doing it unilaterally. C2399z.
+- Probe seeding rule (learned twice in one afternoon, C2399ac): seed the fields
+  the game actually reads, not the ones the name suggests. A history row only
+  carries a date when it has `completed_at` (not `date`), and a story row only
+  names its chapter when it has `level`. Two renders in a row looked like
+  defects - rows with no date, story rows with no chapter - and both were the
+  seed's fault, not the game's. Read the row builder in `open_stats` before
+  seeding it.

@@ -13149,3 +13149,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Fix: popup_frame() takes a compact flag. A compact popup sizes its frame to its own content height (never more than the old frame) and re-measures once the caller has filled the list, since children are added after the frame is built. The save warning is the only compact popup; settings, stats, how-to-play and history keep the full-height scroll frame.
 - Evidence: docs/sprint-shots/c2399cf-save-warning-pair.png (before/after at 390x844).
 - Suite: 114/114 passed, 0 failed on 89534e42.
+
+## Dec 29 05:06 SGT - C2399cf follow-up: backdrop and centring for the compact card
+- Parent caught the first cut: with the frame sized to its content, the SAVE WARNING card left the menu undimmed behind it and the BEGIN JOURNEY button was cut by the card's bottom edge.
+- Fix: a compact popup now draws its own full-screen backdrop (0.62 ink) behind the frame and centres itself vertically. The backdrop is freed with the panel.
+- Verified: mouse and touch taps at BEGIN JOURNEY's centre while the notice is open leave the game stopped and the popup open (running=false, popups=1), and the backdrop count goes 1 -> 0 when the card closes.
+- Evidence: docs/sprint-shots/c2399cf-save-warning-fixed.png.
+- Suite: 114/114 passed, 0 failed on 3aeb1be5.

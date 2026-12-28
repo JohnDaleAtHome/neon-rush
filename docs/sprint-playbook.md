@@ -85,6 +85,23 @@ Vic's taste: report findings, don't change them.
   suite in foreground chunks (tools/run_tests.py --resume skips finished
   tests, so re-issuing a killed batch continues where it stopped).
 
+### Driving the exported build in a real browser (Dec 29)
+The in-engine suite never releases a finger with a residual drag, so it cannot see gesture bugs.
+A real browser can, and it found C2399bg:
+1. Export: `Godot --headless --path godot --export-release "Web" /tmp/webexportN/index.html`.
+2. Serve it with a handler that maps `.wasm` to `application/wasm` (python http.server's default
+   MIME makes Godot's loader fall back and can stall the boot).
+3. `google-chrome --headless=new --no-sandbox --use-gl=angle --use-angle=swiftshader
+   --enable-unsafe-swiftshader --window-size=390,844 --remote-debugging-port=9222 about:blank`,
+   then drive it over CDP from node 22 (global `WebSocket` and `fetch`, no packages needed):
+   `Page.navigate`, `Emulation.setTouchEmulationEnabled`, `Emulation.setDeviceMetricsOverride`,
+   `Input.dispatchMouseEvent` for clicks and `Input.dispatchTouchEvent` (touchStart/touchMove/
+   touchEnd) for swipes, `Page.captureScreenshot` for the frame.
+4. Clicks are in CSS pixels of the emulated viewport; the first click only focuses the canvas, so
+   send one before the click that matters. A 12s wait after navigate is enough for the wasm boot.
+5. Kill the server and Chrome by PID captured at launch - `pkill -f <script>` matches the shell
+   running the command and kills your own bash call.
+
 ## Push gate (parent, Dec 26 05:21 SGT)
 Batch a cycle's game changes locally, run the full 114-suite on that exact
 tree, record the tested commit and the 114/114 result in docs/sprint-log.md,

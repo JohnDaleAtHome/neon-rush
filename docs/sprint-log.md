@@ -13219,3 +13219,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399cy - touch scrolling in the settings sheet (clean, no patch)
 - Two touch drags inside SETTINGS at 390x844 scroll the sheet from the top down to RUN STATS and TOUCH LAYOUT, so nothing below the fold is stranded on a phone. Colorblind hazard swatches, the smaller-run-stats preview and the touch-layout toggles all render inside the card. No patch.
 - Recorded so it is not mistaken for a defect: on a profile with no Story save the menu's intro copy pushes the buttons about 70 px up, so BEGIN JOURNEY sits near y=400 and the y=501 row is not NEW STORY JOURNEY.
+
+## C2399cz - swipe controls in the browser (clean, no patch)
+- Sideways drags past the lane threshold move a lane each way (1 -> 0, 1 -> 2) and an upward drag past 55 px jumps, all with the movement buttons visible. The first run of this test looked like a broken swipe-up because the jump was already over: a jump is airborne for about a quarter second, so a sample 250 ms later reads 0. Re-tested with 90 ms sampling and the jump is there (0.83 -> 0.18 -> 0). No patch.

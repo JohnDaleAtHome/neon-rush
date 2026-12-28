@@ -13028,3 +13028,14 @@ Full suite, fresh logs (`/tmp/logs-c2399bc`, four batches): 114/114 passed, 0 fa
   path into level 5 or mission phase 2 creates the boss in `start_level` - so this is a probe
   artifact, not a reachable state. The line could take a null guard as hardening, but that is not
   a player-facing defect and is not worth a cycle on its own.
+
+### The two web fixes, re-checked in the candidate build itself (Dec 29, 02:04 SGT)
+
+Drove the freshly exported candidate (`ab163816`) in Chrome over the DevTools protocol with real
+mouse events instead of trusting the source tree: a click on BEGIN JOURNEY at 500x558 starts the
+Story run (`docs/sprint-shots/c2399be-web-begin-click.png`), and a click in the open play area
+140ms later puts Mochi in the air over its landing ring with the JUMP word showing on the next
+hazard (`docs/sprint-shots/c2399be-web-playarea-click.png`). That is C2399e's fix (a mouse click
+runs the same tap rule as touch) working in the shipped artifact, not just in the source. The
+hidden-tab cap (C2399d) was not re-driven this way: hiding the tab pauses a live run by design,
+so the frame-delta path it fixes is not reachable from a synthetic visibility change.

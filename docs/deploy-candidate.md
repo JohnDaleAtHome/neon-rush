@@ -30,6 +30,13 @@ candidate:
    events, so a mouse click in the play area was ignored. Clicks now run the same rule, and the
    "Tap to jump" setting still turns it off.
 
+Both were re-checked in the candidate build itself (Chrome, the export from `ab163816`, driven
+over the DevTools protocol with real mouse events): a click on BEGIN JOURNEY starts the run
+(`docs/sprint-shots/c2399be-web-begin-click.png`), and a click in the open play area 140ms later
+has Mochi in the air with the landing ring under it
+(`docs/sprint-shots/c2399be-web-playarea-click.png`). So the mouse path a desktop player uses is
+live in this build, not only in the source tree.
+
 ## The shape of the rest
 
 One hundred validated changes, each with a before/after or a measured probe in

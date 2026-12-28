@@ -12881,3 +12881,12 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - `test_festival_dressing` counted the globes as `scene_props` nodes; it now counts the `lantern_globe` batch's instances and checks each sits on a shoulder. Both Meadow tests updated for 8 batches.
 - Full suite 114/114 on this tree (`bb893915`).
 - Meadow so far: 310 -> 215 draw calls across the flower clumps, the moonlit stones, the osmanthus blossoms, the lantern poles and now the globes. The horizon group stays closed (C2399am).
+
+## C2399ao - the Palace columns and caps draw in two calls, and the pattern reaches the other worlds
+
+- **The change**: Guanghan Palace builds thirty columns and sixty caps per run, all identical within their kind, so they are two multi-meshes now (helper reused from the Meadow work). The thirty lanterns stay as nodes for now - each carries a glow sprite.
+- **Measured**: Palace draw calls **254 -> 172** on a fixed frame, the biggest single drop so far.
+- **Geometry**: whole-scene probe with world speed pinned to 0 - **944 entries on both sides**, and the only differing entries are the player's squash scale and the moving pickups. No column or cap moved. (`docs/sprint-probes/c2399ao-palace-geometry.gd`)
+- `test_lantern_lod` and `test_scene_art` both counted the Palace props as nodes; each now counts the lanterns plus the two batches and keeps its own clearance, size, tessellation and light-restore checks.
+- Full suite 114/114 on this tree (`35e138e9`).
+- **What this opens**: the same pattern applies to the other worlds' per-level props - Silver Dunes and Shadow Comet build thirty rocks, Storm Sea thirty rings, all identical within a world. Those are the next three, and they should be worth roughly 30 draw calls each.

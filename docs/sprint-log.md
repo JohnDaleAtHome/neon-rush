@@ -12857,3 +12857,12 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - **Correction to C2399aj, and it matters.** I reverted the horizon batching because the bank regions came back with a mean difference of about 2/255 after the change while a control run of the same tree looked bit-identical. That reading was wrong. Running the same capture twice more shows the bank and track regions carry a time-based shader animation: two runs that land on the same elapsed frame are bit-identical, two that land a frame apart differ by exactly that same 2/255, whatever the code does. So the C2399aj comparison was measuring the clock, not the change.
 - **What that means**: the horizon batching may well be pixel-identical after all, and it was worth 17 draw calls. It stays reverted for now because it is unproven, not because it was shown bad. The honest test for it is geometric, not photographic: record every horizon model's mesh and world transform before batching and assert the multi-mesh instances reproduce them exactly, then confirm the whole scene still matches by eye. That is the next cycle.
 - Full suite 114/114 on this tree (`562c482c`).
+
+## C2399al - the lantern poles draw in two calls, verified by geometry
+
+- **The change**: the ten festival lantern poles each built a shaft and a cap, identical within their kind, so those twenty meshes are two multi-meshes now. The globes keep their own nodes - each carries a glow sprite parented to it - and so do the ten poles' glow sprites.
+- **How it was verified, and this is the important part**: not photographically. The bank and track shaders animate with TIME, so a single-frame pixel diff between two runs measures the clock, not the change (that is what misled me in C2399aj). Instead the probe walks the whole Meadow, lists every mesh instance and multi-mesh instance as mesh plus world transform, sorts the list and hashes it. Before and after this change the lists are **byte-identical: 1071 instances, same hash**. `docs/sprint-probes/c2399al-geometry.gd`.
+- **Draw calls** on the fixed frame: **242 -> 224**.
+- Both Meadow tests updated: 75 prop nodes, 7 batches.
+- Full suite 114/114 on this tree (`9f2a0d37`).
+- Next: with the geometric check in hand, the horizon group (17 draw calls) can be retried honestly - the earlier revert was based on the bad pixel reading, and the geometric method settles it without touching a shader.

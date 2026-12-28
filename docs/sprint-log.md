@@ -13085,3 +13085,13 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - No defect found in this path; recorded so the next agent does not re-drive it. Menu coordinate
   map at 390x844, useful for probes: BEGIN JOURNEY 393, STORY 455, NEW STORY JOURNEY 505, TURN
   SOUND ON 557, SETTINGS 609, THIS BROWSER STATS 661; pads at y=790, PAUSE at (318,80).
+
+### Keyboard and saved settings in the same exported build (Dec 29, 02:24-02:25 SGT)
+
+- **Keyboard reaches the game**: `Input.dispatchKeyEvent` with a real ArrowRight moved Mochi a lane
+  and Space put it in the air (`docs/sprint-shots/c2399bi-keyboard-space.png`), so a desktop browser
+  player's keys work in the artifact, not only in the engine.
+- **Settings persist across a reload**: tapped "Show moons and sky stars" off in Settings, reloaded
+  the page, and it was still off when the panel came back
+  (`docs/sprint-shots/c2399bj-settings-persist-reload.png`); `localStorage` carries
+  `neonrush_godot_stats_v2` and `neonrush_godot_options_v2`.

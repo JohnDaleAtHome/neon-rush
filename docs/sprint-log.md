@@ -12477,3 +12477,10 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Two things looked wrong at first and were not: the clear card's "A firefly is caught in crystal vines. Free it" reads as present tense after a CLEARED title, but the button underneath is the act of freeing it, so the card is the moment before the pickup, not a contradiction; and the "1%" that looked like a duplicate beside the progress line is the same single line at phone resolution (checked at 5x).
 - No balance, spawn, speed, scoring or difficulty number touched. No change to commit for this cycle.
 - Tests: no game change, so the tree stayed at the verified `d6edebdf`.
+
+## C2389 - Daily first run, the Daily retry card and the sound bank audited, no change
+
+- Daily first run at 320x568 (`docs/sprint-shots/c2389-daily-first-run-320x568.png`, probe `docs/sprint-probes/c2389-daily-first-run.gd`): the HUD's third row counts down to the goal ("300m to start a streak", then 281, 244, 237) while the progress row counts up ("DAILY 12-28 · 19 / 300m") and the banner names the same 300m once. Three mentions of one number looked like a duplication worth cutting, but each is a different unit - what is left, how far you have come, what the rule is - and the streak row is the only one that says what clearing today is worth. Left as it is.
+- The Daily not-cleared card is the mode's most common screen and carries nine lines at phone size (`docs/sprint-shots/c2389-daily-retry-card-320x568.png`): the reason, the hazard's own hint, the run totals, the shortfall, the first-score line, the route's remaining life and the points breakdown all fit above the button stack with no scroll and no clipping.
+- Sound bank audited: all 16 sound kinds the game asks for resolve to an asset in `godot/assets/` (the two names that first looked missing, "telegraph" and "warning", are guardian and eclipse event strings passed as a pitch condition, not sound names), and no `sound()` call sits inside a `feel_allowed()` block, so reduced motion never silences a cue - it only stops the motion. Nothing to change.
+- No game change this cycle, so the tree stayed at the verified `1a5a0820`.

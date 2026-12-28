@@ -26,6 +26,10 @@ func run():
    check(g.entities[1].get_meta("kind")=="beam" and g.entities[1].position==Vector3(2.2,1.65,-28),"authored arch")
    g.update_hud()
    check(g.progress_label.text.ends_with("PEARL SAVES AT EXIT"), "center lane live HUD names the save point")
+   # C2399m: the chapter clock stops when the crossing begins, so the run-stats
+   # cell has to count the crossing - it froze at its 1s floor for the whole
+   # five seconds before that.
+   check("%ds left" % maxi(1, g.crossing_seconds_left()) in g.hud.text and g.crossing_seconds_left() > 1, "crossing HUD counts the crossing, not the stopped chapter clock")
    g.input_action(-1);g.update_hud()
    check(g.progress_label.text.ends_with("RIGHT/→ TO CENTER" if g.options.buttons else "SWIPE RIGHT/→ TO CENTER"), "left lane live HUD points right")
    g.input_action(1);g.input_action(1);g.update_hud()

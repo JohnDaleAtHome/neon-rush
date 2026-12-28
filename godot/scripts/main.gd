@@ -6933,7 +6933,7 @@ func show_storage_notice():
  if storage_warning == "" or storage_notice_shown or (running and not paused) or not popup_stack.is_empty(): return
  if not is_instance_valid(overlay_root): return
  storage_notice_shown = true
- var list = popup_frame("SAVE WARNING")
+ var list = popup_frame("SAVE WARNING", false, true)
  var close := list.get_child(1) as Button
  storage_warning_label(list)
  var stats_action = Button.new()
@@ -7891,7 +7891,7 @@ func popup_page_key(k: int) -> bool:
   _: return false
  return true
 
-func popup_frame(title: String, wide: bool = false) -> VBoxContainer:
+func popup_frame(title: String, wide: bool = false, compact: bool = false) -> VBoxContainer:
  var previous_focus = get_viewport().gui_get_focus_owner()
  var suspended: Array = []
  for child in overlay_root.get_children(): suspend_popup_focus(child,suspended)
@@ -7945,12 +7945,20 @@ func popup_frame(title: String, wide: bool = false) -> VBoxContainer:
   # under 780px tall keeps the old 690 cap.
   var available_h = viewport_size.y-(40 if viewport_size.y < 650 else 90)
   var frame_h = available_h if viewport_size.y >= 780 else minf(690,available_h)
+  # C2399cf: a short notice (the save warning is two lines and two buttons) used
+  # to open inside the full-height frame, leaving most of a phone as empty panel.
+  # A compact popup takes only the room its own content needs.
+  if compact:
+   frame_h = minf(frame_h, list.get_combined_minimum_size().y + 32.0)
   scroll.custom_minimum_size = Vector2(width-32,minf(650 if viewport_size.y < 780 else frame_h-32,viewport_size.y-(80 if viewport_size.y < 650 else 130)))
   # The themed scrollbar overlays the list by default. Keep it out of
   # the text and click targets, with a small clear gap even on portrait.
   list.custom_minimum_size.x = width - 32 - scroll.get_v_scroll_bar().get_combined_minimum_size().x - 6
   bg.size = Vector2(width,frame_h)
  arrange.call()
+ # The caller fills the list after this returns, so a compact frame re-measures
+ # once its content is in place.
+ if compact: list.minimum_size_changed.connect(func(): arrange.call_deferred())
  get_viewport().size_changed.connect(arrange)
  bg.tree_exiting.connect(func():
   if get_viewport().size_changed.is_connected(arrange): get_viewport().size_changed.disconnect(arrange)

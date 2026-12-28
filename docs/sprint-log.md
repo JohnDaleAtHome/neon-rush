@@ -13143,3 +13143,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Evidence: probe docs/sprint-probes/c2399cb-dimmer-fade.gd. Pause alphas 0 -> 0.46 -> 0.78 and settled; resume 0.67 -> 0.10 -> 0.0 with the wash hidden at the end. At 60fps the fade is about 7 frames.
 - Test: test_encounter_layout asserted the dimmer alpha on the frame a card appeared; it now settles the fade first (reason in a comment) and checks both the alpha and the target.
 - Suite: 114/114 passed, 0 failed on c1e9d95a.
+
+## Dec 29 04:59 SGT - C2399cf [improve] compact save-warning card
+- Defect: the SAVE WARNING popup (two lines and two buttons) opened inside the shared full-height popup frame, so on a 390x844 phone most of the screen was empty panel with the menu hidden behind it. Seen while checking the storage-warning path, which had never been rendered.
+- Fix: popup_frame() takes a compact flag. A compact popup sizes its frame to its own content height (never more than the old frame) and re-measures once the caller has filled the list, since children are added after the frame is built. The save warning is the only compact popup; settings, stats, how-to-play and history keep the full-height scroll frame.
+- Evidence: docs/sprint-shots/c2399cf-save-warning-pair.png (before/after at 390x844).
+- Suite: 114/114 passed, 0 failed on 89534e42.

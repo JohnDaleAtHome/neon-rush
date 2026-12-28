@@ -241,6 +241,11 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
 - The counter is `docs/tools/sprint-count-audit.py`; its `followup` dict removes commits that complete an already-counted change. A cycle does not have to call itself a follow-up to be one: read it against the rest of the day. The first fix in a class counts, and every later cycle that only completes, extends or rewrites that same class is a follow-up.
 - Applied to Dec 28: C2307 (copy rewritten because of C2400), C2323 and C2324 (the caption-placement class opened by C2322) are follow-ups. Where a judgement call could go either way, mark it a follow-up - a lower honest number beats a padded one.
 
+## Patch intake (Dec 28, learned the hard way)
+- Apply handed-over patches with `git am --keep-non-patch`. A plain `git am` strips the author's own bracket tag along with the mail prefix, so an `[improve]` cycle lands untagged and the audit's subject-prefix count never sees it (C2402 is still missing from the Dec 28 count because of this).
+- Check the author's claims against the tree before repeating them. Two claims in one afternoon were wrong in opposite directions: a patch said the horizontal short-swipe hint did not exist when C2308 had added it (measured with a touch-event probe), and my own first reading said the menu's NEW STORY JOURNEY could not lose a journey when it is a double-gated reset. Read the code, then drive it with a probe, then write it down.
+- A probe that reads state after a single press or a single frame is not evidence about a two-step flow: press again, or step until the state settles. The same mistake produced both of the above.
+
 ## Batching the push gate (Dec 28, parent)
 - This agent stays the only pusher; the parallel agent and the third agent have no push route.
 - Do not run a suite per patch. Apply every waiting patch (plus this agent's own change for the cycle) as separate commits on one tree, run the 113 suite once on the combined tree, push, and bisect only if that single run fails.

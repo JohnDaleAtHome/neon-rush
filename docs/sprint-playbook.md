@@ -92,13 +92,9 @@ then push. If testing stalls, keep preparing local changes instead of pushing
 early. Docs-only [sprint] commits may follow a verified tree unchanged.
 
 ## Idea queue (append as found; newest at the bottom)
-- CANDIDATE (C2399az, not done): swipe-input wording is not one phrase. The
-  guide and the how-to-play card say "swipe sideways" (and `hud_theme.gd`'s
-  level-2 opening line matches), while six lines in `main.gd` say "side
-  swipe", e.g. the Meadow opening card's "Bees: side swipe/← →." against the
-  Dunes card's "Serpents: swipe sideways or Left/Right." Same instruction, two
-  phrasings, one screen apart in the same mode. Unify on the guide's phrase
-  and update the tests that quote the other one.
+- RESOLVED by C2399ba (Dec 29): swipe-input wording is now one phrase. The guide's
+  "swipe sideways" is the wording everywhere - nine lines in `main.gd` and `hud_theme.gd`
+  plus thirteen quoted strings across three tests. Do not re-open.
 - RESOLVED (checked Dec 28): the HUD chip best line freezing on the results
   screen was fixed by C1959 - finish_run rewrites just the best row from the
   saved record for the endless modes, without re-running update_hud. Do not
@@ -151,6 +147,14 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   mission guardian wake's lesson is not missing from story mode in a way a
   banner could fix (the story fight opens under a live bolt warning within a
   frame, so a long lesson banner would be overwritten immediately).
+- Dec 29 sweep, checked and clean, do not re-investigate: the guide's numbers against the
+  code's own constants (6m TOO CLOSE band, 14m dimming, 1.1m/s creep, 4.5m hit, 1.4m treat,
+  2.5m catch, 300m Daily goal - all match); the settings panel at the smallest window (its
+  scroll container sits at (24,78) size 514x738 in an 844-tall canvas and scrolls to its end,
+  so nothing is cut); the endless/daily/story failure cards and their headings against the
+  mode they belong to; and the in-game copy for doubled words, stray units or two spellings of
+  one idea (none found beyond what C2399ba fixed). Small-window checks from here on should
+  start from the note that a 320x480 window renders a 562x844 logical canvas at 0.57 scale.
 - C2399az audit (checked, no change needed, do not re-investigate): the mission
   complete card, the story clear cards for Silver Dunes, Cinnamon Grove and
   Storm Sea, the daily clear card, the HOW TO PLAY card, the ART CREDITS card,

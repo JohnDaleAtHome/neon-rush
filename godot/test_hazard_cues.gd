@@ -21,7 +21,10 @@ func run():
    assert(absf(cue.global_position.x) < 0.001)
    # Tall cues sit above the hazard body so the action word stays clear
    # of tall authored art (review 2026-11-30: serpent occluded the word).
-   assert(cue.global_position.y > hazard.global_position.y if kind in ["low","tall"] else is_equal_approx(cue.global_position.y,hazard.global_position.y))
+   # C2369: an arch's word sat at the bar's own height in the bar's own colour,
+   # so it painted onto the crossbar it named. It rides above the bar now, the
+   # same rule as the low block and the tall block.
+   assert(cue.global_position.y > hazard.global_position.y)
  g.mode = "normal"
  g.start_level()
  g.banner_time = 0.0

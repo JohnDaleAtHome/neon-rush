@@ -5547,7 +5547,17 @@ func add_cue(hazard: Node3D, kind: String):
  # Tall cues ride just above the envelope top so the full action word
  # clears the hazard body in every animated pose (the dunes serpent's
  # head reaches y 1.05; the envelope top is 1.25).
- label.position = hazard.basis.inverse() * Vector3(0, 0.5 if kind in ["low","bridge"] else (1.30 if kind == "tall" else 0.0), 0.66)
+ # C2369: an arch's word sat at the bar's own height in the bar's own colour, so
+ # the one word you must read at the moment of the slide was painted onto the
+ # pale crossbar it named (176 of 176 approach frames on a normal chase run had
+ # the word inside the bar's band). The arch word now rides just above the bar,
+ # where it reads against the sky and the bar stays the thing it labels. The
+ # banner zone never hid an arch word before the change and still does not after.
+ var cue_lift := 0.0
+ if kind == "tall": cue_lift = 1.30
+ elif kind in ["low", "bridge"]: cue_lift = 0.5
+ elif kind == "beam": cue_lift = 0.85
+ label.position = hazard.basis.inverse() * Vector3(0, cue_lift, 0.66)
  label.no_depth_test = false
  hazard.add_child(label)
  hazard.set_meta("action_cue",label)

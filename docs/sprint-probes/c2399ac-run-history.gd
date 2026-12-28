@@ -12,7 +12,7 @@ func run():
  g.history=[]
  var modes=["normal","chase","daily","story","mission","hard"]
  for i in range(12):
-  g.history.append({"mode":modes[i%6],"score":4200+i*137,"distance":812+i*23,"treats":40+i,"seconds":100+i*7,"date":"2026-12-%02d" % (16+i%12),"outcome":"Out of hearts." if i%3 else "Reached the Guardian and fell."})
+  g.history.append({"mode":modes[i%6],"score":4200+i*137,"distance":812+i*23,"treats":40+i,"seconds":100+i*7,"completed_at":"2026-12-%02dT14:3%d:00" % [16+i%12, i%10],"outcome":"Out of hearts." if i%3 else "Reached the Guardian and fell."})
  g.open_stats()
  for i in range(20): await process_frame
  var target = null

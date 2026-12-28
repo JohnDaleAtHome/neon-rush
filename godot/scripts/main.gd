@@ -5849,6 +5849,23 @@ const CUE_QUEUE_GAP := 5.2
 # the player first, and the hidden word returns the moment the near one passes.
 const CUE_WORD_OVERLAP := 0.28
 
+# C2399bi: the box under each action word used a flat 0.60 em per character.
+# Measured against the theme font that is 7% narrow for "JUMP" and 18% narrow
+# for "DODGE", so the anti-overprint guard below saw less overlap than the
+# screen showed: on a seeded Classic run 6 frames in 900 had two visible words
+# overlapping by a quarter of a word or more, 39% at worst. The width now comes
+# from the font itself, cached per (size, text) - the cue text changes at most a
+# few times per hazard, so the per-frame cost stays nil.
+var cue_word_ems_cache: Dictionary = {}
+
+func cue_word_ems(cue: Label3D) -> float:
+ var key := "%d|%s" % [cue.font_size, cue.text]
+ if cue_word_ems_cache.has(key): return cue_word_ems_cache[key]
+ var font: Font = cue.font if cue.font != null else ThemeDB.fallback_font
+ var ems: float = font.get_string_size(cue.text, HORIZONTAL_ALIGNMENT_LEFT, -1, cue.font_size).x / float(maxi(cue.font_size, 1))
+ cue_word_ems_cache[key] = ems
+ return ems
+
 func cue_screen_rect(cue: Label3D) -> Rect2:
  # Same em measurement scale_hazard_cue uses, so the box tracks the rendered
  # size of the word rather than its untransformed one.
@@ -5858,7 +5875,7 @@ func cue_screen_rect(cue: Label3D) -> Rect2:
  var top: Vector2 = camera.unproject_position(cue.global_position + Vector3.UP * em_world)
  var em_px: float = center.distance_to(top)
  if em_px <= 0.0: return Rect2()
- var word_w: float = em_px * 0.60 * maxf(float(cue.text.length()), 1.0)
+ var word_w: float = em_px * cue_word_ems(cue)
  var word_h: float = em_px * 1.15
  return Rect2(center - Vector2(word_w * 0.5, word_h * 0.5), Vector2(word_w, word_h))
 

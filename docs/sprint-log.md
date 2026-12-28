@@ -12965,3 +12965,11 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Before/after at 390x844: `docs/sprint-shots/c2399ay-pause-before.png` / `-after.png`. Probe: `docs/sprint-probes/c2399ay-pause-card.gd` (pauses a live level 2). Point totals differ between the two shots because the run advanced a different number of real frames; the separators are the change.
 - `test_pause_guard` asserted the old spacing verbatim; it now checks the new separator, with the reason in a comment.
 - Full suite 114/114 on this tree (`134bf959`).
+
+## C2399ba - one phrase for the sideways swipe
+
+- **The problem**: the same gesture had two names. The guide and the how-to-play card say "swipe sideways", the Dunes opening card said "Serpents: swipe sideways or Left/Right", and six advice lines in `main.gd` plus three in the HUD theme said "side swipe" - including the Meadow opening card's "Bees: side swipe/← →.", one chapter before the other phrasing appears.
+- **The fix**: every card line now says "swipe sideways", matching the guide. Nine lines in the game code and thirteen quoted strings across three tests.
+- Before/after at 390x844, swipe mode, Meadow opening card: "Bees: side swipe/← →." -> "Bees: swipe sideways/← →." - `docs/sprint-shots/c2399ba-swipe-wording-before.png` / `-after.png`. Probe: `docs/sprint-probes/c2399ba-swipe-wording.gd`.
+- Checked that the longer phrase does not wrap: the line still fits on one row at 390x844 in the opening card, and the failure-card advice lines were re-rendered too.
+- Full suite 114/114 on this tree (`e91663cc`).

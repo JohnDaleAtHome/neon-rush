@@ -79,7 +79,7 @@ func run():
  assert(buttons_inside(g), "every result action stays on a short screen")
  assert(g.secondary_grid.columns == 2, "the secondary actions pair up on a landscape card")
  assert(not (g.summary_scrolls() and g.summary_scroll.visible), "an ordinary result fits a landscape card whole")
- assert(g.message.text.contains("Distance:"), "the last result line is on the card")
+ assert(g.message.text.contains("pts distance"), "the last result line is on the card") # C2399at: the breakdown names its source
  assert(g.summary_rect.end.y <= g.action.get_global_rect().position.y + 0.5, "the whole summary sits above the action column")
  # A card taller than the window still scrolls instead of pushing a control off.
  # 1082x500 is the landscape content size the game lays out in, and a window of

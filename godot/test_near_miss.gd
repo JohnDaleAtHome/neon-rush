@@ -53,12 +53,12 @@ func run():
  g.chain_bonus = 25
  g.jump_bonus = 20
  g.score = 200
- assert(g.score_breakdown() == "Distance: 40 pts · Treats: 100 pts\n+25\u00a0chain · +20\u00a0jump · +15\u00a0near\u00a0miss")
+ assert(g.score_breakdown() == "40 pts distance · 100 pts treats\n+25\u00a0chain · +20\u00a0jump · +15\u00a0near\u00a0miss")
  g.chain_bonus = 0
  g.jump_bonus = 0
- assert(g.score_breakdown() == "Distance: 85 pts · Treats: 100 pts\n+15\u00a0near\u00a0miss")
+ assert(g.score_breakdown() == "85 pts distance · 100 pts treats\n+15\u00a0near\u00a0miss")
  g.risk_bonus = 0
- assert(g.score_breakdown() == "Distance: 100 pts · Treats: 100 pts")
+ assert(g.score_breakdown() == "100 pts distance · 100 pts treats")
  g.distance = 249
  g.update_hud()
  assert("249 / 250m" in g.progress_label.text)

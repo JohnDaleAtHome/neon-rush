@@ -334,8 +334,8 @@ func run():
  g.elapsed=47.0
  g.hearts=1;g.guard=0.0;g.hurt()
  assert(g.message.text.contains("0\u00a0pts / 0m / 0\u00a0treats / 0s"),"the results first paint starts all counters together")
- assert(g.message.text.contains("Distance: 0 pts · Treats: 0 pts"),"the first breakdown matches zero points")
- assert(g.format_breakdown_parts([1, 50, 0, 0, 0, 0]) == "Distance: 1 pt · Treats: 50 pts", "one distance point uses the singular unit")
+ assert(g.message.text.contains("0 pts distance · 0 pts treats"),"the first breakdown matches zero points")
+ assert(g.format_breakdown_parts([1, 50, 0, 0, 0, 0]) == "1 pt distance · 50 pts treats", "one distance point uses the singular unit")
  var opening_back_y: float = g.story_back.size.y
  for i in range(30): await process_frame
  # W26 cycle 720: the run time ticks with the same ease as the other
@@ -353,7 +353,7 @@ func run():
  assert(mid_lines[pts_idx].ends_with("/ " + expected_time), "the run time ticks with the count-up")
  var shown_pts: int = int(mid_lines[pts_idx].split(" ")[0].replace(",", ""))
  var breakdown_idx := pts_idx + 1
- while breakdown_idx < mid_lines.size() and not mid_lines[breakdown_idx].begins_with("Distance: "):
+ while breakdown_idx < mid_lines.size() and not mid_lines[breakdown_idx].ends_with("pts treats"):
   breakdown_idx += 1
  assert(breakdown_idx < mid_lines.size(), "the results card names the distance and treat points")
  var breakdown_lines := [mid_lines[breakdown_idx]]

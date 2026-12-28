@@ -818,7 +818,7 @@ func run():
  assert("254,123\u00a0pts / 54,321m / 1,432\u00a0treats" in g.message.text)
  assert("Best 254,123" in g.message.text)
  assert("CHASE - best 254,123 pts" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
- assert("Distance: 115,743 pts · Treats: 71,600 pts" in g.message.text)
+ assert("115,743 pts distance · 71,600 pts treats" in g.message.text) # C2399at: the breakdown names its source
  assert("+15,735\u00a0near\u00a0miss" in g.message.text)
  assert(g.format_result_number(12345678) == "12,345,678")
  assert(g.story_back.get_global_rect().end.y <= g.action.get_global_rect().position.y - 8.0)

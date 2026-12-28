@@ -13215,3 +13215,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399cx - discard confirmation in the browser (clean, no patch)
 - The pause card's DISCARD RUN & GO TO MENU opens a confirmation rather than exiting: the card asks "Exit Story Level 1 to the main menu?", states what Keep Run would cost, the points that would set the record and that there is no Story checkpoint; the corner button reads KEEP RUN and the last row becomes DISCARD & EXIT TO MENU?. A second touch on that row lands on the menu with the new best already shown. No patch.
+
+## C2399cy - touch scrolling in the settings sheet (clean, no patch)
+- Two touch drags inside SETTINGS at 390x844 scroll the sheet from the top down to RUN STATS and TOUCH LAYOUT, so nothing below the fold is stranded on a phone. Colorblind hazard swatches, the smaller-run-stats preview and the touch-layout toggles all render inside the card. No patch.
+- Recorded so it is not mistaken for a defect: on a profile with no Story save the menu's intro copy pushes the buttons about 70 px up, so BEGIN JOURNEY sits near y=400 and the y=501 row is not NEW STORY JOURNEY.

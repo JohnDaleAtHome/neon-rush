@@ -13200,3 +13200,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399ct - Story chapter clear cards 1-5 (clean, no patch)
 - New probe `docs/sprint-probes/c2399ct-chapter-cards.gd` forces each chapter's real end condition (dew for Neon Meadow, the level timer for the rest) and renders the clear card. All five are correct: the right chapter title, its story line, "<n> pts this chapter", "No hits taken." and the "Next: <chapter> · <goal>" line, with the single advance action over the chapter's own world.
 - Recorded shape: those cards hide NEW STORY JOURNEY, TURN SOUND, SETTINGS, THIS BROWSER STATS and the mode picker by design, so the only choice is to advance. Noted as a design question for Vic rather than a defect.
+
+## C2399cu [improve] - a browser tab switch now pauses the run
+- Defect: on the web build a run kept simulating while the tab was hidden. The game already pauses on `NOTIFICATION_APPLICATION_FOCUS_OUT` (main.gd 7398), so the intent was there, but a tab switch never reached that path - measured in the browser with the run live and `document.hidden` true, `paused` stayed false, and it was still false after switching back.
+- Fix: `install_web_visibility_pause()` in `_ready` (web only) registers a `visibilitychange` listener through `JavaScriptBridge.create_callback` and calls the same `toggle_pause()` the blur path uses. Nothing runs per frame; the callback object is kept referenced on `web_visibility_cb`.
+- Before/after in the browser (debug build, RUSH selected, run started): before, switch away and back left `paused=false` with the run still live. After, the run is `paused=true` with the action at RESUME RUN on return, and a tap on it resumes (`paused=false`). The state read while the tab is hidden is stale because `neonQA` only updates in `_process`, which the browser throttles - that is the readout, not the fix.
+- Full suite on this tree: 114/114 passed, 0 failed.

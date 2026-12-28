@@ -551,6 +551,20 @@ func box(size: Vector3, pos: Vector3, color: Color) -> MeshInstance3D:
  add_child(m)
  return m
 
+var web_visibility_cb = null
+# C2399cu: a browser tab switch is the same "the player looked away" event as
+# the window blur that already pauses a run on desktop, but the web build never
+# paused for it - a run kept simulating behind a hidden tab. Wire
+# document visibilitychange to that same pause, so taking a call or switching
+# apps comes back to a frozen run instead of one that played on.
+func install_web_visibility_pause():
+ if not OS.has_feature("web"): return
+ var doc = JavaScriptBridge.get_interface("document")
+ if doc == null: return
+ web_visibility_cb = JavaScriptBridge.create_callback(func(_args):
+  if doc.hidden and running and not paused: toggle_pause())
+ doc.addEventListener("visibilitychange", web_visibility_cb)
+
 func _ready():
  Input.joy_connection_changed.connect(func(device, _connected): held_lane_sticks.erase(device))
  # Godot's default focus map includes a D-pad but no confirm button here.
@@ -561,6 +575,7 @@ func _ready():
  if not InputMap.action_has_event("ui_accept", confirm):
   InputMap.action_add_event("ui_accept", confirm)
  preload("res://scripts/web_touch_cancel.gd").install()
+ install_web_visibility_pause()
  rng.randomize()
  shoot_star_rng.seed = 917331
  var env = WorldEnvironment.new()

@@ -1015,5 +1015,13 @@ func run():
  assert(g.message.position.y >= g.hud.position.y + g.hud.get_minimum_size().y, "the summary stays below the live HUD chip")
  assert(g.action.get_global_rect().end.y <= root.get_visible_rect().size.y)
  g.toggle_pause()
- print("PASS pause discard confirmation, keep run, restart checkpoint, menu, one-attempt accounting and long-card clearance")
+ # C2402: a hidden browser tab hands back the whole absence as one delta. The
+ # web-only clamp keeps that step at a tenth of a second; a normal frame and a
+ # desktop step are untouched, which is what keeps the suite's own hand-stepped
+ # clocks working.
+ assert(g.step_after_gap(30.0, 30000, true) == 0.1, "a tab-away frame is clamped on the web")
+ assert(g.step_after_gap(0.016, 16, true) == 0.016, "an ordinary web frame is untouched")
+ assert(g.step_after_gap(30.0, 30000, false) == 30.0, "desktop stepping is untouched")
+ assert(g.step_after_gap(0.5, 900, true) == 0.5, "a sub-second gap on the web is untouched")
+ print("PASS pause discard confirmation, keep run, restart checkpoint, menu, one-attempt accounting, long-card clearance and the tab-away frame clamp")
  quit()

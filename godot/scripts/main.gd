@@ -3162,7 +3162,23 @@ func update_feel(dt: float):
   var t: float = pop.age / pop.life
   lnode.modulate.a = 1.0 if t < 0.45 else 1.0 - (t - 0.45) / 0.55
 
+# C2402: a hidden browser tab stops the frame loop, and the first frame after
+# it comes back carries the whole absence as one delta. Everything downstream
+# is dt-scaled, so a measured 30-second absence advanced a live run 451m with
+# no hazard ever landing - a free Daily clear for anyone who switches tabs.
+# Cap that one step on the web only, so a normal frame is never altered and the
+# desktop tests that step the clock by hand keep working.
+var last_frame_ms := 0
+
+func step_after_gap(dt: float, gap_ms: int, web: bool) -> float:
+ if web and gap_ms > 1000: return minf(dt, 0.1)
+ return dt
+
 func _process(dt):
+ if OS.has_feature("web"):
+  var now_ms := Time.get_ticks_msec()
+  dt = step_after_gap(dt, now_ms - last_frame_ms if last_frame_ms > 0 else 0, true)
+  last_frame_ms = now_ms
  if OS.has_feature("web") and OS.has_feature("debug"):
   var debug_entities = []
   for item in entities: debug_entities.append({"kind":item.get_meta("kind"),"x":item.position.x,"z":item.position.z,"lane":item.get_meta("lane",-1)})

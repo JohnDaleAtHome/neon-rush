@@ -13067,3 +13067,21 @@ so the frame-delta path it fixes is not reachable from a synthetic visibility ch
   run, the teaching card showing instead. The up-swipe after the fix:
   [after-up](sprint-shots/c2399bg-swipe-hint-after-up.png).
 - Full suite 114/114 on this tree (`c3e93ad9`).
+
+### The exported build's touch control path, driven with real touch events (Dec 29, 02:19-02:23 SGT)
+
+First time the shipped artifact has been driven with `Input.dispatchTouchEvent` rather than mouse
+events or in-engine calls. All of it on the build that carries C2399bg, 390x844 unless noted:
+- **Pads work under touch**: a touch tap on JUMP puts Mochi in the air with its landing shadow on
+  the road (`docs/sprint-shots/c2399bh-touch-jump-pad.png`), and a touch tap on PAUSE opens the
+  pause card with the run summary and the six buttons (`c2399bh-touch-pause.png`).
+- **A mid-run rotation reflows and keeps taking swipes**: rotated to 844x390 in the middle of a
+  Story run, the chip, teaching card and PAUSE re-laid out, the pads moved to the bottom centre,
+  and a touch swipe moved Mochi a lane (`c2399bh-rotate-landscape-swipe.png`). Rotated back to
+  390x844 the same swipe still registers (`c2399bh-rotate-back-portrait.png`).
+- **Settings scrolls by drag**: two touch drags up the panel took it from SOUND to RUN STATS and
+  TOUCH LAYOUT (`c2399bh-settings-open.png` -> `c2399bh-settings-scrolled.png`), so every setting is
+  reachable on a phone without a keyboard.
+- No defect found in this path; recorded so the next agent does not re-drive it. Menu coordinate
+  map at 390x844, useful for probes: BEGIN JOURNEY 393, STORY 455, NEW STORY JOURNEY 505, TURN
+  SOUND ON 557, SETTINGS 609, THIS BROWSER STATS 661; pads at y=790, PAUSE at (318,80).

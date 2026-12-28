@@ -3905,6 +3905,16 @@ func _process(dt):
    spawn_wave()
    spawn_time = 1.7 if mode == "chase" or (mode == "story" and level == 4) else 1.3 if mode in ["easy", "normal", "hard"] else 2.5
    if tuning.get("l4_ease", false) and mode == "story" and level == 4: spawn_time = 2.2
+  # C2394: the frost crossing rings each of its last three seconds (C2288) and
+  # its own comment calls it "timed like a Story chapter" - but a Story
+  # chapter's last seconds only warmed the bar (C2289) and stayed silent, so
+  # the one cue that says the chapter is about to end was missing from the four
+  # chapters that work exactly the same way. Ring the same rising bell here.
+  if mode == "story" and level in [1, 2, 3, 4]:
+   var chapter_left := story_piece_seconds_left()
+   if chapter_left <= 3 and chapter_left < frost_tick_second:
+    frost_tick_second = chapter_left
+    sound("bell", [1.5, 1.35, 1.2][clampi(3 - chapter_left, 0, 2)], -19.0)
   if mode == "mission":
    mission_time += dt
    # C2288: the frost crossing runs on an 18s clock with no sound as it drains;

@@ -164,6 +164,19 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   firefly, turtle) and the Palace has the Guardian, so no level is missing its
   beat.
 
+- Callout and action-word rules (C2379/C2380/C2384, checked and locked - do not
+  re-investigate, and re-run their measurements after touching any of them):
+  the nearer hazard's action word always wins a collision; a callout retires
+  when a word arrives under it, except an announcement (important), which keeps
+  its place; a callout must fit inside 88% of the screen width and its text top
+  must stay under the HUD/banner ceiling. Probes: /tmp/c2379-cues.gd,
+  /tmp/c2380-popcue.gd (both seeded). Measured after: 0 of 1200 frames with two
+  words or a word and a callout overlapping by 28% or more, both modes, both
+  sizes.
+- Probe trap (frozen fade, C2383): a capture taken with `set_process(false)`
+  renders a card's text but no buttons, because panel alpha follows beat_fade_t
+  in _process. Set `panel.modulate.a = 1.0` before saving, or the probe will
+  "find" a broken card that does not exist.
 - Probe trap (C2268): `options.light` is the "Fewer visual effects" quality
   switch (main.gd:81, 7401), not a light theme - there is no light theme. A
   probe that flips it renders the same dark scene, so any contrast comparison

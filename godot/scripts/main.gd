@@ -158,6 +158,7 @@ var dimmer: ColorRect
 var scene_props: Array[Node3D] = []
 # C2399ah: props that draw as one MultiMesh keep their own per-instance scroll.
 var batched_props: Array = []
+var scenery_batches: Array = []
 var sky_stars: MultiMeshInstance3D
 # W26 cycle 4: gentle twinkle on 36 hero stars (base transform + phase each).
 # Feel-gated: reduced motion and light quality keep the sky perfectly still.
@@ -3371,6 +3372,8 @@ func _process(dt):
    for p in scenery.get_children():
     p.position.z += speed * dt
     if p.position.z > 10: p.position.z -= 85
+   for b in scenery_batches:
+    if is_instance_valid(b): b.sync_followers()
   if bridge_rail and bridge_rail.visible:
    bridge_rail.position.z = fposmod(bridge_rail.position.z + speed * dt, RAIL_SPAN)
  distance += speed * dt
@@ -5988,31 +5991,43 @@ func build_scenery():
  for side in [-1,1]:
   var plane = box(Vector3(24,0.1,150), Vector3(side * 15.7,-0.18,-62), Color("77708e"))
   side_planes.append(plane)
+ # C2399as: the sixteen trees keep their own nodes (they wrap one by one) but
+ # their sixty-four meshes draw as four multi-meshes, one per mesh kind, with
+ # the instances re-read from the tree nodes each frame.
+ var tree_nodes: Array = []
  for i in range(16):
   var side = -1 if i % 2 == 0 else 1
   var tree = Node3D.new()
   tree.position = Vector3(side*(6.5+(i%3)*1.8),0,-i*5-10)
   scenery.add_child(tree)
-  var trunk = MeshInstance3D.new()
-  var cylinder = CylinderMesh.new()
-  cylinder.top_radius = 0.10
-  cylinder.bottom_radius = 0.22
-  cylinder.height = 3.2
-  trunk.mesh = cylinder
-  trunk.position.y = 1.6
-  trunk.material_override = material(Color("6e4526"))
-  tree.add_child(trunk)
-  for j in range(3):
-   var canopy = MeshInstance3D.new()
-   var foliage = SphereMesh.new()
-   foliage.radius = 1.1-j*0.15
-   foliage.height = 1.6-j*0.15
-   foliage.radial_segments = 9
-   foliage.rings = 5
-   canopy.mesh = foliage
-   canopy.position = Vector3((j-1)*0.6,3.0+j*0.40,(j%2)*0.4)
-   canopy.material_override = material(Color("c27a35") if j%2 == 0 else Color("a96632"))
-   tree.add_child(canopy)
+  tree_nodes.append(tree)
+ var trunk_mesh := CylinderMesh.new()
+ trunk_mesh.top_radius = 0.10
+ trunk_mesh.bottom_radius = 0.22
+ trunk_mesh.height = 3.2
+ var trunk_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+ trunk_batch.kind = "scenery_trunk"
+ add_child(trunk_batch)
+ trunk_batch.setup(trunk_mesh, material(Color("6e4526")), [], Callable())
+ trunk_batch.followers = tree_nodes
+ trunk_batch.follower_local.append(Transform3D(Basis.IDENTITY, Vector3(0,1.6,0)))
+ trunk_batch.multimesh.instance_count = 16
+ scenery_batches.append(trunk_batch)
+ for j in range(3):
+  var foliage := SphereMesh.new()
+  foliage.radius = 1.1-j*0.15
+  foliage.height = 1.6-j*0.15
+  foliage.radial_segments = 9
+  foliage.rings = 5
+  var canopy_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+  canopy_batch.kind = "scenery_canopy"
+  add_child(canopy_batch)
+  canopy_batch.setup(foliage, material(Color("c27a35") if j%2 == 0 else Color("a96632")), [], Callable())
+  canopy_batch.followers = tree_nodes
+  canopy_batch.follower_local.append(Transform3D(Basis.IDENTITY, Vector3((j-1)*0.6,3.0+j*0.40,(j%2)*0.4)))
+  canopy_batch.multimesh.instance_count = 16
+  scenery_batches.append(canopy_batch)
+ for b in scenery_batches: b.sync_followers()
 
 # Lantern rails give the open-sky Moonbridge (Classic and Chase) its own sides
 # and a sense of speed. They stand outside the track edges, clear of every lane.

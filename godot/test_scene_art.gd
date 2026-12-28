@@ -22,7 +22,13 @@ func run():
  assert(g.scenery.get_child_count() == 16)
  for tree in g.scenery.get_children():
   assert(absf(tree.position.x) >= 6.5)
-  assert(tree.get_child_count() == 4)
+  # C2399as: the trees keep their nodes but their meshes draw as four batches,
+  # each holding one instance per tree.
+  assert(tree.get_child_count() == 0)
+ assert(g.scenery_batches.size() == 4)
+ for b in g.scenery_batches:
+  assert(b.multimesh.instance_count == 16)
+  assert(b.followers.size() == 16)
  g.apply_world(5)
  # C2399ao: the columns and caps draw as two multi-meshes, so the node count is
  # the thirty lanterns; the shoulder clearance is checked on the batch data too.

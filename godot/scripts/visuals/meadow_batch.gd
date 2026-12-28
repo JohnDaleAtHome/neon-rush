@@ -8,6 +8,10 @@ extends MultiMeshInstance3D
 ## the result is pixel-identical to the nodes it replaces.
 
 var kind := ""
+# Instances that ride a moving node: the node keeps its own wrap, and the batch
+# re-reads its position each frame instead of advancing on its own.
+var followers: Array = []
+var follower_local: Array[Transform3D] = []
 var base_x := PackedFloat32Array()
 var base_y := PackedFloat32Array()
 var base_z := PackedFloat32Array()
@@ -33,6 +37,15 @@ func setup(mesh: Mesh, mat: Material, entries: Array, bank_height: Callable) -> 
 
 func _push(i: int) -> void:
 	multimesh.set_instance_transform(i, Transform3D(inst_basis[i], Vector3(base_x[i], base_y[i], base_z[i])))
+
+# Copy each follower's current transform into its instance.
+func sync_followers() -> void:
+	if followers.is_empty() or follower_local.is_empty(): return
+	var off: Transform3D = follower_local[0]
+	for i in range(followers.size()):
+		var node: Node3D = followers[i]
+		if not is_instance_valid(node): continue
+		multimesh.set_instance_transform(i, node.transform * off)
 
 # Same step main applies to a prop node: move z, wrap past 10 back 145, then
 # re-seat the instance on the bank for its new z.

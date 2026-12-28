@@ -12524,4 +12524,4 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Story chapters 1-4 now ring the same bell, at the same pitches (1.5, 1.35, 1.2) and the same -19 dB, driven by the same once-per-second guard, so the two timed runs sound identical and the cue cannot double-fire.
 - Measured with `docs/sprint-probes/c2394-story-chapter-tick.gd`, which plays each chapter and records every change of the once-per-second guard: chapters 1, 2 and 3 each ring exactly at 3s, 2s and 1s left; the untimed Meadow (level 0) rings nothing; chapter 4 ends early in a probe that cannot dodge the Shadow, so its ring is the same condition as the other three and was not observed end-to-end here.
 - Nothing else changed: no timing, speed, spawn, scoring or difficulty number touched, and the cue is audio only, so reduced motion and light mode are unaffected.
-- Tests: 113/113 on `PLACEHOLDER` (`/tmp/logs-c2394g`), recorded before push.
+- Tests: 113/113 on `b7c988ec` (`/tmp/logs-c2394g`), recorded before push.

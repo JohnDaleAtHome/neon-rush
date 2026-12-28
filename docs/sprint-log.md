@@ -12583,3 +12583,11 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - The helper is unit-checked in `godot/test_pause_guard.gd`: a 30s tab-away frame clamps to 0.1 on the web, an ordinary 16ms frame is untouched, a 900ms gap is untouched, and a desktop step of 30s stays 30s. Suite count stays 113.
 - Honest limit: the web branch itself cannot be exercised from the desktop test run, so what is proven is the rule and the desktop path; the browser path is proven by construction plus the measurement above. Anyone with a browser can confirm it by hiding the tab mid-run and watching the distance on return.
 - Tests: 113/113 on `1e0d4c93` (`/tmp/logs-c2402g`), recorded before push.
+
+## C2403 - A click in the play area jumps, the way a tap does
+
+- The game is played in a browser, and in a desktop browser a click arrives as a mouse event, not a touch. The play area only listened for touch, so the same gesture that jumps on a phone did nothing on a laptop - the first thing most people try when they open the page. The on-screen buttons did work, because they are ordinary controls, which is what made the gap easy to miss.
+- The click now goes through the same rule the touch path uses: a press and release in the play area with no drift jumps, and a click anywhere the touch path would not treat as a play-area tap is left alone, so the HUD, the banner, the pause button and the control strip keep their own clicks. It honours the same "Tap to jump" setting, and it is kept in its own state (`mouse_tap_active`, `mouse_tap_origin`) so a mouse release can never consume a live touch gesture's release.
+- Measured with `docs/sprint-probes/c2403-mouse-tap.gd`, which posts real mouse events at 320x568: a click in the middle of the play area jumps (height 0.00 to 0.41, velocity 7.70); a click in the HUD band does nothing; a click on the control strip does nothing; and with "Tap to jump" off, a play-area click does nothing.
+- Nothing else changed: no timing, speed, spawn, scoring or difficulty number touched, and the touch and keyboard paths are untouched.
+- Tests: 113/113 on `PLACEHOLDER` (`/tmp/logs-c2403g`), recorded before push.

@@ -116,6 +116,10 @@ var touch_origin = Vector2.ZERO
 var touch_active = false
 var touch_index = -1
 var touch_moved = false
+# C2403: the mouse tap the desktop browser needs, kept separate from the touch
+# state machine so the two can never consume each other's release.
+var mouse_tap_active := false
+var mouse_tap_origin := Vector2.ZERO
 # C2308: a lane swipe that stops short of the threshold used to do nothing and
 # say nothing, so a player with a short thumb travel had no idea why the lane
 # never changed. Hint once per run; the Settings lane-swipe step is the fix.
@@ -6980,6 +6984,7 @@ func _exit_tree():
  preload("res://scripts/web_touch_cancel.gd").dispose()
 
 func reset_touch_gesture():
+ mouse_tap_active = false
  touch_active = false
  touch_index = -1
  touch_moved = false
@@ -7123,6 +7128,20 @@ func _input(event):
   return
  if event is InputEventJoypadButton and handle_card_joypad(event):
   get_viewport().set_input_as_handled()
+  return
+ # C2403: in a desktop browser a click arrives as a mouse event, not a touch,
+ # so the play area ignored it - the same gesture jumps on a phone, and a
+ # laptop player's first instinct does nothing. Run the click through the same
+ # tap rule the touch path uses: a press and release inside the play area with
+ # no drift jumps, and clicks on the HUD, the banner or the control strip are
+ # left alone so the buttons under them still get their own click.
+ if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and running and not paused and popup_stack.is_empty() and options.tap and (not unlock or playable_sea_exit()):
+  if event.pressed:
+   mouse_tap_active = true
+   mouse_tap_origin = event.position
+  elif mouse_tap_active:
+   mouse_tap_active = false
+   if mouse_tap_origin.distance_to(event.position) <= sqrt(TAP_DRIFT_SQUARED) and tap_in_play_area(event.position): input_action(0)
   return
  # Consume releases even in menus/pause so canceled IDs cannot leak into a later tap.
  var web_canceled = event is InputEventScreenTouch and not event.pressed and preload("res://scripts/web_touch_cancel.gd").consume(event.index)

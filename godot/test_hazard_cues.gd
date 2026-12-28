@@ -57,5 +57,45 @@ func run():
   obstacle.position.z = 1.1
   g.refresh_hazard_cues()
   assert(not word.visible and obstacle.visible)
- print("PASS actionable upright JUMP/SLIDE/DODGE cues, including rotated low hazards and sea waves")
+ # C2379: two visible action words must never print on top of each other.
+ # The queue rule above only covers 5.2 m in one lane, and the far-word mute
+ # only covers words past 25 m, so a near word and a word queued behind it in
+ # the same lane used to overprint once they were far enough apart to escape
+ # the queue rule and close enough to escape the mute. The farther word now
+ # gives way to the nearer one wherever they land on the same pixels.
+ for hz in g.entities:
+  if is_instance_valid(hz): hz.queue_free()
+ g.entities.clear()
+ await process_frame
+ var near_obstacle = g.box(Vector3(1.4,0.4,1.2), Vector3(g.LANES[1], 0.4, -24.0), g.hazard_color("beam"))
+ near_obstacle.set_meta("kind", "beam")
+ near_obstacle.set_meta("lane", 1)
+ g.add_cue(near_obstacle, "beam")
+ g.entities.append(near_obstacle)
+ var near_word := near_obstacle.get_meta("action_cue") as Label3D
+ var far_obstacle = g.box(Vector3(1.4,0.8,1.2), Vector3(g.LANES[1], 0.4, -26.0), g.hazard_color("tall"))
+ far_obstacle.set_meta("kind", "tall")
+ far_obstacle.set_meta("lane", 1)
+ g.add_cue(far_obstacle, "tall")
+ g.entities.append(far_obstacle)
+ var far_word := far_obstacle.get_meta("action_cue") as Label3D
+ # 26 m behind: the two words land on each other, so only the near one shows.
+ near_word.show(); far_word.show()
+ g.refresh_hazard_cues()
+ assert(near_word.visible, "The nearer word keeps the space")
+ assert(not far_word.visible, "A word queued 26 m back may not print on the near word")
+ # Far enough back to clear the near word: the word returns.
+ far_obstacle.position.z = -38.0
+ near_word.show(); far_word.show()
+ g.refresh_hazard_cues()
+ assert(near_word.visible and far_word.visible, "A word clear of the near word keeps its place")
+ # Out of the queue rule's reach but still on the near word's pixels: hidden.
+ far_obstacle.position.z = -30.0
+ near_word.show(); far_word.show()
+ g.refresh_hazard_cues()
+ assert(near_word.visible and not far_word.visible, "The screen rule covers what the queue rule misses")
+ far_obstacle.queue_free()
+ near_obstacle.queue_free()
+ await process_frame
+ print("PASS actionable upright JUMP/SLIDE/DODGE cues, including rotated low hazards, sea waves and screen-space de-overlap")
  quit()

@@ -5635,6 +5635,31 @@ func refresh_hazard_cues():
 # landscape, under 40% of a word, and portrait is clean past 6.4 m.
 const CUE_QUEUE_GAP := 5.2
 
+# C2379: the same-lane queue rule above and the far-word mute in dim_far_cues
+# both look at distance, and distance does not decide whether two words land on
+# the same pixels. A word 24 m back in the same lane projects onto the near
+# word as the lane narrows to the vanishing point, and a word in a neighbouring
+# lane does the same once both are close - measured on normal runs, 68 of 1200
+# portrait chase frames and 134 of 1200 landscape chase frames had two visible
+# action words overlapping by more than a quarter of a word, 100% at worst
+# ("SLIDE" and "BRIDGE" printed into one unreadable word while both mattered).
+# The nearer word wins the space, as in C2226: it is the obstacle that reaches
+# the player first, and the hidden word returns the moment the near one passes.
+const CUE_WORD_OVERLAP := 0.28
+
+func cue_screen_rect(cue: Label3D) -> Rect2:
+ # Same em measurement scale_hazard_cue uses, so the box tracks the rendered
+ # size of the word rather than its untransformed one.
+ if camera == null or not cue.is_inside_tree(): return Rect2()
+ var em_world: float = cue.font_size * cue.pixel_size * cue.scale.y
+ var center: Vector2 = camera.unproject_position(cue.global_position)
+ var top: Vector2 = camera.unproject_position(cue.global_position + Vector3.UP * em_world)
+ var em_px: float = center.distance_to(top)
+ if em_px <= 0.0: return Rect2()
+ var word_w: float = em_px * 0.60 * maxf(float(cue.text.length()), 1.0)
+ var word_h: float = em_px * 1.15
+ return Rect2(center - Vector2(word_w * 0.5, word_h * 0.5), Vector2(word_w, word_h))
+
 func deoverlap_hazard_cues():
  var live: Array = []
  for hazard in entities:
@@ -5657,6 +5682,24 @@ func deoverlap_hazard_cues():
    if near_z - behind.position.z > CUE_QUEUE_GAP: continue
    var behind_cue: Label3D = live[j][2]
    if behind_cue.visible: behind_cue.hide()
+ # C2379: whatever the lanes and the distances say, a word that would print on
+ # top of a nearer word gives way to it.
+ var placed: Array[Rect2] = []
+ for i in range(live.size()):
+  var cue: Label3D = live[i][2]
+  if not cue.visible: continue
+  var rect := cue_screen_rect(cue)
+  if rect.size.x <= 0.0: continue
+  var collides := false
+  for other in placed:
+   var inter: Rect2 = rect.intersection(other)
+   if inter.size.x <= 0.0 or inter.size.y <= 0.0: continue
+   var smaller: float = minf(rect.size.x * rect.size.y, other.size.x * other.size.y)
+   if smaller > 0.0 and (inter.size.x * inter.size.y) / smaller >= CUE_WORD_OVERLAP:
+    collides = true
+    break
+  if collides: cue.hide()
+  else: placed.append(rect)
 
 # C2314: same-lane queues were handled by C2226/C2227 inside 5.2m, but two
 # hazards in adjacent lanes project their action words a few pixels apart once

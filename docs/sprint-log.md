@@ -12556,3 +12556,9 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 
 - The web build can be rotated in the middle of a run, which no probe had done (`docs/sprint-probes/c2398-midrun-rotate.gd`). Started the Palace fight at 320x568, resized the viewport to 844x390 mid-run, then back: the HUD stays clear of PAUSE at both sizes, no control ends off-screen, the banner re-fits from 170 to 120 and back to 170 tall, the button row re-flows to four buttons in landscape, and the world stays framed. Frames: `docs/sprint-shots/c2398-rotate-midrun-844x390.png`, `docs/sprint-shots/c2398-rotate-back-320x568.png`.
 - No game change this cycle, so the tree stayed at the verified `172874f5`.
+
+## C2399 - Silver Dunes swept, the last chapter without a recent pass, no change
+
+- Played chapter 2 of 6 end to end at 320x568 (`docs/sprint-probes/c2388-story-chapter-sweep.gd` with level 1, frames `docs/sprint-shots/c2399-silver-dunes-320x568.png`): the opening banner teaches craters and serpents, the progress line climbs 0 to 68% while the chapter clock falls 25s to 5s, the halfway callout lands above it, the last seconds swap to "SURVIVE 5s · THEN LIFT THE LANTERN", the serpent's DODGE word and the crater's JUMP word are legible over sand, and the clear card names the chapter, the points and the next chapter.
+- One thing worth recording for the pending C2370 decision: this is the chapter where the missing plate costs the most. Its clear card puts "700 pts this chapter" and "Next: Cinnamon Grove · help the firefly" on bright sand and a lit wall, which is the worst background of the six - the mockup I sent was rendered on Cinnamon Grove, so the Dunes is the frame that would show the largest gain.
+- No game change this cycle, so the tree stayed at the verified `a7fda557`.

@@ -53,7 +53,13 @@ func arrange(game):
     var spacing: int = game.message.get_theme_constant("line_spacing")
     hint_bottom = game.message.position.y + font.get_height(font_size) * lines + spacing * maxi(0, lines - 1)
    menu_top = clampf(hint_bottom + 10.0, menu_top, maxf(room, menu_top))
-  game.panel.position=Vector2(d.x-367,menu_top if d.y<650 else 300)
+  # C2399bs: the button column keeps a 27px right margin only while it is the
+  # 340px default wide. A long mode label widens the column to its minimum
+  # (392px at 844x390), and a fixed d.x-367 then pushed its right edge past the
+  # viewport - the mode chevron and the button borders were cut off on a
+  # rotated phone. Measure the column instead of assuming 340.
+  var column_w: float = maxf(game.panel.size.x, game.panel.get_combined_minimum_size().x)
+  game.panel.position=Vector2(d.x-27.0-column_w,menu_top if d.y<650 else 300)
  else:
   game.message.position=Vector2((d.x-354)/2,22);game.message.size=Vector2(354,110)
   var art_top=maxf(136,game.message.position.y+game.message.size.y+8)

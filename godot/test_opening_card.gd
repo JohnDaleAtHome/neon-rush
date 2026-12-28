@@ -33,17 +33,35 @@ func run():
  g.stats["story"].erase("reunions")
  g.return_menu()
  assert("Start in Neon Meadow.\nCollect 6 dew drops, then take the vial.\nThe vial is your first bridge piece." in g.message.text)
- for dims in [Vector2i(390,844),Vector2i(844,500),Vector2i(1280,800)]:
+ # C2399bs: 844x390 is the rotated-phone size the column used to overrun.
+ for dims in [Vector2i(390,844),Vector2i(844,500),Vector2i(844,390),Vector2i(1280,800)]:
   root.size=dims;await process_frame;g.adapt_layout()
   assert(g.opening_card.visible)
   var art=g.opening_card.get_global_rect();var message=g.message.get_global_rect();var panel=g.panel.get_global_rect()
   print("BOUNDS ",dims," art=",art," message=",message," panel=",panel)
   assert(not art.intersects(message) and not art.intersects(panel))
+  # The button column must sit inside the viewport on both sides: a long mode
+  # label widens it past the 340px default and used to push its right edge,
+  # cutting the mode chevron and the button borders off a rotated phone.
+  var vp_w: float = root.get_visible_rect().size.x
+  assert(panel.position.x >= 8.0 and panel.end.x <= vp_w - 8.0, "menu column inside the viewport: panel=%s vp=%s" % [panel, vp_w])
+  for c in g.panel.get_children():
+   if c.visible:
+    var cr: Rect2 = c.get_global_rect()
+    assert(cr.end.x <= vp_w - 8.0 + 0.5, "%s stays inside the column: %s" % [c.name, cr])
   var ribbon: Label = g.opening_card.get_node("FestivalRibbon")
   assert(ribbon.is_visible_in_tree())
   assert(("lanterns lit for" in ribbon.text) == (art.size.x >= 500.0))
   for c in g.panel.get_children():
    if c.visible:assert(c.get_global_rect().end.y<=root.get_visible_rect().end.y+1)
+ # C2399bs: the illustrated landscape menu widens the column past its 340
+ # default (392 measured at 844x390), which used to push the right edge and the
+ # mode chevron off screen. Arrange the wide column and check it still fits.
+ root.size=Vector2i(844,390);await process_frame;g.adapt_layout()
+ g.panel.size.x = 392.0
+ g.opening_card.arrange(g)
+ var wide: Rect2 = g.panel.get_global_rect()
+ assert(wide.end.x <= root.get_visible_rect().size.x - 8.0, "a wide menu column keeps its right margin: %s" % wide)
  var daily_index: int = g.mode_names.find("daily")
  g.stats["daily"] = {"best": 123456789}
  g.stats["daily_last_date"] = g.daily_date()

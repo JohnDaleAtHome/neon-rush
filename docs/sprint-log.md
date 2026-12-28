@@ -12973,3 +12973,13 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Before/after at 390x844, swipe mode, Meadow opening card: "Bees: side swipe/← →." -> "Bees: swipe sideways/← →." - `docs/sprint-shots/c2399ba-swipe-wording-before.png` / `-after.png`. Probe: `docs/sprint-probes/c2399ba-swipe-wording.gd`.
 - Checked that the longer phrase does not wrap: the line still fits on one row at 390x844 in the opening card, and the failure-card advice lines were re-rendered too.
 - Full suite 114/114 on this tree (`e91663cc`).
+
+### C2399bb - smallest supported size audit (320x480)
+
+Five surfaces rendered at 320x480, the smallest size the game is laid out for: menu, story play, story failure card, Guardian fight, Chase run.
+- Menu: the art card's festival caption ("MOON FESTIVAL - lanterns lit for Chang'e") stays inside the card with margin on both sides; the seven-button stack ends well above the bottom edge. No clipping.
+- Story play: the four-row chip, the opening card and the LEFT/JUMP/RIGHT row all fit; the card's plate sits behind its text as intended.
+- Story failure card: heading, body, plate and all three buttons fit with nothing cut off.
+- Guardian fight: the five-row chip ends above the announcement banner, and the four-button row (including FIRE) fits.
+- Chase: the five-row chip (including the TOO CLOSE row) fits and the two message lines stack under it without overlapping it.
+- Shots: `c2399bb-small-menu.png`, `c2399bb-small-play.png`, `c2399bb-small-fail.png`, `c2399bb-boss-320.png`, `c2399bb-chase-320.png`. Audit only, no code change, so no fresh suite run.

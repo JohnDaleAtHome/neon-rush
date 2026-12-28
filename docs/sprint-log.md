@@ -12993,3 +12993,16 @@ Full suite, fresh logs (`/tmp/logs-c2399bc`, four batches): 114/114 passed, 0 fa
 ### Deploy candidate refreshed - exported and booted from `ab163816` (Dec 29, 01:39 SGT)
 
 `docs/deploy-candidate.md` was written against the Dec 28 tree, and the local candidate artifact had been exported from `ecee1077`, so both were behind the current tree. Re-exported the Web build from `ab163816` and booted it in Chrome at 390x844 with the export's own MIME types: it loads and draws the menu - `docs/sprint-shots/c2399bd-web-candidate.png`. Numbers on that page brought up to date (336 commits since the live build, 118 of them `[improve]`; suite 114/114 on `e71b0aea`). Nothing uploaded, nothing published - the live build is still `f074efc3` and the page still loads (checked the same minute).
+
+### Input latency and the endless "beam" advice (measured Dec 29, no change)
+
+- Injected the keys through `Input.parse_input_event` on a Classic run and counted frames to the
+  effect: a lane change lands on the next frame (1 frame, ~16ms), a jump starts rising on the
+  second frame (2 frames). Nothing to fix; the input path adds no buffering of its own. Probe
+  scratch: `/tmp/probe_latency.gd`.
+- Slide does not fire in the endless modes (Down left `slide_time` at 0). That is by design -
+  arches only spawn in story levels 2-4, the frost crossing and Chase (`main.gd:7708`) - and the
+  SLIDE pad is already hidden where no arch can arrive (C2237). The endless failure-advice map
+  still carries "beam" entries ("An arch ended the run." / "Overhead arch: use SLIDE as it
+  nears."); they are unreachable because nothing in an endless run sets `last_hit_kind` to
+  "beam". Left in place as part of the shared map, not a player-facing bug.

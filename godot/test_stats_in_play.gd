@@ -612,7 +612,7 @@ func run():
   assert(("Tall block: use LEFT/RIGHT, don't jump." if classic_buttons else "Tall: side swipe or Left/Right. No jump.") in g.message.text, "%s explains the lane change" % classic_mode)
   var expected_retry: String = {"easy": "RETRY CHILL", "normal": "RETRY CLASSIC", "hard": "RETRY RUSH"}[classic_mode]
   assert(g.action.text == expected_retry, "%s names the selected mode" % classic_mode)
-  assert(g.message.text.begins_with(expected_retry.trim_prefix("RETRY ") + " RUN COMPLETE"))
+  assert(g.message.text.begins_with(expected_retry.trim_prefix("RETRY ") + " RUN OVER"))
   g.on_action()
   assert(g.running and g.mode == classic_mode, "%s retries the same mode" % classic_mode)
 
@@ -622,7 +622,7 @@ func run():
  g.finish_run("test")
  g.mode_select.select(1)
  g.mode_select.item_selected.emit(1)
- assert(g.action.text == "START CHILL" and g.message.text.begins_with("RUSH RUN COMPLETE"))
+ assert(g.action.text == "START CHILL" and g.message.text.begins_with("RUSH RUN OVER"))
 
  # The result remedy names the selected input without relying on hazard color.
  var hazard_original_buttons = g.options.buttons

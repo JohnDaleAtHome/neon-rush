@@ -31,7 +31,7 @@ func run():
  check(not g.running and g.action.text == "RETRY CHILL" and g.action.has_focus(), "the defeat card is up with its action focused")
  # The press the player was already mashing must not leave the card.
  await press_space()
- check(not g.running and g.message.text.contains("RUN COMPLETE"), "an in-flight jump press does not restart the run")
+ check(not g.running and g.message.text.contains("RUN OVER"), "an in-flight jump press does not restart the run")
  # The same press works once the window has passed, so retry is not delayed.
  var t0 := Time.get_ticks_msec()
  while Time.get_ticks_msec() - t0 < 450: await process_frame

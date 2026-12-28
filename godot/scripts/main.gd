@@ -6330,7 +6330,11 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # W26 cycle 159: a mission that ends with the Guardian alive still read
  # "RUN COMPLETE" - name the failure as plainly as the success. Display only.
  var beat_title = "RUN COMPLETE"
- if mode in ["easy", "normal", "hard", "chase"]: beat_title = "%s RUN COMPLETE" % display_mode(mode)
+ # C2399ax: an endless or daily run ends on a single hit, so its card read
+ # "<MODE> RUN COMPLETE" over the line "A hit ended the run." - the title
+ # claimed a finished run over a failure. Chase and Mission already name
+ # their endings (CAUGHT, MISSION FAILED); these four now say RUN OVER.
+ if mode in ["easy", "normal", "hard", "chase"]: beat_title = "%s RUN OVER" % display_mode(mode)
  if mode == "mission": beat_title = "MISSION COMPLETE" if boss_hp <= 0 else "MISSION FAILED"
  if not title_override.is_empty(): beat_title = title_override
  # Name the distance record after the live HUD disappears, without

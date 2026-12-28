@@ -153,9 +153,9 @@ func run():
   g.distance = 160.9
   g.score = 380
   g.finish_run("A hit ended the run.")
-  assert(g.message.text.begins_with(g.display_mode(tie_mode) + " RUN COMPLETE"))
+  assert(g.message.text.begins_with(g.display_mode(tie_mode) + " RUN OVER"))
   assert("Matched best distance: 160m" in g.message.text and int(g.stats[tie_mode].distance) == 160)
- for result in [[401, 161, "CLASSIC SCORE + DISTANCE RECORDS"], [400, 161, "CLASSIC DISTANCE RECORD"], [401, 160.9, "CLASSIC RUN COMPLETE"]]:
+ for result in [[401, 161, "CLASSIC SCORE + DISTANCE RECORDS"], [400, 161, "CLASSIC DISTANCE RECORD"], [401, 160.9, "CLASSIC RUN OVER"]]:
   g.mode = "normal"
   g.stats.normal = {"best":400,"distance":160,"treats":3,"seconds":40,"runs":1}
   g.start_level()

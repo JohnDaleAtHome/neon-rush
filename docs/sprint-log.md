@@ -12985,3 +12985,7 @@ Five surfaces rendered at 320x480, the smallest size the game is laid out for: m
 - Shots: `c2399bb-small-menu.png`, `c2399bb-small-play.png`, `c2399bb-small-fail.png`, `c2399bb-boss-320.png`, `c2399bb-chase-320.png`. Audit only, no code change, so no fresh suite run.
 
 Note on what a small window actually renders (checked Dec 29, with C2399bb). The project base is 390x844 with `canvas_items` stretch and aspect `expand`, so a 320x480 window does not get a 320-wide layout: the scale is 480/844 = 0.57 and the logical canvas becomes 562x844. Every small-window check above was therefore a check of a 562x844 canvas at a 0.67 aspect, which is still the widest-relative-to-height layout the game will meet, but the text a player sees on that screen is 0.57 of its logical size. Anything that reads tight at 390x844 would read tighter there. Re-checked the settings panel the same way: its scroll container sits at (24,78) size 514x738 inside the 844-tall canvas, and scrolling reaches its end, so nothing is cut.
+
+### Hourly regression - 114/114 on `e71b0aea` (Dec 29, 01:36 SGT)
+
+Full suite, fresh logs (`/tmp/logs-c2399bc`, four batches): 114/114 passed, 0 failed. The tree tested is `e71b0aea` (docs-only commits on top of `e91663cc`, whose game tree was the last one verified before its push), so the game code under test is the one already on origin/main.

@@ -145,7 +145,7 @@ func run():
  g.apply_options()
  assert(g.meadow_visual.active)
  assert(g.scene_props.size()==75) # W18: 149 before C2399ah, C2399ai and C2399ak
- assert(g.batched_props.size()==7) # three flower batches, the stones, the osmanthus blossoms and the two lantern groups
+ assert(g.batched_props.size()==8) # three flower batches, the stones, the osmanthus blossoms and the two lantern groups
  assert(g.meadow_visual.horizon_root.visible)
  g.apply_world(1)
  assert(not g.meadow_visual.active)
@@ -158,7 +158,7 @@ func run():
  g.apply_world(0)
  assert(g.meadow_visual.active)
  assert(g.scene_props.size()==75) # W18: 149 before C2399ah, C2399ai and C2399ak moved the 34 flower clumps into multi-meshes
- assert(g.batched_props.size()==7) # three flower batches, the stones, the osmanthus blossoms and the two lantern groups
+ assert(g.batched_props.size()==8) # three flower batches, the stones, the osmanthus blossoms and the two lantern groups
  var popup=g.popup_frame("TEST")
  NeonHudTheme.style_popup(popup)
  var frame=popup.get_parent().get_parent()

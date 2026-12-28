@@ -15,8 +15,15 @@ func run():
  await process_frame
  assert(banner_count(g) == 1, "festival banner present in the meadow")
  assert(g.festival_decor.static_props.size() > 0, "static banner pieces tracked")
- var globes = g.scene_props.filter(func(p): return p is MeshInstance3D and p.mesh is SphereMesh and p.position.y > 2.5 and absf(p.position.x) > 5.0)
- assert(globes.size() >= 8, "lantern globes along the shoulders: %d" % globes.size())
+ # C2399an: the globes draw as one multi-mesh, so count the instances that sit
+ # along the shoulders rather than the nodes that used to hold them.
+ var globe_instances := 0
+ for b in g.batched_props:
+  if not is_instance_valid(b) or b.multimesh == null or String(b.kind) != "lantern_globe": continue
+  globe_instances += b.multimesh.instance_count
+  for i in range(b.base_z.size()):
+   assert(b.base_y[i] > 2.5 and absf(b.base_x[i]) > 5.0, "globe on a shoulder")
+ assert(globe_instances >= 8, "lantern globes along the shoulders: %d" % globe_instances)
 
  # another world strips it
  g.apply_world(1)

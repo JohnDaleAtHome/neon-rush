@@ -40,6 +40,7 @@ func _build_lantern_poles(m) -> void:
 	# each one carries a glow sprite parented to it.
 	var shaft_entries: Array = []
 	var cap_entries: Array = []
+	var globe_entries: Array = []
 	for i in range(10):
 		var side := -1 if i % 2 == 0 else 1
 		var at := Vector3(side * 5.8, 0.0, -10.0 - i * 13.5)
@@ -48,18 +49,15 @@ func _build_lantern_poles(m) -> void:
 		var cap_at := at + Vector3(0, 3.32, 0)
 		shaft_entries.append([shaft_at.x, shaft_at.y, shaft_at.z, Basis.IDENTITY, 0.0])
 		cap_entries.append([cap_at.x, cap_at.y, cap_at.z, Basis.IDENTITY, 0.0])
-		var globe_mesh := SphereMesh.new()
-		globe_mesh.radius = 0.30
-		globe_mesh.height = 0.56
-		globe_mesh.radial_segments = 18
-		globe_mesh.rings = 9
-		var globe := MeshInstance3D.new()
-		globe.mesh = globe_mesh
-		globe.position = at + Vector3(0, 2.86, 0)
-		globe.material_override = m.material(Color("ffd98a"), true)
-		m.add_child(globe)
-		m.add_glow(globe, Color(1.0, 0.66, 0.30, 0.25), 0.028)
-		m.scene_props.append(globe)
+		var globe_at := at + Vector3(0, 2.86, 0)
+		globe_entries.append([globe_at.x, globe_at.y, globe_at.z, Basis.IDENTITY, 0.0])
+		# The glow used to hang off the globe node; it hangs off an anchor at the
+		# same point now, so it scrolls and wraps with the pole exactly as before.
+		var glow_anchor := Node3D.new()
+		glow_anchor.position = globe_at
+		m.add_child(glow_anchor)
+		m.add_glow(glow_anchor, Color(1.0, 0.66, 0.30, 0.25), 0.028)
+		m.scene_props.append(glow_anchor)
 	var shaft_mesh := CylinderMesh.new()
 	shaft_mesh.top_radius = 0.09
 	shaft_mesh.bottom_radius = 0.13
@@ -76,6 +74,16 @@ func _build_lantern_poles(m) -> void:
 	m.add_child(cap_batch)
 	cap_batch.setup(cap_mesh, m.material(Color("c9a24e")), cap_entries, Callable())
 	m.batched_props.append(cap_batch)
+	var globe_mesh := SphereMesh.new()
+	globe_mesh.radius = 0.30
+	globe_mesh.height = 0.56
+	globe_mesh.radial_segments = 18
+	globe_mesh.rings = 9
+	var globe_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+	globe_batch.kind = "lantern_globe"
+	m.add_child(globe_batch)
+	globe_batch.setup(globe_mesh, m.material(Color("ffd98a"), true), globe_entries, Callable())
+	m.batched_props.append(globe_batch)
 
 func _build_festival_banner(m) -> void:
 	var z := -34.0

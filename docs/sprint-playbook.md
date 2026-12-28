@@ -255,3 +255,11 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
 - This agent stays the only pusher; the parallel agent and the third agent have no push route.
 - Do not run a suite per patch. Apply every waiting patch (plus this agent's own change for the cycle) as separate commits on one tree, run the 113 suite once on the combined tree, push, and bisect only if that single run fails.
 - Record the tested combined commit in the log before the push, the same way a single cycle is recorded. The count stays honest: each applied patch is its own [improve] commit and is judged against the counting rule above.
+- C2399m checked the Storm Sea's exit crossing, the one scripted stretch no
+  earlier sweep had rendered, and fixed what it found: the chapter clock froze
+  at its 1s floor for the whole five seconds (now the cell counts the crossing).
+  The rest of that state is clean - the waves and arches telegraph through the
+  usual action words, the route hint names the lane the player should take, and
+  the crossing hands off to the next chapter with the piece chime. Do not
+  re-render it looking for the same thing; probe
+  `docs/sprint-probes/c2399m-sea-exit-hud.gd` replays it in about seven seconds.

@@ -116,6 +116,11 @@ var touch_origin = Vector2.ZERO
 var touch_active = false
 var touch_index = -1
 var touch_moved = false
+# C2399bg: a swipe that crossed the threshold and moved a lane still ended
+# with a short residual drag, and the release branch read that residual as a
+# gesture that never reached the swipe - so a successful swipe was followed
+# by "SWIPE FURTHER FOR LANES". Track whether this gesture already acted.
+var touch_acted = false
 # C2403: the mouse tap the desktop browser needs, kept separate from the touch
 # state machine so the two can never consume each other's release.
 var mouse_tap_active := false
@@ -7085,6 +7090,7 @@ func reset_touch_gesture():
  touch_active = false
  touch_index = -1
  touch_moved = false
+ touch_acted = false
  touch_origin = Vector2.ZERO
 
 # Handle the actual touch motion on the card, rather than relying on native
@@ -7261,10 +7267,11 @@ func _input(event):
    touch_index = event.index
    touch_active = true
    touch_moved = false
+   touch_acted = false
   elif touch_active and event.index == touch_index:
    var near_press: bool = touch_origin.distance_squared_to(event.position) <= TAP_DRIFT_SQUARED
    if running and not paused and options.tap and not touch_moved and near_press and tap_in_play_area(event.position): input_action(0)
-   elif running and not paused and not short_swipe_hinted:
+   elif running and not paused and not short_swipe_hinted and not touch_acted:
     # C2308: moved past a tap's drift, but never far enough to reach the swipe
     # threshold - the gesture is over and nothing happened. Say why, once.
     # C2309: the same silence swallowed short vertical drags, and a short down
@@ -7295,10 +7302,11 @@ func _input(event):
    input_action(1 if delta.x > 0 else -1)
    touch_origin = event.position
    touch_moved = true
+   touch_acted = true
   elif delta.y < -55:
-   input_action(0); touch_origin = event.position; touch_moved = true
+   input_action(0); touch_origin = event.position; touch_moved = true; touch_acted = true
   elif delta.y > 55:
-   input_action(2); touch_origin = event.position; touch_moved = true
+   input_action(2); touch_origin = event.position; touch_moved = true; touch_acted = true
 
 func tap_in_play_area(point: Vector2) -> bool:
  var height := get_viewport().get_visible_rect().size.y

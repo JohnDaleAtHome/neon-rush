@@ -106,6 +106,12 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   3.67:1 on the Silver Dunes clear, `docs/sprint-shots/c2370-story-clear-dunes-320x568.png`).
   The theme's text shadow carries them in practice, so this is not broken - but a
   plate or a stronger backing is a look decision, and it is Vic's. C2370.
+  C2399au extends this to desktop width: at 1280x800 the same clear banner is
+  bare text over the pale bridge and the vial status label sits close enough
+  under its last line to read as one block. Same call, still Vic's - do not
+  "fix" it as a polish cycle. Phone sizes (320x568, 390x844, 844x390) were
+  re-checked and are fine; the menu, HUD, pause card, results card, browser
+  stats and run history also lay out correctly at 1280x800.
 - PROPOSAL for Vic: near-miss rewards (+15, streak callouts) exist only in the
   endless modes. Story timed chapters acknowledge nothing for a hair's-breadth
   dodge. Adding the cue there needs a scoring decision (pay it, or acknowledge

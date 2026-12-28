@@ -13171,3 +13171,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399cl - pause and resume in the real browser (clean, no patch)
 - Debug web build at 390x844 driven over CDP: BEGIN JOURNEY starts the run; a touch on the PAUSE button (centre 332,79) freezes it (`paused=true`, the button flips to RESUME RUN) and the pause card renders "PAUSED - your run is frozen." with the level line, launch-pad line and hearts/points line, then RESUME RUN / RESTART RUN / TURN SOUND ON / SETTINGS / THIS BROWSER STATS / DISCARD RUN & GO TO MENU over the dimmed world; a second press resumes (`paused=false`). A synthetic mouse click does the same. No patch.
 - One miss recorded so it is not repeated: a tap at (337,60) does nothing because it lands just above the button; the button centre in this layout is (332,79).
+
+## C2399cm - hourly suite and the stats popup in the browser
+- Full suite on `376e8936` (the current tree; code identical to `161d7d44`, docs-only commits since): 114/114 passed, 0 failed.
+- Drove THIS BROWSER STATS in the debug web build at 390x844 over CDP: the panel fits without scrolling on the empty state and every element renders inside the card - title, CLOSE, the no-totals line, the export note, both export buttons and RUN HISTORY with its empty line. Nothing clipped or overflowing. No patch.

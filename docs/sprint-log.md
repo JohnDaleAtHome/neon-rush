@@ -12941,3 +12941,11 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - **Attribution**: the plate is a readability fix requested by the orchestrator in this cycle, not a look change Vic asked for. Alpha is one number if it reads heavy.
 - A first attempt moved the caption in world space; that is the wrong lever, because the caption is repositioned per layout in C2224/C2225/C2322/C2323/C2324 and the desktop branch overrode it. Only the fraction changed.
 - Full suite 114/114 on this tree (`a50f6813`).
+
+## C2399aw - a story failure card says the run ended
+
+- **The problem**: losing the last heart in Story called `show_beat("The silver bell rings", ...)` with the same title, the same "Level N of M: <chapter>." line, the same "N of 5 bridge pieces safe." line and the same hazard advice the level-opening card carries. The card a player saw after dying was, line for line, the card they saw when the level began - nothing on it said the run was over. The other three modes name their ending (CAUGHT, the mission phase, the journey line); Story did not.
+- **The fix**: the failure card now opens its body with "Out of hearts." (on one line with the near-clear line when the player died seconds short of an encounter). The title stays narrative, and every existing line - the chapter, the kept pieces, the hazard advice - is unchanged, so the substring the retry cards are tested on still reads the same.
+- Before/after at 390x844: `docs/sprint-shots/c2399aw-story-failure-before.png` / `-after.png`. Probe: `docs/sprint-probes/c2399aw-story-failure.gd` (drives level 2 to zero hearts; the card body reads "Out of hearts. / Level 2 of 6: Silver Dunes. / 1 of 5 bridge pieces safe. Jump low blocks. Switch lanes for tall ones.").
+- No balance, scoring, content or art change - one line of copy on a card that previously repeated itself.
+- Full suite 114/114 on this tree (`71ce354d`).

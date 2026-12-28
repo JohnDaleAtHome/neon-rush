@@ -13175,3 +13175,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399cm - hourly suite and the stats popup in the browser
 - Full suite on `376e8936` (the current tree; code identical to `161d7d44`, docs-only commits since): 114/114 passed, 0 failed.
 - Drove THIS BROWSER STATS in the debug web build at 390x844 over CDP: the panel fits without scrolling on the empty state and every element renders inside the card - title, CLOSE, the no-totals line, the export note, both export buttons and RUN HISTORY with its empty line. Nothing clipped or overflowing. No patch.
+
+## C2399cn - hidpi (DPR 3) browser check (clean, no patch)
+- Loaded the debug web build at 390x844 with `Emulation.setDeviceMetricsOverride deviceScaleFactor 3`: canvas backs 1170x2532 while the Godot viewport stays 390x844 logical, the HUD and labels render sharp at the backing resolution, and touch input maps exactly (BEGIN JOURNEY, LEFT -> lane 0, RIGHT -> lane 1). The DPR-1 tap coordinates in the playbook transfer to a real phone unchanged. No patch.
+- Noted for the next sweep: standing still in Story only costs a heart about every 45 s, so a browser death test needs RUSH or CHASE (or a probe that sets hearts) rather than Story.

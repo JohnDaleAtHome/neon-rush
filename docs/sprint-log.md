@@ -13163,3 +13163,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Fix: count every row for the height (blank included) and back the text the label draws rather than the height it was pinned to. The three-row minimum that decides whether a cue gets a plate at all is unchanged.
 - Evidence: docs/sprint-shots/c2399ci-mission-card-pair.png, probe docs/sprint-probes/c2399ci-mission-win.gd.
 - Suite: 114/114 passed, 0 failed on 161d7d44.
+
+## C2399ck - mid-run rotation on the web build (clean, no patch)
+- Drove the exported release build at 390x844, started Story, then switched the viewport to 844x390 and back mid-run with CDP `Emulation.setDeviceMetricsOverride`. The run survived both switches (18/0s -> 43/1s -> 91/3s -> 117/4s -> 143/5s), the HUD re-anchored to each size, the pads moved to the new bottom edge and stayed live (LEFT and JUMP both registered in landscape), and nothing clipped or overlapped at either size. No patch.
+- One false alarm, recorded so it is not chased again: the first portrait frame read "Where the journey begi", which looks like a clipped label. It is the story line's deliberate typewriter reveal (main.gd 5637, 30 chars/s, skipped for reduced motion) still typing; a later frame shows the full line and a wider strip behind it.

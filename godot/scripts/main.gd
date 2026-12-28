@@ -3294,7 +3294,7 @@ func _process(dt):
  if OS.has_feature("web") and OS.has_feature("debug"):
   var debug_entities = []
   for item in entities: debug_entities.append({"kind":item.get_meta("kind"),"x":item.position.x,"z":item.position.z,"lane":item.get_meta("lane",-1)})
-  JavaScriptBridge.eval("window.neonQA="+JSON.stringify({"mode":mode,"level":level,"lane":lane,"height":height,"running":running,"paused":paused,"unlock":unlock,"pending":pending_advance,"action":action.text,"entities":debug_entities,"boss_lane":boss_lane,"boss_open":last_open,"boss_hp":boss_hp,"message":message.text,"pieces":pieces,"hearts":hearts,"dew":dew,"stats":stats,"options":options})+";",true)
+  JavaScriptBridge.eval("window.neonQA="+JSON.stringify({"mode":mode,"level":level,"lane":lane,"height":height,"running":running,"paused":paused,"unlock":unlock,"pending":pending_advance,"action":action.text,"entities":debug_entities,"boss_lane":boss_lane,"boss_open":last_open,"boss_hp":boss_hp,"message":message.text,"pieces":pieces,"hearts":hearts,"dew":dew,"stats":stats,"options":options,"msg":[message.size.x,message.size.y,message.position.x,message.position.y,message.get_line_count()],"fs":message.get_theme_font_size("font_size"),"vp":[get_viewport().get_visible_rect().size.x,get_viewport().get_visible_rect().size.y]})+";",true)
  ui_clock += dt
  update_dimmer_fade(dt)
  # W26 cycle 72: shoot the star across the top of the sky, then fade it out.

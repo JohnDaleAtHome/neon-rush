@@ -345,3 +345,5 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   defects - rows with no date, story rows with no chapter - and both were the
   seed's fault, not the game's. Read the row builder in `open_stats` before
   seeding it.
+
+- Dec 29 clean sweep (no patch): hazard-to-cue words verified across modes by probe - beam=SLIDE, tall=DODGE, low=JUMP, bridge=BRIDGE/WAIT/JUMP (chase, mission, story, classic). No mismatches. Also closed a false alarm: the run-over card DOES show its RETRY button at 390x844; it sits below the filmstrip crop and test_card_scroll_fit keeps it on screen while the summary scrolls. Do not reinvestigate either.

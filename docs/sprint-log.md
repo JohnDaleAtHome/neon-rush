@@ -13184,3 +13184,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - RUSH (selected from the mode dropdown at 390x844) ends a stationary run in about 8 s with hearts still at 3 - the cheapest browser route to a run-over card. The card renders its title, cause, tall-block advice, score line, first-record line, Gold goal, top speed and points breakdown with RETRY RUSH on screen; a tap at (195,404) starts a new run (`running=true`). No patch.
 - THIS BROWSER STATS on a populated profile renders the whole sheet - totals with scope, attempts, distance, run time, today's best, recent runs, mode records, the export note with both export buttons and RUN HISTORY with the run's cause and advice - and the wheel scrolls it. No patch.
 - Recorded shape: CLOSE and the title scroll away with the sheet's content; BACK TO TOP and Esc are the way back. Pinning CLOSE would restructure `popup_frame`, which settings, credits and stats share and several tests pin, so it stays as is.
+
+## C2399cq - keyboard-only play and settings persistence in the browser (clean, no patch)
+- Keyboard only, no touch: Enter starts the selected mode, ArrowLeft/ArrowRight move one lane each, Space jumps, Escape pauses and the primary action flips to RESUME RUN. Nothing was click-to-focus dependent.
+- Settings persistence: Music off and the moons/stars toggle both flipped the stored options (`nomusic` true, `stars` false) and survived a full page reload, as did `last_mode`. No patch.

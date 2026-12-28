@@ -13222,3 +13222,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399cz - swipe controls in the browser (clean, no patch)
 - Sideways drags past the lane threshold move a lane each way (1 -> 0, 1 -> 2) and an upward drag past 55 px jumps, all with the movement buttons visible. The first run of this test looked like a broken swipe-up because the jump was already over: a jump is airborne for about a quarter second, so a sample 250 ms later reads 0. Re-tested with 90 ms sampling and the jump is there (0.83 -> 0.18 -> 0). No patch.
+
+## Hourly suite
+- 07:37 full suite on `701e1e1a` (code identical to the last suite run at `9a8a3267`; docs-only since): 114/114 passed, 0 failed.

@@ -13196,3 +13196,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399cs - long-run probe scaffold (no patch)
 - Added `docs/sprint-probes/c2399cs-long-run.gd`, which drives the real `_process` loop in 600-frame blocks and prints node count, object count, static memory and block wall time. Without input the run ends in about ten seconds in hard, story and normal, so what it measures today is the idle/run-over path: flat at 704 nodes, 3,208 objects, 80.4 MB static and 4.14 s per 600 headless frames across two simulated minutes, no climb. A genuine long-run test needs an auto-dodging driver; recorded in the probe header and the playbook.
 - Side finding from the browser work: RUSH is single-hit - one tall block ends the run with hearts still at 3, which is why a stationary RUSH run is the fast route to a run-over card.
+
+## C2399ct - Story chapter clear cards 1-5 (clean, no patch)
+- New probe `docs/sprint-probes/c2399ct-chapter-cards.gd` forces each chapter's real end condition (dew for Neon Meadow, the level timer for the rest) and renders the clear card. All five are correct: the right chapter title, its story line, "<n> pts this chapter", "No hits taken." and the "Next: <chapter> · <goal>" line, with the single advance action over the chapter's own world.
+- Recorded shape: those cards hide NEW STORY JOURNEY, TURN SOUND, SETTINGS, THIS BROWSER STATS and the mode picker by design, so the only choice is to advance. Noted as a design question for Vic rather than a defect.

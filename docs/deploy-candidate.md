@@ -1,0 +1,60 @@
+# Deploy candidate - what shipping would change
+
+Status: **nothing is published.** The public game is still `f074efc3` (Dec 27 13:21 SGT) at
+https://neon-moonbridge-godot-v29.surge.sh/. This page describes what a deploy of the current
+tree would ship, so the decision can be made on facts rather than on a commit count.
+
+## Numbers
+
+- Live build: `f074efc3`, Dec 27 2026 13:21 SGT.
+- Current tree: see `git log -1` (this file is committed alongside it).
+- Commits since the live build: **283**, of which **100** are validated `[improve]` cycles.
+- Regression suite on the candidate tree: **114/114 passing**, 0 failed.
+- Candidate artifact: a Web export of the current tree, exported and booted in Chrome at
+  390x844. It is not uploaded anywhere.
+
+## The two web bugs the live build still has
+
+These are the ones a player on a phone or laptop can actually hit, and both are fixed in the
+candidate:
+
+1. **A hidden tab fast-forwarded the run.** Switching tabs and coming back handed the whole
+   absence to the game as one frame - a 30-second absence advanced the run about 450m and could
+   drop the player straight into a hazard. The frame after a gap is now capped at a tenth of a
+   second, on the web only. Proved in a real browser: a sixty-second freeze advanced the run's
+   clock by about one second.
+2. **A click did nothing on a desktop browser.** The tap-to-jump rule only listened for touch
+   events, so a mouse click in the play area was ignored. Clicks now run the same rule, and the
+   "Tap to jump" setting still turns it off.
+
+## The shape of the rest
+
+One hundred validated changes, each with a before/after or a measured probe in
+`docs/sprint-log.md`. The ones a player is most likely to notice:
+
+- **Reduced motion and light mode now actually hold the scenery still** - chapter decoration,
+  the Dunes serpent, the Meadow's grass and flowers, the swamp scenery, the orbs' spin - and the
+  settings text says what it holds still.
+- **Action words never print on top of each other.** A queued callout can no longer land on the
+  nearer one, far and near words in adjacent lanes no longer overprint, and the arch's SLIDE word
+  rides above the bar instead of painting onto the crossbar.
+- **The Shadow reads the same in Story and Chase** - the catch card, the in-band treat push, the
+  countdown naming what it counts down to, and the treat that buys breathing room.
+- **Timed stretches count themselves**: the last three seconds of a Story chapter, the frost
+  crossing and the Starlight round ring out; the crossing to the bridge piece counts its own
+  seconds in the HUD and on its pause card.
+- **Cards say the true thing**: a shield-absorbed hit is credited on the results card, the Guardian
+  counter says "Landed" rather than reading as a budget, the Daily card says how long the route
+  lasts, and a run's retry button can be reached with R.
+- **Two opt-in comfort settings**: softer Shadow dimming and bigger action words.
+- **Cards cannot be skipped by accident**: a jump press still in flight when a results card
+  appears no longer restarts the run before the player reads their score.
+
+## What a deploy does not include
+
+- The Tide Pearl still has no geometry on screen - the game promises it on the HUD, the clear
+  card, the pause card and in the guide, and the crossing ends on empty track. That is a look
+  decision waiting on Vic, not a bug fix.
+- The menu card's festival ribbon still renders red rather than gold at the narrow size (its
+  8px outline against a 13px font). Also a look decision.
+- No new worlds, modes or scoring changes: every balance number is exactly what it was.

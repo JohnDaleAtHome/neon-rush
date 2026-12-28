@@ -60,6 +60,13 @@ One hundred validated changes, each with a before/after or a measured probe in
 - **Cards cannot be skipped by accident**: a jump press still in flight when a results card
   appears no longer restarts the run before the player reads their score.
 
+## What the live build still shows that this tree fixes
+
+Checked by playing the live build in Chrome at 390x844 with real touch events (Dec 29 02:52 SGT):
+the Meadow run's chip still reads "Bridge 0 / 5" where the current tree counts the dew that
+chapter actually awards, and the SLIDE pad still sits on screen on a chapter where no arch spawns
+(C2237 hides it where it cannot be used). Screenshot: `docs/sprint-shots/c2399bl-live-build-meadow.png`.
+
 ## What a deploy does not include
 
 - The Tide Pearl still has no geometry on screen - the game promises it on the HUD, the clear

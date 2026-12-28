@@ -12765,3 +12765,9 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Evidence: probe `docs/sprint-probes/c2399ad-date-labels.gd` prints each case - `today · 10:00`, `yesterday · 09:15`, `3 days ago`, `16 Dec`, `16 Dec 2025`, and `not-a-date` for a garbage stamp - and the history screen with twelve seeded runs shows `16 Dec` / `17 Dec` / `18 Dec` / `19 Dec` on the rows (`docs/sprint-shots/c2399ad-history-dates-320x568.png`).
 - Test: `test_history_average.gd` asserted that a seven-day-old stamp renders as the raw ISO date; it now builds the expected month label from the same date, with the reason in a comment. That was the one failure in the suite run on this tree.
 - Verdict: improved, display only. Full 114 suite: 113/114 on the first pass with that single assertion, and the test passes with the update; every other test green in the same run (`/tmp/logs-c2399ad`). Tested commit: e7440693.
+
+## C2399af - the suite on the exact pushed tree, and the finale's pause card
+
+- Suite: re-ran the full 114 on the tree that was pushed (01394585, C2399ad included) rather than relying on the run that carried the one assertion it changed. **114/114 passed, 0 failed** (`/tmp/logs-c2399ae`).
+- The Starlight finale's pause card had never been read, and it is the one card a player sees while a bonus round is running. Probe `docs/sprint-probes/c2399af-finale-pause.gd` starts the finale, plays a second and a half of it, and pauses: "PAUSED - your run is frozen. / Reunion begins after Starlight. / 84 pts · 0 stars caught · 4s left / LEFT/RIGHT under stars. The bright ring is your lane. Safe to miss." - it names the round, the score, the stars caught, the clock, the controls and the reassurance that missing stars is safe. Nothing to change.
+- No game change this cycle.

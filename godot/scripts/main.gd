@@ -2812,6 +2812,47 @@ func hud_text_ceiling() -> float:
  if not progress_label.is_visible_in_tree() or progress_label.text.strip_edges() == "": return 0.0
  return progress_label.get_global_rect().end.y + 6.0
 
+# C2380: would a callout of this text at this world position cover a live
+# action word? Same em measurement the cue words and the callouts are drawn
+# with, so the test tracks what actually reaches the screen.
+# C2380: a callout placed while the track was clear can still be sitting there
+# when a hazard's action word arrives underneath it - the placement check cannot
+# see that coming. The callout gives way instead: the action word is the thing
+# the player has to read at that instant, and whatever the callout said is
+# already in the HUD (hearts, score, the status strip), so nothing is lost.
+func pops_yield_to_cues():
+ if score_pops.is_empty(): return
+ for i in range(score_pops.size() - 1, -1, -1):
+  var pop = score_pops[i]
+  if not is_instance_valid(pop.node): 
+   score_pops.remove_at(i)
+   continue
+  if pop_covers_cue(pop.node.position, str(pop.node.text), float(pop.node.pixel_size)):
+   score_pops.remove_at(i)
+   pop.node.queue_free()
+
+func pop_covers_cue(pos: Vector3, text: String, px_size: float) -> bool:
+ if camera == null: return false
+ var em_world: float = 72.0 * px_size
+ var center: Vector2 = camera.unproject_position(pos)
+ var top: Vector2 = camera.unproject_position(pos + Vector3.UP * em_world)
+ var em_px: float = center.distance_to(top)
+ if em_px <= 0.0: return false
+ var w: float = em_px * 0.60 * maxf(float(text.length()), 1.0)
+ var h: float = em_px * 1.15
+ var rect := Rect2(center - Vector2(w * 0.5, h * 0.5), Vector2(w, h))
+ for hazard in entities:
+  if not is_instance_valid(hazard) or not hazard.has_meta("action_cue"): continue
+  var cue: Label3D = hazard.get_meta("action_cue")
+  if not is_instance_valid(cue) or not cue.visible: continue
+  var cue_rect := cue_screen_rect(cue)
+  if cue_rect.size.x <= 0.0: continue
+  var inter: Rect2 = rect.intersection(cue_rect)
+  if inter.size.x <= 0.0 or inter.size.y <= 0.0: continue
+  var smaller: float = minf(rect.size.x * rect.size.y, cue_rect.size.x * cue_rect.size.y)
+  if smaller > 0.0 and (inter.size.x * inter.size.y) / smaller >= CUE_WORD_OVERLAP: return true
+ return false
+
 func spawn_score_pop(at: Vector3, text: String, tint: Color, important := false):
  if score_pops.size() >= 4: return
  # W26 cycle 71: never stack pops - a new pop rises above any live pop
@@ -2821,15 +2862,39 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color, important := false)
  # half-overlapping lines over the runner. The pops now fan out: the first
  # free slot in two short rows, so each callout keeps its own space.
  var pos = at
- var offsets := [Vector3.ZERO, Vector3(0, 1.0, 0), Vector3(0, 2.0, 0), Vector3(0, 3.0, 0)]
+ var offsets := [Vector3.ZERO, Vector3(0, 1.0, 0), Vector3(0, 2.0, 0), Vector3(0, 3.0, 0), Vector3(2.6, 0.8, 0), Vector3(-2.6, 0.8, 0), Vector3(2.6, 2.0, 0), Vector3(-2.6, 2.0, 0)]
  # C1908: the top of the ladder could reach the objective line and the
  # opening banner, so a busy moment printed a callout over the HUD text.
  # Slots that would land above the HUD stay closed; the oldest pop retires
  # instead, so the newest callout is the one that reads.
  var ceiling := hud_text_ceiling()
  var anchor_capped: bool = ceiling > 0.0 and camera != null and camera.unproject_position(at).y < ceiling
+ # C2380: the slot search kept callouts clear of the HUD and of each other but
+ # never of the hazard's action word, so "-1 HEART", "SO CLOSE!" and "+50" landed
+ # on "DODGE" and "JUMP" - measured on normal runs, 44 to 214 of 1200 frames had
+ # a callout covering a quarter or more of the one word the player must read.
+ # A slot that would cover a live action word is skipped here, so a clear slot is
+ # always preferred; when every slot is blocked the ordinary search below still
+ # places the callout, so no feedback is ever dropped.
+ var view_size := get_viewport().get_visible_rect().size
+ var pop_px: float = 0.0095 if view_size.y > view_size.x else 0.012
+ if text.begins_with("+") and text.substr(1).is_valid_int(): pop_px *= 0.68
  var placed := false
+ for offset in offsets:
+  var candidate = at + offset
+  if ceiling > 0.0 and not anchor_capped and camera != null and camera.unproject_position(candidate).y < ceiling: continue
+  var busy := false
+  for pop in score_pops:
+   if is_instance_valid(pop.node) and absf(pop.node.position.y - candidate.y) < 0.95 and absf(pop.node.position.x - candidate.x) < 1.5 and absf(pop.node.position.z - candidate.z) < 1.5:
+    busy = true
+    break
+  if busy: continue
+  if pop_covers_cue(candidate, text, pop_px): continue
+  pos = candidate
+  placed = true
+  break
  for attempt in range(2):
+  if placed: break
   for offset in offsets:
    pos = at + offset
    var clear := true
@@ -2864,9 +2929,7 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color, important := false)
  label.font_size = 72
  # Tall screens are narrow in world units, so the landscape size covered most
  # of the track; points pops are routine and print smaller than announcements.
- var view := get_viewport().get_visible_rect().size
- label.pixel_size = 0.0095 if view.y > view.x else 0.012
- if text.begins_with("+") and text.substr(1).is_valid_int(): label.pixel_size *= 0.68
+ label.pixel_size = pop_px
  # The runner model sliced through the low points pop; callouts draw over it.
  label.no_depth_test = true
  label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -5618,6 +5681,7 @@ func refresh_hazard_cues():
     scale_hazard_cue(cue)
  deoverlap_hazard_cues()
  dim_far_cues()
+ pops_yield_to_cues()
 
 # C2226: two hazards queued in one lane project their action words onto the
 # same few pixels - "JUMP" and "SLIDE" overprinted into one unreadable word

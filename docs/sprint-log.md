@@ -12700,3 +12700,9 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Tests: `test_shadow_readouts.gd` (which asserts the joined line starting with "Closest Shadow"), `test_card_scroll_fit.gd` and `test_chip_settle.gd` all pass.
 - Verdict: improved, display only. No scoring, hazard or shadow value changed.
 - Full 114 suite on the tested tree: 114/114 passed, 0 failed (`/tmp/logs-c2399u`). Tested commit: 762bd0a6.
+
+## C2399v - trying to prove the card guard in the browser, and why it cannot be done that way
+
+- Goal: prove C2399s in the exported build, since it is an input fix and the web build is what Vic plays. Drove the fresh export at 390x844 with real CDP input: a mouse click on BEGIN JOURNEY started a run, and the frame confirms it running (`docs/sprint-shots/c2399v-export-story-run-390x844.png`).
+- It cannot be finished this way in headless Chrome. The run had reached only Time 6s after 22 real seconds - software rendering (SwiftShader) runs the game at roughly a third of real time - so reaching a results card to test the guard would take several minutes per attempt, and the release build carries no `window.neonQA` hook to shorten it. Recorded so nobody spends another cycle on it: the guard stays proved natively (C2399s/C2399t probes), and the browser check is worth doing only on real hardware or with a debug export that has the QA hook.
+- No game change this cycle.

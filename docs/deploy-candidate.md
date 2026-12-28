@@ -6,12 +6,15 @@ tree would ship, so the decision can be made on facts rather than on a commit co
 
 ## Numbers
 
-- Live build: `f074efc3`, Dec 27 2026 13:21 SGT.
-- Current tree: see `git log -1` (this file is committed alongside it).
-- Commits since the live build: **283**, of which **100** are validated `[improve]` cycles.
-- Regression suite on the candidate tree: **114/114 passing**, 0 failed.
-- Candidate artifact: a Web export of the current tree, exported and booted in Chrome at
-  390x844. It is not uploaded anywhere.
+- Live build: `f074efc3`, Dec 27 2026 13:21 SGT, still serving at
+  https://neon-moonbridge-godot-v29.surge.sh/ (checked Dec 29 01:40 SGT: the page loads).
+- Current tree: `ab163816` (Dec 29 01:36 SGT).
+- Commits since the live build: **336**, of which **118** are validated `[improve]` cycles.
+- Regression suite on the candidate tree: **114/114 passing**, 0 failed (`e71b0aea`,
+  which is docs-only on top of the last verified game tree `e91663cc`).
+- Candidate artifact: a Web export of `ab163816`, exported Dec 29 01:39 SGT and booted in
+  Chrome at 390x844 - it loads and draws the menu (`docs/sprint-shots/c2399bd-web-candidate.png`). It is not
+  uploaded anywhere.
 
 ## The two web bugs the live build still has
 

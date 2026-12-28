@@ -12989,3 +12989,7 @@ Note on what a small window actually renders (checked Dec 29, with C2399bb). The
 ### Hourly regression - 114/114 on `e71b0aea` (Dec 29, 01:36 SGT)
 
 Full suite, fresh logs (`/tmp/logs-c2399bc`, four batches): 114/114 passed, 0 failed. The tree tested is `e71b0aea` (docs-only commits on top of `e91663cc`, whose game tree was the last one verified before its push), so the game code under test is the one already on origin/main.
+
+### Deploy candidate refreshed - exported and booted from `ab163816` (Dec 29, 01:39 SGT)
+
+`docs/deploy-candidate.md` was written against the Dec 28 tree, and the local candidate artifact had been exported from `ecee1077`, so both were behind the current tree. Re-exported the Web build from `ab163816` and booted it in Chrome at 390x844 with the export's own MIME types: it loads and draws the menu - `docs/sprint-shots/c2399bd-web-candidate.png`. Numbers on that page brought up to date (336 commits since the live build, 118 of them `[improve]`; suite 114/114 on `e71b0aea`). Nothing uploaded, nothing published - the live build is still `f074efc3` and the page still loads (checked the same minute).

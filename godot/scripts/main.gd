@@ -2824,23 +2824,31 @@ func pops_yield_to_cues():
  if score_pops.is_empty(): return
  for i in range(score_pops.size() - 1, -1, -1):
   var pop = score_pops[i]
-  if not is_instance_valid(pop.node): 
+  if not is_instance_valid(pop.node):
    score_pops.remove_at(i)
    continue
+  # C2384: an announcement ("THE SKY SHIFTS", "THE GUARDIAN WAKES") is the only
+  # thing that says the phase changed, and it lasts about a second - it keeps
+  # its place. Routine points callouts still give way to the action word.
+  if bool(pop.get("important", false)): continue
   if pop_covers_cue(pop.node.position, str(pop.node.text), float(pop.node.pixel_size)):
    score_pops.remove_at(i)
    pop.node.queue_free()
 
-func pop_covers_cue(pos: Vector3, text: String, px_size: float) -> bool:
- if camera == null: return false
+func pop_screen_rect(pos: Vector3, text: String, px_size: float) -> Rect2:
+ if camera == null: return Rect2()
  var em_world: float = 72.0 * px_size
  var center: Vector2 = camera.unproject_position(pos)
  var top: Vector2 = camera.unproject_position(pos + Vector3.UP * em_world)
  var em_px: float = center.distance_to(top)
- if em_px <= 0.0: return false
+ if em_px <= 0.0: return Rect2()
  var w: float = em_px * 0.60 * maxf(float(text.length()), 1.0)
  var h: float = em_px * 1.15
- var rect := Rect2(center - Vector2(w * 0.5, h * 0.5), Vector2(w, h))
+ return Rect2(center - Vector2(w * 0.5, h * 0.5), Vector2(w, h))
+
+func pop_covers_cue(pos: Vector3, text: String, px_size: float) -> bool:
+ var rect := pop_screen_rect(pos, text, px_size)
+ if rect.size.x <= 0.0: return false
  for hazard in entities:
   if not is_instance_valid(hazard) or not hazard.has_meta("action_cue"): continue
   var cue: Label3D = hazard.get_meta("action_cue")
@@ -2879,10 +2887,20 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color, important := false)
  var view_size := get_viewport().get_visible_rect().size
  var pop_px: float = 0.0095 if view_size.y > view_size.x else 0.012
  if text.begins_with("+") and text.substr(1).is_valid_int(): pop_px *= 0.68
+ # C2384: a long announcement ("THE SKY SHIFTS", "THE GUARDIAN WAKES") ran wider
+ # than a phone screen and, being tall as well, forced its way up over the
+ # banner that explains the new phase - the announcement covered the words it
+ # was announcing. A callout that would not fit keeps its wording and loses
+ # size until it does.
+ var probe_rect := pop_screen_rect(at, text, pop_px)
+ if probe_rect.size.x > view_size.x * 0.88 and probe_rect.size.x > 0.0:
+  pop_px *= (view_size.x * 0.88) / probe_rect.size.x
  var placed := false
  for offset in offsets:
   var candidate = at + offset
-  if ceiling > 0.0 and not anchor_capped and camera != null and camera.unproject_position(candidate).y < ceiling: continue
+  var cand_rect := pop_screen_rect(candidate, text, pop_px)
+  if cand_rect.size.x > 0.0 and (cand_rect.position.x < 2.0 or cand_rect.position.x + cand_rect.size.x > view_size.x - 2.0): continue
+  if ceiling > 0.0 and not anchor_capped and cand_rect.position.y < ceiling: continue
   var busy := false
   for pop in score_pops:
    if is_instance_valid(pop.node) and absf(pop.node.position.y - candidate.y) < 0.95 and absf(pop.node.position.x - candidate.x) < 1.5 and absf(pop.node.position.z - candidate.z) < 1.5:
@@ -2898,7 +2916,10 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color, important := false)
   for offset in offsets:
    pos = at + offset
    var clear := true
-   if ceiling > 0.0 and not anchor_capped and camera != null and camera.unproject_position(pos).y < ceiling:
+   var pos_rect := pop_screen_rect(pos, text, pop_px)
+   if pos_rect.size.x > 0.0 and (pos_rect.position.x < 2.0 or pos_rect.position.x + pos_rect.size.x > view_size.x - 2.0):
+    clear = false
+   if clear and ceiling > 0.0 and not anchor_capped and pos_rect.position.y < ceiling:
     clear = false
    if clear:
     for pop in score_pops:
@@ -2943,7 +2964,9 @@ func spawn_score_pop(at: Vector3, text: String, tint: Color, important := false)
  # half visible. Cap the rise where the HUD text starts.
  var cap_y: float = pos.y + 99.0
  if ceiling > 0.0 and camera != null:
-  var sy0 := camera.unproject_position(pos).y
+  # C2384: the cap used the anchor, so a tall announcement could rise until its
+  # text - not its anchor - crossed into the HUD. Hold the text's top edge.
+  var sy0 := pop_screen_rect(pos, text, pop_px).position.y + 2.0
   if sy0 > ceiling + 2.0:
    var px_per_unit := maxf(1.0, sy0 - camera.unproject_position(pos + Vector3(0, 1.0, 0)).y)
    cap_y = pos.y + (sy0 - ceiling - 2.0) / px_per_unit

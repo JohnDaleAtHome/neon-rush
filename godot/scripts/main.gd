@@ -1326,7 +1326,12 @@ func story_crossing_pause_summary() -> String:
   var safe_lane := "Moving to center" if sea_exit_moving_to_center() else "Center lane clear"
   if lane == 0: safe_lane = "RIGHT/→ to center" if options.buttons else "Swipe right/→ to center"
   elif lane == 2: safe_lane = "LEFT/← to center" if options.buttons else "Swipe left/← to center"
-  crossing = "Crossing %d%% · %s" % [mini(100, int(unlock_time / 5 * 100)), safe_lane]
+  # C2399o: the pause card is the one place a stopped player can read the
+  # crossing's clock, and on the Storm Sea exit - the only crossing the player
+  # has to steer through - it showed the percentage and the lane but not the
+  # seconds, while the HUD cell behind the card counts them and the auto
+  # crossings' cards say "Bridge crossing: Ns left". Name both here.
+  crossing = "Crossing %d%% · %ds left · %s" % [mini(100, int(unlock_time / 5 * 100)), maxi(1, crossing_seconds_left()), safe_lane]
  var hearts_note := ""
  if playable_sea_exit(): hearts_note = " · Last heart" if hearts == 1 else " · Hearts %d" % hearts
  var paused_title := "PAUSED - Pearl saves at the exit." if playable_sea_exit() else "PAUSED - your run is frozen."

@@ -37,7 +37,10 @@ func run():
    check(g.entities.size()==2 and g.entities[0].position.z < -3.9 and g.pieces.size()==3,"no random spawns or early reward")
    var z=g.entities[0].position.z;var t=g.unlock_time;var elapsed=g.elapsed
    g.toggle_pause();g._process(2)
-   check("Crossing %d%% · Center lane clear" % int(t / 5 * 100) in g.message.text and "Next: Shadow Comet · Hearts 3" in g.message.text,"pause names the active crossing, safe lane, destination and hearts")
+   # C2399o added the seconds left to this line: the paused player on the one
+   # playable crossing could read the percentage and the lane but not the
+   # clock, which the auto crossings' cards and the HUD cell both carry.
+   check("Crossing %d%% · %ds left · Center lane clear" % [int(t / 5 * 100), maxi(1, ceili(5.0 - t))] in g.message.text and "Next: Shadow Comet · Hearts 3" in g.message.text,"pause names the active crossing, its seconds left, safe lane, destination and hearts")
    check("Path to Tide Pearl" not in g.message.text,"pause does not show the finished chapter objective")
    check(g.message.text.begins_with("PAUSED - Pearl saves at the exit.\n") and g.pieces.size()==3,"pause names the future save without claiming an early reward")
    var expected_controls := "Left wave: JUMP or Space.\nRight arch: SLIDE or Down." if g.options.buttons else "Left wave: swipe up or Space.\nRight arch: swipe down or Down key."

@@ -9015,6 +9015,8 @@ func build_level_props(index: int):
  if meadow_visual and meadow_visual.build_props(self, index):
   if festival_decor: festival_decor.build(self, index)
   return
+ var column_entries: Array = []
+ var cap_entries: Array = []
  for i in range(30):
   var side = -1 if i % 2 == 0 else 1
   var at = Vector3(side * (5.2 + (i%3)*1.6),0.1,-i*4.5-8)
@@ -9069,19 +9071,14 @@ func build_level_props(index: int):
    add_child(ring)
    scene_props.append(ring)
   elif index == 5:
-   var column = MeshInstance3D.new()
-   var shaft = CylinderMesh.new()
-   shaft.top_radius = 0.20
-   shaft.bottom_radius = 0.26
-   shaft.height = 4.0
-   column.mesh = shaft
-   column.position = at+Vector3(0,2,0)
-   column.material_override = material(Color("9c3d34"))
-   add_child(column)
-   scene_props.append(column)
+   # C2399ao: the thirty columns and their sixty caps share one shaft, one box
+   # and one colour each, so they draw as two multi-meshes instead of ninety
+   # separate nodes.
+   var column_at: Vector3 = at+Vector3(0,2,0)
+   column_entries.append([column_at.x,column_at.y,column_at.z,Basis.IDENTITY,0.0])
    for y in [0.2,3.7]:
-    var cap = box(Vector3(0.9,0.22,0.9),at+Vector3(0,y,0),Color("c9a24e"))
-    scene_props.append(cap)
+    var cap_at: Vector3 = at+Vector3(0,y,0)
+    cap_entries.append([cap_at.x,cap_at.y,cap_at.z,Basis.IDENTITY,0.0])
    var lantern = MeshInstance3D.new()
    var globe = SphereMesh.new()
    globe.radius = 0.38
@@ -9094,6 +9091,24 @@ func build_level_props(index: int):
    add_child(lantern)
    add_glow(lantern,Color(1.0,0.66,0.30,0.25),0.028)
    scene_props.append(lantern)
+
+ if not column_entries.is_empty():
+  var shaft := CylinderMesh.new()
+  shaft.top_radius = 0.20
+  shaft.bottom_radius = 0.26
+  shaft.height = 4.0
+  var column_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+  column_batch.kind = "palace_column"
+  add_child(column_batch)
+  column_batch.setup(shaft,material(Color("9c3d34")),column_entries,Callable())
+  batched_props.append(column_batch)
+  var cap_mesh := BoxMesh.new()
+  cap_mesh.size = Vector3(0.9,0.22,0.9)
+  var cap_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+  cap_batch.kind = "palace_cap"
+  add_child(cap_batch)
+  cap_batch.setup(cap_mesh,material(Color("c9a24e")),cap_entries,Callable())
+  batched_props.append(cap_batch)
 
 func build_stars():
  sky_stars = MultiMeshInstance3D.new()

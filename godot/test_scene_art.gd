@@ -24,8 +24,16 @@ func run():
   assert(absf(tree.position.x) >= 6.5)
   assert(tree.get_child_count() == 4)
  g.apply_world(5)
- assert(g.scene_props.size() == 120)
+ # C2399ao: the columns and caps draw as two multi-meshes, so the node count is
+ # the thirty lanterns; the shoulder clearance is checked on the batch data too.
+ assert(g.scene_props.size() == 30)
  for prop in g.scene_props: assert(absf(prop.position.x) >= 5.19)
+ var batched_instances := 0
+ for b in g.batched_props:
+  for i in range(b.base_x.size()):
+   assert(absf(b.base_x[i]) >= 5.19)
+   batched_instances += 1
+ assert(batched_instances == 90)
  g.options.stars = false
  g.apply_options()
  for moon in g.moons: assert(not moon.visible)

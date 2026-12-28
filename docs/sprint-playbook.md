@@ -92,6 +92,13 @@ then push. If testing stalls, keep preparing local changes instead of pushing
 early. Docs-only [sprint] commits may follow a verified tree unchanged.
 
 ## Idea queue (append as found; newest at the bottom)
+- CANDIDATE (C2399az, not done): swipe-input wording is not one phrase. The
+  guide and the how-to-play card say "swipe sideways" (and `hud_theme.gd`'s
+  level-2 opening line matches), while six lines in `main.gd` say "side
+  swipe", e.g. the Meadow opening card's "Bees: side swipe/← →." against the
+  Dunes card's "Serpents: swipe sideways or Left/Right." Same instruction, two
+  phrasings, one screen apart in the same mode. Unify on the guide's phrase
+  and update the tests that quote the other one.
 - RESOLVED (checked Dec 28): the HUD chip best line freezing on the results
   screen was fixed by C1959 - finish_run rewrites just the best row from the
   saved record for the endless modes, without re-running update_hud. Do not

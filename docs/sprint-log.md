@@ -12623,3 +12623,11 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Everything so far has proved the export *compiles*; nobody had booted the build the deploy would publish. Did it: exported the current tree, served it locally, and loaded it in headless Chrome with software WebGL at 390x844 (`docs/sprint-shots/c2399j-export-boot-390x844.png`). The Godot loader runs, the canvas comes up, and the full menu draws - title, story blurb, illustrated card with its MOON FESTIVAL ribbon, BEGIN JOURNEY, the mode picker reading "STORY - Moon Bridge · 6 chapters", and the four secondary buttons, all correctly laid out at that size.
 - So the build that today's two fixes (the tab-away frame clamp and the mouse click) went into does load and render in a browser, not only compile. What this does not prove: nothing was clicked, so input in the exported build is still unexercised; and the run was headless with software rendering, so it says nothing about frame rate on real hardware.
 - No game change this cycle, so the tree stayed at the verified `195305cd`.
+
+## C2399k - The exported web build driven with real browser input: the click-to-jump fix works there
+
+- C2399j booted the export and drew its menu; this closes the gap it named. Drove the running build through the Chrome DevTools Protocol with real mouse events (`docs/sprint-probes/c2399k-browser-drive.py` with `c2399k-cdp-lib.py`, served locally, headless Chrome with software WebGL).
+- A click on BEGIN JOURNEY starts a run in the exported build - HUD, banner, GO!, the LEFT/JUMP/RIGHT row, and the score already counting (`docs/sprint-shots/c2399k-export-menu-to-run-500x701.png`, menu on the left, the run it started on the right).
+- A click in the play area then jumps: the rabbit is on the ground, then airborne with its shadow left behind, then down again (`docs/sprint-shots/c2399k-export-click-jump-500x701.png`, three frames). That is C2399e proved in the environment it was written for, not just in the native harness.
+- What this still does not prove: nothing here is a human playtest, the run was headless with software rendering so it says nothing about frame rate on real hardware, and the touch path on a real phone remains unexercised.
+- No game change this cycle, so the tree stayed at the verified `1c5f7b32`.

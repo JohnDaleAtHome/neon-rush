@@ -12403,4 +12403,4 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Fix: a screen-space pass after the lane rule. The nearer word keeps the space; a word whose box overlaps a nearer word's box by CUE_WORD_OVERLAP (28%) of the smaller word hides, and returns as soon as the near word passes. Locked by `test_hazard_cues.gd` (queued 26 m back hidden, clear at 38 m visible again, 30 m hidden - the case the queue rule misses).
 - Measured after: 0 of 1200 frames over 28% in all four configurations (portrait and landscape, chase and story); worst remaining 27%, a corner clip on an already muted word.
 - Matched normal-play pairs, same instant, rule off then on: `docs/sprint-shots/c2379-cue-overlap-320x568-before.png` / `-after.png` (SLIDE with a faint JUMP through it, then SLIDE alone) and the same at 844x390. The worst single frame from the unpatched build is `docs/sprint-shots/c2379-cue-overprint-844x390.png`.
-- Full suite 113/113 PASS on this tree before the docs commit: tested commit PLACEHOLDER.
+- Full suite 113/113 PASS on this tree before the docs commit: tested commit 4a062f10.

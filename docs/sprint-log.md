@@ -12599,3 +12599,9 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 
 - The deploy build has to stay ready, and today changed `main.gd` twice (the tab-away clamp and the mouse click). Exported the current tree with `godot --headless --path godot --export-release "Web"`: it completes in about five seconds and writes a full build (index.html, index.js, a 10.8 MB pck and a 39.5 MB wasm), so the tree still exports cleanly with both changes in it. Nothing was published; the build sits in `/tmp/webexport2`.
 - No game change this cycle, so the tree stayed at the verified `5e627471`.
+
+## C2399g - The Starlight finale played through, the one story surface never rendered, no change
+
+- Reached the story's last gameplay by starting the Palace fight and calling `begin_finale()` (`docs/sprint-probes/c2399g-starlight-finale.gd`, frames `docs/sprint-shots/c2399g-starlight-finale-320x568.png`). The finale is a five-second bonus round: the reunion diorama appears ahead on the bridge, the HUD switches to "STORY 6 / 6 · STARLIGHT / Bonus only · Pts / Starlight Ns", the banner counts "THE SKY CLEARS · Ns LEFT", the progress row reads "LEFT/RIGHT UNDER STARS · SAFE TO MISS", and the button row drops to LEFT and RIGHT only, which is right because nothing here can be jumped or slid under. It ends on its own timer and hands over to the reunion card, which named "Starlight · 1 bonus star · +10 pts" for the one star caught.
+- Nothing clipped, nothing overlapping, and the "SAFE TO MISS" line does the work of telling the player the round cannot be failed.
+- No game change this cycle, so the tree stayed at the verified `a3d010b2`.

@@ -171,6 +171,12 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   mission guardian wake's lesson is not missing from story mode in a way a
   banner could fix (the story fight opens under a live bolt warning within a
   frame, so a long lesson banner would be overwritten immediately).
+- Dec 29, measured and left alone: the score pops' own box (`pop_screen_rect`) still uses the
+  0.60 em guess that C2399bi replaced for action words, and at the pop font size of 72 that guess
+  measures 0 to 10% WIDE rather than narrow ("-1 HEART" 4.80 guessed against 4.32 real, "GO!"
+  1.80 against 1.79). Wide is the safe direction - a pop yields to a word slightly early - so
+  there is no defect to fix here and the constant should stay. Only the action-word box was
+  measuring narrow.
 - Dec 29 sweep, checked and clean, do not re-investigate: the guide's numbers against the
   code's own constants (6m TOO CLOSE band, 14m dimming, 1.1m/s creep, 4.5m hit, 1.4m treat,
   2.5m catch, 300m Daily goal - all match); the settings panel at the smallest window (its

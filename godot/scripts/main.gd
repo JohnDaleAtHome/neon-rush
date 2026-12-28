@@ -5109,7 +5109,13 @@ func update_hud():
   # C2239: from the Dunes on, every piece in the cell is already carried, so it
   # never changed. The timed chapters turn on the clock, so that cell now counts
   # the seconds left instead - the bar shows the fraction, not the number.
-  elif level in [1, 2, 3, 4]: second = "%ds left" % story_piece_seconds_left()
+  # C2399m: the chapter clock stops when the crossing begins, so this cell
+  # froze at its 1s floor for the whole five-second walk to the bridge piece -
+  # the tensest stretch of the chapter showed a dead number while the bar
+  # underneath counted the crossing (36% ...) and the pause card counted the
+  # same seconds as "Bridge crossing: 3s left". The cell now counts the
+  # crossing, floored at 1s so it never reads "0s left".
+  elif level in [1, 2, 3, 4]: second = "%ds left" % (maxi(1, crossing_seconds_left()) if unlock and running else story_piece_seconds_left())
   hud.text = "STORY  %d / 6 %s\n%s   %s\n%s   Time %s" % [level + 1, LEVEL_NAMES[level], hearts_line, second, third, timer]
  elif mode == "mission":
   # W26 cycle 187: the mochi count is done from phase 1 on - a pinned

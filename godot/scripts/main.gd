@@ -8734,7 +8734,13 @@ func friendly_run_date(ts: String) -> String:
  if days == 0: return "today"
  if days == 1: return "yesterday"
  if days < 7: return "%d days ago" % days
- return date_part
+ # C2399ad: older rows printed the raw ISO date ("2026-12-16"), which is exact
+ # but reads as data next to "yesterday" and "3 days ago". Name the month and
+ # keep the year only when it is not this one.
+ const MONTHS := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+ var older := "%d %s" % [day, MONTHS[month - 1]]
+ if year != t.year: older += " %d" % year
+ return older
 
 func history_run_stamp(ts: String) -> String:
  var day := friendly_run_date(ts)

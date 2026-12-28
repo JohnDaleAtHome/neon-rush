@@ -26,6 +26,10 @@ func run():
  assert(g.history_run_stamp(today + "T09:20:14+08:00") == "today")
  assert(g.history_run_stamp(today + "T24:60:14") == "today")
  var old: String = g.date_days_ago(7)
- assert(g.history_run_stamp(old + "T09:20:14") == old)
+ # C2399ad: a row older than a week names the month ("24 Dec") instead of
+ # printing the raw ISO date; the year is added only when it is not this one.
+ var old_bits := old.split("-")
+ var month_names := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+ assert(g.history_run_stamp(old + "T09:20:14") == "%d %s" % [int(old_bits[2]), month_names[int(old_bits[1]) - 1]], g.history_run_stamp(old + "T09:20:14"))
  print("PASS shown-row averages, empty history, filter and sorted subset")
  quit()

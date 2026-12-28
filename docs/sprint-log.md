@@ -12404,3 +12404,7 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Measured after: 0 of 1200 frames over 28% in all four configurations (portrait and landscape, chase and story); worst remaining 27%, a corner clip on an already muted word.
 - Matched normal-play pairs, same instant, rule off then on: `docs/sprint-shots/c2379-cue-overlap-320x568-before.png` / `-after.png` (SLIDE with a faint JUMP through it, then SLIDE alone) and the same at 844x390. The worst single frame from the unpatched build is `docs/sprint-shots/c2379-cue-overprint-844x390.png`.
 - Full suite 113/113 PASS on this tree before the docs commit: tested commit 4a062f10.
+
+### C2379 follow-up: how much the new rule actually hides (Dec 28, SGT, no change)
+- A hide rule is only safe if it is rare. Measured the share of frames where the screen-space pass is the thing hiding a word (a hidden cue whose box overlaps a nearer visible cue by 28% or more): portrait chase 18 of 1200 frames (1.5%), portrait story 62 (5.2%), landscape chase 125 (10.4%), landscape story 6 (0.5%). Every other hidden cue is hidden by the older rules.
+- Also checked the case that would make the rule wrong: hazards arriving together. In 1200 frames per mode and size the spawner never put two obstacles within 6 m of each other (0 simultaneous pairs in all four runs), so the nearer-wins rule never suppresses a word the player needs at the same moment.

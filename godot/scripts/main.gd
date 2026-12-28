@@ -144,6 +144,7 @@ var treat_goal_announced = false
 var dist_goal_announced = false
 var campaign_run_recorded = false
 var storage_warning = ""
+var storage_failed: Dictionary = {}
 var storage_notice_shown = false
 const STORAGE_CAUTION = "Some data could not be saved.\nProgress or settings may reset on exit.\nIn This Browser Stats, use EXPORT JSON for records or EXPORT CSV for recent runs. Neither restores your journey or settings."
 var jump_scored: Dictionary = {}
@@ -5501,7 +5502,7 @@ func layout_live_readouts(guardian_meter: bool, chase_shadow_meter: bool) -> voi
 
 func save_checkpoint():
  browser_backup("journey",{"level":level,"pieces":pieces})
- if not save_file_text("user://journey.json",JSON.stringify({"level":level,"pieces":pieces})): set_storage_warning()
+ report_save("journey", save_file_text("user://journey.json",JSON.stringify({"level":level,"pieces":pieces})))
  # W26 cycle 158: the picker names the saved resume point - refresh on every
  # checkpoint write (level advance, journey reset, reunion) so it never lags.
  refresh_mode_bests()
@@ -6408,7 +6409,7 @@ func show_stats():
 
 func save_stats():
  browser_backup("stats",{"records":stats,"history":history,"totals":totals,"totals_scope":totals_scope})
- if not save_file_text("user://stats.json",JSON.stringify({"records":stats,"history":history,"totals":totals,"totals_scope":totals_scope})): set_storage_warning()
+ report_save("stats", save_file_text("user://stats.json",JSON.stringify({"records":stats,"history":history,"totals":totals,"totals_scope":totals_scope})))
  refresh_mode_bests()
 
 func fit_story_mode_caption() -> void:
@@ -6575,12 +6576,31 @@ func apply_stats_data(data: Dictionary) -> bool:
   history.append(clean)
  return true
 
-func set_storage_warning():
+# C2376: the caution was raised on the first failed write and never lifted, so
+# one transient failure (a file locked for a single write, a localStorage quota
+# blip) left "progress may reset on exit" pinned in every menu for the rest of
+# the session even after every later save landed. Each store now reports its own
+# success, and the caution lifts once no store is still failing.
+func report_save(kind: String, ok: bool):
+ if ok: clear_storage_warning(kind)
+ else: set_storage_warning(kind)
+
+func set_storage_warning(kind := ""):
+ if kind != "": storage_failed[kind] = true
  storage_warning = STORAGE_CAUTION
  for label in get_tree().get_nodes_in_group("storage_warning_labels"):
   label.text = storage_warning
   label.visible = true
  show_storage_notice.call_deferred()
+
+func clear_storage_warning(kind: String):
+ if not storage_failed.has(kind): return
+ storage_failed.erase(kind)
+ if not storage_failed.is_empty(): return
+ storage_warning = ""
+ for label in get_tree().get_nodes_in_group("storage_warning_labels"):
+  label.text = ""
+  label.visible = false
 
 func storage_warning_label(list: VBoxContainer):
  var warning = Label.new()
@@ -6612,7 +6632,7 @@ func browser_backup(kind: String, data: Dictionary):
  if not OS.has_feature("web"): return
  var packed = Marshalls.utf8_to_base64(JSON.stringify(data))
  var result = JavaScriptBridge.eval("(()=>{try{localStorage.setItem('neonrush_godot_%s_v2',atob('%s'));return 'ok'}catch(e){return 'failed'}})()" % [kind,packed],true)
- if str(result) != "ok": set_storage_warning()
+ report_save(kind + "-backup", str(result) == "ok")
 
 func browser_restore(kind: String):
  if not OS.has_feature("web"): return null
@@ -6625,10 +6645,10 @@ func save_options():
   out.gold_unlocked = gold_unlocked
   var packed = Marshalls.utf8_to_base64(JSON.stringify(out))
   var result = JavaScriptBridge.eval("(()=>{try{localStorage.setItem('neonrush_godot_options_v2',atob('%s'));return 'ok'}catch(e){return 'failed'}})()" % packed,true)
-  if str(result) != "ok": set_storage_warning()
+  report_save("options-backup", str(result) == "ok")
  var out = options.duplicate()
  out.gold_unlocked = gold_unlocked
- if not save_file_text("user://options.json",JSON.stringify(out)): set_storage_warning()
+ report_save("options", save_file_text("user://options.json",JSON.stringify(out)))
 
 func save_file_text(path:String,text:String)->bool:
  # Browser backup and virtual-filesystem behavior remain unchanged.

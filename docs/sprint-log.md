@@ -13095,3 +13095,27 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
   the page, and it was still off when the panel came back
   (`docs/sprint-shots/c2399bj-settings-persist-reload.png`); `localStorage` carries
   `neonrush_godot_stats_v2` and `neonrush_godot_options_v2`.
+
+## C2399bi - the overprint guard measured every action word too narrow (Dec 29, 02:38 SGT)
+
+- **The bug**: `cue_screen_rect()` sized each action word as `0.60 em per character`, a guess made
+  when the anti-overprint guard was built (C2379). Measured against the theme font it is 7% narrow
+  for "JUMP" (44.8px rendered against 41.9px assumed) and 18% narrow for "DODGE" (49.7 against
+  42.1), so the guard compared boxes smaller than the words on screen and let real overprints
+  through. On a seeded Classic run, **6 frames in 900** had two visible action words overlapping by
+  a quarter of a word or more, **39% at worst** - the exact smeared double word C2379 set out to
+  remove, still reachable.
+- **Found by** looking at a real-browser frame from the touch sweep (two words printed into one at
+  the top of the road) and then measuring the estimate against the font instead of trusting it.
+- **The fix**: the width now comes from the font itself, `cue_word_ems()`, cached per (font size,
+  text) so a per-frame call costs nothing and a text change (BRIDGE -> WAIT -> JUMP) simply misses
+  the cache once. Both consumers - the cue de-overlap and `pop_covers_cue` - share the one rect.
+- **Evidence**, probe `docs/sprint-probes/c2399bi-cue-overprint.gd`, which rebuilds the true boxes
+  from the font and counts visible pairs overlapping by 28% of the smaller word or more over 900
+  frames of the same seeded run: **before 6 frames, worst 0.39; after 0 frames, worst 0.26** (just
+  under the threshold, so nothing is being hidden that would have been readable).
+- **Matched frame 255 of the same seeded run**, normal play, 390x844:
+  [pair](sprint-shots/c2399bi-overprint-pair.png) - the top half is before (two DODGE words printed
+  into one), the bottom is after (one clean DODGE, the far word standing down as C2379 intended).
+  Single frames: `c2399bi-overprint-before.png`, `c2399bi-overprint-after.png`.
+- Full suite 114/114 on this tree (`0301c555`).

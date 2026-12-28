@@ -13209,3 +13209,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399cv - session leak check, 24 runs back to back (clean, no patch)
 - New probe `docs/sprint-probes/c2399cv-session-leak.gd`: 24 consecutive 600-frame runs (start, play, end, start again) in classic mode, printing node count, object count and static memory after each. Nodes stay between 696 and 731, objects between 3,207 and 3,283, and static memory settles at 83.0 MB after the first few runs and then oscillates by about 0.3 MB for the remaining nineteen - no climb, so no leak across runs. The whole set took about 100 s of wall time for 14,400 frames, the same 4.17 s per 600 frames as the single-run probe, so frame cost does not drift with session length either.
+
+## C2399cw - desktop browser at 1280x720 (clean, no patch)
+- Menu, run and pause card all render correctly in a real browser at 1280x720: art card left, button column right, the ribbon caption widening to "MOON FESTIVAL · lanterns lit for Chang'e", mouse click on BEGIN starting the run, a world click jumping, and Escape pausing into the centred card. No patch.

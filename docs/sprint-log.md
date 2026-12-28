@@ -13188,3 +13188,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399cq - keyboard-only play and settings persistence in the browser (clean, no patch)
 - Keyboard only, no touch: Enter starts the selected mode, ArrowLeft/ArrowRight move one lane each, Space jumps, Escape pauses and the primary action flips to RESUME RUN. Nothing was click-to-focus dependent.
 - Settings persistence: Music off and the moons/stars toggle both flipped the stored options (`nomusic` true, `stars` false) and survived a full page reload, as did `last_mode`. No patch.
+
+## C2399cr - audio wiring across start, pause and resume in the browser
+- Debug web build with the scene's AudioStreamPlayers exposed: on BEGIN the music player is playing at -16 dB, on pause it stops, on resume it plays again, on a second pause it stops again; a jump adds a second player at -8 dB. The logic is correct and measurable.
+- Honest limit: this headless Chrome cannot demonstrate audible output. The master bus peak reads -200 dB and an AnalyserNode spliced onto the destination feed reads zeros, while the AudioContext itself is "running" and its clock advances. Recorded as an environment limit, not a defect. No patch.

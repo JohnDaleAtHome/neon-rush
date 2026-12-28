@@ -12890,3 +12890,10 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - `test_lantern_lod` and `test_scene_art` both counted the Palace props as nodes; each now counts the lanterns plus the two batches and keeps its own clearance, size, tessellation and light-restore checks.
 - Full suite 114/114 on this tree (`35e138e9`).
 - **What this opens**: the same pattern applies to the other worlds' per-level props - Silver Dunes and Shadow Comet build thirty rocks, Storm Sea thirty rings, all identical within a world. Those are the next three, and they should be worth roughly 30 draw calls each.
+
+## C2399ap - the Storm Sea rings draw in one call
+
+- The thirty decorative rings on the Storm Sea are one torus and one colour, so they draw as one multi-mesh. Storm Sea draw calls **175 -> 143** on a fixed frame.
+- `test_decorative_torus_lod` checked the rings as nodes; it now checks the batch - 30 instances, the same torus dimensions, the same x/z positions, the same 17280-triangle total - and `test_lantern_lod`'s world-cleanup assertion follows.
+- Full suite 114/114 on this tree (`5a083125`).
+- Next: Silver Dunes and Shadow Comet build thirty rocks each (three radius variants per world), which is the same shape of change with a per-variant group.

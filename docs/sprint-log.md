@@ -12897,3 +12897,12 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - `test_decorative_torus_lod` checked the rings as nodes; it now checks the batch - 30 instances, the same torus dimensions, the same x/z positions, the same 17280-triangle total - and `test_lantern_lod`'s world-cleanup assertion follows.
 - Full suite 114/114 on this tree (`5a083125`).
 - Next: Silver Dunes and Shadow Comet build thirty rocks each (three radius variants per world), which is the same shape of change with a per-variant group.
+
+## C2399aq - Silver Dunes and Shadow Comet rocks draw in three calls each
+
+- Both worlds build thirty rocks per run in three radius variants, identical within a variant, so each world draws them as three multi-meshes instead of thirty nodes. The Dunes' craters carry their 0.24 vertical squash in the instance basis; the Comet's rocks carry their own rotation per rock.
+- **Measured** on a fixed frame: Silver Dunes **147 -> 110**, Shadow Comet **180 -> 164**.
+- **Geometry**: every ground-level shoulder prop - 172 in the Dunes, 170 in the Comet, which includes all thirty rocks - is identical before and after, position for position. The only entries that differ anywhere in the scene are the player's squash, the moving hazards and the sky. (`docs/sprint-probes/c2399aq-world-geometry.gd`)
+- Three tests counted these as nodes (`test_decorative_torus_lod`, `test_dunes_visual`, `test_visual_integration`); each now checks the batches and keeps its dimension, position and triangle-total assertions.
+- Full suite 114/114 on this tree (`82461aa0`).
+- Running total across the six worlds: Meadow 318 -> 248, Dunes 147 -> 110, Sea 175 -> 143, Comet 180 -> 164, Palace 254 -> 172. Cinnamon Grove (195) is untouched so far.

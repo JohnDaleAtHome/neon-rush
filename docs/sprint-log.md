@@ -12730,3 +12730,11 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Landscape 844x390: the same card fits whole and the secondary buttons pair into two columns (`docs/sprint-shots/c2399y-daily-clear-844x390.png`), which is what the card-scroll test describes for an ordinary card.
 - One thing that looks like a defect and is not: the breakdown's second line, "+20 jump", is the bonus list by design (`format_breakdown_parts`, `main.gd:6589`) - distance and treats stay on the first line and every bonus lands on the second, joined with " · " so a run with a chain and a near miss reads "+N chain · +N jump · +N near miss". The amounts add up to the headline (600 + 300 + 20 = 920).
 - Verdict: clean, no change. The Daily's streak variant was not reached: the probe tried to seed yesterday's clear through `last_clear`, which is not a settable member, so that state still needs a save fixture if anyone wants it.
+
+## C2399z - the mode picker's popup, opened and measured at both sizes
+
+- C2193 left one note open on this: at 390 wide the picker's popup was 394 wide, a 2px shave it judged harmless. Measured properly now, with a record on two modes so the rows are at their real length (`docs/sprint-probes/c2399z-mode-picker.gd`).
+- Portrait 320x568 (a 475x844 content box): popup 360x253 at (40,465), inside the screen on both axes. Frames: `docs/sprint-shots/c2399z-picker-320x568.png`.
+- Landscape 844x390 (1082x500): popup 412x253 at (680,243). Its right edge lands at 1092, ten content pixels past the screen edge, so the popup's own right border is shaved - the same harmless class C2193 found, and no item text reaches it: every row's text ends well short of the frame. Frame: `docs/sprint-shots/c2399z-picker-844x390.png`.
+- Rows are at their full length in this test ("CLASSIC · best 5,410 pts · 9 gold runs"), so the widest real content is what was measured, not an empty picker.
+- Verdict: no change. The 10px shave is a frame edge, not a reading problem, and the same shave on the button itself was left alone by C2193 for the same reason.

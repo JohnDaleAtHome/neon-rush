@@ -269,3 +269,12 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   the bright moon in the lower part of the art. A dark caption plate behind the
   band plus a 5px outline at the narrow size fixes it (built, rendered at both
   sizes, reverted because it changes the look of his art card). C2399p.
+- PROPOSAL for the web shell (build config, not the game): the exported page has
+  no favicon and no theme-color, so a shared link shows a blank tab icon and a
+  default browser chrome. `export_presets.cfg` sets `html/export_icon=false` and
+  the project has no `application/config/icon` at all, so turning the flag on
+  needs an icon first. The export does write `index.png` (the opening card art),
+  which a custom HTML shell could point a `rel="icon"` at, plus a
+  `<meta name="theme-color">` to tint mobile browser chrome. Two lines in a shell
+  file, but it is the play-feel agent's build surface and it is presentation, so
+  raise it rather than doing it unilaterally. C2399z.

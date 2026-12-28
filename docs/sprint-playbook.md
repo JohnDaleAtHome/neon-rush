@@ -144,6 +144,19 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   mission guardian wake's lesson is not missing from story mode in a way a
   banner could fix (the story fight opens under a live bolt warning within a
   frame, so a long lesson banner would be overwritten immediately).
+- C2399az audit (checked, no change needed, do not re-investigate): the mission
+  complete card, the story clear cards for Silver Dunes, Cinnamon Grove and
+  Storm Sea, the daily clear card, the HOW TO PLAY card, the ART CREDITS card,
+  the 1280x800 settings panel, the Guardian fight at 1280x800 and the starlight
+  phase at 390x844 all read correctly - no truncated line, no title that
+  contradicts its own body, no number that disagrees with the row above it.
+  Swipe-input mode (options.buttons = false) was rendered for the first time
+  and matches the button mode: same player, same HUD, same teaching banner, and
+  the advice lines switch to swipe wording as they should. A random-input
+  invariant sweep over six chapters found no violation (score never went
+  backwards, distance never went negative or NaN, hearts stayed in range,
+  entities never passed 200); the recipe is
+  `docs/sprint-probes/c2399az-invariant-sweep.gd`.
 - C2193/C2194 audit (checked, no change needed, do not re-investigate):
   HUD chip width in every mode and state against the pause button (C2192 fixed
   the only overrun, the Chase danger row; the widest remaining row is the

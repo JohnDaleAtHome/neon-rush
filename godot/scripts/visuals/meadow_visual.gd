@@ -424,12 +424,17 @@ func _set_horizon_visible(visible: bool) -> void:
 
 
 func _build_plants(main_node) -> void:
+	# C2402: the Sea already stills its water under reduced motion
+	# (sea_visual.gd sets the shader's animate flag from the same option), but
+	# the Meadow's grass and flowers kept swaying because nothing told their
+	# shader to stop. Same convention: hold the foliage still.
+	var still: bool = game != null and game.options.get("motion", false)
 	var prng := RandomNumberGenerator.new()
 	prng.seed = 20261101
 	var flower_material := ShaderMaterial.new()
 	flower_material.shader = load("res://scripts/visuals/meadow_foliage.gdshader")
 	flower_material.set_shader_parameter("vertex_colors",true)
-	flower_material.set_shader_parameter("sway",0.055)
+	flower_material.set_shader_parameter("sway",0.0 if still else 0.055)
 	flower_material.set_shader_parameter("fog_color",MEADOW_FOG)
 	# Solid stems, leaves and flower heads replace the original flat cards.
 	for i in range(34):
@@ -448,7 +453,7 @@ func _build_plants(main_node) -> void:
 	var shrub_material := ShaderMaterial.new()
 	shrub_material.shader = load("res://scripts/visuals/meadow_foliage.gdshader")
 	shrub_material.set_shader_parameter("vertex_colors",true)
-	shrub_material.set_shader_parameter("sway",0.08)
+	shrub_material.set_shader_parameter("sway",0.0 if still else 0.08)
 	shrub_material.set_shader_parameter("fog_color",MEADOW_FOG)
 	for i in range(48):
 		var shrub := MeshInstance3D.new()

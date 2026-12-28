@@ -12291,3 +12291,8 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Chapter decoration in Neon Meadow, the patch the play-feel agent sent: at 320x568 and 844x390 the new dressing sits on the verges and never crosses the lane, the cues or the HUD. `/tmp/look/c2351-l0-320x568.png`, `/tmp/look/c2351-l0-844x390.png`.
 - The harshest option combination on a small phone - taller touch buttons, smaller run stats and yellow stats text at once - stays readable and keeps the buttons clear of the runner and the near lane. `/tmp/look/c2353-1-320x568.png`, `/tmp/look/c2353-4-320x568.png`.
 - Verdict: no change needed on any of these, nothing counted.
+
+## C2355 - the collapsing star bridge's cue staging at phone size (Dec 28, SGT, no change)
+- Instrumented the star bridge in Shadow Comet at 320x568 and sampled the cue as it closed in. The staging matches COMET-BRIDGE-VALIDATION exactly: the whole bridge reads BRIDGE at 39m and 27m, the crack turns the word to WAIT at 14m, and the drop turns it to JUMP at 1.5m with 0.45s of speed-scaled room before the contact band. The crack, the drop and the word change all land in the order the design says.
+- The word is legible at every stage at phone size, and the retry tip and the Help entry both name the same three words, so the cue teaches itself.
+- Verdict: no change needed, nothing counted. (Frames captured while forcing the spawner to produce a bridge stack several hazards at the same distance, so they are not normal-play frames and are not used as evidence.)

@@ -7,6 +7,7 @@ extends MultiMeshInstance3D
 ## arithmetic main's scroll loop and meadow_visual._process used per node, so
 ## the result is pixel-identical to the nodes it replaces.
 
+var kind := ""
 var base_x := PackedFloat32Array()
 var base_y := PackedFloat32Array()
 var base_z := PackedFloat32Array()

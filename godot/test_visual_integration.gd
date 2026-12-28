@@ -37,13 +37,18 @@ func run():
  # so they left scene_props. Everything this test checked about them is checked
  # against the instances below instead.
  var flower_batches: Array = []
+ var stone_batches: Array = []
  for b in g.batched_props:
-  if is_instance_valid(b) and b.multimesh != null: flower_batches.append(b)
+  if not is_instance_valid(b) or b.multimesh == null: continue
+  if String(b.kind)=="stone": stone_batches.append(b)
+  else: flower_batches.append(b)
  var flower_instances := 0
  for b in flower_batches: flower_instances += b.multimesh.instance_count
  assert(flower_batches.size()==3)
  assert(flower_instances==34)
- assert(g.scene_props.size()==115) # W18: 149 before C2399ah moved the 34 clumps into multi-meshes
+ assert(stone_batches.size()==1)
+ assert(stone_batches[0].multimesh.instance_count==8)
+ assert(g.scene_props.size()==107) # W18: 149 before C2399ah moved the 34 clumps into multi-meshes; C2399ai moved the 8 stones too
  assert(g.moons[0].scale.is_equal_approx(Vector3.ONE*0.88))
  assert(g.moons[1].scale.is_equal_approx(Vector3.ONE*0.42))
  assert(g.moons[2].scale.is_equal_approx(Vector3.ONE*0.28))
@@ -135,8 +140,8 @@ func run():
  g.options.light=false
  g.apply_options()
  assert(g.meadow_visual.active)
- assert(g.scene_props.size()==115) # W18: 149 before C2399ah
- assert(g.batched_props.size()==3)
+ assert(g.scene_props.size()==107) # W18: 149 before C2399ah and C2399ai
+ assert(g.batched_props.size()==4) # three flower batches plus the moonlit stones
  assert(g.meadow_visual.horizon_root.visible)
  g.apply_world(1)
  assert(not g.meadow_visual.active)
@@ -148,8 +153,8 @@ func run():
  assert(g.scene_props.is_empty())
  g.apply_world(0)
  assert(g.meadow_visual.active)
- assert(g.scene_props.size()==115) # W18: 149 before C2399ah moved the 34 flower clumps into multi-meshes
- assert(g.batched_props.size()==3)
+ assert(g.scene_props.size()==107) # W18: 149 before C2399ah and C2399ai moved the 34 flower clumps into multi-meshes
+ assert(g.batched_props.size()==4) # three flower batches plus the moonlit stones
  var popup=g.popup_frame("TEST")
  NeonHudTheme.style_popup(popup)
  var frame=popup.get_parent().get_parent()

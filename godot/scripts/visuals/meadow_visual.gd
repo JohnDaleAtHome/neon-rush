@@ -458,8 +458,10 @@ func _build_plants(main_node) -> void:
 		if clump_entries[kind].is_empty():
 			continue
 		var batch = load("res://scripts/visuals/meadow_batch.gd").new()
+		batch.kind = "flower"
 		main_node.add_child(batch)
 		batch.setup(clump_meshes[kind],flower_material,clump_entries[kind],Callable(self,"_bank_height"))
+		batch.kind = "flower"
 		main_node.batched_props.append(batch)
 	# Mid-ground fern/shrub clumps fill the banks with dimensional foliage.
 	var shrub_material := ShaderMaterial.new()
@@ -528,26 +530,33 @@ func _build_plants(main_node) -> void:
 		shrub.set_meta("bank_clearance",0.0)
 		main_node.add_child(shrub)
 		main_node.scene_props.append(shrub)
-	# A few cool moonlit stones for ground shape.
+	# A few cool moonlit stones for ground shape. C2399ai: they share one unit
+	# sphere and one material and scroll together, so they draw as one
+	# multi-mesh; each instance carries the stone's own radius as scale.
+	var stone_mat := StandardMaterial3D.new()
+	stone_mat.albedo_color = Color("7f86a8")
+	stone_mat.roughness = 1.0
+	var stone_entries: Array = []
 	for i in range(8):
 		var side := -1 if i % 2 == 0 else 1
-		var rock := MeshInstance3D.new()
-		var mesh := SphereMesh.new()
-		mesh.radius = 0.28 + prng.randf() * 0.3
-		mesh.height = mesh.radius * 1.1
-		mesh.radial_segments = 8
-		mesh.rings = 5
-		rock.mesh = mesh
-		rock.scale = Vector3(1.0, 0.55, 1.0)
-		rock.position = Vector3(side * (4.7 + prng.randf() * 2.6), 0.06, -10.0 - i * 15.0 - prng.randf() * 6.0)
-		rock.set_meta("bank_clearance",rock.position.y+0.12)
-		rock.position.y += _bank_height(rock.position.x,rock.position.z)+0.12
-		var rock_mat := StandardMaterial3D.new()
-		rock_mat.albedo_color = Color("7f86a8")
-		rock_mat.roughness = 1.0
-		rock.material_override = rock_mat
-		main_node.add_child(rock)
-		main_node.scene_props.append(rock)
+		var radius := 0.28 + prng.randf() * 0.3
+		var clearance := 0.18
+		var stone_at := Vector3(side * (4.7 + prng.randf() * 2.6), clearance, -10.0 - i * 15.0 - prng.randf() * 6.0)
+		stone_at.y += _bank_height(stone_at.x,stone_at.z)
+		# SphereMesh(radius, height = radius*1.1) on a unit sphere, then the 0.55
+		# squash the node used to apply.
+		var stone_scale := Basis.from_scale(Vector3(radius, radius * 0.55 * 0.55, radius))
+		stone_entries.append([stone_at.x,stone_at.y,stone_at.z,stone_scale,clearance])
+	var stone_mesh := SphereMesh.new()
+	stone_mesh.radius = 1.0
+	stone_mesh.height = 2.0
+	stone_mesh.radial_segments = 8
+	stone_mesh.rings = 5
+	var stone_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+	stone_batch.kind = "stone"
+	main_node.add_child(stone_batch)
+	stone_batch.setup(stone_mesh,stone_mat,stone_entries,Callable(self,"_bank_height"))
+	main_node.batched_props.append(stone_batch)
 	# Drifting fireflies: shared glow sprite, low alpha, cyan and magenta.
 	var glow_texture: Texture2D = load("res://assets/textures/sprite_glow.png")
 	for i in range(8):

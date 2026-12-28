@@ -9017,6 +9017,7 @@ func build_level_props(index: int):
   return
  var column_entries: Array = []
  var cap_entries: Array = []
+ var ring_entries: Array = []
  for i in range(30):
   var side = -1 if i % 2 == 0 else 1
   var at = Vector3(side * (5.2 + (i%3)*1.6),0.1,-i*4.5-8)
@@ -9059,17 +9060,9 @@ func build_level_props(index: int):
    add_child(rock)
    scene_props.append(rock)
   elif index == 3:
-   var ring = MeshInstance3D.new()
-   var mesh = TorusMesh.new()
-   mesh.inner_radius = 0.7
-   mesh.outer_radius = 0.85
-   mesh.rings = 24
-   mesh.ring_segments = 12
-   ring.mesh = mesh
-   ring.position = at
-   ring.material_override = material(Color("a8dbe3"))
-   add_child(ring)
-   scene_props.append(ring)
+   # C2399ap: the thirty Storm Sea rings are one torus and one colour, so they
+   # draw as one multi-mesh instead of thirty nodes.
+   ring_entries.append([at.x,at.y,at.z,Basis.IDENTITY,0.0])
   elif index == 5:
    # C2399ao: the thirty columns and their sixty caps share one shaft, one box
    # and one colour each, so they draw as two multi-meshes instead of ninety
@@ -9092,6 +9085,17 @@ func build_level_props(index: int):
    add_glow(lantern,Color(1.0,0.66,0.30,0.25),0.028)
    scene_props.append(lantern)
 
+ if not ring_entries.is_empty():
+  var ring_mesh := TorusMesh.new()
+  ring_mesh.inner_radius = 0.7
+  ring_mesh.outer_radius = 0.85
+  ring_mesh.rings = 24
+  ring_mesh.ring_segments = 12
+  var ring_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+  ring_batch.kind = "sea_ring"
+  add_child(ring_batch)
+  ring_batch.setup(ring_mesh,material(Color("a8dbe3")),ring_entries,Callable())
+  batched_props.append(ring_batch)
  if not column_entries.is_empty():
   var shaft := CylinderMesh.new()
   shaft.top_radius = 0.20

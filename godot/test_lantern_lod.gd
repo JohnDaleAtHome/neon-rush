@@ -25,6 +25,6 @@ func run():
  assert(globes==30)
  g.options.light=true;g.apply_world(5);await process_frame;await process_frame;assert(g.scene_props.is_empty() and g.batched_props.is_empty())
  g.options.light=false;g.apply_world(5);await process_frame;await process_frame;assert(g.scene_props.size()==30 and g.batched_props.size()==2)
- g.apply_world(3);await process_frame;await process_frame;assert(g.scene_props.size()==30)
+ g.apply_world(3);await process_frame;await process_frame;assert(g.scene_props.is_empty() and g.batched_props.size()==1) # C2399ap: Sea rings draw as one multi-mesh
  print("PASS Palace30lanterns,exactsize/glow/height,tessellation,Lightrestore/worldcleanup")
  quit()

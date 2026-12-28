@@ -13179,3 +13179,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399cn - hidpi (DPR 3) browser check (clean, no patch)
 - Loaded the debug web build at 390x844 with `Emulation.setDeviceMetricsOverride deviceScaleFactor 3`: canvas backs 1170x2532 while the Godot viewport stays 390x844 logical, the HUD and labels render sharp at the backing resolution, and touch input maps exactly (BEGIN JOURNEY, LEFT -> lane 0, RIGHT -> lane 1). The DPR-1 tap coordinates in the playbook transfer to a real phone unchanged. No patch.
 - Noted for the next sweep: standing still in Story only costs a heart about every 45 s, so a browser death test needs RUSH or CHASE (or a probe that sets hearts) rather than Story.
+
+## C2399cp - run-over card, RETRY and the populated stats sheet in the browser (clean, no patch)
+- RUSH (selected from the mode dropdown at 390x844) ends a stationary run in about 8 s with hearts still at 3 - the cheapest browser route to a run-over card. The card renders its title, cause, tall-block advice, score line, first-record line, Gold goal, top speed and points breakdown with RETRY RUSH on screen; a tap at (195,404) starts a new run (`running=true`). No patch.
+- THIS BROWSER STATS on a populated profile renders the whole sheet - totals with scope, attempts, distance, run time, today's best, recent runs, mode records, the export note with both export buttons and RUN HISTORY with the run's cause and advice - and the wheel scrolls it. No patch.
+- Recorded shape: CLOSE and the title scroll away with the sheet's content; BACK TO TOP and Esc are the way back. Pinning CLOSE would restructure `popup_frame`, which settings, credits and stats share and several tests pin, so it stays as is.

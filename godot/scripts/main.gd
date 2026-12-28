@@ -1887,7 +1887,11 @@ func on_action():
  # C2399s: a card that just appeared ignores the press that was already in
  # flight. Without this, mashing jump through a fall restarted the run on the
  # frame the results card showed and the player never saw their score.
- if not running and Time.get_ticks_msec() < beat_guard_until_ms and Time.get_ticks_msec() - last_accept_ms < 150: return
+ # The stamp is consumed by the activation it belongs to, so a programmatic
+ # call made just after a real press is never mistaken for that press.
+ var accept_recent: bool = Time.get_ticks_msec() - last_accept_ms < 120
+ last_accept_ms = 0
+ if not running and Time.get_ticks_msec() < beat_guard_until_ms and accept_recent: return
  if pending_advance:
   stop_audio() # Clear the card sound without changing the saved music position.
   begin_unlock()

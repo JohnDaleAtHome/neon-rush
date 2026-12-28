@@ -12416,3 +12416,12 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Measured after, same seeds: 0 of 1200 frames over 28% in all four configurations (worst remaining 23%, 2%, 18% - corner clips only). Chase callouts now appear about 12% less often on screen because the ones that would cover a word are retired early.
 - Evidence note: the before/after capture pair did not come out matched - the two runs diverge within a few frames once callout lifetimes differ, so the frames show different moments. The measured counts above are the evidence; `docs/sprint-shots/c2380-pop-over-word-844x390.png` is the unpatched frame showing a callout printed through the words at the horizon.
 - Full suite 113/113 PASS on this tree before the docs commit: tested commit c9640f2d.
+
+## C2381 - the live build against main, same frame (Dec 28, SGT, no change)
+- Vic's "quality has regressed" is the one report that matters, so I put the build he is actually playing (`f074efc3`, live since Dec 27 13:21) next to current main in a worktree, and captured the same states at 320x568: the boot card, and a Neon Meadow run at frame 120 and frame 240 of a seeded run.
+- Measured parity at frame 240: camera fov 75, position (0, 4, 8.5), run speed 12.00, player scale 1.0, viewport 475x844 - identical in both builds. Nothing about the camera, the speed ramp or the character scale changed under him.
+- Boot card: identical layout, same words, same buttons; the only difference is the illustration sitting a little larger and brighter in main.
+- In-run: the HUD rows differ, and every one of those differences is deliberate and already documented - "Bridge 0 / 5" on the Meadow became "Pts" (C2242, the piece cell could never move there), the timed chapters show seconds left (C2239), the Palace shows hits (C2238). Everything else - track, props, cue word, pads, banner - matches.
+- So the gap between what Vic plays and what main is is 190 commits of changes he has never seen, and at this state none of them is a visual regression. The live build staying a day behind is the more likely source of "regressed" than anything in main.
+- Shots: `docs/sprint-shots/c2381-live-vs-main-meadow-320x568.png` (live left, main right), `c2381-live-vs-main-boot-320x568.png`.
+- Verdict: no change, nothing counted.

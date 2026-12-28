@@ -13192,3 +13192,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399cr - audio wiring across start, pause and resume in the browser
 - Debug web build with the scene's AudioStreamPlayers exposed: on BEGIN the music player is playing at -16 dB, on pause it stops, on resume it plays again, on a second pause it stops again; a jump adds a second player at -8 dB. The logic is correct and measurable.
 - Honest limit: this headless Chrome cannot demonstrate audible output. The master bus peak reads -200 dB and an AnalyserNode spliced onto the destination feed reads zeros, while the AudioContext itself is "running" and its clock advances. Recorded as an environment limit, not a defect. No patch.
+
+## C2399cs - long-run probe scaffold (no patch)
+- Added `docs/sprint-probes/c2399cs-long-run.gd`, which drives the real `_process` loop in 600-frame blocks and prints node count, object count, static memory and block wall time. Without input the run ends in about ten seconds in hard, story and normal, so what it measures today is the idle/run-over path: flat at 704 nodes, 3,208 objects, 80.4 MB static and 4.14 s per 600 headless frames across two simulated minutes, no climb. A genuine long-run test needs an auto-dodging driver; recorded in the probe header and the playbook.
+- Side finding from the browser work: RUSH is single-hit - one tall block ends the run with hearts still at 3, which is why a stationary RUSH run is the fast route to a run-over card.

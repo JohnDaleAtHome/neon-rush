@@ -12468,4 +12468,4 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - The first wording tried was `Hits landed 1 / 2`. It collided with PAUSE on a 390-wide phone (HUD 293, PAUSE 286) and `test_hud_telemetry.gd` caught it, so the two-character form is the one that ships.
 - Frames, matched normal play at 320x568: `docs/sprint-shots/c2387-palace-hits-{before,after}-320x568.png` and `docs/sprint-shots/c2387-mission-hits-{before,after}-320x568.png`. HUD text only. No balance, spawn, speed, scoring or difficulty number touched.
 - Also swept this cycle, no change: the Palace finale's three-line opening banner (centred, inside the screen, typewriter reveal not clipping) and the 320-wide mode picker (fits, every mode named).
-- Tests: 113/113 on `9196831a` (this change plus the C2402 pair), `/tmp/logs-c2387i`, recorded before push.
+- Tests: 113/113 on `9196831a` (this change plus the C2402 pair), `/tmp/logs-c2387i`, recorded before push. Commit `50cbd948`.

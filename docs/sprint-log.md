@@ -12631,3 +12631,10 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - A click in the play area then jumps: the rabbit is on the ground, then airborne with its shadow left behind, then down again (`docs/sprint-shots/c2399k-export-click-jump-500x701.png`, three frames). That is C2399e proved in the environment it was written for, not just in the native harness.
 - What this still does not prove: nothing here is a human playtest, the run was headless with software rendering so it says nothing about frame rate on real hardware, and the touch path on a real phone remains unexercised.
 - No game change this cycle, so the tree stayed at the verified `1c5f7b32`.
+
+## C2399l - The tab-away clamp proved in the browser, with a 60-second freeze
+
+- C2399d capped the frame that follows a hidden browser tab, and the honest limit in that entry was that the web branch could not run in the desktop harness. It can be proved in a real browser: served the export locally, started a run with a real click, then froze the page with the DevTools Protocol for sixty seconds and thawed it (`docs/sprint-probes/c2399l-browser-tab-freeze.py`, HUD before and after in `docs/sprint-shots/c2399l-export-tab-freeze-hud-500x701.png`).
+- Result: the run clock went from "Time 0s" to "Time 1s" across the minute away, and the score moved 14 to 30 - about one second of play, which is the clamp plus the frame that carried it. Without the clamp that frame would have carried the whole minute: roughly 700m of free distance, which is what the native measurement showed before the fix.
+- So C2399d is now observed in the environment it was written for, not only by construction. Still not proved: a human playtest, frame rate on real hardware, and the touch path on a real phone.
+- No game change this cycle, so the tree stayed at the verified `502eff45`.

@@ -405,6 +405,7 @@ var chain_track: ColorRect = null
 # glowing mint while the fire window is open.
 var fire_button: Button = null
 var message: Label
+var message_back: ColorRect
 var panel: VBoxContainer
 # C1873: a short screen cannot hold a dense card and every action button at
 # once, so the summary scrolls inside a fixed window above a whole action
@@ -695,6 +696,17 @@ func _ready():
  status_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
  status_back.visible = false
  root.add_child(status_back)
+ # C2399av: a story clear card draws its words straight on the world. On a
+ # bright chapter (Silver Dunes sand, and the pale bridge at desktop width) the
+ # lower lines sat on light scenery - measured 3.67:1 on the Dunes clear in
+ # C2370 and re-confirmed at 1280x800 in C2399au. Give a multi-line card the
+ # same dark backing the in-run hint band already uses, sized to its own text,
+ # so short in-run cues ("JUMP", lane calls) stay unplated.
+ message_back = ColorRect.new()
+ message_back.color = Color(0.02, 0.03, 0.02, 0.42)
+ message_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ message_back.visible = false
+ root.add_child(message_back)
  message = Label.new()
  message.position = Vector2(18, 145)
  message.size = Vector2(354, 170)
@@ -3202,7 +3214,26 @@ func step_after_gap(dt: float, gap_ms: int, web: bool) -> float:
  if web and gap_ms > 1000: return minf(dt, 0.1)
  return dt
 
+func sync_message_back() -> void:
+ if not is_instance_valid(message_back) or not is_instance_valid(message):
+  return
+ # Only cards, never the one-line cues that flash during a run.
+ var rows := 0
+ for row in String(message.text).split("\n"):
+  if row.strip_edges() != "":
+   rows += 1
+ if not message.visible or rows < 3:
+  message_back.visible = false
+  return
+ var line_h := message.get_line_height()
+ var lines := maxi(message.get_line_count(), rows)
+ var height: float = minf(float(lines) * line_h + 14.0, message.size.y)
+ message_back.position = Vector2(message.position.x - 8.0, message.position.y - 7.0)
+ message_back.size = Vector2(message.size.x + 16.0, height)
+ message_back.visible = true
+
 func _process(dt):
+ sync_message_back()
  if OS.has_feature("web"):
   var now_ms := Time.get_ticks_msec()
   dt = step_after_gap(dt, now_ms - last_frame_ms if last_frame_ms > 0 else 0, true)
@@ -7480,8 +7511,11 @@ func layout_encounter(size: Vector2):
  # beat text box - keep the vignette centered and lift only the caption
  # into the clear band under the text, like the Comet's caption move below.
  if level in [0,1,2,3] and wide and size.y>=600:
+  # C2399av: at 0.43 the caption sat 24px under a clear card's last line at
+  # 1280x800, close enough to read as part of the sentence above it. 0.48
+  # clears it by 40px and still leaves the button area empty.
   for prop in story_props:
-   if prop is Label3D: prop.position=camera.project_position(Vector2(size.x/2,size.y*0.43),8.0)
+   if prop is Label3D: prop.position=camera.project_position(Vector2(size.x/2,size.y*0.48),8.0)
  # C2322: the same caption move never reached phone-landscape heights, so on a
  # short wide window the vignette caption stayed at the centre and printed over
  # the beat text - at 844x390 "FULL MOON DEW VIAL" landed on "119 pts this

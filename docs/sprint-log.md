@@ -12915,3 +12915,12 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - `test_lantern_lod` now checks the batch (tessellation, radius, height, emission, y = 3.4, 30 instances) and the thirty glow anchors; `test_scene_art` counts the 120 batched instances the Palace now carries.
 - Full suite 114/114 on this tree (`5c68e8f7`).
 - Running total: Meadow 318 -> 248, Dunes 147 -> 110, Sea 175 -> 143, Comet 180 -> 164, Palace 254 -> 141. Grove (195) untouched.
+
+## C2399as - the Grove trees draw in four calls
+
+- The sixteen Cinnamon Grove trees are identical - one trunk and three canopies each - so their sixty-four meshes draw as four multi-meshes now. The tree nodes stay because each one wraps on its own; the batch helper gained a followers mode that re-reads the tree positions every frame the scenery scrolls, so the per-tree wrap is untouched.
+- **Measured** on a fixed frame: Grove draw calls **195 -> 169**.
+- **Geometry**: every tree mesh at the shoulders is identical before and after - 215 entries, position for position.
+- `test_scene_art` asserted each tree node carried its four mesh children; it now asserts the nodes are bare and the four batches hold sixteen instances each.
+- Full suite 114/114 on this tree (`dd78c9ad`).
+- All six worlds now batched. Meadow 318 -> 248, Dunes 147 -> 110, Grove 195 -> 169, Sea 175 -> 143, Comet 180 -> 164, Palace 254 -> 141.

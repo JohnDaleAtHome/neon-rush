@@ -12816,3 +12816,12 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - **So the download lane ends here**: textures 4.51 -> 2.11 MB (C2400r), music and models have no lossless lever, and the engine wasm is not ours to shrink. The build sits at about 17.6 MB first load.
 - **One phone-specific finding left, and it is a look decision.** The export sets `hidpi: true` and `canvas_resize_policy=2`, and Godot's web runtime multiplies the canvas backing store by `window.devicePixelRatio`. On a DPR-3 phone showing the game at 390x844 CSS pixels, that is a 1170x2532 backing store: **2.96 MP per frame against 0.33 MP at 1x, nine times the fragment work**, with the same 300-odd draw calls. Turning off `display/window/dpi/allow_hidpi` is a one-line, reversible project setting that would cut it back to 1x, at the cost of a softer picture on high-DPI screens. This harness renders in software, so it cannot measure what that does to a phone's frame rate - the pixel arithmetic is exact, the GPU cost is not measurable here. It changes how the game looks, so it is Vic's call, not mine.
 - Probes: `docs/sprint-probes/c2400t-dpr.gd`.
+
+## C2399ag - the compressed grounds hold up in every textured world, and three dead ends closed
+
+- **Checked the texture change (C2400r) where the player actually sees it.** Captured all four ground-textured worlds at 844x390 (landscape, where the ground plane fills the frame) and cropped the near-ground band at 2x: `docs/sprint-shots/c2399ag-ground-crops-844x390.png`. Meadow, Dunes, Grove and Sea all show clean ground with no banding, blocking or muddiness at the size the camera actually presents them. The lossy import is safe to keep.
+- **Three things I chased and found already right**, so the next cycle does not re-open them:
+  - The HUD is hidden on the results card (C2015), so the frozen chapter clock I saw in a HUD dump never reaches the player - it is replaced by the card.
+  - Pausing does not consume chapter time: the chapter clock only advances in the running branch, and `toggle_pause` is the only entry point.
+  - The pluralisation paths on the daily and history cards all special-case 1 ("Day 1!", "1 day", "Longest streak" only ever prints with a value >= 2 on the branch that could hit it). No "1 days" is reachable.
+- Probes: `docs/sprint-probes/c2399ag-ground.gd`.

@@ -248,7 +248,7 @@ func run():
   assert(not g.running and g.hearts==0 and g.last_hit_kind=="bolt")
   assert(g.action.text=="RETRY CHECKPOINT" and g.pieces.size()==5)
   for t in range(30):g._process(1.0/60)
-  var hint := "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP/Space as it nears." if buttons_enabled else "Bolt lock-on: side swipe/← →.\nOr swipe up/Space as it nears."
+  var hint := "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP/Space as it nears." if buttons_enabled else "Bolt lock-on: swipe sideways/← →.\nOr swipe up/Space as it nears."
   var fight_lights := "Guardian %d %s left." % [g.boss_hp, "light" if g.boss_hp == 1 else "lights"]
   assert(g.message.text.ends_with(fight_lights + "\n" + hint))
  g.options.buttons=previous_buttons

@@ -2336,7 +2336,7 @@ func hurt(side := 0.0):
   var advice: String = {"beam": "Overhead arch: use SLIDE as it nears.", "low": "Low block: JUMP or Space as it nears.", "tall": "Tall block: use LEFT/RIGHT, don't jump.", "bridge": "Jump the collapsing bridge.", "ring": "Jump the shadow bar."}.get(last_hit_kind, "Jump low blocks. Dodge tall blocks.")
   if last_hit_kind == "beam" and not options.buttons: advice = "Overhead arch: swipe down to slide."
   if last_hit_kind == "low" and not options.buttons: advice = "Low: swipe up or press Space as it nears."
-  if last_hit_kind == "tall" and not options.buttons: advice = "Tall: side swipe or Left/Right. No jump."
+  if last_hit_kind == "tall" and not options.buttons: advice = "Tall: swipe sideways or Left/Right. No jump."
   # C1834: every other mode named what ended the run; these four jumped
   # straight to the remedy, so the card never said what hit you.
   var cause: String = {"beam": "An arch", "low": "A low block", "tall": "A tall block", "bridge": "The gap", "ring": "An eclipse ring"}.get(last_hit_kind, "A hit")
@@ -2393,11 +2393,11 @@ func hurt(side := 0.0):
    if level == 0 and last_hit_kind == "low":
     level_advice = "Hay bale: JUMP/Space as it nears." if options.buttons else "Hay bale: swipe up/Space as it nears."
    if level == 0 and last_hit_kind == "tall":
-    level_advice = "Bee swarm: LEFT/RIGHT. No jump." if options.buttons else "Bee swarm: side swipe/← →. No jump."
+    level_advice = "Bee swarm: LEFT/RIGHT. No jump." if options.buttons else "Bee swarm: swipe sideways/← →. No jump."
    if level == 1 and last_hit_kind == "low":
     level_advice = "Crater: JUMP/Space as it nears." if options.buttons else "Crater: swipe up/Space as it nears."
    if level == 1 and last_hit_kind == "tall":
-    level_advice = "Serpent: LEFT/RIGHT. No jump." if options.buttons else "Serpent: side swipe/← →. No jump."
+    level_advice = "Serpent: LEFT/RIGHT. No jump." if options.buttons else "Serpent: swipe sideways/← →. No jump."
    if level == 2 and last_hit_kind == "low":
     level_advice = "Ice patch: JUMP/Space as it nears." if options.buttons else "Ice patch: swipe up/Space as it nears."
    if level == 2 and last_hit_kind == "beam":
@@ -2411,12 +2411,12 @@ func hurt(side := 0.0):
    if level == 4 and last_hit_kind == "beam":
     level_advice = "Arch: SLIDE or Down as it nears." if options.buttons else "Arch: swipe down or Down as it nears."
    if level == 4 and last_hit_kind == "tall":
-    level_advice = "Tall block: LEFT/RIGHT, not JUMP." if options.buttons else "Tall: side swipe or Left/Right. No jump."
+    level_advice = "Tall block: LEFT/RIGHT, not JUMP." if options.buttons else "Tall: swipe sideways or Left/Right. No jump."
    if last_hit_kind == "bridge": level_advice = bridge_retry_tip()
    if last_hit_kind == "ring":
     level_advice = "Eclipse ring: all lanes.\nJUMP/Space at the shadow bar." if options.buttons else "Eclipse ring: all lanes.\nSwipe up/Space at the shadow bar."
    elif last_hit_kind == "bolt":
-    level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP/Space as it nears." if options.buttons else "Bolt lock-on: side swipe/← →.\nOr swipe up/Space as it nears."
+    level_advice = "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP/Space as it nears." if options.buttons else "Bolt lock-on: swipe sideways/← →.\nOr swipe up/Space as it nears."
    var kept := checkpoint_pieces_text()
    # C1833: level 1 gathers dew, not bridge pieces - "No bridge pieces to lose
    # yet" said nothing about the meadow restarting.
@@ -2510,7 +2510,7 @@ func hurt(side := 0.0):
    var chase_fix: String = {"beam": "Arch: SLIDE or Down as it nears.", "low": "Low block: JUMP or Space as it nears.", "tall": "Tall block: use LEFT/RIGHT, don't jump."}.get(last_hit_kind, "")
    if last_hit_kind == "low" and not options.buttons: chase_fix = "Low block: swipe up or Space as it nears."
    if last_hit_kind == "beam" and not options.buttons: chase_fix = "Arch: swipe down or Down as it nears."
-   if last_hit_kind == "tall" and not options.buttons: chase_fix = "Tall: side swipe or Left/Right. No jump."
+   if last_hit_kind == "tall" and not options.buttons: chase_fix = "Tall: swipe sideways or Left/Right. No jump."
    if last_hit_kind == "bridge": chase_fix = bridge_retry_tip()
    var chase_hazard: String = {"bridge": "The gap", "low": "A low block", "beam": "An arch", "tall": "A tall block"}.get(last_hit_kind, "")
    var chase_loss := chase_hazard + " took your last heart." if not chase_hazard.is_empty() else "Out of hearts."

@@ -262,7 +262,7 @@ func run():
  var comet_cases := [
   ["low", true, "4 of 5 bridge pieces safe.\nLow block: JUMP or Space as it nears."], ["low", false, "4 of 5 bridge pieces safe.\nLow block: swipe up/Space as it nears."],
   ["beam", true, "4 of 5 bridge pieces safe.\nArch: SLIDE or Down as it nears."], ["beam", false, "4 of 5 bridge pieces safe.\nArch: swipe down or Down as it nears."],
-  ["tall", true, "4 of 5 bridge pieces safe.\nTall block: LEFT/RIGHT, not JUMP."], ["tall", false, "4 of 5 bridge pieces safe.\nTall: side swipe or Left/Right. No jump."]
+  ["tall", true, "4 of 5 bridge pieces safe.\nTall block: LEFT/RIGHT, not JUMP."], ["tall", false, "4 of 5 bridge pieces safe.\nTall: swipe sideways or Left/Right. No jump."]
  ]
  for comet_case in comet_cases:
   var kind: String = comet_case[0]
@@ -321,7 +321,7 @@ func run():
   g.last_hit_kind = "tall"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.is_empty())
-  var bee_hint := "Bee swarm: LEFT/RIGHT. No jump." if buttons_enabled else "Bee swarm: side swipe/← →. No jump."
+  var bee_hint := "Bee swarm: LEFT/RIGHT. No jump." if buttons_enabled else "Bee swarm: swipe sideways/← →. No jump."
   assert("Neon Meadow restarts: 6 dew to the vial.\n" + bee_hint in g.message.text)
   assert("Hay bale" not in g.message.text)
   g.start_level()
@@ -354,7 +354,7 @@ func run():
   g.last_hit_kind = "tall"
   g.hurt()
   assert(g.action.text == "RETRY CHECKPOINT" and g.pieces.size() == 1)
-  var serpent_hint := "Serpent: LEFT/RIGHT. No jump." if buttons_enabled else "Serpent: side swipe/← →. No jump."
+  var serpent_hint := "Serpent: LEFT/RIGHT. No jump." if buttons_enabled else "Serpent: swipe sideways/← →. No jump."
   assert("1 of 5 bridge pieces safe.\n" + serpent_hint in g.message.text)
   assert("Jump low blocks." not in g.message.text)
  g.options.buttons = dunes_original_buttons
@@ -507,12 +507,12 @@ func run():
  assert(g.message.text == "Same route. Set your first score.\nOne hit ends the run.\nLow: JUMP/Space. Tall: LEFT/RIGHT.", "Daily replay names the first score goal and lane buttons")
  g.options.buttons = false
  g.start_level()
- assert(g.message.text == "Same route. Set your first score.\nOne hit ends the run.\nLow: swipe up/Space. Tall: side swipe/← →.", "Daily replay explains the same goal with swipe controls")
+ assert(g.message.text == "Same route. Set your first score.\nOne hit ends the run.\nLow: swipe up/Space. Tall: swipe sideways/← →.", "Daily replay explains the same goal with swipe controls")
  g.stats.daily.best = saved_daily_best
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.stats["daily_streak"] = 7
  g.start_level()
- assert(g.message.text == "Missed a day. 300m starts a new streak.\nOne hit ends the run.\nLow: swipe up/Space. Tall: side swipe/← →.", "the expired-streak opening names the restart goal and controls")
+ assert(g.message.text == "Missed a day. 300m starts a new streak.\nOne hit ends the run.\nLow: swipe up/Space. Tall: swipe sideways/← →.", "the expired-streak opening names the restart goal and controls")
  g.distance = 280.2
  g.finish_run("OUT OF HEARTS")
  assert(g.message.text.contains("20m short of streak day 1"), "a returning player sees how close they came to reaching streak day 1")
@@ -522,7 +522,7 @@ func run():
  g.stats["daily_last_date"] = g.date_days_ago(1)
  g.stats["daily_streak"] = 7
  g.start_level()
- assert(g.message.text == "Clear again: 300m for streak day 8.\nOne hit ends the run.\nLow: swipe up/Space. Tall: side swipe/← →.")
+ assert(g.message.text == "Clear again: 300m for streak day 8.\nOne hit ends the run.\nLow: swipe up/Space. Tall: swipe sideways/← →.")
  g.options.buttons = daily_open_buttons
  assert(g.stats.daily_last_date == g.date_days_ago(1) and g.stats.daily_streak == 7)
  g.guard = 0.0
@@ -564,7 +564,7 @@ func run():
  g.hurt()
  assert("New Daily best score!" in g.message.text and "20m short of your first Daily clear" in g.message.text)
  assert(g.message.text.begins_with("DAILY NOT CLEARED") and g.action.text == "RETRY DAILY")
- assert(("Tall block: use LEFT/RIGHT, don't jump." if daily_open_buttons else "Tall: side swipe or Left/Right. No jump.") in g.message.text, "Daily explains how to dodge an unjumpable block")
+ assert(("Tall block: use LEFT/RIGHT, don't jump." if daily_open_buttons else "Tall: swipe sideways or Left/Right. No jump.") in g.message.text, "Daily explains how to dodge an unjumpable block")
  # Simulate a midnight crossing in an unfinished run: a retry uses the new seed.
  g.stats["daily_last_date"] = g.date_days_ago(2)
  g.stats["daily_streak"] = 4
@@ -602,14 +602,14 @@ func run():
   for buttons_enabled in [true, false]:
    g.options.buttons = buttons_enabled
    g.start_level()
-   var hazards := "Low: JUMP/Space. Tall: LEFT/RIGHT." if buttons_enabled else "Low: swipe up/Space. Tall: side swipe/← →."
+   var hazards := "Low: JUMP/Space. Tall: LEFT/RIGHT." if buttons_enabled else "Low: swipe up/Space. Tall: swipe sideways/← →."
    assert(g.message.text == hazards + "\nMint bubble blocks 1 hit.\nThree quick treats trigger a magnet.")
   g.options.buttons = classic_buttons
   g.start_level()
   g.guard = 0.0
   g.last_hit_kind = "tall"
   g.hurt()
-  assert(("Tall block: use LEFT/RIGHT, don't jump." if classic_buttons else "Tall: side swipe or Left/Right. No jump.") in g.message.text, "%s explains the lane change" % classic_mode)
+  assert(("Tall block: use LEFT/RIGHT, don't jump." if classic_buttons else "Tall: swipe sideways or Left/Right. No jump.") in g.message.text, "%s explains the lane change" % classic_mode)
   var expected_retry: String = {"easy": "RETRY CHILL", "normal": "RETRY CLASSIC", "hard": "RETRY RUSH"}[classic_mode]
   assert(g.action.text == expected_retry, "%s names the selected mode" % classic_mode)
   assert(g.message.text.begins_with(expected_retry.trim_prefix("RETRY ") + " RUN OVER"))
@@ -627,7 +627,7 @@ func run():
  # The result remedy names the selected input without relying on hazard color.
  var hazard_original_buttons = g.options.buttons
  for hazard_mode in ["easy", "normal", "hard", "daily"]:
-  for hazard_case in [["beam", true, "Overhead arch: use SLIDE as it nears."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low: swipe up or press Space as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: side swipe or Left/Right. No jump."]]:
+  for hazard_case in [["beam", true, "Overhead arch: use SLIDE as it nears."], ["beam", false, "Overhead arch: swipe down to slide."], ["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low: swipe up or press Space as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: swipe sideways or Left/Right. No jump."]]:
    g.mode = hazard_mode
    g.options.buttons = hazard_case[1]
    g.start_level()
@@ -729,7 +729,7 @@ func run():
   assert(g.status_label.text == "%s %s · SHIELD USED" % [hit_name[1], defense])
 
  # A fatal hit states why Chase ended and is distinct from being caught.
- for chase_hit in [["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up or Space as it nears."], ["beam", true, "Arch: SLIDE or Down as it nears."], ["beam", false, "Arch: swipe down or Down as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: side swipe or Left/Right. No jump."], ["bridge", true, "All-lane gap: JUMP/Space as bridge falls."], ["bridge", false, "All-lane gap: swipe up/Space as bridge falls."]]:
+ for chase_hit in [["low", true, "Low block: JUMP or Space as it nears."], ["low", false, "Low block: swipe up or Space as it nears."], ["beam", true, "Arch: SLIDE or Down as it nears."], ["beam", false, "Arch: swipe down or Down as it nears."], ["tall", true, "Tall block: use LEFT/RIGHT, don't jump."], ["tall", false, "Tall: swipe sideways or Left/Right. No jump."], ["bridge", true, "All-lane gap: JUMP/Space as bridge falls."], ["bridge", false, "All-lane gap: swipe up/Space as bridge falls."]]:
   g.options.buttons = chase_hit[1]
   g.start_level()
   g.guard = 0.0

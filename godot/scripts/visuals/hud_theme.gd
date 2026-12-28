@@ -60,7 +60,7 @@ static func story_hint(level: int, buttons: bool) -> String:
 	if level == 0:
 		# The dew counter and hearts chip already show the run's goal and
 		# health. Keep the moving hint to the inputs players need up ahead.
-		return "Bales: JUMP/Space.\nBees: LEFT/RIGHT." if buttons else "Bales: swipe up/Space.\nBees: side swipe/← →."
+		return "Bales: JUMP/Space.\nBees: LEFT/RIGHT." if buttons else "Bales: swipe up/Space.\nBees: swipe sideways/← →."
 	if level == 1:
 		return "Craters: " + ("JUMP or Space.\nSerpents: use LEFT/RIGHT." if buttons else "swipe up or Space.\nSerpents: swipe sideways or Left/Right.")
 	if level == 2:
@@ -94,7 +94,7 @@ static func mode_hint(mode: String, buttons: bool) -> String:
 
 
 static func block_input_hint(buttons: bool) -> String:
-	return "Low: JUMP/Space. Tall: LEFT/RIGHT." if buttons else "Low: swipe up/Space. Tall: side swipe/← →."
+	return "Low: JUMP/Space. Tall: LEFT/RIGHT." if buttons else "Low: swipe up/Space. Tall: swipe sideways/← →."
 
 
 static func apply(root: Control, roles: Dictionary = {}) -> void:

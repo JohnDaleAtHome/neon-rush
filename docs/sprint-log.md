@@ -12872,3 +12872,12 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Retried the horizon group (14 rocks, 12 bushes, 8 cliffs, worth 17 draw calls) with the whole-scene geometry probe instead of pixels. The batched tree lists **1077 mesh instances against 1071** in the unbatched one: six instances appear that the unbatched scene does not have, and they are bushes and rocks at positions that only exist after batching.
 - So the earlier revert was right for the wrong reason. The `_tint_import` models do not carry their placement in one place - the GLTF instance root and its mesh child both hold transforms, and some models have more than one mesh child - so a single `model.transform * child.transform` per group does not reproduce the scene. A correct version has to walk each model's mesh children individually and reproduce each of them, which makes the grouping per-mesh-child rather than per-model.
 - **Closed for now.** Three cycles on one group worth 17 draw calls is enough; the Meadow has already gone 310 -> 224 draw calls from the four groups that did work, and there are simpler groups left (the ten poles' globes, the mooncake table, the house cluster) where the geometry is procedural and the check is trivial.
+
+## C2399an - the lantern globes draw in one call
+
+- The ten festival lantern globes are one sphere and one glowing material, so they draw as one multi-mesh now. Each glow sprite used to hang off its globe node; it hangs off an anchor Node3D at the same point, which scrolls and wraps with the pole exactly as the globe node did.
+- **Verified geometrically**: the whole-scene probe lists every mesh instance, every multi-mesh instance and every sprite as mesh plus world position. Before and after, the lists are byte-identical - **1110 entries, same hash**. That covers the glow sprites too, which is the part a mesh-only check would have missed.
+- **Draw calls** on the fixed frame: **224 -> 215**.
+- `test_festival_dressing` counted the globes as `scene_props` nodes; it now counts the `lantern_globe` batch's instances and checks each sits on a shoulder. Both Meadow tests updated for 8 batches.
+- Full suite 114/114 on this tree (`bb893915`).
+- Meadow so far: 310 -> 215 draw calls across the flower clumps, the moonlit stones, the osmanthus blossoms, the lantern poles and now the globes. The horizon group stays closed (C2399am).

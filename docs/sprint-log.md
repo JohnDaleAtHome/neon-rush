@@ -13006,3 +13006,25 @@ Full suite, fresh logs (`/tmp/logs-c2399bc`, four batches): 114/114 passed, 0 fa
   still carries "beam" entries ("An arch ended the run." / "Overhead arch: use SLIDE as it
   nears."); they are unreachable because nothing in an endless run sets `last_hit_kind` to
   "beam". Left in place as part of the shared map, not a player-facing bug.
+
+### Defect sweep, Dec 29 01:53-01:59 (no player-facing defect found)
+
+- Random-input sweeps, headless, 2500 frames each: Classic, Chase and Daily (entity count peaked at
+  9/8/6, no NaN, no negative distance, no runaway entity list) and Story level 2 (peaked at 6).
+  Nothing to fix.
+- Empty-save first run: THIS BROWSER STATS reads "No run totals yet. Finish a run to start
+  tracking them.", "JSON: Records and totals. No attempts yet.", "CSV: Column headers only." and
+  "RUN HISTORY / No saved runs yet.", and the VIEW FULL RUN HISTORY button is not offered at all
+  when there is nothing to show - so a brand-new profile never meets a dead button or a blank
+  panel (`chk-emptystats.png` in the cycle's working notes).
+- Number and clock formatters at their boundaries: `format_result_number` gives 0, 1, 999, 1,000,
+  12,345, 1,234,567 and negative values with the right grouping; `format_hud_elapsed` gives
+  "59s", "1m 00s", "59m 59s", "1h 00m 00s". Nothing to fix.
+- One thing the sweep tripped over, recorded so it is not mistaken for a bug: driving
+  `start_level()` into the Palace with an empty piece list trips the debug-only
+  `assert(pieces.size() == 5)` at `main.gd:2156`, so `create_guardian()` never runs and the
+  guardian block then dereferences a null `boss` at `main.gd:4109` on every frame. In real play the
+  assert holds - the save layer already rejects or clamps a wrong piece count (C2388) and every
+  path into level 5 or mission phase 2 creates the boss in `start_level` - so this is a probe
+  artifact, not a reachable state. The line could take a null guard as hardening, but that is not
+  a player-facing defect and is not worth a cycle on its own.

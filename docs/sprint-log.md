@@ -12906,3 +12906,12 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Three tests counted these as nodes (`test_decorative_torus_lod`, `test_dunes_visual`, `test_visual_integration`); each now checks the batches and keeps its dimension, position and triangle-total assertions.
 - Full suite 114/114 on this tree (`82461aa0`).
 - Running total across the six worlds: Meadow 318 -> 248, Dunes 147 -> 110, Sea 175 -> 143, Comet 180 -> 164, Palace 254 -> 172. Cinnamon Grove (195) is untouched so far.
+
+## C2399ar - the Palace lanterns draw in one call
+
+- The thirty Palace lanterns share one sphere and one glowing material, so they draw as one multi-mesh; each glow sprite hangs off an anchor Node3D at the same point, which scrolls and wraps exactly as the lantern node did.
+- **Measured** in the Palace on a fixed frame: **172 -> 141** draw calls.
+- **Geometry**: the whole-scene probe lists 420 shoulder props and glow sprites on both sides of the change, identical position for position.
+- `test_lantern_lod` now checks the batch (tessellation, radius, height, emission, y = 3.4, 30 instances) and the thirty glow anchors; `test_scene_art` counts the 120 batched instances the Palace now carries.
+- Full suite 114/114 on this tree (`5c68e8f7`).
+- Running total: Meadow 318 -> 248, Dunes 147 -> 110, Sea 175 -> 143, Comet 180 -> 164, Palace 254 -> 141. Grove (195) untouched.

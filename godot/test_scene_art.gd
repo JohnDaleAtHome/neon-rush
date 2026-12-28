@@ -33,7 +33,7 @@ func run():
   for i in range(b.base_x.size()):
    assert(absf(b.base_x[i]) >= 5.19)
    batched_instances += 1
- assert(batched_instances == 90)
+ assert(batched_instances == 120) # C2399ar: columns, caps and the thirty lantern globes
  g.options.stars = false
  g.apply_options()
  for moon in g.moons: assert(not moon.visible)

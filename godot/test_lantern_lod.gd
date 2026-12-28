@@ -13,18 +13,26 @@ func run():
   elif String(b.kind)=="palace_cap": caps+=b.multimesh.instance_count
  assert(columns==30)
  assert(caps==60)
+ # C2399ar: the thirty lantern globes draw as one multi-mesh; each glow hangs
+ # off an anchor node at the same point, so both are checked here.
  var globes=0
- for p in g.scene_props:
-  if p is MeshInstance3D and p.mesh is SphereMesh:
-   assert(p.mesh.radial_segments==24 and p.mesh.rings==12)
-   assert(is_equal_approx(p.mesh.radius,0.38) and is_equal_approx(p.mesh.height,0.70))
-   assert(is_equal_approx(p.position.y,3.4))
-   assert(p.get_child_count()==1)
-   assert(p.material_override.emission_enabled)
-   globes+=1
+ for b in g.batched_props:
+  if String(b.kind)!="palace_lantern": continue
+  var s: SphereMesh = b.multimesh.mesh
+  assert(s is SphereMesh and s.radial_segments==24 and s.rings==12)
+  assert(is_equal_approx(s.radius,0.38) and is_equal_approx(s.height,0.70))
+  assert(b.material_override.emission_enabled)
+  for i in range(b.base_z.size()): assert(is_equal_approx(b.base_y[i],3.4))
+  globes=b.multimesh.instance_count
  assert(globes==30)
+ var glow_anchors=0
+ for p in g.scene_props:
+  if p is Node3D and p.get_child_count()==1 and p.get_child(0) is Sprite3D:
+   assert(is_equal_approx(p.position.y,3.4))
+   glow_anchors+=1
+ assert(glow_anchors==30)
  g.options.light=true;g.apply_world(5);await process_frame;await process_frame;assert(g.scene_props.is_empty() and g.batched_props.is_empty())
- g.options.light=false;g.apply_world(5);await process_frame;await process_frame;assert(g.scene_props.size()==30 and g.batched_props.size()==2)
+ g.options.light=false;g.apply_world(5);await process_frame;await process_frame;assert(g.scene_props.size()==30 and g.batched_props.size()==3)
  g.apply_world(3);await process_frame;await process_frame;assert(g.scene_props.is_empty() and g.batched_props.size()==1) # C2399ap: Sea rings draw as one multi-mesh
  print("PASS Palace30lanterns,exactsize/glow/height,tessellation,Lightrestore/worldcleanup")
  quit()

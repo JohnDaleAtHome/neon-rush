@@ -9019,6 +9019,7 @@ func build_level_props(index: int):
  var cap_entries: Array = []
  var ring_entries: Array = []
  var rock_groups: Dictionary = {}
+ var lantern_entries: Array = []
  for i in range(30):
   var side = -1 if i % 2 == 0 else 1
   var at = Vector3(side * (5.2 + (i%3)*1.6),0.1,-i*4.5-8)
@@ -9061,19 +9062,27 @@ func build_level_props(index: int):
    for y in [0.2,3.7]:
     var cap_at: Vector3 = at+Vector3(0,y,0)
     cap_entries.append([cap_at.x,cap_at.y,cap_at.z,Basis.IDENTITY,0.0])
-   var lantern = MeshInstance3D.new()
-   var globe = SphereMesh.new()
-   globe.radius = 0.38
-   globe.height = 0.70
-   globe.radial_segments = 24
-   globe.rings = 12
-   lantern.mesh = globe
-   lantern.position = at+Vector3(0,3.3,0)
-   lantern.material_override = material(Color("ffd98a"),true)
-   add_child(lantern)
-   add_glow(lantern,Color(1.0,0.66,0.30,0.25),0.028)
-   scene_props.append(lantern)
+   # C2399ar: the thirty lanterns share one sphere and one glowing material, so
+   # they draw as one multi-mesh; each glow hangs off an anchor at the same point.
+   var lantern_at: Vector3 = at+Vector3(0,3.3,0)
+   lantern_entries.append([lantern_at.x,lantern_at.y,lantern_at.z,Basis.IDENTITY,0.0])
+   var glow_anchor := Node3D.new()
+   glow_anchor.position = lantern_at
+   add_child(glow_anchor)
+   add_glow(glow_anchor,Color(1.0,0.66,0.30,0.25),0.028)
+   scene_props.append(glow_anchor)
 
+ if not lantern_entries.is_empty():
+  var globe_mesh := SphereMesh.new()
+  globe_mesh.radius = 0.38
+  globe_mesh.height = 0.70
+  globe_mesh.radial_segments = 24
+  globe_mesh.rings = 12
+  var lantern_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+  lantern_batch.kind = "palace_lantern"
+  add_child(lantern_batch)
+  lantern_batch.setup(globe_mesh,material(Color("ffd98a"),true),lantern_entries,Callable())
+  batched_props.append(lantern_batch)
  for key in rock_groups:
   var grp: Dictionary = rock_groups[key]
   var radius: float = grp["radius"]

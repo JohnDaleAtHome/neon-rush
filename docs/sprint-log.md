@@ -12447,4 +12447,4 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
   3. C2380's yield rule was retiring announcements along with routine points callouts, so on the very first attempt the announcement disappeared entirely - an announcement now keeps its place; routine callouts still give way to the action word. The four lateral slots added in C2380 can also push a wide callout off the screen edge, so a slot that would leave the screen is no longer chosen.
 - Before/after at 320x568, same frame of the same seeded mission run: `docs/sprint-shots/c2384-mission-announcement-320x568.png`. The announcement now reads in full, inside the screen, below the banner.
 - Re-ran the C2380 measurement after the change: still 0 of 1200 frames with a callout covering a word, in both modes and both sizes.
-- Full suite 113/113 PASS on this tree before the docs commit: tested commit PLACEHOLDER.
+- Full suite 113/113 PASS on this tree before the docs commit: tested commit ce7651dc.

@@ -173,8 +173,8 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   `docs/sprint-probes/c2379-cue-overlap.gd` and `c2380-callout-over-word.gd`
   (both seeded; pass the mode and frame count after `--`), plus
   `c2379-rule-footprint.gd`, `c2384-mission-phases.gd`, `c2383-small-landscape.gd`.
-  words or a word and a callout overlapping by 28% or more, both modes, both
-  sizes.
+  Measured after: 0 of 1200 frames with two words, or a word and a callout,
+  overlapping by 28% or more - both modes, both sizes.
 - Probe trap (frozen fade, C2383): a capture taken with `set_process(false)`
   renders a card's text but no buttons, because panel alpha follows beat_fade_t
   in _process. Set `panel.modulate.a = 1.0` before saving, or the probe will

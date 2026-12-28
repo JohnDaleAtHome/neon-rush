@@ -110,6 +110,18 @@ func run():
   g.toggle_pause()
   g.finish_run("A tall block took your last heart.")
   assert(("Closest Shadow " + example[1]) in g.message.text)
+ # C2399u: on a CAUGHT card the closest-gap bit is dropped (C1819), so the
+ # breathing-room bit starts the line - it has to read as a sentence there.
+ g.start_level()
+ g.spawn_time = 999.0
+ g.shadow_gap = 5.8
+ g._process(0.01)
+ treat(g)
+ assert(g.shadow_reliefs == 1, "one treat inside the band earns a breathing room")
+ g.shadow_gap = 2.4
+ for i in range(20): g._process(0.01)
+ assert("CAUGHT" in g.message.text, g.message.text)
+ assert("\nBreathing room earned 1 time" in g.message.text, g.message.text)
  # C1832: the pause card names the Chase distance record, with the gap when
  # the run is within a tenth of it and the record once it passes.
  g.mode = "chase"

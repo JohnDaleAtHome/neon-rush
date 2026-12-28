@@ -9018,6 +9018,7 @@ func build_level_props(index: int):
  var column_entries: Array = []
  var cap_entries: Array = []
  var ring_entries: Array = []
+ var rock_groups: Dictionary = {}
  for i in range(30):
   var side = -1 if i % 2 == 0 else 1
   var at = Vector3(side * (5.2 + (i%3)*1.6),0.1,-i*4.5-8)
@@ -9035,30 +9036,18 @@ func build_level_props(index: int):
    add_child(grass)
    scene_props.append(grass)
   elif index in [1,4]:
-   var rock = MeshInstance3D.new()
-   var mesh = SphereMesh.new()
-   mesh.radius = 0.6 + (i%3)*0.3
-   mesh.height = mesh.radius
-   rock.mesh = mesh
-   rock.position = at
-   rock.material_override = material(Color("77728e") if index == 1 else Color("403648"))
+   # C2399aq: three radius variants per world, all identical within a variant,
+   # so each world's thirty rocks draw as three multi-meshes.
+   var variant := i % 3
+   var rock_radius := 0.6 + variant*0.3
+   var key := "%d_%d" % [index,variant]
+   if not rock_groups.has(key):
+    rock_groups[key] = {"index": index, "radius": rock_radius, "entries": []}
    if index == 1:
-    var crater = TorusMesh.new()
-    crater.inner_radius = mesh.radius * 0.65
-    crater.outer_radius = mesh.radius
-    crater.rings = 24
-    crater.ring_segments = 12
-    rock.mesh = crater
-    rock.scale.y = 0.24
-    rock.position.y = 0.025
+    rock_groups[key]["entries"].append([at.x,0.025,at.z,Basis.from_scale(Vector3(1,0.24,1)),0.0])
    else:
-    mesh.height = mesh.radius * 1.6
-    mesh.radial_segments = 7
-    mesh.rings = 4
-    rock.rotation = Vector3(i*0.2,i*0.7,0.2)
-    rock.position.y = mesh.radius * 0.4
-   add_child(rock)
-   scene_props.append(rock)
+    var turn := Basis.from_euler(Vector3(i*0.2,i*0.7,0.2))
+    rock_groups[key]["entries"].append([at.x,rock_radius*0.4,at.z,turn,0.0])
   elif index == 3:
    # C2399ap: the thirty Storm Sea rings are one torus and one colour, so they
    # draw as one multi-mesh instead of thirty nodes.
@@ -9085,6 +9074,32 @@ func build_level_props(index: int):
    add_glow(lantern,Color(1.0,0.66,0.30,0.25),0.028)
    scene_props.append(lantern)
 
+ for key in rock_groups:
+  var grp: Dictionary = rock_groups[key]
+  var radius: float = grp["radius"]
+  var mesh: Mesh
+  var mat: Material
+  if int(grp["index"]) == 1:
+   var crater := TorusMesh.new()
+   crater.inner_radius = radius * 0.65
+   crater.outer_radius = radius
+   crater.rings = 24
+   crater.ring_segments = 12
+   mesh = crater
+   mat = material(Color("77728e"))
+  else:
+   var ball := SphereMesh.new()
+   ball.radius = radius
+   ball.height = radius * 1.6
+   ball.radial_segments = 7
+   ball.rings = 4
+   mesh = ball
+   mat = material(Color("403648"))
+  var rock_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+  rock_batch.kind = "dune_crater" if int(grp["index"]) == 1 else "comet_rock"
+  add_child(rock_batch)
+  rock_batch.setup(mesh,mat,grp["entries"],Callable())
+  batched_props.append(rock_batch)
  if not ring_entries.is_empty():
   var ring_mesh := TorusMesh.new()
   ring_mesh.inner_radius = 0.7

@@ -24,21 +24,31 @@ func run():
    assert(g.scene_props.is_empty() and g.batched_props.is_empty())
    g.options.light=false
    continue
-  assert(g.scene_props.size()==30)
+  # C2399aq: the Dunes' craters draw as three multi-meshes, one per radius.
+  assert(g.scene_props.is_empty())
+  assert(g.batched_props.size()==3)
   var triangles=0
-  for i in range(30):
-   var p=g.scene_props[i]
-   assert(p.mesh is TorusMesh)
-   assert(p.mesh.rings==24 and p.mesh.ring_segments==12)
-   var side=-1 if i%2==0 else 1
-   assert(is_equal_approx(p.position.x,side*(5.2+(i%3)*1.6)))
-   assert(is_equal_approx(p.position.z,-i*4.5-8))
-   var expected=(0.6+(i%3)*0.3) if level==1 else 0.85
-   assert(is_equal_approx(p.mesh.outer_radius,expected))
-   assert(is_equal_approx(p.mesh.inner_radius,expected*0.65 if level==1 else 0.7))
-   var arrays=p.mesh.surface_get_arrays(0)
-   triangles+=arrays[Mesh.ARRAY_INDEX].size()/3
+  var spots=[]
+  for b in g.batched_props:
+   assert(String(b.kind)=="dune_crater")
+   var torus: TorusMesh = b.multimesh.mesh
+   assert(torus is TorusMesh)
+   assert(torus.rings==24 and torus.ring_segments==12)
+   assert(is_equal_approx(torus.inner_radius,torus.outer_radius*0.65))
+   assert(b.multimesh.instance_count==10)
+   triangles+=torus.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size()/3*b.multimesh.instance_count
+   for i in range(b.multimesh.instance_count):
+    spots.append([b.base_x[i],b.base_z[i]])
   assert(triangles==17280)
+  assert(spots.size()==30)
+  for i in range(30):
+   var side=-1 if i%2==0 else 1
+   var want_x=side*(5.2+(i%3)*1.6)
+   var want_z=-i*4.5-8
+   var found=false
+   for spot in spots:
+    if is_equal_approx(spot[0],want_x) and is_equal_approx(spot[1],want_z): found=true
+   assert(found)
   g.options.light=true;g.apply_world(level);await process_frame;await process_frame
   assert(g.scene_props.size()==0)
   g.options.light=false

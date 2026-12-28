@@ -30,7 +30,12 @@ func run():
  assert(absf(d.height(3.6,-55.0)+0.14)<0.001)
  for side in g.side_planes:assert(not side.visible)
  for edge in g.track_edges:assert(not edge.visible)
- assert(g.scene_props.size()==30)
+ # C2399aq: the Dunes' thirty craters draw as three multi-meshes.
+ assert(g.scene_props.is_empty())
+ var crater_instances:=0
+ for b in g.batched_props:
+  if String(b.kind)=="dune_crater": crater_instances+=b.multimesh.instance_count
+ assert(crater_instances==30)
  var terrain=g.ground.material_override
  assert(terrain.shader.resource_path.ends_with("dunes_sand.gdshader"))
  assert(terrain.get_shader_parameter("is_path"))

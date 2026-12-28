@@ -150,7 +150,8 @@ func run():
  g.apply_world(1)
  assert(not g.meadow_visual.active)
  assert(not g.meadow_visual.horizon_root.visible)
- assert(g.scene_props.size()==30)
+ assert(g.scene_props.is_empty()) # C2399aq: the Dunes' craters draw as three multi-meshes
+ assert(g.batched_props.size()==3)
  for moon in g.moons:assert(moon.material_override.shader.resource_path=="res://scripts/moon.gdshader")
  g.apply_world(-1)
  assert(not g.meadow_visual.active)

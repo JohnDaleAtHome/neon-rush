@@ -6445,7 +6445,13 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
    shadow_bits.append("Closest Shadow %.1fm" % shadow_gap_readout(closest_shadow_gap))
   if shadow_reliefs > 0:
    shadow_bits.append("breathing room earned %d %s" % [shadow_reliefs, "time" if shadow_reliefs == 1 else "times"])
-  if not shadow_bits.is_empty(): result_note += "\n" + " · ".join(shadow_bits)
+  if not shadow_bits.is_empty():
+   # C2399u: on a CAUGHT card the breathing-room bit stands alone, and a
+   # line that began "breathing room earned 1 time" read as an unfinished
+   # sentence. Capitalize whichever bit starts the line; a line that starts
+   # with "Closest Shadow" is unchanged.
+   var shadow_line := " · ".join(shadow_bits)
+   result_note += "\n" + shadow_line.substr(0, 1).to_upper() + shadow_line.substr(1)
  # W26 cycle 1806: a x3 callout flashes for a second and is gone - keep the
  # run's best near-miss streak on the results card (display only).
  if best_near_miss_streak >= 2 and mode in ["easy", "normal", "hard", "chase"]:

@@ -13212,3 +13212,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399cw - desktop browser at 1280x720 (clean, no patch)
 - Menu, run and pause card all render correctly in a real browser at 1280x720: art card left, button column right, the ribbon caption widening to "MOON FESTIVAL · lanterns lit for Chang'e", mouse click on BEGIN starting the run, a world click jumping, and Escape pausing into the centred card. No patch.
+
+## C2399cx - discard confirmation in the browser (clean, no patch)
+- The pause card's DISCARD RUN & GO TO MENU opens a confirmation rather than exiting: the card asks "Exit Story Level 1 to the main menu?", states what Keep Run would cost, the points that would set the record and that there is no Story checkpoint; the corner button reads KEEP RUN and the last row becomes DISCARD & EXIT TO MENU?. A second touch on that row lands on the menu with the new best already shown. No patch.

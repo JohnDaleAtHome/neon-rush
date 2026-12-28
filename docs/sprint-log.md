@@ -12432,3 +12432,9 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - The clear card is the one place main is visibly better: the live build still prints two "+50" callouts over the card's own lines; main retires them at the handoff (C2336) and names the vial instead.
 - Shots: `docs/sprint-shots/c2382-live-vs-main-dunes-320x568.png`, `c2382-live-vs-main-clear-320x568.png`.
 - Verdict: no change, nothing counted. Across seven states there is no visual regression from the live build to main; what Vic plays is a day behind, not a better-looking build.
+
+## C2383 - a small landscape window, and a probe trap worth recording (Dec 28, SGT, no change)
+- Swept a size the overflow audits never covered: 568x320, the smallest landscape phone worth supporting. Boot card, Storm Sea run and the long retry card all render complete - the retry card keeps its action and all five menu buttons inside the screen, and the text does not clip. `docs/sprint-shots/c2383-retry-568x320.png`.
+- PROBE TRAP, recorded so nobody chases it: capturing a card with `g.set_process(false)` renders the message text but *no* buttons, which looks exactly like a broken card. The panel's alpha is driven by `beat_fade_t` in `_process` (main.gd:3199), so freezing the process freezes the fade at zero. Every earlier card capture in this log was taken with the process running, which is why they were fine. A probe that freezes the frame must set `panel.modulate.a = 1.0` (and the message's) before saving, or it will "find" a defect that does not exist.
+- Also confirmed the panel's reported size can exceed the viewport (top 201, size 310, viewport 500) while every visible child still fits - the container's minimum size is not its content, so a size-based overflow check on the panel is meaningless. Check the children.
+- Verdict: no change, nothing counted.

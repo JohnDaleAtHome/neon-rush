@@ -12389,3 +12389,9 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 ## Deploy readiness check (Dec 28, SGT, no change)
 - Parent asked for the deploy build to stay ready with nothing published. Re-ran the Web export from the current tree: `godot --headless --path godot --export-release "Web" .../index.html` completes in 2.7 s and writes the full set (index.html, index.js, index.pck 10.8 MB, index.wasm 39.5 MB, worklets, splash). The build at `/tmp/webexport` is now current with `f7ef6c8f`.
 - Note for whoever publishes: the export needs the editor's export templates under the real user data dir (`~/.local/share/godot/export_templates/4.7.2.stable`); with a throwaway XDG_DATA_HOME the export fails with "No export template found". Publishing stays blocked until Vic approves.
+
+## C2378 - script cost per frame across all six worlds (Dec 28, SGT, no change)
+- The render budget is capped by `test_render_budget.gd` (draw calls, primitives, objects), but nothing measured the script half of the frame, which is where a hitch on a phone would actually come from: burst spawns, HUD rebuilds, cue label churn. Timed `_process` per frame for 900 frames in each world at 320x568 with the run live.
+- Result (microseconds of script per frame): Meadow mean 210 / p95 248 / p99 572 / max 1135; Dunes 175 / 209 / 575 / 2042; Grove 165 / 197 / 430 / 1870; Storm Sea 166 / 200 / 461 / 1879; Comet 211 / 245 / 538 / 1184; Lunar Palace 210 / 253 / 514 / 1514.
+- A 60 fps frame is 16,700 us, so the typical frame spends about 1% of its budget in script and the single worst frame in the whole sweep (2.0 ms in Silver Dunes) uses 12%. No world is close to a script-bound hitch, and the worst frames line up with burst spawns rather than anything structural.
+- Verdict: no change, nothing counted. Baseline recorded so a future change that doubles script cost is visible.

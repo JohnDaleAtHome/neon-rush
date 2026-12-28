@@ -12825,3 +12825,12 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
   - Pausing does not consume chapter time: the chapter clock only advances in the running branch, and `toggle_pause` is the only entry point.
   - The pluralisation paths on the daily and history cards all special-case 1 ("Day 1!", "1 day", "Longest streak" only ever prints with a value >= 2 on the branch that could hit it). No "1 days" is reachable.
 - Probes: `docs/sprint-probes/c2399ag-ground.gd`.
+
+## C2399ah - the Meadow's flower clumps draw in three calls instead of thirty-four
+
+- **What was wrong**: 258 visible meshes in the Meadow cost 273 draw calls, and 34 of them were flower clumps - one MeshInstance3D each, all sharing one material and three meshes, all scrolling at the same speed.
+- **The change**: each mesh variant is now one MultiMeshInstance3D (3 nodes instead of 34) and `scripts/visuals/meadow_batch.gd` advances the instances with exactly the arithmetic the per-node path used - `z += speed*dt`, wrap past 10 by 145, then re-seat on the bank height for the new z. Main's scroll loop calls `advance()` on the batches in the same block that moves the prop nodes.
+- **Measured**: on a fixed frame (speed pinned to 0, reduced motion, seed 4242) Meadow draw calls **310 -> 282**. The two frames differ by 0.31/255 mean, 0.4% of pixels over 4, and the amplified difference sits on the runner's animation phase and the foliage sway, not on geometry: `docs/sprint-shots/c2399ah-meadow-batch-compare.png` (before / after / x10 difference).
+- **Tests**: `test_visual_integration` and `test_meadow_light` asserted `scene_props.size()==149` and then read the first 34 entries as clumps. Both now count 115 nodes + 3 batches and read the clumps from the batch data, keeping every check they made (mesh is an ArrayMesh, |x| > 4.8, vertex and colour totals, bank clearance within 0.001, and the 145 m wrap returning to the starting z after six cycles). The instance reads go through the batch's own per-instance arrays because a headless run cannot read a MultiMesh back - it returns the identity transform. The pixel comparison above covers the push to the GPU in a real renderer.
+- Full suite 114/114 on this tree. Probe: `docs/sprint-probes/c2399ah-pix.gd`.
+- Next: the same treatment for the 48 fern clumps and the 51 rocks, which are the next largest groups.

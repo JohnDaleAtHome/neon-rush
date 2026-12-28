@@ -13039,3 +13039,31 @@ hazard (`docs/sprint-shots/c2399be-web-playarea-click.png`). That is C2399e's fi
 runs the same tap rule as touch) working in the shipped artifact, not just in the source. The
 hidden-tab cap (C2399d) was not re-driven this way: hiding the tab pauses a live run by design,
 so the frame-delta path it fixes is not reachable from a synthetic visibility change.
+
+## C2399bg - a swipe that worked no longer tells you to swipe further (Dec 29, 02:17 SGT)
+
+- **The bug**: the short-swipe hint fired on successful swipes. A lane swipe resets its anchor to
+  the finger position each time it crosses the 45px threshold, so the drag that continues after a
+  lane change leaves a residual between the 18px tap drift and the 45px threshold. The release
+  branch read that residual as a gesture that never reached the swipe and printed "SWIPE FURTHER
+  FOR LANES" - right after the lane had changed. The same held for a jump ("SWIPE FURTHER TO
+  JUMP" after Mochi was already in the air) and for a slide. With the standard 45px threshold the
+  band is wide: any swipe whose last threshold crossing is 18-45px before the finger lifts hits it,
+  which is most medium-length swipes on a phone.
+- **Found by** driving the exported build in Chrome over the DevTools protocol with real touch
+  events - the in-engine tests never release the finger with a residual drag, so nothing caught it.
+- **The fix**: a per-gesture `touch_acted` flag, set wherever the drag handler calls `input_action`
+  and cleared on press and on the shared gesture reset. The hint now requires `not touch_acted`, so
+  it only speaks for a gesture that really did nothing. A genuinely short swipe still explains
+  itself - checked, not assumed.
+- **Evidence**, probe `docs/sprint-probes/c2399bg-swipe-hint.gd` (feeds real touch events through
+  `_input`): before the fix `H-SWIPE lane 1 -> 0 hint='SWIPE FURTHER FOR LANES'`,
+  `UP-SWIPE jumped=true hint='SWIPE FURTHER TO JUMP'`; after `H-SWIPE lane 1 -> 0 hint=''`,
+  `UP-SWIPE jumped=true hint=''`, and the short swipe still reads
+  `SHORT-SWIPE lane 0 -> 0 hint='SWIPE FURTHER FOR LANES'`.
+- **Matched normal play at 390x844**, real Chrome, same left swipe in both builds:
+  [before](sprint-shots/c2399bg-swipe-hint-before.png) - Mochi in the left lane with "SWIPE FURTHER
+  FOR LANES" under the chip; [after](sprint-shots/c2399bg-swipe-hint-after.png) - same lane, same
+  run, the teaching card showing instead. The up-swipe after the fix:
+  [after-up](sprint-shots/c2399bg-swipe-hint-after-up.png).
+- Full suite 114/114 on this tree (`c3e93ad9`).

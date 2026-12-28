@@ -104,6 +104,13 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   screen-edge creep - nothing on the track shows what is chasing you. A
   silhouette behind the player, fading in as the gap closes, is the one visual
   the chapter is missing. Art direction is Vic's, so this is a proposal first.
+- CANDIDATE (found Dec 29, not built): the web build's first load is 47MB (39MB wasm plus an
+  8MB pck) and the shipped shell is Godot's default one, which already shows the splash image
+  and a progress bar, so nothing is broken. What is missing is only a branded touch - a line of
+  text and a percentage under the bar. Doing it means a custom HTML shell in project settings,
+  which changes the deploy artifact rather than the game, so it belongs with the deploy
+  decision, not in a polish cycle. Checked: `index.html` in the export carries
+  `status-splash`, `status-progress` and `status-notice`.
 - PROPOSAL for Vic: a story clear card draws its words straight on the world
   with no plate, so on a bright chapter the lower lines sit on sand (measured
   3.67:1 on the Silver Dunes clear, `docs/sprint-shots/c2370-story-clear-dunes-320x568.png`).

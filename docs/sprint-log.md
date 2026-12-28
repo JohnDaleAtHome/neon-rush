@@ -12957,3 +12957,11 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Before/after at 390x844: `docs/sprint-shots/c2399ax-rush-failure-before.png` / `-after.png`. Probe: `docs/sprint-probes/c2399ax-failure-cards.gd` (drives a Mission failure and a Rush failure on one process). The point totals differ between the two shots because spawn timing follows real frames, not the seeded rng - the heading is the change.
 - Four tests asserted the old heading (beat guard, chip settle, stats in play, and the chip-settle record table); each is updated and keeps its own check.
 - Full suite 114/114 on this tree (`4e32de3a`).
+
+## C2399ay - the story pause card stops mixing separators
+
+- **The problem**: the last row of the Story pause card read "Hearts 2  /  Bridge 1 of 5  /  298 pts" - slash separators padded with double spaces, one line under a row that uses " · ", so the same card carried two separator styles and three widths of gap. The Mission pause card and every results row use the middle dot (C1965 settled the same question for the totals line).
+- **The fix**: that row uses " · " now: "Hearts 2 · Bridge 1 of 5 · 301 pts". The level line keeps "Level 2 / 6", because the Mission pause card says "Phase 2 / 3" in the same place - that slash is the pause cards' own house style, not a stray.
+- Before/after at 390x844: `docs/sprint-shots/c2399ay-pause-before.png` / `-after.png`. Probe: `docs/sprint-probes/c2399ay-pause-card.gd` (pauses a live level 2). Point totals differ between the two shots because the run advanced a different number of real frames; the separators are the change.
+- `test_pause_guard` asserted the old spacing verbatim; it now checks the new separator, with the reason in a comment.
+- Full suite 114/114 on this tree (`134bf959`).

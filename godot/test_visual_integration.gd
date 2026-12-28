@@ -52,7 +52,7 @@ func run():
  assert(stone_batches[0].multimesh.instance_count==8)
  assert(osmanthus_batches.size()==1)
  assert(osmanthus_batches[0].multimesh.instance_count==12)
- assert(g.scene_props.size()==95) # W18: 149 before C2399ah moved the 34 clumps, C2399ai the 8 stones, C2399ak the 12 blossoms
+ assert(g.scene_props.size()==75) # W18: 149 before C2399ah moved the 34 clumps, C2399ai the 8 stones, C2399ak the 12 blossoms
  assert(g.moons[0].scale.is_equal_approx(Vector3.ONE*0.88))
  assert(g.moons[1].scale.is_equal_approx(Vector3.ONE*0.42))
  assert(g.moons[2].scale.is_equal_approx(Vector3.ONE*0.28))
@@ -144,8 +144,8 @@ func run():
  g.options.light=false
  g.apply_options()
  assert(g.meadow_visual.active)
- assert(g.scene_props.size()==95) # W18: 149 before C2399ah, C2399ai and C2399ak
- assert(g.batched_props.size()==5) # three flower batches, the stones and the osmanthus blossoms
+ assert(g.scene_props.size()==75) # W18: 149 before C2399ah, C2399ai and C2399ak
+ assert(g.batched_props.size()==7) # three flower batches, the stones, the osmanthus blossoms and the two lantern groups
  assert(g.meadow_visual.horizon_root.visible)
  g.apply_world(1)
  assert(not g.meadow_visual.active)
@@ -157,8 +157,8 @@ func run():
  assert(g.scene_props.is_empty())
  g.apply_world(0)
  assert(g.meadow_visual.active)
- assert(g.scene_props.size()==95) # W18: 149 before C2399ah, C2399ai and C2399ak moved the 34 flower clumps into multi-meshes
- assert(g.batched_props.size()==5) # three flower batches, the stones and the osmanthus blossoms
+ assert(g.scene_props.size()==75) # W18: 149 before C2399ah, C2399ai and C2399ak moved the 34 flower clumps into multi-meshes
+ assert(g.batched_props.size()==7) # three flower batches, the stones, the osmanthus blossoms and the two lantern groups
  var popup=g.popup_frame("TEST")
  NeonHudTheme.style_popup(popup)
  var frame=popup.get_parent().get_parent()

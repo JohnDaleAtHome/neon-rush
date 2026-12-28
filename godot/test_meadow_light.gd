@@ -11,7 +11,7 @@ func run():
    assert(g.meadow_visual.shadow.visible==not light)
    # C2399ah: the 34 flower clumps draw as three multi-meshes, so they are in
    # batched_props rather than scene_props (149 - 34 = 115 nodes + 3 batches).
-   assert(g.scene_props.is_empty() and g.batched_props.is_empty() if light else g.scene_props.size()==95 and g.batched_props.size()==5)
+   assert(g.scene_props.is_empty() and g.batched_props.is_empty() if light else g.scene_props.size()==75 and g.batched_props.size()==7)
    assert(g.env_world.environment.sky.sky_material.shader.resource_path.ends_with("meadow_sky.gdshader"))
    assert(g.ground.material_override.shader.resource_path.ends_with("meadow_light_ground.gdshader" if light else "meadow_terrain.gdshader"))
    for e in g.track_edges:assert(not e.visible)

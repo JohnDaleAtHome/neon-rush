@@ -35,22 +35,19 @@ func build(main_node, index: int) -> bool:
 	return true
 
 func _build_lantern_poles(m) -> void:
+	# C2399al: the ten poles share one shaft and one cap each, so those twenty
+	# meshes draw as two multi-meshes. The globes keep their own nodes because
+	# each one carries a glow sprite parented to it.
+	var shaft_entries: Array = []
+	var cap_entries: Array = []
 	for i in range(10):
 		var side := -1 if i % 2 == 0 else 1
 		var at := Vector3(side * 5.8, 0.0, -10.0 - i * 13.5)
 		at.y = m.meadow_visual._bank_height(at.x, at.z)
-		var shaft := CylinderMesh.new()
-		shaft.top_radius = 0.09
-		shaft.bottom_radius = 0.13
-		shaft.height = 3.4
-		var pole := MeshInstance3D.new()
-		pole.mesh = shaft
-		pole.position = at + Vector3(0, 1.7, 0)
-		pole.material_override = m.material(Color("9c3d34"))
-		m.add_child(pole)
-		m.scene_props.append(pole)
-		var cap = m.box(Vector3(0.34, 0.1, 0.34), at + Vector3(0, 3.32, 0), Color("c9a24e"))
-		m.scene_props.append(cap)
+		var shaft_at := at + Vector3(0, 1.7, 0)
+		var cap_at := at + Vector3(0, 3.32, 0)
+		shaft_entries.append([shaft_at.x, shaft_at.y, shaft_at.z, Basis.IDENTITY, 0.0])
+		cap_entries.append([cap_at.x, cap_at.y, cap_at.z, Basis.IDENTITY, 0.0])
 		var globe_mesh := SphereMesh.new()
 		globe_mesh.radius = 0.30
 		globe_mesh.height = 0.56
@@ -63,6 +60,22 @@ func _build_lantern_poles(m) -> void:
 		m.add_child(globe)
 		m.add_glow(globe, Color(1.0, 0.66, 0.30, 0.25), 0.028)
 		m.scene_props.append(globe)
+	var shaft_mesh := CylinderMesh.new()
+	shaft_mesh.top_radius = 0.09
+	shaft_mesh.bottom_radius = 0.13
+	shaft_mesh.height = 3.4
+	var pole_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+	pole_batch.kind = "lantern_pole"
+	m.add_child(pole_batch)
+	pole_batch.setup(shaft_mesh, m.material(Color("9c3d34")), shaft_entries, Callable())
+	m.batched_props.append(pole_batch)
+	var cap_mesh := BoxMesh.new()
+	cap_mesh.size = Vector3(0.34, 0.1, 0.34)
+	var cap_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+	cap_batch.kind = "lantern_cap"
+	m.add_child(cap_batch)
+	cap_batch.setup(cap_mesh, m.material(Color("c9a24e")), cap_entries, Callable())
+	m.batched_props.append(cap_batch)
 
 func _build_festival_banner(m) -> void:
 	var z := -34.0

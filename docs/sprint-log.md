@@ -13225,3 +13225,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Hourly suite
 - 07:37 full suite on `701e1e1a` (code identical to the last suite run at `9a8a3267`; docs-only since): 114/114 passed, 0 failed.
+
+## C2399db - RUN STATS settings reach the live HUD (clean, no patch)
+- New probe renders one classic run twice, defaults and with "Yellow run stats text" plus "Smaller run stats text". The second HUD is visibly yellow and smaller, so both toggles are wired to the run readouts end to end. No patch.
+- Probe note recorded: a 90-frame capture without input lands on the run-over card, so the probe pins hearts each frame to hold the HUD on screen.

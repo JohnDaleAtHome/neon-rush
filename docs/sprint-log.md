@@ -12563,20 +12563,23 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - One thing worth recording for the pending C2370 decision: this is the chapter where the missing plate costs the most. Its clear card puts "700 pts this chapter" and "Next: Cinnamon Grove · help the firefly" on bright sand and a lit wall, which is the worst background of the six - the mockup I sent was rendered on Cinnamon Grove, so the Dunes is the frame that would show the largest gain.
 - No game change this cycle, so the tree stayed at the verified `a7fda557`.
 
-## C2400 - The Story chapter transition, state checked end to end, no change
+## Numbering note (Dec 28, 14:15 SGT)
+- Four of this agent's cycles were logged as C2400 to C2403, which is the play-feel agent's block - and C2402 collided outright, since that agent's Meadow-grass cycle already holds that number. The four entries are renumbered above to C2399b to C2399e so this agent stays inside its own block (C2306 upward, stopping short of C2400). Their commits still carry the old numbers in their subjects ("[improve] C2402 cap the frame...", "[improve] C2403 let a click..."), so a reader following a commit back to the log should match on the title, not the number. No content changed.
+
+## C2399b - The Story chapter transition, state checked end to end, no change
 
 - Cleared Silver Dunes with a shield up, a magnet running and a two-chain live, pressed the card's own action button, and stepped through the unlock to the next chapter (`docs/sprint-probes/c2400-story-chapter-transition.gd`). Before the press: level 1, one heart left, score 699. After the unlock: level 2 of 6 (Cinnamon Grove), three hearts, score 0, a fresh 26s clock, no shield, no magnet, no chain, and the HUD's chapter name and rows all updated.
 - So the two things that could have leaked do not: transient power-ups are gone at the card, and hearts come back full for the new chapter while the score is per chapter. Nothing was carried that should not be, and nothing that should carry was dropped.
 - A note for anyone re-running this: pressing the card starts a scripted unlock walk, so a reading taken immediately after the press shows the old level with its clock at the cap - that is the walk, not a failed advance. Step until `level` changes.
 - No game change this cycle, so the tree stayed at the verified `e78421df`.
 
-## C2401 - Suite green twice, and a flake sample re-run, no change
+## C2399c - Suite green twice, and a flake sample re-run, no change
 
 - Full 113-suite on the current tree: 113/113 (`/tmp/logs-c2401g`), the third consecutive green full run today (12:14, 12:58, 13:48), with no game change between the last two - only docs.
 - Flake check, because a flaky test would quietly break the push gate: re-ran the fifteen slowest and most timing-sensitive tests a second time in a separate log dir (`/tmp/logs-flake2`) - campaign, hud_telemetry, comet_fairness, touch_cancel, tuning_margins, star_storm, pearl_key, daily_ritual, near_miss, shadow_creep, chip_settle, bridge_payoffs, crossing_visual, card_scroll_fit, callout_ceiling. 15/15 passed again, with no test flipping between runs.
 - No game change this cycle, so the tree stayed at the verified `2a7714b2`.
 
-## C2402 - A hidden browser tab no longer hands back the whole absence as one frame
+## C2399d - A hidden browser tab no longer hands back the whole absence as one frame
 
 - Found while checking frame hitches (C2397): on the web build a hidden tab stops the frame loop, and the first frame after it comes back carries the entire absence as one delta. Everything in the run is dt-scaled, so that one frame fast-forwards the world. Measured on a live Classic run: one 5-second frame advanced 75m, one 30-second frame advanced 451m, and in both cases no hazard landed at all - hearts 3, hits 0, still running. A player who switches tabs for half a minute gets a free 451m, which clears the Daily's 300m goal and the gold distance goal without playing, and in Chase the same frame only closes the Shadow 5.5m.
 - Fix: the web build now caps a step that follows a gap of more than a second at a tenth of a second (`main.gd`, `step_after_gap()`), so an absence costs at most one stutter instead of the whole time away. A normal frame is untouched, a sub-second gap is untouched, and the desktop path is untouched - which matters because the suite steps the clock by hand with values up to 18.1s and would break under a blanket clamp.
@@ -12584,10 +12587,15 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Honest limit: the web branch itself cannot be exercised from the desktop test run, so what is proven is the rule and the desktop path; the browser path is proven by construction plus the measurement above. Anyone with a browser can confirm it by hiding the tab mid-run and watching the distance on return.
 - Tests: 113/113 on `1e0d4c93` (`/tmp/logs-c2402g`), recorded before push.
 
-## C2403 - A click in the play area jumps, the way a tap does
+## C2399e - A click in the play area jumps, the way a tap does
 
 - The game is played in a browser, and in a desktop browser a click arrives as a mouse event, not a touch. The play area only listened for touch, so the same gesture that jumps on a phone did nothing on a laptop - the first thing most people try when they open the page. The on-screen buttons did work, because they are ordinary controls, which is what made the gap easy to miss.
 - The click now goes through the same rule the touch path uses: a press and release in the play area with no drift jumps, and a click anywhere the touch path would not treat as a play-area tap is left alone, so the HUD, the banner, the pause button and the control strip keep their own clicks. It honours the same "Tap to jump" setting, and it is kept in its own state (`mouse_tap_active`, `mouse_tap_origin`) so a mouse release can never consume a live touch gesture's release.
 - Measured with `docs/sprint-probes/c2403-mouse-tap.gd`, which posts real mouse events at 320x568: a click in the middle of the play area jumps (height 0.00 to 0.41, velocity 7.70); a click in the HUD band does nothing; a click on the control strip does nothing; and with "Tap to jump" off, a play-area click does nothing.
 - Nothing else changed: no timing, speed, spawn, scoring or difficulty number touched, and the touch and keyboard paths are untouched.
 - Tests: 113/113 on `a963b573` (`/tmp/logs-c2403g`), recorded before push.
+
+## C2399f - Web export re-verified after today's code changes, no change
+
+- The deploy build has to stay ready, and today changed `main.gd` twice (the tab-away clamp and the mouse click). Exported the current tree with `godot --headless --path godot --export-release "Web"`: it completes in about five seconds and writes a full build (index.html, index.js, a 10.8 MB pck and a 39.5 MB wasm), so the tree still exports cleanly with both changes in it. Nothing was published; the build sits in `/tmp/webexport2`.
+- No game change this cycle, so the tree stayed at the verified `5e627471`.

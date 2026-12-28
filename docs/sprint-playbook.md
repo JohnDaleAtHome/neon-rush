@@ -52,8 +52,11 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
 
 ## Parallel agent and cycle numbering (Dec 28, parent)
 - A second task agent works play-feel in parallel. It owns cycle numbers
-  C2400-C2499; this agent continues C2306 upward. Never take a number outside
-  your block.
+  C2400-C2499; this agent continues C2306 upward and stops short of C2400.
+  Never take a number outside your block - on Dec 28 this agent drifted into
+  C2400-C2403 and collided with the play-feel agent on C2402, which cost a
+  renumber. When the block runs out, extend with sub-numbers (C2399b, C2399c)
+  rather than crossing into someone else's range.
 - A third task agent (added Dec 28, parent) works correctness, performance,
   web-export/input robustness and save edge cases. It owns C2500-C2599. Same
   handling as the parallel agent: it prepares patches, this agent rebases, runs

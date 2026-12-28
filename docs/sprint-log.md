@@ -12949,3 +12949,11 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Before/after at 390x844: `docs/sprint-shots/c2399aw-story-failure-before.png` / `-after.png`. Probe: `docs/sprint-probes/c2399aw-story-failure.gd` (drives level 2 to zero hearts; the card body reads "Out of hearts. / Level 2 of 6: Silver Dunes. / 1 of 5 bridge pieces safe. Jump low blocks. Switch lanes for tall ones.").
 - No balance, scoring, content or art change - one line of copy on a card that previously repeated itself.
 - Full suite 114/114 on this tree (`71ce354d`).
+
+## C2399ax - a failed endless run stops calling itself complete
+
+- **The problem**: an endless or daily run ends on a single hit, and the card came up headed "<MODE> RUN COMPLETE" over the line "A hit ended the run." Chase already names its ending ("CAUGHT", W26 cycle 1808) and Mission names its failure (W26 cycle 159), so the four modes that end the same way were the ones still claiming the run had been completed.
+- **The fix**: the endless and daily headings read "<MODE> RUN OVER". Nothing else on the card changes, and the record headlines still win when a failed run also set a record ("CLASSIC DISTANCE RECORD" and friends are applied after the heading).
+- Before/after at 390x844: `docs/sprint-shots/c2399ax-rush-failure-before.png` / `-after.png`. Probe: `docs/sprint-probes/c2399ax-failure-cards.gd` (drives a Mission failure and a Rush failure on one process). The point totals differ between the two shots because spawn timing follows real frames, not the seeded rng - the heading is the change.
+- Four tests asserted the old heading (beat guard, chip settle, stats in play, and the chip-settle record table); each is updated and keeps its own check.
+- Full suite 114/114 on this tree (`4e32de3a`).

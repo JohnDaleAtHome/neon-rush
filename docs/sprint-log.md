@@ -12333,5 +12333,5 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - No lost warning: the banner zone hid zero arch words during the whole approach both before and after (far_hidden 0, near_hidden 0 on both runs), so lifting the word did not push it into the banner stack.
 - Evidence: `docs/sprint-shots/c2369-before-320x568.png` and `docs/sprint-shots/c2369-after-320x568.png`, matched normal chase play at 320x568 from the same rng seed, plus a 7x crop pair `docs/sprint-shots/c2369-cmp-320x568.png`. Probe: `/tmp/c2369-beam.gd`.
 - One stale assert updated: `test_hazard_cues.gd` asserted the arch word sat at the hazard's own height (`is_equal_approx` for beam). That assertion encoded the old design, so it now asserts the word sits above the body for all three hazard kinds, with the reason in a comment.
-- Gate (tested commit PLACEHOLDER): full 113-suite on this exact tree, 113 of 113 PASS, no retries.
+- Gate (tested commit 30d1797c): full 113-suite on this exact tree, 113 of 113 PASS, no retries.
 - Verdict: the arch word is readable at a glance against its own background instead of merging into the bar, with no timing, scale, layout, density or difficulty change. Counted.

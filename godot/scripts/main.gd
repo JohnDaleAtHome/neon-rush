@@ -2449,7 +2449,11 @@ func hurt(side := 0.0):
     # C2081: the failure card named the hazard but never the chapter it rang in;
     # the near-clear line above already names it when that line fires.
     retry_cause = "Level %d of %d: %s.\n" % [level + 1, LEVEL_NAMES.size(), LEVEL_NAMES[level]] + retry_cause
-   show_beat("The silver bell rings", retry_cause + kept + retry_separator + level_advice, "RETRY CHECKPOINT")
+   # C2400a: the failure card carried the level-opening title and the same
+   # level line, so a run that ended on its last heart read as if it had just
+   # started - nothing on the card said the run was over. Name the ending.
+   var ending := "Out of hearts. " if near_clear > 0 else "Out of hearts.\n"
+   show_beat("The silver bell rings", ending + retry_cause + kept + retry_separator + level_advice, "RETRY CHECKPOINT")
    sound("bell")
   # W26 cycle 108: a chase ending on three hits read as a generic journey
   # end - name the mode and teach the hit-shadow coupling it runs on.

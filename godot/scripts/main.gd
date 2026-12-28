@@ -3262,16 +3262,25 @@ func sync_message_back() -> void:
  if not is_instance_valid(message_back) or not is_instance_valid(message):
   return
  # Only cards, never the one-line cues that flash during a run.
+ var row_list := String(message.text).split("\n")
  var rows := 0
- for row in String(message.text).split("\n"):
+ for row in row_list:
   if row.strip_edges() != "":
    rows += 1
  if not message.visible or rows < 3:
   message_back.visible = false
   return
  var line_h := message.get_line_height()
- var lines := maxi(message.get_line_count(), rows)
- var height: float = minf(float(lines) * line_h + 14.0, message.size.y)
+ # C2399ci: count every row, blank ones included. A card lays out its blank line
+ # between the title and the body, and get_line_count() can still be a frame
+ # behind on the frame a card appears, so counting only the non-empty rows left
+ # the plate one line short and the last line sat straight on the world.
+ var lines := maxi(message.get_line_count(), row_list.size())
+ # C2399ci: the plate was capped at the label's fixed height, so a card whose
+ # text runs taller than that height (the mission clear card gains a starlight
+ # line) had its last line drawn straight on the world. Back the text the label
+ # actually draws, not the height it was pinned to.
+ var height: float = float(lines) * line_h + 14.0
  message_back.position = Vector2(message.position.x - 8.0, message.position.y - 7.0)
  message_back.size = Vector2(message.size.x + 16.0, height)
  message_back.visible = true

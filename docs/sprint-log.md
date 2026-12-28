@@ -12771,3 +12771,14 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Suite: re-ran the full 114 on the tree that was pushed (01394585, C2399ad included) rather than relying on the run that carried the one assertion it changed. **114/114 passed, 0 failed** (`/tmp/logs-c2399ae`).
 - The Starlight finale's pause card had never been read, and it is the one card a player sees while a bonus round is running. Probe `docs/sprint-probes/c2399af-finale-pause.gd` starts the finale, plays a second and a half of it, and pauses: "PAUSED - your run is frozen. / Reunion begins after Starlight. / 84 pts · 0 stars caught · 4s left / LEFT/RIGHT under stars. The bright ring is your lane. Safe to miss." - it names the round, the score, the stars caught, the clock, the controls and the reassurance that missing stars is safe. Nothing to change.
 - No game change this cycle.
+
+## C2400p - web build measurements: transfer size, memory, draw calls, and one optimization that is not one
+
+- New lane (parent, Dec 28 19:27): measure the web build itself rather than auditing screens. First pass, all numbers measured on the current tree.
+- **Transfer size** (a Web export of the current tree): 48.28 MB raw - `index.wasm` 37.68 MB, `index.pck` 10.30 MB, `index.js` 0.27 MB. Gzipped: 19.6 MB - the wasm compresses to 9.59 MB (25% of raw) but the pck only to 9.86 MB (96%), because it already holds compressed textures and QOA audio. So the wasm is what a first visit actually waits for, and the pck is dead weight on the wire.
+- **Runtime** at 320x568 in the Storm Sea: `MEMORY_STATIC` 57-59 MB, video memory 44-46 MB peak, 89-175 draw calls per frame, 277-549 objects in frame. Caveat that matters: these runs use a software renderer under xvfb, so the frame times (27-32 fps, 34-43 ms process) say nothing about a phone; the memory and draw-call counts do.
+- **Tested and rejected: VRAM-compressed textures.** Every large texture is imported lossless (`compress/mode=0`), which is why the pck barely gzips. Compressing the six biggest (ground grove/meadow/sand/sea, the Han house, the rock diffuse) and re-exporting:
+  - both S3TC and ETC2 variants: pck 13.00 MB (+2.70), video memory 43.2 MB (-2.5).
+  - ETC2 only (`vram_texture_compression/for_desktop=false`): pck 10.42 MB (+0.12), video memory 43.2 MB (-2.5).
+  - Reverted both. A 2.5 MB memory saving does not pay for a bigger download, and it says the 45 MB is not those textures at all.
+- Where the lane goes next: find what actually holds the video memory (render targets, shadow maps, the sky shader, mesh buffers), measure a long multi-run session for growth, and profile load time in the browser rather than inferring it.

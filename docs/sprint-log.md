@@ -12385,3 +12385,7 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - A deliberately over-long paragraph does overlap the action row, so the card has no hard overflow guard - but no authored or composed string comes within 10 px of that, and the summary-scroll machinery already exists for the cards that can genuinely run long. Recorded as a known limit rather than a defect.
 - Shots: `docs/sprint-shots/c2377-retry-sea-844x390.png`, `c2377-retry-ring-844x390.png`, `c2377-clear-844x390.png`.
 - Verdict: no change, nothing counted.
+
+## Deploy readiness check (Dec 28, SGT, no change)
+- Parent asked for the deploy build to stay ready with nothing published. Re-ran the Web export from the current tree: `godot --headless --path godot --export-release "Web" .../index.html` completes in 2.7 s and writes the full set (index.html, index.js, index.pck 10.8 MB, index.wasm 39.5 MB, worklets, splash). The build at `/tmp/webexport` is now current with `f7ef6c8f`.
+- Note for whoever publishes: the export needs the editor's export templates under the real user data dir (`~/.local/share/godot/export_templates/4.7.2.stable`); with a throwaway XDG_DATA_HOME the export fails with "No export template found". Publishing stays blocked until Vic approves.

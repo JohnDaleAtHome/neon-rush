@@ -1488,8 +1488,12 @@ func refresh_pause_summary():
   elif level == 0 and dew >= MEADOW_DEW_GOAL: goal = "Moon Dew Vial ready on resume"
   # C2242: the Meadow's pause card carried the same dead "Bridge 0 of 5" cell
   # and left out the points it earns, while every later chapter shows them.
-  var carried := "Bridge %d of 5  /  %s" % [pieces.size(), score_pts_text()] if level > 0 else score_pts_text()
-  message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d  /  %s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, carried]
+  var carried := "Bridge %d of 5 · %s" % [pieces.size(), score_pts_text()] if level > 0 else score_pts_text()
+  # C2399ay: the last row of this card was the only one still using " / "
+  # separators, padded with double spaces, one line under a row that uses
+  # " · " - so one card carried two separator styles. The mission pause card
+  # and every other results row use the middle dot.
+  message.text = "PAUSED - your run is frozen.\nLevel %d / 6: %s\n%s · Time %s\nHearts %d · %s" % [level + 1, LEVEL_NAMES[level], goal, format_hud_elapsed(int(elapsed)), hearts, carried]
   if level > 0: message.text += pause_best_lead()
  elif mode == "mission":
   message.text = pause_mission_summary()

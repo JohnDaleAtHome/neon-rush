@@ -160,7 +160,10 @@ func run():
   assert((dew_case[1] + " · Time 0s") in g.message.text)
   # C2242: the Meadow pause card names the run points instead of a bridge
   # cell that cannot move in that level.
-  assert("Hearts %d  /  " % g.hearts in g.message.text and "Bridge" not in g.message.text)
+  # C2399ay: the card now separates its last row with the middle dot the row
+  # above it and the mission pause card already use, instead of " / " padded
+  # with double spaces.
+  assert("Hearts %d · " % g.hearts in g.message.text and "Bridge" not in g.message.text)
   assert_pause_back(g)
   var drops: int = 6 - dew_case[0]
   var expected := "Keep Run: %d dew %s, then take the vial." % [drops, "drop" if drops == 1 else "drops"]

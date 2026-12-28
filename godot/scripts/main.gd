@@ -272,6 +272,11 @@ var beat_fade_t = 1.0
 # zero to the final score over ~1s with an ease-out (feel-gated; the final
 # value shows instantly under reduced motion/light mode or for a 0 score).
 var beat_countup_target = -1
+# C2399s: a jump press still in flight when a beat card appeared activated the
+# focused action button on the next frame, so a player mashing jump as they fell
+# restarted the run before reading the card. Short guard, card only.
+var beat_guard_until_ms = 0
+var last_accept_ms = 0
 var beat_countup_t = 0.0
 var beat_countup_title = ""
 var beat_countup_args = []
@@ -1870,12 +1875,19 @@ func show_beat(title: String, words: String, label: String, illustrated_menu: bo
  # C1874: focus the primary action so the card is usable from a keyboard or
  # controller without clicking first.
  action.grab_focus()
+ # C2399s: hold the card's action for a moment so a press already in flight
+ # (a jump mashed as the run ended) does not fire it on the next frame.
+ beat_guard_until_ms = Time.get_ticks_msec() + 350
  show_storage_notice.call_deferred()
 
 func on_action():
  if paused:
   toggle_pause()
   return
+ # C2399s: a card that just appeared ignores the press that was already in
+ # flight. Without this, mashing jump through a fall restarted the run on the
+ # frame the results card showed and the player never saw their score.
+ if not running and Time.get_ticks_msec() < beat_guard_until_ms and Time.get_ticks_msec() - last_accept_ms < 150: return
  if pending_advance:
   stop_audio() # Clear the card sound without changing the saved music position.
   begin_unlock()
@@ -7112,6 +7124,12 @@ func handle_lane_stick(event: InputEventJoypadMotion) -> bool:
  return live
 
 func _input(event):
+ # C2399s: stamp every accept press, so a card that just appeared can tell
+ # a press already in flight from a deliberate one.
+ if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
+  last_accept_ms = Time.get_ticks_msec()
+ elif event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_A:
+  last_accept_ms = Time.get_ticks_msec()
  if event is InputEventJoypadMotion and handle_lane_stick(event):
   get_viewport().set_input_as_handled()
   return

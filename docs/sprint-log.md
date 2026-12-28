@@ -13156,3 +13156,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Verified: mouse and touch taps at BEGIN JOURNEY's centre while the notice is open leave the game stopped and the popup open (running=false, popups=1), and the backdrop count goes 1 -> 0 when the card closes.
 - Evidence: docs/sprint-shots/c2399cf-save-warning-fixed.png.
 - Suite: 114/114 passed, 0 failed on 3aeb1be5.
+
+## Dec 29 05:20 SGT - C2399ci [improve] result card plate covers its whole text
+- Defect: on the MISSION COMPLETE card the dark plate stopped one row above the last line, so "+30 starlight" was drawn straight on the world and clipped by the REPLAY MISSION button. The card was found by automating a full mission (6 mochi, frost crossing, guardian killed by moving to its lane and firing when the shield opens).
+- Cause: sync_message_back() sized the plate from non-empty rows only, while the card lays out a blank line between title and body, and get_line_count() can be a frame behind on the frame a card appears. The plate was also capped at the label's pinned height, which cut a tall card short even when the row count was right.
+- Fix: count every row for the height (blank included) and back the text the label draws rather than the height it was pinned to. The three-row minimum that decides whether a cue gets a plate at all is unchanged.
+- Evidence: docs/sprint-shots/c2399ci-mission-card-pair.png, probe docs/sprint-probes/c2399ci-mission-win.gd.
+- Suite: 114/114 passed, 0 failed on 161d7d44.

@@ -12525,3 +12525,9 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Measured with `docs/sprint-probes/c2394-story-chapter-tick.gd`, which plays each chapter and records every change of the once-per-second guard: chapters 1, 2 and 3 each ring exactly at 3s, 2s and 1s left; the untimed Meadow (level 0) rings nothing; chapter 4 ends early in a probe that cannot dodge the Shadow, so its ring is the same condition as the other three and was not observed end-to-end here.
 - Nothing else changed: no timing, speed, spawn, scoring or difficulty number touched, and the cue is audio only, so reduced motion and light mode are unaffected.
 - Tests: 113/113 on `b7c988ec` (`/tmp/logs-c2394g`), recorded before push.
+
+## C2395 - The reunion card at both sizes, no change
+
+- Rendered the story's final card, the one screen a player sees once at the end of the whole journey, at 320x568 and 844x390 by calling `finish_story()` from a probe (`docs/sprint-probes/c2395-reunion-card.gd`, frames `docs/sprint-shots/c2395-reunion-card-320x568.png` and `-844x390.png`).
+- Phone: title at the top, the diorama centred, the Chang'e line wrapping to three lines, the starlight bonus line and the three buttons (NEW JOURNEY, MAIN MENU, SETTINGS) all inside the screen with room to spare. Landscape: the layout turns into art on the left, text and buttons on the right, everything inside the 1082x500 canvas. No clipping, no overlap, no button below the fold, and the card reads correctly with the starlight bonus present.
+- No game change this cycle, so the tree stayed at the verified `d2d7e6d7`.

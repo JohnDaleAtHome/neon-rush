@@ -12931,3 +12931,13 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Five tests encoded the old wording (game feel, near miss, pearl key, card scroll fit, stats in play); each is updated and keeps its own check.
 - **Also verified, because the batching work touched the scroll path**: with Motion: reduced the batched props do not move at all (0 of 120 instances over 180 frames) and with full motion they do (120 of 120 over 60 frames). The batches go through the same `not reduced_motion()` gate the prop nodes used. Probe: `docs/sprint-probes/c2399at-reduced-motion.gd`.
 - Full suite 114/114 on this tree (`6eb3fa53`).
+
+## C2399av - a card that draws on the world gets a plate, and the desktop caption clears it
+
+- **The problem**: a story clear card prints its lines straight onto the 3D scene. On Neon Meadow the words land on sky and the pale bridge; on Silver Dunes they land on sand (3.67:1, recorded in C2370 as a look call). Re-checked at 1280x800 in C2399au: same thing, and the world-space "FULL MOON DEW VIAL" caption sat 24px under the card's last line, close enough to read as part of the sentence above it.
+- **The fix**: any card of three or more lines now draws on a dark plate - colour (0.02, 0.03, 0.02) at 0.42 alpha, the same backing the in-run hint band already uses - sized to its own text and following it every frame. One-line in-run cues ("JUMP", lane calls) stay unplated, so play is untouched. On wide windows (>=600 tall) the vial caption moves from 0.43 to 0.48 of the window height, which puts it 40px under the card instead of 24px.
+- **Measured**, matched runs (seed 11, story level 1, driven to the clear card): at 1280x800 the plate is 370x175 at (455,138) and the caption sits at y=384, was 344. At 390x844 the caption is unchanged at y=460 - only the plate is added, so the phone layout is otherwise identical.
+- Before/after pairs: `docs/sprint-shots/c2399av-clear-1280-before.png` / `-after.png`, `docs/sprint-shots/c2399av-clear-390-before.png` / `-after.png`. Probe: `docs/sprint-probes/c2399av-clear-card.gd`.
+- **Attribution**: the plate is a readability fix requested by the orchestrator in this cycle, not a look change Vic asked for. Alpha is one number if it reads heavy.
+- A first attempt moved the caption in world space; that is the wrong lever, because the caption is repositioned per layout in C2224/C2225/C2322/C2323/C2324 and the desktop branch overrode it. Only the fraction changed.
+- Full suite 114/114 on this tree (`a50f6813`).

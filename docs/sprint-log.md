@@ -13132,3 +13132,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Guard: test_opening_card.gd now also asserts the column and each of its children sit inside the viewport at 390x844, 844x500, 844x390 and 1280x800, plus a direct wide-column case. That new assertion fails on the old code (panel 715..1107) and passes on this tree.
 - Evidence: docs/sprint-shots/c2399bs-land-menu-pair.png (before/after at 844x390, in-engine), probe docs/sprint-probes/c2399bs-menu-land.gd.
 - Suite: 114/114 passed, 0 failed on 99dc311d.
+
+## Dec 29 04:17 SGT - hourly regression and web portrait touch check (no patch)
+- Suite: 114/114 passed, 0 failed on 607c3181 (code identical to 99dc311d; docs only since).
+- Exported build driven in Chrome at 390x844 with real touch events: LEFT pad moved the runner to the left lane, JUMP lifted it, RIGHT pad moved it right; the run kept scoring (24 -> 56 -> 88 -> 173 pts) with the teaching card and objective line in place. Screenshots docs/sprint-shots/c2399ca-web-portrait-taps.png. No defect.

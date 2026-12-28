@@ -12713,3 +12713,12 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Output: the clear card is unchanged ("STORM SEA CLEARED / Center lane is clear. Pearl saves at the exit. / 798 pts this chapter / Next: Shadow Comet · offer a mochi." with SPEAK KINDLY TO THE TURTLE); the crossing HUD reads "Hearts 2   4s left" (C2399m); the pause card reads "PAUSED - Pearl saves at the exit. / Crossing 39% · 4s left · Center lane clear / Next: Shadow Comet · Hearts 2 / Left wave: JUMP or Space. / Right arch: SLIDE or Down." (C2399o); and the handoff lands in Shadow Comet at 28s with the Shadow row live. Frame: `docs/sprint-shots/c2399w-crossing-flow-320x568.png`, probe `docs/sprint-probes/c2399w-crossing-sweep.gd`.
 - The card guard (C2399s/C2399t) is deliberately not exercised here: this probe advances the card with a programmatic `on_action()`, which the guard never blocks - that is the property C2399t locks.
 - No change this cycle.
+
+## C2399x - audio-cue coverage, the open item from this morning, closed
+
+- The parent's 10:24 note listed "audio-cue coverage" as still open. It is now covered, and the answer is that there are no silent player-facing beats left.
+- Method: every `pickup_feedback` assignment in `main.gd` (73 sites) was scanned for a cue within its own block, then every site the scan flagged was read in context. The flags split cleanly in two:
+  - Cues that exist but sit further away than the scan window: crossing your saved distance chimes a bright `star` at 1.33 and ducks the lane shuffle (the scan missed it because the pop and burst come between), and the magnet and chain warnings are audible *before* the window closes rather than at the moment it does.
+  - Beats that are deliberately text-only, each with the reason already in the code: "FASTER!" yields the text slot to a chain or magnet miss on the same frame, "MAGNET FADED" and "SO CLOSE! CHAIN LOST" are the after-the-fact counterparts of the audible warning that already played, and the teaching and milestone lines (DEW GLOWS OFF THE PATH, HALFWAY TO..., 3 MORE MOCHI, ONE MORE MOCHI, 10 TREATS DONE) are HUD text with no sound of their own by design.
+- Also re-checked the bank itself: all fourteen cue files in `assets/` are called by name somewhere, and the cue mixer (`main.gd:4563` onward) already resolves collisions - a shield equip, a magnet warning, a chain loss and a record note cannot all fire at full volume on the same frame.
+- Verdict: no change needed, and this lane can come off the open list.

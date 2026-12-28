@@ -13125,3 +13125,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Landscape 844x390 mission filmstrip (8 frames, probe /tmp/probe_film_land.gd): HUD chip, PAUSE, pad row LEFT/JUMP/RIGHT plus FIRE once the Guardian opens, phase chip, teaching cards and action words all read clean. The message plate behind a 3-line card measures 80px against a 3x22+14=80px need, so the card's lower lines are backed even over bright sand (checked by pixel luminance, not by eye). No clipping, no overlap.
 - Daily portrait filmstrip (6 frames): goal pill DAILY 12-29 n/300m tracks distance, the n-to-streak line equals 300 minus distance (241m at 59m), milestone toast sits clear of hazard words. Clean.
 - No player-facing defect found this cycle, so no patch. Do not re-render landscape mission or Daily for these checks.
+
+## Dec 29 03:42 SGT - C2399bs [improve] landscape menu column fits the screen
+- Defect: on a rotated phone the menu's button column ran off the right edge. opening_card.arrange() placed it at a fixed d.x-367, which keeps a 27px right margin only while the column is the 340px default. The illustrated landscape menu widens it to 392px (measured at 844x390: panel 715..1107 against a 1082 logical viewport), so the mode chevron and the button borders were cut at the screen edge. Seen first in the exported build in a real browser at 844x390.
+- Fix: measure the column (max of its size and its combined minimum) and pin its right edge to a 27px margin. Panel now 663..1055 at 844x390, chevron whole.
+- Guard: test_opening_card.gd now also asserts the column and each of its children sit inside the viewport at 390x844, 844x500, 844x390 and 1280x800, plus a direct wide-column case. That new assertion fails on the old code (panel 715..1107) and passes on this tree.
+- Evidence: docs/sprint-shots/c2399bs-land-menu-pair.png (before/after at 844x390, in-engine), probe docs/sprint-probes/c2399bs-menu-land.gd.
+- Suite: 114/114 passed, 0 failed on 99dc311d.

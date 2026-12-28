@@ -12425,3 +12425,10 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - So the gap between what Vic plays and what main is is 190 commits of changes he has never seen, and at this state none of them is a visual regression. The live build staying a day behind is the more likely source of "regressed" than anything in main.
 - Shots: `docs/sprint-shots/c2381-live-vs-main-meadow-320x568.png` (live left, main right), `c2381-live-vs-main-boot-320x568.png`.
 - Verdict: no change, nothing counted.
+
+## C2382 - the live build against main across all six worlds and a clear card (Dec 28, SGT, no change)
+- Extended C2381 from one world to the whole story: the build Vic is playing (`f074efc3`) against current main, each chapter captured at frame 200 of a run seeded identically in both builds, plus a Neon Meadow clear card. Same hearts, same score, same shadow gap, same Guardian state at every capture, so the frames are directly comparable.
+- Pixel difference per chapter (mean over RGB, and the share of pixels differing by more than 40): Meadow 1.40 / 1.12%, Dunes 1.72 / 1.75%, Grove 0.75 / 0.56%, Storm Sea 0.81 / 0.57%, Shadow Comet 0.79 / 0.59%, Palace 1.64 / 1.78%, clear card 0.86 / 0.92%. Every difference in every frame is the HUD cell swap (Bridge n/5 to points or seconds left, Hits 0/2 in the Palace) - the worlds, props, cue words, pads and banners match.
+- The clear card is the one place main is visibly better: the live build still prints two "+50" callouts over the card's own lines; main retires them at the handoff (C2336) and names the vial instead.
+- Shots: `docs/sprint-shots/c2382-live-vs-main-dunes-320x568.png`, `c2382-live-vs-main-clear-320x568.png`.
+- Verdict: no change, nothing counted. Across seven states there is no visual regression from the live build to main; what Vic plays is a day behind, not a better-looking build.

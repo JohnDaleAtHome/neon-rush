@@ -174,13 +174,17 @@ func _build_osmanthus(m) -> void:
 		m.scene_props.append(leaf)
 	var prng := RandomNumberGenerator.new()
 	prng.seed = 20261201
+	# C2399ak: the twelve blossoms are one sphere and one colour, so they draw as
+	# one multi-mesh instead of twelve draw calls.
+	var blossom_mesh := SphereMesh.new()
+	blossom_mesh.radius = 0.17
+	blossom_mesh.height = 0.30
+	var blossom_entries: Array = []
 	for i in range(12):
-		var blossom_mesh := SphereMesh.new()
-		blossom_mesh.radius = 0.17
-		blossom_mesh.height = 0.30
-		var blossom := MeshInstance3D.new()
-		blossom.mesh = blossom_mesh
-		blossom.position = at + Vector3(prng.randf_range(-1.5, 1.7), prng.randf_range(1.1, 2.7), prng.randf_range(-0.9, 1.2))
-		blossom.material_override = m.material(Color("ffca4a"), true)
-		m.add_child(blossom)
-		m.scene_props.append(blossom)
+		var spot := at + Vector3(prng.randf_range(-1.5, 1.7), prng.randf_range(1.1, 2.7), prng.randf_range(-0.9, 1.2))
+		blossom_entries.append([spot.x, spot.y, spot.z, Basis.IDENTITY, 0.0])
+	var blossom_batch = load("res://scripts/visuals/meadow_batch.gd").new()
+	blossom_batch.kind = "osmanthus"
+	m.add_child(blossom_batch)
+	blossom_batch.setup(blossom_mesh, m.material(Color("ffca4a"), true), blossom_entries, Callable())
+	m.batched_props.append(blossom_batch)

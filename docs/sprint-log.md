@@ -12699,3 +12699,4 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Evidence: same probe before and after, `docs/sprint-probes/c2399u-chase-catch.gd` - before printed "... / breathing room earned 1 time / Distance: 437 pts ...", after prints "... / Breathing room earned 1 time / Distance: 437 pts ...". Frame: `docs/sprint-shots/c2399u-chase-catch-320x568.png`.
 - Tests: `test_shadow_readouts.gd` (which asserts the joined line starting with "Closest Shadow"), `test_card_scroll_fit.gd` and `test_chip_settle.gd` all pass.
 - Verdict: improved, display only. No scoring, hazard or shadow value changed.
+- Full 114 suite on the tested tree: 114/114 passed, 0 failed (`/tmp/logs-c2399u`). Tested commit: 762bd0a6.

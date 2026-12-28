@@ -347,3 +347,4 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   seeding it.
 
 - Dec 29 clean sweep (no patch): hazard-to-cue words verified across modes by probe - beam=SLIDE, tall=DODGE, low=JUMP, bridge=BRIDGE/WAIT/JUMP (chase, mission, story, classic). No mismatches. Also closed a false alarm: the run-over card DOES show its RETRY button at 390x844; it sits below the filmstrip crop and test_card_scroll_fit keeps it on screen while the summary scrolls. Do not reinvestigate either.
+- Dec 29 sweeps with nothing to fix (do not redo): landscape 844x390 mission (pads, FIRE pad on shield open, phase chip, teaching cards; message_back is sized to the text - 80px for 3 lines at 22px, verified by pixel luminance, so a translucent plate over bright sand is not a defect); Daily portrait (goal pill, n-to-streak = 300 - distance, milestone toast clear of hazard words). Suite 114/114 on 9c9d3d76.

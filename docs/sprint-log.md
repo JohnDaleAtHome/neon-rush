@@ -13119,3 +13119,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
   into one), the bottom is after (one clean DODGE, the far word standing down as C2379 intended).
   Single frames: `c2399bi-overprint-before.png`, `c2399bi-overprint-after.png`.
 - Full suite 114/114 on this tree (`0301c555`).
+
+## Dec 29 03:18 SGT - hourly regression + landscape and Daily sweeps (no patch)
+- Suite: 114/114 passed, 0 failed on tree 9c9d3d76 (code identical to c3e93ad9; only docs since). Fresh run, logs /tmp/logs-c2399bi.
+- Landscape 844x390 mission filmstrip (8 frames, probe /tmp/probe_film_land.gd): HUD chip, PAUSE, pad row LEFT/JUMP/RIGHT plus FIRE once the Guardian opens, phase chip, teaching cards and action words all read clean. The message plate behind a 3-line card measures 80px against a 3x22+14=80px need, so the card's lower lines are backed even over bright sand (checked by pixel luminance, not by eye). No clipping, no overlap.
+- Daily portrait filmstrip (6 frames): goal pill DAILY 12-29 n/300m tracks distance, the n-to-streak line equals 300 minus distance (241m at 59m), milestone toast sits clear of hazard words. Clean.
+- No player-facing defect found this cycle, so no patch. Do not re-render landscape mission or Daily for these checks.

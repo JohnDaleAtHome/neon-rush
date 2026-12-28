@@ -12924,3 +12924,10 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - `test_scene_art` asserted each tree node carried its four mesh children; it now asserts the nodes are bare and the four batches hold sixteen instances each.
 - Full suite 114/114 on this tree (`dd78c9ad`).
 - All six worlds now batched. Meadow 318 -> 248, Dunes 147 -> 110, Grove 195 -> 169, Sea 175 -> 143, Comet 180 -> 164, Palace 254 -> 141.
+
+## C2399at - the results breakdown names where its points came from, and the batches respect reduced motion
+
+- **The fix**: the results card shows "126 pts / 63m / 0 treats / 4s" and then the breakdown read "Distance: 126 pts · Treats: 0 pts" - which reads as if the run had been 126m, one line under the real 63m. It now reads "126 pts distance · 0 pts treats": the same length, naming the points source rather than the distance. Before/after: `docs/sprint-shots/c2399at-daily-card.png`.
+- Five tests encoded the old wording (game feel, near miss, pearl key, card scroll fit, stats in play); each is updated and keeps its own check.
+- **Also verified, because the batching work touched the scroll path**: with Motion: reduced the batched props do not move at all (0 of 120 instances over 180 frames) and with full motion they do (120 of 120 over 60 frames). The batches go through the same `not reduced_motion()` gate the prop nodes used. Probe: `docs/sprint-probes/c2399at-reduced-motion.gd`.
+- Full suite 114/114 on this tree (`6eb3fa53`).

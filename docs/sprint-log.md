@@ -12569,3 +12569,9 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - So the two things that could have leaked do not: transient power-ups are gone at the card, and hearts come back full for the new chapter while the score is per chapter. Nothing was carried that should not be, and nothing that should carry was dropped.
 - A note for anyone re-running this: pressing the card starts a scripted unlock walk, so a reading taken immediately after the press shows the old level with its clock at the cap - that is the walk, not a failed advance. Step until `level` changes.
 - No game change this cycle, so the tree stayed at the verified `e78421df`.
+
+## C2401 - Suite green twice, and a flake sample re-run, no change
+
+- Full 113-suite on the current tree: 113/113 (`/tmp/logs-c2401g`), the third consecutive green full run today (12:14, 12:58, 13:48), with no game change between the last two - only docs.
+- Flake check, because a flaky test would quietly break the push gate: re-ran the fifteen slowest and most timing-sensitive tests a second time in a separate log dir (`/tmp/logs-flake2`) - campaign, hud_telemetry, comet_fairness, touch_cancel, tuning_margins, star_storm, pearl_key, daily_ritual, near_miss, shadow_creep, chip_settle, bridge_payoffs, crossing_visual, card_scroll_fit, callout_ceiling. 15/15 passed again, with no test flipping between runs.
+- No game change this cycle, so the tree stayed at the verified `2a7714b2`.

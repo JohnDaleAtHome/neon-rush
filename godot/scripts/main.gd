@@ -7900,6 +7900,16 @@ func popup_frame(title: String, wide: bool = false, compact: bool = false) -> VB
  blocker.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
  blocker.mouse_filter = Control.MOUSE_FILTER_STOP
  overlay_root.add_child(blocker)
+ var backdrop: ColorRect = null
+ # C2399cf: a compact popup no longer covers the screen, so it needs a backdrop
+ # of its own - otherwise the menu sits undimmed behind it and a button edge
+ # lands right on the card's border.
+ if compact:
+  backdrop = ColorRect.new()
+  backdrop.color = Color(0.02, 0.03, 0.06, 0.62)
+  backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+  backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+  overlay_root.add_child(backdrop)
  var bg = PanelContainer.new()
  var style = StyleBoxFlat.new()
  style.bg_color = Color("121728")
@@ -7917,6 +7927,7 @@ func popup_frame(title: String, wide: bool = false, compact: bool = false) -> VB
  bg.tree_exiting.connect(func():
   popup_stack.erase(bg)
   blocker.queue_free()
+  if backdrop != null and is_instance_valid(backdrop): backdrop.queue_free()
   for item in suspended:
    if is_instance_valid(item[0]): item[0].focus_mode = item[1]
   if is_instance_valid(previous_focus): previous_focus.grab_focus()
@@ -7938,7 +7949,6 @@ func popup_frame(title: String, wide: bool = false, compact: bool = false) -> VB
   # landscape screen, so its reference sections wrapped to 15-25 lines and the
   # document ran 7,490px tall. Wide popups may use up to 560px.
   var width = minf(560 if wide else 370,viewport_size.x-20)
-  bg.position = Vector2((viewport_size.x-width)/2,20 if viewport_size.y < 650 else 70)
   # C2228: the 690px frame cap left the bottom of a tall portrait phone empty
   # (64px on 390x844) while the settings list needed 2,540px of scrolling. Tall
   # screens now use the height they have, keeping a 20px bottom margin; anything
@@ -7954,6 +7964,9 @@ func popup_frame(title: String, wide: bool = false, compact: bool = false) -> VB
   # The themed scrollbar overlays the list by default. Keep it out of
   # the text and click targets, with a small clear gap even on portrait.
   list.custom_minimum_size.x = width - 32 - scroll.get_v_scroll_bar().get_combined_minimum_size().x - 6
+  var frame_y: float = 20.0 if viewport_size.y < 650 else 70.0
+  if compact: frame_y = maxf(20.0, (viewport_size.y - frame_h) * 0.5)
+  bg.position = Vector2((viewport_size.x-width)/2, frame_y)
   bg.size = Vector2(width,frame_h)
  arrange.call()
  # The caller fills the list after this returns, so a compact frame re-measures

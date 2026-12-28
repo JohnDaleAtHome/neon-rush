@@ -12834,3 +12834,11 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - **Tests**: `test_visual_integration` and `test_meadow_light` asserted `scene_props.size()==149` and then read the first 34 entries as clumps. Both now count 115 nodes + 3 batches and read the clumps from the batch data, keeping every check they made (mesh is an ArrayMesh, |x| > 4.8, vertex and colour totals, bank clearance within 0.001, and the 145 m wrap returning to the starting z after six cycles). The instance reads go through the batch's own per-instance arrays because a headless run cannot read a MultiMesh back - it returns the identity transform. The pixel comparison above covers the push to the GPU in a real renderer.
 - Full suite 114/114 on this tree (`638889fa`). Probe: `docs/sprint-probes/c2399ah-pix.gd`.
 - Next: the same treatment for the 48 fern clumps and the 51 rocks, which are the next largest groups.
+
+## C2399ai - the Meadow's moonlit stones draw in one call
+
+- Same treatment as C2399ah, one group further: the eight moonlit stones shared one sphere shape and one material and all scrolled together, so they are one MultiMeshInstance3D now. Each instance carries its radius as scale - a unit sphere scaled by (r, r*0.3025, r) reproduces `SphereMesh(radius=r, height=r*1.1)` under the 0.55 squash the node used to apply.
+- **Measured** on the fixed frame (speed pinned, reduced motion, seed 4242): Meadow draw calls **282 -> 275**, frames differing by 0.28/255 mean with 0.4% of pixels over 4 - the same residue as C2399ah, which is the runner's animation phase and the foliage sway. Comparison: `docs/sprint-shots/c2399ai-stones-compare.png`.
+- **One trap worth recording**: the tests first identified the stone batch by its node name, and that broke only under the suite's isolated profile. Repeated `apply_world()` calls leave pending-deleted siblings holding their names, so Godot renames the new node and the filter silently matches nothing. The batch now carries a `kind` string instead of relying on its name, and both Meadow tests filter on that.
+- Full suite 114/114 on a clean run (`9e8f4bb1`).
+- Next: the horizon rocks and bushes (14 + 12 GLTF instances, static, sharing meshes and tints) are the next largest single group in the Meadow.

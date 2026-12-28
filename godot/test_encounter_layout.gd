@@ -51,6 +51,9 @@ func run():
  assert(g.sound_button.visible and g.options_button.visible and g.stats_button.visible)
  g.return_menu()
  assert(g.sound_button.visible and g.options_button.visible and g.stats_button.visible)
- assert(is_equal_approx(g.dimmer.color.a,0.78))
+ # C2399cb: the dimmer fades in over 0.12s now, so a card is not dimmed on the
+ # very frame it appears. Settle the fade before checking the dim level.
+ g.update_dimmer_fade(0.5)
+ assert(is_equal_approx(g.dimmer.color.a,0.78) and is_equal_approx(g.dim_fade_target,0.78))
  print("PASS dedicated kindness beat, one action, actor visibility, resize idempotence and restored run/menu")
  quit()

@@ -160,6 +160,12 @@ var jump_scored: Dictionary = {}
 var overlay_root: Control
 var progress_label: Label
 var dimmer: ColorRect
+# C2399cb: the pause and card dimmer used to snap on and off. Fade it over a
+# tenth of a second so pausing and resuming read as a transition instead of a
+# hard cut, gated by the same feel setting as the other effects.
+const DIMMER_ALPHA := 0.78
+const DIM_FADE_SECONDS := 0.12
+var dim_fade_target := DIMMER_ALPHA
 var scene_props: Array[Node3D] = []
 # C2399ah: props that draw as one MultiMesh keep their own per-instance scroll.
 var batched_props: Array = []
@@ -1394,7 +1400,7 @@ func toggle_pause():
    saved_bar_x = chain_bar.size.x
    chain_bar.hide()
    if chain_track != null: chain_track.hide()
-  dimmer.show()
+  fade_dimmer(DIMMER_ALPHA)
   rest_shadow_creep()
   # Do not let an in-flight ambient streak sweep over the frozen pause card.
   clear_ambient_star()
@@ -1431,7 +1437,7 @@ func toggle_pause():
  else:
   progress_label.show()
   status_label.show()
-  dimmer.hide()
+  fade_dimmer(0.0)
   panel.hide()
   refresh_touch_controls()
   message.text = crossing_message() if mode == "story" and unlock else ""
@@ -1858,7 +1864,7 @@ func show_beat(title: String, words: String, label: String, illustrated_menu: bo
  if is_instance_valid(opening_card): opening_card.visible = illustrated_menu
  if is_instance_valid(reunion_card): reunion_card.hide()
  message.show()
- dimmer.show()
+ fade_dimmer(DIMMER_ALPHA)
  running = false
  rest_shadow_creep()
  for moon in moons: moon.hide()
@@ -2015,6 +2021,7 @@ func start_level(play_start_cue: bool = true):
  clear_encounter()
  for item in entities: item.queue_free()
  entities.clear()
+ fade_dimmer(0.0, true)
  dimmer.hide()
  # W26 cycle 88: fade the world in on run start.
  if feel_allowed():
@@ -3227,6 +3234,30 @@ func step_after_gap(dt: float, gap_ms: int, web: bool) -> float:
  if web and gap_ms > 1000: return minf(dt, 0.1)
  return dt
 
+func fade_dimmer(target_alpha: float, instant: bool = false) -> void:
+ dim_fade_target = target_alpha
+ if instant or not feel_allowed():
+  dimmer.color.a = target_alpha
+  dimmer.visible = target_alpha > 0.001
+  return
+ if target_alpha > 0.001 and not dimmer.visible:
+  dimmer.color.a = 0.0
+  dimmer.show()
+
+func update_dimmer_fade(dt: float) -> void:
+ if not is_instance_valid(dimmer): return
+ var a := dimmer.color.a
+ if absf(a - dim_fade_target) <= 0.001:
+  dimmer.color.a = dim_fade_target
+  dimmer.visible = dim_fade_target > 0.001
+  return
+ var step: float = maxf(dt, 0.0) / DIM_FADE_SECONDS * DIMMER_ALPHA
+ dimmer.color.a = move_toward(a, dim_fade_target, step)
+ dimmer.visible = true
+ if absf(dimmer.color.a - dim_fade_target) <= 0.001:
+  dimmer.color.a = dim_fade_target
+  dimmer.visible = dim_fade_target > 0.001
+
 func sync_message_back() -> void:
  if not is_instance_valid(message_back) or not is_instance_valid(message):
   return
@@ -3256,6 +3287,7 @@ func _process(dt):
   for item in entities: debug_entities.append({"kind":item.get_meta("kind"),"x":item.position.x,"z":item.position.z,"lane":item.get_meta("lane",-1)})
   JavaScriptBridge.eval("window.neonQA="+JSON.stringify({"mode":mode,"level":level,"lane":lane,"height":height,"running":running,"paused":paused,"unlock":unlock,"pending":pending_advance,"action":action.text,"entities":debug_entities,"boss_lane":boss_lane,"boss_open":last_open,"boss_hp":boss_hp,"message":message.text,"pieces":pieces,"hearts":hearts,"dew":dew,"stats":stats,"options":options})+";",true)
  ui_clock += dt
+ update_dimmer_fade(dt)
  # W26 cycle 72: shoot the star across the top of the sky, then fade it out.
  if ambient_star_allowed() and not paused:
   shoot_star_next -= dt
@@ -6129,6 +6161,7 @@ func crossing_message() -> String:
  return ["The MOON DEW launch pad sends Mochi to the Silver Moon.", "SILVER LANTERN reveals Chang'e's footprints.", "CINNAMON BLOSSOM opens Wu Gang's gate.", "The Tide Pearl calms the storm.\nUse center. Pearl saves at the far end.", "ECLIPSE KEY opens the Palace.\nIt breaks one Guardian light."][level]
 
 func begin_unlock():
+ fade_dimmer(0.0, true)
  dimmer.hide()
  clear_encounter()
  pending_advance = false

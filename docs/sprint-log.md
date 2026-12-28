@@ -12590,4 +12590,4 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - The click now goes through the same rule the touch path uses: a press and release in the play area with no drift jumps, and a click anywhere the touch path would not treat as a play-area tap is left alone, so the HUD, the banner, the pause button and the control strip keep their own clicks. It honours the same "Tap to jump" setting, and it is kept in its own state (`mouse_tap_active`, `mouse_tap_origin`) so a mouse release can never consume a live touch gesture's release.
 - Measured with `docs/sprint-probes/c2403-mouse-tap.gd`, which posts real mouse events at 320x568: a click in the middle of the play area jumps (height 0.00 to 0.41, velocity 7.70); a click in the HUD band does nothing; a click on the control strip does nothing; and with "Tap to jump" off, a play-area click does nothing.
 - Nothing else changed: no timing, speed, spawn, scoring or difficulty number touched, and the touch and keyboard paths are untouched.
-- Tests: 113/113 on `PLACEHOLDER` (`/tmp/logs-c2403g`), recorded before push.
+- Tests: 113/113 on `a963b573` (`/tmp/logs-c2403g`), recorded before push.

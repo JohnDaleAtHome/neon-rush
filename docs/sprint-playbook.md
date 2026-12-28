@@ -29,7 +29,7 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
    - Feel/logic: a targeted probe under godot/tools/ with measured values.
    Verdict must be 'improved' with the evidence, else rework or revert.
    Never commit a non-improvement.
-5. Regression: full 113-suite (4 batches, tools/run_tests.py, fresh logs dir)
+5. Regression: full 114-suite (4 batches, tools/run_tests.py, fresh logs dir)
    at least once per hour and after any gameplay-logic change; otherwise the
    fast subset. Suite must stay green before pushing.
 6. Commit as '[improve] <what changed>' and push
@@ -60,10 +60,10 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
 - A third task agent (added Dec 28, parent) works correctness, performance,
   web-export/input robustness and save edge cases. It owns C2500-C2599. Same
   handling as the parallel agent: it prepares patches, this agent rebases, runs
-  the 113-suite on the combined tree and pushes.
+  the 114-suite on the combined tree and pushes.
 - This agent is the only pusher. The parallel agent prepares commits and hands
   them over (format-patch or a branch); nothing reaches origin/main except
-  through this agent, after the 113-suite on the exact tree.
+  through this agent, after the 114-suite on the exact tree.
 - Scope widened narrowly by the parent on Dec 28: small layout and visual fixes
   on cards and menus are allowed without waiting for Vic, but only where there
   is a real player-facing problem - no new art direction, no balance, spawns,
@@ -86,8 +86,8 @@ Vic's taste: report findings, don't change them.
   tests, so re-issuing a killed batch continues where it stopped).
 
 ## Push gate (parent, Dec 26 05:21 SGT)
-Batch a cycle's game changes locally, run the full 113-suite on that exact
-tree, record the tested commit and the 113/113 result in docs/sprint-log.md,
+Batch a cycle's game changes locally, run the full 114-suite on that exact
+tree, record the tested commit and the 114/114 result in docs/sprint-log.md,
 then push. If testing stalls, keep preparing local changes instead of pushing
 early. Docs-only [sprint] commits may follow a verified tree unchanged.
 
@@ -253,7 +253,7 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
 
 ## Batching the push gate (Dec 28, parent)
 - This agent stays the only pusher; the parallel agent and the third agent have no push route.
-- Do not run a suite per patch. Apply every waiting patch (plus this agent's own change for the cycle) as separate commits on one tree, run the 113 suite once on the combined tree, push, and bisect only if that single run fails.
+- Do not run a suite per patch. Apply every waiting patch (plus this agent's own change for the cycle) as separate commits on one tree, run the 114 suite once on the combined tree, push, and bisect only if that single run fails.
 - Record the tested combined commit in the log before the push, the same way a single cycle is recorded. The count stays honest: each applied patch is its own [improve] commit and is judged against the counting rule above.
 - C2399m checked the Storm Sea's exit crossing, the one scripted stretch no
   earlier sweep had rendered, and fixed what it found: the chapter clock froze

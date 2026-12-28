@@ -5068,7 +5068,14 @@ func update_hud():
   # the run's points, which the Meadow awards (jump, limbo, near miss) and no
   # screen showed until the clear card.
   if level == 0: second = "Pts %s" % format_result_number(int(score))
-  elif level == 5 and not finale: second = "Hits %d / 2" % boss_hits
+  # C2387: "Hits 0 / 2" sat next to "Hearts 3", and everywhere else in the
+  # game "hits" means hits taken (the card's "No hits taken", chase's "Hits
+  # draw it in"), while the mission banner right above it says "Hits cost
+  # hearts". Read as a budget it says the opposite of what it counts. "Landed"
+  # is the shield line's own word ("2 hits landed") and costs only two
+  # characters, which the dense HUD can afford - "Hits landed" collided with
+  # PAUSE on a 390-wide phone.
+  elif level == 5 and not finale: second = "Landed %d / 2" % boss_hits
   # C2239: from the Dunes on, every piece in the cell is already carried, so it
   # never changed. The timed chapters turn on the clock, so that cell now counts
   # the seconds left instead - the bar shows the fraction, not the number.
@@ -5083,7 +5090,7 @@ func update_hud():
   # C2240: the Mission fight is the same fight as the Palace one, so it carries
   # the same opening hit count - it was the one screen in either mode where the
   # mid-opening progress could only be read by pausing.
-  if mission_phase == 2 and not finale: mission_mid += "  Hits %d / 2" % boss_hits
+  if mission_phase == 2 and not finale: mission_mid += "  Landed %d / 2" % boss_hits
   var phase_label := "STARLIGHT" if finale else ["MOCHI", "FROST", "GUARDIAN"][mission_phase] as String
   if finale:
    hud.text = "MISSION %d/3 · %s\n%s\nStarlight %ds" % [mission_phase + 1, phase_label, mission_mid, starlight_seconds_left()]

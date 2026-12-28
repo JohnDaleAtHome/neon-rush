@@ -263,3 +263,9 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   the crossing hands off to the next chapter with the piece chime. Do not
   re-render it looking for the same thing; probe
   `docs/sprint-probes/c2399m-sea-exit-hud.gd` replays it in about seven seconds.
+- PROPOSAL for Vic (look, not a defect): the menu card's festival ribbon. At the
+  narrow size the font is 13px and the outline stays 8px, so "MOON FESTIVAL"
+  reads red rather than the intended gold, and on a 320x568 phone it sits over
+  the bright moon in the lower part of the art. A dark caption plate behind the
+  band plus a 5px outline at the narrow size fixes it (built, rendered at both
+  sizes, reverted because it changes the look of his art card). C2399p.

@@ -12692,3 +12692,10 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Evidence: new test `godot/test_beat_guard.gd` (suite is 114 now): the defeat card is up with its action focused, an in-flight Space press leaves it up, the same press retries once the 350ms window has passed, and a programmatic `on_action()` still works. `BEAT_GUARD failures=0`. Full suite on the tested tree: 114/114 passed, 0 failed (`/tmp/logs-c2399t`). Tested commit: cc8554b6.
 - Follow-up, not a new cycle: this completes C2399s. Recorded as a follow-up in the audit so the day's count stays honest.
 - Also checked, no change: a synthetic touch tap on the card's action button does not activate it at all in the headless harness, so the tap-to-jump in-flight case cannot be reproduced or fixed here. The touch path on the exported build belongs to the play-feel agent, and this is noted for it rather than worked around.
+
+## C2399u - the Chase card's breathing-room line starts a sentence
+
+- What: on a CAUGHT Chase card the shadow facts collapse to one bit, so the line read "breathing room earned 1 time" - a lowercase fragment where every other line on the card is a sentence. It only happens on a catch, because the closest-gap bit is deliberately dropped there (C1819), and that bit is what usually starts the line. The line now capitalizes whichever bit starts it, so a normal Chase card still reads "Closest Shadow 4.2m · breathing room earned 1 time" unchanged and a caught card reads "Breathing room earned 1 time".
+- Evidence: same probe before and after, `docs/sprint-probes/c2399u-chase-catch.gd` - before printed "... / breathing room earned 1 time / Distance: 437 pts ...", after prints "... / Breathing room earned 1 time / Distance: 437 pts ...". Frame: `docs/sprint-shots/c2399u-chase-catch-320x568.png`.
+- Tests: `test_shadow_readouts.gd` (which asserts the joined line starting with "Closest Shadow"), `test_card_scroll_fit.gd` and `test_chip_settle.gd` all pass.
+- Verdict: improved, display only. No scoring, hazard or shadow value changed.

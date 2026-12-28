@@ -12866,3 +12866,9 @@ Note on C2314/C2315 in real play: `docs/sprint-shots/c2315-live-dimmed-320x568.p
 - Both Meadow tests updated: 75 prop nodes, 7 batches.
 - Full suite 114/114 on this tree (`9f2a0d37`).
 - Next: with the geometric check in hand, the horizon group (17 draw calls) can be retried honestly - the earlier revert was based on the bad pixel reading, and the geometric method settles it without touching a shader.
+
+## C2399am - horizon batching, retried with the geometric check: still wrong, closed
+
+- Retried the horizon group (14 rocks, 12 bushes, 8 cliffs, worth 17 draw calls) with the whole-scene geometry probe instead of pixels. The batched tree lists **1077 mesh instances against 1071** in the unbatched one: six instances appear that the unbatched scene does not have, and they are bushes and rocks at positions that only exist after batching.
+- So the earlier revert was right for the wrong reason. The `_tint_import` models do not carry their placement in one place - the GLTF instance root and its mesh child both hold transforms, and some models have more than one mesh child - so a single `model.transform * child.transform` per group does not reproduce the scene. A correct version has to walk each model's mesh children individually and reproduce each of them, which makes the grouping per-mesh-child rather than per-model.
+- **Closed for now.** Three cycles on one group worth 17 draw calls is enough; the Meadow has already gone 310 -> 224 draw calls from the four groups that did work, and there are simpler groups left (the ten poles' globes, the mooncake table, the house cluster) where the geometry is procedural and the check is trivial.

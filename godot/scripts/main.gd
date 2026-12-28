@@ -5658,7 +5658,11 @@ func deoverlap_hazard_cues():
 # keeps full strength; a word past CUE_FAR_DIM_M that has any nearer visible
 # word dims, and returns to full strength as it closes.
 const CUE_FAR_DIM_M := 25.0
-const CUE_FAR_DIM_ALPHA := 0.4
+# C2368: the far word used to fade to 40% alpha, which also faded its outline and
+# let the road show through the one word a player has to read at a glance. It now
+# keeps full opacity and is muted in brightness instead, so the glyph stays solid
+# and the outline stays crisp while the word still reads as the quieter one.
+const CUE_FAR_MUTE := 0.62
 
 func dim_far_cues():
  var live: Array = []
@@ -5666,7 +5670,7 @@ func dim_far_cues():
   if not is_instance_valid(hazard) or not hazard.has_meta("action_cue"): continue
   var cue: Label3D = hazard.get_meta("action_cue")
   if not is_instance_valid(cue) or not cue.visible: continue
-  live.append([hazard.position.z, cue])
+  live.append([hazard.position.z, cue, str(hazard.get_meta("kind", ""))])
  live.sort_custom(func(a, b): return a[0] > b[0])
  for i in range(live.size()):
   var cue: Label3D = live[i][1]
@@ -5675,9 +5679,10 @@ func dim_far_cues():
    for j in range(i):
     dim = true
     break
-  var c: Color = cue.modulate
-  var want: float = CUE_FAR_DIM_ALPHA if dim else 1.0
-  if not is_equal_approx(c.a, want): cue.modulate = Color(c.r, c.g, c.b, want)
+  var kind_name: String = str(live[i][2])
+  var base: Color = hazard_color(kind_name) if kind_name != "" else cue.modulate
+  var want: Color = Color(base.r * CUE_FAR_MUTE, base.g * CUE_FAR_MUTE, base.b * CUE_FAR_MUTE, 1.0) if dim else Color(base.r, base.g, base.b, 1.0)
+  if not cue.modulate.is_equal_approx(want): cue.modulate = want
 
 func apply_world(index: int):
  visual_world_index = index

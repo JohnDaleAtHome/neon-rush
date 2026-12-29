@@ -13752,3 +13752,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Re-exported the current tree with `--export-release "Web"` (completes in about 6s: index.html, index.js, an 8.3 MB pck, the wasm and both worklets) and booted it in Chrome at 390x844: the menu comes up, Enter starts Story 1/6 Neon Meadow, and the run plays with the field, the HUD chip, the teaching card and the pad row all correct. Shot `docs/sprint-shots/c2400k-candidate-run.png`.
 - Deploy note refreshed to match: 510 commits since the live build, 143 of them validated `[improve]` cycles, 116/116 at 18:23 on `94fa26e9`, current tree `c06c670b`. The public game is still `f074efc3` - nothing published.
 - Verdict: no defect; the candidate is buildable and playable.
+
+## End-of-day probe sweep - all six layout/state probes clean on today's tree (Dec 29, 18:27 SGT)
+- Ran the whole set through `docs/tools/run-probes.sh` against the tree after today's changes (the picker fit, the shield chip line, the guide sentence): `c2399ft-picker-item-width`, `c2399fv-popup-widths`, `c2399fw-guide-midrun`, `c2399fx-escape-popup`, `c2400i-chip-overflow` and `c2399fs-text-fit` all **CLEAN**.
+- That covers, in one pass: the mode picker's popup fitting a 390px canvas, every other PopupMenu's width, the pause -> settings -> guide detour keeping a run frozen, Escape closing a popup instead of resuming, the run chip never reaching the pause button across five modes and five-figure scores, and no text too wide for its own box across the menu, settings, stats, guide, pause, results and encounter cards at three sizes.
+- Verdict: no defect; nothing regressed from today's work.

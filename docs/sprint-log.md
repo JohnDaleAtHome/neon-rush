@@ -13733,3 +13733,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - The plate sizing was then made wrap-aware (measure each row against the label's width and take the largest of that, the source rows and `get_line_count()`), and the assert still failed, so the remaining cause is somewhere else in that card's layout. Rather than keep reworking card layout in a short window, the change is reverted; the tree is exactly as it was after C2400g.
 - Where this leaves it: the run chip already carries the shield countdown while playing (C2400g), so the player is not without the information - only the paused view lacks it. A future cycle that wants it should start from `sync_message_back()` and the card's pinned label height, with `test_pause_guard.gd` as the harness, not from the card text.
 - Verdict: not an improvement as built. Reverted.
+
+## C2400i - the run chip never reaches the pause button, in any state (clean)
+- C2192 fixed one chip overflow by hand and C2400g had to move a new cue off the mode line for the same reason, so the constraint now has a probe instead of a note: `docs/sprint-probes/c2400i-chip-overflow.gd` walks three sizes (390x844, 320x568, 844x390) x five modes (Chill, Rush, Chase, Daily, Mission) x four score/heart states up to 99,999 pts with LAST HEART, each with and without a shield + magnet + chain held, and compares the chip's rect with the pause button's.
+- Result: no overlap anywhere. The tightest case is **8.3px** of clearance at 390x844, chase, 99,999 pts, LAST HEART - the state C2192 was about - and the chip clears the button in every other combination including a held shield's new line.
+- Added to `docs/tools/run-probes.sh` so a future HUD line gets measured before it ships.
+- Verdict: no defect.

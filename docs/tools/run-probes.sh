@@ -14,6 +14,7 @@ DEFAULT=(
   c2399fv-popup-widths
   c2399fw-guide-midrun
   c2399fx-escape-popup
+  c2400i-chip-overflow
 )
 probes=("$@")
 [ ${#probes[@]} -eq 0 ] && probes=("${DEFAULT[@]}")

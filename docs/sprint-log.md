@@ -13511,3 +13511,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Evidence: matched before/after of all three suffixes at 390x844 (`docs/sprint-shots/c2399ey-before-{near,matched,first}.png`, `c2399ey-after-{near,matched,first}.png`), probe `docs/sprint-probes/c2399ey-results-best-suffix.gd` printing each card's lines in both trees.
 - Two exact-text asserts updated with the change (`test_stats_in_play.gd`), then `test_stats_in_play` and `test_game_feel` green, then the full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399ey2).
 - Verdict: improved. Same separator family as C2399ew but a different surface: that one was the mode picker list, this is the results card.
+
+## Hourly suite, 14:35 SGT on ece96d09
+- Full 116-test suite on the exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399ez). Covers C2399ew and C2399ey.

@@ -13242,3 +13242,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399dg - tab-hidden pause verified in the release export
 - Re-exported the current tree with `--export-release "Web"` and repeated the tab-switch test in a real browser: the run pauses (pause card visible, corner button reads RESUME) exactly as in the debug build, so the fix lives in the shipped configuration too. No code change.
+
+## Hourly suite
+- 08:35 full suite on `6f205e23` (docs-only since the last code change at `9a8a3267`): 114/114 passed, 0 failed.

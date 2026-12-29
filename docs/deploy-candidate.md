@@ -36,7 +36,9 @@ the candidate:
 focus, but a browser tab switch never reached that path, so a run kept playing behind a hidden
 tab. A web-only visibility listener now calls the same pause. Verified in the release export
 itself: switching away and back leaves the pause card up with the corner button reading RESUME
-(`docs/sprint-shots/c2399dg-release-tabswitch.png`).
+(`docs/sprint-shots/c2399dg-release-tabswitch.png`). Confirmed on the live build too, on
+Dec 29 11:54 SGT: the same tab switch away and back leaves the run live - corner button still
+PAUSE, clock still counting, no pause card (`docs/sprint-shots/c2399ee-live-after-tab.png`).
 
 Two more player-facing fixes landed after this page was first written, both in the candidate:
 
@@ -49,6 +51,10 @@ Two more player-facing fixes landed after this page was first written, both in t
 5. **RUN HISTORY printed internal tokens.** Story rows read `Level 1 · Neon Meadow · level
    complete`; the history now shows `Cleared`, `Discarded`, `Reunion`, `Checkpoint retry`. Display
    only - the stored value, the CSV column and the RECENT RUNS tags are unchanged.
+
+One more visible difference on a phone: the live build shows a SLIDE pad on the Meadow, where no
+arch ever arrives; the candidate hides it there (C2237) and the guide now says where it appears.
+Live Meadow, four pads: `docs/sprint-shots/c2399ee-live-after-tab.png`.
 
 The first three were re-checked in the candidate build itself (Chrome, the export from `ab163816`, driven
 over the DevTools protocol with real mouse events): a click on BEGIN JOURNEY starts the run

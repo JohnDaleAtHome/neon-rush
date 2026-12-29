@@ -5327,7 +5327,6 @@ func update_hud():
   var top_line := "%s  %s %s" % [display_mode(mode), format_result_number(int(score)), "pt" if int(score) == 1 else "pts"]
   if mode == "chase":
    top_line += "  /  " + ("LAST HEART" if running and hearts == 1 else "%d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"])
-
   # C1919: the third cell was a bare clock ("26 m  0 treats  16s"), the last
   # HUD number with no label, while Story and Mission both say "Time 16s".
   # Name it here too so the cell reads as the run clock at a glance.

@@ -14421,3 +14421,17 @@ they do today. Total transferred for that load: about 18.5 MB against 47.8 MB.
 
 So nothing in the game or the export needs to change - only the host's
 compression. Shot: docs/sprint-shots/c2400ap-gzip-served-boot.png
+
+## C2400aq - the live menu at desktop size, 1280x800 (02:09 SGT Dec 30)
+
+Sweep, no code change. Every browser check tonight was at phone sizes; Vic also
+opens the game on a laptop, and 1280x800 had only been covered in-engine.
+
+Live build, Chrome at 1280x800: the menu lays out as two columns - the art card
+left with the festival ribbon, the title and body text plus the full button
+column right (START DAILY, the Daily picker, NEW STORY JOURNEY, TURN SOUND ON,
+SETTINGS, THIS BROWSER STATS). Nothing clipped, no overlap, the art card keeps
+its aspect. Shot: docs/sprint-shots/c2400aq-live-desktop-menu.png
+
+(My follow-up click at (640,470) missed the button column, which sits at x 915
+and up, so this shot proves the menu only - not a desktop run.)

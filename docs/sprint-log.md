@@ -13232,3 +13232,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399dc - corrupt save data recovery in the browser (clean, no patch)
 - Injected invalid base64 and broken JSON into the story, stats and options save keys, then reloaded. The game came up on a normal menu with a fresh journey, no crash or hang, and recreated the keys. No patch.
+
+## C2399dd - a real three-minute run, measured (clean, no patch)
+- New probe keeps a classic run alive by moving hazards out of the player's lane rather than dodging them, so spawning, recycling and collisions all keep happening. Over 180 s and 30,364 points: 701-735 nodes, 3,224-3,290 objects, 82.25-82.55 MB static memory, and 4.134-4.159 s per 600 headless frames - no leak, no frame-cost drift. No patch.

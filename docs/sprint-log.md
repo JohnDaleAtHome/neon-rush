@@ -13258,3 +13258,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399dl - the tab-hidden pause survives repeated switches (clean, no patch)
 - Three switch-away-and-back cycles in the release export: the run stays paused after each return, with the score and clock frozen at the same values throughout, so the window-blur and visibility paths are not fighting each other. No patch.
+
+## Hourly suite
+- 09:35 full suite on `53e25b85` (docs-only since `1bb7f8b3`): 115/115 passed, 0 failed.

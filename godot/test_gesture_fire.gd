@@ -18,7 +18,7 @@ func run():
     assert(g.controls.offset_left>=0 and g.controls.offset_right<=view.x)
     assert(g.controls.size.x<=96.1)
   g.toggle_pause();assert(not g.controls.visible);g.toggle_pause();assert(g.controls.visible)
-  g.fire_time=0;g.controls.get_child(4).pressed.emit();assert(g.fire_time>0)
+  g.fire_time=0;g.controls.get_child(4).button_down.emit();assert(g.fire_time>0)
   g.options.buttons=true;g.apply_options()
   # C2237: no arch spawns in the Palace fight or the Guardian phase, so SLIDE
   # is not shown there; the other four pads are.

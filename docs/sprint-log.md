@@ -14530,3 +14530,35 @@ With C2400au (both exports) that closes the whole documented recovery path on th
 live build: warn, then export, then keep playing.
 
 Checkpoint 06:24 SGT Dec 30 - hourly cycle, full suite 116/116 passed, 0 failed on tree 56ddca32 (code identical to 95902bb6; only docs/sprint-log.md and the two C2400av shots differ). No code queued behind a deploy. Next cycle: hourly.
+
+## C2400ax - the control pads answer when the thumb lands (07:32 SGT Dec 30)
+
+Improvement, one line of wiring. The five on-screen pads (LEFT, JUMP, SLIDE,
+RIGHT, FIRE) were connected to `pressed`, which a Button emits when the press
+ends - so a pad did nothing at all while it was held, and every pad lane change,
+jump, slide and shot carried the player's own hold time before it landed.
+Keyboard (MOVEMENT_KEYS in `_input`) and gamepad (PAD_ACTIONS) already act on
+the press frame, so the pads were the slow input path on the device most players
+use. `main.gd` now connects `button_down`.
+
+Measured with `docs/sprint-probes/c2400ax-pad-press-latency.gd` (chase mode,
+pads laid out at 390x844, RIGHT pad at x 291-382, JUMP pad at x 102-193):
+
+- before: mouse press on RIGHT, held for 6 frames - lane 1 -> 1, action on frame
+  -1 (nothing happened). The lane only moved when the finger lifted.
+- before: JUMP held with no release - velocity stayed 0.00.
+- after: mouse press on RIGHT - lane 1 -> 2 on frame 1 while still held, and the
+  release adds no second move.
+- after: real touch press on JUMP - action on frame 1, peak height 1.17 while
+  held (a jump peaks and lands inside 8 frames at 60fps), one jump only.
+- after: touch press+release on RIGHT from lane 1 lands on lane 2 exactly, so
+  the press and the release do not both fire.
+
+No balance number touched: same lanes, same jump velocity, same swipe and tap
+thresholds. The swipe and tap paths still resolve on release, because that is
+what lets a drift cancel a tap and a drag become a swipe; a pad is a discrete
+button and now behaves like the keys.
+
+`test_gesture_fire.gd` pressed the FIRE pad by emitting `pressed`; it emits
+`button_down` now, which is the signal the pad actually uses. Suite 116/116
+passed, 0 failed on this tree.

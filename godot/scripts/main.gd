@@ -832,7 +832,11 @@ func _ready():
   btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
   btn.custom_minimum_size = Vector2(68, 56)
   var code: int = entry[1]
-  btn.pressed.connect(func(): input_action(code))
+  # C2400ax: answer on the press frame. Keyboard (MOVEMENT_KEYS in _input) and
+  # gamepad (PAD_ACTIONS) both act the moment the input arrives; the pads waited
+  # for the thumb to lift, so a held pad did nothing and every pad lane change
+  # carried the player's own hold time before it landed.
+  btn.button_down.connect(func(): input_action(code))
   controls.add_child(btn)
   if code == 3: fire_button = btn
  pause_button = Button.new()

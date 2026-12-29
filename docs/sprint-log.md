@@ -13617,3 +13617,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Focus rings move with each Tab: differencing consecutive frames at 390x844 shows the change land on the picker row at the first Tab, then NEW STORY JOURNEY, then TURN SOUND ON, so a keyboard player can see where they are on every row (shots `docs/sprint-shots/c2399fr-picker-focused.png`, `-sound-focused.png`).
 - Arrow keys do **not** change the mode while the picker is closed - that is Godot's OptionButton, which opens on accept and takes the arrows inside its popup. The working keyboard path is Tab to the picker, Enter to open the list, arrows to choose, Enter to confirm (the popup path was already verified on Dec 29). Not a defect, but do not "fix" the closed state by adding arrow handling without checking the popup still behaves.
 - Verdict: no defect.
+
+## Hourly full suite - 116/116 on 9e3bacdd (Dec 29, 16:12 SGT)
+- Full `godot/test_*.gd` run on the tree carrying C2399fr (game tree unchanged from 274b7c78): **116/116 passed, 0 failed**, no assertion failures, no timeouts.
+- Reminder for future runs: the 116 tests take about 190s of wall clock, so one `timeout` window does not cover a full pass. Run it in two or three passes and confirm the final `116/116 passed` line; a killed pass leaves a partial log set that must not be read as a result.

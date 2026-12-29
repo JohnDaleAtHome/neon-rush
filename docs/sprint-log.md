@@ -13268,3 +13268,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399do - HOW TO PLAY in the browser, and the promise the fix keeps (clean, no patch)
 - SETTINGS -> HOW TO PLAY renders and scrolls by touch in the browser; the keyboard/controller section and the touch section both read correctly.
 - Recorded because it settles what the tab-hidden fix is: the guide already states "Switching away pauses a live run. It stays paused when you return." (and `test_how_to_play.gd` pins the line), so the web build was breaking a documented promise. C2399cu makes it true rather than adding a new rule.
+
+## C2399dp - 4:3, large desktop and the return-from-tab keyboard path (clean, no patch)
+- 1024x768 (4:3): the menu goes two-column (art left, copy and the six buttons right), a live Story run keeps the HUD chip top-left, PAUSE top-right, the teaching banner, the dew bar and the LEFT/JUMP/RIGHT row with nothing clipped, and the pause card shows PAUSED, RESUME RUN, RESTART RUN, TURN SOUND ON, SETTINGS, THIS BROWSER STATS, DISCARD RUN & GO TO MENU with the corner button switched to RESUME.
+- 1920x1080: menu layout correct, same two-column arrangement, no clipped text.
+- The question this sweep really asked: after the tab-hidden pause (C2399cu) does the player get control back without clicking? Yes. `document.hasFocus()` is false while the tab is hidden and true again on return, activeElement stays the canvas, and one P press resumes the run (HUD back to PAUSE, clock running, Pts 10 -> 26). So a keyboard player is not stranded on the pause card.
+- Shots: docs/sprint-shots/c2399dp-menu-4x3.png, c2399dp-menu-1920.png, c2399dp-run-4x3.png, c2399dp-pause-4x3.png, c2399dp-return-key.png.
+- Verdict: no defect found, no patch. Recipe notes (export templates vs XDG_DATA_HOME, background processes dying with the bash call) are in the playbook.

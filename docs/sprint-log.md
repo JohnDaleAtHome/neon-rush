@@ -13398,3 +13398,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Hourly full suite - 116/116 on 965532e9
 - 12:34 SGT: `116/116 passed; 0 failed` on the tree at 965532e9 (docs-only since f6ab153b, so the last code commit under test is still the C2399ed guide line). Logs /tmp/logs-c2399ej.
+
+## C2399ek - rotating the phone in the middle of a run (clean, no patch)
+- Every size sweep so far loaded the page at that size; a player who turns the phone mid-run asks the running game to relayout, which is a different path.
+- Started a Story run at 390x844 in the release export, then switched the viewport to 844x390 without reloading: the HUD chip moved to the top-left, PAUSE to the top-right, the teaching banner centred and the LEFT/JUMP/RIGHT row re-centred along the bottom, with the run still live (Pts 62, Time 2s). Rotating back to 390x844 restored the portrait layout exactly and the run carried on (Pts 88, Time 3s) - no clipped control, no stale layout, no reload.
+- Pausing in landscape after the rotation gives the full card ("PAUSED - your run is frozen. / Level 1 / 6: Neon Meadow / Launch pad: 0 / 6 dew · Time 4s / Hearts 3 · 110 pts") with RESUME RUN, RESTART RUN, TURN SOUND ON, SETTINGS, THIS BROWSER STATS, DISCARD RUN & GO TO MENU and the corner RESUME. The card sits toward the top of a 390-high viewport rather than dead centre, which reads as deliberate thumb reach, not a clip.
+- Shots: docs/sprint-shots/c2399ek-rotate-landscape.png, -rotate-back.png, -rotate-pause.png. Verdict: no defect.

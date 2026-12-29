@@ -7,16 +7,18 @@ tree would ship, so the decision can be made on facts rather than on a commit co
 ## Numbers
 
 - Live build: `f074efc3`, Dec 27 2026 13:21 SGT, still serving at
-  https://neon-moonbridge-godot-v29.surge.sh/ (checked Dec 29 08:37 SGT: the page still serves the
-  game shell and its title; the wasm itself was last booted at 02:52 SGT).
-- Current tree: `6c5203a8` (Dec 29 08:36 SGT).
-- Commits since the live build: **396**, of which **126** are validated `[improve]` cycles.
-- Regression suite on the candidate tree: **114/114 passing**, 0 failed (`6f205e23`,
-  which is docs-only on top of the last verified game tree `9a8a3267`).
-- Candidate artifact: a Web export of the current tree, exported Dec 29 08:31 SGT and driven in
-  Chrome at 390x844 (menu, run, pause card, tab switch). It is not uploaded anywhere.
+  https://neon-moonbridge-godot-v29.surge.sh/ (checked Dec 29 11:32 SGT: the page still serves the
+  game shell and its title "Mochi and the Moon Bridge").
+- Current tree: `a51f7894` (Dec 29 11:23 SGT).
+- Commits since the live build: **419**, of which **129** are validated `[improve]` cycles.
+- Regression suite on the candidate tree: **116/116 passing**, 0 failed (`be78504c`,
+  which is docs-only on top of the last verified game tree `f311458f`).
+- Candidate artifact: a Web export of the current tree, exported Dec 29 11:32 SGT and driven in
+  Chrome at 390x844 (menu, run, pause card, tab switch away and back - the pause card is still up
+  with the corner button reading RESUME, `docs/sprint-shots/c2399ec-candidate-tabreturn.png`). It
+  is not uploaded anywhere.
 
-## The three web bugs the live build still has
+## The web bugs the live build still has
 
 These are the ones a player on a phone or laptop can actually hit, and all three are fixed in
 the candidate:
@@ -36,7 +38,19 @@ tab. A web-only visibility listener now calls the same pause. Verified in the re
 itself: switching away and back leaves the pause card up with the corner button reading RESUME
 (`docs/sprint-shots/c2399dg-release-tabswitch.png`).
 
-All three were re-checked in the candidate build itself (Chrome, the export from `ab163816`, driven
+Two more player-facing fixes landed after this page was first written, both in the candidate:
+
+4. **A saved browser history could grow garbled text.** The browser backup stored the save with
+   `atob(base64(utf8(json)))`, so every non-ASCII character came back doubled and doubled again on
+   each later save - the Daily replay outcome's middle dot was the one the game writes today. Saves
+   now escape non-ASCII before storing, and a save already corrupted in a player's browser is
+   repaired on read. Checked in the web export both ways: the same pre-patch save shows
+   `Daily replay Â· CAUGHT` on the live build's code and `Daily replay · CAUGHT` on the candidate.
+5. **RUN HISTORY printed internal tokens.** Story rows read `Level 1 · Neon Meadow · level
+   complete`; the history now shows `Cleared`, `Discarded`, `Reunion`, `Checkpoint retry`. Display
+   only - the stored value, the CSV column and the RECENT RUNS tags are unchanged.
+
+The first three were re-checked in the candidate build itself (Chrome, the export from `ab163816`, driven
 over the DevTools protocol with real mouse events): a click on BEGIN JOURNEY starts the run
 (`docs/sprint-shots/c2399be-web-begin-click.png`), and a click in the open play area 140ms later
 has Mochi in the air with the landing ring under it

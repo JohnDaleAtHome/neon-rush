@@ -13350,3 +13350,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399eb - the mode picker and a RUSH start in the browser (clean, no patch)
 - The picker is a canvas dropdown, so it was worth one look in the shipped artifact rather than only in-engine: at 390x844 it opens with all seven entries, marks the current mode and clips nothing; choosing RUSH sets `mode` to "hard" and BEGIN JOURNEY starts a RUSH run (chip reads "RUSH 60 pts / 30m 0 treats Time 1s", RUSH teaching lines, EARN GOLD tracker). Shots: docs/sprint-shots/c2399eb-picker-open.png, docs/sprint-shots/c2399eb-rush-run.png.
 - Verdict: no defect found, no patch.
+
+## C2399ec - deploy note refreshed against the current tree (docs, no patch)
+- The page Vic decides from was last updated at 08:36 and described 396 commits / 126 improvements / 114 tests. It now reads: live `f074efc3` (re-checked 11:32 SGT, still serving, title "Mochi and the Moon Bridge"), current tree `a51f7894`, **419** commits since live of which **129** are `[improve]`, and **116/116** on the suite.
+- Added the two fixes that landed after the page was written: the browser save encoding (non-ASCII doubling, with the repaired-on-read path) and the RUN HISTORY wording. The heading now says five web bugs rather than three.
+- Re-exported the candidate at 11:32 SGT and drove it again at 390x844: menu, run, pause, and a tab switch away and back leaves the pause card up with RESUME in the corner (`docs/sprint-shots/c2399ec-candidate-tabreturn.png`). Nothing is uploaded or published.

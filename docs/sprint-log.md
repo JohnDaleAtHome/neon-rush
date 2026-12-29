@@ -13382,3 +13382,11 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Mission run: chip "MISSION 1/3 · MOCHI / Hearts 3 Mochi 0 / 6 / Time 1s", banner "Gather 6 mochi to open the Frost Crossing. / Hits cost hearts. Then the Guardian wakes. / Low blocks: JUMP or Space.", progress "GATHER MOCHI: 0 / 6", pads LEFT/JUMP/RIGHT (correctly no SLIDE - the Meadow has no arches; the menu intro's "Arch: SLIDE" describes the Frost Crossing).
 - Verdict: no defect in either mode. All seven modes have now been started in a real web build.
 - Shots: docs/sprint-shots/c2399eh-daily-menu.png, -daily-run.png, -mission-menu.png, -mission-run.png.
+
+## C2399ei - a returning player's old-build data imports into the web build (verified, no patch)
+- The earlier game on the same origin kept its data in plain localStorage keys (`neonrush_best`, `neonrush_best_easy/_hard/_mission/_story`, `neonrush_story`, `neonrush_stats`, `neonrush_gold`); `import_legacy_data` is supposed to carry it into the engine's own saves. Nothing had tested that path in a real browser, only hand-written bad files in-engine.
+- Seeded a fresh browser profile with only the legacy keys (best 412 classic / 88 chill / 155 rush / 310 mission / 640 story, a level-2 journey with Moon Dew Vial + Silver Lantern, gold = 1, and an old stats blob with two history rows), then loaded the release export. The import ran once and wrote its own `neonrush_godot_stats_v2` and `neonrush_godot_options_v2` backups.
+- Menu: "Resume Level 3 of 6: Cinnamon Grove. / 2 of 5 bridge pieces saved. / Survive 26s, then help the firefly.", button RESUME JOURNEY, picker "STORY · Lv 3/6 · 2/5 pieces" - the old journey came across intact.
+- THIS BROWSER STATS: RECENT RUNS lists "CLASSIC 412 pts / 1,234m / 9 treats / 3m 20s · BEST · LONGEST · 14 Nov 2023" and "CHILL 88 pts / 640m / 3 treats / 1m 30s", and MODE RECORDS reads "STORY Best score: 640 pts", "CHILL Best score: 88 pts / Longest distance: 640m / Most treats: 3 / Longest time: 1m 30s" - the millisecond timestamps convert to the right dates and the old `orbs` map to treats.
+- "No run totals yet" is correct there: the seed carried no `totals` block, which is the separate `import_legacy_totals` path.
+- Verdict: no defect. Shots: docs/sprint-shots/c2399ei-legacy-menu.png, -legacy-stats.png.

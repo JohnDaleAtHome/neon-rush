@@ -13289,3 +13289,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399ds - hourly full suite on 0e15448c
 - 115/115 passed, 0 failed (fresh logs dir, three resumed batches). Tree: 0e15448c (docs + a missing test .uid since 53e25b85, no game code change).
+
+## C2399dt - invariant sweep across the modes Story coverage never reached (clean, no patch)
+- C2399az's sweep only ever drove Story chapters. This one drives Chill, Classic, Rush, Chase, Mission and Daily with random inputs (`docs/sprint-probes/c2399dt-mode-invariants.gd`) and checks the same invariants plus the per-mode counters: score never goes backwards, distance never turns negative or NaN, hearts stay 0..3, dew 0..6, entities peak at 12, and each run ends on its own.
+- Result: 0 violations, all six modes. The only "violations" in the first pass were my own bound - `boss_hp` is 4 until a Guardian fight starts (`main.gd:457`), so the probe now bounds 0..4 and the trap is written into the playbook.
+- Verdict: no defect found, no patch.

@@ -14451,3 +14451,15 @@ in every aspect ratio and is the intended layout, not a landscape-only overlap.
 Full regression on the tree at 85307b60: 116/116 passed, 0 failed, three batches
 (45 + 40 + 31), fresh logs dir /tmp/logs-c2400aq. Game code unchanged since
 8fb7daf8.
+
+## C2400ar - the pause card on the live build (02:39 SGT Dec 30)
+
+Sweep, no code change. The pause card had been checked in-engine and in the
+candidate export, not on the deployed build at phone size.
+
+Live build, 390x844: start the Daily, tap PAUSE. The card reads "PAUSED - your
+run is frozen. / 273m to start a streak - No shield / 54 pts - 27m - 0 treats -
+Time 1s" and offers RESUME RUN, RESTART RUN, TURN SOUND ON, SETTINGS, THIS
+BROWSER STATS and DISCARD RUN & GO TO MENU, with the corner button switched to
+RESUME. Every row fits the width, nothing clipped, and the mode's own goal line
+is in the card as designed. Shot: docs/sprint-shots/c2400ar-live-pause-card.png

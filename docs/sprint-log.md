@@ -13745,3 +13745,5 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Added one sentence at the end of that paragraph: "While a shield is held the run chip adds SHIELD 12s, counting down how long it lasts, and the status line reads SHIELD READY · BLOCKS 1 HIT." Text only - the guide's other sections, the shield's duration and every HUD behaviour are unchanged.
 - `test_how_to_play.gd` gains an assert for the sentence, and the paragraph's existing verbatim assert still passes (the sentence goes after the text it checks). Full 116-test suite on this tree: **116/116 passed, 0 failed** (/tmp/logs-c2400j2).
 - Verdict: improved.
+
+- C2400j evidence link: the guide sentence, the test assert, this entry and the playbook note shipped in `94fa26e9`.

@@ -13248,3 +13248,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399di - accessibility settings at the smallest sizes (clean, no patch)
 - New probe runs the overflow sweep with bigger action words, large touch buttons and yellow run stats together at 390x844, 320x480 and 844x390, in a run, paused and in the menu: no clipped or off-screen control. The single hit at 390x844 is the progress label's score pulse - a 350-wide label at x=20 scaled to 1.08 reaches 396 while its glyphs end near 364 - so it is a probe artefact, and the probe now says to check `scale` first.
+
+## C2399dj - tablet 768x1024 in the browser (clean, no patch)
+- The menu, the mode dropdown and the button column all render correctly at 768x1024 with DPR 2: the art card spans the width, the controls sit centred beneath it, and the dropdown lists all seven modes inside the card. No patch.

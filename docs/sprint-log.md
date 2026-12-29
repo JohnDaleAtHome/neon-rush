@@ -13487,3 +13487,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Chase pause card in landscape (13 lines with the shadow gap, the relief count, the near-miss streak and the best line): the message block scrolls, its "more below" chip is up, and all six rows plus the corner RESUME fit. Shot `docs/sprint-shots/c2399ev-landscape-chase-pause.png`.
 - Save warning, the surface the playbook listed as unverified, now checked in a real browser: `Storage.prototype.setItem` overridden to throw QuotaExceededError before load (Safari private mode / full quota). The game boots to a SAVE WARNING card carrying the full three-sentence caution and an OPEN THIS BROWSER STATS button, it fits at 390x844 and at 320x568 (eight lines, both buttons, nothing clipped), CLOSE returns to a normal menu, and Enter then starts a Story run that plays normally with storage still blocked. No crash, no silent loss without a warning. Shots `docs/sprint-shots/c2399ev-save-warning-390.png`, `-320.png`, `-run-with-storage-blocked-320.png`.
 - Verdict: no defect found on either surface.
+
+## Hourly suite, 14:09 SGT on 863dbcbd
+- Full 116-test suite on the exact tree: 116/116 passed, 0 failed (logs /tmp/logs-c2399ev). Docs-only commits since the last code change (C2399en), so this covers the current HEAD.

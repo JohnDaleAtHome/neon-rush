@@ -6976,22 +6976,78 @@ func show_storage_notice():
  # Default to reviewing the backup choices, not losing the one-time notice.
  stats_action.grab_focus()
 
+# C2407: the backup key is written with atob(), which maps every UTF-8 byte to
+# a code point of the same value. Any non-ASCII character in the saved data (the
+# Daily replay outcome's middle dot) therefore came back doubled after a reload
+# and doubled again on every later save. Escape non-ASCII as \uXXXX so the
+# stored text is pure ASCII and survives that trip byte for byte.
+func backup_payload(data: Dictionary) -> String:
+ var text := JSON.stringify(data)
+ if text.to_utf8_buffer().size() == text.length(): return text
+ var out := ""
+ for i in range(text.length()):
+  var c := text.unicode_at(i)
+  if c < 128: out += String.chr(c)
+  elif c < 0x10000: out += "\\u%04x" % c
+  else:
+   var pair := c - 0x10000
+   out += "\\u%04x\\u%04x" % [0xD800 + (pair >> 10), 0xDC00 + (pair & 0x3FF)]
+ return out
+
+# A value stored before C2407 holds the JSON text with its UTF-8 bytes read as
+# Latin-1. Read those bytes back as UTF-8 so an existing save loads clean.
+func backup_repair(raw: String) -> String:
+ var text := raw
+ # Each save/restore cycle before C2407 doubled the damage, so undo every layer.
+ for _pass in range(4):
+  if text.to_utf8_buffer().size() == text.length(): return text
+  var bytes := PackedByteArray()
+  for i in range(text.length()):
+   var c := text.unicode_at(i)
+   if c > 255: return text
+   bytes.append(c)
+  # Decode only a sequence that really is UTF-8: a genuine non-ASCII string
+  # (a lone middle dot) is not, and must be left exactly as it is.
+  if not valid_utf8_bytes(bytes): return text
+  var repaired := bytes.get_string_from_utf8()
+  if repaired == text: return text
+  text = repaired
+ return text
+
+func valid_utf8_bytes(bytes: PackedByteArray) -> bool:
+ var i := 0
+ var n := bytes.size()
+ while i < n:
+  var b := bytes[i]
+  var follow := 0
+  if b < 0x80: follow = 0
+  elif b >= 0xC2 and b <= 0xDF: follow = 1
+  elif b >= 0xE0 and b <= 0xEF: follow = 2
+  elif b >= 0xF0 and b <= 0xF4: follow = 3
+  else: return false
+  if i + follow >= n: return false
+  for k in range(1, follow + 1):
+   var c := bytes[i + k]
+   if c < 0x80 or c > 0xBF: return false
+  i += follow + 1
+ return true
+
 func browser_backup(kind: String, data: Dictionary):
  if not OS.has_feature("web"): return
- var packed = Marshalls.utf8_to_base64(JSON.stringify(data))
+ var packed = Marshalls.utf8_to_base64(backup_payload(data))
  var result = JavaScriptBridge.eval("(()=>{try{localStorage.setItem('neonrush_godot_%s_v2',atob('%s'));return 'ok'}catch(e){return 'failed'}})()" % [kind,packed],true)
  report_save(kind + "-backup", str(result) == "ok")
 
 func browser_restore(kind: String):
  if not OS.has_feature("web"): return null
  var raw = JavaScriptBridge.eval("(()=>{try{return localStorage.getItem('neonrush_godot_%s_v2')}catch(e){return null}})()" % kind,true)
- return JSON.parse_string(raw) if raw is String else null
+ return JSON.parse_string(backup_repair(str(raw))) if raw is String else null
 
 func save_options():
  if OS.has_feature("web"):
   var out = options.duplicate()
   out.gold_unlocked = gold_unlocked
-  var packed = Marshalls.utf8_to_base64(JSON.stringify(out))
+  var packed = Marshalls.utf8_to_base64(backup_payload(out))
   var result = JavaScriptBridge.eval("(()=>{try{localStorage.setItem('neonrush_godot_options_v2',atob('%s'));return 'ok'}catch(e){return 'failed'}})()" % packed,true)
   report_save("options-backup", str(result) == "ok")
  var out = options.duplicate()

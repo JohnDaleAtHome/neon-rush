@@ -9315,8 +9315,10 @@ var props_built_index := -1
 # put back here, which is exactly where a fresh deterministic build would leave
 # it - the props scroll by advancing these, so this is the whole state.
 var built_props_xform: Array = []
+var props_built_motion := false
 
 func capture_props_built() -> void:
+ props_built_motion = options.get("motion", false)
  built_props_xform = []
  for p in scene_props:
   built_props_xform.append([p.position, p.rotation, p.scale])
@@ -9331,13 +9333,26 @@ func restore_props_built() -> bool:
   p.scale = built_props_xform[i][2]
  return true
 
+func reset_batched_props() -> bool:
+ for b in batched_props:
+  if not is_instance_valid(b) or b.is_queued_for_deletion(): return false
+  if not (b is MultiMeshInstance3D): return false
+  if not b.has_method("reset_to_built"): return false
+  if b.followers.size() > 0: return false
+ for b in batched_props:
+  b.reset_to_built()
+ return true
+
 func build_level_props(index: int):
  # C2400a: a repeat run of the same level keeps the field it already built. The
  # build is deterministic, so resetting the live props to their built positions
  # is exactly what a fresh build would produce; anything that is not a plain
  # repeat (another level, a freed or changed field) falls through and rebuilds.
- if meadow_visual and index == props_built_index and not batched_props.is_empty():
-  if meadow_visual.reset_props(batched_props, index) and restore_props_built():
+ # C2400b: the same reuse for every other level. Their fields are built from
+ # fixed positions (no random draws), so a repeat run puts back exactly the
+ # field the previous run had and the first start is unchanged.
+ if index >= 0 and not options.light and index == props_built_index and not batched_props.is_empty() and props_built_motion == options.get("motion", false):
+  if reset_batched_props() and restore_props_built():
    return
  for p in scene_props: p.queue_free()
  scene_props.clear()
@@ -9473,6 +9488,10 @@ func build_level_props(index: int):
   add_child(cap_batch)
   cap_batch.setup(cap_mesh,material(Color("c9a24e")),cap_entries,Callable())
   batched_props.append(cap_batch)
+ # C2400b: record where this level's field was built so a repeat run can put it
+ # back instead of rebuilding it.
+ capture_props_built()
+ props_built_index = index
 
 func build_stars():
  sky_stars = MultiMeshInstance3D.new()

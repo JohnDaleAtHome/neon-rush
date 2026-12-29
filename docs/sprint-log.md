@@ -13677,3 +13677,13 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Verdict: improved.
 
 - C2400a evidence link: the fix, the two probes, this entry and the playbook notes shipped in `e6f0e2f3`; the frozen comparison shots are `docs/sprint-shots/c2400a-reused-frozen.png` and `-rebuilt-frozen.png`.
+
+## C2400b - the field reuse now covers every level, not just the Meadow
+- C2400a only answered yes for the Meadow. The other story levels go through the generic prop builder, which places its props from fixed positions (no random draws), so the same reuse is safe there: `reset_batched_props()` resets every `meadow_batch` in place and `restore_props_built()` puts the prop nodes back. Gates: same level, light mode off, same motion option, every batch alive and riding no moving node.
+- Measured (`docs/sprint-probes/c2400b-fields.gd`, first start vs repeat): Guanghan Palace **25.5 -> 11.9ms**, Shadow Comet 15.7 -> 9.7ms, Silver Dunes 19.5 -> 14.0ms, Storm Sea 14.2 -> 12.3ms. Neon Meadow 183 -> 74ms and the Daily 189 -> 73ms are unchanged from C2400a.
+- What it does NOT help, measured rather than assumed: the endless modes (easy/normal/hard, 52-58ms) and Mission build no theme props at all (the builder returns before any prop work when the level index is negative), so their repeat cost is elsewhere and this change leaves them untouched.
+- Field proof: every story level and every mode now reports the reused field **element-exact** to the one that was built. Trap for the probe: the snapshot has to be taken before any frame runs - the field scrolls, so a snapshot after 20 frames compares two different scroll positions and reports false drift (it did, on five levels, until the snapshot moved).
+- Pixel proof on a non-Meadow level (`docs/sprint-probes/c2400b-pixels.gd`, Guanghan Palace, frozen, still foliage, runner hidden): noise floor **0 bytes**, reused vs rebuilt **0 bytes**. Shot `docs/sprint-shots/c2400b-palace-reused-frozen.png`.
+- The suite caught the one case the change got wrong: with `options.light` on, a level must free its props, and the first version of the guard reused them instead (`test_decorative_torus_lod.gd` asserts the arrays are empty in light mode). Added `not options.light` to the gate; that test and the light-mode tests pass again.
+- Full 116-test suite on this tree: **116/116 passed, 0 failed** (/tmp/logs-c2400c).
+- Verdict: improved.

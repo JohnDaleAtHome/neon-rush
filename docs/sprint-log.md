@@ -13514,3 +13514,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Hourly suite, 14:35 SGT on ece96d09
 - Full 116-test suite on the exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399ez). Covers C2399ew and C2399ey.
+
+## C2399fa - keyboard retry on a results card, in the real browser (clean, no patch)
+- The guide tells a keyboard player "Retry: press R on a results card", and the in-engine suite covers R, but the path had never been driven in the exported build.
+- Recipe that worked: seed `neonrush_godot_options_v2` with `{"last_mode":"hard","sound":false}` so the menu opens on RUSH, press Enter to start, wait out a stationary run (it ends on a tall block at about 296 pts / 98m / 4s of game time, roughly 45s of wall clock in headless Chrome), then press R.
+- R starts a fresh run of the same mode from the results card: the card disappears and the HUD comes back live (82 pts, 41m, clock 2s) with the chip carrying the saved best ("Best 147 pts · 73m"). Shots `docs/sprint-shots/c2399fa-rush-menu-390.png`, `-rush-results-card-390.png`, `-after-r-retry-390.png`.
+- Note: this export predates C2399ey, so the card in the shot still reads "Best 296 pts - first record!"; the current tree says "· first record!".
+- Verdict: no defect.

@@ -14036,3 +14036,14 @@ all N runs" (only shown above 5 rows), the shown average (only above 1 row),
 friendly_run_date ("yesterday", "N days ago" from 2 up), and the Daily streak
 lines (each "%d days" branch is guarded at 2 or more). No "1 treats"-class copy
 bug left in those paths.
+
+### Suite checkpoint 21:13 SGT Dec 29, and the live build identity re-check
+
+- Full regression on the tree at 5b592848: 116/116 passed, 0 failed, three
+  batches (45 + 40 + 31), fresh logs dir /tmp/logs-c2400ae. Game code is
+  unchanged since 8fb7daf8; everything after that is docs, probes and shots.
+- Live build identity: fetched https://neon-moonbridge-godot-v29.surge.sh/index.pck
+  again and it is still byte-identical to the export deployed at 20:09 -
+  8,341,580 bytes, sha256 c24b0b83...40e96. Nothing has been republished under us,
+  so what Vic opens tonight is the build verified in the C2400y/C2400z/C2400aa/
+  C2400ab checks.

@@ -14218,3 +14218,9 @@ each probe with its own disposable Godot user dir: all seven CLEAN.
   c2400s-reuse-fuzz
 No "!!" line from any of them, so the layout, picker, popup, guide and reuse
 sweeps still hold after tonight's docs, probe and tooling commits.
+
+### Suite checkpoint 23:50 SGT Dec 29
+
+Full regression on the tree at dea81cd6: 116/116 passed, 0 failed, three batches
+(45 + 40 + 31), fresh logs dir /tmp/logs-c2400aj. Game code unchanged since
+8fb7daf8.

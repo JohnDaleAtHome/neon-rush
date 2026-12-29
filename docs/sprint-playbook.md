@@ -109,6 +109,14 @@ then push. If testing stalls, keep preparing local changes instead of pushing
 early. Docs-only [sprint] commits may follow a verified tree unchanged.
 
 ## Idea queue (append as found; newest at the bottom)
+- Dec 29, the guide-gap vein is mostly mined: three notices the game printed without the
+  guide explaining them were fixed (C2399fc SO CLOSE! CHAIN LOST, C2399fd DOUBLE/TRIPLE
+  CATCH, C2399fg the shield not stopping the Shadow). The labels left on the old
+  "undocumented" list are covered in context - BREATHING ROOM sits next to the status
+  line TREAT REPELLED SHADOW, THE SKY SHIFTS comes with a controls banner and SIX MOCHI
+  FOUND, PEARL SAVES AT EXIT is in the Storm Sea clear card's own words, and the rest are
+  pickup or speed pops whose meaning is on the tin. Do not re-open the list without a new
+  notice a player cannot decode from what is on screen at that moment.
 - RESOLVED by C2399ba (Dec 29): swipe-input wording is now one phrase. The guide's
   "swipe sideways" is the wording everywhere - nine lines in `main.gd` and `hud_theme.gd`
   plus thirteen quoted strings across three tests. Do not re-open.

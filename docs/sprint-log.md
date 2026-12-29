@@ -14562,3 +14562,16 @@ button and now behaves like the keys.
 `test_gesture_fire.gd` pressed the FIRE pad by emitting `pressed`; it emits
 `button_down` now, which is the signal the pad actually uses. Suite 116/116
 passed, 0 failed on this tree.
+
+Real-browser check of the same gesture, same size (390x844), Story 1/6 Neon Meadow,
+RIGHT pad held down and never released:
+
+- live build d29f9c26 (before): Mochi stays in the centre lane while the pad is
+  held - docs/sprint-shots/c2400ax-before-live-right-pad-held.png
+- this build, exported and served locally (after): Mochi is already in the right
+  lane while the pad is still held -
+  docs/sprint-shots/c2400ax-after-new-build-right-pad-held.png
+
+Both frames are the same gesture at the same moment of the same chapter, so the
+only difference is when the pad acts. This is the source build, not the live one:
+the live URL still runs the old wiring until a deploy Vic approves.

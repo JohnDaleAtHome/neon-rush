@@ -13786,3 +13786,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2400p - the probe runner now isolates each probe's save, like the test runner
 - `docs/tools/run-probes.sh` ran every probe against the default Godot user directory, so saved stats, options and journey carried from one probe to the next (that is where C2400o's "Best 100,114 pts" came from). Each probe now gets its own disposable `XDG_DATA_HOME` / `XDG_CONFIG_HOME` / `XDG_CACHE_HOME`, the same isolation `run_tests.py` gives each suite, and the directory is removed afterwards.
 - Verified by running two probes through the patched runner: both CLEAN. Probe authors no longer need to remember to clear the save first, and a value a probe reads from the save is the probe's own.
+
+## C2400q - the story banners' typewriter always finishes inside its window (clean)
+- The intro and outro lines write themselves in at 30 characters a second, so a line longer than the banner's life would lose its tail. Measured against the real strings: intros are 14-32 characters (budget 180 at 6.0s) and outros 40-58 (budget 150 at 5.0s), so every line finishes in about 2s and then holds for the rest of the window. No line is close to the limit.
+- Verdict: no defect.

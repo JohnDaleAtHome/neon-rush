@@ -13462,3 +13462,15 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Hourly full suite - 116/116 on ad12a8b2
 - 13:29 SGT: `116/116 passed; 0 failed` on the tree at ad12a8b2 (docs-only since the C2399en code change at bea21b62, so the code under test is the stats-copy change plus the C2399ed guide line). Logs /tmp/logs-c2399et.
+
+## C2399er - the standing-still Daily clear is a low-hazard coincidence, not a spawner rule (final answer)
+- Correcting C2399ep twice over. `spawn_wave` picks the hazard lane with `rng.randi_range(0, 2)` and the orb lane separately, so the lane choice is uniform and independent of the player. The Daily spawns very few waves per run, so a route can easily happen to leave one lane unused.
+- `docs/sprint-probes/c2399er-daily-hazard-rate.gd` starts a Daily six times with different gameplay seeds, parks the player in the centre and records the lanes used:
+  - seed 4100: 3 hazards, lanes 2/1/0, run ends at 99m.
+  - seed 5077: 5 hazards, lanes 2/0/1, still running at 174m.
+  - seed 6054: 4 hazards, lanes 0/1, run ends at 134m.
+  - seed 7031: 2 hazards, lanes 1/0, run ends at 64m.
+  - seed 8008: 2 hazards, lanes 1/0, run ends at 64m.
+  - seed 8985: 4 hazards, lanes 0/1, run ends at 134m.
+- So hazards do use the centre lane, and a stationary player dies in five of six seeds. Today's date-seeded route (7 hazards, none in the centre lane) was a coincidence - at roughly 7 waves a run, a stationary clear happens on the order of one Daily in seventeen. Nothing to fix: no spawner rule, no excluded lane, and the hazard rate is difficulty and therefore Vic's.
+- What is left of the original observation, and all that is worth keeping: a player who stands still will now and then clear a Daily for free, because the mode's wave count is low. That is a difficulty question, not a defect.

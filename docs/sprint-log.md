@@ -13803,3 +13803,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Ran the whole set through the patched `run-probes.sh` (each probe now gets its own XDG data/config/cache): `c2399ft-picker-item-width`, `c2399fv-popup-widths`, `c2399fw-guide-midrun`, `c2399fx-escape-popup`, `c2400i-chip-overflow` and `c2399fs-text-fit` all **CLEAN**.
 - Cost of the isolation, worth knowing before scheduling one: a cold XDG dir means the shader cache is empty on every probe, so the set takes about 4 minutes now instead of about 2.5. Run it in three bash calls, and prefer it over hand-run probes whenever a result depends on saved state.
 - Verdict: no defect; the runner's isolation works end to end.
+
+## C2400h second attempt - the pause card is at its row budget (reverted again, definitively)
+- Retried the pause-card shield countdown with what the first attempt was missing: the plate is now sized wrap-aware (a row that wraps counts as two), the plate is sized in the same frame the card's text goes final instead of a frame later, and one line of slack. `test_pause_guard.gd` still failed at `assert_pause_back`.
+- The reason, now identified: that assert checks three things, and the one that fails is the plate staying INSIDE the panel (`story_back.end.y <= panel.position.y - 8`). The plate has to cover the text and fit in the panel at the same time, and the pause card is already at that budget at the tested sizes - a seventh row cannot fit without reflowing the card (merging two lines, or growing the panel).
+- So this is a design change to the pause card, not a text addition, and it is reverted again; the tree is unchanged. The run chip carries the shield countdown (C2400g) and the guide names it (C2400j), so nothing player-facing is missing.
+- Verdict: not an improvement as built. Reverted.

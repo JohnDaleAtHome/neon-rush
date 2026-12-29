@@ -13395,3 +13395,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - `import_legacy_preferences` is meant to merge old-build settings only for a player who has no engine save yet. The other half of that rule had not been checked in a browser: a player who has both must keep the settings they chose in the new build.
 - Seeded one profile with both an old `neonrush_options` (`{"mode":"mission","large":true,"contrast":true,"banners":false}`) and an engine `neonrush_godot_options_v2` (`{"last_mode":"daily"}`), then loaded the release export.
 - The menu came up on Daily ("START DAILY", picker "DAILY - 300m goal"), not the old build's Mission, and the engine options written back after boot read `last_mode:"daily"`, `large:false`, `contrast:false`, `banners:true` - so none of the old values leaked in. Verdict: no defect. Shot: docs/sprint-shots/c2399ej-engine-options-win.png.
+
+## Hourly full suite - 116/116 on 965532e9
+- 12:34 SGT: `116/116 passed; 0 failed` on the tree at 965532e9 (docs-only since f6ab153b, so the last code commit under test is still the C2399ed guide line). Logs /tmp/logs-c2399ej.

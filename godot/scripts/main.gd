@@ -2629,6 +2629,10 @@ func settle_world_on_run_end():
  if hurt_flash != null and is_instance_valid(hurt_flash):
   hurt_flash_t = 0.0
   hurt_flash.color = Color(1.0, 0.1, 0.15, 0.0)
+ # C2399fp: score pops and bursts retire in update_feel, which stops with the
+ # run, so a pop from the last second stayed in the array and showed as a ghost
+ # through the card's plate. Same clear the mode switch uses.
+ clear_transient_feel()
  for e in entities:
   if is_instance_valid(e) and e.has_meta("action_cue"):
    var cue = e.get_meta("action_cue")

@@ -13689,3 +13689,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Verdict: improved.
 
 - C2400b evidence link: the change, the two probes, this entry and the playbook update shipped in `537a66d7`; the palace pixel shot is `docs/sprint-shots/c2400b-palace-reused-frozen.png`.
+
+## C2400c - where the endless modes' start cost actually is (attributed, no patch)
+- After C2400a/b the endless modes still pay ~51-60ms per start and build no theme props at all. Attributed with `docs/sprint-probes/c2400c-endless-cost.gd`: `apply_world(-1)` is **0.4-2.9ms**, `build_level_props(-1)` **0.0ms**, `build_stars` 0.24ms, `layout_moons` 0.00ms, every `*_visual.apply(-1)` 0.00-0.01ms. So it is not world building.
+- It is layout: `apply_options()` costs **30.5ms** per call and it calls `adapt_layout()` (**29ms**) itself, so those two are one cost, not two. `refresh_touch_controls` 0.02ms, `clear_transient_feel` 0.03ms, `clear_encounter` 0.01ms, `fade_dimmer` 0.00ms, `save_options` 0.42ms, `refresh_mode_bests` 0.37ms. About 30ms of a ~51ms start is layout work, and the rest is spread thin.
+- Measurement note for anyone re-running this: the software renderer makes single readings noisy (±10ms run to run), and the first start of a session costs ~183ms because of first-use shader/pipeline work rather than anything in the game logic. The reuse numbers hold up over three trials (Meadow: one build 183ms, then 72.6 / 73.2 / 72.1ms), and the endless modes are steady (first 57-60ms, repeat 51-54ms).
+- There is no safe win here that is not a layout rewrite: the cost is real layout work for the HUD, not a rebuild that can be skipped. Left alone.
+- Verdict: no patch, attribution recorded so a later cycle does not re-chase it.

@@ -50,9 +50,31 @@ func handles_props(index: int) -> bool:
 	return index == THEME_INDEX and not game.options.get("light", false)
 
 
+# C2400a: a repeat run of the same Meadow used to rebuild all 34 flower clumps
+# and 48 shrubs - about 100ms of the ~120ms a world-mode start pays, and the
+# repeat cost the same as the first. The build is deterministic (one seed, one
+# sequence), so the live field can be put back exactly where a fresh build would
+# have left it instead of being freed and re-derived. This only ever answers
+# "yes, reuse" when nothing about the field changed; anything else falls through
+# to the ordinary rebuild in main.build_level_props().
+var built_motion := false
+
+func reset_props(batches: Array, index: int) -> bool:
+	if not handles_props(index): return false
+	if built_motion != (game != null and game.options.get("motion", false)): return false
+	if batches.is_empty(): return false
+	for b in batches:
+		if not is_instance_valid(b) or b.is_queued_for_deletion(): return false
+		if not (b is MultiMeshInstance3D): return false
+		if b.followers.size() > 0: return false
+	for b in batches:
+		b.reset_to_built()
+	return true
+
 func build_props(main_node, index: int) -> bool:
 	if not handles_props(index):
 		return false
+	built_motion = game != null and game.options.get("motion", false)
 	_build_plants(main_node)
 	return true
 

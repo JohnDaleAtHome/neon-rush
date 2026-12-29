@@ -19,6 +19,17 @@ var inst_basis: Array[Basis] = []
 var clearance := PackedFloat32Array()
 var bank: Callable = Callable()
 
+# C2400a: the built field, kept so a reused batch starts exactly where a fresh
+# build would have put it (the build is deterministic - one seed, one sequence).
+var built_y := PackedFloat32Array()
+var built_z := PackedFloat32Array()
+
+func reset_to_built() -> void:
+	base_z = built_z.duplicate()
+	base_y = built_y.duplicate()
+	for i in range(base_z.size()):
+		_push(i)
+
 func setup(mesh: Mesh, mat: Material, entries: Array, bank_height: Callable) -> void:
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
@@ -34,6 +45,8 @@ func setup(mesh: Mesh, mat: Material, entries: Array, bank_height: Callable) -> 
 		inst_basis.append(e[3])
 		clearance.append(float(e[4]))
 		_push(i)
+	built_y = base_y.duplicate()
+	built_z = base_z.duplicate()
 
 func _push(i: int) -> void:
 	multimesh.set_instance_transform(i, Transform3D(inst_basis[i], Vector3(base_x[i], base_y[i], base_z[i])))

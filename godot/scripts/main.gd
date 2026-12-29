@@ -9310,7 +9310,35 @@ func import_totals_once():
  totals_loaded = true
  save_stats()
 
+var props_built_index := -1
+# C2400a: where each prop node sat when the field was built. A reused field is
+# put back here, which is exactly where a fresh deterministic build would leave
+# it - the props scroll by advancing these, so this is the whole state.
+var built_props_xform: Array = []
+
+func capture_props_built() -> void:
+ built_props_xform = []
+ for p in scene_props:
+  built_props_xform.append([p.position, p.rotation, p.scale])
+
+func restore_props_built() -> bool:
+ if built_props_xform.size() != scene_props.size(): return false
+ for i in range(scene_props.size()):
+  var p: Node3D = scene_props[i]
+  if not is_instance_valid(p): return false
+  p.position = built_props_xform[i][0]
+  p.rotation = built_props_xform[i][1]
+  p.scale = built_props_xform[i][2]
+ return true
+
 func build_level_props(index: int):
+ # C2400a: a repeat run of the same level keeps the field it already built. The
+ # build is deterministic, so resetting the live props to their built positions
+ # is exactly what a fresh build would produce; anything that is not a plain
+ # repeat (another level, a freed or changed field) falls through and rebuilds.
+ if meadow_visual and index == props_built_index and not batched_props.is_empty():
+  if meadow_visual.reset_props(batched_props, index) and restore_props_built():
+   return
  for p in scene_props: p.queue_free()
  scene_props.clear()
  for b in batched_props:
@@ -9320,6 +9348,8 @@ func build_level_props(index: int):
  if index < 0 or options.light: return
  if meadow_visual and meadow_visual.build_props(self, index):
   if festival_decor: festival_decor.build(self, index)
+  capture_props_built()
+  props_built_index = index
   return
  var column_entries: Array = []
  var cap_entries: Array = []

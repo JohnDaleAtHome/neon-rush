@@ -13795,3 +13795,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - "Softer Shadow dimming" works: at a 2.7m gap the creep reads alpha 0.982 with the option off and 0.481 with it on, which is the 0.55 cap the code promises. "Yellow run stats text" works: the chip's font colour goes from white to (1.0, 1.0, 0.69) and back. "Smaller run stats text" works: the chip's font size drops to 14.
 - Trap for anyone testing options from a probe: setting `g.options.<key>` directly changes nothing on screen until `apply_options()` runs - the settings sheet calls it, a probe does not. Read the first attempt of this check as an example: it reported the contrast option doing nothing, which was the probe's fault, not the game's.
 - Verdict: no defect.
+
+## Hourly full suite - 116/116 on a348ec77 (Dec 29, 19:10 SGT)
+- Full `godot/test_*.gd` run after the evening's checks and the two housekeeping commits (the staged probe script removed from the repo and ignored, a stray blank line removed from the shield cue): **116/116 passed, 0 failed**, no assertion failures.

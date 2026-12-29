@@ -14047,3 +14047,28 @@ bug left in those paths.
   8,341,580 bytes, sha256 c24b0b83...40e96. Nothing has been republished under us,
   so what Vic opens tonight is the build verified in the C2400y/C2400z/C2400aa/
   C2400ab checks.
+
+## C2400af - random-input fuzz across all seven modes (21:27 SGT Dec 29)
+
+Sweep, no code change. C2399az's invariant sweep only walked Story. This one
+walks every mode with random input and also checks that a finished run writes
+its record.
+
+Probe: `docs/sprint-probes/c2400af-mode-fuzz.gd`, xvfb at 390x844, 6% chance of
+a random action per frame, up to 1600 frames per mode, hearts topped up so a
+run can reach its late phases. Invariants: score never goes backwards, distance
+and elapsed stay finite and non-negative, hearts stay inside 0..3, entities
+stay under 200, and a run that ends writes its record and a non-empty card.
+
+Result: 0 violations, all seven modes.
+- story cleared at 981 steps (268m, 836 pts) - "NEON MEADOW CLEARED"
+- easy 274, normal 291, hard 188 steps - each ended on a low block and wrote
+  runs +1 with the right cause line
+- chase 795 steps (215m) - CAUGHT at full health, runs +1
+- daily 200 steps - "DAILY REPLAY ENDED", runs +1
+- mission 1600 steps, still running at the cap, had reached the Guardian
+  ("Match its lane ... FIRE or F: 2 hits per shield opening")
+Probe guard (learned here): Story keeps per-level attempts rather than a run
+counter and Mission can still be mid-run at the frame cap, so the record check
+skips Story and any run that has not ended. Both read as "no record written" on
+the first pass and neither is a defect.

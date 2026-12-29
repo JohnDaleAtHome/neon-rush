@@ -14,7 +14,11 @@ print('remote', remote, 'as of',datetime.datetime.now(z).isoformat(timespec='sec
 # class counts, every later cycle in that same class is a follow-up. Applied
 # conservatively - C2307 (copy rewritten because of C2400), C2323 and C2324
 # (the caption-placement class opened by C2322) are follow-ups on that reading.
-followup={ '2026-12-26': ['53372b81','2ad00696','16a83fa7','8fdf9de3','26f91393','69a23eda'], '2026-12-27': ['c19d9085','cfd01e70','30773401','161c42ab','3b74e0bc','c5d6f503'], '2026-12-28': ['57d54b26','26570287','42f7e6f7','27920dcf','2599a040','c57a0f73','b0907e4f','2b1abf57','22553994','0110d593','8859c75c','36baf470','5000e54a','e3ea9722','a9ce9472','cc8554b6'] }
+# Dec 29, applying the same reading to today's own commits: C2399ey completes the
+# separator class C2399ew opened, and C2399fd and C2399fg extend the guide-gap class
+# C2399fc opened (the guide naming an on-screen notice it did not explain). All three
+# are real work and real evidence, but they are follow-ups, not independent cycles.
+followup={ '2026-12-29': ['3c24ae49','2c7561d5','6a07662e'], '2026-12-26': ['53372b81','2ad00696','16a83fa7','8fdf9de3','26f91393','69a23eda'], '2026-12-27': ['c19d9085','cfd01e70','30773401','161c42ab','3b74e0bc','c5d6f503'], '2026-12-28': ['57d54b26','26570287','42f7e6f7','27920dcf','2599a040','c57a0f73','b0907e4f','2b1abf57','22553994','0110d593','8859c75c','36baf470','5000e54a','e3ea9722','a9ce9472','cc8554b6'] }
 exclude={ '2026-12-11': ['4de1849','1a0850d'], '2026-12-12': ['7428f49','0094744','c7546d3'], '2026-12-16': ['76384b0','b9f71bf','f405378','d254636','575d10e','8b19cc1'], '2026-12-20':['88734eca'], '2026-12-21':['a7571a0b','b42a27fe'], '2026-12-25':['ab775ebe','10debf36','913e2676','79579abd'] }
 # The initial Story goal cards gave incorrect objectives before the 7c1b4615 fix.
 exclude['2026-12-26']=['185a1342','bbb474b9']

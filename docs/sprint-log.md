@@ -13559,3 +13559,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Evidence: the guide's CHASE paragraph rendered at 390x844 before and after (`docs/sprint-shots/c2399fg-guide-before.png`, `-after.png`); probe `docs/sprint-probes/c2399fg-guide-shield-wont.gd` finds the wording (and frames the same paragraph in a tree without it, so a before shot is possible).
 - `test_how_to_play`, `test_shadow_creep` and `test_shadow_readouts` green, then the full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399fg2).
 - Verdict: improved.
+
+## Count correction for Dec 29 (no code change)
+- Applying the parent's Dec 28 counting rule to today's own work: C2399ey completes the separator class C2399ew opened, and C2399fd and C2399fg extend the guide-gap class C2399fc opened. All three are real, evidenced changes, but they are follow-ups rather than independent improvements.
+- `docs/tools/sprint-count-audit.py` now lists them for 2026-12-29, so the day reads raw 23 / validated 23 / counted 20 instead of 23. Every earlier day is unchanged.

@@ -13954,3 +13954,29 @@ day is well behind. This is the known state, not a new slip: the parent's Dec 29
 10:06 ruling is to sweep at whatever rate real defects exist with no padding, and
 the 100/day target itself is still unanswered with Vic. Dec 28 closed at 46
 counted for the same reason. No padding has been added to close the gap.
+
+## C2400ab - a mid-run reload on the live build loses the run and nothing else (20:41 SGT Dec 29)
+
+Sweep on the live build (d29f9c26), fresh Chrome profile at 390x844, no code
+change. Reloading in the middle of a run is something a player does without
+thinking; it was the last save path with no live evidence.
+
+What was driven: start the Daily, let it run 22 seconds (well past a few treats
+and dodges), read the save mid-run, reload the page, read it again, then start
+another run.
+
+Result:
+- Mid-run save reads empty: no history, records.daily all zero, totals all zero.
+  Nothing is written until a run actually ends, so an abandoned run cannot leave
+  a partial record behind.
+- After the reload the save is byte-for-byte the same empty block: no partial
+  row, no inflated totals, no negative or clamped garbage.
+- The page comes back clean and playable: the menu returns to the Daily, START
+  DAILY works, and the new run's HUD reads "DAILY 221 pts / 60m 2 treats Time 4s
+  / 240m to start a streak" with the DODGE cues and pads where they belong.
+Shots: docs/sprint-shots/c2400ab-live-after-midrun-reload.png
+
+Note for anyone re-reading the replay card: the count-up runs for 1.0s
+(main.gd beat_countup_dur), so a screenshot taken inside that second shows a
+score below the saved one next to the final comparison line. That is the
+animation, not a mismatch.

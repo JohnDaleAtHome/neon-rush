@@ -13687,3 +13687,5 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - The suite caught the one case the change got wrong: with `options.light` on, a level must free its props, and the first version of the guard reused them instead (`test_decorative_torus_lod.gd` asserts the arrays are empty in light mode). Added `not options.light` to the gate; that test and the light-mode tests pass again.
 - Full 116-test suite on this tree: **116/116 passed, 0 failed** (/tmp/logs-c2400c).
 - Verdict: improved.
+
+- C2400b evidence link: the change, the two probes, this entry and the playbook update shipped in `537a66d7`; the palace pixel shot is `docs/sprint-shots/c2400b-palace-reused-frozen.png`.

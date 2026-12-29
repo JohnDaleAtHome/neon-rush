@@ -6,7 +6,14 @@ then 100 commits/day of real validated improvements for 40 days; if the pace
 slips, scale out (parent spins up more agents) instead of failing silently.
 Evidence of progress goes to Vic via the parent; no per-cycle pings.
 
-## Cycle procedure (one wake = one cycle, 10-minute cadence)
+## Cycle procedure (one wake = one cycle)
+
+CADENCE (parent, Dec 30 03:18 SGT): hourly while the game is clean and the sprint
+is waiting on Vic's decisions, with the full suite inside every cycle. The
+10-minute cadence comes back the moment a Vic answer, a defect lead or a deploy
+word lands. The sprint itself still runs to Jan 19 2027 and the count still
+follows the audit script - only the wake interval changed.
+## Cycle procedure (one wake = one cycle, 10-minute cadence when it is running hot)
 1. Verify env: repo /tmp/neon-final, toolchain /tmp/neon-toolchain
    (re-download Godot 4.7.2 if wiped), SSH key ~/.ssh/id_ed25519.
    Push fails: STOP, report to parent, never recreate credentials.

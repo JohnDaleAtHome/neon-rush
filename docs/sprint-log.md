@@ -14504,3 +14504,27 @@ deployed build, which is what the guide promises a player whose saves are failin
 
 Suite checkpoint 05:20 SGT: full regression on the tree at 5cbf36fd, 116/116
 passed, 0 failed, three batches (45 + 40 + 31), fresh logs dir /tmp/logs-c2400au.
+
+## C2400av - the SAVE WARNING path on the live build (06:16 SGT Dec 30)
+
+Sweep, no code change. The guide and the in-game warning both tell a player whose
+saves are failing to export their records, but the warning itself had never been
+made to fire on the deployed build.
+
+Driven on live d29f9c26 at 390x844 with `Storage.prototype.setItem` replaced by a
+throw before any page script ran, so every save write fails the way a full or
+blocked localStorage does:
+
+- Boot shows the SAVE WARNING card over the dimmed menu: "Some data could not be
+  saved. / Progress or settings may reset on exit. / In This Browser Stats, use
+  EXPORT JSON for records or EXPORT CSV for recent runs. Neither restores your
+  journey or settings." with OPEN THIS BROWSER STATS and CLOSE.
+- CLOSE dismisses it, the menu is usable again, and BEGIN JOURNEY starts Story 1/6
+  Neon Meadow normally - the run plays with the chip, teaching card, JUMP cue and
+  pads all correct. A failing save does not block play, which is the right call
+  and is now confirmed rather than assumed.
+Shots: docs/sprint-shots/c2400av-live-save-warning.png and
+c2400av-live-save-warning-dismissed.png
+
+With C2400au (both exports) that closes the whole documented recovery path on the
+live build: warn, then export, then keep playing.

@@ -13,10 +13,13 @@ tree would ship, so the decision can be made on facts rather than on a commit co
 - Commits since the live build: **441**, of which **131** are validated `[improve]` cycles.
 - Regression suite on the candidate tree: **116/116 passing**, 0 failed at 13:29 SGT (`ad12a8b2`,
   docs-only on top of the last verified game tree `bea21b62`).
-- Candidate artifact: a Web export of the current tree, exported Dec 29 11:32 SGT and driven in
-  Chrome at 390x844 (menu, run, pause card, tab switch away and back - the pause card is still up
-  with the corner button reading RESUME, `docs/sprint-shots/c2399ec-candidate-tabreturn.png`). It
-  is not uploaded anywhere.
+- Candidate artifact: a Web export of the current tree, exported Dec 29 12:45 SGT (the tree that
+  carries C2399en) and driven in Chrome at 390x844, 320x568 and 844x390: menu, all seven modes
+  started, pause card, tab switch away and back, a Daily run played to its clear card, a Daily
+  replay crashed on a tall block, the run-over card at 320 wide, the stats sheet before and after
+  the copy fix, the old-build import, and keyboard-only menu navigation. Shots in
+  `docs/sprint-shots/c2399e*.png`; the earliest of those checks is
+  `docs/sprint-shots/c2399ec-candidate-tabreturn.png`. It is not uploaded anywhere.
 
 ## The web bugs the live build still has
 

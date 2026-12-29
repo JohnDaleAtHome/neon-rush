@@ -13719,3 +13719,5 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - It is deliberately NOT on the mode line, and that was measured rather than assumed: the mode line already sits 10.7px from the pause button at a five-figure score with LAST HEART (C2192's constraint), and appending " · SHIELD 12s" to it put the chip 70px under the button at 12,010 pts. On its own row the chip is 241x118 at 390x844 with a 29px gap to PAUSE, and 243x119 with a 112px gap at 320x568 - no overlap at either size. Shots `docs/sprint-shots/c2400g-shield-hud-390.png`, `-hud-320.png`.
 - Full 116-test suite on this exact tree: **116/116 passed, 0 failed** (/tmp/logs-c2400g).
 - Verdict: improved.
+
+- C2400g evidence link: the change, this entry, the playbook note and the two HUD shots shipped in `038f4837`.

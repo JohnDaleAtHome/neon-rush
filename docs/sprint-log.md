@@ -13852,3 +13852,27 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - On the live URL at 390x844, beyond the menu and run-start check already logged: the build writes its own save. `localStorage` holds `neonrush_godot_options_v2` with this build's full options schema (24 keys including `softercreep`, `gold_unlocked`, `last_mode`) and `neonrush_godot_stats_v2`, and after a `Page.reload` the menu comes back in the same mode ("START DAILY", picker "DAILY · 300m goal"), so the read path works on the deployed build.
 - Not separately exercised on the live domain, stated plainly: a completed run's record surviving a reload (the scripted picker navigation did not start the Daily run, so no run was filed) and a save written by the PREVIOUS live build (`f074efc3`) loading in this one. Both are covered in-engine (`test_browser_save.gd`, and the reload-from-results-card check on the candidate export), and the save format did not change in this deploy, but neither has been driven against the public domain.
 - Verdict: the deployed build boots, plays and reads/writes its save; the two gaps above are the honest limits of this smoke test.
+
+## C2400y - live returning-player save check on the deployed build (20:14 SGT Dec 29)
+
+Verification only, no code change. Closes one of the two save paths left open by the
+post-deploy smoke test in 5f4be375.
+
+Setup: on the live domain (commit d29f9c26) write a save in the previous build's own
+format into localStorage, reload, and read the menu.
+- neonrush_godot_journey_v2 = {"level":2,"pieces":["Moon Dew Vial","Silver Lantern"]}
+- neonrush_godot_stats_v2 = records (story best 640 / hard best 1465) + one history row
+  + totals (15 runs, 1840 distance, 39 treats)
+
+Result: the live build picks the save up and renders it.
+- Header card: "Resume Level 3 of 6: Cinnamon Grove. 2 of 5 bridge pieces saved.
+  Survive 26s, then help the firefly."
+- Primary button: RESUME JOURNEY. Picker: STORY - Lv 3/6 - 2/5 pieces.
+- Both keys are byte-identical after the reload, so boot does not wipe or rewrite an
+  older save.
+Shot: docs/sprint-shots/c2400y-live-returning-player.png
+
+Still not exercised on the live domain (unchanged from 5f4be375):
+- a run finished in the live build writing a record that survives a reload;
+- the THIS BROWSER STATS panel rendering a restored record (the tap in this probe did
+  not open the panel, so the record path is proven only up to load, not to display).

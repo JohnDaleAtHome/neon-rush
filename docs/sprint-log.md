@@ -13294,3 +13294,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - C2399az's sweep only ever drove Story chapters. This one drives Chill, Classic, Rush, Chase, Mission and Daily with random inputs (`docs/sprint-probes/c2399dt-mode-invariants.gd`) and checks the same invariants plus the per-mode counters: score never goes backwards, distance never turns negative or NaN, hearts stay 0..3, dew 0..6, entities peak at 12, and each run ends on its own.
 - Result: 0 violations, all six modes. The only "violations" in the first pass were my own bound - `boss_hp` is 4 until a Guardian fight starts (`main.gd:457`), so the probe now bounds 0..4 and the trap is written into the playbook.
 - Verdict: no defect found, no patch.
+
+## C2399du - a touch setting changed mid-run applies on resume (clean, no patch)
+- Path: pause -> SETTINGS -> Movement buttons off -> Escape -> RESUME. In-engine probe `docs/sprint-probes/c2399du-midrun-settings.gd`: the control row hides on the next frame while the run keeps running, comes back when the setting is turned on again, and Taller touch buttons reaches 86px in the same run. No stale layout, no need to restart the run.
+- The browser attempt before the probe reported the buttons still visible, which was my own click landing a section off: the Settings sheet's scroll position is not the same across sessions. That trap is in the playbook so the next cycle does not repeat it.
+- Verdict: no defect found, no patch.

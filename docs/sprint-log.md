@@ -13504,3 +13504,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Confirmed in the real browser: SETTINGS open at 390x844, viewport switched to 844x390, sheet re-arranges to the landscape frame and its bottom edge lands at y=374 of the 390-tall window with the scene below it - measured by sampling the screenshot, not by eye. Shots `docs/sprint-shots/c2399ex-settings-390.png`, `-rotated-web.png`, `-back-390.png`, `-rotated-engine.png`.
 - Measurement trap for later cycles: comparing a popup's rect with `root.size` after a rotation reports a false overflow, because the window is 844x390 while the logical canvas is 1082x500 and the panel is scaled into the canvas. Compare with `root.get_visible_rect().size`. The first pass of this probe did exactly that and "found" a 90px overrun that does not exist.
 - Verdict: no defect.
+
+## C2399ey - the results card's two record lines use one separator (3c24ae49)
+- The best line carried " - " ("Best 1,000 pts - 1 point short!", " - matched!", " - first record!") while the distance line one row under it carried " · " ("Best distance 500m · 20m short"). Two record lines, two separators, same card.
+- After: "Best 1,000 pts · 1 point short!" / "Best 1,000 pts · matched!" / "Best 800 pts · first record!" above "Best distance 500m · 20m short". Display only - the three `best_suffix` strings in `finish_run()`; no scoring, record or comparison logic touched, and "·" is the same width as " - ".
+- Evidence: matched before/after of all three suffixes at 390x844 (`docs/sprint-shots/c2399ey-before-{near,matched,first}.png`, `c2399ey-after-{near,matched,first}.png`), probe `docs/sprint-probes/c2399ey-results-best-suffix.gd` printing each card's lines in both trees.
+- Two exact-text asserts updated with the change (`test_stats_in_play.gd`), then `test_stats_in_play` and `test_game_feel` green, then the full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399ey2).
+- Verdict: improved. Same separator family as C2399ew but a different surface: that one was the mode picker list, this is the results card.

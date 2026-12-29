@@ -1,4 +1,4 @@
-# Proof point - Dec 29 2026
+# Proof point - Dec 29-30 2026
 
 For the next conversation with Vic. Everything here is machine-verified; nothing
 in it is a human playtest.
@@ -6,60 +6,64 @@ in it is a human playtest.
 ## What is live right now
 
 - https://neon-moonbridge-godot-v29.surge.sh/ serves commit `d29f9c26`, published
-  Dec 29 20:09 SGT on Vic's word.
-- Re-checked at 21:09 and 22:10: the served `index.pck` is still byte-identical to
-  the export (8,341,580 bytes, sha256 `c24b0b83...40e96`), so nothing has been
-  republished under us.
-- What a returning player gets: 511 commits since the previous live build
-  (`f074efc3`), 143 of them validated improvements. Full list in
-  `docs/deploy-candidate.md` and `docs/sprint-log.md`.
+  Dec 29 20:09 SGT on Vic's word. Re-checked four times overnight: the served
+  `index.pck` is still byte-identical to the export (8,341,580 bytes, sha256
+  `c24b0b83...40e96`).
 - Nothing is queued behind a deploy. Since `d29f9c26` the only files changed
   under `godot/` are `test_daily_ritual.gd` (three counter asserts) and
-  `tools/perf_probe.gd` (a re-baselined cap), so the live build is current and
-  a redeploy would change nothing a player sees.
+  `tools/perf_probe.gd` (a re-baselined cap), so the live build is current.
+- What a returning player gets: 511 commits since the previous live build
+  (`f074efc3`), 143 of them validated improvements.
 
-## Verified on the live build today (not just in-engine)
+## Verified on the live build (real Chrome, the deployed build)
 
-| Path | Result | Log entry |
+| Path | Result | Entry |
 | --- | --- | --- |
-| A save written by the previous build loads | Menu shows the resume card, picker reads "STORY - Lv 3/6 - 2/5 pieces", both keys untouched after a reload | C2400y |
-| A run finished in the live build writes a record | Daily cleared 301m / 902 pts, record survives a reload, THIS BROWSER STATS shows totals, recent runs and mode records | C2400z |
-| The Daily replay keeps the record honest | Two history rows with distinct outcomes, best and streak unchanged, totals counted once per run | C2400aa |
-| A mid-run reload | Run is lost, save stays empty, page comes back playable | C2400ab |
+| A save from the previous build loads | Resume card and picker show the saved chapter, both keys untouched after a reload | C2400y |
+| A run finished on the live build | Daily cleared 301m / 902 pts; record survives a reload and shows in THIS BROWSER STATS | C2400z |
+| The Daily replay | Two history rows with distinct outcomes, best and streak unchanged, totals counted once per run | C2400aa |
+| A mid-run reload | Run lost, save untouched, page comes back playable | C2400ab |
+| The midnight rollover | With a local date past midnight and yesterday's clear saved: "Reach 300m for a 2-day streak", START DAILY, picker "DAILY - Day 2 goal" | C2400ak |
+| Rotating the phone mid-run | 390x844 to 844x390 and back: HUD, card and pads relaid out, run continues | C2400ao |
+| Desktop | 1280x800 menu (two columns) and an in-run Daily both lay out correctly | C2400aq |
+| The pause card | Copy, six buttons and the RESUME corner all correct at 390x844 | C2400ar |
 
-Shots are in `docs/sprint-shots/c2400y-*`, `c2400z-*`, `c2400aa-*`, `c2400ab-*`.
+## Checked and clean (in-engine and by probe)
 
-## Checked and clean today (no change needed)
-
-- Full regression: 116/116 at 19:50, 20:31, 21:13 and 22:10, each on the exact
-  tree pushed at the time.
-- Random-input fuzz across all seven modes: score never drops, distance and clock
-  stay finite, hearts stay in 0..3, entities stay bounded, every ended run writes
-  its record. 0 violations (C2400af).
-- Daily clear card on a 320x568 phone: fits, all six rows on screen (C2400ac).
-- THIS BROWSER STATS with a full 20-run history on a 320x568 phone: scrolls, fits
-  the width, BACK TO TOP at the end (C2400ad).
-- Plural handling on every counted line a player can see: no "1 treats" class bug.
-- Perf: the light Meadow was over its probe cap; measured the split (21,674
-  instanced scenery + 13,680 player mesh, heavy Meadow 228,510 for scale) and
-  re-baselined the cap so the probe is a live gate again (C2400ah).
+- Full regression 116/116 on every tree pushed overnight (19:50, 20:31, 21:13,
+  22:10, 23:00, 23:50, 00:40, 01:41, 02:31).
+- Random-input fuzz, all seven modes: no score regressions, finite numbers,
+  hearts in range, records written. 0 violations (C2400af).
+- 25 runs in one session: history capped at 20, counters exact, memory flat
+  after the first few runs (C2400am).
+- Seven mode switches in one session: right HUD name, no leftover shield, magnet
+  or chain (C2400an).
+- Daily clear card at 320x568 and 360x640, stats panel with a full 20-run history
+  at 320x568: both fit (C2400ac, C2400aj, C2400ad).
+- SLIDE pad appears exactly at the sites the guide names (C2400al).
+- Run-start hints really does shorten the opening card, 7.0s to 0.1s (C2400ai).
+- Probe set regression: all seven probes clean (23:41).
 
 ## Open questions waiting on Vic
 
-1. The 100 validated improvements a day target. Today is at 26 counted, Dec 28 at
-   46. The rate is now limited by real defects, not by effort; padding was ruled
-   out. Worth deciding whether the target should follow the defect rate.
+1. The 100 validated improvements a day target. Dec 29 closed at 26 counted,
+   Dec 28 at 46. The rate is limited by real defects now, not by effort.
 2. Tide Pearl geometry.
-3. Festival ribbon restyle (dark caption plate plus a 5px outline at the narrow
-   size; built and reverted because it changes the art card).
+3. Festival ribbon restyle.
 4. The Story near-miss cue.
-5. Opening teaching card: it holds 7.0 seconds by default, which is 140m of the
-   Daily's 300m (C2400ag). "Run-start hints" in Settings already drops it to
-   0.1s (C2400ai), so this is a question about the default, not a missing
-   control. Parked with the parent.
+5. Opening teaching card: 7.0s by default, which is 140m of the Daily's 300m
+   (C2400ag). "Run-start hints" in Settings already drops it to 0.1s, so the
+   question is about the default only.
+6. First-load size (C2400ap). The live host sends the game uncompressed: the wasm
+   is 39.5 MB and gzips to 10.1 MB (3.9x). First load is about 45.6 MB and would
+   be about 17 MB with compression. It is a hosting choice, not a code change -
+   the same build boots when served gzipped (verified). Recommended: Cloudflare
+   Pages, which compresses the wasm automatically and gives a stable *.pages.dev
+   URL, keeping the Surge URL live so old links still work. "Cloudflare in front
+   of the same URL" is not available: the game has no custom domain, only a Surge
+   subdomain.
 
 ## What this does not claim
 
-No human playtest has happened since the deploy. The live checks above are a
-machine driving the real build in a real browser; they prove the build works, not
-that it feels right.
+No human playtest has happened since the deploy. These checks prove the build
+works, not that it feels right.

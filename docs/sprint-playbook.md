@@ -149,7 +149,16 @@ Each of these has a logged entry with evidence; re-open only with new evidence.
   duration, never about adding a control.
 - Live build identity re-checked at 21:09: index.pck still byte-identical to the
   20:09 deploy (sha256 c24b0b83...40e96).
-- Suites: 116/116 at 20:31 on 9bdbf6e4 and 21:13 on 5b592848.
+- Run-start hints really does shorten the opening card: 7.00s with it on,
+  0.10s with it off (C2400ai). Read `banner_time`, not "is the message label
+  empty" - a later cue refills the label and makes a working setting look dead.
+- The Daily replay's counters are now in the suite: `test_daily_ritual.gd`
+  asserts runs 2, totals.runs 2 and both runs' distance, and the assert was
+  mutation-checked (C2400ai2).
+- The light Meadow perf cap was re-baselined to [80, 40000] with the measured
+  split in the probe comment (C2400ah).
+- Suites: 116/116 at 20:31 on 9bdbf6e4, 21:13 on 5b592848, 22:10 on 55ced55d and
+  23:00 on 9fe3d63a.
 
 ## Idea queue (append as found; newest at the bottom)
 - PERF LEAD (Dec 29, C2400ah): the light Meadow is at 35,354 prims against its

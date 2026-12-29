@@ -23,7 +23,14 @@ for name in "${probes[@]}"; do
   src="$PROBES_DIR/$name.gd"
   if [ ! -f "$src" ]; then echo "MISSING  $name"; fail=1; continue; fi
   cp "$src" "$STAGE"
-  out="$(timeout 150 xvfb-run -a "$GODOT_BIN" --path "$ROOT/godot" --script res://probe_staged.gd 2>&1)"
+  # C2400o: give every probe a disposable Godot user dir, the way
+  # run_tests.py does for each suite. Without this the probes share the default
+  # user dir and carry saved stats/options between runs, so a probe can print a
+  # value that came from an earlier probe's save.
+  iso="$(mktemp -d)"
+  mkdir -p "$iso/data" "$iso/config" "$iso/cache"
+  out="$(XDG_DATA_HOME="$iso/data" XDG_CONFIG_HOME="$iso/config" XDG_CACHE_HOME="$iso/cache" timeout 150 xvfb-run -a "$GODOT_BIN" --path "$ROOT/godot" --script res://probe_staged.gd 2>&1)"
+  rm -rf "$iso"
   rm -f "$STAGE" "$STAGE.uid"
   bad="$(printf '%s\n' "$out" | grep -c '^!!')"
   done_ok="$(printf '%s\n' "$out" | grep -c '^done')"

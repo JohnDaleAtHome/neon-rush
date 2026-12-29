@@ -14373,3 +14373,22 @@ that compresses `application/wasm` (Cloudflare in front, Netlify, GitHub Pages
 with brotli) or a pre-compressed file plus a host that sets `Content-Encoding`.
 The artifact itself is unchanged, so this needs no new export, but it does need
 a publish, which is Vic's call. Reported to the parent; not actioned here.
+
+### C2400ap follow-up - what a fix would cost in URL terms (01:30 SGT Dec 30)
+
+Two facts that decide the option:
+- Surge answers a revalidation with 304 (`If-None-Match` against the wasm's ETag
+  returns 304), so the 45.6 MB is a FIRST-VISIT cost. A returning player, or any
+  player whose browser kept the cache, does not re-download it.
+- The game has no custom domain: it lives on a Surge UUID subdomain
+  (`neon-moonbridge-godot-v29.surge.sh`, see memory `entities/projects/neon-rush.md`
+  for the older one). "Cloudflare in front of the same URL" therefore is not
+  available - a proxy needs a domain in a Cloudflare zone, and there is none.
+
+Recommendation to the parent, in order:
+1. Host the same export on Cloudflare Pages (free): brotli on `application/wasm`
+   is automatic, first load drops from about 45.6 MB to about 17 MB, and the URL
+   becomes a stable `*.pages.dev` name. Keep the current Surge URL serving the
+   same build afterwards so every shared link still works; both can run at once.
+2. If the URL must not change at all, leave it as it is. The cost is first-visit
+   bytes only, and the build itself is verified and current.

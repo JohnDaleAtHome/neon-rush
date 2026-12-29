@@ -13442,3 +13442,12 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Moving into lane 0 (where C2399ep found the hazards) ended the replay on a tall block in 4s: the card reads "DAILY REPLAY ENDED / A tall block ended the run. / Tall block: use LEFT/RIGHT, don't jump. / 126 pts / 63m / 0 treats / 4s / Clear kept · 774 pts shy of best / Same route for another 10h 53m. / 126 pts distance · 0 pts treats", with REPLAY DAILY as the primary and the picker still on "DAILY - done today (best 900 pts)".
 - Three things worth having on record: the crash card names the hazard and the input that beats it; "Clear kept" matches the menu's promise that a crash does not erase the day's clear; and "Same route for another 10h 53m" is the correct countdown to local midnight at 13:07 SGT.
 - Shots: docs/sprint-shots/c2399eq-daily-replay-run.png, -daily-replay-ended.png. Verdict: no defect.
+
+## C2399er - RUN STATS settings reach the HUD in the shipped build too (clean, no patch)
+- `c2399db` proved the contrast/compact toggles in-engine; this checks the same path in the web export by seeding `neonrush_godot_options_v2` with `contrast:true, compact:true` (no sheet scrolling, so no coordinate trap) and starting a Daily run.
+- The HUD chip comes up smaller and in the yellow run-stats colour ("DAILY 39 pts / 19m 0 treats Time 1s / 281m to start a streak") against the default cream, larger chip in `c2399eh-daily-run.png`. Shots: docs/sprint-shots/c2399er-hud-contrast-compact.png. Verdict: no defect.
+
+## C2399es - the Daily not-cleared card at the smallest phone width (clean, no patch)
+- The run-over card carries the longest text the game writes (hazard name, the input that beats it, the shortfall line, the midnight countdown and the point breakdown), so it is the card most likely to clip at 320x568.
+- Driving it there in the release export (start Daily, tap LEFT into lane 0, tall block within 4s): "DAILY NOT CLEARED / A tall block ended the run. / Tall block: use LEFT/RIGHT, don't jump. / 130 pts / 65m / 0 treats / 4s / 235m short of your first Daily clear / First Daily score! / Same route for another 10h 44m. / 130 pts distance · 0 pts treats", RETRY DAILY as the primary, picker "DAILY - best 130 pts", then the five secondary rows - all inside 320x568 with nothing clipped, and the crashed run still records its best (130 pts).
+- Shot: docs/sprint-shots/c2399es-daily-not-cleared-320.png. Verdict: no defect.

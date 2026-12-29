@@ -14208,3 +14208,13 @@ your last run / 601 pts distance - 300 pts treats", then REPLAY DAILY, the mode
 picker, NEW STORY JOURNEY, TURN SOUND ON, SETTINGS and THIS BROWSER STATS, all
 six on screen with no clipping. Shot: docs/sprint-shots/c2400aj-daily-clear-360.png
 (The "99,213 pts shy" in the shot is a stale probe save, not a game value.)
+
+### Probe-set regression 23:41 SGT Dec 29
+
+`docs/tools/run-probes.sh` over its whole default set on the tree at 751d7944,
+each probe with its own disposable Godot user dir: all seven CLEAN.
+- c2399fs-text-fit, c2399ft-picker-item-width, c2399fv-popup-widths,
+  c2399fw-guide-midrun, c2399fx-escape-popup, c2400i-chip-overflow,
+  c2400s-reuse-fuzz
+No "!!" line from any of them, so the layout, picker, popup, guide and reuse
+sweeps still hold after tonight's docs, probe and tooling commits.

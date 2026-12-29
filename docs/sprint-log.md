@@ -13643,3 +13643,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - A mid-run detour to the guide (`docs/sprint-probes/c2399fw-guide-midrun.gd`): pause -> SETTINGS -> HOW TO PLAY -> BACK TO SETTINGS, with 2s of frames spent in the guide. The run stays frozen the whole way (`paused=true`, elapsed pinned at 1.673s), the popup stack returns from 2 to 1, and the settings sheet lists all 26 of its rows. No state leaks either way.
 - The story encounter card was only ever checked for its rect, never for text fit; added it to the text-fit probe and it is clean at 390x844, 320x568 and 844x390 along with the other six screens.
 - Verdict: no defect found in the sweeps; C2399fu validated in the browser.
+
+## Deploy note refreshed, live build re-checked (16:46 SGT)
+- Candidate note now reads 487 commits since the live build, 139 of them validated `[improve]` cycles, 116/116 at 16:34 on `1e1bf13e`, current tree `478081dc`; a fresh Web export of this tree builds cleanly (index.pck 8.3 MB plus wasm and worklets) and is what the browser check above ran against.
+- https://neon-moonbridge-godot-v29.surge.sh/ still serves the `f074efc3` shell (title, canvas fallback and splash image all come back). Nothing published.

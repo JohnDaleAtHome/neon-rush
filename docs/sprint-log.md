@@ -13546,3 +13546,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - The picker is the tallest popup the menu opens (seven rows) and landscape has the least vertical room, so it is the case where the list could run off the canvas. Re-rendered after C2399ew since the labels changed.
 - At 844x390 (canvas 1082x500) the popup is 412x253 at (653,243): all seven rows visible, right edge 1065 of 1082, bottom 496 of 500 - inside, with the usual 4px pull-up margin from `clamp_popup_on_screen`. Every row shows the new single separator ("CHILL · best 900 pts", "CHASE · best 820m", "DAILY clear · best 900 pts · 3d streak"). Shot `docs/sprint-shots/c2399fe-picker-landscape.png`; probe `docs/sprint-probes/c2399fe-picker-landscape.gd`.
 - Verdict: no defect.
+
+## C2399ff - the 88%-width rule against the callouts the game can write now (clean, no patch)
+- C2379 locked the rule that a callout must fit inside 88% of the screen width, but several notices have been added since ("TREATS REPEL SHADOW · SHIELD WON'T", "SHADOW PUSHED · 2 TREATS CLEARS IT", "GOLD EARNED · SHADOW 6.4m BACK", "SIX MOCHI FOUND · CROSSING OPEN", "3 STARS AT ONCE! +30", the two guide-facing notices added today). Measured the widest of them with the status label's own font at the narrowest phone size.
+- At a 320x568 window (canvas 475x844, status font 16) the limit is 418px. The widest string the game can write is "DEW GLOWS OFF THE PATH - STEER TO GATHER" at 363px; every other sample is 145-309px. No string over the limit, and the two notices added today ("SO CLOSE! CHAIN LOST" 177px) are among the narrowest.
+- Probe `docs/sprint-probes/c2399ff-callout-widths.gd` (run it with any width to re-check after adding a notice).
+- Verdict: no defect.

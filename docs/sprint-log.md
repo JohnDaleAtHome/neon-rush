@@ -14172,3 +14172,9 @@ not whether the message label is empty.
 
 So the parked question for Vic is only about the default (7.0s), not about a
 missing control: a player who wants the tip gone has it in Settings.
+
+### Suite checkpoint 23:00 SGT Dec 29
+
+Full regression on the tree at 9fe3d63a: 116/116 passed, 0 failed, three batches
+(45 + 40 + 31), fresh logs dir /tmp/logs-c2400ai. Game code unchanged since
+8fb7daf8; everything since is docs, probes, tooling and shots.

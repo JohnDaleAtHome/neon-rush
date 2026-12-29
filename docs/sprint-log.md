@@ -13552,3 +13552,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - At a 320x568 window (canvas 475x844, status font 16) the limit is 418px. The widest string the game can write is "DEW GLOWS OFF THE PATH - STEER TO GATHER" at 363px; every other sample is 145-309px. No string over the limit, and the two notices added today ("SO CLOSE! CHAIN LOST" 177px) are among the narrowest.
 - Probe `docs/sprint-probes/c2399ff-callout-widths.gd` (run it with any width to re-check after adding a notice).
 - Verdict: no defect.
+
+## C2399fg - the guide says the shield will not save you from the Shadow (6a07662e)
+- Inside the TOO CLOSE band with a mint shield up, the status line says "TREATS REPEL SHADOW · SHIELD WON'T" (main.gd:5660). The guide's CHASE paragraph explained the gap, the treats and the catch, but never said the shield cannot stop it - the one fact a shielded player in the band needs, because the shield does block ordinary hits.
+- One sentence added after "At 2.5m the Shadow catches you, even with hearts left.": "A mint shield blocks a hit, not the catch: inside the band the status line says TREATS REPEL SHADOW · SHIELD WON'T, so grab treats instead of counting on the shield." No gameplay change - the notice, the shield's hit behaviour and the catch at 2.5m are untouched.
+- Evidence: the guide's CHASE paragraph rendered at 390x844 before and after (`docs/sprint-shots/c2399fg-guide-before.png`, `-after.png`); probe `docs/sprint-probes/c2399fg-guide-shield-wont.gd` finds the wording (and frames the same paragraph in a tree without it, so a before shot is possible).
+- `test_how_to_play`, `test_shadow_creep` and `test_shadow_readouts` green, then the full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399fg2).
+- Verdict: improved.

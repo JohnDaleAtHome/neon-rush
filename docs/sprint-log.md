@@ -13490,3 +13490,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Hourly suite, 14:09 SGT on 863dbcbd
 - Full 116-test suite on the exact tree: 116/116 passed, 0 failed (logs /tmp/logs-c2399ev). Docs-only commits since the last code change (C2399en), so this covers the current HEAD.
+
+## C2399ew - one separator style on the mode picker (3a6e1889)
+- Found while rendering the picker for the landscape sweep: the dropdown is the one list where every row shows at once, and it mixed styles. Before: "STORY - Lv 3/6 Cinnamon Grove · 3/5 pieces", "CHILL - best 900 pts", "CLASSIC · best 4,200 pts · 1 gold run", "CHASE - best 820m", "MISSION · best 3,400 pts · 2 clears", "DAILY - done today - 3 day streak" - two rows carried a " - " and a " · " in the same line, and the Daily row put two dashes in one sentence.
+- After: every row uses the " · " the pause card, results card and clear cards already use ("STORY · Lv 3/6 Cinnamon Grove · 3/5 pieces", "CHILL · best 900 pts", "CHASE · best 820m", "DAILY · done today · 3 day streak"). Display only - `refresh_mode_bests()` label formats plus the picker's initial item names; no score, distance, streak or route logic touched, and "·" is the same width as " - ".
+- Evidence: matched before/after of the open picker at 390x844 with a record in every mode (`docs/sprint-shots/c2399ew-picker-before-390.png`, `-after-390.png`), plus the after state at 320x568 (`c2399ew-picker-after-320.png`) - nothing clipped at the smallest phone width. Probe `docs/sprint-probes/c2399ew-picker-separators.gd` prints all seven rows in both trees.
+- Tests updated with the change (nine exact-text asserts across `test_stats_in_play.gd` and `test_browser_save.gd`), then the five picker-touching tests and the full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399ew).
+- Verdict: improved.

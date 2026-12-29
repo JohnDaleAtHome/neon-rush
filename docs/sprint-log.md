@@ -13769,3 +13769,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - All modes: "Showing 4 of 4 saved runs", rows CHASE 900 / CLASSIC 400 / CHASE 1,200 / DAILY 300, average 700 pts / 149m / 3.8 treats / 37s.
 - Chase picked: "Showing 2 of 2 matching runs", only the two CHASE rows, average recalculated to 1,050 pts / 88m / 3.0 treats / 33s. The counts in the picker itself are right too ("CLASSIC (1)", "CHASE (2)", "DAILY (1)", zeros for the rest).
 - Verdict: no defect.
+
+## C2400n - the field-reuse gates, driven through the cases they exist for (clean)
+- C2400a/b only reuse a field when nothing the build depends on changed. Probe `docs/sprint-probes/c2400n-reuse-gates.gd` drives each gate and checks the result is either an exact reuse or an exact rebuild, never a stale mix: same level and options -> **exact reuse** (8 batches + 75 prop nodes); motion toggled between runs -> rebuild, and the rebuilt field is element-exact under the new option; reuse then works under the new option too; **light mode on** -> props freed to 0 + 0, exactly as the light path requires; light off again -> rebuilt and element-exact against the original; a level switch and back -> rebuilt and element-exact, with the other level's field correctly different.
+- Verdict: no defect. The gates do what the code claims, including the light-mode case the suite caught when C2400b first shipped.

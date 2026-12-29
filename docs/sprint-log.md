@@ -13328,3 +13328,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Same change, checked in a real web export of `ba70d40d` rather than only in-engine: a save written in the C2407 format (pure ASCII, middle dot escaped) loads, the RECENT RUNS rows tag correctly (STORY L1 CLEAR, STORY L6 REUNION, DAILY REPLAY), and the full RUN HISTORY reads `Level 1 · Neon Meadow · Cleared`, `Level 2 · Silver Dunes · Discarded`, `Level 6 · Guanghan Palace · Reunion`, `Daily replay · CAUGHT`. Stored value stayed ASCII (highest code point 125) across the reload.
 - Shots: docs/sprint-shots/c2399dw-web-overview.png, docs/sprint-shots/c2399dw-web-history.png.
 - This also closes C2407's open question from the other side: a save in the new format is what the game reads back on a fresh load, with no doubling.
+
+## C2399dx - the history page at the smallest width, and resume cost (clean, no patch)
+- Two follow-ups to C2399dw. First, the RUN HISTORY page at 320x568 with a full page of rows: the longest line the game can write fits without clipping and the page scrolls (`docs/sprint-shots/c2399dw-history-320.png`). The "Showing 5 of 6 saved runs" line in that shot is correct - the page shows the newest five until "Show all N runs" is on (`main.gd:8832`).
+- Second, resume cost: `docs/sprint-probes/c2399dx-resume-hitch.gd` measures wall-clock time per frame. Ordinary running averages 0.34ms with a 1.25ms worst frame; the 40 frames after a RESUME average 0.38ms with a 1.07ms worst, and the first frame after resuming is 0.53ms. The resume path does not cost the player a jerk.
+- Verdict: no defect found, no patch.

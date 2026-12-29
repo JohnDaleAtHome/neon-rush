@@ -7816,6 +7816,19 @@ func finish_story():
 func record_completion():
  record_story_attempt("reunion")
 
+# C2399dw: the run history prints the outcome a run stored. Some of those are
+# internal tokens ("level complete", "reunion", "discarded"); the rest are
+# already sentences. Give the tokens their sentence case for display only.
+func display_outcome(value: String) -> String:
+ match value:
+  "level complete": return "Cleared"
+  "reunion": return "Reunion"
+  "discarded": return "Discarded"
+  "discarded for restart": return "Discarded for restart"
+  "checkpoint retry": return "Checkpoint retry"
+  "shadow checkpoint retry": return "Shadow checkpoint retry"
+ return value
+
 func record_story_attempt(outcome: String):
  if campaign_run_recorded: return
  campaign_run_recorded = true
@@ -8833,7 +8846,13 @@ func open_stats(focus_export: bool = false):
    # C1953: a story row said only "Level 2" - name the level too, so a player can
    # tell which chapter an attempt belongs to without counting.
    var story_level := clampi(int(r.get("level",1)), 1, LEVEL_NAMES.size())
-   var details = "Level %d · %s · %s\n" % [story_level, LEVEL_NAMES[story_level - 1], str(r.get("outcome","attempt"))] if r.mode == "story" and r.has("level") else (str(r.get("outcome")) + "\n" if r.get("outcome") != null and str(r.get("outcome")) != "" else "")
+   # C2399dw: the stored token was printed verbatim, so a story row read
+   # "Level 1 · Neon Meadow · level complete" and a discard "discarded" -
+   # lowercase internal tokens in a player-facing list, sitting next to the
+   # written-out outcomes the other modes save. Display only: the stored value,
+   # the CSV export and the RECENT RUNS tags keep the exact token.
+   var outcome_text: String = display_outcome(str(r.get("outcome", "attempt")))
+   var details = "Level %d · %s · %s\n" % [story_level, LEVEL_NAMES[story_level - 1], outcome_text] if r.mode == "story" and r.has("level") else (outcome_text + "\n" if str(r.get("outcome","")) != "" else "")
    # Show the same precision as the live timer, including seconds past an hour.
    # W26 cycle 121: rows printed the raw save timestamp ("2026-12-11T20:41:00");
    # recent runs read better as "today" / "yesterday" / "N days ago".

@@ -5,6 +5,16 @@ func run():
  root.add_child(g)
  await process_frame
  g.set_process(false)
+ # C2399dw: the run history printed the stored outcome token verbatim, so a
+ # story row read "Level 1 · Neon Meadow · level complete". The display mapping
+ # gives those tokens sentence case; the stored value and the CSV stay exact.
+ assert(g.display_outcome("level complete") == "Cleared")
+ assert(g.display_outcome("reunion") == "Reunion")
+ assert(g.display_outcome("discarded") == "Discarded")
+ assert(g.display_outcome("discarded for restart") == "Discarded for restart")
+ assert(g.display_outcome("checkpoint retry") == "Checkpoint retry")
+ assert(g.display_outcome("shadow checkpoint retry") == "Shadow checkpoint retry")
+ assert(g.display_outcome("Daily replay · CAUGHT") == "Daily replay · CAUGHT")
  var record = {"best":1028,"distance":364,"treats":6,"seconds":30,"runs":4}
  var snapshot = record.duplicate(true)
  assert(g.mode_records_text("story",record) == "STORY\nBest score: 1,028 pts\nLongest distance: 364m\nMost treats: 6\nLongest time: 30s\nRecorded level attempts: 4")

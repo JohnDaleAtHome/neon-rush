@@ -13313,3 +13313,13 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Options path also checked in the browser: toggling Music off writes an ASCII-only options backup (highest code point 125) and the setting survives a reload (`nomusic` true after reload), so the new encoding round-trips through localStorage.
 - Limitation, stated rather than glossed: headless Chrome runs this build at roughly a tenth of real time (a run cannot be finished inside a cycle), so the write half of the stats path was proven by `test_backup_encoding.gd` on the same functions and by the options round-trip, not by playing a Daily replay to death in the browser.
 - Suite: 116/116 passed, 0 failed on this exact tree (logs `/tmp/logs-c2407`).
+
+## C2399dw - RUN HISTORY stops printing internal outcome tokens (improved)
+- Found by reading the outcome strings against how the history renders them: `record_story_attempt` stores internal tokens ("level complete", "reunion", "discarded", "checkpoint retry", "shadow checkpoint retry") and the history detail line printed the stored value verbatim, so a story row read `Level 1 · Neon Meadow · level complete` and a discard read `discarded`, right next to the written-out outcomes the other modes save (`Daily replay · CAUGHT`).
+- Fix: a display-only `display_outcome()` maps those six tokens to sentence case (level complete -> "Cleared", matching the CLEAR tag the RECENT RUNS row already uses); the stored value, the CSV export and the RECENT RUNS tags are untouched, so nothing about the saved data or an exported file changes.
+- Evidence, same probe before and after (`docs/sprint-probes/c2399dw-history-outcomes.gd`, seeded one row per outcome, rendered at 390x844):
+  before - `Level 1 · Neon Meadow · level complete`, `Level 2 · Silver Dunes · discarded`, `Level 6 · Guanghan Palace · reunion`, `Level 3 · Cinnamon Grove · checkpoint retry`
+  after - `Level 1 · Neon Meadow · Cleared`, `Level 2 · Silver Dunes · Discarded`, `Level 6 · Guanghan Palace · Reunion`, `Level 3 · Cinnamon Grove · Checkpoint retry`, with `Daily replay · CAUGHT` unchanged.
+  Shots: `docs/sprint-shots/c2399dw-history-before.png`, `docs/sprint-shots/c2399dw-history-after.png`.
+- Guard: `test_stats_labels.gd` now asserts the six mappings and that an already-written outcome passes through unchanged.
+- Suite: 116/116 passed, 0 failed on this exact tree (logs `/tmp/logs-c2399dw`).

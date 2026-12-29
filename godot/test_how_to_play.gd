@@ -110,6 +110,9 @@ func run():
  assert("It shrinks 1.1m a second. Hits pull the Shadow 4.5m closer; a treat pushes it back 1.4m." in mode_tips[3])
  assert("TREAT REPELLED SHADOW · 6.4m means a treat pushed the Shadow back: the number is the new gap, clear of the TOO CLOSE! warning." in mode_tips[3])
  assert("At 2.5m the Shadow catches you, even with hearts left." in mode_tips[3])
+ # C2400j: the guide names the chip's shield countdown, so a player who reads
+ # the guide knows where to look for it.
+ assert("While a shield is held the run chip adds SHIELD 12s, counting down how long it lasts, and the status line reads SHIELD READY · BLOCKS 1 HIT." in help.SECTIONS[4][1])
  assert("SHIELD (Chill, Classic, Rush): grab a mint bubble. SHIELD UP · BLOCKS 1 HIT confirms your shield is ready. SHIELD HELD · NO EXTRA CHARGE means spare bubbles don’t stack. SHIELD USED? Grab another bubble. SHIELD + MAGNET means both are active. When the magnet fades, you still have the shield." in help.SECTIONS[4][1])
  assert("A clear also sets your fastest clear time, kept in THIS BROWSER STATS" in help.SECTIONS[4][1] and "a clear that beats it says so on its results card" in help.SECTIONS[4][1])
  assert("The pause and results cards keep your best streak, and THIS BROWSER STATS keeps each mode's best. The first time a run passes that best, the notice adds BEST YET." in help.SECTIONS[5][1])

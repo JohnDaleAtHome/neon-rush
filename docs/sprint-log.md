@@ -13739,3 +13739,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Result: no overlap anywhere. The tightest case is **8.3px** of clearance at 390x844, chase, 99,999 pts, LAST HEART - the state C2192 was about - and the chip clears the button in every other combination including a held shield's new line.
 - Added to `docs/tools/run-probes.sh` so a future HUD line gets measured before it ships.
 - Verdict: no defect.
+
+## C2400j - the guide names the shield countdown the chip now shows
+- C2400g put "SHIELD 12s" on the run chip; the guide's SHIELD paragraph listed every other shield line (SHIELD UP · BLOCKS 1 HIT, SHIELD HELD · NO EXTRA CHARGE, SHIELD USED?, SHIELD + MAGNET, SHIELD READY · CHAIN LOST) but not the two the player now actually sees: the chip's countdown and the persistent status line.
+- Added one sentence at the end of that paragraph: "While a shield is held the run chip adds SHIELD 12s, counting down how long it lasts, and the status line reads SHIELD READY · BLOCKS 1 HIT." Text only - the guide's other sections, the shield's duration and every HUD behaviour are unchanged.
+- `test_how_to_play.gd` gains an assert for the sentence, and the paragraph's existing verbatim assert still passes (the sentence goes after the text it checks). Full 116-test suite on this tree: **116/116 passed, 0 failed** (/tmp/logs-c2400j2).
+- Verdict: improved.

@@ -128,6 +128,26 @@ next to the final comparison line - that is the animation. And a chrome started
 with `setsid nohup` survives the bash call, which is the only way to drive a
 full Daily run (~85s) across the 120s call limit; poll its log in later calls.
 
+### Dec 29 evening: swept clean, do not redo
+Each of these has a logged entry with evidence; re-open only with new evidence.
+- Daily CLEAR card at 320x568 (C2400ac): fits, all six rows on screen. Judge fit
+  from the rendered pixels - at this size `get_global_rect()` reports the logical
+  canvas and every row reads as an overflow that is not there.
+- THIS BROWSER STATS with a full 20-run history at 320x568 (C2400ad): scrolls,
+  the totals and history fit the width, BACK TO TOP sits at the end. Plural
+  handling on every counted line was checked at the same time: no "1 treats".
+- Random-input fuzz across all seven modes (C2400af): 0 violations. Score never
+  drops, distance and clock stay finite, hearts stay in 0..3, entities stay under
+  200, and every run that ends writes its record. Story keeps per-level attempts
+  (no run counter) and Mission can still be mid-run at the frame cap, so those two
+  read as "no record written" unless the probe skips them.
+- Opening teaching card holds 7.0s = 140m of the Daily's 300m (C2400ag). That is
+  the locked announcement rule, not a bug, and the question of clearing it on
+  first input is PARKED with the parent (Dec 29 21:37) - do not build it.
+- Live build identity re-checked at 21:09: index.pck still byte-identical to the
+  20:09 deploy (sha256 c24b0b83...40e96).
+- Suites: 116/116 at 20:31 on 9bdbf6e4 and 21:13 on 5b592848.
+
 ## Idea queue (append as found; newest at the bottom)
 - Dec 29, the guide-gap vein is mostly mined: three notices the game printed without the
   guide explaining them were fixed (C2399fc SO CLOSE! CHAIN LOST, C2399fd DOUBLE/TRIPLE

@@ -13581,3 +13581,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399fj - the candidate export is refreshed to this tree (evidence, no game change)
 - Today's four text changes (C2399ew, C2399ey, C2399fc, C2399fd, C2399fg) had left the deploy candidate export behind the tree, which the deploy note had to caveat. Re-exported the release build from `20bd3104` at 15:24 SGT and booted it in Chrome at 390x844: the menu comes up normally and the open mode picker shows the new single-separator labels ("STORY · Moon Bridge · 6 chapters", "CHILL · gentle", "CHASE · outrun the Shadow", "DAILY · 300m goal"), so the artifact now carries every copy change of the day.
 - Shots `docs/sprint-shots/c2399fj-candidate-refresh-menu.png`, `-picker.png`. Nothing published; the live build is still `f074efc3`.
+
+## C2399fk - the five story clear cards at the smallest phone width (clean, no patch)
+- These were rendered at 390x844 by c2399ct; at 320x568 the advice lines wrap furthest, which is where a clear card would run into its own action button. Rendered all five with the field each chapter actually ends on.
+- Every card fits: the message block is 6-8 lines and ends by y=350 of the 844-tall canvas, the action button's bottom edge sits at 814 of 844, and each card carries its own verb (TAKE MOON DEW VIAL, LIFT SILVER LANTERN, HELP THE FIREFLY, SPEAK KINDLY TO THE TURTLE, OFFER A MOCHI) with the next chapter named on the line above it.
+- Shots `docs/sprint-shots/c2399fk-chapter1-clear-320.png`, `-chapter5-clear-320.png`; probe `docs/sprint-probes/c2399fk-chapter-cards-320.gd`.
+- Verdict: no defect.

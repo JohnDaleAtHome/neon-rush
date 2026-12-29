@@ -13286,3 +13286,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Visual corroboration: docs/sprint-shots/c2399dr-after-resume.png (PAUSE label back, clock running, Pts 55).
 - Also logged the trap this cost me: headless Chrome's in-page fps is 1-2 at every size (software GL), so it is not a performance signal; real frame cost stays the in-engine measurement. Shots/notes in the playbook.
 - Verdict: no defect found, no patch.
+
+## C2399ds - hourly full suite on 0e15448c
+- 115/115 passed, 0 failed (fresh logs dir, three resumed batches). Tree: 0e15448c (docs + a missing test .uid since 53e25b85, no game code change).

@@ -13533,3 +13533,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Evidence: the guide's MODES AND GOALS section rendered at 390x844 before and after (`docs/sprint-shots/c2399fc-guide-before.png`, `-after.png`), the new sentence in place between the CHAIN EXPIRED and MAGNET counts-down sentences; probe `docs/sprint-probes/c2399fc-guide-so-close.gd` scrolls to the paragraph and reports whether the wording is present.
 - `test_how_to_play.gd` asserts the paragraph verbatim, so its expected string was extended with the new sentence; then `test_how_to_play` and `test_game_feel` green, then the full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399fc2).
 - Verdict: improved.
+
+## C2399fd - the guide explains what DOUBLE CATCH! means (2c7561d5)
+- The Starlight round prints "DOUBLE CATCH! +20" and "TRIPLE CATCH! +30" when several stars fall in one pass (main.gd:4455-4456). The wording reads like a multiplier, but it is two or three stars each paying 10 - and the guide said only "+10 bonus points each", so the notice on screen had no explanation.
+- One sentence added to the guide's AFTER THE FIGHT paragraph: "Two stars caught in one pass pay together as DOUBLE CATCH! +20; three as TRIPLE CATCH! +30." No scoring, spawn or timing change - the stars, their 10 points and the batch wording are untouched.
+- Evidence: the guide's GUARDIAN FIGHTS section rendered at 390x844 before and after (`docs/sprint-shots/c2399fd-guide-before.png`, `-after.png`), the sentence in place after "Missing stars is safe."; probe `docs/sprint-probes/c2399fd-guide-double-catch.gd` reports whether the wording is present and scrolls to it.
+- The sentence sits after the substrings `test_how_to_play.gd` asserts, so no test text changed; `test_how_to_play`, `test_game_feel` and `test_story_voice` green, then the full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399fd2).
+- Verdict: improved.

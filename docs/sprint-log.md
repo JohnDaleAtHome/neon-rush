@@ -13763,3 +13763,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Result: no overlap anywhere. The tightest case is **6.1px** of clearance (390x844, chase, 12,000 pts, LAST HEART, the TOO CLOSE row up).
 - Probe trap, and the reason this needed a second pass: measuring immediately after changing `shadow_gap` reported a **-2.7px** overlap that does not exist. The chip still held the previous state's row for a frame, so the rect was one row wide. With the state left to settle (8 frames) the same case measures 13.9px of clearance, and a direct measurement of the settled chip agrees (text ends 41px before the button). Lesson: after changing a state a probe measures, let the HUD redraw before reading rects.
 - Verdict: no defect.
+
+## C2400m - the stats history filter, driven through its own UI (clean)
+- The filter/sort logic has tests, but the wiring between the OptionButton and the rebuilt list had not been driven: a filter that selects but never rebuilds would look fine in a logic test. Probe `docs/sprint-probes/c2400m-history-filter-ui.gd` seeds four runs (two Chase, one Classic, one Daily), opens THIS BROWSER STATS, finds the filter by its first item ("History: all modes") and emits the pick the player would make.
+- All modes: "Showing 4 of 4 saved runs", rows CHASE 900 / CLASSIC 400 / CHASE 1,200 / DAILY 300, average 700 pts / 149m / 3.8 treats / 37s.
+- Chase picked: "Showing 2 of 2 matching runs", only the two CHASE rows, average recalculated to 1,050 pts / 88m / 3.0 treats / 33s. The counts in the picker itself are right too ("CLASSIC (1)", "CHASE (2)", "DAILY (1)", zeros for the rest).
+- Verdict: no defect.

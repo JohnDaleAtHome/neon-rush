@@ -14435,3 +14435,13 @@ its aspect. Shot: docs/sprint-shots/c2400aq-live-desktop-menu.png
 
 (My follow-up click at (640,470) missed the button column, which sits at x 915
 and up, so this shot proves the menu only - not a desktop run.)
+
+Addendum (02:19 SGT): the desktop run too. Clicking START DAILY in the right
+column at 1280x800 starts the Daily and the in-run layout is correct - chip
+top-left, PAUSE top-right, teaching card centred with the goal line and its thin
+progress bar tucked just under it, LEFT/JUMP/RIGHT pads along the bottom, the
+world filling the frame. Shot: docs/sprint-shots/c2400aq-live-desktop-run.png
+
+That also settles the landscape question from C2400ao: the goal line sitting
+right under the card, with the progress bar hugging its lower edge, is the same
+in every aspect ratio and is the intended layout, not a landscape-only overlap.

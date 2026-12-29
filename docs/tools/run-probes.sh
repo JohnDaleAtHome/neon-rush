@@ -23,7 +23,7 @@ for name in "${probes[@]}"; do
   if [ ! -f "$src" ]; then echo "MISSING  $name"; fail=1; continue; fi
   cp "$src" "$STAGE"
   out="$(timeout 150 xvfb-run -a "$GODOT_BIN" --path "$ROOT/godot" --script res://probe_staged.gd 2>&1)"
-  rm -f "$STAGE"
+  rm -f "$STAGE" "$STAGE.uid"
   bad="$(printf '%s\n' "$out" | grep -c '^!!')"
   done_ok="$(printf '%s\n' "$out" | grep -c '^done')"
   if [ "$bad" -gt 0 ]; then

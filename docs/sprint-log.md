@@ -14463,3 +14463,10 @@ Time 1s" and offers RESUME RUN, RESTART RUN, TURN SOUND ON, SETTINGS, THIS
 BROWSER STATS and DISCARD RUN & GO TO MENU, with the corner button switched to
 RESUME. Every row fits the width, nothing clipped, and the mode's own goal line
 is in the card as designed. Shot: docs/sprint-shots/c2400ar-live-pause-card.png
+
+### Suite checkpoint 03:11 SGT Dec 30
+
+Full regression on the tree at ee74ce00: 116/116 passed, 0 failed, three batches
+(45 + 40 + 31), fresh logs dir /tmp/logs-c2400as. Game code unchanged since
+8fb7daf8; the playbook's stale "115-suite" wording was corrected in the same
+commit so a future cycle does not look for a 115-test suite that no longer exists.

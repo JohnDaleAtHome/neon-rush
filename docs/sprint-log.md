@@ -13451,3 +13451,11 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - The run-over card carries the longest text the game writes (hazard name, the input that beats it, the shortfall line, the midnight countdown and the point breakdown), so it is the card most likely to clip at 320x568.
 - Driving it there in the release export (start Daily, tap LEFT into lane 0, tall block within 4s): "DAILY NOT CLEARED / A tall block ended the run. / Tall block: use LEFT/RIGHT, don't jump. / 130 pts / 65m / 0 treats / 4s / 235m short of your first Daily clear / First Daily score! / Same route for another 10h 44m. / 130 pts distance · 0 pts treats", RETRY DAILY as the primary, picker "DAILY - best 130 pts", then the five secondary rows - all inside 320x568 with nothing clipped, and the crashed run still records its best (130 pts).
 - Shot: docs/sprint-shots/c2399es-daily-not-cleared-320.png. Verdict: no defect.
+
+## C2399ep correction - it is the route, not the spawner avoiding the player
+- The first pass of C2399ep parked the player in each lane for 900 frames and saw hazards only in the lanes the player was not in, which read as a spawner that avoids the player's lane. Two longer passes settle it differently:
+  - Player parked in lane 1 for the whole 300m: 0 hazard samples in lane 1, hazards in lanes 0 (1,677 samples) and 2 (2,494), run clears untouched.
+  - Player parked in lane 2: hazards appear in lanes 0 and 2, and the run ends at 134m on one of them.
+  - Player parked in lane 0: hazards appear in lane 0 and the run ends at 64m.
+- So the spawner does use the lane a player is standing in - it killed the runs parked in lanes 0 and 2. What today's route never does is place a hazard in the CENTRE lane at all, whoever is standing there. A stationary player in the centre therefore clears 300m for free.
+- The open question for Vic is narrower and sharper than the first report: does the Daily route generator leave one lane hazard-free for the whole 300m (in which case every Daily is clearable by standing in the safe lane), or is this date's route a one-off? Either way it is difficulty, so nothing is patched.

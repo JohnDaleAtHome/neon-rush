@@ -14178,3 +14178,18 @@ missing control: a player who wants the tip gone has it in Settings.
 Full regression on the tree at 9fe3d63a: 116/116 passed, 0 failed, three batches
 (45 + 40 + 31), fresh logs dir /tmp/logs-c2400ai. Game code unchanged since
 8fb7daf8; everything since is docs, probes, tooling and shots.
+
+## C2400ai2 - lock the Daily replay's run and totals accounting in the suite (23:09 SGT Dec 29)
+
+Test-only, no gameplay change. The live build showed on Dec 29 that a Daily
+clear plus a replay records two attempts, counts each once in the browser
+totals, and leaves the best score and the streak alone (C2400aa). The suite held
+the copy of that card but nothing held the counters, so
+`godot/test_daily_ritual.gd` now asserts, right after the replay completes:
+- `stats.daily.runs == 2`
+- `totals.runs == 2`
+- `totals.distance >= DAILY_GOAL * 2 - 2`
+
+Verified both ways: with the real values the test passes (11.6s), and mutating
+the expectation to 3 makes it fail, so the assert is live and not a tautology.
+Suite count is unchanged at 116; the touched test was run directly.

@@ -106,6 +106,15 @@ func run():
  assert(g.action.text == "REPLAY DAILY")
  assert("New Daily best score!" not in g.message.text, "an ordinary replay does not announce a record")
  assert("Daily best: %s pts" % g.format_result_number(int(g.stats.daily.best)) in g.message.text, "a completed replay shows the best score to beat")
+ # C2400ai: a replay is a second attempt, so it has to add to the mode's run
+ # count and to the browser totals exactly once each. The live build was checked
+ # by hand on Dec 29 (C2400aa) and nothing in the suite held the counters.
+ var daily_runs: int = int(g.stats["daily"].get("runs", 0))
+ assert(daily_runs == 2, "a clear plus a replay is two recorded attempts, got %d" % daily_runs)
+ var totals_runs: int = int(g.totals.get("runs", 0))
+ assert(totals_runs == 2, "totals count the clear and the replay once each, got %d" % totals_runs)
+ var totals_distance: int = int(g.totals.get("distance", 0))
+ assert(totals_distance >= g.DAILY_GOAL * 2 - 2, "totals keep the distance from both runs, got %d" % totals_distance)
  g.open_stats()
  var overview := g.popup_stack.back().get_child(0).get_child(0) as VBoxContainer
  var recent := ""

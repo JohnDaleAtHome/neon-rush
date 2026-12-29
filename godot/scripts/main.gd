@@ -8563,7 +8563,13 @@ func open_stats(focus_export: bool = false):
  totals_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
  var no_totals: bool = totals.runs == 0 and totals.distance == 0 and totals.treats == 0 and totals.seconds == 0
  if no_totals:
-  totals_label.text = "No run totals yet. Finish a run to start tracking them."
+  # C2399en: a player whose old-build runs were imported has history but no
+  # engine totals, so the old line ("no run totals yet, finish a run") sat right
+  # above a populated RECENT RUNS list and read as if the runs below were lost.
+  if history.is_empty():
+   totals_label.text = "No run totals yet. Finish a run to start tracking them."
+  else:
+   totals_label.text = "Run totals start with your next run. Earlier runs still appear below."
  else:
   var attempts := "1 recorded attempt" if totals.runs == 1 else "%s recorded attempts" % format_result_number(totals.runs)
   var scope_label := str(totals_scope)

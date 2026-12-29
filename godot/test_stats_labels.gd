@@ -109,6 +109,17 @@ func run():
  collect_labels(g, texts)
  assert("No run totals yet. Finish a run to start tracking them." in texts)
  assert("CLASSIC\nBest score: 1,028 pts" in "\n".join(texts))
+ # C2399en: history without engine totals is the imported old-build profile. The
+ # sheet must not tell that player no runs exist while listing their runs.
+ g.history.assign([{"mode":"normal","score":30,"distance":30,"treats":0,"seconds":5}])
+ g.popup_stack.back().free()
+ g.open_stats()
+ texts.clear()
+ collect_labels(g, texts)
+ var imported_rendered := "\n".join(texts)
+ assert("Run totals start with your next run. Earlier runs still appear below." in imported_rendered)
+ assert(not "No run totals yet" in imported_rendered)
+ g.history.clear()
  g.popup_stack.back().free()
  g.totals = {"runs":1,"distance":24,"treats":1,"seconds":10}
  g.history.assign([{"mode":"normal","score":24,"distance":24,"treats":1,"seconds":10}, {"mode":"normal","score":1,"distance":1,"treats":0,"seconds":1}])

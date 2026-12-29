@@ -13564,9 +13564,16 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Applying the parent's Dec 28 counting rule to today's own work: C2399ey completes the separator class C2399ew opened, and C2399fd and C2399fg extend the guide-gap class C2399fc opened. All three are real, evidenced changes, but they are follow-ups rather than independent improvements.
 - `docs/tools/sprint-count-audit.py` now lists them for 2026-12-29, so the day reads raw 23 / validated 23 / counted 20 instead of 23. Every earlier day is unchanged.
 
-## C2399fh - the card accept guard gets a test (edb82e24, hardening)
+## C2399fh - withdrawn: the card accept guard was already covered (correction)
+- I added `godot/test_card_accept_guard.gd` believing nothing covered C2399s. It does: `godot/test_beat_guard.gd` drives the same rule with real Space key events - an in-flight jump press does not leave the card, the same press retries once the window passes, and a programmatic `on_action()` is never held back. My grep for the rule looked for the variable names (`beat_guard_until_ms`, `last_accept_ms`) and missed a test that drives the behaviour instead of the state.
+- The duplicate test is removed and the suite is back to 116. The withdrawn entry stays in this log, retitled, so the record shows the miss rather than quietly dropping it.
+
+## C2399fh (withdrawn entry, kept for the record)
 - C2399s shipped the rule that a card ignores the press already in flight when it appears - the bug it fixed was a mashing jump restarting the run on the frame the results card showed, so the player never saw their score. No test covered it: `beat_guard_until_ms` and `last_accept_ms` appeared in no test file.
 - New `godot/test_card_accept_guard.gd` covers four cases: a press in flight inside the guard window does not restart the run; the in-flight stamp is consumed by that activation; the next press does start a run; and a deliberate press inside the window (no press in flight) or past the window still starts one, so the guard stays a window rather than a lock.
 - Negative check: with the guard line disabled (`if false and ...`), the test fails on "a press in flight must not restart the run" - so it can fail, it is not a test that always passes. Restored immediately.
 - Suite is now **117 tests**: 117/117 passed, 0 failed on this tree (/tmp/logs-c2399fh2).
 - Not an improvement commit - no player-facing change, it protects one.
+
+## Suite after the withdrawal, 15:20 SGT on the corrected tree
+- Full suite with the duplicate test removed: 116/116 passed, 0 failed (/tmp/logs-c2399fi).

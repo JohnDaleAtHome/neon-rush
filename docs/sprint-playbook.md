@@ -153,11 +153,16 @@ Each of these has a logged entry with evidence; re-open only with new evidence.
   30,000 cap (probe `tools/perf_probe.gd` under xvfb at 390x844). Split: ~13.7k
   is the player mesh (no shadow pass - shadows are off), ~21.7k is instanced
   scenery dressing. Heavy Meadow for scale is 228.6k, so the mode still works;
-  the cap has drifted over 365 visual commits since d87eb450. In-scope fix: merge
-  static scenery in the light Meadow (no visual change), validated with the probe
-  plus a pixel diff. Stripping more dressing would clear it too but changes the
-  escape hatch's look, so that version waits for Vic. Do not re-measure the split
-  before starting - the numbers above are current.
+  the cap has drifted over 365 visual commits since d87eb450. Careful: a static
+  scenery merge does NOT fix this - merging cuts draw calls (70/80, already fine)
+  and leaves the primitive count where it is, because the counter is instances x
+  geometry. Clearing 30k means either simpler geometry for the dressing (a subtle
+  visual change) or stripping more dressing in light mode (a bigger one), so this
+  is a re-baseline-or-Vic decision, not a free optimization. The mode still runs
+  ~6x cheaper than the heavy Meadow, so the practical move is to re-baseline the
+  probe cap with the split above written into its comment, and keep the counter as
+  a regression gate from there. Do not re-measure the split before starting - the
+  numbers above are current.
 - Dec 29, the guide-gap vein is mostly mined: three notices the game printed without the
   guide explaining them were fixed (C2399fc SO CLOSE! CHAIN LOST, C2399fd DOUBLE/TRIPLE
   CATCH, C2399fg the shield not stopping the Shadow). The labels left on the old

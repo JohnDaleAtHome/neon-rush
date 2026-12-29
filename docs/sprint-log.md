@@ -13526,3 +13526,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Both documents are far taller than the canvas in landscape (settings 2,999px, guide 7,428px of content in a 444px scroll box), so their last row is only reachable by scrolling. Checked that it actually arrives.
 - Settings scrolled to its end: last child bottom 472 of the 500-tall canvas, inside; the ART CREDITS row and the sheet's bottom edge are on screen. Guide scrolled to its end: BACK TO TOP and BACK TO SETTINGS both fully visible, bottom 472 of 500. Shots `docs/sprint-shots/c2399fb-settings-end-landscape.png`, `-guide-end-landscape.png`; probe `docs/sprint-probes/c2399fb-landscape-sheet-ends.gd`.
 - Verdict: no defect.
+
+## C2399fc - the guide names the notice a lost chain actually shows (d5da3b27)
+- A two-of-three treat chain expiring shows "SO CLOSE! CHAIN LOST" in the status strip (main.gd:3650) and the guide never mentioned it: the MAGNET paragraph explained CHAIN EXPIRED and SHIELD READY · CHAIN LOST, so a player reading the guide for the notice on screen found nothing.
+- One sentence added to the guide's MAGNET paragraph: "A chain that ends at two of three says SO CLOSE! CHAIN LOST." No gameplay change; the notice, its timing and its 1.4s slot are untouched.
+- Evidence: the guide's MODES AND GOALS section rendered at 390x844 before and after (`docs/sprint-shots/c2399fc-guide-before.png`, `-after.png`), the new sentence in place between the CHAIN EXPIRED and MAGNET counts-down sentences; probe `docs/sprint-probes/c2399fc-guide-so-close.gd` scrolls to the paragraph and reports whether the wording is present.
+- `test_how_to_play.gd` asserts the paragraph verbatim, so its expected string was extended with the new sentence; then `test_how_to_play` and `test_game_feel` green, then the full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399fc2).
+- Verdict: improved.

@@ -13747,3 +13747,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Verdict: improved.
 
 - C2400j evidence link: the guide sentence, the test assert, this entry and the playbook note shipped in `94fa26e9`.
+
+## C2400k - the deploy candidate still builds and plays (clean)
+- Re-exported the current tree with `--export-release "Web"` (completes in about 6s: index.html, index.js, an 8.3 MB pck, the wasm and both worklets) and booted it in Chrome at 390x844: the menu comes up, Enter starts Story 1/6 Neon Meadow, and the run plays with the field, the HUD chip, the teaching card and the pad row all correct. Shot `docs/sprint-shots/c2400k-candidate-run.png`.
+- Deploy note refreshed to match: 510 commits since the live build, 143 of them validated `[improve]` cycles, 116/116 at 18:23 on `94fa26e9`, current tree `c06c670b`. The public game is still `f074efc3` - nothing published.
+- Verdict: no defect; the candidate is buildable and playable.

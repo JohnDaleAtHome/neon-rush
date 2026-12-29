@@ -762,7 +762,7 @@ func _ready():
  # C1880: the mode list is taller than a short landscape screen, so keep the
  # last mode reachable by pulling the popup up inside the viewport.
  mode_select.get_popup().about_to_popup.connect(func(): clamp_popup_on_screen.call_deferred(mode_select.get_popup()))
- for label in ["STORY - Moon Bridge", "CHILL", "CLASSIC", "RUSH", "CHASE", "MISSION", "DAILY"]: mode_select.add_item(label)
+ for label in ["STORY · Moon Bridge", "CHILL", "CLASSIC", "RUSH", "CHASE", "MISSION", "DAILY"]: mode_select.add_item(label)
  mode_select.item_selected.connect(func(i):
   if running: return
   pending_advance = false
@@ -6778,23 +6778,29 @@ func fit_story_mode_caption() -> void:
 # says where the next record hunt is.
 func refresh_mode_bests():
  if mode_select == null: return
- var base = ["STORY - Moon Bridge", "CHILL", "CLASSIC", "RUSH", "CHASE", "MISSION", "DAILY"]
+ # C2399ew: this is the one list where every row shows at once, and it mixed
+ # " - " on the plain rows with " · " on the rows that carry a count, so a
+ # single glance read "CHILL - best 900 pts" under "CLASSIC · best 4,200 pts ·
+ # 1 gold run" and "DAILY - done today - 3 day streak" put two dashes in one
+ # line. One separator everywhere now, the " · " the pause, results and clear
+ # cards already use. Display only; widths are unchanged.
+ var base = ["STORY · Moon Bridge", "CHILL", "CLASSIC", "RUSH", "CHASE", "MISSION", "DAILY"]
  for i in range(base.size()):
   var rec = stats.get(mode_names[i], {})
   var best = int(rec.get("best", 0)) if rec is Dictionary else 0
   var best_m = int(rec.get("distance", 0)) if rec is Dictionary else 0
-  var label = base[i] if best <= 0 else "%s - best %s pts" % [base[i], format_result_number(best)]
+  var label = base[i] if best <= 0 else "%s · best %s pts" % [base[i], format_result_number(best)]
   # C2027: a mode whose record is a distance showed no record at all - Chase
   # ends when the Shadow catches you, so its 820m best never appeared here.
-  if best <= 0 and best_m > 0: label = "%s - best %sm" % [base[i], format_result_number(best_m)]
+  if best <= 0 and best_m > 0: label = "%s · best %sm" % [base[i], format_result_number(best_m)]
   # C2030: with no record yet the picker said only the mode's name, so a new
   # player had no way to tell which of Chill, Classic or Rush is faster.
   if best <= 0 and best_m <= 0 and mode_names[i] in ["easy", "normal", "hard"]:
-   label = "%s - %s" % [base[i], {"easy": "gentle", "normal": "standard", "hard": "fast"}[mode_names[i]]]
+   label = "%s · %s" % [base[i], {"easy": "gentle", "normal": "standard", "hard": "fast"}[mode_names[i]]]
   # C2034: Chase and Mission had no such hint, so a player who had never
   # played them saw a bare name. Name what each asks for.
-  if best <= 0 and best_m <= 0 and mode_names[i] == "chase": label = "CHASE - outrun the Shadow"
-  if best <= 0 and best_m <= 0 and mode_names[i] == "mission": label = "MISSION - 3 phases"
+  if best <= 0 and best_m <= 0 and mode_names[i] == "chase": label = "CHASE · outrun the Shadow"
+  if best <= 0 and best_m <= 0 and mode_names[i] == "mission": label = "MISSION · 3 phases"
   # C2035: the same for a journey never started - name its length.
   if best <= 0 and mode_names[i] == "story": label = "%s · %d chapters" % [base[i], LEVEL_NAMES.size()]
   # W26 cycle 158: a journey in progress resumes at its checkpoint - name
@@ -6804,13 +6810,13 @@ func refresh_mode_bests():
    # labels pushed the whole menu off a 390px portrait screen.
    # C2032: a returning player saw the chapter but not how many bridge pieces
    # they already hold - name the count on the same line.
-   label = "STORY - Lv %d/6 %s · %d/5 pieces" % [level + 1, LEVEL_NAMES[level], pieces.size()]
+   label = "STORY · Lv %d/6 %s · %d/5 pieces" % [level + 1, LEVEL_NAMES[level], pieces.size()]
   # W26 cycle 194: finishing the journey left no mark on the picker - a
   # completed story showed only its best score. Name the reunion (counted
   # since c173); an in-progress journey still names its checkpoint.
   if mode_names[i] == "story" and level == 0:
    var reunions = int(rec.get("reunions", 0)) if rec is Dictionary else 0
-   if reunions > 0: label = "STORY - reunited" + ("" if best <= 0 else " - best %s pts" % format_result_number(best))
+   if reunions > 0: label = "STORY · reunited" + ("" if best <= 0 else " · best %s pts" % format_result_number(best))
   # W26 cycle 195: the endless gold goal is the run objective, but the
   # picker only showed the best score - add the gold-run count (c179).
   if mode_names[i] in ["easy", "normal", "hard", "chase"]:
@@ -6834,19 +6840,19 @@ func refresh_mode_bests():
    var cleared_today := last_clear == daily_date()
    var yesterday := date_days_ago(1)
    if cleared_today:
-    label = "DAILY - done today" + ("" if best <= 0 else " (best %s pts)" % format_result_number(best))
+    label = "DAILY · done today" + ("" if best <= 0 else " (best %s pts)" % format_result_number(best))
    var streak := int(stats.get("daily_streak", 0))
    if cleared_today and best > 0 and streak >= 2:
     # Keep today's state, score and streak visible together on a phone.
     label = "DAILY clear · best %s pts · %dd streak" % [format_result_number(best), streak]
    elif cleared_today and streak >= 2:
-    label += " - %d day streak" % streak
+    label += " · %d day streak" % streak
    elif streak >= 1 and not last_clear.is_empty() and last_clear <= yesterday:
     label = "DAILY · Day %s goal" % format_result_number(streak + 1) if last_clear == yesterday else "DAILY · New streak"
     if best > 0: label += " · best %s pts" % format_result_number(best)
    # C2033: a player who had never played Daily saw a bare "DAILY" with no
    # hint of what it asks - name the distance.
-   if label == base[i]: label = "DAILY - %dm goal" % DAILY_GOAL
+   if label == base[i]: label = "DAILY · %dm goal" % DAILY_GOAL
   mode_select.set_item_text(i, label)
  fit_story_mode_caption()
 

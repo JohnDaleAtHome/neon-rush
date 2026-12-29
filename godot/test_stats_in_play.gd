@@ -817,7 +817,7 @@ func run():
  assert("4h\u00a011m\u00a040s" in g.message.text, "the duration is an unbroken unit in the result row")
  assert("254,123\u00a0pts / 54,321m / 1,432\u00a0treats" in g.message.text)
  assert("Best 254,123" in g.message.text)
- assert("CHASE - best 254,123 pts" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
+ assert("CHASE · best 254,123 pts" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
  assert("115,743 pts distance · 71,600 pts treats" in g.message.text) # C2399at: the breakdown names its source
  assert("+15,735\u00a0near\u00a0miss" in g.message.text)
  assert(g.format_result_number(12345678) == "12,345,678")
@@ -865,22 +865,22 @@ func run():
  # C2027: a mode whose record is a distance still names it on the picker.
  g.stats["chase"] = {"best": 0, "distance": 820, "treats": 12, "runs": 4, "seconds": 200}
  g.refresh_mode_bests()
- assert("CHASE - best 820m" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
+ assert("CHASE · best 820m" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
  g.stats["chase"] = {"best": 0, "distance": 0}
  g.refresh_mode_bests()
- assert("CHASE - outrun the Shadow" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
+ assert("CHASE · outrun the Shadow" == g.mode_select.get_item_text(4), g.mode_select.get_item_text(4))
  # C2030: a mode with no record names its pace instead.
  g.stats.erase("normal")
  g.refresh_mode_bests()
- assert("CLASSIC - standard" == g.mode_select.get_item_text(2), g.mode_select.get_item_text(2))
+ assert("CLASSIC · standard" == g.mode_select.get_item_text(2), g.mode_select.get_item_text(2))
  g.stats["normal"] = {"best": 4200, "distance": 640}
  g.refresh_mode_bests()
- assert("CLASSIC - best 4,200 pts" == g.mode_select.get_item_text(2), g.mode_select.get_item_text(2))
+ assert("CLASSIC · best 4,200 pts" == g.mode_select.get_item_text(2), g.mode_select.get_item_text(2))
  # C2032: the story entry names the bridge pieces already held.
  g.level = 3
  g.pieces = g.PIECES.slice(0, 3)
  g.refresh_mode_bests()
- assert(g.mode_select.get_item_text(0) == "STORY - Lv 4/6 Storm Sea · 3/5 pieces", g.mode_select.get_item_text(0))
+ assert(g.mode_select.get_item_text(0) == "STORY · Lv 4/6 Storm Sea · 3/5 pieces", g.mode_select.get_item_text(0))
  # Narrow menu caption can be shorter without changing the expanded item.
  g.mode = "story"
  g.level = 5
@@ -890,30 +890,30 @@ func run():
  g.return_menu()
  root.size = Vector2i(390, 844)
  for i in range(4): await process_frame
- assert(g.mode_select.get_item_text(0) == "STORY - Lv 6/6 Guanghan Palace · 5/5 pieces")
+ assert(g.mode_select.get_item_text(0) == "STORY · Lv 6/6 Guanghan Palace · 5/5 pieces")
  assert(g.mode_select.text == "STORY · Lv 6/6 · 5/5 pieces", g.mode_select.text)
  g.level = 3
  g.pieces = g.PIECES.slice(0, 3)
  g.refresh_mode_bests()
- assert(g.mode_select.text == "STORY - Lv 4/6 Storm Sea · 3/5 pieces", g.mode_select.text)
+ assert(g.mode_select.text == "STORY · Lv 4/6 Storm Sea · 3/5 pieces", g.mode_select.text)
 
  # C2033: an unplayed Daily names its goal instead of a bare name.
  g.stats.erase("daily")
  g.stats["daily_last_date"] = ""
  g.stats["daily_streak"] = 0
  g.refresh_mode_bests()
- assert(g.mode_select.get_item_text(6) == "DAILY - 300m goal", g.mode_select.get_item_text(6))
+ assert(g.mode_select.get_item_text(6) == "DAILY · 300m goal", g.mode_select.get_item_text(6))
  # C2034: an unplayed Chase and Mission name their premise.
  g.stats.erase("chase")
  g.stats.erase("mission")
  g.refresh_mode_bests()
- assert(g.mode_select.get_item_text(4) == "CHASE - outrun the Shadow", g.mode_select.get_item_text(4))
- assert(g.mode_select.get_item_text(5) == "MISSION - 3 phases", g.mode_select.get_item_text(5))
+ assert(g.mode_select.get_item_text(4) == "CHASE · outrun the Shadow", g.mode_select.get_item_text(4))
+ assert(g.mode_select.get_item_text(5) == "MISSION · 3 phases", g.mode_select.get_item_text(5))
  # C2035: a journey never started names its length.
  g.level = 0
  g.pieces = []
  g.stats.erase("story")
  g.refresh_mode_bests()
- assert(g.mode_select.get_item_text(0) == "STORY - Moon Bridge · 6 chapters", g.mode_select.get_item_text(0))
+ assert(g.mode_select.get_item_text(0) == "STORY · Moon Bridge · 6 chapters", g.mode_select.get_item_text(0))
  print("PASS test_stats_in_play")
  quit()

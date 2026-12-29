@@ -13675,3 +13675,5 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Pixel proof (`docs/sprint-probes/c2400a-pixels.gd`): a live run is **not** frame-deterministic (banner typing, spawn clock and animation phase ride real time, so a fresh-vs-fresh control differs by ~890k bytes), so the comparison is taken with the tree frozen. Still foliage, runner hidden: noise floor **0 bytes**, reused vs rebuilt **3 pixels**, all three at the runner's own edge. Shots `docs/sprint-shots/c2400a-reused-frozen.png` / `-rebuilt-frozen.png`.
 - Full 116-test suite on this exact tree: **116/116 passed, 0 failed** (/tmp/logs-c2400a).
 - Verdict: improved.
+
+- C2400a evidence link: the fix, the two probes, this entry and the playbook notes shipped in `e6f0e2f3`; the frozen comparison shots are `docs/sprint-shots/c2400a-reused-frozen.png` and `-rebuilt-frozen.png`.

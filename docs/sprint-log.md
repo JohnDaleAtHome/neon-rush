@@ -14398,3 +14398,9 @@ Recommendation to the parent, in order:
 Full regression on the tree at 4e0774b2: 116/116 passed, 0 failed, three batches
 (45 + 40 + 31), fresh logs dir /tmp/logs-c2400ap. Game code unchanged since
 8fb7daf8.
+
+Addendum (01:48 SGT): the rest of the first-load path is already light -
+index.html 5,311 bytes, index.png splash 21,443, the two worklets under 9 KB,
+index.js 279,815. So first paint is not the problem; the 39.5 MB wasm is the
+whole of it, and the pck (8.3 MB) is dense already. Any compression work should
+target the wasm only.

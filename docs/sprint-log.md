@@ -13827,3 +13827,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Probe `docs/sprint-probes/c2400t-gold-unlock.gd`: before any gold run, Settings reads "Gold accents (locked)" and the row is disabled. A RUSH run taken past 250m and 10 treats unlocks it in the same run - `gold_unlocked` true, the banner reads "GOLD ACCENTS UNLOCKED - 250m + 10 treats" - and the next Settings visit shows "Gold accents" enabled, with no reload needed.
 - Probe trap: the gold check runs in the endless update loop, not in `finish_run()`, so a probe that sets distance/treats and calls `finish_run()` directly never trips it (the first version of this check did exactly that and looked like a broken unlock). Also `options.gold_unlocked` is not the in-memory field - the unlock lives in the `gold_unlocked` variable and reaches the save through a duplicate of `options`.
 - Verdict: no defect.
+
+## Hourly full suite - 116/116 on 8fb7daf8 (Dec 29, 19:50 SGT)
+- Full `godot/test_*.gd` run on the current tree: **116/116 passed, 0 failed**, no assertion failures.

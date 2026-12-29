@@ -873,6 +873,9 @@ func _ready():
  configure_window()
  get_viewport().size_changed.connect(adapt_layout)
  get_viewport().size_changed.connect(refresh_hazard_cues)
+ # C2399fu: the picker panel is sized to its longest row, so a rotation or a
+ # narrower window has to re-fit it or the panel runs off the screen.
+ get_viewport().size_changed.connect(fit_picker_popup_width)
  adapt_layout()
  NeonHudTheme.apply(root, {"primary": action, "pad": controls, "pause": pause_button, "hud": hud, "title": message, "status": status_label, "progress": progress_label, "dimmer": dimmer})
  # C1901: the progress line sits straight on the sky, and in portrait a bright
@@ -6878,6 +6881,28 @@ func refresh_mode_bests():
    if label == base[i]: label = "DAILY · %dm goal" % DAILY_GOAL
   mode_select.set_item_text(i, label)
  fit_story_mode_caption()
+ fit_picker_popup_width()
+
+# C2399fu: the expanded list keeps its chapter name, so with a mid-journey save
+# its contents need 397px - 7px more than a 390px phone canvas, which put the
+# panel's right edge off the screen. Keep every row's wording and shrink the
+# popup's type instead, one step at a time, until the panel fits; the override
+# comes back off the moment there is room again. Display only: no save, score
+# or run state changes.
+func fit_picker_popup_width() -> void:
+ if mode_select == null or not is_inside_tree(): return
+ var pop: PopupMenu = mode_select.get_popup()
+ if pop == null or pop.item_count == 0: return
+ var screen := get_viewport().get_visible_rect().size.x
+ if pop.has_theme_font_size_override("font_size"):
+  pop.remove_theme_font_size_override("font_size")
+ var base := pop.get_theme_font_size("font_size")
+ if pop.get_contents_minimum_size().x <= screen: return
+ for step in [base - 2, base - 4]:
+  pop.add_theme_font_size_override("font_size", step)
+  if pop.get_contents_minimum_size().x <= screen: return
+ # even the floor does not fit: leave the smallest step on so the panel is as
+ # close to the screen as the type allows
 
 func load_stats():
  var backup = browser_restore("stats")

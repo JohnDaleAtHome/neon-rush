@@ -14006,3 +14006,33 @@ is clean. Judge card fit from the rendered pixels at this size, not from
 Second trap, older: a hand-run probe shares the default Godot user dir, so the
 picker showed "best 100,114 pts - 5d streak" from an earlier probe's save. Use
 `docs/tools/run-probes.sh`, which gives each probe a disposable user dir.
+
+## C2400ad - THIS BROWSER STATS with a full history on a 320x568 phone (20:56 SGT Dec 29)
+
+Sweep, no code change. The stats panel had been checked at 390x844 and in
+landscape, and the 320x568 check had been the empty-state panel, not one with a
+20-run history where the card is 2957px of scroll content.
+
+Driven: `docs/sprint-probes/c2400ad-stats-small-phone.gd` under xvfb at
+320x568 with 20 seeded history rows and a Daily record, rendered at the top and
+at the bottom of the scroll.
+
+Result: clean and navigable. Top reads THIS BROWSER STATS / CLOSE / totals /
+VIEW MODE RECORDS / RECENT RUNS (5 of 20) / VIEW FULL RUN HISTORY / MODE
+RECORDS; every line fits the 320 width, nothing clipped. Bottom ends with the
+RUN HISTORY filters, the "Show all 20 runs" toggle, "Showing 5 of 20 saved
+runs", the retention note, the shown average and a BACK TO TOP button, so a
+player who scrolls to the end has a way back even though CLOSE has scrolled
+away. Shots: docs/sprint-shots/c2400ad-stats-320-top.png, -bottom.png
+
+Probe note: this was a hand-run, so it shared the default Godot user dir and the
+totals line carried another probe's numbers ("181 recorded attempts"). The
+layout is what the sweep is about; use `docs/tools/run-probes.sh` when the
+numbers themselves matter.
+
+Also swept this cycle, nothing to fix: the plural handling on every counted line
+a player can see - history rows, "Showing 1 run" vs "Showing N of M runs", "Show
+all N runs" (only shown above 5 rows), the shown average (only above 1 row),
+friendly_run_date ("yesterday", "N days ago" from 2 up), and the Daily streak
+lines (each "%d days" branch is guarded at 2 or more). No "1 treats"-class copy
+bug left in those paths.

@@ -14470,3 +14470,26 @@ Full regression on the tree at ee74ce00: 116/116 passed, 0 failed, three batches
 (45 + 40 + 31), fresh logs dir /tmp/logs-c2400as. Game code unchanged since
 8fb7daf8; the playbook's stale "115-suite" wording was corrected in the same
 commit so a future cycle does not look for a 115-test suite that no longer exists.
+
+## C2400au - EXPORT JSON works on the live build (04:23 SGT Dec 30)
+
+Sweep, no code change. The guide tells a player whose saves are failing to back
+their records up with EXPORT JSON / EXPORT CSV, and the web build does that
+through `JavaScriptBridge.download_buffer`. That path had never been exercised on
+the deployed build.
+
+Driven on live d29f9c26 at 390x844 with a seeded save: open THIS BROWSER STATS,
+drag the panel to the export row, tap EXPORT JSON. The browser downloaded
+`neon-rush-stats.json` (2,408 bytes) and the file parses to format_version 2 with
+`records` (daily best 902, distance 301, runs 1, seconds 21, treats 6,
+best_streak 1), one `history` row (DAILY 902 pts, 301m, 6 treats, 21s, "Daily
+ritual cleared", completed_at 2026-12-29T23:20:00) and `totals` (runs 1, 301m, 6
+treats, 21s, since 2026-12-29). So the documented recovery path works on the live
+build.
+
+Shot of the export row (the buttons sit under the mode records, reached by
+scrolling): docs/sprint-shots/c2400au-stats-export-row.png
+
+Not yet clicked: EXPORT CSV. It is the same call with a CSV buffer and
+`text/csv`, and the attempt ran out of time in the browser session; worth one
+minute in a later cycle if anyone wants the CSV half proven too.

@@ -13275,3 +13275,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - The question this sweep really asked: after the tab-hidden pause (C2399cu) does the player get control back without clicking? Yes. `document.hasFocus()` is false while the tab is hidden and true again on return, activeElement stays the canvas, and one P press resumes the run (HUD back to PAUSE, clock running, Pts 10 -> 26). So a keyboard player is not stranded on the pause card.
 - Shots: docs/sprint-shots/c2399dp-menu-4x3.png, c2399dp-menu-1920.png, c2399dp-run-4x3.png, c2399dp-pause-4x3.png, c2399dp-return-key.png.
 - Verdict: no defect found, no patch. Recipe notes (export templates vs XDG_DATA_HOME, background processes dying with the bash call) are in the playbook.
+
+## C2399dq - reload the page mid-run (clean, no patch)
+- A player who refreshes (or a phone that evicts the tab) mid-run: Page.reload six seconds into a Story run returns to the same menu it booted with, and BEGIN JOURNEY then starts a genuinely fresh run (Pts 17 at Time 0s, intro banner typing from its first word, dew 0/6, hearts 3). Nothing carries over, nothing is left half-initialised, and P still pauses.
+- Shots: docs/sprint-shots/c2399dq-menu-after-reload.png, c2399dq-run-after-reload.png.
+- Verdict: no defect found, no patch.

@@ -14493,3 +14493,14 @@ scrolling): docs/sprint-shots/c2400au-stats-export-row.png
 Not yet clicked: EXPORT CSV. It is the same call with a CSV buffer and
 `text/csv`, and the attempt ran out of time in the browser session; worth one
 minute in a later cycle if anyone wants the CSV half proven too.
+
+### C2400au completed: EXPORT CSV too (05:16 SGT Dec 30), and the cycle's suite
+
+EXPORT CSV on the live build: tapping it downloaded `neon-rush-stats.csv`, 174
+bytes, header `mode,score,distance_m,treats,seconds,completed_at,story_level,outcome,gold`
+with the seeded row `daily,902,301,6,21,2026-12-29T23:20:00,,Daily ritual cleared -
+a new seeded run arrives tomorrow,0`. So both documented export paths work on the
+deployed build, which is what the guide promises a player whose saves are failing.
+
+Suite checkpoint 05:20 SGT: full regression on the tree at 5cbf36fd, 116/116
+passed, 0 failed, three batches (45 + 40 + 31), fresh logs dir /tmp/logs-c2400au.

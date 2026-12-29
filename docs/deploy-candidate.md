@@ -9,17 +9,22 @@ tree would ship, so the decision can be made on facts rather than on a commit co
 - Live build: `f074efc3`, Dec 27 2026 13:21 SGT, still serving at
   https://neon-moonbridge-godot-v29.surge.sh/ (checked Dec 29 11:32 SGT: the page still serves the
   game shell and its title "Mochi and the Moon Bridge").
-- Current tree: `f3b8f146` (Dec 29 13:34 SGT).
-- Commits since the live build: **441**, of which **131** are validated `[improve]` cycles.
-- Regression suite on the candidate tree: **116/116 passing**, 0 failed at 13:29 SGT (`ad12a8b2`,
-  docs-only on top of the last verified game tree `bea21b62`).
+- Current tree: `5aec7bd7` (Dec 29 15:00 SGT).
+- Commits since the live build: **460**, of which **135** are validated `[improve]` cycles.
+- Regression suite on the candidate tree: **116/116 passing**, 0 failed at 14:57 SGT
+  (`2c7561d5`; everything after it is docs and probes only).
 - Candidate artifact: a Web export of the current tree, exported Dec 29 12:45 SGT (the tree that
   carries C2399en) and driven in Chrome at 390x844, 320x568 and 844x390: menu, all seven modes
   started, pause card, tab switch away and back, a Daily run played to its clear card, a Daily
   replay crashed on a tall block, the run-over card at 320 wide, the stats sheet before and after
   the copy fix, the old-build import, and keyboard-only menu navigation. Shots in
   `docs/sprint-shots/c2399e*.png`; the earliest of those checks is
-  `docs/sprint-shots/c2399ec-candidate-tabreturn.png`. It is not uploaded anywhere.
+  `docs/sprint-shots/c2399ec-candidate-tabreturn.png`. It is not uploaded anywhere. Later
+  cycles changed only copy (two separator fixes, two guide sentences), so the export still shows
+  the same behaviour; a fresh export before any deploy would carry those four text changes.
+- Also driven in a real browser since the last refresh: the save warning with storage writes
+  blocked (boots to a SAVE WARNING card, dismissible, the game still plays), the two tallest
+  cards at 844x390, the mode list at 844x390, and a keyboard-only retry with R on a results card.
 
 ## The web bugs the live build still has
 

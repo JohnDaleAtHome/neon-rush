@@ -13611,3 +13611,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - A run is recorded in `finish_run()` before the card goes up, but a player who reloads while the card is on screen is the case that would show it if the write came later. Driven in the exported build at 390x844: RUSH started with Enter, played out to its card (~50s wall clock), then `Page.reload`.
 - The page comes back to the menu with "START RUSH" as the primary button, the picker reading "RUSH · best 465 pts", and 479 bytes of stats stored - the run survived the reload, and the menu's RUSH intro copy ("Gold: 250m + 10 treats in one run. Fast pace. One unshielded hit ends it. Grab a mint bubble to block one hit. Close dodges earn +15.") comes back with it. Shots `docs/sprint-shots/c2399fq-card-before-reload.png`, `-menu-after-reload.png`.
 - Verdict: no defect.
+
+## C2399fr - keyboard focus across the menu, and how the mode picker is operated (clean, no patch)
+- Follow-up check to the keyboard-only menu sweep: does every row show a focus ring, and do the arrow keys change the selected mode while the picker is closed?
+- Focus rings move with each Tab: differencing consecutive frames at 390x844 shows the change land on the picker row at the first Tab, then NEW STORY JOURNEY, then TURN SOUND ON, so a keyboard player can see where they are on every row (shots `docs/sprint-shots/c2399fr-picker-focused.png`, `-sound-focused.png`).
+- Arrow keys do **not** change the mode while the picker is closed - that is Godot's OptionButton, which opens on accept and takes the arrows inside its popup. The working keyboard path is Tab to the picker, Enter to open the list, arrows to choose, Enter to confirm (the popup path was already verified on Dec 29). Not a defect, but do not "fix" the closed state by adding arrow handling without checking the popup still behaves.
+- Verdict: no defect.

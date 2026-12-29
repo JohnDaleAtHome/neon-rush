@@ -13634,3 +13634,5 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Evidence, same probe, before and after: at 390x844 contents **397 -> 355** (35px of headroom), every row still naming its chapter; at 320x568 (canvas 475) the panel stays at its full 397 and no override is left on.
 - Full 116-test suite on this exact tree: **116/116 passed, 0 failed** (/tmp/logs-c2399fu). The suite caught one thing on the way: `test_how_to_play.gd` asserts the chapter name is in the expanded row, which is why the first attempt (shortening the row) was replaced rather than kept.
 - Verdict: improved.
+
+- C2399fu evidence link: the fix, the probe, this log entry and the playbook note shipped together in `1e1bf13e`, which is why the cycle entry above could not name its own hash.

@@ -13521,3 +13521,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - R starts a fresh run of the same mode from the results card: the card disappears and the HUD comes back live (82 pts, 41m, clock 2s) with the chip carrying the saved best ("Best 147 pts · 73m"). Shots `docs/sprint-shots/c2399fa-rush-menu-390.png`, `-rush-results-card-390.png`, `-after-r-retry-390.png`.
 - Note: this export predates C2399ey, so the card in the shot still reads "Best 296 pts - first record!"; the current tree says "· first record!".
 - Verdict: no defect.
+
+## C2399fb - the end of the settings sheet and the guide in landscape (clean, no patch)
+- Both documents are far taller than the canvas in landscape (settings 2,999px, guide 7,428px of content in a 444px scroll box), so their last row is only reachable by scrolling. Checked that it actually arrives.
+- Settings scrolled to its end: last child bottom 472 of the 500-tall canvas, inside; the ART CREDITS row and the sheet's bottom edge are on screen. Guide scrolled to its end: BACK TO TOP and BACK TO SETTINGS both fully visible, bottom 472 of 500. Shots `docs/sprint-shots/c2399fb-settings-end-landscape.png`, `-guide-end-landscape.png`; probe `docs/sprint-probes/c2399fb-landscape-sheet-ends.gd`.
+- Verdict: no defect.

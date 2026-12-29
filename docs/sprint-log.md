@@ -13593,3 +13593,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Live build still serving, 15:32 SGT
 - Fetched https://neon-moonbridge-godot-v29.surge.sh/ : title "Mochi and the Moon Bridge", the canvas fallback line and the splash image all come back, so the public link is still the `f074efc3` build and still serving. No change made.
+
+## C2399fn - a run that ends mid-jump no longer leaves the rabbit hanging (13af9af2)
+- Found by ending a run at the top of a jump (`docs/sprint-probes/c2399fm-end-midair.gd`): the results card drew over a frozen frame in which Mochi hung 0.5m above the track behind the button column, the DODGE action word was still on screen through the gaps between rows, and the hurt tint stayed red across the whole card.
+- Fix: `settle_world_on_run_end()` runs at the top of `finish_run()`, next to the existing `clear_pickup_sparks()` call it sits beside in kind - it lands the player (height 0, velocity 0, position.y 0, Idle pose), clears the hurt tint, and hides any action cue still attached to a hazard. Nothing else in the run state changes: score, distance, treats, records, history and every card line are untouched.
+- Evidence: same probe, same seed, before and after - "height after card" goes 0.5 / velocity -6.05 to 0.0 / 0.0, and the shots show the rabbit on the ground with no DODGE word and no red tint (`docs/sprint-shots/c2399fn-midair-before.png`, `-after.png`).
+- Full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399fn). This is a change in the run-end path, so the full suite was run before the push rather than a subset.
+- Verdict: improved.

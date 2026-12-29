@@ -13255,3 +13255,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399dk [improve] - the tab-hidden pause now has a named rule and a test
 - The C2399cu listener decided inline whether to pause. That rule is now `hidden_tab_should_pause(hidden)`, the same one the desktop focus-out path expresses, and `test_web_visibility_pause.gd` pins it: a hidden tab pauses a live, unpaused run; a hidden tab leaves the menu alone; a visible tab never pauses; an already-paused run is not toggled back on; and the installer is a no-op in the engine build (no browser listener, no error).
 - Suite is now **115 tests**: 115/115 passed, 0 failed on this tree.
+
+## C2399dl - the tab-hidden pause survives repeated switches (clean, no patch)
+- Three switch-away-and-back cycles in the release export: the run stays paused after each return, with the score and clock frozen at the same values throughout, so the window-blur and visibility paths are not fighting each other. No patch.

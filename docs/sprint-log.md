@@ -13696,3 +13696,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Measurement note for anyone re-running this: the software renderer makes single readings noisy (±10ms run to run), and the first start of a session costs ~183ms because of first-use shader/pipeline work rather than anything in the game logic. The reuse numbers hold up over three trials (Meadow: one build 183ms, then 72.6 / 73.2 / 72.1ms), and the endless modes are steady (first 57-60ms, repeat 51-54ms).
 - There is no safe win here that is not a layout rewrite: the cost is real layout work for the HUD, not a rebuild that can be skipped. Left alone.
 - Verdict: no patch, attribution recorded so a later cycle does not re-chase it.
+
+## C2400d - the duplicate adapt_layout() in start_level is not the cost (measured, reverted)
+- `start_level()` calls `apply_options()`, which already ends with `adapt_layout()`, and then calls `adapt_layout()` again on the next line. That looked like ~29ms of wasted layout on every start and every retry, so it was removed and the start timed again, three trials per mode.
+- It made no difference: easy mode 55.1 / 49.8 / 50.1ms before, 60.6 / 49.3 / 50.2ms after; the Meadow 182.7 / 74.0 / 73.2ms before, 180.3 / 74.4 / 72.5ms after. The second `adapt_layout()` is cheap because the first one already laid the HUD out - Godot's own layout pass does the work once. The ~30ms is the first layout plus the styling, not a duplicate call.
+- Reverted; the tree is unchanged. Recorded so nobody re-tries this one.
+- Verdict: not an improvement.

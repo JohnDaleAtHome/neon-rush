@@ -13323,3 +13323,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
   Shots: `docs/sprint-shots/c2399dw-history-before.png`, `docs/sprint-shots/c2399dw-history-after.png`.
 - Guard: `test_stats_labels.gd` now asserts the six mappings and that an already-written outcome passes through unchanged.
 - Suite: 116/116 passed, 0 failed on this exact tree (logs `/tmp/logs-c2399dw`).
+
+## C2399dw in the shipped artifact (web build check, clean)
+- Same change, checked in a real web export of `ba70d40d` rather than only in-engine: a save written in the C2407 format (pure ASCII, middle dot escaped) loads, the RECENT RUNS rows tag correctly (STORY L1 CLEAR, STORY L6 REUNION, DAILY REPLAY), and the full RUN HISTORY reads `Level 1 · Neon Meadow · Cleared`, `Level 2 · Silver Dunes · Discarded`, `Level 6 · Guanghan Palace · Reunion`, `Daily replay · CAUGHT`. Stored value stayed ASCII (highest code point 125) across the reload.
+- Shots: docs/sprint-shots/c2399dw-web-overview.png, docs/sprint-shots/c2399dw-web-history.png.
+- This also closes C2407's open question from the other side: a save in the new format is what the game reads back on a fresh load, with no doubling.

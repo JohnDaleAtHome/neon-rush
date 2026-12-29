@@ -13702,3 +13702,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - It made no difference: easy mode 55.1 / 49.8 / 50.1ms before, 60.6 / 49.3 / 50.2ms after; the Meadow 182.7 / 74.0 / 73.2ms before, 180.3 / 74.4 / 72.5ms after. The second `adapt_layout()` is cheap because the first one already laid the HUD out - Godot's own layout pass does the work once. The ~30ms is the first layout plus the styling, not a duplicate call.
 - Reverted; the tree is unchanged. Recorded so nobody re-tries this one.
 - Verdict: not an improvement.
+
+## C2400e - the reuse path in the real build: RETRY DAILY keeps its field (clean)
+- C2400a/b were proven in-engine; this is the same path in the exported web build at 390x844. Seeded `last_mode: daily`, pressed Enter for START DAILY, moved to lane 0, and the Daily ended on a tall block within the wait ("DAILY NOT CLEARED", 127 pts / 63m / 4s). Enter on RETRY DAILY then started a fresh run of the same level - Time 1s, 37 pts, 18m - with the Meadow field fully drawn: banks, trees, lantern posts, path edge stones, stars, nothing missing and nothing left over from the previous run. Shots `docs/sprint-shots/c2400e-retry-run1.png`, `-retry-card.png`, `-retry-run2.png`.
+- Trap for browser scripting against the release build: `window.neonQA` only exists in a `--export-debug` build, so a script cannot poll run state there. Use fixed waits and screenshots instead; the Daily's one-hit rule makes it the cheapest mode to reach a run-over card.
+- Verdict: no defect; the reuse path is exercised by an ordinary retry in the shipped artifact.

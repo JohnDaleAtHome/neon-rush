@@ -13798,3 +13798,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Hourly full suite - 116/116 on a348ec77 (Dec 29, 19:10 SGT)
 - Full `godot/test_*.gd` run after the evening's checks and the two housekeeping commits (the staged probe script removed from the repo and ignored, a stray blank line removed from the shield cue): **116/116 passed, 0 failed**, no assertion failures.
+
+## Full probe sweep under the isolated runner - all six clean (Dec 29, 19:18 SGT)
+- Ran the whole set through the patched `run-probes.sh` (each probe now gets its own XDG data/config/cache): `c2399ft-picker-item-width`, `c2399fv-popup-widths`, `c2399fw-guide-midrun`, `c2399fx-escape-popup`, `c2400i-chip-overflow` and `c2399fs-text-fit` all **CLEAN**.
+- Cost of the isolation, worth knowing before scheduling one: a cold XDG dir means the shader cache is empty on every probe, so the set takes about 4 minutes now instead of about 2.5. Run it in three bash calls, and prefer it over hand-run probes whenever a result depends on saved state.
+- Verdict: no defect; the runner's isolation works end to end.

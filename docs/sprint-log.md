@@ -14224,3 +14224,31 @@ sweeps still hold after tonight's docs, probe and tooling commits.
 Full regression on the tree at dea81cd6: 116/116 passed, 0 failed, three batches
 (45 + 40 + 31), fresh logs dir /tmp/logs-c2400aj. Game code unchanged since
 8fb7daf8.
+
+## C2400ak - the Daily rollover across local midnight, on the live build (00:03 SGT Dec 30)
+
+Sweep, no code change, and the first check of a real calendar rollover rather
+than a simulated one. Live build d29f9c26, Chrome with
+`Emulation.setTimezoneOverride` set to Asia/Singapore so the page's local date is
+Dec 30 00:02, and a save carrying yesterday's clear: records.daily.best 902,
+records.daily_last_date 2026-12-29, records.daily_streak 1.
+
+Result, exactly what the guide promises:
+- Header card: "Reach 300m for a 2-day streak. One hit ends the run. The route
+  changes at local midnight."
+- Primary button: START DAILY, not REPLAY DAILY - the new day's route is offered.
+- Picker: "DAILY - Day 2 goal - best 902 pts".
+- The save is untouched by the rollover: daily_last_date and daily_streak read
+  back unchanged after a reload.
+Shot: docs/sprint-shots/c2400ak-daily-rollover-day2.png
+
+Two traps, both of which bit me in the first attempt tonight:
+1. The Daily's midnight is the DEVICE's local midnight. Headless Chrome runs in
+   UTC, so at 00:01 SGT the page still thought it was Dec 29 and every date-based
+   check was meaningless. Set `Emulation.setTimezoneOverride` before any Daily
+   date test in the browser.
+2. `daily_last_date` and `daily_streak` live INSIDE `records` in the stats save
+   (`{"records":{...,"daily_last_date":...,"daily_streak":...}}`), not at the top
+   level. Seeded at the top level they are ignored and the menu falls back to the
+   first-ever-daily copy, which reads like a broken streak. Read `save_stats()` in
+   main.gd before seeding stats.

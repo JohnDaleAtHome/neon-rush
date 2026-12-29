@@ -13790,3 +13790,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2400q - the story banners' typewriter always finishes inside its window (clean)
 - The intro and outro lines write themselves in at 30 characters a second, so a line longer than the banner's life would lose its tail. Measured against the real strings: intros are 14-32 characters (budget 180 at 6.0s) and outros 40-58 (budget 150 at 5.0s), so every line finishes in about 2s and then holds for the rest of the window. No line is close to the limit.
 - Verdict: no defect.
+
+## C2400r - the visual settings really reach the run (clean), and the trap in testing them
+- "Softer Shadow dimming" works: at a 2.7m gap the creep reads alpha 0.982 with the option off and 0.481 with it on, which is the 0.55 cap the code promises. "Yellow run stats text" works: the chip's font colour goes from white to (1.0, 1.0, 0.69) and back. "Smaller run stats text" works: the chip's font size drops to 14.
+- Trap for anyone testing options from a probe: setting `g.options.<key>` directly changes nothing on screen until `apply_options()` runs - the settings sheet calls it, a probe does not. Read the first attempt of this check as an example: it reported the contrast option doing nothing, which was the probe's fault, not the game's.
+- Verdict: no defect.

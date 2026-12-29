@@ -49,10 +49,10 @@ Shots are in `docs/sprint-shots/c2400y-*`, `c2400z-*`, `c2400aa-*`, `c2400ab-*`.
 3. Festival ribbon restyle (dark caption plate plus a 5px outline at the narrow
    size; built and reverted because it changes the art card).
 4. The Story near-miss cue.
-5. Opening teaching card: it holds 7.0 seconds, which is 140m of the Daily's 300m
-   (C2400ag). Note the guide already offers "Run-start hints" in Settings, which
-   clears the tip sooner, so this is a question about the default rather than a
-   missing control. Parked with the parent.
+5. Opening teaching card: it holds 7.0 seconds by default, which is 140m of the
+   Daily's 300m (C2400ag). "Run-start hints" in Settings already drops it to
+   0.1s (C2400ai), so this is a question about the default, not a missing
+   control. Parked with the parent.
 
 ## What this does not claim
 

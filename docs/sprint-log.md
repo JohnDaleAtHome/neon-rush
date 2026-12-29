@@ -14153,3 +14153,22 @@ Cap moved to [80, 40000] with a comment recording the split and the rule that a
 future increase needs the split measured first. Probe re-run: all eight worlds
 under cap, exit 0. test_render_budget.gd is untouched - it enforces the
 structural prop counts and stays the headless half of the same gate.
+
+## C2400ai - Run-start hints does shorten the opening card (22:47 SGT Dec 29)
+
+Follow-up to C2400ag, no code change. The guide's VISUAL COMFORT section says
+"Turn off Run-start hints in Settings to clear the opening tip sooner on your
+next run", so the setting was measured rather than assumed.
+
+With the setting on: `banner_time` starts at 7.00 and the card holds 7 seconds.
+With it off: `banner_time` starts at 0.10 and the message is empty by frame 10.
+The guide is accurate and the control works.
+
+Probe trap (cost me one wrong reading): the first version of this check recorded
+"the last frame with a non-empty message" and got an identical 261 frames for
+both settings, which looks like a dead setting. It is not - a later cue sets a
+message again, so that measurement tracked the wrong thing. Read `banner_time`,
+not whether the message label is empty.
+
+So the parked question for Vic is only about the default (7.0s), not about a
+missing control: a player who wants the tip gone has it in Settings.

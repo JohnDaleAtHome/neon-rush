@@ -2616,6 +2616,24 @@ func clear_transient_feel():
   effects.clear()
  clear_pickup_sparks()
 
+# C2399fn: a run can end at the top of a jump, with an action word still up and
+# the hurt tint mid-fade. The card then draws over that frozen frame, so a rabbit
+# hung in the air behind the buttons and DODGE stayed on screen through the gaps.
+# Settle the world before the card goes up.
+func settle_world_on_run_end():
+ if is_instance_valid(player):
+  height = 0.0
+  velocity = 0.0
+  player.position.y = 0.0
+  play_animation("Idle")
+ if hurt_flash != null and is_instance_valid(hurt_flash):
+  hurt_flash_t = 0.0
+  hurt_flash.color = Color(1.0, 0.1, 0.15, 0.0)
+ for e in entities:
+  if is_instance_valid(e) and e.has_meta("action_cue"):
+   var cue = e.get_meta("action_cue")
+   if is_instance_valid(cue): cue.hide()
+
 func clear_pickup_sparks():
  # C2015: a spark in flight is a one-shot effect for the run it was earned in.
  for spark in collect_sparks:
@@ -6391,6 +6409,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  # C2015: the results card replaces the live HUD - a spark still flying to the
  # chip landed on the card's text instead.
  clear_pickup_sparks()
+ settle_world_on_run_end()
  var previous_distance := int(stats.get(mode, {}).get("distance", 0))
  # C2024: read the previous run of this mode before this run is recorded, so
  # the card can say how the two compare.

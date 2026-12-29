@@ -13647,3 +13647,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## Deploy note refreshed, live build re-checked (16:46 SGT)
 - Candidate note now reads 487 commits since the live build, 139 of them validated `[improve]` cycles, 116/116 at 16:34 on `1e1bf13e`, current tree `478081dc`; a fresh Web export of this tree builds cleanly (index.pck 8.3 MB plus wasm and worklets) and is what the browser check above ran against.
 - https://neon-moonbridge-godot-v29.surge.sh/ still serves the `f074efc3` shell (title, canvas fallback and splash image all come back). Nothing published.
+
+## C2399fx - Escape over a popup, and touch scrolling in the browser (clean, no patch)
+- Escape with the settings sheet open over a paused run: probe `docs/sprint-probes/c2399fx-escape-popup.gd` drives real `InputEventKey` Escape presses. First Escape pauses the run (`paused=true`, elapsed 1.675 -> 1.722 as the pause lands). With SETTINGS open, the next Escape closes the sheet and the run **stays paused** (stack 1 -> 0, `paused=true`, elapsed still 1.722). Only a second Escape resumes (elapsed 3.064). So the sheet eats its own cancel and a player cannot resume by accident while reading settings - the ordering is already right, do not reorder the input handlers.
+- Touch scrolling of the stats sheet in the real build: at 390x844 a three-stroke touch drag from y=700 to y=200 scrolls THIS BROWSER STATS to its end - EXPORT JSON, EXPORT CSV and RUN HISTORY ("No saved runs yet.") all reachable - so Godot's ScrollContainer touch panning works in the web export, not only wheel and the guide's drag. Shot `docs/sprint-shots/c2399fx-stats-touch-drag.png`.
+- Verdict: no defect found in either.

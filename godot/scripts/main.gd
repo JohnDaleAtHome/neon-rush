@@ -6408,13 +6408,17 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  var best_suffix = " (NEW BEST)" if is_new_best else ""
  # W26 cycle 119: a first-ever run ended with a bare "Best N" - the NEW BEST
  # tag intentionally skips first runs (c20), so name the first record.
+ # C2399ex2: these three suffixes used " - " while the distance record on the
+ # same card reads "Best distance 640m · 128m short", so two record lines one
+ # under the other used two different separators. One style now, the " · " the
+ # picker, the pause card and every other row use. Display only.
  if not is_new_best and run_best_at_start <= 0 and int(score) > 0:
-  best_suffix = " - first record!"
+  best_suffix = " · first record!"
  var score_shortfall := int(run_best_at_start) - int(score)
  if score_shortfall == 0 and int(run_best_at_start) > 0:
-  best_suffix = " - matched!"
+  best_suffix = " · matched!"
  if score_shortfall > 0 and score_shortfall * 10 <= int(run_best_at_start):
-  best_suffix = " - %s %s short!" % [format_result_number(score_shortfall), "point" if score_shortfall == 1 else "points"]
+  best_suffix = " · %s %s short!" % [format_result_number(score_shortfall), "point" if score_shortfall == 1 else "points"]
  # W26 cycle 159: a mission that ends with the Guardian alive still read
  # "RUN COMPLETE" - name the failure as plainly as the success. Display only.
  var beat_title = "RUN COMPLETE"
@@ -6430,7 +6434,7 @@ func finish_run(reason: String, title_override: String = "", history_outcome: St
  if title_override.is_empty() and mode in ["easy", "normal", "hard", "chase"] and previous_distance > 0 and int(distance) > previous_distance:
   beat_title = ("%s SCORE + DISTANCE RECORDS" if is_new_best else "%s DISTANCE RECORD") % display_mode(mode)
  # C1862: the results best line was the last place a score appeared without its
- # unit ("Best 320 - first record!"); the HUD and the pause card say pts.
+ # unit ("Best 320 · first record!"); the HUD and the pause card say pts.
  var best_unit := " pt" if int(record.best) == 1 else " pts"
  var result_note := "Best %s%s%s" % [format_result_number(int(record.best)), best_unit, best_suffix]
  if int(record.best) <= 0: result_note = "No best score yet."

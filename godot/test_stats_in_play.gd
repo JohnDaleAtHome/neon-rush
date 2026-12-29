@@ -680,7 +680,7 @@ func run():
  g.gold_unlocked = old_gold_unlocked
 
  # Read out the near-best margin with the right unit and cutoff.
- for near_case in [[1001, 1000, "1 point short!"], [100, 90, "10 points short!"], [99, 89, ""], [1000, 1000, "Best 1,000 pts - matched!"], [25000, 23900, "Best 25,000 pts - 1,100 points short!"], [0, 0, ""]]:
+ for near_case in [[1001, 1000, "1 point short!"], [100, 90, "10 points short!"], [99, 89, ""], [1000, 1000, "Best 1,000 pts · matched!"], [25000, 23900, "Best 25,000 pts · 1,100 points short!"], [0, 0, ""]]:
   g.stats["easy"] = {"best": near_case[0], "distance": 0, "treats": 0, "seconds": 0, "runs": 1}
   g.start_level()
   g.score = near_case[1]

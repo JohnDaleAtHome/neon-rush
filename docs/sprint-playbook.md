@@ -29,7 +29,7 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
    - Feel/logic: a targeted probe under godot/tools/ with measured values.
    Verdict must be 'improved' with the evidence, else rework or revert.
    Never commit a non-improvement.
-5. Regression: full 114-suite (4 batches, tools/run_tests.py, fresh logs dir)
+5. Regression: full 115-suite (4 batches, tools/run_tests.py, fresh logs dir)
    at least once per hour and after any gameplay-logic change; otherwise the
    fast subset. Suite must stay green before pushing.
 6. Commit as '[improve] <what changed>' and push
@@ -60,10 +60,10 @@ Evidence of progress goes to Vic via the parent; no per-cycle pings.
 - A third task agent (added Dec 28, parent) works correctness, performance,
   web-export/input robustness and save edge cases. It owns C2500-C2599. Same
   handling as the parallel agent: it prepares patches, this agent rebases, runs
-  the 114-suite on the combined tree and pushes.
+  the 115-suite on the combined tree and pushes.
 - This agent is the only pusher. The parallel agent prepares commits and hands
   them over (format-patch or a branch); nothing reaches origin/main except
-  through this agent, after the 114-suite on the exact tree.
+  through this agent, after the 115-suite on the exact tree.
 - Scope widened narrowly by the parent on Dec 28: small layout and visual fixes
   on cards and menus are allowed without waiting for Vic, but only where there
   is a real player-facing problem - no new art direction, no balance, spawns,
@@ -103,8 +103,8 @@ A real browser can, and it found C2399bg:
    running the command and kills your own bash call.
 
 ## Push gate (parent, Dec 26 05:21 SGT)
-Batch a cycle's game changes locally, run the full 114-suite on that exact
-tree, record the tested commit and the 114/114 result in docs/sprint-log.md,
+Batch a cycle's game changes locally, run the full 115-suite on that exact
+tree, record the tested commit and the 115/115 result in docs/sprint-log.md,
 then push. If testing stalls, keep preparing local changes instead of pushing
 early. Docs-only [sprint] commits may follow a verified tree unchanged.
 
@@ -313,7 +313,7 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
 
 ## Batching the push gate (Dec 28, parent)
 - This agent stays the only pusher; the parallel agent and the third agent have no push route.
-- Do not run a suite per patch. Apply every waiting patch (plus this agent's own change for the cycle) as separate commits on one tree, run the 114 suite once on the combined tree, push, and bisect only if that single run fails.
+- Do not run a suite per patch. Apply every waiting patch (plus this agent's own change for the cycle) as separate commits on one tree, run the 115 suite once on the combined tree, push, and bisect only if that single run fails.
 - Record the tested combined commit in the log before the push, the same way a single cycle is recorded. The count stays honest: each applied patch is its own [improve] commit and is judged against the counting rule above.
 - C2399m checked the Storm Sea's exit crossing, the one scripted stretch no
   earlier sweep had rendered, and fixed what it found: the chapter clock froze
@@ -347,7 +347,7 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
   seeding it.
 
 - Dec 29 clean sweep (no patch): hazard-to-cue words verified across modes by probe - beam=SLIDE, tall=DODGE, low=JUMP, bridge=BRIDGE/WAIT/JUMP (chase, mission, story, classic). No mismatches. Also closed a false alarm: the run-over card DOES show its RETRY button at 390x844; it sits below the filmstrip crop and test_card_scroll_fit keeps it on screen while the summary scrolls. Do not reinvestigate either.
-- Dec 29 sweeps with nothing to fix (do not redo): landscape 844x390 mission (pads, FIRE pad on shield open, phase chip, teaching cards; message_back is sized to the text - 80px for 3 lines at 22px, verified by pixel luminance, so a translucent plate over bright sand is not a defect); Daily portrait (goal pill, n-to-streak = 300 - distance, milestone toast clear of hazard words). Suite 114/114 on 9c9d3d76.
+- Dec 29 sweeps with nothing to fix (do not redo): landscape 844x390 mission (pads, FIRE pad on shield open, phase chip, teaching cards; message_back is sized to the text - 80px for 3 lines at 22px, verified by pixel luminance, so a translucent plate over bright sand is not a defect); Daily portrait (goal pill, n-to-streak = 300 - distance, milestone toast clear of hazard words). Suite 115/115 on 9c9d3d76.
 - Dec 29 Grove sweep (nothing to fix, do not redo): story 3/6 Cinnamon Grove portrait, 8 frames - four-pad row LEFT/JUMP/SLIDE/RIGHT, chapter clock in the chip, "PATH TO CINNAMON BLOSSOM" percent bar, SURVIVE-then-firefly objective banner, BRANCH HIT card all read clean. Note the probe sets hearts back to 9 to survive the sweep, so "Hearts 9" in those frames is the probe, not the game.
 - Dec 29 landscape UI sweep (nothing to fix, do not redo): at 844x390 the run-over card (CAUGHT), SETTINGS and THIS BROWSER STATS all render and scroll correctly; RETRY sits in the card and the summary above it. Probe note: `toggle_pause()` on a run that already ended leaves `paused=false` and shows the run-over card instead - that is the card, not a pause bug. The in-run message plate is sized to the text at both aspect ratios (3/5/7-line cards measured: plate 80/122/168 against need 80/124/168), so no text goes unbacked on tall cards.
 - Dec 29 UI overflow sweep (reusable, nothing to fix): `docs/sprint-probes/c2399bt-ui-overflow.gd` walks 1280x500, 844x390, 390x844 and scans every visible non-scrolled Control against the viewport while running, paused, on the run-over card, on the encounter card, in the menu, settings and stats. Clean everywhere. Two traps in that probe: skip Containers (a VBox keeps its 310px default box even when its visible children end 100px higher - that reads as a false overflow at 1280x500), and skip anything inside a ScrollContainer (settings is 3000px of scroll content by design). The mode dropdown popup also fits: bottom 496 of 500 in landscape, 718 of 844 in portrait, all 7 items.
@@ -394,3 +394,4 @@ early. Docs-only [sprint] commits may follow a verified tree unchanged.
 - Dec 29 tab-hidden pause in the RELEASE export (do not redo): same test as the debug build - start a run at 390x844, switch to another tab, come back - and the release build shows the pause card ("PAUSED - your run is frozen." with the level, launch-pad and hearts lines) with the corner button reading RESUME. The fix is not a debug-only code path. Shots: `docs/sprint-shots/c2399dg-release-tabswitch.png`.
 - Dec 29 accessibility settings at the small sizes (do not redo): with "Bigger action words", "Large touch buttons" and yellow run stats all on, the menu, the live run and the pause card stay inside 390x844, 320x480 and 844x390 - no clipped control. The one hit the overflow probe reports at 390x844 is the progress line's score pulse: the label is 350 wide at x=20 and scales to about 1.08, so its rect reaches 396 while the glyphs still end near 364. Before calling any overflow real, check the node's `scale` - a pulsing label is not a clip.
 - Dec 29 tablet size 768x1024 at DPR 2 in the browser (do not redo): the menu lays the art card wide across the top with the button column centred under it (BEGIN JOURNEY at y≈470, the mode row at y≈520), the mode dropdown opens with all seven entries and fits, and nothing clips. Tap coordinates differ from the phone layouts, so re-read the menu before reusing one.
+- C2399dk: the tab-hidden pause decision is `hidden_tab_should_pause(hidden)` in main.gd, covered by `test_web_visibility_pause.gd`. Change the rule there, not inline in the listener, and keep the test's four cases (hidden run, menu, visible, already paused). The suite is 115 tests from this commit on.

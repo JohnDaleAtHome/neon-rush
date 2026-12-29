@@ -557,12 +557,17 @@ var web_visibility_cb = null
 # paused for it - a run kept simulating behind a hidden tab. Wire
 # document visibilitychange to that same pause, so taking a call or switching
 # apps comes back to a frozen run instead of one that played on.
+# C2399dk: the decision the tab listener makes, pulled out so a test can cover
+# it without a browser. Same rule the desktop focus-out path uses.
+func hidden_tab_should_pause(hidden: bool) -> bool:
+ return hidden and running and not paused
+
 func install_web_visibility_pause():
  if not OS.has_feature("web"): return
  var doc = JavaScriptBridge.get_interface("document")
  if doc == null: return
  web_visibility_cb = JavaScriptBridge.create_callback(func(_args):
-  if doc.hidden and running and not paused: toggle_pause())
+  if hidden_tab_should_pause(bool(doc.hidden)): toggle_pause())
  doc.addEventListener("visibilitychange", web_visibility_cb)
 
 func _ready():

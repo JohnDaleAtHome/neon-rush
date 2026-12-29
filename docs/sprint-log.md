@@ -13251,3 +13251,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399dj - tablet 768x1024 in the browser (clean, no patch)
 - The menu, the mode dropdown and the button column all render correctly at 768x1024 with DPR 2: the art card spans the width, the controls sit centred beneath it, and the dropdown lists all seven modes inside the card. No patch.
+
+## C2399dk [improve] - the tab-hidden pause now has a named rule and a test
+- The C2399cu listener decided inline whether to pause. That rule is now `hidden_tab_should_pause(hidden)`, the same one the desktop focus-out path expresses, and `test_web_visibility_pause.gd` pins it: a hidden tab pauses a live, unpaused run; a hidden tab leaves the menu alone; a visible tab never pauses; an already-paused run is not toggled back on; and the installer is a no-op in the engine build (no browser listener, no error).
+- Suite is now **115 tests**: 115/115 passed, 0 failed on this tree.

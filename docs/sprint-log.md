@@ -14278,3 +14278,26 @@ probe its own user dir.
 Full regression on the tree at 24f0ad54: 116/116 passed, 0 failed, three batches
 (45 + 40 + 31), fresh logs dir /tmp/logs-c2400al. First pass of the new SGT day;
 game code unchanged since 8fb7daf8.
+
+## C2400am - 25 runs in one session: history capped, totals honest, memory flat (00:48 SGT Dec 30)
+
+Sweep, no code change. Nothing so far had played a long session; players do sit
+and run for a while, and the risks there are a history list that grows without
+limit, counters that drift, and memory that climbs run after run.
+
+Probe: `docs/sprint-probes/c2400am-long-session.gd`, xvfb at 390x844, 25 short
+Classic runs in one instance, checking after every run.
+
+Result: 0 violations.
+- history stays at HISTORY_LIMIT (20) from the 20th run on
+- stats.normal.runs and totals.runs each advance by exactly one per run
+- entities stay bounded
+- node count settles around +45 and then creeps slowly (722 after 8 runs, 721
+  after 16, 745 after 24, 755 at the end), and memory does the same: +6,274 KB
+  after 8 runs, +6,446 KB after 24, so it plateaus rather than leaking
+  (~260 KB per run early, ~13 KB per run from run 8 to 24)
+
+Probe trap: the first pass reported every counter wrong because the default
+Godot user dir carried a saved stats file (normal.runs 5, totals.runs 197) and the
+probe compared against an assumed zero start. Count deltas from a baseline, or
+give the probe its own user dir.

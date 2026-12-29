@@ -14252,3 +14252,23 @@ Two traps, both of which bit me in the first attempt tonight:
    level. Seeded at the top level they are ignored and the menu falls back to the
    first-ever-daily copy, which reads like a broken streak. Read `save_stats()` in
    main.gd before seeding stats.
+
+## C2400al - the SLIDE pad appears exactly where the guide says (00:28 SGT Dec 30)
+
+Sweep, no code change. The guide claims "The SLIDE pad appears only where arches
+can arrive: Cinnamon Grove, Storm Sea, Shadow Comet, Chase and the Mission frost
+crossing." Probed it instead of trusting the source: `main.gd:7928` builds
+`slide_level` from `story level in [2,3,4]`, `mission_phase == 1` or `chase`, and
+`docs/sprint-probes/c2400al-slide-pad-sites.gd` walks every mode to read the pad's
+visibility.
+
+Result, matching the guide exactly: slide pad true on story 3 Cinnamon Grove,
+story 4 Storm Sea, story 5 Shadow Comet and Chase; false on Neon Meadow, Silver
+Dunes, Guanghan Palace, Chill, Classic, Rush, Daily and Mission phase 0 (the
+crossing phase is where it appears).
+
+Probe trap, and the second time it has bitten: the first run reported false
+everywhere because an earlier probe had left `options.buttons = false` in the
+shared Godot user dir, and the pads are gated on that option. Set
+`options.buttons = true` and call `apply_options()` in the probe, or give the
+probe its own user dir.

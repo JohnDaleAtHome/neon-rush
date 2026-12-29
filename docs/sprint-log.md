@@ -14193,3 +14193,18 @@ the copy of that card but nothing held the counters, so
 Verified both ways: with the real values the test passes (11.6s), and mutating
 the expectation to 3 makes it fail, so the assert is live and not a tautology.
 Suite count is unchanged at 116; the touched test was run directly.
+
+## C2400aj - the results card at 360x640, a common Android size (23:26 SGT Dec 29)
+
+Sweep, no code change. Every previous phone sweep used 320x568 or 390x844;
+360x640 is a very common Android viewport and its aspect sits between them.
+
+Driven: the C2400ac probe at 360x640, a real Daily replay clear so the card is
+built by the game's own path, then the count-up left to land.
+
+Result: fits. "DAILY REPLAY COMPLETE / Your 5-day streak is safe. / New route at
+local midnight. / 901 pts / 300m / 6 treats / 20s / Daily best ... / ... pts over
+your last run / 601 pts distance - 300 pts treats", then REPLAY DAILY, the mode
+picker, NEW STORY JOURNEY, TURN SOUND ON, SETTINGS and THIS BROWSER STATS, all
+six on screen with no clipping. Shot: docs/sprint-shots/c2400aj-daily-clear-360.png
+(The "99,213 pts shy" in the shot is a stale probe save, not a game value.)

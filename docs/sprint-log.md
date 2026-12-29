@@ -14072,3 +14072,24 @@ Probe guard (learned here): Story keeps per-level attempts rather than a run
 counter and Mission can still be mid-run at the frame cap, so the record check
 skips Story and any run that has not ended. Both read as "no record written" on
 the first pass and neither is a defect.
+
+## C2400ag - how long the opening card holds, measured (21:36 SGT Dec 29)
+
+Measurement, no code change. Question: how much of a run passes while the
+opening teaching card is still on screen? Probe
+`docs/sprint-probes/c2400ag-opening-banner-window.gd`, xvfb at 390x844, no
+input, Daily and Classic.
+
+Result, Daily: the card is up for 419 frames = 7.0 seconds, and by then the
+runner has covered 140m of the 300m goal (47%). The run starts at full speed
+under the card; the card itself reads "Same route. Beat 100,114 pts. / One hit
+ends the run. / Low: swipe up/Space. / Tall: swipe sideways/Left/Right."
+Classic behaves the same way over its first 7s.
+
+That is the locked callout rule at work, not a bug: an announcement keeps its
+place until it retires on its own (C2379/C2380/C2384), and the opening card is
+an announcement. Recorded because it is a design question worth a word from
+Vic, not a change to make here: should the opening card clear on the first
+input so a player who is ready is not reading over the first 140m of the Daily?
+A dismissal-on-input would not touch spawn rates, speeds or scoring, but it does
+change when a teaching card is seen, so it stays Vic's call.

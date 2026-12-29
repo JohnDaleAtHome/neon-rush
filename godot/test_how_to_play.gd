@@ -90,7 +90,7 @@ func run():
  assert("the ring under a star in your lane is brighter and wider" in guardian_steps[6])
  assert("The GOLD tracker shows the distance, treats or both still needed." in help.SECTIONS[4][1])
  assert("The gold look turns on when first unlocked. Toggle it under Gold accents in Settings. It only changes how your runner looks." in help.SECTIONS[4][1])
- assert("MAGNET (Chill, Classic, Rush, Chase): catch three treats, less than 4 seconds apart. The HUD shows how many are left and the time to catch the next one. CHAIN EXPIRED means start a new chain of three. MAGNET counts down while it pulls in treats." in help.SECTIONS[4][1])
+ assert("MAGNET (Chill, Classic, Rush, Chase): catch three treats, less than 4 seconds apart. The HUD shows how many are left and the time to catch the next one. CHAIN EXPIRED means start a new chain of three. A chain that ends at two of three says SO CLOSE! CHAIN LOST. MAGNET counts down while it pulls in treats." in help.SECTIONS[4][1])
  assert("SHIELD READY · CHAIN LOST means the shield stays, but the treat chain starts over." in help.SECTIONS[4][1])
  assert("MAGNET ENDING means it is still pulling; MAGNET FADED means the pull has stopped." in help.SECTIONS[4][1])
  assert("If it also shows TREATS LEFT or TREAT LEFT, catch the rest before that timer runs out to start a new magnet." in help.SECTIONS[4][1])

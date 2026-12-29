@@ -13840,3 +13840,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Probe `docs/sprint-probes/c2400v-clear-saves.gd`: story 1/6 with the dew goal met offers TAKE MOON DEW VIAL; taking it runs the crossing and the clear card reads "SILVER DUNES CLEARED ... Next: Cinnamon Grove · help the firefly." The save on disk then reads `{"level":1,"pieces":["Moon Dew Vial"]}` - the next level, one piece held - and the menu comes back as "STORY · Lv 2/6 Silver Dunes · 1/5 pieces" with RESUME JOURNEY. A player who closes the game after a clear returns exactly there.
 - Note on running this one: the first attempt read a `journey.json` left by an earlier probe (level 5, five pieces) because it ran outside the runner's isolation. Run through `run-probes.sh`, or set the XDG vars, before trusting a value read from a save.
 - Verdict: no defect.
+
+## C2400w - DEPLOYED: the live game is now d29f9c26 (Dec 29, 20:09 SGT)
+- Vic said "Deploy" (Telegram, 20:08 SGT Dec 29), relayed by main. This is the first publish since `f074efc3` (Dec 27 13:21) and it lifts the standing no-deploy gate for this deploy only.
+- What was published: a fresh Web export of the tree at `d29f9c26` - index.html, index.js, an 8,341,580-byte index.pck, the 39.5 MB wasm, both audio worklets and the splash image - pushed with `npx surge` to `neon-moonbridge-godot-v29.surge.sh`. Surge reported "Success! - Published to neon-moonbridge-godot-v29.surge.sh".
+- Verified, not assumed: the live `index.pck` was fetched back over HTTPS and is **byte-identical** to the exported build (8,341,580 bytes, sha256 `c24b0b83...`), so the served artifact is exactly this tree. In Chrome at 390x844 on the live URL the menu renders and Enter starts Story 1/6 Neon Meadow with the field, HUD chip, teaching card and pad row all correct. Shots `docs/sprint-shots/c2400w-live-menu.png`, `-live-run.png`.
+- Deployed commit: `d29f9c26`. 511 commits since the previous live build, 143 of them validated `[improve]` cycles. Suite 116/116 at 19:50 on `8fb7daf8`; the commits after it are docs, probes and tests only.
+- The deploy note now records what shipped rather than what would ship.

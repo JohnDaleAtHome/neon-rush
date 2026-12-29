@@ -1,22 +1,24 @@
 # Deploy candidate - what shipping would change
 
-Status: **nothing is published.** The public game is still `f074efc3` (Dec 27 13:21 SGT) at
-https://neon-moonbridge-godot-v29.surge.sh/. This page describes what a deploy of the current
-tree would ship, so the decision can be made on facts rather than on a commit count.
+Status: **PUBLISHED** - the live game is now `d29f9c26` (Dec 29 20:09 SGT) at
+https://neon-moonbridge-godot-v29.surge.sh/, deployed on Vic's word ("Deploy", 20:08 SGT Dec 29).
+This page now records what shipped rather than what would.
 
 ## Numbers
 
-- Live build: `f074efc3`, Dec 27 2026 13:21 SGT, still serving at
-  https://neon-moonbridge-godot-v29.surge.sh/ (checked again Dec 29 15:32 SGT: the page still
-  serves the game shell, its title "Mochi and the Moon Bridge", the canvas fallback and the splash
-  image).
-- Current tree: `c06c670b` (Dec 29 18:24 SGT).
-- Commits since the live build: **510**, of which **143** are validated `[improve]` cycles.
-- Regression suite on the candidate tree: **116/116 passing**, 0 failed at 18:23 SGT
-  (`94fa26e9`; everything after it is docs and probes only).
-- Candidate artifact: a fresh Web export of the current tree, exported Dec 29 15:24 SGT from
-  `20bd3104`, booted in Chrome at 390x844 (menu and the open mode picker, which shows the new
-  single-separator labels: "STORY · Moon Bridge · 6 chapters", "CHILL · gentle", "DAILY · 300m
+- Live build: `d29f9c26`, Dec 29 2026 20:09 SGT, serving at
+  https://neon-moonbridge-godot-v29.surge.sh/ (verified after the deploy: the served `index.pck` is
+  byte-identical to the exported build - 8,341,580 bytes, sha256 `c24b0b83...` - and the game boots
+  and starts a run in the browser).
+- Deployed tree: `d29f9c26` (Dec 29 20:09 SGT) - the whole tree at that commit, nothing held back.
+- Commits since the previous live build (`f074efc3`): **511**, of which **143** are validated `[improve]` cycles.
+- Regression suite on the deployed tree: **116/116 passing**, 0 failed at 19:50 SGT
+  (`8fb7daf8`; the commits after it are docs, probes and tests only).
+- Deployed artifact: a fresh Web export of `d29f9c26`, exported Dec 29 20:09 SGT (index.html,
+  index.js, an 8.34 MB pck, the 39.5 MB wasm, both worklets and the splash image), published with
+  `npx surge` to the live domain. Browser check on the live URL: menu renders, Enter starts Story
+  1/6 with the field, chip, teaching card and pads all correct
+  (`docs/sprint-shots/c2400w-live-menu.png`, `-live-run.png`).
   goal" - `docs/sprint-shots/c2399fj-candidate-refresh-menu.png` and `-picker.png`), so the
   artifact carries every copy change of Dec 29. The earlier export (Dec 29 12:45, the tree that
   carries C2399en) was driven in Chrome at 390x844, 320x568 and 844x390: menu, all seven modes

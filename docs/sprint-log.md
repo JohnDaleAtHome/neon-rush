@@ -13239,3 +13239,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2399df - landscape popup backdrop, built and reverted (no patch)
 - In landscape the settings and stats sheets are shorter than the viewport and the menu behind them is undimmed. Added a backdrop for every popup (0.62 over the menu, 0.38 over an already-dimmed run) and rendered it: the menu reads as behind glass and the card is unchanged. Reverted because it adds one `overlay_root` child per popup and five tests pin that count, with `test_art_credits` also asserting the second-last overlay child is the input blocker. Not worth five test edits for a subtle dim; the recipe and the ordering trap are in the playbook.
 - Suite note: the interrupted run left a TIMEOUT record for `test_art_credits` on the experimental tree; that log directory was deleted so it cannot be mistaken for the current tree, which is the one that passed 114/114 at 07:37 and is unchanged since.
+
+## C2399dg - tab-hidden pause verified in the release export
+- Re-exported the current tree with `--export-release "Web"` and repeated the tab-switch test in a real browser: the run pauses (pause card visible, corner button reads RESUME) exactly as in the debug build, so the fix lives in the shipped configuration too. No code change.

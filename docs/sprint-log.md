@@ -13721,3 +13721,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Verdict: improved.
 
 - C2400g evidence link: the change, this entry, the playbook note and the two HUD shots shipped in `038f4837`.
+
+## C2400g correction - the shield was named in the status strip after all
+- The entry above says a held shield "named it nowhere". That is wrong, and the check behind it was too narrow: it looked at `hud.text` only. The status strip's fallback chain ends `... else "SHIELD READY · BLOCKS 1 HIT" if shield else ...`, so a held shield IS named there whenever nothing with higher precedence is showing.
+- What is actually true, and what the change is worth: that status line is a single shared slot, so any transient feedback ("FASTER!", a pickup pop, a chain or magnet line, guardian feedback) displaces it, and it never says how long the shield has left. The new chip line is persistent and carries the countdown, so it holds while the status slot is busy. That is a narrower improvement than the entry above claims, and the change stays on that basis.
+- Correcting the record rather than the code: the fix is small, display-only, and tested; the claim in the entry above is what was wrong.

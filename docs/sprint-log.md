@@ -13980,3 +13980,29 @@ Note for anyone re-reading the replay card: the count-up runs for 1.0s
 (main.gd beat_countup_dur), so a screenshot taken inside that second shows a
 score below the saved one next to the final comparison line. That is the
 animation, not a mismatch.
+
+## C2400ac - Daily clear card on a 320x568 phone (20:46 SGT Dec 29)
+
+Sweep, no code change. The Daily CLEAR card had been checked at 390x844 and in
+landscape but not on the smallest phone the game supports.
+
+Driven: `docs/sprint-probes/c2400ac-daily-clear-small.gd` under xvfb at
+320x568 - a real clear (distance seeded to 299.4m, then stepped until the run
+ended) so the card is built by the game's own path, then 150 frames so the
+1.0s count-up lands.
+
+Result: the card fits. Body "DAILY RITUAL CLEARED / 5 days in a row! New route
+at local midnight. / 901 pts / 300m / 6 treats / 20s / Ritual goal reached:
+300m / 892 pts over your last run / 601 pts distance - 300 pts treats", then
+REPLAY DAILY, the mode picker, NEW STORY JOURNEY, TURN SOUND ON, SETTINGS and
+THIS BROWSER STATS - all six on screen, nothing clipped, no text over the
+buttons. Shot: docs/sprint-shots/c2400ac-daily-clear-320.png
+
+Probe trap (new): the rects this probe prints are in the game's logical canvas,
+which is larger than 320x568 and stretched down to the window, so every row
+reports as "OVERFLOW" at y 573-669 against a 568-tall viewport while the render
+is clean. Judge card fit from the rendered pixels at this size, not from
+`get_global_rect()`; the same numbers read fine once mapped through the stretch.
+Second trap, older: a hand-run probe shares the default Godot user dir, so the
+picker showed "best 100,114 pts - 5d streak" from an earlier probe's save. Use
+`docs/tools/run-probes.sh`, which gives each probe a disposable user dir.

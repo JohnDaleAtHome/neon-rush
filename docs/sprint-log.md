@@ -13777,3 +13777,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## Hourly full suite - 116/116 on ec06fce1 (Dec 29, 18:50 SGT)
 - Full `godot/test_*.gd` run on the tree carrying today's later work (the shield chip line, the guide sentence, the reuse gates and every probe): **116/116 passed, 0 failed**, no assertion failures.
 - This is the run that covers C2400g's chip line and C2400j's guide sentence together with the C2400a/b reuse changes, so the day's code is green as one tree.
+
+## C2400o - the Daily chip across the three streak states (clean), and a probe-isolation trap
+- The Daily's chip line has to say something different for a first clear, a cleared day and a live streak. Driven in-engine with the three states seeded: no streak -> "264m to start a streak"; already cleared today -> "Cleared · Best ... pts"; a 4-day streak whose last clear was yesterday -> "266m to streak day 5". Each is the right line for its state, and the status strip stays empty in all three (nothing competing for it).
+- Trap found while doing it, worth recording because it can make a probe look like a game bug: probes run with `xvfb-run ... --script` do NOT get the disposable XDG user dirs that `run_tests.py` gives each suite, so they share the default Godot user directory and carry saved stats/options between runs. The chip above read "Best 100,114 pts" from a previous probe's saved stats, not from anything in this run. Clear that directory (or pass isolated XDG paths) before trusting a value a probe prints from the save.
+- Verdict: no defect.

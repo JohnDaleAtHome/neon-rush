@@ -13280,3 +13280,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - A player who refreshes (or a phone that evicts the tab) mid-run: Page.reload six seconds into a Story run returns to the same menu it booted with, and BEGIN JOURNEY then starts a genuinely fresh run (Pts 17 at Time 0s, intro banner typing from its first word, dew 0/6, hearts 3). Nothing carries over, nothing is left half-initialised, and P still pauses.
 - Shots: docs/sprint-shots/c2399dq-menu-after-reload.png, c2399dq-run-after-reload.png.
 - Verdict: no defect found, no patch.
+
+## C2399dr - the tab-hidden pause does not leave a silent run (clean, no patch)
+- Question worth asking about my own C2399cu fix: the pause path saves the music position and stops the audio, so a player who returns and resumes could have been left in silence for the rest of the run. Measured in the debug web build (temporary `players` field on the neonQA bridge): with sound on, a live run reports `music playing=true`; after a tab switch away and back the run is paused and `music playing=false`; one P press resumes both the run and the music (`playing=true`, same session). No silence, no double music.
+- Visual corroboration: docs/sprint-shots/c2399dr-after-resume.png (PAUSE label back, clock running, Pts 55).
+- Also logged the trap this cost me: headless Chrome's in-page fps is 1-2 at every size (software GL), so it is not a performance signal; real frame cost stays the in-engine measurement. Shots/notes in the playbook.
+- Verdict: no defect found, no patch.

@@ -33,6 +33,18 @@ func run():
     var tag := "%dx%d %s score %d hearts %d" % [dims.x, dims.y, mode, spec[0], spec[1]]
     var gap: float = check(tag)
     if gap < worst: worst = gap; worst_tag = tag
+    # the Shadow rows: the countdown row (14m -> 6m) and the TOO CLOSE row
+    if mode == "chase":
+     g.shadow_gap = 9.0
+     for f in range(3): g._process(1.0/60.0); await process_frame
+     gap = check(tag + " shadow countdown row")
+     if gap < worst: worst = gap; worst_tag = tag + " shadow countdown row"
+     g.shadow_gap = 4.5
+     for f in range(3): g._process(1.0/60.0); await process_frame
+     gap = check(tag + " TOO CLOSE row")
+     if gap < worst: worst = gap; worst_tag = tag + " TOO CLOSE row"
+     g.shadow_gap = 30.0
+     for f in range(8): g._process(1.0/60.0); await process_frame
     g.shield = true; g.shield_time = 12.0; g.magnet_time = 2.0; g.chain = 2; g.chain_time = 3.0
     for f in range(3): g._process(1.0/60.0); await process_frame
     tag += " +shield+magnet+chain"

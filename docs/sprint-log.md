@@ -13757,3 +13757,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Ran the whole set through `docs/tools/run-probes.sh` against the tree after today's changes (the picker fit, the shield chip line, the guide sentence): `c2399ft-picker-item-width`, `c2399fv-popup-widths`, `c2399fw-guide-midrun`, `c2399fx-escape-popup`, `c2400i-chip-overflow` and `c2399fs-text-fit` all **CLEAN**.
 - That covers, in one pass: the mode picker's popup fitting a 390px canvas, every other PopupMenu's width, the pause -> settings -> guide detour keeping a run frozen, Escape closing a popup instead of resuming, the run chip never reaching the pause button across five modes and five-figure scores, and no text too wide for its own box across the menu, settings, stats, guide, pause, results and encounter cards at three sizes.
 - Verdict: no defect; nothing regressed from today's work.
+
+## C2400l - the chip's Shadow rows measured too, and a probe trap worth knowing
+- C2400i compared the run chip with the pause button but did not cover the two rows that only Chase grows: the "Shadow 12.4m · TOO CLOSE in 5.8s" countdown and the "TOO CLOSE! 1 treat · 5.9m" warning C2192 fixed by hand. Both are in the probe now, at every size, mode and score state it already walks.
+- Result: no overlap anywhere. The tightest case is **6.1px** of clearance (390x844, chase, 12,000 pts, LAST HEART, the TOO CLOSE row up).
+- Probe trap, and the reason this needed a second pass: measuring immediately after changing `shadow_gap` reported a **-2.7px** overlap that does not exist. The chip still held the previous state's row for a frame, so the rect was one row wide. With the state left to settle (8 frames) the same case measures 13.9px of clearance, and a direct measurement of the settled chip agrees (text ends 41px before the button). Lesson: after changing a state a probe measures, let the HUD redraw before reading rects.
+- Verdict: no defect.

@@ -149,6 +149,15 @@ Each of these has a logged entry with evidence; re-open only with new evidence.
 - Suites: 116/116 at 20:31 on 9bdbf6e4 and 21:13 on 5b592848.
 
 ## Idea queue (append as found; newest at the bottom)
+- PERF LEAD (Dec 29, C2400ah): the light Meadow is at 35,354 prims against its
+  30,000 cap (probe `tools/perf_probe.gd` under xvfb at 390x844). Split: ~13.7k
+  is the player mesh (no shadow pass - shadows are off), ~21.7k is instanced
+  scenery dressing. Heavy Meadow for scale is 228.6k, so the mode still works;
+  the cap has drifted over 365 visual commits since d87eb450. In-scope fix: merge
+  static scenery in the light Meadow (no visual change), validated with the probe
+  plus a pixel diff. Stripping more dressing would clear it too but changes the
+  escape hatch's look, so that version waits for Vic. Do not re-measure the split
+  before starting - the numbers above are current.
 - Dec 29, the guide-gap vein is mostly mined: three notices the game printed without the
   guide explaining them were fixed (C2399fc SO CLOSE! CHAIN LOST, C2399fd DOUBLE/TRIPLE
   CATCH, C2399fg the shield not stopping the Shadow). The labels left on the old

@@ -14099,3 +14099,32 @@ yet. The parent is holding it with the 100/day target and the three open design
 items (Tide Pearl geometry, festival ribbon, Story near-miss cue) and will batch
 it when Vic next engages or at the weekend proof point. The card stays as it is;
 do not re-raise it as a cycle change.
+
+## C2400ah - the light Meadow is over its perf cap; where the cost sits (21:58 SGT Dec 29)
+
+Measurement, no code change. `tools/perf_probe.gd` under xvfb at 390x844
+reports one breach: `meadow_light calls.p95 74/80 prim.p95 35444/30000`. The
+suite stays green because test_render_budget.gd enforces the structural prop
+counts, not these counters - the counters are the probe's job.
+
+Measured split, same frame setup:
+- light Meadow, player visible: 35,354 prims / 70 draw calls
+- light Meadow, player hidden: 21,674 prims / 50 draw calls
+- the player adds ~13,680 prims; the directional light has shadows disabled, so
+  that is the character mesh itself, not a shadow pass
+- the heaviest single mesh in the light Meadow is the player's Bunny at 19,250
+  triangles; everything else visible in light mode sums to ~1,300 triangles, so
+  the 21.7k scenery primitives come from instanced dressing (the counter counts
+  instances, not triangles)
+- heavy Meadow for scale: 225 calls / 228,600 prims, so the escape hatch is
+  still ~6x cheaper - this is a cap that has drifted, not a broken mode
+
+Attribution: the 80/30,000 cap came from d87eb450 (the W21 perf pass) and 365
+commits touching godot/scripts/visuals or godot/assets have landed since, so
+this is drift rather than one bad commit.
+
+Next step, and it belongs in its own cycle: a static-scenery merge in the light
+Meadow is the in-scope fix (no visual change, validated with this probe plus a
+pixel diff against the current build). Stripping more dressing in light mode
+would also clear the cap but it changes what the escape hatch looks like, so it
+stays Vic's call.

@@ -13835,3 +13835,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Shadow Comet is the one mode with a checkpoint, and its catch card promises "N of M bridge pieces safe". Probe `docs/sprint-probes/c2400u-checkpoint-retry.gd` takes a story-5 run to a catch with four pieces held: the card reads "Shadow caught you: 2 hearts left. Treats repel Shadow. Hits draw it in. 4 of 5 bridge pieces safe." with the action RETRY CHECKPOINT.
 - Retrying restores the run exactly as promised - still level 5, **still 4 of 5 pieces**, hearts back to 3, score and distance reset to a fresh run (21 pts / 10m after a few frames), running and not paused. Progress is not lost and a cleared chapter is not handed back.
 - Verdict: no defect.
+
+## C2400v - a chapter clear saves the piece and the next level (clean)
+- Probe `docs/sprint-probes/c2400v-clear-saves.gd`: story 1/6 with the dew goal met offers TAKE MOON DEW VIAL; taking it runs the crossing and the clear card reads "SILVER DUNES CLEARED ... Next: Cinnamon Grove · help the firefly." The save on disk then reads `{"level":1,"pieces":["Moon Dew Vial"]}` - the next level, one piece held - and the menu comes back as "STORY · Lv 2/6 Silver Dunes · 1/5 pieces" with RESUME JOURNEY. A player who closes the game after a clear returns exactly there.
+- Note on running this one: the first attempt read a `journey.json` left by an earlier probe (level 5, five pieces) because it ran outside the runner's isolation. Run through `run-probes.sh`, or set the XDG vars, before trusting a value read from a save.
+- Verdict: no defect.

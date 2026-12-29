@@ -124,6 +124,17 @@ func run():
   await shot("z42-results-%d" % dims.x)
   g.return_menu()
   for i in range(6): await process_frame
+  # C2399fv: the story encounter card was only ever checked for its rect, not
+  # for text fit inside its own lines.
+  g.mode = "story"; g.level = 3; g.pieces = g.PIECES.slice(0, 3)
+  g.start_level(); g.stop_audio()
+  for f in range(30): g._process(1.0/60.0); await process_frame
+  g.show_story_encounter(3)
+  for f in range(20): g._process(1.0/60.0); await process_frame
+  total += scan("story encounter")
+  await shot("z44-encounter-%d" % dims.x)
+  g.return_menu()
+  for i in range(6): await process_frame
   print("   overflow total ", total)
  print("done")
  quit()

@@ -13636,3 +13636,10 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Verdict: improved.
 
 - C2399fu evidence link: the fix, the probe, this log entry and the playbook note shipped together in `1e1bf13e`, which is why the cycle entry above could not name its own hash.
+
+## C2399fv - C2399fu confirmed in the shipped artifact, and the rest of the popups (clean)
+- C2399fu in the real build: exported the current tree (`--export-release "Web"`, index.pck 8.3 MB, index.wasm, worklets - exports cleanly), seeded a journey so the menu restores "Resume Level 6 of 6: Guanghan Palace. 5 of 5 bridge pieces saved.", and opened the picker at 390x844 in Chrome. All seven rows are there, the first still carries the full chapter name ("STORY · Lv 6/6 Guanghan Palace · 5/5 pieces") at the stepped-down type, and the panel's right edge sits inside the screen with its border visible all the way round. Shots `docs/sprint-shots/c2399fv-picker-journey-390.png`, `-menu-journey-390.png`.
+- The picker was the only popup over the canvas. `docs/sprint-probes/c2399fv-popup-widths.gd` measures every PopupMenu in the game at 390x844 and 320x568: the guide's JUMP TO A SECTION list needs 269px (longest row "KEYBOARD & CONTROLLER"), the run-history filter 199px ("History: all modes"), the history sort 191px ("Longest distance"), and the mode picker 355px after C2399fu - all inside a 390px canvas, so no other popup shares the blind spot the picker had.
+- A mid-run detour to the guide (`docs/sprint-probes/c2399fw-guide-midrun.gd`): pause -> SETTINGS -> HOW TO PLAY -> BACK TO SETTINGS, with 2s of frames spent in the guide. The run stays frozen the whole way (`paused=true`, elapsed pinned at 1.673s), the popup stack returns from 2 to 1, and the settings sheet lists all 26 of its rows. No state leaks either way.
+- The story encounter card was only ever checked for its rect, never for text fit; added it to the text-fit probe and it is clean at 390x844, 320x568 and 844x390 along with the other six screens.
+- Verdict: no defect found in the sweeps; C2399fu validated in the browser.

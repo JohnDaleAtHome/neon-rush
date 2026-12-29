@@ -14392,3 +14392,9 @@ Recommendation to the parent, in order:
    same build afterwards so every shared link still works; both can run at once.
 2. If the URL must not change at all, leave it as it is. The cost is first-visit
    bytes only, and the build itself is verified and current.
+
+### Suite checkpoint 01:41 SGT Dec 30
+
+Full regression on the tree at 4e0774b2: 116/116 passed, 0 failed, three batches
+(45 + 40 + 31), fresh logs dir /tmp/logs-c2400ap. Game code unchanged since
+8fb7daf8.

@@ -14093,3 +14093,9 @@ Vic, not a change to make here: should the opening card clear on the first
 input so a player who is ready is not reading over the first 140m of the Daily?
 A dismissal-on-input would not touch spawn rates, speeds or scoring, but it does
 change when a teaching card is seen, so it stays Vic's call.
+
+Parked (21:37 SGT, parent): the opening-card question above is not going to Vic
+yet. The parent is holding it with the 100/day target and the three open design
+items (Tide Pearl geometry, festival ribbon, Story near-miss cue) and will batch
+it when Vic next engages or at the weekend proof point. The card stays as it is;
+do not re-raise it as a cycle change.

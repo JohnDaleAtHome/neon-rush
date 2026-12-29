@@ -13346,3 +13346,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399ea - hourly full suite on f311458f
 - 116/116 passed, 0 failed (fresh logs dir, three resumed batches). Tree: f311458f, docs and probes only since ba70d40d (the C2399dw game change), which was already green on its own tree.
+
+## C2399eb - the mode picker and a RUSH start in the browser (clean, no patch)
+- The picker is a canvas dropdown, so it was worth one look in the shipped artifact rather than only in-engine: at 390x844 it opens with all seven entries, marks the current mode and clips nothing; choosing RUSH sets `mode` to "hard" and BEGIN JOURNEY starts a RUSH run (chip reads "RUSH 60 pts / 30m 0 treats Time 1s", RUSH teaching lines, EARN GOLD tracker). Shots: docs/sprint-shots/c2399eb-picker-open.png, docs/sprint-shots/c2399eb-rush-run.png.
+- Verdict: no defect found, no patch.

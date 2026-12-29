@@ -13264,3 +13264,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## C2399dn - the stats exports download for real in the browser (clean, no patch)
 - Pointed Chrome's download behaviour at a temp directory and tapped both export buttons in THIS BROWSER STATS: EXPORT JSON wrote a valid `neon-rush-stats.json` (446 bytes, format_version 2) and EXPORT CSV wrote `neon-rush-stats.csv` with the documented header. The web export path is a real download, not just the on-screen confirmation. No patch.
+
+## C2399do - HOW TO PLAY in the browser, and the promise the fix keeps (clean, no patch)
+- SETTINGS -> HOW TO PLAY renders and scrolls by touch in the browser; the keyboard/controller section and the touch section both read correctly.
+- Recorded because it settles what the tab-hidden fix is: the guide already states "Switching away pauses a live run. It stays paused when you return." (and `test_how_to_play.gd` pins the line), so the web build was breaking a documented promise. C2399cu makes it true rather than adding a new rule.

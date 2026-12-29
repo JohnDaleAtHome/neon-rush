@@ -13299,3 +13299,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Path: pause -> SETTINGS -> Movement buttons off -> Escape -> RESUME. In-engine probe `docs/sprint-probes/c2399du-midrun-settings.gd`: the control row hides on the next frame while the run keeps running, comes back when the setting is turned on again, and Taller touch buttons reaches 86px in the same run. No stale layout, no need to restart the run.
 - The browser attempt before the probe reported the buttons still visible, which was my own click landing a section off: the Settings sheet's scroll position is not the same across sessions. That trap is in the playbook so the next cycle does not repeat it.
 - Verdict: no defect found, no patch.
+
+## C2399dv - the five story chapters played back to back (clean, no patch)
+- Every earlier story probe played one chapter in isolation. This one plays chapters 1-5 in a single session through the real handoff (clear card -> accept -> five-second crossing -> next chapter) and checks the state each boundary starts with: piece list, dew, hearts, clock, distance.
+- Chapters 2-5 all start clean (piece earned, dew 0, hearts 3, clock 0.00-0.06s, distance 0.0), so nothing stale rides across a crossing. The Palace then ends the run the way it should for random input ("Shadow caught you at full health") - the fight and reunion remain covered by their own probes.
+- Probe: docs/sprint-probes/c2399dv-full-story.gd.
+- Verdict: no defect found, no patch.

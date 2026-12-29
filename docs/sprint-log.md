@@ -13600,3 +13600,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Evidence: same probe, same seed, before and after - "height after card" goes 0.5 / velocity -6.05 to 0.0 / 0.0, and the shots show the rabbit on the ground with no DODGE word and no red tint (`docs/sprint-shots/c2399fn-midair-before.png`, `-after.png`).
 - Full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399fn). This is a change in the run-end path, so the full suite was run before the push rather than a subset.
 - Verdict: improved.
+
+## C2399fp - the run's transient effects clear when the card goes up (suite INCOMPLETE, not pushed)
+- After C2399fn settled the world on run end, a score pop from the last second was still in `score_pops` (they retire in `update_feel`, which stops with the run) and showed as a faint "+10" / "1 MORE!" ghost through the card's plate. `settle_world_on_run_end()` now calls the same `clear_transient_feel()` the mode switch uses.
+- Evidence: `docs/sprint-probes/c2399fp-pops-at-end.gd` - pops=2 with a burst in flight before the card, pops=0 after; the ghost text is gone from `docs/sprint-shots/c2399fp-pops-after.png`.
+- **The full suite did not finish before the run ended.** 103 of 116 tests are green on this tree (/tmp/logs-c2399fp); the last 13 (from test_stats_in_play.gd on) were still to run when the window closed, and the box was heavily loaded at the time (test_stats_in_play alone took over 60s against its usual 12.6s, and 13 defunct Godot processes were left from the timed-out chunks). **Nothing is pushed: origin/main is still 123405c2.** Next cycle: run `bash /tmp/c2399fp-run-suite.sh 0 999` until it reports 116/116, then push this commit with the log entry.

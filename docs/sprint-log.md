@@ -13917,3 +13917,31 @@ target dead.
 Full regression on the tree at 9bdbf6e4 (game code unchanged since 8fb7daf8 at
 19:50; everything after that is docs): 116/116 passed, 0 failed, three batches
 (45 + 40 + 31) with a fresh logs dir /tmp/logs-c2400z.
+
+## C2400aa - live Daily replay keeps the record honest (20:38 SGT Dec 29)
+
+Sweep on the live build (d29f9c26), fresh Chrome profile at 390x844, no code
+change. The replay path had not been exercised on the live domain, and a replay
+is the one place a second run of the same route could double-count.
+
+What was driven: clear the Daily with no input (301m, 902 pts, 21s), tap REPLAY
+DAILY, clear the replay with no input (300m, 901 pts, 21s).
+
+Result, read from the live build's own save:
+- Two history rows, one per run, with distinct outcomes: "Daily ritual cleared -
+  a new seeded run arrives tomorrow" and "Daily replay finished - today's clear
+  was already saved".
+- records.daily runs 2; best stays 902 (the replay scored 901); distance stays
+  the 301m best; seconds/treats stay the single-run bests, so the per-run record
+  block does not accumulate.
+- totals accumulate exactly once per run: distance 601, runs 2, seconds 42,
+  treats 12.
+- daily_streak stays 1 and daily_last_date stays 2026-12-29: a replay does not
+  count as a second day or a second clear.
+- Card copy is right for the replay: "DAILY REPLAY COMPLETE / Day 1 kept. New
+  route at local midnight. / 839 pts / 279m / 6 treats / 20s / Daily best 902 -
+  1 pt shy". The 839 and 279m are the score and distance count-up mid-animation
+  (the saved run is 901 pts / 300m), not a mismatch.
+Shots: docs/sprint-shots/c2400aa-live-daily-replay.png
+
+Nothing to fix; do not re-open the Daily replay save path without new evidence.

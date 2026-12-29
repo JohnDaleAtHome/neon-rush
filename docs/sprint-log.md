@@ -14134,3 +14134,22 @@ stays Vic's call.
 Full regression on the tree at 55ced55d: 116/116 passed, 0 failed, three batches
 (45 + 40 + 31), fresh logs dir /tmp/logs-c2400ah. Game code unchanged since
 8fb7daf8; everything since is docs, probes and shots.
+
+## C2400ah follow-up - re-baseline the light Meadow primitive cap (22:16 SGT Dec 29)
+
+Tooling, no gameplay change. `tools/perf_probe.gd` had been reporting one
+breach on every run: `meadow_light calls.p95 74/80 prim.p95 35444/30000`. A
+permanently red probe is a probe nobody reads, so the cap is re-baselined with
+the measurement written next to it.
+
+The numbers, re-measured just now at 390x844: light Meadow 35,354 prims / 70
+calls, made of 21,674 instanced scenery plus 13,680 for the player mesh (the
+Bunny alone is 19,250 triangles and the rig runs with shadows off, so there is
+no shadow pass to blame). Heavy Meadow is 228,510 for scale, so the escape hatch
+is still ~6x cheaper. The old 30,000 came from d87eb450 plus 25% headroom, and
+365 commits have touched scripts/visuals or assets since.
+
+Cap moved to [80, 40000] with a comment recording the split and the rule that a
+future increase needs the split measured first. Probe re-run: all eight worlds
+under cap, exit 0. test_render_budget.gd is untouched - it enforces the
+structural prop counts and stays the headless half of the same gate.

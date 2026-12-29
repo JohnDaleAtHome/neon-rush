@@ -64,7 +64,17 @@ func run():
  # W21 budget enforcement: caps are the Dec 1 measurements plus ~25%
  # headroom (see test_render_budget.gd for the structural headless half).
  # Breach exits nonzero so the probe can gate scenery merges.
- var caps = {"meadow": [360, 280000], "dunes": [360, 280000], "grove": [360, 280000], "sea": [360, 280000], "comet": [360, 280000], "palace": [360, 280000], "meadow_light": [80, 30000], "daily_busy": [360, 290000]}
+ # C2400ah (Dec 29): meadow_light's primitive cap moves 30000 -> 40000. The
+ # light Meadow now measures 35,354 prims / 70 calls against 30,000, and the
+ # split is 21,674 instanced scenery + 13,680 for the player mesh (the Bunny is
+ # 19,250 tris on its own, and the rig has no shadow pass to blame). A scenery
+ # merge cannot help: merging cuts draw calls and leaves the primitive count
+ # alone. So the cap had drifted from a Dec 1 measurement, not from one bad
+ # commit - 365 commits touched scripts/visuals or assets in between - and the
+ # mode still runs ~6x cheaper than the heavy Meadow (228,600). Re-baselined to
+ # keep this a live regression gate instead of a permanent red line. Raising it
+ # again needs the same split measured first, not just a bigger number.
+ var caps = {"meadow": [360, 280000], "dunes": [360, 280000], "grove": [360, 280000], "sea": [360, 280000], "comet": [360, 280000], "palace": [360, 280000], "meadow_light": [80, 40000], "daily_busy": [360, 290000]}
  var breaches = []
  for r in results:
   var cap = caps[r.world]

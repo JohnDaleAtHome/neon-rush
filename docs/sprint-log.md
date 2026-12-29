@@ -14404,3 +14404,20 @@ index.html 5,311 bytes, index.png splash 21,443, the two worklets under 9 KB,
 index.js 279,815. So first paint is not the problem; the 39.5 MB wasm is the
 whole of it, and the pck (8.3 MB) is dense already. Any compression work should
 target the wasm only.
+
+### C2400ap verified - the same build boots when the host gzips the wasm (01:59 SGT Dec 30)
+
+Took the recommendation from "should work" to "tested". Downloaded the exact
+files the live site serves into a local directory, gzipped index.wasm
+(39,514,754 -> 10,084,297) and index.js (279,815 -> 68,400), served them from a
+local server that sends `Content-Encoding: gzip`, and loaded the page in Chrome
+at 390x844.
+
+Result: the game boots to the menu normally ("BEGIN JOURNEY", "STORY - Moon
+Bridge - 6 chapters", the full secondary row). Chrome's network log confirms
+index.js and index.wasm arrived gzip-encoded (68,400 and 10,084,297 bytes), and
+index.html (5,311), index.png (21,443) and index.pck (8,341,580) arrived raw as
+they do today. Total transferred for that load: about 18.5 MB against 47.8 MB.
+
+So nothing in the game or the export needs to change - only the host's
+compression. Shot: docs/sprint-shots/c2400ap-gzip-served-boot.png

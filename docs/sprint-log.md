@@ -13474,3 +13474,9 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
   - seed 8985: 4 hazards, lanes 0/1, run ends at 134m.
 - So hazards do use the centre lane, and a stationary player dies in five of six seeds. Today's date-seeded route (7 hazards, none in the centre lane) was a coincidence - at roughly 7 waves a run, a stationary clear happens on the order of one Daily in seventeen. Nothing to fix: no spawner rule, no excluded lane, and the hazard rate is difficulty and therefore Vic's.
 - What is left of the original observation, and all that is worth keeping: a player who stands still will now and then clear a Daily for free, because the mode's wave count is low. That is a difficulty question, not a defect.
+
+## C2399eu - 360x640, the size the pause card's clamp exists for (clean, no patch)
+- The pause card's panel is authored at a fixed y (main.gd:9704, 365 for the normal case) and only a clamp at 9791 keeps it on screen when the viewport is short, so a 640-high phone is the size where that clamp has to work.
+- Menu at 360x640: art card, "Beat 900 pts · 1-day streak safe. / A crash won't erase today's clear. / Replay today's 300m route until midnight.", REPLAY DAILY, picker "DAILY - done today (best 900 pts)" and the four secondary rows, all inside the screen.
+- Pause card at 360x640 with the longest message the game writes (seven lines: the frozen line, the replay shortfall, the run totals, the mint-tape line, the clear-kept line, the best score and the gap to the last run): message block and all six rows fit, corner button reads RESUME, nothing clipped and nothing pushed off the bottom.
+- Shots: docs/sprint-shots/c2399eu-menu-360.png, -pause-360.png. Verdict: no defect.

@@ -7,19 +7,19 @@ tree would ship, so the decision can be made on facts rather than on a commit co
 ## Numbers
 
 - Live build: `f074efc3`, Dec 27 2026 13:21 SGT, still serving at
-  https://neon-moonbridge-godot-v29.surge.sh/ (checked Dec 29 01:40 SGT: the page loads).
-- Current tree: `ab163816` (Dec 29 01:36 SGT).
-- Commits since the live build: **336**, of which **118** are validated `[improve]` cycles.
-- Regression suite on the candidate tree: **114/114 passing**, 0 failed (`e71b0aea`,
-  which is docs-only on top of the last verified game tree `e91663cc`).
-- Candidate artifact: a Web export of `ab163816`, exported Dec 29 01:39 SGT and booted in
-  Chrome at 390x844 - it loads and draws the menu (`docs/sprint-shots/c2399bd-web-candidate.png`). It is not
-  uploaded anywhere.
+  https://neon-moonbridge-godot-v29.surge.sh/ (checked Dec 29 08:37 SGT: the page still serves the
+  game shell and its title; the wasm itself was last booted at 02:52 SGT).
+- Current tree: `6c5203a8` (Dec 29 08:36 SGT).
+- Commits since the live build: **396**, of which **126** are validated `[improve]` cycles.
+- Regression suite on the candidate tree: **114/114 passing**, 0 failed (`6f205e23`,
+  which is docs-only on top of the last verified game tree `9a8a3267`).
+- Candidate artifact: a Web export of the current tree, exported Dec 29 08:31 SGT and driven in
+  Chrome at 390x844 (menu, run, pause card, tab switch). It is not uploaded anywhere.
 
-## The two web bugs the live build still has
+## The three web bugs the live build still has
 
-These are the ones a player on a phone or laptop can actually hit, and both are fixed in the
-candidate:
+These are the ones a player on a phone or laptop can actually hit, and all three are fixed in
+the candidate:
 
 1. **A hidden tab fast-forwarded the run.** Switching tabs and coming back handed the whole
    absence to the game as one frame - a 30-second absence advanced the run about 450m and could
@@ -30,7 +30,13 @@ candidate:
    events, so a mouse click in the play area was ignored. Clicks now run the same rule, and the
    "Tap to jump" setting still turns it off.
 
-Both were re-checked in the candidate build itself (Chrome, the export from `ab163816`, driven
+3. **A hidden tab never paused the run.** The game already paused when the desktop window lost
+focus, but a browser tab switch never reached that path, so a run kept playing behind a hidden
+tab. A web-only visibility listener now calls the same pause. Verified in the release export
+itself: switching away and back leaves the pause card up with the corner button reading RESUME
+(`docs/sprint-shots/c2399dg-release-tabswitch.png`).
+
+All three were re-checked in the candidate build itself (Chrome, the export from `ab163816`, driven
 over the DevTools protocol with real mouse events): a click on BEGIN JOURNEY starts the run
 (`docs/sprint-shots/c2399be-web-begin-click.png`), and a click in the open play area 140ms later
 has Mochi in the air with the landing ring under it

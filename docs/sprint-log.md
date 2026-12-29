@@ -14528,3 +14528,5 @@ c2400av-live-save-warning-dismissed.png
 
 With C2400au (both exports) that closes the whole documented recovery path on the
 live build: warn, then export, then keep playing.
+
+Checkpoint 06:24 SGT Dec 30 - hourly cycle, full suite 116/116 passed, 0 failed on tree 56ddca32 (code identical to 95902bb6; only docs/sprint-log.md and the two C2400av shots differ). No code queued behind a deploy. Next cycle: hourly.

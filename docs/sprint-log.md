@@ -14350,3 +14350,26 @@ Probe trap, again: the in-engine version of this check first reported an empty
 banner because `options.banners` was false in the shared Godot user dir, so the
 opening card had already expired and the plate being measured was the empty one.
 Set the option explicitly when a probe depends on it.
+
+## C2400ap - the live host sends the game uncompressed: 45.6 MB first load (01:28 SGT Dec 30)
+
+Finding, no change made (hosting is behind the deploy gate). Measured with
+`curl -I -H "Accept-Encoding: gzip, deflate, br"` against the live URL:
+
+- `index.wasm` 39,514,754 bytes, `content-type: application/wasm`, **no
+  `content-encoding`**. Gzipped locally at -9 it is 10,084,296 bytes, a 3.92x
+  reduction.
+- `index.pck` 8,341,580 bytes, `application/octet-stream`, no encoding. Gzipped
+  it is 7,907,398, only 1.05x - the pack is already dense.
+- `index.html` (5,311) and `index.js` (279,815) also come back with no
+  `content-encoding`, so Surge is not compressing anything for this site.
+
+So a first-time player downloads about 45.6 MB before the menu appears. With
+gzip on the wasm that would be about 17.2 MB, roughly a third of the bytes for
+the same build.
+
+What it would take: nothing in the game. It is a hosting decision - a host or CDN
+that compresses `application/wasm` (Cloudflare in front, Netlify, GitHub Pages
+with brotli) or a pre-compressed file plus a host that sets `Content-Encoding`.
+The artifact itself is unchanged, so this needs no new export, but it does need
+a publish, which is Vic's call. Reported to the parent; not actioned here.

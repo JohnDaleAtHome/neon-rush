@@ -14321,3 +14321,32 @@ hearts stayed at 3, and no shield, magnet or chain carried over.
 Probe trap: `shield_time` is only the timer and starts at 12.0 in every mode, so
 reading it as "the player has a shield" reports a false leak everywhere. The
 state is the `shield` bool. Read the field that means what you think it means.
+
+## C2400ao - rotating the phone mid-run on the live build (01:11 SGT Dec 30)
+
+Sweep, no code change. Rotation had been swept in-engine (c2398-midrun-rotate)
+but not in a real browser on the deployed build, where the canvas actually
+resizes and the touch mapping has to follow.
+
+Driven on live d29f9c26 at 390x844: start the Daily, let it run 4s, switch the
+emulated viewport to 844x390 mid-run, then back to portrait.
+
+Result: clean at all three points.
+- Landscape mid-run: chip top-left, PAUSE top-right, the teaching card centred,
+  the goal bar and the LEFT/JUMP/RIGHT pads all in place, the runner visible and
+  the run still going (38m at 2s). The canvas reports 844x390 and the game
+  relaid out for it.
+- Back to portrait: the run continues and the layout returns.
+Shots: docs/sprint-shots/c2400ao-live-rotation-portrait.png and -landscape.png
+
+Observation, not a defect: in landscape the goal line sits snug under the
+teaching card's plate, and the plate's lower border passes just behind it. The
+line stays fully legible with its outline and reads as intended (the code already
+pushes it below the banner by 10px when a banner is up), so nothing was changed -
+a shared HUD layout is not worth touching for a few pixels of breathing room
+without Vic's eye.
+
+Probe trap, again: the in-engine version of this check first reported an empty
+banner because `options.banners` was false in the shared Godot user dir, so the
+opening card had already expired and the plate being measured was the empty one.
+Set the option explicitly when a probe depends on it.

@@ -15,6 +15,7 @@ DEFAULT=(
   c2399fw-guide-midrun
   c2399fx-escape-popup
   c2400i-chip-overflow
+  c2400s-reuse-fuzz
 )
 probes=("$@")
 [ ${#probes[@]} -eq 0 ] && probes=("${DEFAULT[@]}")

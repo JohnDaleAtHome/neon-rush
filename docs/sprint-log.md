@@ -13662,3 +13662,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Today's clean sweeps each live in their own probe, which made re-checking them after a UI change a five-command job. `docs/tools/run-probes.sh` stages each probe into the Godot project, runs it under xvfb with the 4.7 binary, and prints one verdict per probe: CLEAN, DEFECT (with the probe's `!!` lines), or NO-END when a probe never reaches its `done` line.
 - That last verdict matters: a probe that dies early prints no `!!` lines, so without it a broken probe would read as a clean sweep.
 - Verified on the current tree: all five probes CLEAN (`c2399fs-text-fit`, `c2399ft-picker-item-width`, `c2399fv-popup-widths`, `c2399fw-guide-midrun`, `c2399fx-escape-popup`). The whole set takes about 2.5 minutes, so run it in two bash calls or with a longer timeout; pass probe names to run a subset.
+
+## Hourly full suite - 116/116 on 7ca36e36 (Dec 29, 17:03 SGT)
+- Full `godot/test_*.gd` run on the current tree (code identical to `1e1bf13e`, which the 16:34 run covered; everything after it is docs, probes and the probe runner): **116/116 passed, 0 failed**, no assertion failures.
+- The probe runner's full set was also re-run in this pass: four of the five probes finished inside one 115s bash call and the fifth (the text-fit sweep, ~80s on its own) needs the second call, matching the playbook note.

@@ -13245,3 +13245,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Hourly suite
 - 08:35 full suite on `6f205e23` (docs-only since the last code change at `9a8a3267`): 114/114 passed, 0 failed.
+
+## C2399di - accessibility settings at the smallest sizes (clean, no patch)
+- New probe runs the overflow sweep with bigger action words, large touch buttons and yellow run stats together at 390x844, 320x480 and 844x390, in a run, paused and in the menu: no clipped or off-screen control. The single hit at 390x844 is the progress label's score pulse - a 350-wide label at x=20 scaled to 1.08 reaches 396 while its glyphs end near 364 - so it is a probe artefact, and the probe now says to check `scale` first.

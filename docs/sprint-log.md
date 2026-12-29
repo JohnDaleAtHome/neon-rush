@@ -14301,3 +14301,23 @@ Probe trap: the first pass reported every counter wrong because the default
 Godot user dir carried a saved stats file (normal.runs 5, totals.runs 197) and the
 probe compared against an assumed zero start. Count deltas from a baseline, or
 give the probe its own user dir.
+
+## C2400an - switching modes inside one session leaves nothing behind (00:58 SGT Dec 30)
+
+Sweep, no code change. Run-state leaks had been checked across a run end and a
+retry (c2392) but not across mode switches inside one session, which is what a
+player actually does: Story, then Chill, then the Daily without reloading.
+
+Probe: `docs/sprint-probes/c2400an-mode-switch-session.gd`, seven runs back to
+back (story 3, chill, chase, daily, mission, rush, story 1), each stepped 45
+frames, checking the HUD's mode line, hearts, entities and any leftover power
+state.
+
+Result: 0 violations. Every switch named the right mode in the chip
+("STORY 3 / 6 Cinnamon Grove", "CHILL 19 pts", "CHASE 26 pts / 3 HEARTS",
+"DAILY 28 pts", "MISSION 1/3 - MOCHI", "RUSH 39 pts", "STORY 1 / 6 Neon Meadow"),
+hearts stayed at 3, and no shield, magnet or chain carried over.
+
+Probe trap: `shield_time` is only the timer and starts at 12.0 in every mode, so
+reading it as "the player has a shield" reports a false leak everywhere. The
+state is the `shield` bool. Read the field that means what you think it means.

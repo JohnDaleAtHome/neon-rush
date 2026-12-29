@@ -50,7 +50,9 @@ Shots are in `docs/sprint-shots/c2400y-*`, `c2400z-*`, `c2400aa-*`, `c2400ab-*`.
    size; built and reverted because it changes the art card).
 4. The Story near-miss cue.
 5. Opening teaching card: it holds 7.0 seconds, which is 140m of the Daily's 300m
-   (C2400ag). Should it clear on the first input? Parked with the parent.
+   (C2400ag). Note the guide already offers "Run-start hints" in Settings, which
+   clears the tip sooner, so this is a question about the default rather than a
+   missing control. Parked with the parent.
 
 ## What this does not claim
 

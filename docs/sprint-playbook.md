@@ -143,7 +143,10 @@ Each of these has a logged entry with evidence; re-open only with new evidence.
   read as "no record written" unless the probe skips them.
 - Opening teaching card holds 7.0s = 140m of the Daily's 300m (C2400ag). That is
   the locked announcement rule, not a bug, and the question of clearing it on
-  first input is PARKED with the parent (Dec 29 21:37) - do not build it.
+  first input is PARKED with the parent (Dec 29 21:37) - do not build it. The
+  guide's VISUAL COMFORT section already documents "Run-start hints" in Settings
+  as clearing the tip sooner, so the open question is only about the default
+  duration, never about adding a control.
 - Live build identity re-checked at 21:09: index.pck still byte-identical to the
   20:09 deploy (sha256 c24b0b83...40e96).
 - Suites: 116/116 at 20:31 on 9bdbf6e4 and 21:13 on 5b592848.

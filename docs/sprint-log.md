@@ -13343,3 +13343,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Follow-up to C2399dy. `docs/sprint-probes/c2399dz-world-cost.gd` times the parts of `apply_world` on a live scene: for the Meadow, `meadow_visual.build_props` is 100.2ms of the ~125ms (`festival_decor.build` 1.95ms, every `*_visual.apply` under 0.2ms, `layout_moons` 0.01ms), and `apply_world(-1)` - the endless path - is 7.2ms. Inside the Meadow build, the 48 mid-ground shrubs are the cost: each builds ~1300 vertices with SurfaceTool and then builds a second ArrayMesh to clamp the short grass to the banks.
 - No patch, and the reason is written down: shrub positions and the vertex clamp both come from one PRNG sequence seeded per build, and the position draw happens after ~1300 random calls per shrub, so caching the meshes or hoisting the position would move every later draw (stones, fireflies, flowers). That is a visual change and art direction is Vic's call. A safe speed-up needs a per-section PRNG restructure with before/after renders - a real optimization cycle, not a polish edit.
 - Verdict: measured and attributed, no defect, no patch.
+
+## C2399ea - hourly full suite on f311458f
+- 116/116 passed, 0 failed (fresh logs dir, three resumed batches). Tree: f311458f, docs and probes only since ba70d40d (the C2399dw game change), which was already green on its own tree.

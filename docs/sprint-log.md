@@ -13773,3 +13773,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 ## C2400n - the field-reuse gates, driven through the cases they exist for (clean)
 - C2400a/b only reuse a field when nothing the build depends on changed. Probe `docs/sprint-probes/c2400n-reuse-gates.gd` drives each gate and checks the result is either an exact reuse or an exact rebuild, never a stale mix: same level and options -> **exact reuse** (8 batches + 75 prop nodes); motion toggled between runs -> rebuild, and the rebuilt field is element-exact under the new option; reuse then works under the new option too; **light mode on** -> props freed to 0 + 0, exactly as the light path requires; light off again -> rebuilt and element-exact against the original; a level switch and back -> rebuilt and element-exact, with the other level's field correctly different.
 - Verdict: no defect. The gates do what the code claims, including the light-mode case the suite caught when C2400b first shipped.
+
+## Hourly full suite - 116/116 on ec06fce1 (Dec 29, 18:50 SGT)
+- Full `godot/test_*.gd` run on the tree carrying today's later work (the shield chip line, the guide sentence, the reuse gates and every probe): **116/116 passed, 0 failed**, no assertion failures.
+- This is the run that covers C2400g's chip line and C2400j's guide sentence together with the C2400a/b reuse changes, so the day's code is green as one tree.

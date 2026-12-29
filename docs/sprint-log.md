@@ -14445,3 +14445,9 @@ world filling the frame. Shot: docs/sprint-shots/c2400aq-live-desktop-run.png
 That also settles the landscape question from C2400ao: the goal line sitting
 right under the card, with the progress bar hugging its lower edge, is the same
 in every aspect ratio and is the intended layout, not a landscape-only overlap.
+
+### Suite checkpoint 02:31 SGT Dec 30
+
+Full regression on the tree at 85307b60: 116/116 passed, 0 failed, three batches
+(45 + 40 + 31), fresh logs dir /tmp/logs-c2400aq. Game code unchanged since
+8fb7daf8.

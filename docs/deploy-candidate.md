@@ -10,10 +10,10 @@ tree would ship, so the decision can be made on facts rather than on a commit co
   https://neon-moonbridge-godot-v29.surge.sh/ (checked again Dec 29 15:32 SGT: the page still
   serves the game shell, its title "Mochi and the Moon Bridge", the canvas fallback and the splash
   image).
-- Current tree: `5aec7bd7` (Dec 29 15:00 SGT).
-- Commits since the live build: **460**, of which **135** are validated `[improve]` cycles.
-- Regression suite on the candidate tree: **116/116 passing**, 0 failed at 14:57 SGT
-  (`2c7561d5`; everything after it is docs and probes only).
+- Current tree: `a666d8e6` (Dec 29 16:12 SGT).
+- Commits since the live build: **482**, of which **138** are validated `[improve]` cycles.
+- Regression suite on the candidate tree: **116/116 passing**, 0 failed at 16:12 SGT
+  (`9e3bacdd`; everything after it is docs and probes only).
 - Candidate artifact: a fresh Web export of the current tree, exported Dec 29 15:24 SGT from
   `20bd3104`, booted in Chrome at 390x844 (menu and the open mode picker, which shows the new
   single-separator labels: "STORY · Moon Bridge · 6 chapters", "CHILL · gentle", "DAILY · 300m

@@ -14272,3 +14272,9 @@ everywhere because an earlier probe had left `options.buttons = false` in the
 shared Godot user dir, and the pads are gated on that option. Set
 `options.buttons = true` and call `apply_options()` in the probe, or give the
 probe its own user dir.
+
+### Suite checkpoint 00:40 SGT Dec 30
+
+Full regression on the tree at 24f0ad54: 116/116 passed, 0 failed, three batches
+(45 + 40 + 31), fresh logs dir /tmp/logs-c2400al. First pass of the new SGT day;
+game code unchanged since 8fb7daf8.

@@ -13876,3 +13876,38 @@ Still not exercised on the live domain (unchanged from 5f4be375):
 - a run finished in the live build writing a record that survives a reload;
 - the THIS BROWSER STATS panel rendering a restored record (the tap in this probe did
   not open the panel, so the record path is proven only up to load, not to display).
+
+## C2400z - a finished Daily run on the live build keeps its record (20:26 SGT Dec 29)
+
+Verification only, no code change. Closes both save paths left open by the
+post-deploy smoke test (5f4be375) and by C2400y.
+
+Setup: fresh Chrome profile, live domain (commit d29f9c26), 390x844 emulated
+phone, `last_mode=daily` seeded, START DAILY tapped. No input after the start.
+
+Result:
+- The run cleared on its own: 301m of the 300m goal, 903 pts, 6 treats, 21s,
+  outcome "Daily ritual cleared - a new seeded run arrives tomorrow".
+- Written record: records.daily best 903, distance 301, runs 1, seconds 21,
+  treats 6; daily_streak 1; daily_last_date 2026-12-29; history row DAILY CLEAR.
+- After a full page reload the same record is still there (runs 1, history 1) and
+  the menu reads "Beat 903 pts - 1-day streak safe. A crash won't erase today's
+  clear. Replay today's 300m route until midnight.", primary button REPLAY DAILY,
+  picker "DAILY - done today (best 903 pts)".
+- THIS BROWSER STATS renders it: "Totals tracked since Dec 29, 2026 / 1 recorded
+  attempt / 301m - 6 treats / Run time: 21s / Today: 1 run - best 903 pts",
+  RECENT RUNS "DAILY CLEAR 903 pts / 301m / 6 treats / 21s  BEST - LONGEST - today
+  - 20:19", MODE RECORDS DAILY best 903 pts, longest distance 301m, most treats 6,
+  longest time 21s, recorded attempts 1.
+Shots: docs/sprint-shots/c2400z-live-daily-clear.png, -stats-panel.png
+
+Save coverage on the live build is now complete for both paths: a previous-build
+save loads (C2400y) and a run finished in the live build writes a record that
+survives a reload and displays (this entry).
+
+Measurement trap worth remembering: eyeballing tap coordinates off a rendered
+390x844 screenshot put the bottom menu rows ~45px too low, which made THIS
+BROWSER STATS look like it ignored taps. The button's real rect is y 625-668;
+taps at 690 were simply below it. Measure the row borders from the PNG pixels
+(bright horizontal bands at a column inside the button) before calling a tap
+target dead.

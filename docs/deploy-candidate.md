@@ -9,10 +9,10 @@ tree would ship, so the decision can be made on facts rather than on a commit co
 - Live build: `f074efc3`, Dec 27 2026 13:21 SGT, still serving at
   https://neon-moonbridge-godot-v29.surge.sh/ (checked Dec 29 11:32 SGT: the page still serves the
   game shell and its title "Mochi and the Moon Bridge").
-- Current tree: `a51f7894` (Dec 29 11:23 SGT).
-- Commits since the live build: **419**, of which **129** are validated `[improve]` cycles.
-- Regression suite on the candidate tree: **116/116 passing**, 0 failed (`be78504c`,
-  which is docs-only on top of the last verified game tree `f311458f`).
+- Current tree: `f3b8f146` (Dec 29 13:34 SGT).
+- Commits since the live build: **441**, of which **131** are validated `[improve]` cycles.
+- Regression suite on the candidate tree: **116/116 passing**, 0 failed at 13:29 SGT (`ad12a8b2`,
+  docs-only on top of the last verified game tree `bea21b62`).
 - Candidate artifact: a Web export of the current tree, exported Dec 29 11:32 SGT and driven in
   Chrome at 390x844 (menu, run, pause card, tab switch away and back - the pause card is still up
   with the corner button reading RESUME, `docs/sprint-shots/c2399ec-candidate-tabreturn.png`). It
@@ -65,7 +65,7 @@ live in this build, not only in the source tree.
 
 ## The shape of the rest
 
-One hundred validated changes, each with a before/after or a measured probe in
+More than a hundred validated changes, each with a before/after or a measured probe in
 `docs/sprint-log.md`. The ones a player is most likely to notice:
 
 - **Reduced motion and light mode now actually hold the scenery still** - chapter decoration,
@@ -85,6 +85,9 @@ One hundred validated changes, each with a before/after or a measured probe in
 - **Two opt-in comfort settings**: softer Shadow dimming and bigger action words.
 - **Cards cannot be skipped by accident**: a jump press still in flight when a results card
   appears no longer restarts the run before the player reads their score.
+- **A returning player's own data comes across**: the old build's scores, runs, journey and
+  gold import once into the new save, the new build's own settings win where both exist, and the
+  stats sheet no longer says "no run totals yet" on top of a list of the runs it just imported.
 
 ## What the live build still shows that this tree fixes
 

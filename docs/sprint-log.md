@@ -13822,3 +13822,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Result: **40 transitions, 0 problems**, and the scene's child count stays bounded (max 138). No leak, no stale field, and light mode frees the props every time it is switched on.
 - Probe trap worth recording: the scene also holds a fixed set of decorative MultiMeshes that carry a `kind`, so counting "MultiMesh children vs tracked batches" reports a constant offset - compare the offset instead of the absolute numbers, and skip nodes that are queued for deletion.
 - Added to `docs/tools/run-probes.sh`. Verdict: no defect.
+
+## C2400t - gold accents unlock in the run that earns them (clean)
+- Probe `docs/sprint-probes/c2400t-gold-unlock.gd`: before any gold run, Settings reads "Gold accents (locked)" and the row is disabled. A RUSH run taken past 250m and 10 treats unlocks it in the same run - `gold_unlocked` true, the banner reads "GOLD ACCENTS UNLOCKED - 250m + 10 treats" - and the next Settings visit shows "Gold accents" enabled, with no reload needed.
+- Probe trap: the gold check runs in the endless update loop, not in `finish_run()`, so a probe that sets distance/treats and calls `finish_run()` directly never trips it (the first version of this check did exactly that and looked like a broken unlock). Also `options.gold_unlocked` is not the in-memory field - the unlock lives in the `gold_unlocked` variable and reaches the save through a duplicate of `options`.
+- Verdict: no defect.

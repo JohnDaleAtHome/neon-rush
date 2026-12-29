@@ -13,6 +13,10 @@ in it is a human playtest.
 - What a returning player gets: 511 commits since the previous live build
   (`f074efc3`), 143 of them validated improvements. Full list in
   `docs/deploy-candidate.md` and `docs/sprint-log.md`.
+- Nothing is queued behind a deploy. Since `d29f9c26` the only files changed
+  under `godot/` are `test_daily_ritual.gd` (three counter asserts) and
+  `tools/perf_probe.gd` (a re-baselined cap), so the live build is current and
+  a redeploy would change nothing a player sees.
 
 ## Verified on the live build today (not just in-engine)
 

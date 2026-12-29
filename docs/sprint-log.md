@@ -13459,3 +13459,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
   - Player parked in lane 0: hazards appear in lane 0 and the run ends at 64m.
 - So the spawner does use the lane a player is standing in - it killed the runs parked in lanes 0 and 2. What today's route never does is place a hazard in the CENTRE lane at all, whoever is standing there. A stationary player in the centre therefore clears 300m for free.
 - The open question for Vic is narrower and sharper than the first report: does the Daily route generator leave one lane hazard-free for the whole 300m (in which case every Daily is clearable by standing in the safe lane), or is this date's route a one-off? Either way it is difficulty, so nothing is patched.
+
+## Hourly full suite - 116/116 on ad12a8b2
+- 13:29 SGT: `116/116 passed; 0 failed` on the tree at ad12a8b2 (docs-only since the C2399en code change at bea21b62, so the code under test is the stats-copy change plus the C2399ed guide line). Logs /tmp/logs-c2399et.

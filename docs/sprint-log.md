@@ -13577,3 +13577,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Suite after the withdrawal, 15:20 SGT on the corrected tree
 - Full suite with the duplicate test removed: 116/116 passed, 0 failed (/tmp/logs-c2399fi).
+
+## C2399fj - the candidate export is refreshed to this tree (evidence, no game change)
+- Today's four text changes (C2399ew, C2399ey, C2399fc, C2399fd, C2399fg) had left the deploy candidate export behind the tree, which the deploy note had to caveat. Re-exported the release build from `20bd3104` at 15:24 SGT and booted it in Chrome at 390x844: the menu comes up normally and the open mode picker shows the new single-separator labels ("STORY · Moon Bridge · 6 chapters", "CHILL · gentle", "CHASE · outrun the Shadow", "DAILY · 300m goal"), so the artifact now carries every copy change of the day.
+- Shots `docs/sprint-shots/c2399fj-candidate-refresh-menu.png`, `-picker.png`. Nothing published; the live build is still `f074efc3`.

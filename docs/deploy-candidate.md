@@ -13,8 +13,12 @@ tree would ship, so the decision can be made on facts rather than on a commit co
 - Commits since the live build: **460**, of which **135** are validated `[improve]` cycles.
 - Regression suite on the candidate tree: **116/116 passing**, 0 failed at 14:57 SGT
   (`2c7561d5`; everything after it is docs and probes only).
-- Candidate artifact: a Web export of the current tree, exported Dec 29 12:45 SGT (the tree that
-  carries C2399en) and driven in Chrome at 390x844, 320x568 and 844x390: menu, all seven modes
+- Candidate artifact: a fresh Web export of the current tree, exported Dec 29 15:24 SGT from
+  `20bd3104`, booted in Chrome at 390x844 (menu and the open mode picker, which shows the new
+  single-separator labels: "STORY · Moon Bridge · 6 chapters", "CHILL · gentle", "DAILY · 300m
+  goal" - `docs/sprint-shots/c2399fj-candidate-refresh-menu.png` and `-picker.png`), so the
+  artifact carries every copy change of Dec 29. The earlier export (Dec 29 12:45, the tree that
+  carries C2399en) was driven in Chrome at 390x844, 320x568 and 844x390: menu, all seven modes
   started, pause card, tab switch away and back, a Daily run played to its clear card, a Daily
   replay crashed on a tall block, the run-over card at 320 wide, the stats sheet before and after
   the copy fix, the old-build import, and keyboard-only menu navigation. Shots in

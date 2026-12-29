@@ -5327,6 +5327,7 @@ func update_hud():
   var top_line := "%s  %s %s" % [display_mode(mode), format_result_number(int(score)), "pt" if int(score) == 1 else "pts"]
   if mode == "chase":
    top_line += "  /  " + ("LAST HEART" if running and hearts == 1 else "%d %s" % [hearts, "HEART" if hearts == 1 else "HEARTS"])
+
   # C1919: the third cell was a bare clock ("26 m  0 treats  16s"), the last
   # HUD number with no label, while Story and Mission both say "Time 16s".
   # Name it here too so the cell reads as the run clock at a glance.
@@ -5356,6 +5357,14 @@ func update_hud():
    hud.text += "\nShadow %.1fm · TOO CLOSE in %s" % [display_shadow_gap(), shadow_warning_eta()]
   else:
    hud.text += "\nShadow %.1fm back" % display_shadow_gap()
+ # C2400g: a held mint shield read only as the bubble around Mochi and the
+ # ground ring. With Fewer visual effects on, or in a busy frame, a player could
+ # not tell whether the one hit they have is still in hand. It gets a line of
+ # its own rather than riding the mode line: that line already sits within 11px
+ # of the pause button at a five-figure score (C2192), and the shield cue would
+ # push it under the button exactly when the run is busiest.
+ if shield and running:
+  hud.text += "\nSHIELD %ds" % maxi(1, ceili(shield_time))
  # W26 cycle 27: shadow proximity warning - the Shadow line names the danger
  # when the shadow nearly catches Mochi (display only; chase tuning untouched).
  # W26 cycle 186: the fight is won once the finale starts - stop printing

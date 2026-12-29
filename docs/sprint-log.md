@@ -13590,3 +13590,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Hourly suite, 15:27 SGT on b104e58b
 - Full 116-test suite on the exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399fl).
+
+## Live build still serving, 15:32 SGT
+- Fetched https://neon-moonbridge-godot-v29.surge.sh/ : title "Mochi and the Moon Bridge", the canvas fallback line and the splash image all come back, so the public link is still the `f074efc3` build and still serving. No change made.

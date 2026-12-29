@@ -7,8 +7,9 @@ tree would ship, so the decision can be made on facts rather than on a commit co
 ## Numbers
 
 - Live build: `f074efc3`, Dec 27 2026 13:21 SGT, still serving at
-  https://neon-moonbridge-godot-v29.surge.sh/ (checked Dec 29 11:32 SGT: the page still serves the
-  game shell and its title "Mochi and the Moon Bridge").
+  https://neon-moonbridge-godot-v29.surge.sh/ (checked again Dec 29 15:32 SGT: the page still
+  serves the game shell, its title "Mochi and the Moon Bridge", the canvas fallback and the splash
+  image).
 - Current tree: `5aec7bd7` (Dec 29 15:00 SGT).
 - Commits since the live build: **460**, of which **135** are validated `[improve]` cycles.
 - Regression suite on the candidate tree: **116/116 passing**, 0 failed at 14:57 SGT

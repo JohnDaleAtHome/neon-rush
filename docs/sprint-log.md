@@ -13541,3 +13541,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Evidence: the guide's GUARDIAN FIGHTS section rendered at 390x844 before and after (`docs/sprint-shots/c2399fd-guide-before.png`, `-after.png`), the sentence in place after "Missing stars is safe."; probe `docs/sprint-probes/c2399fd-guide-double-catch.gd` reports whether the wording is present and scrolls to it.
 - The sentence sits after the substrings `test_how_to_play.gd` asserts, so no test text changed; `test_how_to_play`, `test_game_feel` and `test_story_voice` green, then the full 116-test suite on this exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399fd2).
 - Verdict: improved.
+
+## C2399fe - the mode list in landscape, with today's separator change (clean, no patch)
+- The picker is the tallest popup the menu opens (seven rows) and landscape has the least vertical room, so it is the case where the list could run off the canvas. Re-rendered after C2399ew since the labels changed.
+- At 844x390 (canvas 1082x500) the popup is 412x253 at (653,243): all seven rows visible, right edge 1065 of 1082, bottom 496 of 500 - inside, with the usual 4px pull-up margin from `clamp_popup_on_screen`. Every row shows the new single separator ("CHILL · best 900 pts", "CHASE · best 820m", "DAILY clear · best 900 pts · 3d streak"). Shot `docs/sprint-shots/c2399fe-picker-landscape.png`; probe `docs/sprint-probes/c2399fe-picker-landscape.gd`.
+- Verdict: no defect.

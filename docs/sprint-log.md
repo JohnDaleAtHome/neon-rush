@@ -13830,3 +13830,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 
 ## Hourly full suite - 116/116 on 8fb7daf8 (Dec 29, 19:50 SGT)
 - Full `godot/test_*.gd` run on the current tree: **116/116 passed, 0 failed**, no assertion failures.
+
+## C2400u - the checkpoint retry keeps what it says it keeps (clean)
+- Shadow Comet is the one mode with a checkpoint, and its catch card promises "N of M bridge pieces safe". Probe `docs/sprint-probes/c2400u-checkpoint-retry.gd` takes a story-5 run to a catch with four pieces held: the card reads "Shadow caught you: 2 hearts left. Treats repel Shadow. Hits draw it in. 4 of 5 bridge pieces safe." with the action RETRY CHECKPOINT.
+- Retrying restores the run exactly as promised - still level 5, **still 4 of 5 pieces**, hearts back to 3, score and distance reset to a fresh run (21 pts / 10m after a few frames), running and not paused. Progress is not lost and a cleared chapter is not handed back.
+- Verdict: no defect.

@@ -14128,3 +14128,9 @@ Meadow is the in-scope fix (no visual change, validated with this probe plus a
 pixel diff against the current build). Stripping more dressing in light mode
 would also clear the cap but it changes what the escape hatch looks like, so it
 stays Vic's call.
+
+### Suite checkpoint 22:10 SGT Dec 29
+
+Full regression on the tree at 55ced55d: 116/116 passed, 0 failed, three batches
+(45 + 40 + 31), fresh logs dir /tmp/logs-c2400ah. Game code unchanged since
+8fb7daf8; everything since is docs, probes and shots.

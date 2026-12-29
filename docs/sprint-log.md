@@ -13587,3 +13587,6 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Every card fits: the message block is 6-8 lines and ends by y=350 of the 844-tall canvas, the action button's bottom edge sits at 814 of 844, and each card carries its own verb (TAKE MOON DEW VIAL, LIFT SILVER LANTERN, HELP THE FIREFLY, SPEAK KINDLY TO THE TURTLE, OFFER A MOCHI) with the next chapter named on the line above it.
 - Shots `docs/sprint-shots/c2399fk-chapter1-clear-320.png`, `-chapter5-clear-320.png`; probe `docs/sprint-probes/c2399fk-chapter-cards-320.gd`.
 - Verdict: no defect.
+
+## Hourly suite, 15:27 SGT on b104e58b
+- Full 116-test suite on the exact tree: 116/116 passed, 0 failed (/tmp/logs-c2399fl).

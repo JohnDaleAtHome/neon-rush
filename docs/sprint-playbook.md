@@ -108,6 +108,26 @@ tree, record the tested commit and the 115/115 result in docs/sprint-log.md,
 then push. If testing stalls, keep preparing local changes instead of pushing
 early. Docs-only [sprint] commits may follow a verified tree unchanged.
 
+### Live-build save coverage, verified Dec 29 (do not redo)
+All four paths below were driven in real Chrome against the deployed build
+(commit d29f9c26, https://neon-moonbridge-godot-v29.surge.sh/) at 390x844 and
+read back from the build's own localStorage. Each is logged with its shots:
+- a previous-build save loads and renders: C2400y (journey + stats keys).
+- a run finished in the live build writes a record that survives a reload and
+  shows in THIS BROWSER STATS: C2400z (Daily cleared 301m / 902 pts).
+- the Daily replay keeps the record honest: C2400aa (two history rows, best and
+  streak unchanged by the replay, totals counted once per run).
+- a mid-run reload loses the run and nothing else: C2400ab (save still empty
+  after the reload, page playable).
+Traps from that work: tap targets must be measured from the PNG pixels (on a
+390x844 canvas the menu button tops sit at y 365, 444, 477, 529, 577 and 625 -
+centres 392, 458, 501, 551, 599, 647; eyeballing them put THIS BROWSER STATS
+~45px low and made a working button look dead). A screenshot
+taken inside the results card's 1.0s count-up shows a score below the saved one
+next to the final comparison line - that is the animation. And a chrome started
+with `setsid nohup` survives the bash call, which is the only way to drive a
+full Daily run (~85s) across the 120s call limit; poll its log in later calls.
+
 ## Idea queue (append as found; newest at the bottom)
 - Dec 29, the guide-gap vein is mostly mined: three notices the game printed without the
   guide explaining them were fixed (C2399fc SO CLOSE! CHAIN LOST, C2399fd DOUBLE/TRIPLE

@@ -13911,3 +13911,9 @@ BROWSER STATS look like it ignored taps. The button's real rect is y 625-668;
 taps at 690 were simply below it. Measure the row borders from the PNG pixels
 (bright horizontal bands at a column inside the button) before calling a tap
 target dead.
+
+### Suite checkpoint 20:31 SGT Dec 29 (after C2400z)
+
+Full regression on the tree at 9bdbf6e4 (game code unchanged since 8fb7daf8 at
+19:50; everything after that is docs): 116/116 passed, 0 failed, three batches
+(45 + 40 + 31) with a fresh logs dir /tmp/logs-c2400z.

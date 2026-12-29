@@ -13390,3 +13390,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - THIS BROWSER STATS: RECENT RUNS lists "CLASSIC 412 pts / 1,234m / 9 treats / 3m 20s · BEST · LONGEST · 14 Nov 2023" and "CHILL 88 pts / 640m / 3 treats / 1m 30s", and MODE RECORDS reads "STORY Best score: 640 pts", "CHILL Best score: 88 pts / Longest distance: 640m / Most treats: 3 / Longest time: 1m 30s" - the millisecond timestamps convert to the right dates and the old `orbs` map to treats.
 - "No run totals yet" is correct there: the seed carried no `totals` block, which is the separate `import_legacy_totals` path.
 - Verdict: no defect. Shots: docs/sprint-shots/c2399ei-legacy-menu.png, -legacy-stats.png.
+
+## C2399ej - an engine save is never overwritten by the old build's options (verified, no patch)
+- `import_legacy_preferences` is meant to merge old-build settings only for a player who has no engine save yet. The other half of that rule had not been checked in a browser: a player who has both must keep the settings they chose in the new build.
+- Seeded one profile with both an old `neonrush_options` (`{"mode":"mission","large":true,"contrast":true,"banners":false}`) and an engine `neonrush_godot_options_v2` (`{"last_mode":"daily"}`), then loaded the release export.
+- The menu came up on Daily ("START DAILY", picker "DAILY - 300m goal"), not the old build's Mission, and the engine options written back after boot read `last_mode:"daily"`, `large:false`, `contrast:false`, `banners:true` - so none of the old values leaked in. Verdict: no defect. Shot: docs/sprint-shots/c2399ej-engine-options-win.png.

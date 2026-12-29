@@ -13409,3 +13409,7 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - `apply_system_motion` reads `prefers-reduced-motion` at boot and the Settings sheet promises "System follows your device in a browser." Only the in-engine half had been checked; the real media query in a real browser had not.
 - Emulated `prefers-reduced-motion: reduce` before loading the release export: Settings -> MOTION AND EFFECTS reads "Motion: system preference" with "Reduced motion is active." Emulated `no-preference` and reloaded: the same row reads "Full motion is active." `matchMedia` returned true/false respectively, so the query really flipped and the game followed it.
 - Shots: docs/sprint-shots/c2399el-reduced-motion.png, -full-motion.png. Verdict: no defect.
+
+## C2399em - keyboard-only menu in the browser (clean, no patch)
+- At 1280x720 in the release export: BEGIN JOURNEY carries the bright focus ring as the default focus, Tab walks to the mode picker, NEW STORY JOURNEY and TURN SOUND ON (the ring follows each), and Enter on the focused TURN SOUND ON flips the label to TURN SOUND OFF with the icon changing to the on speaker - so a keyboard-only player can reach and activate every menu control without a mouse. The focus ring from C1874 is clearly visible against the gold primary style, which is what that change was for.
+- Shots: docs/sprint-shots/c2399em-keyboard-focus.png (TURN SOUND ON focused), -keyboard-enter.png (after Enter). Verdict: no defect.

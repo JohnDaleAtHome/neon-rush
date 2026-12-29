@@ -13333,3 +13333,8 @@ events or in-engine calls. All of it on the build that carries C2399bg, 390x844 
 - Two follow-ups to C2399dw. First, the RUN HISTORY page at 320x568 with a full page of rows: the longest line the game can write fits without clipping and the page scrolls (`docs/sprint-shots/c2399dw-history-320.png`). The "Showing 5 of 6 saved runs" line in that shot is correct - the page shows the newest five until "Show all N runs" is on (`main.gd:8832`).
 - Second, resume cost: `docs/sprint-probes/c2399dx-resume-hitch.gd` measures wall-clock time per frame. Ordinary running averages 0.34ms with a 1.25ms worst frame; the 40 frames after a RESUME average 0.38ms with a 1.07ms worst, and the first frame after resuming is 0.53ms. The resume path does not cost the player a jerk.
 - Verdict: no defect found, no patch.
+
+## C2399dy - what BEGIN JOURNEY costs before the first frame (baseline, no patch)
+- Measured `start_level()` in four modes, each started twice (`docs/sprint-probes/c2399dy-run-start.gd`): Story 136-148ms, Daily 134ms, Mission 135ms, endless (normal) 15.6-15.8ms, with the frames after it ordinary (0.2-1.3ms).
+- So the world-building modes pay ~120ms more than the endless ones on every start, repeat runs included, and it is not a one-time asset load. That is ~8 frames between the tap and the first frame - not a hitch at 60fps here, but it is the number to check first if a slow-phone report ever arrives.
+- Verdict: measured, no defect, no patch. The cost is world construction, so cutting it is a real optimization cycle rather than a polish edit.

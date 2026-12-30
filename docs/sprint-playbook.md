@@ -373,6 +373,13 @@ Each of these has a logged entry with evidence; re-open only with new evidence.
   on the player, or `g.set_physics_process(false)` plus a manual x set right
   before the capture), not just an x assignment at setup.
 
+- Probe trap (multi-touch, Dec 30): CDP cannot fake a second finger cleanly. A
+  second `Input.dispatchTouchEvent` touchStart that lists both active points
+  re-presses index 0, so the first pad drops its pressed state and the frame
+  shows neither pad down. Do not read a "second finger ignored" result off CDP;
+  measure two-thumb input with an in-engine probe (`c2400ay-second-finger-pad.gd`)
+  instead.
+
 ## C1961 - chip-settle regression test, level-cleared card verified (Dec 25 12:39 SGT)
 - Added `godot/test_chip_settle.gd`: for easy, normal, hard and chase it starts a
   run, sets a score/distance, calls `finish_run` and asserts the HUD chip's best row

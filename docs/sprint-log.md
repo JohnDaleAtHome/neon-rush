@@ -14605,3 +14605,29 @@ defect - I am not changing input plumbing on a guess, and the in-engine path is
 already correct.
 
 Suite 116/116 passed, 0 failed on the tree at ecbdc008 (unchanged this cycle).
+
+## C2400ba - short landscape (844x360) is clean, and the multi-touch harness trap (10:25 SGT Dec 30)
+
+Sweep, no code change.
+
+844x360 is the viewport a phone actually has in landscape once the browser chrome
+is up, which is shorter than the 844x390 already swept. On live d29f9c26:
+
+- Menu: two-column as at 1024x768, art panel 20-465 wide, button column right.
+  All six rows fit between y 116 and y 327, the description wraps to two lines
+  and nothing clips. Shot: docs/sprint-shots/c2400ba-menu-844x360.png
+- Run: HUD chip top-left, PAUSE top-right, teaching banner centred and clear of
+  the chip, pad row along the bottom with 8px under it, no overlap.
+  Shot: docs/sprint-shots/c2400ba-run-844x360.png
+
+Multi-touch, second attempt, and a harness trap worth writing down: a second CDP
+touchStart that lists both active points makes the first pad lose its pressed
+state as well (both pads read unpressed in the frame, so the dispatch is
+re-pressing index 0 rather than adding a finger). That makes CDP a bad instrument
+for two-thumb input - it cannot tell a game that ignores a second finger from a
+harness that never delivered one. The in-engine probe
+`c2400ay-second-finger-pad.gd` stays the only trustworthy measurement of that
+path, and it says the pads handle a second finger correctly. Question stays open
+on the web build, not a defect, no change made.
+
+Suite 116/116 passed, 0 failed on the tree at b7115074 (unchanged this cycle).

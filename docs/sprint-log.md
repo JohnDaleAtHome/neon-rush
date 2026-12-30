@@ -14894,3 +14894,36 @@ Counting: this is a follow-up to C2400bi's class (the keyboard half on a device
 without a keyboard), so it does not count toward the daily 100.
 
 Suite 119/119 passed, 0 failed on this tree (44 + 74 + test_difficulty_matrix).
+
+## C2400bn - the run banner and the status strip name the controls the device has (00:25 SGT Dec 31)
+
+Improvement, display-only. C2400bm fixed the cards; the two live surfaces a phone
+player reads while running still named a key. A Mission's frost crossing banner read
+"Arches: SLIDE or Down. / Low blocks: JUMP or Space." and the status strip read
+"STAY GROUNDED · THEN JUMP/SPACE" / "JUMP/SPACE AT SHADOW BAR" during the eclipse
+ring, on a device with no Space bar and no arrow keys.
+
+Now the same `touch_hint_text` transform runs at those builders:
+`guardian_bolt_jump_cue`, `frost_crossing_controls`, `mission_frost_controls`,
+`pause_sea_exit_controls`, and the four eclipse-ring status-strip lines. The phrase
+list gained the upper-case forms the strip uses ("JUMP/SPACE", "STAY GROUNDED · THEN
+SWIPE UP/SPACE"), so one transform covers both cases.
+
+Rendered proof, same in-engine build, 390x844, matched pair - only the low-block line
+changes, the banner box and the GO! cue underneath are untouched:
+docs/sprint-shots/c2400bn-banner-desktop-390x844.png,
+docs/sprint-shots/c2400bn-banner-touch-390x844.png
+Probe: docs/tools/c2400bn-live-cues.gd (the banner is set from the real builder, so
+this is the shipped string, not a hand-written one).
+
+Not captured: the eclipse-ring strip's own frame. The mission HUD recomputes
+`mission_phase` from the mochi count inside `_process`, so a probe that forces phase 2
+gets phase 0's "GATHER MOCHI" line back and the eclipse branch never runs. The four
+strip lines are wired through the same transform and the transform's upper-case forms
+are asserted in the suite; the strip itself still needs a real phase-2 run to shoot.
+
+`godot/test_touch_card_text.gd` extended: the bolt cue, both crossing banners and the
+upper-case strip wording, each checked on both device settings and against the desktop
+string so only the hint half changes. Suite 119/119 passed, 0 failed on this tree.
+
+Counting: follow-up to C2400bi's class again, so it does not count toward the 100.

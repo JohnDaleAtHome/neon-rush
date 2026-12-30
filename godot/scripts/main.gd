@@ -2623,6 +2623,11 @@ func touch_hint_text(text: String, touch: bool = false) -> String:
   ["swipe up/Space", "swipe up"],
   ["JUMP or Space", "JUMP"],
   ["JUMP/Space", "JUMP"],
+  ["SWIPE UP OR PRESS SPACE", "SWIPE UP"],
+  ["SWIPE UP OR SPACE", "SWIPE UP"],
+  ["SWIPE UP/SPACE", "SWIPE UP"],
+  ["JUMP OR SPACE", "JUMP"],
+  ["JUMP/SPACE", "JUMP"],
  ]:
   out = out.replace(pair[0], pair[1])
  return out
@@ -5119,6 +5124,10 @@ func guardian_bolt_blocks_lineup(bolt_lane: int) -> bool:
  return bolt_lane >= 0 and (boss_lane == bolt_lane or (lane - bolt_lane) * (boss_lane - bolt_lane) < 0)
 
 func guardian_bolt_jump_cue(shield_state: String) -> String:
+ # C2400bn: the cue names the control the device has.
+ return touch_hint_text(guardian_bolt_jump_cue_text(shield_state), touch_hints())
+
+func guardian_bolt_jump_cue_text(shield_state: String) -> String:
  var input_hint := "JUMP/SPACE NEAR BOLT" if options.buttons else "SWIPE UP/SPACE NEAR BOLT"
  return "SHIELD %s · %s" % [shield_state, input_hint]
 
@@ -5181,6 +5190,10 @@ func mission_guardian_intro() -> String:
  return "Match its lane: LEFT/RIGHT or ←/→.\nTap FIRE: 2 hits per shield opening." if options.buttons else "Match its lane: swipe left/right or ←/→.\nFIRE or F: 2 hits per shield opening."
 
 func pause_sea_exit_controls() -> String:
+ # C2400bn: the card names the control the device has.
+ return touch_hint_text(pause_sea_exit_controls_text(), touch_hints())
+
+func pause_sea_exit_controls_text() -> String:
  var jump_input := "JUMP or Space." if options.buttons else "swipe up or Space."
  var slide_input := "SLIDE or Down." if options.buttons else "swipe down or Down key."
  # Prioritize the approaching obstacle in the current lane, not one the
@@ -5192,6 +5205,10 @@ func pause_sea_exit_controls() -> String:
  return "Left wave: %s\nRight arch: %s" % [jump_input, slide_input]
 
 func frost_crossing_controls(live := false) -> String:
+ # C2400bn: the crossing banner names the control the device has.
+ return touch_hint_text(frost_crossing_controls_text(live), touch_hints())
+
+func frost_crossing_controls_text(live := false) -> String:
  var arch_input := "SLIDE or Down." if options.buttons else "swipe down or Down key."
  var low_input := "JUMP or Space." if options.buttons else "swipe up or Space."
  # Highlight only a nearby obstacle ahead in the current lane. This does not predict a collision.
@@ -5216,6 +5233,10 @@ func live_frost_crossing_controls() -> String:
  return frost_crossing_controls(true)
 
 func mission_frost_controls() -> String:
+ # C2400bn: the crossing banner names the control the device has.
+ return touch_hint_text(mission_frost_controls_text(), touch_hints())
+
+func mission_frost_controls_text() -> String:
  if not options.buttons: return "Arches: swipe down or Down key.\nLow blocks: swipe up or Space."
  return "Arches: SLIDE or Down.\nLow blocks: JUMP or Space."
 
@@ -5589,10 +5610,10 @@ func update_hud():
   if finale:
    progress_label.text = live_starlight_cue()
   elif eclipse_ring_event == "telegraph":
-   progress_label.text = "STAY GROUNDED · THEN JUMP/SPACE" if options.buttons else "STAY GROUNDED · THEN SWIPE UP/SPACE"
+   progress_label.text = touch_hint_text("STAY GROUNDED · THEN JUMP/SPACE" if options.buttons else "STAY GROUNDED · THEN SWIPE UP/SPACE", touch_hints())
    if not paused: message.text = "NO SAFE LANE"
   elif eclipse_ring_event == "incoming":
-   progress_label.text = "JUMP/SPACE AT SHADOW BAR" if options.buttons else "SWIPE UP/SPACE AT SHADOW BAR"
+   progress_label.text = touch_hint_text("JUMP/SPACE AT SHADOW BAR" if options.buttons else "SWIPE UP/SPACE AT SHADOW BAR", touch_hints())
    if not paused: message.text = "ECLIPSE RING - ALL LANES"
   else:
    progress_label.text = guardian_shield_cue()
@@ -5656,10 +5677,10 @@ func update_hud():
    progress_label.text = guardian_bolt_jump_cue("CLOSED") if in_aim_lane else aim_cue
   elif eclipse_ring_event=="telegraph":
    message.text="NO SAFE LANE"
-   progress_label.text="STAY GROUNDED · THEN JUMP/SPACE" if options.buttons else "STAY GROUNDED · THEN SWIPE UP/SPACE"
+   progress_label.text=touch_hint_text("STAY GROUNDED · THEN JUMP/SPACE" if options.buttons else "STAY GROUNDED · THEN SWIPE UP/SPACE", touch_hints())
   elif eclipse_ring_event=="incoming":
    message.text="ECLIPSE RING - ALL LANES"
-   progress_label.text = "JUMP/SPACE AT THE SHADOW BAR" if options.buttons else "SWIPE UP/SPACE AT THE SHADOW BAR"
+   progress_label.text = touch_hint_text("JUMP/SPACE AT THE SHADOW BAR" if options.buttons else "SWIPE UP/SPACE AT THE SHADOW BAR", touch_hints())
   elif guardian_aim_event=="released" or last_open:
    var bolt_lane := approaching_guardian_bolt_lane()
    message.text = ""

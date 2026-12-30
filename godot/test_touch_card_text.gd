@@ -46,5 +46,23 @@ func run():
 	g.show_beat("RUN OVER", "A low block ended the run.\nLow block: JUMP or Space as it nears.", "RETRY")
 	assert(g.message.text.contains("Low block: JUMP or Space as it nears."), g.message.text)
 	g.touch_hints_override = -1
+	# C2400bn: the live cues on the status strip and the run banner too.
+	g.touch_hints_override = 0
+	var desk_bolt: String = g.guardian_bolt_jump_cue("OPEN")
+	var desk_frost: String = g.frost_crossing_controls()
+	var desk_mission: String = g.mission_frost_controls()
+	g.touch_hints_override = 1
+	assert(g.guardian_bolt_jump_cue("OPEN") == desk_bolt.replace("JUMP/SPACE", "JUMP"), g.guardian_bolt_jump_cue("OPEN"))
+	assert(not g.guardian_bolt_jump_cue("OPEN").contains("Space"), g.guardian_bolt_jump_cue("OPEN"))
+	assert(not g.frost_crossing_controls().contains("Space"), g.frost_crossing_controls())
+	assert(not g.mission_frost_controls().contains("Space"), g.mission_frost_controls())
+	assert(g.frost_crossing_controls() == desk_frost.replace("JUMP or Space", "JUMP"), g.frost_crossing_controls())
+	assert(g.mission_frost_controls() == desk_mission.replace("JUMP or Space", "JUMP"), g.mission_frost_controls())
+	# C2400bn: the status strip's own wording, which is upper case.
+	assert(g.touch_hint_text("STAY GROUNDED · THEN JUMP/SPACE", true) == "STAY GROUNDED · THEN JUMP")
+	assert(g.touch_hint_text("JUMP/SPACE AT SHADOW BAR", true) == "JUMP AT SHADOW BAR")
+	assert(g.touch_hint_text("STAY GROUNDED · THEN SWIPE UP/SPACE", true) == "STAY GROUNDED · THEN SWIPE UP")
+	assert(g.touch_hint_text("JUMP/SPACE AT SHADOW BAR", false) == "JUMP/SPACE AT SHADOW BAR")
+	g.touch_hints_override = -1
 	print("PASS a card names only the controls the device has")
 	quit(0)

@@ -14969,3 +14969,23 @@ docs/sprint-shots/c2400bp-strip-touch-390x844.png,
 docs/sprint-shots/c2400bp-strip-touch-320x568.png
 Probe: docs/tools/c2400bp-strip.gd (hearts are raised so the 18s crossing can run
 unattended; nothing else is forced).
+
+## C2400bq - the fight's first line names the pads (02:26 SGT Dec 31)
+
+Improvement, display-only. The guardian fight opens with "Match its lane: LEFT/RIGHT
+or ←/→." - and on a phone the arrow keys are not there. The lane line now branches:
+a touch device reads "Match its lane: LEFT/RIGHT." and keeps "Tap FIRE: 2 hits per
+shield opening." Desktop wording is unchanged, arrow keys and all.
+
+Rendered proof, same in-engine build, 390x844, matched pair - only the first line
+changes, the FIRE line and the banner box are identical:
+docs/sprint-shots/c2400bq-guardian-intro-desktop-390x844.png,
+docs/sprint-shots/c2400bq-guardian-intro-touch-390x844.png
+Probe: docs/tools/c2400bq-intro.gd (PROBE: the banner is set from the real builder
+while the run stands at the fight's start, so the strip under it still reads the
+gather line - that row is the probe's, not the shipped fight's).
+
+`godot/test_touch_card_text.gd` asserts both wordings and that no arrow glyph
+survives on touch. Suite 119/119 passed, 0 failed on this tree.
+
+Counting: fourth cycle of C2400bi's class, so a follow-up and not counted.

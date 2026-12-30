@@ -72,6 +72,12 @@ func run():
 	assert(g.touch_hint_text("Tall: swipe sideways or Left/Right. No jump.", true) == "Tall: swipe sideways. No jump.")
 	assert(g.touch_hint_text("SLIDE or Down as it nears.", true) == "SLIDE as it nears.")
 	assert(g.touch_hint_text("Arches: SLIDE or Down.", false) == "Arches: SLIDE or Down.")
+	# C2400bq: the fight's opening line on a phone.
+	g.touch_hints_override = 0
+	assert(g.mission_guardian_intro() == "Match its lane: LEFT/RIGHT or ←/→.\nTap FIRE: 2 hits per shield opening.", g.mission_guardian_intro())
+	g.touch_hints_override = 1
+	assert(g.mission_guardian_intro() == "Match its lane: LEFT/RIGHT.\nTap FIRE: 2 hits per shield opening.", g.mission_guardian_intro())
+	assert(not g.mission_guardian_intro().contains("←"), g.mission_guardian_intro())
 	g.touch_hints_override = -1
 	print("PASS a card names only the controls the device has")
 	quit(0)

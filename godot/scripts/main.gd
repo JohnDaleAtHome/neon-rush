@@ -5195,7 +5195,12 @@ func mission_guardian_intro() -> String:
  # C2232: the fight's opening lesson named the F key on touch layouts too.
  # The button line already branches; the fire line now names the button the
  # player actually has, so the first instruction of the fight is followable.
- return "Match its lane: LEFT/RIGHT or ←/→.\nTap FIRE: 2 hits per shield opening." if options.buttons else "Match its lane: swipe left/right or ←/→.\nFIRE or F: 2 hits per shield opening."
+ # C2400bq: the arrow keys are not on a phone, so the first line of the fight
+ # names the pads it does have.
+ var lane_hint := "LEFT/RIGHT or ←/→" if options.buttons else "swipe left/right or ←/→"
+ if touch_hints():
+  lane_hint = "LEFT/RIGHT" if options.buttons else "swipe left/right"
+ return "Match its lane: %s.\n%s" % [lane_hint, "Tap FIRE: 2 hits per shield opening." if options.buttons else "FIRE or F: 2 hits per shield opening."]
 
 func pause_sea_exit_controls() -> String:
  # C2400bn: the card names the control the device has.

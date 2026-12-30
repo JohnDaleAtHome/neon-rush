@@ -2628,6 +2628,14 @@ func touch_hint_text(text: String, touch: bool = false) -> String:
   ["SWIPE UP/SPACE", "SWIPE UP"],
   ["JUMP OR SPACE", "JUMP"],
   ["JUMP/SPACE", "JUMP"],
+  ["swipe down or Down key", "swipe down"],
+  ["Swipe down or press Down", "Swipe down"],
+  ["swipe down/Down", "swipe down"],
+  ["swipe sideways or Left/Right", "swipe sideways"],
+  ["SLIDE or Down", "SLIDE"],
+  [" or Down key", ""],
+  [" or Down", ""],
+  [" or Left/Right", ""],
  ]:
   out = out.replace(pair[0], pair[1])
  return out

@@ -14927,3 +14927,23 @@ upper-case strip wording, each checked on both device settings and against the d
 string so only the hint half changes. Suite 119/119 passed, 0 failed on this tree.
 
 Counting: follow-up to C2400bi's class again, so it does not count toward the 100.
+
+## C2400bo - no key names left on a phone (01:25 SGT Dec 31)
+
+Improvement, display-only. C2400bn dropped Space from the run banner and the status
+strip, and the shot that proved it showed what was left: "Arches: SLIDE or Down." -
+Down is a key. The same transform now drops the arrow-key half as well, so on a touch
+device the crossing banner reads "Arches: SLIDE." and the retry advice reads
+"Arch: swipe down." rather than "swipe down or Down key." Also covered: "swipe
+down/Down", "Swipe down or press Down", and "swipe sideways or Left/Right" (the tall
+block advice on the swipe layout).
+
+Rendered proof, same in-engine build, 390x844, matched pair - the banner box, the
+GATHER MOCHI line and the GO! cue underneath are unchanged:
+docs/sprint-shots/c2400bo-banner-desktop-390x844.png,
+docs/sprint-shots/c2400bo-banner-touch-390x844.png
+
+`godot/test_touch_card_text.gd` extended with the six key-name families, each
+asserted on touch and one on desktop. Suite 119/119 passed, 0 failed on this tree.
+
+Counting: third cycle of C2400bi's class, so a follow-up and not counted.

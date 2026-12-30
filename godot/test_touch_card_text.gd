@@ -13,7 +13,7 @@ func run():
 	assert(g.touch_hint_text(low, true) == "A low block ended the run.\nLow block: JUMP as it nears.")
 	assert(g.touch_hint_text(low, false) == low)
 	assert(g.touch_hint_text("Low: swipe up or press Space as it nears.", true) == "Low: swipe up as it nears.")
-	assert(g.touch_hint_text("Arch: SLIDE or Down.\nLow block: JUMP or Space.", true) == "Arch: SLIDE or Down.\nLow block: JUMP.")
+	assert(g.touch_hint_text("Arch: SLIDE or Down.\nLow block: JUMP or Space.", true) == "Arch: SLIDE.\nLow block: JUMP.")
 	assert(g.touch_hint_text("Bolt: LEFT/RIGHT at lock-on.\nOr JUMP/Space as it nears.", true) == "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP as it nears.")
 	assert(g.touch_hint_text("Ring: all lanes.\nSwipe up/Space at the shadow bar.", true) == "Ring: all lanes.\nSwipe up at the shadow bar.")
 	# Applying it twice must not keep chewing at the text.
@@ -56,13 +56,22 @@ func run():
 	assert(not g.guardian_bolt_jump_cue("OPEN").contains("Space"), g.guardian_bolt_jump_cue("OPEN"))
 	assert(not g.frost_crossing_controls().contains("Space"), g.frost_crossing_controls())
 	assert(not g.mission_frost_controls().contains("Space"), g.mission_frost_controls())
-	assert(g.frost_crossing_controls() == desk_frost.replace("JUMP or Space", "JUMP"), g.frost_crossing_controls())
-	assert(g.mission_frost_controls() == desk_mission.replace("JUMP or Space", "JUMP"), g.mission_frost_controls())
+	assert(g.frost_crossing_controls() == desk_frost.replace("JUMP or Space", "JUMP").replace("SLIDE or Down", "SLIDE"), g.frost_crossing_controls())
+	assert(g.mission_frost_controls() == desk_mission.replace("JUMP or Space", "JUMP").replace("SLIDE or Down", "SLIDE"), g.mission_frost_controls())
 	# C2400bn: the status strip's own wording, which is upper case.
 	assert(g.touch_hint_text("STAY GROUNDED · THEN JUMP/SPACE", true) == "STAY GROUNDED · THEN JUMP")
 	assert(g.touch_hint_text("JUMP/SPACE AT SHADOW BAR", true) == "JUMP AT SHADOW BAR")
 	assert(g.touch_hint_text("STAY GROUNDED · THEN SWIPE UP/SPACE", true) == "STAY GROUNDED · THEN SWIPE UP")
 	assert(g.touch_hint_text("JUMP/SPACE AT SHADOW BAR", false) == "JUMP/SPACE AT SHADOW BAR")
+	# C2400bo: "Down" and "Left/Right" are keys too - the crossing banner and the
+	# retry advice named them on a phone.
+	assert(g.touch_hint_text("Arches: SLIDE or Down.\nLow blocks: JUMP or Space.", true) == "Arches: SLIDE.\nLow blocks: JUMP.")
+	assert(g.touch_hint_text("Arch: swipe down or Down key.", true) == "Arch: swipe down.")
+	assert(g.touch_hint_text("Swipe down or press Down as it nears.", true) == "Swipe down as it nears.")
+	assert(g.touch_hint_text("Branch: swipe down/Down as it nears.", true) == "Branch: swipe down as it nears.")
+	assert(g.touch_hint_text("Tall: swipe sideways or Left/Right. No jump.", true) == "Tall: swipe sideways. No jump.")
+	assert(g.touch_hint_text("SLIDE or Down as it nears.", true) == "SLIDE as it nears.")
+	assert(g.touch_hint_text("Arches: SLIDE or Down.", false) == "Arches: SLIDE or Down.")
 	g.touch_hints_override = -1
 	print("PASS a card names only the controls the device has")
 	quit(0)

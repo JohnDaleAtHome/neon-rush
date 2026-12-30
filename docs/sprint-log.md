@@ -14835,3 +14835,26 @@ Rendered proof, same exported build served locally:
 `test_touch_hints.gd` now also checks that the desktop order is unchanged, that the
 touch order opens on TOUCH, and that every section appears exactly once in it.
 Suite 118/118 passed, 0 failed on this tree.
+
+## C2400bl - a run survives the window changing shape mid-flight (22:18 SGT Dec 30)
+
+Sweep, no code change. The live build already re-lays out the menu and the run when
+the page loads at a different size (C2400az, C2400ba), but a desktop player who drags
+the browser window or hits fullscreen mid-run changes the viewport without a reload.
+This drives the live build through that: story run at 1280x800, resize to 700x520,
+then to 1000x420, then back to 1280x800, one frame captured after each settle.
+
+What holds in every frame:
+- the stats chip stays pinned top-left, all three lines readable, no clipping;
+- PAUSE stays top-right and reachable;
+- the opening banner stays centred and does not overlap the chip or PAUSE, and its
+  last line ("DEW 0 / 6 TO LIGHT THE LAUNCH PAD") stays inside the panel;
+- the JUMP cue and the three pads stay centred along the bottom with their margins
+  intact, and the pads keep their hit size at 1000x420 where the strip is shortest;
+- the scene letterboxes cleanly, the road and player stay on axis.
+
+Shots: docs/sprint-shots/c2400bl-resize-700x520.png,
+docs/sprint-shots/c2400bl-resize-1000x420.png,
+docs/sprint-shots/c2400bl-resize-back-1280x800.png
+
+Suite 118/118 passed, 0 failed on the tree at f4e7c8f6.

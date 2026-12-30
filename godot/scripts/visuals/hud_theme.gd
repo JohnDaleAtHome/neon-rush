@@ -56,45 +56,63 @@ const LEVEL_HINTS := [
 	"Three lights open the palace.",
 ]
 
-static func story_hint(level: int, buttons: bool) -> String:
+static func story_hint(level: int, buttons: bool, touch: bool = false) -> String:
+	# C2400bi: a phone has no Space bar and no arrow keys, and the pads on screen
+	# already carry the names, so the keyboard half of every hint is desktop-only.
 	if level == 0:
 		# The dew counter and hearts chip already show the run's goal and
 		# health. Keep the moving hint to the inputs players need up ahead.
-		return "Bales: JUMP/Space.\nBees: LEFT/RIGHT." if buttons else "Bales: swipe up/Space.\nBees: swipe sideways/← →."
+		if buttons:
+			return "Bales: JUMP.\nBees: LEFT/RIGHT." if touch else "Bales: JUMP/Space.\nBees: LEFT/RIGHT."
+		return "Bales: swipe up.\nBees: swipe sideways." if touch else "Bales: swipe up/Space.\nBees: swipe sideways/← →."
 	if level == 1:
-		return "Craters: " + ("JUMP or Space.\nSerpents: use LEFT/RIGHT." if buttons else "swipe up or Space.\nSerpents: swipe sideways or Left/Right.")
+		if buttons:
+			return "Craters: JUMP.\nSerpents: use LEFT/RIGHT." if touch else "Craters: JUMP or Space.\nSerpents: use LEFT/RIGHT."
+		return "Craters: swipe up.\nSerpents: swipe sideways." if touch else "Craters: swipe up or Space.\nSerpents: swipe sideways or Left/Right."
 	if level == 2:
-		var branches := "Branches: SLIDE or Down." if buttons else "Branches: swipe down or Down key."
-		var ice := "Ice: JUMP/Space." if buttons else "Ice: swipe up or Space."
+		var branches := "Branches: SLIDE." if touch else ("Branches: SLIDE or Down." if buttons else "Branches: swipe down or Down key.")
+		var ice := "Ice: JUMP." if touch else ("Ice: JUMP/Space." if buttons else "Ice: swipe up or Space.")
+		if not buttons and touch: ice = "Ice: swipe up."
 		return branches + "\n" + ice + " Help the firefly."
 	if level == 3:
-		return "Whirlpools: " + ("JUMP or Space.\nLightning arches: SLIDE or Down." if buttons else "swipe up or Space.\nLightning arches: swipe down or Down key.")
+		if buttons:
+			return "Whirlpools: JUMP.\nLightning arches: SLIDE." if touch else "Whirlpools: JUMP or Space.\nLightning arches: SLIDE or Down."
+		return "Whirlpools: swipe up.\nLightning arches: swipe down." if touch else "Whirlpools: swipe up or Space.\nLightning arches: swipe down or Down key."
 	if level == 4:
 		# Shadow can end this chapter even when hearts remain.
-		return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA catch ends the run.\n" + ("All-lane gap: JUMP/Space as bridge falls." if buttons else "All-lane gap: swipe up/Space as bridge falls.")
+		var gap := "All-lane gap: JUMP as bridge falls." if buttons else "All-lane gap: swipe up as bridge falls."
+		if not touch:
+			gap = "All-lane gap: JUMP/Space as bridge falls." if buttons else "All-lane gap: swipe up/Space as bridge falls."
+		return "Shadow closes 1.1m a second. Treats push it back 1.4m.\nA catch ends the run.\n" + gap
 	return LEVEL_HINTS[level]
 
 
-static func mode_hint(mode: String, buttons: bool) -> String:
+static func mode_hint(mode: String, buttons: bool, touch: bool = false) -> String:
 	match mode:
 		"chase":
 			# Keep the moving track visible. The guide and the title screen
 			# explain Shadow's numbers, and hazards give their own live cues.
-			return "Treats repel Shadow. Don't get caught.\n" + ("Arch: SLIDE/Down · Gap: JUMP/Space." if buttons else "Arch: swipe down · Gap: swipe up.")
+			var cues := "Arch: SLIDE · Gap: JUMP." if touch else "Arch: SLIDE/Down · Gap: JUMP/Space."
+			if not buttons: cues = "Arch: swipe down · Gap: swipe up."
+			return "Treats repel Shadow. Don't get caught.\n" + cues
 		"mission":
 			# The Mission runs on hearts and does not spawn mint pickups.
 			# C1947: the banner named only low blocks, but the mission also puts
 			# arches on the track (the menu and the frost phase name both), so a new
 			# player met the first arch with no cue.
-			return "Gather 6 mochi to open the Frost Crossing.\nHits cost hearts. Then the Guardian wakes.\n" + ("Low blocks: JUMP or Space." if buttons else "Low blocks: swipe up or Space.")
+			var blocks := "Low blocks: JUMP." if touch else "Low blocks: JUMP or Space."
+			if not buttons: blocks = "Low blocks: swipe up." if touch else "Low blocks: swipe up or Space."
+			return "Gather 6 mochi to open the Frost Crossing.\nHits cost hearts. Then the Guardian wakes.\n" + blocks
 		_:
 			# C1859: the endless banner named the magnet but not the shield, so a
 			# mint bubble read as decoration; the menu and Help both explain it.
-			return block_input_hint(buttons) + "\nMint bubble blocks 1 hit.\nThree quick treats trigger a magnet."
+			return block_input_hint(buttons, touch) + "\nMint bubble blocks 1 hit.\nThree quick treats trigger a magnet."
 
 
-static func block_input_hint(buttons: bool) -> String:
-	return "Low: JUMP/Space. Tall: LEFT/RIGHT." if buttons else "Low: swipe up/Space. Tall: swipe sideways/← →."
+static func block_input_hint(buttons: bool, touch: bool = false) -> String:
+	if buttons:
+		return "Low: JUMP. Tall: LEFT/RIGHT." if touch else "Low: JUMP/Space. Tall: LEFT/RIGHT."
+	return "Low: swipe up. Tall: swipe sideways." if touch else "Low: swipe up/Space. Tall: swipe sideways/← →."
 
 
 static func apply(root: Control, roles: Dictionary = {}) -> void:

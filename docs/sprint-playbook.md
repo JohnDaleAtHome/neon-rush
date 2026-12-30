@@ -37,7 +37,7 @@ follows the audit script - only the wake interval changed.
    Verdict must be 'improved' with the evidence, else rework or revert.
    Never commit a non-improvement.
 5. Regression: the full suite (tools/run_tests.py, fresh logs dir, 3 batches; it
-   is 117 tests as of Dec 30)
+   is 118 tests as of Dec 30)
    at least once per hour and after any gameplay-logic change; otherwise the
    fast subset. Suite must stay green before pushing.
 6. Commit as '[improve] <what changed>' and push
@@ -109,6 +109,10 @@ A real browser can, and it found C2399bg:
    send one before the click that matters. A 12s wait after navigate is enough for the wasm boot.
 5. Kill the server and Chrome by PID captured at launch - `pkill -f <script>` matches the shell
    running the command and kills your own bash call.
+
+- Suite runs starve if headless Chrome sessions are still up (Dec 30: a 37s test
+  timed out past 90s with the load average at 4 and five browser sessions alive).
+  Kill the browser sessions before running the suite, not after.
 
 ## Push gate (parent, Dec 26 05:21 SGT)
 Batch a cycle's game changes locally, run the full suite on that exact

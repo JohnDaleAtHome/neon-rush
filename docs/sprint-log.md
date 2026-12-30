@@ -14771,3 +14771,33 @@ Proven both ways on this tree:
 
 The suite is now 117 tests; the playbook's count is updated. Full suite 117/117
 passed, 0 failed on this tree.
+
+## C2400bi - in-run hints drop the keyboard half on a phone (19:25 SGT Dec 30)
+
+Improvement, text-only, no gameplay change. Every story, mission, chase and
+endless hint named a keyboard as well as the pads - "Bales: JUMP/Space. / Bees:
+LEFT/RIGHT." on a phone, where there is no Space bar and the pads on screen
+already carry the names. The hints now drop the keyboard half when the device
+reports no touchscreen, and keep it on desktop.
+
+- `NeonHudTheme.story_hint`, `mode_hint` and `block_input_hint` take a `touch`
+  flag; `main.gd` passes `DisplayServer.is_touchscreen_available()`.
+- Rendered proof, same exported build served locally, same chapter:
+  - touch device, 390x844, touch emulation on: "Bales: JUMP. / Bees:
+    LEFT/RIGHT." - docs/sprint-shots/c2400bi-touch-hint-390x844.png
+  - desktop, 1280x800, no touch emulation (navigator.maxTouchPoints 0,
+    ontouchstart false): "Bales: JUMP/Space. / Bees: LEFT/RIGHT." unchanged -
+    docs/sprint-shots/c2400bi-desktop-hint-1280x800.png
+- New test `godot/test_touch_hints.gd` walks every story level and every mode with
+  touch on and fails if any of "Space", the arrow glyph, "Down key", "Left/Right"
+  or " or Down" survives, and pins the desktop strings exactly. One trap worth
+  recording: toggling touch emulation off inside the same page context does not
+  restore navigator.maxTouchPoints, so the first desktop check in that session
+  still rendered the touch wording; a clean browser session shows the desktop
+  string. Suite is now 118 tests.
+Full suite 118/118 passed, 0 failed on this tree.
+
+One harness note for later cycles: leaving headless Chrome sessions alive while
+the suite runs starves it - test_difficulty_matrix went from 37s to over 90s and
+looked like a hang with the load average at 4. Kill the browser sessions before a
+suite run.

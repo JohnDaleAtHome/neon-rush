@@ -2189,7 +2189,7 @@ func start_level(play_start_cue: bool = true):
  guardian_feedback_time = 0
  last_open = false
  apply_world(level if mode == "story" else 0 if mode in ["mission","daily"] else -1)
- message.text = NeonHudTheme.story_hint(level, options.buttons)
+ message.text = NeonHudTheme.story_hint(level, options.buttons, touch_hints())
  if boss: boss.queue_free(); boss = null
  if mode == "story" and level == 5:
   assert(pieces.size() == 5)
@@ -2220,8 +2220,8 @@ func start_level(play_start_cue: bool = true):
    # other mode's banner states its objective, so name the clear goal here.
    daily_open = "Clear %dm. New route at local midnight." % DAILY_GOAL
   # Daily does not spawn mint shields. Teach the actual first-hit rule.
-  message.text = daily_open + "\nOne hit ends the run.\n" + NeonHudTheme.block_input_hint(options.buttons)
- elif mode != "story": message.text = NeonHudTheme.mode_hint(mode, options.buttons)
+  message.text = daily_open + "\nOne hit ends the run.\n" + NeonHudTheme.block_input_hint(options.buttons, touch_hints())
+ elif mode != "story": message.text = NeonHudTheme.mode_hint(mode, options.buttons, touch_hints())
  banner_time = 7.0 if options.banners else 0.1
  story_line = STORY_INTRO_LINES[level] if mode == "story" else ""
  story_line_time = 6.0 if mode == "story" else 0.0
@@ -2589,6 +2589,10 @@ func flash_phase(tint: Color):
  phase_flash.color = tint
  phase_flash_t = 0.5
  phase_flash.visible = true
+
+func touch_hints() -> bool:
+ # C2400bi: hints drop the keyboard half on a device with no keyboard.
+ return DisplayServer.is_touchscreen_available()
 
 func feel_allowed() -> bool:
  return not options.light and not reduced_motion()

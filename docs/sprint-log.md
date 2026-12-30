@@ -14989,3 +14989,23 @@ gather line - that row is the probe's, not the shipped fight's).
 survives on touch. Suite 119/119 passed, 0 failed on this tree.
 
 Counting: fourth cycle of C2400bi's class, so a follow-up and not counted.
+
+## C2400br - HOW TO PLAY at the smallest phone size (03:19 SGT Dec 31)
+
+Sweep, no game change. C2400bk made the reference open on the section for the
+controls in hand; this checks that card at 320x568, the smallest size the game is
+played at, where the content column is 9,428 logical pixels tall.
+
+Result: the card opens on TOUCH, the section body wraps inside the card width with no
+clipping and no horizontal shave, the jump-to-section list has all ten sections plus
+its placeholder, and the card scrolls to its end where BACK TO TOP and BACK TO
+SETTINGS both sit inside the frame. Page height 738 of 9,428, so about thirteen
+screens; nothing stranded.
+
+Shots: docs/sprint-shots/c2400br-guide-touch-320x568.png,
+docs/sprint-shots/c2400br-guide-bottom-320x568.png
+Probe: docs/tools/c2400br-guide-small.gd. Note it selects the TOUCH section by its
+desktop index: `open()` reads DisplayServer directly rather than the game's
+`touch_hints()`, so a probe on a desktop machine gets the desktop order. Production
+is unaffected (both read the same call), but a probe that wants the touch order has
+to select the section itself.

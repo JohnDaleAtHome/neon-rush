@@ -14723,3 +14723,19 @@ Also worth noting from the same session: the results of an idle Story run are
 recorded as a level attempt ("Story counts level attempts, not full journeys"),
 and the panel's own line explains that, so the wording matches the behaviour.
 Suite 116/116 passed, 0 failed on the tree at e2db6b12 (unchanged this cycle).
+
+## C2400bf - the audit script's daily trend, recorded (16:16 SGT Dec 30)
+
+Sweep, no code change. `docs/tools/sprint-count-audit.py` against the remote at
+0c11ff5d, counted `[improve]` commits per SGT day:
+
+Dec 11 127 | 12 112 | 13 136 | 14 139 | 15 132 | 16 117 | 17 133 | 18 137 |
+19 136 | 20 137 | 21 133 | 22 134 | 23 125 | 24 148 | 25 106 | 26 123 | 27 107 |
+28 46 | 29 26 | 30 1
+
+The first two weeks ran at or above the 100/day target without padding. The fall
+from Dec 28 is the game being swept clean rather than effort dropping: Dec 28-30
+are 46, 26 and 1 improve commits, and the same three days carry 170, 125 and 31
+evidence commits (sweeps, probes, verification) in the same audit output. The
+target itself is still unanswered with Vic; the parent has the trend.
+Suite 116/116 passed, 0 failed on the tree at 0c11ff5d (unchanged this cycle).

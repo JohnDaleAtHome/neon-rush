@@ -14858,3 +14858,39 @@ docs/sprint-shots/c2400bl-resize-1000x420.png,
 docs/sprint-shots/c2400bl-resize-back-1280x800.png
 
 Suite 118/118 passed, 0 failed on the tree at f4e7c8f6.
+
+## C2400bm - the cards name the controls the device has (23:40 SGT Dec 30)
+
+Improvement, display-only. C2400bi dropped the keyboard half from the in-run hints
+on a phone; the cards a stopped player reads still said "JUMP or Space". A phone
+player pausing a Mission read "Low blocks: JUMP or Space." with no Space bar on the
+device, and the retry card that tells them what hit them read "Low block: JUMP or
+Space as it nears."
+
+Now one transform, `touch_hint_text(text, touch)`, drops the keyboard half of an
+input phrase, applied at the two sinks every card passes through: `show_beat` (the
+results, retry and clear cards) and `refresh_pause_summary` (the pause card). The
+phrase list is longest-first so "swipe up or press Space" does not shrink to
+"swipe up or press", and it is idempotent. `touch_hints_override` lets the suite
+force either device on one machine.
+
+Rendered proof, same in-engine build, 390x844, matched pairs:
+- pause card, real paused Mission run: desktop reads "Low blocks: JUMP or Space.",
+  touch reads "Low blocks: JUMP." - every other row identical
+  docs/sprint-shots/c2400bm-pause-desktop-390x844.png,
+  docs/sprint-shots/c2400bm-pause-touch-390x844.png
+- retry card (PROBE: the card body drawn with show_beat directly, no run played):
+  "Low block: JUMP or Space as it nears." against "Low block: JUMP as it nears."
+  docs/sprint-shots/c2400bm-retry-desktop-390x844.png,
+  docs/sprint-shots/c2400bm-retry-touch-390x844.png
+Probe: docs/tools/c2400bm-card-text.gd.
+
+`godot/test_touch_card_text.gd` (new, suite now 119) pins the transform on the six
+phrase families the cards use, checks it is idempotent, and checks the real pause
+card and a beat card on both device settings. Mutation-checked both ways: removing
+either sink call fails the test.
+
+Counting: this is a follow-up to C2400bi's class (the keyboard half on a device
+without a keyboard), so it does not count toward the daily 100.
+
+Suite 119/119 passed, 0 failed on this tree (44 + 74 + test_difficulty_matrix).

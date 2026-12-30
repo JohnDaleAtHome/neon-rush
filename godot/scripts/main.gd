@@ -1499,6 +1499,12 @@ func toggle_pause():
   live_focus_before_pause = null
 
 func refresh_pause_summary():
+ refresh_pause_summary_text()
+ # C2400bm: the paused card is the one a stopped player reads closely; on a
+ # touch device it names the pad, not a key they do not have.
+ message.text = touch_hint_text(message.text, touch_hints())
+
+func refresh_pause_summary_text():
  # W26 cycle 54: pause shows the run so far, not just that it is frozen.
  # W26 cycle 111: the summary named endless pts/m/treats on every mode -
  # story/mission/chase now name their own run state (display only).
@@ -1884,6 +1890,9 @@ func checkpoint_pieces_text() -> String:
  return "No bridge pieces to lose yet." if pieces.is_empty() else "%d of 5 bridge pieces safe." % pieces.size()
 
 func show_beat(title: String, words: String, label: String, illustrated_menu: bool = false):
+ # C2400bm: every results/clear/retry card passes through here, so the keyboard
+ # half of an input hint is dropped once, on a touch device, for all of them.
+ words = touch_hint_text(words, touch_hints())
  beat_countup_target = -1
  # a beat screen cancels any run-start fade still in flight
  run_fade_t = 0.0
@@ -2590,9 +2599,33 @@ func flash_phase(tint: Color):
  phase_flash_t = 0.5
  phase_flash.visible = true
 
+# C2400bm: -1 detects the device, 1 forces touch and 0 forces desktop, so the
+# suite can check both wordings on one machine.
+var touch_hints_override := -1
+
 func touch_hints() -> bool:
  # C2400bi: hints drop the keyboard half on a device with no keyboard.
+ if touch_hints_override >= 0:
+  return touch_hints_override == 1
  return DisplayServer.is_touchscreen_available()
+
+func touch_hint_text(text: String, touch: bool = false) -> String:
+ # C2400bm: a card read on a device with no keyboard names only the controls the
+ # player has, the same rule the in-run hints follow (C2400bi). Longest phrase
+ # first, so "swipe up or press Space" does not shrink to "swipe up or press".
+ if not touch:
+  return text
+ var out := text
+ for pair in [
+  ["swipe up or press Space", "swipe up"],
+  ["swipe up or Space", "swipe up"],
+  ["Swipe up/Space", "Swipe up"],
+  ["swipe up/Space", "swipe up"],
+  ["JUMP or Space", "JUMP"],
+  ["JUMP/Space", "JUMP"],
+ ]:
+  out = out.replace(pair[0], pair[1])
+ return out
 
 func feel_allowed() -> bool:
  return not options.light and not reduced_motion()

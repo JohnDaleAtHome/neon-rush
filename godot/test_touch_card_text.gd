@@ -1,0 +1,50 @@
+extends SceneTree
+# C2400bm: a card read on a phone names only the controls a phone has. The retry
+# card, the pause card and every other beat card drop the keyboard half of an
+# input hint on a touch device and keep it on desktop.
+func _init(): call_deferred("run")
+
+func run():
+	var g = load("res://scenes/main.tscn").instantiate()
+	root.add_child(g)
+	await process_frame
+	g.set_process(false)
+	var low := "A low block ended the run.\nLow block: JUMP or Space as it nears."
+	assert(g.touch_hint_text(low, true) == "A low block ended the run.\nLow block: JUMP as it nears.")
+	assert(g.touch_hint_text(low, false) == low)
+	assert(g.touch_hint_text("Low: swipe up or press Space as it nears.", true) == "Low: swipe up as it nears.")
+	assert(g.touch_hint_text("Arch: SLIDE or Down.\nLow block: JUMP or Space.", true) == "Arch: SLIDE or Down.\nLow block: JUMP.")
+	assert(g.touch_hint_text("Bolt: LEFT/RIGHT at lock-on.\nOr JUMP/Space as it nears.", true) == "Bolt: LEFT/RIGHT at lock-on.\nOr JUMP as it nears.")
+	assert(g.touch_hint_text("Ring: all lanes.\nSwipe up/Space at the shadow bar.", true) == "Ring: all lanes.\nSwipe up at the shadow bar.")
+	# Applying it twice must not keep chewing at the text.
+	var once: String = g.touch_hint_text(low, true)
+	assert(g.touch_hint_text(once, true) == once)
+	# The pause card itself runs through it, on both kinds of device.
+	g.mode = "mission"
+	g.options.buttons = true
+	g.start_level()
+	g.touch_hints_override = 0
+	g.toggle_pause()
+	var desktop_card: String = g.message.text
+	assert(desktop_card.contains("Low blocks: JUMP or Space."), desktop_card)
+	g.toggle_pause()
+	g.touch_hints_override = 1
+	g.toggle_pause()
+	var touch_card: String = g.message.text
+	assert(not touch_card.contains("Space"), touch_card)
+	# Only that one row changed - every other line of the card is identical.
+	var want: String = desktop_card.replace("Low blocks: JUMP or Space.", "Low blocks: JUMP.")
+	assert(touch_card == want, "touch pause card:\n%s\nwant:\n%s" % [touch_card, want])
+	g.toggle_pause()
+	g.touch_hints_override = -1
+	# A beat card goes through the same transform.
+	g.touch_hints_override = 1
+	g.show_beat("RUN OVER", "A low block ended the run.\nLow block: JUMP or Space as it nears.", "RETRY")
+	assert(not g.message.text.contains("Space"), g.message.text)
+	assert(g.message.text.contains("Low block: JUMP as it nears."), g.message.text)
+	g.touch_hints_override = 0
+	g.show_beat("RUN OVER", "A low block ended the run.\nLow block: JUMP or Space as it nears.", "RETRY")
+	assert(g.message.text.contains("Low block: JUMP or Space as it nears."), g.message.text)
+	g.touch_hints_override = -1
+	print("PASS a card names only the controls the device has")
+	quit(0)

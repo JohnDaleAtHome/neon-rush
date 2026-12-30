@@ -14631,3 +14631,26 @@ path, and it says the pads handle a second finger correctly. Question stays open
 on the web build, not a defect, no change made.
 
 Suite 116/116 passed, 0 failed on the tree at b7115074 (unchanged this cycle).
+
+## C2400bb - the empty stats panel keeps its promises on the live build (11:20 SGT Dec 30)
+
+Sweep, no code change. The panel's copy makes three claims about a browser that
+has no runs yet, and I had never checked them against the files that actually
+download. Driven on live d29f9c26 at 390x844, after clearing the origin's
+IndexedDB (which also shows the game returns to a clean first-run state, no
+crash and no stale rows):
+
+- panel: "No run totals yet. Finish a run to start tracking them." / "JSON:
+  Records and totals. No attempts yet." / "CSV: Column headers only." / "RUN
+  HISTORY: No saved runs yet." - all true of what follows.
+- EXPORT CSV downloads `neon-rush-stats.csv`, 75 bytes, one header row:
+  mode,score,distance_m,treats,seconds,completed_at,story_level,outcome,gold
+- EXPORT JSON downloads `neon-rush-stats.json`, 2,047 bytes, format_version 2,
+  `"history": []` and every record zeroed.
+Shot: docs/sprint-shots/c2400bb-empty-stats-panel.png
+
+Also re-measured the menu geometry at 390x844 for future scripts, because it is
+tighter than the numbers in the older notes: BEGIN JOURNEY 393, STORY 451, NEW
+STORY JOURNEY 500, TURN SOUND 552, SETTINGS 600, THIS BROWSER STATS 648 (row
+centres, y). A tap aimed at 638 lands on THIS BROWSER STATS, not TURN SOUND.
+Suite 116/116 passed, 0 failed on the tree at 61165b2a (unchanged this cycle).

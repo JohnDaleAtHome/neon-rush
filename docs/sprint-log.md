@@ -14694,3 +14694,32 @@ Preparation, no code change, no publish. The live build is still `d29f9c26`;
 
 Nothing is published: the standing gate holds until Vic says the word, and the
 URL stays the same whenever he does.
+
+## C2400be - records survive losing the browser's file store (15:19 SGT Dec 30)
+
+Sweep, no code change, on live d29f9c26 at 390x844.
+
+The game keeps a localStorage copy of the records next to the Godot virtual
+filesystem (IndexedDB) precisely so a browser that evicts storage does not take
+the player's history with it. That restore path had never been driven on the
+deployed build. Sequence:
+
+1. Played a Story run to its end (12s, 151m, 303 pts, 1 recorded attempt).
+2. Opened THIS BROWSER STATS: "1 recorded attempt / 151m / Run time 12s / Today:
+   1 run - best 303 pts", RECENT RUNS "STORY L1 303 pts / 151m / 0 treats / 12s",
+   MODE RECORDS Story best 303. Shot:
+   docs/sprint-shots/c2400be-stats-before-idb-wipe.png
+3. Cleared the origin's IndexedDB (the whole Godot filesystem) and reloaded with
+   localStorage intact.
+4. Opened THIS BROWSER STATS again: identical numbers, same recent run, same mode
+   records. Shot: docs/sprint-shots/c2400be-stats-after-idb-wipe.png
+
+So records come back after a storage eviction, and the save-warning copy stays
+honest about the limit: "Neither restores your journey or settings" - the backup
+carries records, not the Story save or the settings, which is exactly what the
+panel and the warning say.
+
+Also worth noting from the same session: the results of an idle Story run are
+recorded as a level attempt ("Story counts level attempts, not full journeys"),
+and the panel's own line explains that, so the wording matches the behaviour.
+Suite 116/116 passed, 0 failed on the tree at e2db6b12 (unchanged this cycle).

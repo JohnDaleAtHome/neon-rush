@@ -15034,3 +15034,22 @@ survives on touch, and that the two warnings are identical apart from that line.
 Suite 119/119 passed, 0 failed on this tree.
 
 Counting: fifth cycle of C2400bi's class, so a follow-up and not counted.
+
+## C2400bt - the rewritten cards in landscape (05:17 SGT Dec 31)
+
+Sweep, no game change. C2400bm, C2400bs and C2400bq rewrote text on the pause card,
+the retry card and the erase warning, and all of that was proved at 390x844. Landscape
+is the tight one - 390 pixels of height for a card with six buttons - so this re-renders
+the same three at 844x390 with the touch wording.
+
+Result: all three fit. The pause card stacks its six buttons in two columns under the
+summary and keeps RESUME in the corner; the retry card's RUN OVER block, its two advice
+lines and the four buttons under it all sit inside the frame; the erase warning's longer
+touch cancel line wraps once and the menu falls into its landscape two-column layout with
+the art left and the buttons right. The art caption ("MOON FESTIVAL - lanterns lit for
+Chang'e") still clears the panel edge by a few pixels - checked at 2x, not clipped.
+
+Shots: docs/sprint-shots/c2400bt-pause-touch-844x390.png,
+docs/sprint-shots/c2400bt-retry-touch-844x390.png,
+docs/sprint-shots/c2400bt-erase-warning-touch-844x390.png
+Probes: the c2400bm, c2400bs and c2400bq scripts, each re-run at --resolution 844x390.

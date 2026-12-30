@@ -14801,3 +14801,17 @@ One harness note for later cycles: leaving headless Chrome sessions alive while
 the suite runs starves it - test_difficulty_matrix went from 37s to over 90s and
 looked like a hang with the load average at 4. Kill the browser sessions before a
 suite run.
+
+## C2400bj - the touch wording in an endless mode, rendered (20:23 SGT Dec 30)
+
+Sweep, no code change, on the source build exported and served locally at 390x844
+with touch. C2400bi covered the story banner and pinned every string in a test;
+this checks the branch most players actually meet first - the endless hint that
+comes from `block_input_hint`:
+
+- CHILL run on a touch device reads "Low: JUMP. Tall: LEFT/RIGHT." with no "Space"
+  and no arrow glyph, followed by the mint bubble and magnet lines, and the whole
+  block fits inside the banner with the EARN GOLD line under it.
+  Shot: docs/sprint-shots/c2400bj-touch-endless-banner.png
+
+Suite 118/118 passed, 0 failed on the tree at 4edb24c4.

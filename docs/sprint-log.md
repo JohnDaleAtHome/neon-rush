@@ -15053,3 +15053,23 @@ Shots: docs/sprint-shots/c2400bt-pause-touch-844x390.png,
 docs/sprint-shots/c2400bt-retry-touch-844x390.png,
 docs/sprint-shots/c2400bt-erase-warning-touch-844x390.png
 Probes: the c2400bm, c2400bs and c2400bq scripts, each re-run at --resolution 844x390.
+
+## C2400bu - the mode picker popup, measured against the screen edge (07:21 SGT Dec 31)
+
+Sweep, no game change; the one candidate change was tried and reverted. The mode
+picker popup has been carried in the notes since C2233 as "394 wide against a 390
+screen, a 2px edge shave that does not reach any text". This measures it directly
+(`mode_select.get_popup()`, probe `docs/tools/c2400bu-picker.gd`):
+
+- 390x844: popup 394x232 at (-2, 465) - 2px over each edge, borders shaved, no text.
+- 320x568: popup 417x253 at (40, 465) in a 562-wide logical canvas - inside the canvas,
+  so nothing is cut on that size either.
+- 844x390: popup 417x232 at (653, 243) - inside.
+
+The widest row is STORY's "Lv 6/6 <moon> · N/5 pieces" at 337px, but the popup at 390
+is driven by the dropdown button's width (370 + margins), not by the text, so
+shortening that row does not shrink it - tried: the row dropped to 199px and the popup
+stayed 394 wide. The only way to close the last 2px is to clamp or resize the popup
+window itself, which would clip the widest row instead of a border, so the change was
+reverted and the tree is back at `cc2b9b01`. Suite green on that tree (the C2400bs run,
+119/119).

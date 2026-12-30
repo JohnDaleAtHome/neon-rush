@@ -14753,3 +14753,21 @@ Result: 22 keys checked, 0 did not persist. That covers every toggle in Settings
 plus volume, swipe threshold, hand side, Mochi colour, Mochi shape and the last
 mode, so a player who changes any of them gets it back on the next visit.
 Suite 116/116 passed, 0 failed on the tree at e079c525 (unchanged this cycle).
+
+## C2400bh - a regression test for the pad press, proven to catch the regression (18:22 SGT Dec 30)
+
+Test-only change, no game code. `godot/test_pad_press.gd` locks today's one
+player-facing fix (C2400ax): a pad must act on the press, a release must add
+nothing, a full press-and-release must be exactly one lane, and the JUMP pad must
+jump with no release at all. It prints FAIL lines and quits(1) rather than
+asserting, so a regression fails in under a second instead of hanging until the
+runner's timeout.
+
+Proven both ways on this tree:
+- with `main.gd` wired back to `pressed`: 4 FAIL lines, exit 1, 0.80s
+  ("a pressed pad moves the lane at once", "releasing a pad does not move a second
+  time", "the LEFT pad moves left on the press", "the JUMP pad jumps on the press")
+- with the shipped wiring: PASS, 0.89s
+
+The suite is now 117 tests; the playbook's count is updated. Full suite 117/117
+passed, 0 failed on this tree.

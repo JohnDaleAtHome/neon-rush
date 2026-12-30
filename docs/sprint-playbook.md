@@ -37,7 +37,7 @@ follows the audit script - only the wake interval changed.
    Verdict must be 'improved' with the evidence, else rework or revert.
    Never commit a non-improvement.
 5. Regression: the full suite (tools/run_tests.py, fresh logs dir, 3 batches; it
-   is 116 tests as of Dec 30)
+   is 117 tests as of Dec 30)
    at least once per hour and after any gameplay-logic change; otherwise the
    fast subset. Suite must stay green before pushing.
 6. Commit as '[improve] <what changed>' and push

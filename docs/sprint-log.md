@@ -14947,3 +14947,25 @@ docs/sprint-shots/c2400bo-banner-touch-390x844.png
 asserted on touch and one on desktop. Suite 119/119 passed, 0 failed on this tree.
 
 Counting: third cycle of C2400bi's class, so a follow-up and not counted.
+
+## C2400bp - the eclipse-ring strip, from a real run (02:18 SGT Dec 31)
+
+Sweep, no game change; it closes the verification gap C2400bn flagged. The earlier
+probe could not reach the ring because the mission HUD recomputes its phase from the
+mochi count, so forcing phase 2 fell back to phase 0's line. This probe plays the
+mission forward instead: six mochi in, step the sim until the frost crossing hands
+over to the guardian (1081 frames), then step until the ring telegraphs (576 more).
+The strip is then the shipped one, not a forced string.
+
+Result at 390x844 and 320x568, both from that same run:
+- desktop: "STAY GROUNDED · THEN JUMP/SPACE"
+- touch:   "STAY GROUNDED · THEN JUMP"
+The strip stays centred under the chip, no clipping, and the four pads (LEFT, JUMP,
+RIGHT, FIRE) stay inside the frame at the smallest phone size. The mission chip's
+rows, the PAUSE button and the NO SAFE LANE line all clear it.
+
+Shots: docs/sprint-shots/c2400bp-strip-desktop-390x844.png,
+docs/sprint-shots/c2400bp-strip-touch-390x844.png,
+docs/sprint-shots/c2400bp-strip-touch-320x568.png
+Probe: docs/tools/c2400bp-strip.gd (hearts are raised so the 18s crossing can run
+unattended; nothing else is forced).

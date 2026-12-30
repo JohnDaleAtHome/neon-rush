@@ -14654,3 +14654,24 @@ tighter than the numbers in the older notes: BEGIN JOURNEY 393, STORY 451, NEW
 STORY JOURNEY 500, TURN SOUND 552, SETTINGS 600, THIS BROWSER STATS 648 (row
 centres, y). A tap aimed at 638 lands on THIS BROWSER STATS, not TURN SOUND.
 Suite 116/116 passed, 0 failed on the tree at 61165b2a (unchanged this cycle).
+
+## C2400bc - pause card and story clear card at 844x360, and sound does not persist by design (12:26 SGT Dec 30)
+
+Sweep, no code change, on live d29f9c26.
+
+- Pause card at 844x360 (short landscape): "PAUSED - your run is frozen." plus the
+  level/dew/hearts lines, then RESUME RUN / RESTART RUN / TURN SOUND ON /
+  SETTINGS / THIS BROWSER STATS / DISCARD RUN & GO TO MENU in two columns, with
+  RESUME top right. Everything fits, nothing clipped.
+  Shot: docs/sprint-shots/c2400bc-pause-844x360.png
+- Story clear card at the same size: "NEON MEADOW CLEARED", the bell line, the
+  chapter score and the next chapter line, with TAKE MOON DEW VIAL centred at the
+  bottom. All inside the viewport, no overlap with the button.
+  Shot: docs/sprint-shots/c2400bc-clear-card-844x360.png
+- Sound does not survive a reload, and that is deliberate: a player taps TURN
+  SOUND ON (label flips to TURN SOUND OFF, speaker icon changes), reloads, and
+  the menu is back to TURN SOUND ON. `load_browser_options()` and `load_options()`
+  both end with `options.sound = false`, so every visit starts muted on purpose -
+  a web game should not make noise on a page load. Not a defect, do not "fix" it.
+
+Suite 116/116 passed, 0 failed on the tree at 1916e0e2 (unchanged this cycle).

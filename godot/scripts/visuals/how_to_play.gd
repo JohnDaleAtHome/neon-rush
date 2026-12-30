@@ -14,17 +14,33 @@ STAR BRIDGE (Chase and Shadow Comet): the bridge ahead is labelled BRIDGE. When 
  ["VISUAL COMFORT", "In Settings, choose Motion: reduced to turn off camera shake and score count-up, and to hold the runner, the scenery and the hazards still. Fewer visual effects turns the first two off and holds the scenery still as well. In either case, the low-heart warning stays red without pulsing. In the browser, Motion: system preference follows your device’s reduced-motion setting.\nIf white stats are hard to read during a run, try Yellow run stats text in Settings. If the Shadow's darkening hides the track, turn on Softer Shadow dimming: the warning still shows, at about half strength.\nIf stats take up too much space, try Smaller run stats text. It keeps the same counters. Chase, Shadow Comet and Guardian fights already use the smaller size.\nFor a simpler sky, turn off Show moons and sky stars. To keep moons but hide sky stars, leave it on and choose Fewer visual effects. Neither setting hides collectible stars in the Guardian bonus round.\nIf the JUMP, SLIDE and DODGE words are hard to read at speed, turn on Bigger action words in Settings: it makes those words larger without changing anything else. Try Colorblind-friendly hazard colors in Settings. JUMP, SLIDE and DODGE labels stay the same in either palette.\nTurn off Run-start hints in Settings to clear the opening tip sooner on your next run. Story lines and mid-run notices still show."],
  ["GUARDIAN FIGHTS", "SHIELD: in Story and Mission, LINE UP names the Guardian’s lane. LINED UP means you chose the right lane. FINISH LINING UP means you are still moving into position. Wait for FIRE NOW, then press F or tap FIRE. The shot must reach the Guardian before the shield closes. After two hits in one opening, WAIT FOR OPENING means hold fire until the shield opens again.\n\nFINAL HIT: One more hit wins the fight. If the cue says MOVE, change lanes first; fire at FIRE NOW.\n\nMISSED SHOT: Missed - lined up now means the last shot was off-lane. Try again at FIRE NOW.\n\nSTORY: the Eclipse Key breaks one Guardian light before the fight.\nAIMED BOLT: in Story, BOLT AIM marks the lane to avoid. BOLT IN means the bolt is already moving down that lane. If you see STAY CLEAR, stay out of that lane until the bolt passes. If you stay in its path, jump as the bolt reaches you.\nECLIPSE RING: it covers every lane. While it charges the status line counts it down as ECLIPSE RING CHARGING and the message reads NO SAFE LANE - stay grounded. When the notice changes to ECLIPSE RING - ALL LANES, wait for the shadow bar to reach you, then tap JUMP, press Space or swipe up.\nAFTER THE FIGHT: THE SKY CLEARS starts the bonus round. Tap LEFT or RIGHT, use the arrow keys, or swipe sideways to move under falling stars for +10 bonus points each. Missing stars is safe. Two stars caught in one pass pay together as DOUBLE CATCH! +20; three as TRIPLE CATCH! +30. Each star draws a ring on the track where it will come down, and the ring under a star in your lane is brighter and wider, so you can see which one is yours before it arrives. Look for seconds left next to THE SKY CLEARS. The countdown label changes to STARLIGHT for the final three seconds.\nSTORY ENDING: Stay until Starlight ends to see the Reunion. Leaving or restarting skips the Reunion in this attempt. If you opened a restart or exit prompt, choose KEEP RUN.\nMISSION: Let Starlight finish to see your results. If you choose END STARLIGHT & EXIT? or END STARLIGHT & RESTART?, your clear and earned bonus points still count."],
 ]
+# C2400bk: a phone opened the reference on the keyboard section. Show the section
+# for the controls in the player's hands first; SECTIONS keeps its own order so the
+# text stays one source of truth and the section index tests keep their meaning.
+static func display_order(touch: bool) -> Array:
+ var order: Array = []
+ for i in range(SECTIONS.size()): order.append(i)
+ if touch:
+  for i in range(SECTIONS.size()):
+   if SECTIONS[i][0] == "TOUCH" and i > 0:
+    order.remove_at(i)
+    order.insert(0, i)
+    break
+ return order
+
 static func open(game):
  var list = game.popup_frame("HOW TO PLAY", true)
  var panel = list.get_parent().get_parent() as PanelContainer
  list.get_child(1).text = "BACK TO SETTINGS"
+ var order := display_order(DisplayServer.is_touchscreen_available())
  var headings: Array[Label] = []
  var heading_focus := StyleBoxFlat.new()
  heading_focus.draw_center = false
  heading_focus.border_color = HUD_THEME.ACCENT
  heading_focus.border_width_bottom = 2
  heading_focus.set_expand_margin_all(0.0)
- for section in SECTIONS:
+ for idx in order:
+  var section = SECTIONS[idx]
   var heading = Label.new()
   heading.text = section[0]
   heading.add_theme_font_size_override("font_size",18)
@@ -56,8 +72,8 @@ static func open(game):
  # straight to the chosen heading.
  var jump := OptionButton.new()
  jump.add_item("JUMP TO A SECTION")
- for section in SECTIONS:
-  jump.add_item(section[0])
+ for idx in order:
+  jump.add_item(SECTIONS[idx][0])
  jump.custom_minimum_size.y = 44
  # Help shortcuts leave the section picker alone while it is open.
  panel.set_meta("controller_page_picker", jump)

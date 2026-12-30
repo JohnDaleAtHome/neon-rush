@@ -14815,3 +14815,23 @@ comes from `block_input_hint`:
   Shot: docs/sprint-shots/c2400bj-touch-endless-banner.png
 
 Suite 118/118 passed, 0 failed on the tree at 4edb24c4.
+
+## C2400bk - the guide opens on the controls in your hands (21:26 SGT Dec 30)
+
+Improvement, display-only. HOW TO PLAY opened on "KEYBOARD & CONTROLLER" for
+everyone, so a phone player's first screen of the reference was a wall of keys
+they do not have, with the TOUCH section one scroll down. The section list is now
+ordered per device: `how_to_play.gd` gained `display_order(touch)`, both the body
+and the JUMP TO A SECTION list follow that order, and `open()` passes
+`DisplayServer.is_touchscreen_available()`. `SECTIONS` keeps its own order, so the
+text stays one source of truth and the section-index tests keep their meaning.
+
+Rendered proof, same exported build served locally:
+- touch, 390x844: the guide opens on TOUCH - 
+  docs/sprint-shots/c2400bk-guide-touch-first-390x844.png
+- desktop, 1280x800, no touch: it still opens on KEYBOARD & CONTROLLER -
+  docs/sprint-shots/c2400bk-guide-keyboard-first-1280x800.png
+
+`test_touch_hints.gd` now also checks that the desktop order is unchanged, that the
+touch order opens on TOUCH, and that every section appears exactly once in it.
+Suite 118/118 passed, 0 failed on this tree.

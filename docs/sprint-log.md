@@ -14739,3 +14739,17 @@ are 46, 26 and 1 improve commits, and the same three days carry 170, 125 and 31
 evidence commits (sweeps, probes, verification) in the same audit output. The
 target itself is still unanswered with Vic; the parent has the trend.
 Suite 116/116 passed, 0 failed on the tree at 0c11ff5d (unchanged this cycle).
+
+## C2400bg - every Settings row survives a reload (17:18 SGT Dec 30)
+
+Sweep, no code change. New probe `docs/sprint-probes/c2400bg-options-roundtrip.gd`
+(now part of `docs/tools/run-probes.sh`): it walks every key in the options
+dictionary, writes a valid non-default value through `save_options()`, resets the
+live dictionary to defaults, reads it back with `load_options()`, and reports any
+key that did not come back. sound is skipped on purpose - the game starts muted
+every visit by design (C2400bc).
+
+Result: 22 keys checked, 0 did not persist. That covers every toggle in Settings
+plus volume, swipe threshold, hand side, Mochi colour, Mochi shape and the last
+mode, so a player who changes any of them gets it back on the next visit.
+Suite 116/116 passed, 0 failed on the tree at e079c525 (unchanged this cycle).

@@ -14575,3 +14575,33 @@ RIGHT pad held down and never released:
 Both frames are the same gesture at the same moment of the same chapter, so the
 only difference is when the pad acts. This is the source build, not the live one:
 the live URL still runs the old wiring until a deploy Vic approves.
+
+## C2400az - tablet sizes on the live build, and a multi-touch question I could not settle (09:24 SGT Dec 30)
+
+Sweep, no code change.
+
+Tablet sizes had never been driven on the deployed build; everything so far was
+phone (320x568, 360x640, 390x844), phone-landscape (844x390) and desktop
+(1280x800). On live d29f9c26:
+
+- Menu at 768x1024 (portrait) reflows to a stacked layout, art above the button
+  column; at 1024x768 (landscape) it goes two-column, art left, buttons right.
+  All six rows sit inside the viewport with no clipped or wrapped text.
+  Shots: docs/sprint-shots/c2400az-menu-768x1024.png and
+  c2400az-menu-1024x768.png
+- A run at both sizes: HUD chip top-left, PAUSE top-right, teaching banner
+  centred, pad row centred at the bottom, nothing overlapping or cut.
+  Shots: c2400az-run-768x1024.png and c2400az-run-1024x768.png
+
+Multi-touch on the pads - the one open question. In-engine a second finger does
+work: probe `docs/sprint-probes/c2400ay-second-finger-pad.gd` holds the JUMP pad
+with touch index 0, presses RIGHT with index 1, and the lane moves on frame 1,
+while a single finger still moves exactly one lane. In a real browser I could not
+produce two simultaneous touches at all: the CDP touch dispatches do drive the
+game (pads press, the run starts), but no touchstart and no pointerdown ever
+reaches the document, so the harness cannot tell me whether a real second thumb
+reaches its pad on the web build. Recorded as an open question rather than a
+defect - I am not changing input plumbing on a guess, and the in-engine path is
+already correct.
+
+Suite 116/116 passed, 0 failed on the tree at ecbdc008 (unchanged this cycle).

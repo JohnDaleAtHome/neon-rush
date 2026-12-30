@@ -78,6 +78,27 @@ func run():
 	g.touch_hints_override = 1
 	assert(g.mission_guardian_intro() == "Match its lane: LEFT/RIGHT.\nTap FIRE: 2 hits per shield opening.", g.mission_guardian_intro())
 	assert(not g.mission_guardian_intro().contains("←"), g.mission_guardian_intro())
+	# C2400bs: the erase warning names a way out the device actually has.
+	g.mode = "story"
+	g.level = 2
+	g.pieces = g.PIECES.slice(0, 2)
+	g.running = false
+	g.paused = false
+	if is_instance_valid(g.opening_card): g.opening_card.show()
+	g.message.text = g.illustrated_menu_text()
+	g.touch_hints_override = 0
+	g.fresh_button.text = "NEW STORY JOURNEY"
+	g.on_fresh_pressed()
+	var desk_warn: String = g.message.text
+	assert(desk_warn.contains("Cancel: Esc, B / Circle, or switch modes."), desk_warn)
+	g.fresh_button.text = "NEW STORY JOURNEY"
+	g.touch_hints_override = 1
+	g.on_fresh_pressed()
+	var touch_warn: String = g.message.text
+	assert(touch_warn.contains("Cancel: pick another mode, or leave this menu."), touch_warn)
+	assert(not touch_warn.contains("Esc"), touch_warn)
+	assert(not touch_warn.contains("Circle"), touch_warn)
+	assert(touch_warn.replace("Cancel: pick another mode, or leave this menu.", "Cancel: Esc, B / Circle, or switch modes.") == desk_warn, touch_warn)
 	g.touch_hints_override = -1
 	print("PASS a card names only the controls the device has")
 	quit(0)

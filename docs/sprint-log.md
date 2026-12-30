@@ -15009,3 +15009,28 @@ desktop index: `open()` reads DisplayServer directly rather than the game's
 `touch_hints()`, so a probe on a desktop machine gets the desktop order. Production
 is unaffected (both read the same call), but a probe that wants the touch order has
 to select the section itself.
+
+## C2400bs - the erase warning names a way out the phone has (04:24 SGT Dec 31)
+
+Improvement, display-only. "NEW STORY JOURNEY" arms into "ERASE STORY SAVE &
+RESTART?" and warns: "Cancel: Esc, B / Circle, or switch modes." On a phone there is
+no Esc key and no B button - the warning that guards the one destructive press in the
+game named two ways out that do not exist on the device, and the only real one (the
+mode picker) was buried behind "or switch modes".
+
+Now the cancel line is device-aware: a touch device reads "Cancel: pick another mode,
+or leave this menu." Desktop wording is unchanged.
+
+Rendered proof, same in-engine build, 390x844, matched pair - only the last line
+changes; the art panel and the button stack below shift down by one wrapped line and
+still fit the screen:
+docs/sprint-shots/c2400bs-erase-warning-desktop-390x844.png,
+docs/sprint-shots/c2400bs-erase-warning-touch-390x844.png
+Probe: docs/tools/c2400bs-erase-warning.gd (both states armed through the real
+`on_fresh_pressed()` path).
+
+`godot/test_touch_card_text.gd` asserts both wordings, that no "Esc" or "Circle"
+survives on touch, and that the two warnings are identical apart from that line.
+Suite 119/119 passed, 0 failed on this tree.
+
+Counting: fifth cycle of C2400bi's class, so a follow-up and not counted.

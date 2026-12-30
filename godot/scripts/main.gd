@@ -1680,7 +1680,12 @@ func on_fresh_pressed():
   fresh_button.text = "ERASE STORY SAVE & RESTART?"
   if is_instance_valid(opening_card) and opening_card.visible and level < LEVEL_NAMES.size():
    var piece_label := "piece" if pieces.size() == 1 else "pieces"
-   message.text = "Mochi and the Moon Bridge\n\nErase Story save at %s?\nLose %d %s. Restart in %s.\nCancel: Esc, B / Circle, or switch modes." % [LEVEL_NAMES[level], pieces.size(), piece_label, LEVEL_NAMES[0]]
+   # C2400bs: a phone has no Esc key and no B button, and this is the one
+   # warning that guards a destructive press - name the way out that exists.
+   var cancel_line := "Cancel: Esc, B / Circle, or switch modes."
+   if touch_hints():
+    cancel_line = "Cancel: pick another mode, or leave this menu."
+   message.text = "Mochi and the Moon Bridge\n\nErase Story save at %s?\nLose %d %s. Restart in %s.\n%s" % [LEVEL_NAMES[level], pieces.size(), piece_label, LEVEL_NAMES[0], cancel_line]
    adapt_layout()
   return
  mode = "story"

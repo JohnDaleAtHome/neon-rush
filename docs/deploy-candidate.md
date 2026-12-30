@@ -119,3 +119,32 @@ chapter actually awards, and the SLIDE pad still sits on screen on a chapter whe
 - The menu card's festival ribbon still renders red rather than gold at the narrow size (its
   8px outline against a 13px font). Also a look decision.
 - No new worlds, modes or scoring changes: every balance number is exactly what it was.
+
+## If Vic deploys now (refresh, Dec 30 13:16 SGT)
+
+The live build is still `d29f9c26` (Dec 29 20:09 SGT). A fresh export of the
+current tree would replace it with `1eb98b7e`, exported Dec 30 13:15 SGT:
+
+- artifact: `index.pck` 8,341,084 bytes, sha256
+  `aaf79e89a90c08c35aa615a1e68eff3bb442bb634678babe55d83c4c25846895`;
+  `index.wasm` 39,514,754 bytes (unchanged engine); index.html, index.js, both
+  worklets and the splash image.
+- **60 commits since the live build, of which exactly one changes what a player
+  sees**: `3b0625a6` - the on-screen pads now answer on the press frame instead of
+  the release, so a held pad acts at once and no pad lane change, jump, slide or
+  shot carries the player's own hold time. Everything else is docs, probes and
+  tests. There is no balance change, no copy change and no art change in this
+  range.
+- Browser check of the exported build itself (not the source build), 390x844:
+  menu renders, BEGIN JOURNEY starts Story 1/6, holding the RIGHT pad moves Mochi
+  into the right lane while the finger is still down
+  (`docs/sprint-shots/c2400bd-candidate-pad-press.png`), PAUSE opens the frozen-run
+  card with RESUME at the top right (`docs/sprint-shots/c2400bd-candidate-pause.png`).
+- Regression suite: 116/116 passed, 0 failed on this tree.
+- URL: publishing with `npx surge` to the same domain keeps
+  https://neon-moonbridge-godot-v29.surge.sh/ unchanged, so links and bookmarks
+  keep working. The hosting/compression question (the host sends the 39.5 MB wasm
+  uncompressed; the same build boots when gzipped) is still Vic's call and is not
+  part of a plain re-publish.
+
+So a deploy today would be a one-change release: pads that answer on touch-down.

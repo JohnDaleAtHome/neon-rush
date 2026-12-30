@@ -14675,3 +14675,22 @@ Sweep, no code change, on live d29f9c26.
   a web game should not make noise on a page load. Not a defect, do not "fix" it.
 
 Suite 116/116 passed, 0 failed on the tree at 1916e0e2 (unchanged this cycle).
+
+## C2400bd - the deploy candidate refreshed: a deploy today would be one visible change (13:23 SGT Dec 30)
+
+Preparation, no code change, no publish. The live build is still `d29f9c26`;
+`docs/deploy-candidate.md` now carries a dated section for the current tree.
+
+- Exported HEAD `1eb98b7e` fresh at 13:15 SGT: `index.pck` 8,341,084 bytes, sha256
+  `aaf79e89...`, `index.wasm` 39,514,754 bytes.
+- 60 commits since the live build, exactly one of them `[improve]`: `3b0625a6`,
+  the pads answering on the press frame. No balance, copy or art change in the
+  range, so a deploy today would be a one-change release.
+- Driven in Chrome at 390x844 on the exported build itself: menu, Story 1/6 start,
+  RIGHT pad held with Mochi already in the right lane
+  (`docs/sprint-shots/c2400bd-candidate-pad-press.png`), pause card with RESUME
+  (`docs/sprint-shots/c2400bd-candidate-pause.png`).
+- Suite 116/116 passed, 0 failed on this tree.
+
+Nothing is published: the standing gate holds until Vic says the word, and the
+URL stays the same whenever he does.

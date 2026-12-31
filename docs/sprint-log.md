@@ -15107,3 +15107,35 @@ card and wrote its record (runs N -> N+1), no score went backwards, no distance 
 clock went negative or NaN, hearts stayed in range and entities did not pile up.
 
 Nothing to fix. Next time this runs, expect the same single Mission line.
+
+## C2408 + C2409 integrated from the play-feel agent (11:14 SGT Dec 31)
+
+The parallel agent handed over one commit (`74e445c` there, `ce54de08` here) with two
+fixes; this agent is the only pusher, so it was reviewed, applied to the current tree
+and re-tested here.
+
+What it does:
+- C2409: `handle_card_joypad` only closed a popup carrying a `controller_menu_back`
+  mark, and the save warning never set one, so a controller player could not dismiss it
+  with East while Escape closed it. East now closes any popup, the same rule Escape
+  follows, and an open dropdown still owns the press. The page-focus early return moved
+  below the close so shoulder paging behaves exactly as before.
+- C2408: `apply_stats_data` accepted a Daily date with the right shape that is not a
+  calendar day ("2026-13-01", "2026-02-30", "2026-00-00"). It is compared as a string
+  against today and yesterday, so a corrupt save could hide or fake a streak. It now
+  requires `valid_calendar_date`, the leap-year-correct helper `totals_since_text`
+  already used; 2024-02-29 is still accepted.
+
+Review notes: the Escape path (`_unhandled_key_input`, line 1011) closes the top popup
+unconditionally, so East now matches it rather than exceeding it; `valid_calendar_date`
+is unchanged and correct for leap years; the new test drives the real save warning,
+Settings, Stats, an open dropdown and the paging path, so it would fail if the mark came
+back.
+
+Verified here on the combined tree: suite **120/120 passed**, 0 failed (45 + 74 +
+test_difficulty_matrix). Both of the agent's probes re-run on this tree:
+`tools/c2408-malformed-data.gd` rejects the impossible dates and a future date, and
+`tools/c2409-gamepad-popups.gd` shows popups going 1 -> 0 on East in all three cases
+while a visible dropdown keeps the press.
+
+Counting: fixes, not `[improve]` cycles, so they do not add to the daily count.

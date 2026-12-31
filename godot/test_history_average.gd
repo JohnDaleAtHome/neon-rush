@@ -30,6 +30,11 @@ func run():
  # printing the raw ISO date; the year is added only when it is not this one.
  var old_bits := old.split("-")
  var month_names := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
- assert(g.history_run_stamp(old + "T09:20:14") == "%d %s" % [int(old_bits[2]), month_names[int(old_bits[1]) - 1]], g.history_run_stamp(old + "T09:20:14"))
+ var old_label := "%d %s" % [int(old_bits[2]), month_names[int(old_bits[1]) - 1]]
+ # C2400ci: in the first week of January "seven days ago" is last year, and the
+ # stamp names the year then - the expectation has to follow the same rule or
+ # this test goes red for a week every New Year.
+ if old_bits[0] != today.split("-")[0]: old_label += " %s" % old_bits[0]
+ assert(g.history_run_stamp(old + "T09:20:14") == old_label, g.history_run_stamp(old + "T09:20:14"))
  print("PASS shown-row averages, empty history, filter and sorted subset")
  quit()

@@ -15364,3 +15364,22 @@ gate after it caught its own blind spot.
 Candidate: 102 commits since live, 9 improvements, artifact unchanged
 (8,344,796 bytes, sha256 `48e92466f74a0d0b...`), booted at both ends of the deploy
 check today. Live is still `d29f9c26`. Nothing published.
+
+## C2400ci - New Year, and a test that went red for the calendar (00:31 SGT Jan 1)
+
+The suite caught the calendar before I did. `test_history_average.gd` asserts that
+a run seven days old is stamped "25 Dec" - and on Jan 1 seven days ago is
+2026-12-25, last year, so the game stamps it "25 Dec 2026" (the C2399ad rule: the
+year is named only when it is not this one). The game was right; the test's
+expectation had no year in it. Red suite, TIMEOUT verdict, nothing else failing.
+
+Fixed the expectation to follow the same rule, so the test is green in the first
+week of any January and unchanged the rest of the year. Suite **122/122 passed**,
+0 failed (00:27-00:31 SGT).
+
+Checked the same night, in-engine (`tools/c2400ch-newyear-streak.gd`): the Daily
+streak across the year boundary. `date_days_ago(1)` on 2027-01-01 returns
+2026-12-31, a clear with yesterday's record continues the streak 5 -> 6, and a
+clear after a missed day restarts it at 1. The calendar math goes through a unix
+round-trip and the "missed a day" test compares ISO strings, so both were the
+plausible places for New Year to break - neither did.

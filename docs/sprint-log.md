@@ -15398,3 +15398,34 @@ visible while paused. **0 violations.** Seeded (20270101) so the same run repeat
 
 Probe: `godot/tools/c2400cj-gesture-fuzz.gd`. Suite: **122/122 passed**, 0 failed
 (01:17-01:21 SGT).
+
+## C2400ck - every Guardian cue, held against the guide (02:19 SGT Jan 1)
+
+Sweep, no game change. The Guardian fight is the busiest screen for text in the
+game, and its labels had only ever been checked one at a time. This plays the whole
+fight in-engine (7000 frames, lining up and firing automatically, hearts topped up
+so the fight runs long) and records every distinct progress, message and status
+string it puts up: 30 of them.
+
+The 11 cues that matter, and where the guide explains each:
+
+- SHIELD CLOSED · JUMP NEAR BOLT / SWIPE UP NEAR BOLT - GUARDIAN FIGHTS, AIMED
+  BOLT ("if you stay in its path, jump as the bolt reaches you").
+- BOLT AIM: LEFT/CENTER - RIGHT/LEFT OR JUMP, BOLT IN ... - the same section
+  ("BOLT AIM marks the lane to avoid. BOLT IN means the bolt is already moving").
+- SHIELD OPEN · TAP FIRE NOW, SHIELD OPEN · MOVE LEFT, TAP FIRE, FINAL HIT · TAP
+  FIRE NOW, FINAL HIT · MOVE RIGHT, TAP FIRE - the SHIELD and FINAL HIT paragraphs.
+- WAIT FOR OPENING - 1 HIT LEFT - "After two hits in one opening, WAIT FOR
+  OPENING means hold fire until the shield opens again."
+- BOLT HIT: -1 HEART (2 LEFT) - the HEARTS paragraph.
+- HIT! Guardian 1 / 3 - WAVERING! - the fight's hit counter, readable as hits
+  landed of three.
+- Two hits landed - wait for next opening - the WAIT FOR OPENING line again.
+- Home, at last. - the Reunion typewriter.
+
+Nothing in the fight is unexplained. Re-run with `touch_hints_override = 1` the
+same fight puts up "SHIELD CLOSED · JUMP NEAR BOLT" and no key name at all -
+SPACE, Esc, F, arrows: none appear in any fight cue on the phone path, which is
+the device-wording rule from yesterday holding inside the fight itself.
+
+Probe: `godot/tools/c2400ck-guardian-cue-dump.gd`.

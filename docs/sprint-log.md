@@ -15232,3 +15232,26 @@ place 0. Suite **121/121 passed**, 0 failed, on this tree.
 
 Player impact: a thumb that lands on a pad and slides - the ordinary way to
 reach for a button - no longer double-moves the runner.
+
+### C2400cc in the shipped artifact (18:22 SGT Dec 31)
+
+The fix checked outside the engine as well, because the whole point of it is the
+order in which a touch press reaches the game versus the pad button. Served the
+candidate export (`ac089699`, pck 8,344,796 bytes, sha256 `48e92466f74a0d0b...`)
+locally and drove it in Chrome at 390x844: BEGIN JOURNEY starts the run in the
+centre lane, then a real touch press on the RIGHT pad followed by two touch moves
+60px to the left, then a release.
+
+Result: the runner ends in the RIGHT lane - one lane change for the whole
+gesture, which is the fix holding in the web build. The same gesture before the
+fix measured two changes in-engine (lane 1 -> 2 -> 1).
+
+Shots: `docs/sprint-shots/c2400cc-artifact-before-gesture-390x844.png` (centre
+lane, run just started) and `c2400cc-artifact-after-press-and-slide-390x844.png`
+(right lane, same run). The run is live in both, so the runner's own motion is
+in them too - the lane, not the pixel, is the evidence. The in-engine probe
+`tools/c2400cc-pad-drag.gd` and `test_pad_drag.gd` remain the measured pair.
+
+Also visible in the artifact: the in-run hints read "Bales: JUMP." and "Bees:
+LEFT/RIGHT." with no key names, so the device-aware wording from earlier today
+is in this build.

@@ -15485,3 +15485,21 @@ Daily's "HALFWAY TO YOUR FIRST CLEAR" line did not fire here. It is covered by
 `test_daily_ritual.gd`, not by this probe.
 
 Probe: `godot/tools/c2400cm-mission-daily-cues.gd`.
+
+## C2400cn - what a deploy would actually replace (05:18 SGT Jan 1)
+
+Sweep, no game change, and a fact worth having before the deploy word: the live
+host and the candidate were compared file by file rather than by pck hash alone.
+
+Live (https://neon-moonbridge-godot-v29.surge.sh/, still `d29f9c26`): all seven
+files return 200 - index.html 5,311, index.js 279,815, index.pck 8,341,580
+(sha256 `c24b0b83...`), index.wasm 39,514,754, index.png 21,443, both worklets.
+
+Against the candidate export of `ac089699`: index.js, index.wasm, index.png and
+both worklets are **byte-identical** to what the host serves. index.html is the
+same size and differs on exactly one line - the loader's `fileSizes` entry for
+`index.pck`, 8,341,580 -> 8,344,796. The pck is the only real payload change.
+
+So a deploy replaces one payload file and one number in the shell. The wasm and
+the JS the browser caches hardest are unchanged, which is why the first load after
+a deploy will still be the 39.5 MB wasm it already has.

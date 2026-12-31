@@ -15454,3 +15454,34 @@ falling bridge, and STORY covers PATH TO and the Eclipse Key. Nothing on either
 screen is unexplained.
 
 Probe: `godot/tools/c2400cl-chase-cue-dump.gd`. Suite: **122/122 passed**, 0 failed.
+
+## C2400cm - Mission and Daily cues (04:17 SGT Jan 1)
+
+Sweep, no game change: the last two modes with no cue dump, same method as
+C2400ck and C2400cl. Mission played through the mochi phase and into the Frost
+Crossing; the Daily started and then cleared.
+
+Mission, 13 shapes: the opening banner ("Gather 6 mochi to open the Frost
+Crossing. / Hits cost hearts. Then the Guardian wakes. / Low blocks: JUMP or
+Space."), "GATHER MOCHI: 2 / 6", "3 MORE MOCHI TO OPEN THE CROSSING", "ONE MORE
+MOCHI!", "LAST MOCHI OPENS FROST CROSSING", "6 OF 6 MOCHI FOUND", "SIX MOCHI FOUND
+· CROSSING OPEN", "FROST CROSSING · GUARDIAN IN 12s", "HALFWAY TO THE GUARDIAN",
+the low-block hit line, and the arch banner.
+
+Daily, 7 shapes: the start banner ("Same route. Beat 1,234 pts. / One hit ends the
+run. / Low: JUMP/Space. Tall: LEFT/RIGHT."), the chip ("DAILY 01-01 · 0 / 300m"),
+and the replay card ("DAILY REPLAY COMPLETE / Day 3 kept. New route at local
+midnight." with its breakdown and comparison lines).
+
+Held against the guide: the MISSION paragraph names the mochi count, the third
+pickup's line, the crossing countdown, HALFWAY TO THE GUARDIAN and the Guardian
+waking; DAILY RITUAL covers the goal, the one-hit rule and the replay keeping the
+clear and streak. The two mochi lines the guide does not quote ("ONE MORE MOCHI!",
+"LAST MOCHI OPENS FROST CROSSING") say what they mean on their face. Nothing
+unexplained.
+
+One coverage note for a later cycle: this dump never passes 150m gradually, so the
+Daily's "HALFWAY TO YOUR FIRST CLEAR" line did not fire here. It is covered by
+`test_daily_ritual.gd`, not by this probe.
+
+Probe: `godot/tools/c2400cm-mission-daily-cues.gd`.

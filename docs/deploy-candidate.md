@@ -2,26 +2,24 @@
 
 Status: **NOT PUBLISHED**. The live game is still `d29f9c26` (Dec 29 20:09 SGT).
 Nothing here ships without Vic's word; this page is the standing picture of what a
-deploy would carry, refreshed Dec 31 16:22 SGT.
+deploy would carry, refreshed Dec 31 17:26 SGT.
 
 ## Numbers
 
 - Live build: `d29f9c26`, Dec 29 2026 20:09 SGT, https://neon-moonbridge-godot-v29.surge.sh/
   (served `index.pck` verified byte-identical after that deploy: 8,341,580 bytes,
   sha256 `c24b0b83...`).
-- Candidate tree: `141668fe`, Dec 31 2026 15:17 SGT. **94 commits since live**, of which
-  **8 are validated `[improve]` cycles**; the rest are sweeps, probes, tests, two
+- Candidate tree: `ac089699`, Dec 31 2026 17:25 SGT. **96 commits since live**, of which
+  **9 are validated `[improve]` cycles**; the rest are sweeps, probes, tests, two
   correctness fixes (C2408 impossible Daily dates, C2409 controller East closing every
   popup) and log entries that change nothing the player sees.
-- Candidate artifact: a fresh Web export of that tree, exported Dec 31 16:22 SGT -
-  index.html, index.js an **8,344,220-byte** pck (2,640 bytes larger than live),
-  sha256 `215d49ee639ecd19...`, the 39.5 MB wasm, both worklets, the splash image. The
-  hash is unchanged from the 11:15 export: the six commits after `c25db097` are docs,
-  probes and shots, so the bytes a player would download are the same.
-- Regression suite: **120/120 passing**, 0 failed on `141668fe` itself (16:18-16:21 SGT),
-  so the suite now covers the whole tree, not just the last game-code commit.
+- Candidate artifact: a fresh Web export of that tree, exported Dec 31 17:26 SGT -
+  index.html, index.js an **8,344,796-byte** pck (3,216 bytes larger than live),
+  sha256 `48e92466f74a0d0b...`, the 39.5 MB wasm, both worklets, the splash image.
+- Regression suite: **121/121 passing**, 0 failed on `ac089699` (17:21-17:25 SGT). The
+  121st suite is `test_pad_drag.gd`, added with the fix below.
 
-## What a player would notice (8 improvements since live)
+## What a player would notice (9 improvements since live)
 
 1. `3b0625a6` pads answer on the frame the finger lands, not on release - the delay
    between touch and lane change is gone. Proven in-engine and in Chrome.

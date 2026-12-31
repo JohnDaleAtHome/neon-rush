@@ -12,10 +12,12 @@ in it is a human playtest.
 - A deploy candidate is ready but **not published**: 109 commits since `d29f9c26`,
   of which 9 are validated improvements and 2 are correctness fixes. Full detail,
   including the export hash, is in `docs/deploy-candidate.md`.
-- A deploy would replace exactly two things: the 8,344,796-byte pck (sha256
-  `48e92466...`) and one `fileSizes` number in index.html. The wasm, the JS, the
-  splash image and both worklets are byte-identical to what the host already
-  serves, so a returning player re-downloads 3,216 bytes of new payload.
+- A deploy would replace exactly two things: the pck (sha256 `48e92466...`) and one
+  `fileSizes` number in index.html. The wasm, the JS, the splash image and both
+  worklets are byte-identical to what the host already serves, so they stay
+  cached. A changed pck is fetched whole, not by its difference: a returning
+  player re-downloads the new pck, 8,344,796 bytes (3,216 more than the one they
+  have), and nothing else. No warm-cache transfer size has been measured.
 - Nothing ships without Vic's word. No hosting change has been made.
 
 ## What a deploy would carry (9 improvements + 2 fixes)

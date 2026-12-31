@@ -15530,3 +15530,18 @@ already pinned by the pause and how-to-play suites. Nothing worth a new probe
 turned up, and inventing one to fill the hour would be padding.
 
 Suite: **122/122 passed**, 0 failed, on `04a9ce9f` (07:17-07:21 SGT).
+
+## C2400cq - correction: the pck is fetched whole (07:54 SGT Jan 1)
+
+The parent caught an error in C2400co and C2400cn before it reached Vic. The line
+"a returning player downloads 3,216 bytes of new payload" was wrong: 3,216 is how
+much the pck GREW, and a changed pck is fetched whole, not by its difference. A
+returning player re-downloads the new pck, 8,344,796 bytes, and nothing else.
+
+What was right and stays: index.js, index.wasm, index.png and both audio worklets
+are byte-identical between the host and the candidate (measured with sha256 per
+file this morning), so the 39.5 MB wasm stays cached; index.html differs only in
+its `fileSizes` entry for the pck.
+
+Both pages now say that, and neither quotes a transfer size - no warm-cache
+download has been measured, and the deploy note says so instead of estimating.

@@ -16,6 +16,11 @@ deploy would carry, refreshed Dec 31 23:21 SGT.
 - Candidate artifact: a fresh Web export of that tree, exported Dec 31 17:26 SGT -
   index.html, index.js an **8,344,796-byte** pck (3,216 bytes larger than live),
   sha256 `48e92466f74a0d0b...`, the 39.5 MB wasm, both worklets, the splash image.
+  A changed pck is fetched whole, not by its difference: a returning player
+  re-downloads the 8,344,796-byte pck and nothing else, because index.js,
+  index.wasm, index.png and both worklets are byte-identical to what the host
+  serves today (checked file by file on Jan 1). No warm-cache transfer size has
+  been measured.
 - Regression suite: **122/122 passing**, 0 failed on this tree (23:17-23:20 SGT). The two
   newest suites are `test_pad_drag.gd` (with the fix below) and `test_touch_targets.gd`
   (every visible button at least 40px and inside the canvas, on six screens plus a live

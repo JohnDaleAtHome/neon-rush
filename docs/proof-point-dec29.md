@@ -1,4 +1,4 @@
-# Proof point - Dec 29-31 2026
+# Proof point - Dec 29 2026 to Jan 1 2027
 
 For the next conversation with Vic. Everything here is machine-verified; nothing
 in it is a human playtest.
@@ -6,15 +6,19 @@ in it is a human playtest.
 ## What is live right now
 
 - https://neon-moonbridge-godot-v29.surge.sh/ serves commit `d29f9c26`, published
-  Dec 29 20:09 SGT on Vic's word. Re-checked again Dec 31 12:16 SGT: the served
-  `index.pck` is still byte-identical to that export (8,341,580 bytes, sha256
-  `c24b0b83...`), `index.html` returns 200, nothing has drifted on the host.
-- A deploy candidate is ready but **not published**: 88 commits since `d29f9c26`,
-  of which 8 are validated improvements and 2 are correctness fixes. Full detail,
+  Dec 29 20:09 SGT on Vic's word. Re-checked Jan 1 05:17 SGT: all seven files the
+  page needs return 200, and the served `index.pck` is still byte-identical to
+  that export (8,341,580 bytes, sha256 `c24b0b83...`). Nothing has drifted.
+- A deploy candidate is ready but **not published**: 109 commits since `d29f9c26`,
+  of which 9 are validated improvements and 2 are correctness fixes. Full detail,
   including the export hash, is in `docs/deploy-candidate.md`.
+- A deploy would replace exactly two things: the 8,344,796-byte pck (sha256
+  `48e92466...`) and one `fileSizes` number in index.html. The wasm, the JS, the
+  splash image and both worklets are byte-identical to what the host already
+  serves, so a returning player re-downloads 3,216 bytes of new payload.
 - Nothing ships without Vic's word. No hosting change has been made.
 
-## What a deploy would carry (8 improvements + 2 fixes)
+## What a deploy would carry (9 improvements + 2 fixes)
 
 1. Pads answer on the frame the finger lands instead of on release (`3b0625a6`).
 2. Phone players stop being told about keys they do not have: in-run hints, the
@@ -22,9 +26,13 @@ in it is a human playtest.
    strip, the guardian fight's first line and the erase-save warning all name the
    pads on a touch device (`042752e4`, `f4e7c8f6`, `bcfc8f87`, `b6ec3f4d`,
    `3ca20f99`, `69da5eb9`, `21394782`).
-3. A corrupt save's impossible Daily date (2026-13-01, 2026-02-30) is rejected, so
+3. A thumb that lands on a movement pad and slides no longer moves the runner
+   twice: the pad owns the press, and the swipe handler waits for a finger that
+   starts anywhere else (`ac089699`). Found by measuring the gesture, fixed, and
+   confirmed in the exported build at 390x844.
+4. A corrupt save's impossible Daily date (2026-13-01, 2026-02-30) is rejected, so
    it can no longer hide or fake a streak (`C2408`).
-4. A controller's East button now closes every popup the way Escape does,
+5. A controller's East button now closes every popup the way Escape does,
    including the save warning it used to be stuck on (`C2409`).
 
 Nothing touches balance, speeds, spawns, scoring or art direction, and there is no
@@ -32,8 +40,11 @@ save-format change: records, streaks and the story checkpoint carry over.
 
 ## Verified on the current tree
 
-- Full regression **120/120**, 0 failed, on `ce54de08` (the last commit that
-  touches game code), re-run after the two fixes landed.
+- Full regression **122/122**, 0 failed, on `73a6f5cc` (Jan 1 05:19 SGT). The two
+  suites added since the last version of this page are `test_pad_drag.gd` (the
+  pad-owns-its-finger rule, mutation-checked) and `test_touch_targets.gd` (every
+  visible button at least 40px and inside the canvas, on six screens plus a live
+  run, at three sizes).
 - Random-input fuzz across all seven modes re-run Dec 31: no score regressions,
   finite numbers, hearts in range, records written. One expected line: Mission was
   still running at the probe's frame cap, which is the known artifact.
@@ -45,13 +56,24 @@ save-format change: records, streaks and the story checkpoint carry over.
 - The eclipse-ring status strip and the guardian fight rendered from a real mission
   run, not a forced state (`C2400bp`).
 - The live build still matches its deploy (see above).
+- 840 random touch gestures across all seven modes: 0 violations of lane range,
+  hearts range, finite numbers, monotonic score, popup count or pad visibility
+  (`C2400cj`).
+- Every cue the Guardian fight, Chase, Shadow Comet, Mission and the Daily put on
+  screen was collected by playing them and held against HOW TO PLAY: nothing is
+  unexplained (`C2400ck`, `C2400cl`, `C2400cm`).
+- The candidate was booted at both ends of the deploy check - 390x844 phone (menu,
+  run, a real press-and-slide) and 1280x800 desktop (Enter starts, Escape pauses,
+  and the hints read "Bales: JUMP/Space." there against "Bales: JUMP." on the
+  phone) (`C2400ce`).
 
 ## Open questions waiting on Vic
 
-1. The 100 validated improvements a day target. Dec 30 closed at 3 counted
-   improvements; Dec 31 so far has 4 more, all follow-ups of one class, so the
-   audit counts 0 for today. The rate is limited by real defects, not by effort,
-   and the codebase's remaining open items are the calls below.
+1. The 100 validated improvements a day target. Dec 31 closed at 1 counted
+   improvement (the pad-drag fix) against 5 `[improve]` commits, the rest being
+   follow-ups of a class that counted once; Jan 1 has none so far. The rate is
+   limited by real defects, not by effort - three weeks of sweeps have left the
+   codebase clean enough that the remaining open items are the calls below.
 2. Tide Pearl geometry.
 3. Festival ribbon restyle.
 4. The Story near-miss cue (pay it, acknowledge without points, or leave it).

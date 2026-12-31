@@ -15519,3 +15519,14 @@ today (C2400cn), so a returning player downloads 3,216 bytes of new payload rath
 than the 45 MB first load.
 
 Suite: **122/122 passed**, 0 failed, on `28397f6a` (06:17-06:21 SGT).
+
+## C2400cp - suite only, no new check warranted (07:21 SGT Jan 1)
+
+No game change, no sweep this hour. Checked two candidate defects before deciding
+that: the run history is capped at 20 rows everywhere (`HISTORY_LIMIT`, sliced on
+save, on load, in the export and in every view), so a long-lived save cannot grow
+the stats screen; and the pause -> Settings -> back flow the guide promises is
+already pinned by the pause and how-to-play suites. Nothing worth a new probe
+turned up, and inventing one to fill the hour would be padding.
+
+Suite: **122/122 passed**, 0 failed, on `04a9ce9f` (07:17-07:21 SGT).

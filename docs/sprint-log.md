@@ -15139,3 +15139,11 @@ test_difficulty_matrix). Both of the agent's probes re-run on this tree:
 while a visible dropdown keeps the press.
 
 Counting: fixes, not `[improve]` cycles, so they do not add to the daily count.
+
+## C2400by - the live build still matches its deploy (12:16 SGT Dec 31)
+
+Sweep, no game change. Checked what players actually load rather than what the repo
+says: `https://neon-moonbridge-godot-v29.surge.sh/index.pck` returns 200 with 8,341,580
+bytes and sha256 `c24b0b833109cfa9...`, byte-identical to the Dec 29 20:09 deploy of
+`d29f9c26`, and `index.html` returns 200. Nothing has drifted on the host, and the tree
+here is 88 commits ahead of it, all of them in the candidate page.

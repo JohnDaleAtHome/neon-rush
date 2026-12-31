@@ -15147,3 +15147,21 @@ says: `https://neon-moonbridge-godot-v29.surge.sh/index.pck` returns 200 with 8,
 bytes and sha256 `c24b0b833109cfa9...`, byte-identical to the Dec 29 20:09 deploy of
 `d29f9c26`, and `index.html` returns 200. Nothing has drifted on the host, and the tree
 here is 88 commits ahead of it, all of them in the candidate page.
+
+## C2400bz - the story chapters' banners at the smallest size (13:19 SGT Dec 31)
+
+Sweep, no game change. `test_banner_clearance.gd` covers Mission, Daily and an endless
+mode at three sizes, but not the story chapters - and those carry the longest hints in
+the game ("Whirlpools: JUMP or Space. / Lightning arches: SLIDE or Down."). This runs
+every chapter, both input layouts, at 320x568, 390x844 and 844x390: 36 combinations.
+
+Result: 0 violations. The tightest is 10px between the banner's last line and the PATH
+TO line (chapter 5), everything else clears it by more, and the progress bar never sits
+under the text. Probe `docs/tools/c2400bz-story-banners.gd`, kept in the repo so the
+check can be re-run after any hint change.
+
+Probe trap worth keeping: a shot taken 12 frames into a chapter shows the banner
+mid-reveal - "Where the sky" of "Where the sky meets the water." - and reads like a
+clipped line. It is the label's reveal, not a layout fault; wait ~60 frames before
+judging a banner. Shot at rest:
+docs/sprint-shots/c2400bz-storm-sea-banner-320x568.png

@@ -15296,3 +15296,26 @@ and the results card, at 390x844, 320x568 and 844x390 - 18 screen-size pairs,
 buttons (RETRY plus the secondary rows) are all 44px or taller at every size.
 
 Suite: **121/121 passed**, 0 failed, on this tree (20:18-20:22 SGT).
+
+## C2400ce - the candidate rehearsed on a desktop window (21:18 SGT Dec 31)
+
+Sweep, no game change: the deploy procedure rehearsed end to end on the artifact a
+deploy would ship, without publishing anything. Served the export of `ac089699`
+(pck 8,344,796 bytes, sha256 `48e92466f74a0d0b...`) from a local handler and drove
+it in Chrome at 1280x800, the desktop size the deploy check names.
+
+- the menu renders and Enter starts a Story run (keyboard, no click);
+- the run's hints read "Bales: JUMP/Space." and "Bees: LEFT/RIGHT." - the desktop
+  wording, which is the other half of this morning's device-aware change (the
+  phone build says "Bales: JUMP.");
+- Escape pauses and the card draws all six rows (RESUME RUN, RESTART RUN, TURN
+  SOUND ON, SETTINGS, THIS BROWSER STATS, DISCARD RUN & GO TO MENU) with the
+  corner RESUME, nothing clipped, and the pad row hidden while paused;
+- the export carries the seven files the live host serves: index.html, index.js,
+  index.pck, index.wasm, index.png and the two audio worklets.
+
+Shots: `docs/sprint-shots/c2400ce-candidate-desktop-run-1280x800.png` and
+`-pause-1280x800.png`. With this evening's phone-size pass (C2400cc's artifact
+check), the candidate has now been booted at both ends of the deploy check.
+
+Suite: **121/121 passed**, 0 failed, on this tree (21:19-21:22 SGT).

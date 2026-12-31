@@ -15503,3 +15503,19 @@ same size and differs on exactly one line - the loader's `fileSizes` entry for
 So a deploy replaces one payload file and one number in the shell. The wasm and
 the JS the browser caches hardest are unchanged, which is why the first load after
 a deploy will still be the 39.5 MB wasm it already has.
+
+## C2400co - proof point refreshed for Jan 1 (06:17 SGT Jan 1)
+
+Docs only. `docs/proof-point-dec29.md` now covers Dec 29 to Jan 1: the live build
+re-checked this morning, the candidate at 109 commits with 9 improvements and 2
+fixes, the suite at 122/122 on `73a6f5cc`, and the sweeps that landed since the
+last version - the pad-drag fix, the button audit gate, the gesture fuzz, the cue
+dumps for five screens and the candidate booted at both deploy sizes.
+
+One fact is new and worth having in front of a deploy conversation: a deploy
+replaces the pck and one `fileSizes` number in index.html, nothing else. The wasm,
+JS, splash image and both worklets are byte-identical to what the host serves
+today (C2400cn), so a returning player downloads 3,216 bytes of new payload rather
+than the 45 MB first load.
+
+Suite: **122/122 passed**, 0 failed, on `28397f6a` (06:17-06:21 SGT).

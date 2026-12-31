@@ -15383,3 +15383,18 @@ streak across the year boundary. `date_days_ago(1)` on 2027-01-01 returns
 clear after a missed day restarts it at 1. The calendar math goes through a unix
 round-trip and the "missed a day" test compares ISO strings, so both were the
 plausible places for New Year to break - neither did.
+
+## C2400cj - random gestures across every mode (01:21 SGT Jan 1)
+
+Sweep, no game change. C2400af fuzzed the game's action stream; this fuzzes the
+touch layer itself, which is where yesterday's defect lived. 840 random gestures
+across all seven modes - a press, two drags and a release each, starting anywhere
+on the canvas, with a pad press firing its `button_down` whenever the finger lands
+on a visible pad, the way the GUI does it.
+
+Checked after every gesture: lane stays 0..2, hearts 0..3, distance and clock stay
+finite, score never falls, no more than one popup open, and the pad row is never
+visible while paused. **0 violations.** Seeded (20270101) so the same run repeats.
+
+Probe: `godot/tools/c2400cj-gesture-fuzz.gd`. Suite: **122/122 passed**, 0 failed
+(01:17-01:21 SGT).

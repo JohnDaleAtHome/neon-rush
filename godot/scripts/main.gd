@@ -7039,7 +7039,11 @@ func apply_stats_data(data: Dictionary) -> bool:
  var last_daily = records.get("daily_last_date")
  if last_daily is String and last_daily.length() == 10 and last_daily.substr(4,1) == "-" and last_daily.substr(7,1) == "-":
   var digits: String = last_daily.replace("-", "")
-  if digits.length() == 8 and digits.is_valid_int() and not digits.begins_with("+"):
+  # C2408: the shape check let an impossible date through ("2026-13-01",
+  # "2026-02-30", "2026-00-00"). It then compared as a string against today and
+  # yesterday, so a corrupt save could hide or fake a streak. Only a real
+  # calendar date is kept, the same rule totals_since_text already applies.
+  if digits.length() == 8 and digits.is_valid_int() and not digits.begins_with("+") and valid_calendar_date(int(last_daily.substr(0,4)), int(last_daily.substr(5,2)), int(last_daily.substr(8,2))):
    stats["daily_last_date"] = last_daily
    var streak = records.get("daily_streak")
    if (streak is int or streak is float) and streak >= 1 and streak < 1e9 and streak == floor(streak):
@@ -7409,14 +7413,16 @@ func handle_card_joypad(event: InputEventJoypadButton) -> bool:
    pickers = top.get_meta("controller_page_pickers")
   elif top.has_meta("controller_page_picker"):
    pickers = [top.get_meta("controller_page_picker")]
-  elif not top.has_meta("controller_visible_page_focus"):
-   return false
   for picker in pickers:
    if not is_instance_valid(picker) or picker.get_popup().visible: return false
   # Like Escape, East closes just this menu without finding its Back button.
-  if event.button_index == JOY_BUTTON_B and top.has_meta("controller_menu_back"):
+  # C2409: this used to require a per-popup "controller_menu_back" mark, which
+  # the save warning never set - a controller player could not close it with B
+  # even though Escape closed it. Escape closes any popup, so B does too.
+  if event.button_index == JOY_BUTTON_B:
    top.queue_free()
    return true
+  if not top.has_meta("controller_visible_page_focus"): return false
  var key: int
  match event.button_index:
   JOY_BUTTON_LEFT_SHOULDER: key = KEY_PAGEUP

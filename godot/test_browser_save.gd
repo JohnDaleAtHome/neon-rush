@@ -41,5 +41,11 @@ func run():
  assert(g.stats.get("daily_last_date") == today and not g.stats.has("daily_streak"))
  assert(g.apply_stats_data({"records":{"daily_last_date":"not a date","daily_streak":3},"history":[]}))
  assert(not g.stats.has("daily_last_date") and not g.stats.has("daily_streak"))
+ # C2408: an impossible date has the right shape but is not a calendar day.
+ for bad in ["2026-13-01","2026-02-30","2026-00-00","2026-02-29"]:
+  assert(g.apply_stats_data({"records":{"daily_last_date":bad,"daily_streak":5},"history":[]}))
+  assert(not g.stats.has("daily_last_date"), bad)
+ assert(g.apply_stats_data({"records":{"daily_last_date":"2024-02-29","daily_streak":5},"history":[]}))
+ assert(g.stats.get("daily_last_date") == "2024-02-29")
  print("PASS stats backup schema, exact best/run restoration, invalid rows/metrics rejected")
  quit()

@@ -1,4 +1,4 @@
-# Proof point - Dec 29-30 2026
+# Proof point - Dec 29-31 2026
 
 For the next conversation with Vic. Everything here is machine-verified; nothing
 in it is a human playtest.
@@ -6,51 +6,55 @@ in it is a human playtest.
 ## What is live right now
 
 - https://neon-moonbridge-godot-v29.surge.sh/ serves commit `d29f9c26`, published
-  Dec 29 20:09 SGT on Vic's word. Re-checked four times overnight: the served
-  `index.pck` is still byte-identical to the export (8,341,580 bytes, sha256
-  `c24b0b83...40e96`).
-- Nothing is queued behind a deploy. Since `d29f9c26` the only files changed
-  under `godot/` are `test_daily_ritual.gd` (three counter asserts) and
-  `tools/perf_probe.gd` (a re-baselined cap), so the live build is current.
-- What a returning player gets: 511 commits since the previous live build
-  (`f074efc3`), 143 of them validated improvements.
+  Dec 29 20:09 SGT on Vic's word. Re-checked again Dec 31 12:16 SGT: the served
+  `index.pck` is still byte-identical to that export (8,341,580 bytes, sha256
+  `c24b0b83...`), `index.html` returns 200, nothing has drifted on the host.
+- A deploy candidate is ready but **not published**: 88 commits since `d29f9c26`,
+  of which 8 are validated improvements and 2 are correctness fixes. Full detail,
+  including the export hash, is in `docs/deploy-candidate.md`.
+- Nothing ships without Vic's word. No hosting change has been made.
 
-## Verified on the live build (real Chrome, the deployed build)
+## What a deploy would carry (8 improvements + 2 fixes)
 
-| Path | Result | Entry |
-| --- | --- | --- |
-| A save from the previous build loads | Resume card and picker show the saved chapter, both keys untouched after a reload | C2400y |
-| A run finished on the live build | Daily cleared 301m / 902 pts; record survives a reload and shows in THIS BROWSER STATS | C2400z |
-| The Daily replay | Two history rows with distinct outcomes, best and streak unchanged, totals counted once per run | C2400aa |
-| A mid-run reload | Run lost, save untouched, page comes back playable | C2400ab |
-| The midnight rollover | With a local date past midnight and yesterday's clear saved: "Reach 300m for a 2-day streak", START DAILY, picker "DAILY - Day 2 goal" | C2400ak |
-| Rotating the phone mid-run | 390x844 to 844x390 and back: HUD, card and pads relaid out, run continues | C2400ao |
-| Desktop | 1280x800 menu (two columns) and an in-run Daily both lay out correctly | C2400aq |
-| The pause card | Copy, six buttons and the RESUME corner all correct at 390x844 | C2400ar |
+1. Pads answer on the frame the finger lands instead of on release (`3b0625a6`).
+2. Phone players stop being told about keys they do not have: in-run hints, the
+   guide's opening section, pause and retry cards, the run banner, the status
+   strip, the guardian fight's first line and the erase-save warning all name the
+   pads on a touch device (`042752e4`, `f4e7c8f6`, `bcfc8f87`, `b6ec3f4d`,
+   `3ca20f99`, `69da5eb9`, `21394782`).
+3. A corrupt save's impossible Daily date (2026-13-01, 2026-02-30) is rejected, so
+   it can no longer hide or fake a streak (`C2408`).
+4. A controller's East button now closes every popup the way Escape does,
+   including the save warning it used to be stuck on (`C2409`).
 
-## Checked and clean (in-engine and by probe)
+Nothing touches balance, speeds, spawns, scoring or art direction, and there is no
+save-format change: records, streaks and the story checkpoint carry over.
 
-- Full regression 116/116 on every tree pushed overnight (19:50, 20:31, 21:13,
-  22:10, 23:00, 23:50, 00:40, 01:41, 02:31).
-- Random-input fuzz, all seven modes: no score regressions, finite numbers,
-  hearts in range, records written. 0 violations (C2400af).
-- 25 runs in one session: history capped at 20, counters exact, memory flat
-  after the first few runs (C2400am).
-- Seven mode switches in one session: right HUD name, no leftover shield, magnet
-  or chain (C2400an).
-- Daily clear card at 320x568 and 360x640, stats panel with a full 20-run history
-  at 320x568: both fit (C2400ac, C2400aj, C2400ad).
-- SLIDE pad appears exactly at the sites the guide names (C2400al).
-- Run-start hints really does shorten the opening card, 7.0s to 0.1s (C2400ai).
-- Probe set regression: all seven probes clean (23:41).
+## Verified on the current tree
+
+- Full regression **120/120**, 0 failed, on `ce54de08` (the last commit that
+  touches game code), re-run after the two fixes landed.
+- Random-input fuzz across all seven modes re-run Dec 31: no score regressions,
+  finite numbers, hearts in range, records written. One expected line: Mission was
+  still running at the probe's frame cap, which is the known artifact.
+- The device-wording work was rendered before and after at 390x844, 844x390 and
+  320x568 - matched pairs, only the instruction line changing, in
+  `docs/sprint-shots/c2400b*.png`.
+- Story chapter banners at every size and both input layouts: 0 collisions, the
+  tightest 10px between the banner and the PATH TO line (`C2400bz`).
+- The eclipse-ring status strip and the guardian fight rendered from a real mission
+  run, not a forced state (`C2400bp`).
+- The live build still matches its deploy (see above).
 
 ## Open questions waiting on Vic
 
-1. The 100 validated improvements a day target. Dec 29 closed at 26 counted,
-   Dec 28 at 46. The rate is limited by real defects now, not by effort.
+1. The 100 validated improvements a day target. Dec 30 closed at 3 counted
+   improvements; Dec 31 so far has 4 more, all follow-ups of one class, so the
+   audit counts 0 for today. The rate is limited by real defects, not by effort,
+   and the codebase's remaining open items are the calls below.
 2. Tide Pearl geometry.
 3. Festival ribbon restyle.
-4. The Story near-miss cue.
+4. The Story near-miss cue (pay it, acknowledge without points, or leave it).
 5. Opening teaching card: 7.0s by default, which is 140m of the Daily's 300m
    (C2400ag). "Run-start hints" in Settings already drops it to 0.1s, so the
    question is about the default only.

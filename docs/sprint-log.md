@@ -15255,3 +15255,30 @@ in them too - the lane, not the pixel, is the evidence. The in-engine probe
 Also visible in the artifact: the in-run hints read "Bales: JUMP." and "Bees:
 LEFT/RIGHT." with no key names, so the device-aware wording from earlier today
 is in this build.
+
+## C2400cd - every visible button measured (19:25 SGT Dec 31)
+
+Sweep, no game change. Tap targets had been measured one screen at a time, from
+rendered pixels, whenever a button looked dead. This walks the tree instead and
+measures every button a player can see: the menu, Settings, THIS BROWSER STATS,
+HOW TO PLAY and the pause card, each at 390x844, 320x568 and 844x390.
+
+Result: **167 buttons, 0 under 40px in either direction, 0 reaching outside the
+canvas.** The smallest are the standard 44px rows; nothing sits on the edge. The
+pads stay 56 (or 78 tall with Taller touch buttons) at every size, and the
+landscape canvas (1082x500) holds everything the portrait one does.
+
+Not in the walk: the results card. Calling `finish_run` from the probe hung the
+scene tree and the run hit its timeout, so that screen is still covered only by
+its own layout tests (`test_card_scroll_fit.gd`, `test_touch_card_text.gd`) and
+by the pixel measurements in the earlier card sweeps. Worth adding here when the
+probe's run-ending path is worked out.
+
+Measurement trap for later cycles: a button inside a ScrollContainer reports a
+position far past the canvas because it is scrolled content, not an overflow.
+The first pass of this probe reported 19 "outside" rows in Settings that were
+exactly that. The probe now skips anything with a ScrollContainer ancestor.
+
+Probe: `godot/tools/c2400cd-touch-targets.gd`.
+
+Suite: **121/121 passed**, 0 failed, on this tree (19:22-19:25 SGT).

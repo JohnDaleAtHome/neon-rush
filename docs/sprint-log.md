@@ -15429,3 +15429,28 @@ SPACE, Esc, F, arrows: none appear in any fight cue on the phone path, which is
 the device-wording rule from yesterday holding inside the fight itself.
 
 Probe: `godot/tools/c2400ck-guardian-cue-dump.gd`.
+
+## C2400cl - every Shadow cue, held against the guide (03:17 SGT Jan 1)
+
+Sweep, no game change. Same method as C2400ck, applied to the two Shadow modes:
+play them in-engine and record every distinct progress, message and status string,
+with the running numbers collapsed so one shape stands for every value.
+
+Chase, 11 shapes: the opening banner ("Treats repel Shadow. Don't get caught. /
+Arch: SLIDE/Down · Gap: JUMP/Space."), EARN GOLD, the magnet line ("1 TREAT TO
+MAGNET · 2.4s" and its plural), a bare distance in the strip, "ARCH HIT: -1 HEART
+(2 LEFT)", "LOW BLOCK HIT: -1 HEART (2 LEFT)", "CHAIN EXPIRED · 1 TREAT SHORT",
+and the CAUGHT card with its breakdown and comparison lines.
+
+Shadow Comet: the opening banner ("Shadow closes 1.1m a second. Treats push it
+back 1.4m. / A catch ends the run. / All-lane gap: JUMP/Space as bridge falls."),
+"PATH TO ECLIPSE KEY: 62%", "GAP HIT: -1 HEART (2 LEFT)", "ARCH HIT: ...", the
+caught card, and the chapter's typewriter intro.
+
+Held against the guide: GOLD ACCENTS covers EARN GOLD, the MAGNET paragraph
+covers the treat/time line and CHAIN EXPIRED, the HEARTS paragraph covers both hit
+lines, CHASE covers the catch and the gap, STAR BRIDGE covers GAP HIT and the
+falling bridge, and STORY covers PATH TO and the Eclipse Key. Nothing on either
+screen is unexplained.
+
+Probe: `godot/tools/c2400cl-chase-cue-dump.gd`. Suite: **122/122 passed**, 0 failed.

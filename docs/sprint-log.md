@@ -15073,3 +15073,20 @@ stayed 394 wide. The only way to close the last 2px is to clamp or resize the po
 window itself, which would clip the widest row instead of a border, so the change was
 reverted and the tree is back at `cc2b9b01`. Suite green on that tree (the C2400bs run,
 119/119).
+
+## C2400bv - the game at 1920x1080 (09:17 SGT Dec 31)
+
+Sweep, no game change. Every size swept so far has been a phone or a laptop; this
+renders the widest desktop the game is likely to meet, a guardian fight and its pause
+card.
+
+Result: both hold. In the fight the chip stays top-left with all five rows, PAUSE stays
+top-right, the eclipse-ring block stays centred and clear of both, and the four pads
+sit centred along the bottom - small against a 1920 screen, which is the same fixed
+size they are at 1280x800, and they are click targets on a desktop anyway. The pause
+card keeps its narrow centred column, six buttons stacked, RESUME in the corner, the
+summary reading "Low blocks: JUMP or Space." (desktop wording, as it should be).
+
+Shots: docs/sprint-shots/c2400bv-guardian-1920x1080.png,
+docs/sprint-shots/c2400bv-pause-1920x1080.png
+Probes: c2400bp-strip.gd and c2400bm-card-text.gd re-run at --resolution 1920x1080.

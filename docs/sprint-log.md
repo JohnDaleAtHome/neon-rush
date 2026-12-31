@@ -15181,3 +15181,24 @@ the card edge.
 Shots: docs/sprint-shots/c2400ca-stats-landscape-top-844x390.png,
 docs/sprint-shots/c2400ca-stats-landscape-bottom-844x390.png
 Probe: docs/tools/c2400ca-stats-landscape.gd.
+
+## C2400cb - candidate re-verified on the current tree (16:22 SGT Dec 31)
+
+Docs and a suite run, no game change. Full regression suite on `141668fe` (the
+current head, which now includes yesterday's and today's doc, probe and shot
+commits): **120/120 passed, 0 failed**, three batches, 16:18-16:21 SGT.
+
+Re-exported the candidate from that same tree: pck **8,344,220 bytes**, sha256
+`215d49ee639ecd19...` - byte-identical to the 11:15 export, because the six
+commits since `c25db097` touch only docs, probes and shots. So the artifact a
+deploy would ship has not moved while the paperwork caught up. `docs/deploy-candidate.md`
+now says 94 commits since live, 8 improvements, and records the suite against the
+whole tree instead of the last game-code commit.
+
+Correction to my own pointers: the probes I have been logging as
+`docs/tools/c2400bz-...`, `docs/tools/c2400bu-...` and `docs/tools/c2400ca-...`
+actually live in `godot/tools/` (that is where every probe is written so it can
+`load("res://...")`). `docs/tools/` holds only `run-probes.sh` and the audit
+script. Same names, one directory up from what those entries say.
+
+Nothing ships. Live is still `d29f9c26`.

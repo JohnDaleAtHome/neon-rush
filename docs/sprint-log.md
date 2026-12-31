@@ -15090,3 +15090,20 @@ summary reading "Low blocks: JUMP or Space." (desktop wording, as it should be).
 Shots: docs/sprint-shots/c2400bv-guardian-1920x1080.png,
 docs/sprint-shots/c2400bv-pause-1920x1080.png
 Probes: c2400bp-strip.gd and c2400bm-card-text.gd re-run at --resolution 1920x1080.
+
+## C2400bw - the mode fuzz re-run on today's tree (10:17 SGT Dec 31)
+
+Sweep, no game change. Six display changes landed today (C2400bm, bn, bo, bq, bs and
+the pad-press latency before them), none of them gameplay logic, but the fuzz is cheap
+and it is the only check that plays all seven modes end to end with random input.
+Re-ran `docs/sprint-probes/c2400af-mode-fuzz.gd` under xvfb at 390x844 on the current
+tree.
+
+Result: 1 violation, and it is the known frame-cap artifact, not a defect. Mission was
+still running at the 1600-step cap (dist 488, score 1,177, no card yet), which the
+probe reports as "empty results card"; the playbook already records that Mission and
+Story can read that way unless the probe skips them. Every other mode ended with a
+card and wrote its record (runs N -> N+1), no score went backwards, no distance or
+clock went negative or NaN, hearts stayed in range and entities did not pile up.
+
+Nothing to fix. Next time this runs, expect the same single Mission line.

@@ -15165,3 +15165,19 @@ mid-reveal - "Where the sky" of "Where the sky meets the water." - and reads lik
 clipped line. It is the label's reveal, not a layout fault; wait ~60 frames before
 judging a banner. Shot at rest:
 docs/sprint-shots/c2400bz-storm-sea-banner-320x568.png
+
+## C2400ca - THIS BROWSER STATS in landscape (15:17 SGT Dec 31)
+
+Sweep, no game change. The stats sheet was checked at 390x844 and 320x568 but not in
+landscape, where the window is only 390 pixels tall. Rendered at 844x390 with a full
+20-run history and a record in every mode.
+
+Result: it fits. The card draws at the landscape content scale (560x460 logical inside
+a 520-tall canvas), so its borders sit inside the frame; the totals block, VIEW MODE
+RECORDS and the first RECENT RUNS rows are readable at the top, and scrolling reaches
+the last rows with BACK TO TOP in place at the bottom. No clipped line, no row cut by
+the card edge.
+
+Shots: docs/sprint-shots/c2400ca-stats-landscape-top-844x390.png,
+docs/sprint-shots/c2400ca-stats-landscape-bottom-844x390.png
+Probe: docs/tools/c2400ca-stats-landscape.gd.

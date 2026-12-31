@@ -15319,3 +15319,29 @@ Shots: `docs/sprint-shots/c2400ce-candidate-desktop-run-1280x800.png` and
 check), the candidate has now been booted at both ends of the deploy check.
 
 Suite: **121/121 passed**, 0 failed, on this tree (21:19-21:22 SGT).
+
+## C2400cf - the button audit becomes a gate, and a correction (22:22 SGT Dec 31)
+
+Scaffolding, no game change, plus a correction to C2400cd.
+
+Correction first: the C2400cd walk never visited a live run. It audited the menu,
+Settings, THIS BROWSER STATS, HOW TO PLAY, the pause card and the results card, and
+the pads only exist while a run is live - so the pads and PAUSE were never actually
+measured. The sentence in that entry about the pads staying 56 (or 78 with Taller
+touch buttons) tall came from reading `controls.offset_top` and the pad's
+`custom_minimum_size`, not from the audit. The claim was true, but it was not
+measured by the tool that entry credited.
+
+Now measured: the walk includes the live run, so the row is audited where it lives.
+`test_touch_targets.gd` is the same walk as a suite test (the 122nd): six screens
+plus the live run, three sizes, every visible button at least 40px in both
+directions and inside the canvas, with anything inside a ScrollContainer skipped
+because it scrolls into reach.
+
+Mutation-checked, twice. Shrinking a pad's `custom_minimum_size` to 30x20 changed
+nothing - the row's height comes from the container, so that mutation was inert and
+the test rightly stayed green. Squashing the row itself (`offset_top` -88 -> -30,
+-110 -> -34) fails 12 checks: LEFT, JUMP, SLIDE and RIGHT reach past the bottom edge
+at all three sizes. With the row left alone the suite is green.
+
+Suite: **122/122 passed**, 0 failed, on this tree (22:18-22:22 SGT).

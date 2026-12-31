@@ -62,6 +62,8 @@ func run():
 		clear_popups(); await process_frame
 		g.mode = "chase"; g.start_level(); g.stop_audio()
 		for i in range(4): await process_frame
+		# The live run is where the pads and PAUSE exist at all.
+		audit("run %s" % dim, canvas)
 		g.toggle_pause(); await process_frame; await process_frame
 		audit("pause %s" % dim, canvas)
 		g.toggle_pause()

@@ -15345,3 +15345,22 @@ the test rightly stayed green. Squashing the row itself (`offset_top` -88 -> -30
 at all three sizes. With the row left alone the suite is green.
 
 Suite: **122/122 passed**, 0 failed, on this tree (22:18-22:22 SGT).
+
+## C2400cg - day close, Dec 31 (23:21 SGT)
+
+Counts for the SGT day, by the audit script's rule (a follow-up to an already
+counted change is not a new improvement):
+
+- 5 `[improve]` commits, of which **1 is a new improvement class**: C2400cc, a pad
+  press owning its finger. The other four (21394782, 69da5eb9, 3ca20f99, b6ec3f4d)
+  are the same device-wording class, counted when the class landed.
+- 31 commits in all, the rest sweeps, probes, tests and log entries.
+- Suite went from 120 to **122 tests** today; 122/122 green on `555572e7`.
+
+The day's work in one line: the phone-wording class closed, a real input defect
+found and fixed in the shipped artifact, and the button audit turned into a suite
+gate after it caught its own blind spot.
+
+Candidate: 102 commits since live, 9 improvements, artifact unchanged
+(8,344,796 bytes, sha256 `48e92466f74a0d0b...`), booted at both ends of the deploy
+check today. Live is still `d29f9c26`. Nothing published.

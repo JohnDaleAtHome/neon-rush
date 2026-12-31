@@ -2,22 +2,25 @@
 
 Status: **NOT PUBLISHED**. The live game is still `d29f9c26` (Dec 29 20:09 SGT).
 Nothing here ships without Vic's word; this page is the standing picture of what a
-deploy would carry, refreshed Dec 31 17:26 SGT.
+deploy would carry, refreshed Dec 31 23:21 SGT.
 
 ## Numbers
 
 - Live build: `d29f9c26`, Dec 29 2026 20:09 SGT, https://neon-moonbridge-godot-v29.surge.sh/
   (served `index.pck` verified byte-identical after that deploy: 8,341,580 bytes,
   sha256 `c24b0b83...`).
-- Candidate tree: `ac089699`, Dec 31 2026 17:25 SGT. **96 commits since live**, of which
+- Candidate tree: `555572e7`, Dec 31 2026 22:23 SGT. **102 commits since live**, of which
   **9 are validated `[improve]` cycles**; the rest are sweeps, probes, tests, two
   correctness fixes (C2408 impossible Daily dates, C2409 controller East closing every
   popup) and log entries that change nothing the player sees.
 - Candidate artifact: a fresh Web export of that tree, exported Dec 31 17:26 SGT -
   index.html, index.js an **8,344,796-byte** pck (3,216 bytes larger than live),
   sha256 `48e92466f74a0d0b...`, the 39.5 MB wasm, both worklets, the splash image.
-- Regression suite: **121/121 passing**, 0 failed on `ac089699` (17:21-17:25 SGT). The
-  121st suite is `test_pad_drag.gd`, added with the fix below.
+- Regression suite: **122/122 passing**, 0 failed on this tree (23:17-23:20 SGT). The two
+  newest suites are `test_pad_drag.gd` (with the fix below) and `test_touch_targets.gd`
+  (every visible button at least 40px and inside the canvas, on six screens plus a live
+  run, at three sizes). Everything after `ac089699` is docs, probes and tests, so the
+  artifact above is unchanged from that export.
 
 ## What a player would notice (9 improvements since live)
 

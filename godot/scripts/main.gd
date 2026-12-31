@@ -7546,6 +7546,10 @@ func _input(event):
   elif event.pressed:
    # The first held finger owns the gesture until its own release or cancel.
    if not running or paused or touch_active: return
+   # C2400cc: a finger that lands on a pad or on Pause belongs to that button,
+   # not to the swipe gesture. Arming the gesture on it made one press-and-slide
+   # do two lane changes - the pad on the press, the swipe on the way out.
+   if touch_starts_on_control(event.position): return
    touch_origin = event.position
    touch_index = event.index
    touch_active = true
@@ -7590,6 +7594,17 @@ func _input(event):
    input_action(0); touch_origin = event.position; touch_moved = true; touch_acted = true
   elif delta.y > 55:
    input_action(2); touch_origin = event.position; touch_moved = true; touch_acted = true
+
+func touch_starts_on_control(point: Vector2) -> bool:
+ # C2400cc: the pads answer on button_down (C2400ax) and Pause on its own press.
+ # A touch that begins on one of them is that control's gesture, so the swipe
+ # handler leaves it alone. Hidden pads are not in the way: in swipe mode the
+ # whole screen, the bottom band included, stays a swipe surface.
+ if is_instance_valid(controls) and controls.visible:
+  for child in controls.get_children():
+   if child is Control and child.visible and child.get_global_rect().has_point(point): return true
+ if is_instance_valid(pause_button) and pause_button.visible and pause_button.get_global_rect().has_point(point): return true
+ return false
 
 func tap_in_play_area(point: Vector2) -> bool:
  var height := get_viewport().get_visible_rect().size.y

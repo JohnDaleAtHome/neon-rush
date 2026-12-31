@@ -15202,3 +15202,33 @@ actually live in `godot/tools/` (that is where every probe is written so it can
 script. Same names, one directory up from what those entries say.
 
 Nothing ships. Live is still `d29f9c26`.
+
+## C2400cc - a pad press owns its finger (17:25 SGT Dec 31)
+
+Improvement, input. C2400ax made the on-screen pads act on the press frame. It
+did not stop the swipe handler from claiming the same finger: `_input` arms the
+swipe gesture on every touch press, wherever it lands. So one gesture that
+started on a pad and slid far enough did two things - the pad changed the lane
+on the press, the drag changed it again on the way out.
+
+Measured before the fix (`tools/c2400cc-pad-drag.gd`, headless, chase):
+lane 1 -> press RIGHT pad -> 2 -> slide 60px left off the pad -> 1. Two lane
+changes from one gesture. A slide in the open play area moved one lane, as the
+guide says, and a pad tap never jumped.
+
+Fix: `touch_starts_on_control()` - a touch that begins inside a visible pad or
+on Pause is that control's gesture, so the swipe handler leaves it alone. Hidden
+pads are not in the way, so swipe mode keeps the whole screen including the
+bottom band.
+
+After the fix the same gesture is lane 1 -> 2 and stays there; a slide 8px above
+the pad row still changes one lane; a slide in swipe mode from the bottom band
+still works. Checked at 390x844, 320x568 and 844x390, with the pads centered,
+left and right and both heights.
+
+Regression test: `test_pad_drag.gd` (the 121st suite). Mutation-checked - with
+the guard disabled it reports 36 failures across those combinations, with it in
+place 0. Suite **121/121 passed**, 0 failed, on this tree.
+
+Player impact: a thumb that lands on a pad and slides - the ordinary way to
+reach for a button - no longer double-moves the runner.

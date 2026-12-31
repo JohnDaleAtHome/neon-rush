@@ -64,7 +64,14 @@ func run():
 		for i in range(4): await process_frame
 		g.toggle_pause(); await process_frame; await process_frame
 		audit("pause %s" % dim, canvas)
-		g.toggle_pause(); g.running = false
+		g.toggle_pause()
+		for i in range(2): await process_frame
+		# The results card: the screen every run ends on.
+		g.score = 412.0; g.distance = 138.0; g.collected = 7; g.elapsed = 42.0
+		g.finish_run("collision")
+		for i in range(4): await process_frame
+		audit("results %s" % dim, canvas)
+		g.running = false
 		for i in range(3): await process_frame
 	g.queue_free()
 	await process_frame

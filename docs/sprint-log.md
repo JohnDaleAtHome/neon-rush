@@ -15282,3 +15282,17 @@ exactly that. The probe now skips anything with a ScrollContainer ancestor.
 Probe: `godot/tools/c2400cd-touch-targets.gd`.
 
 Suite: **121/121 passed**, 0 failed, on this tree (19:22-19:25 SGT).
+
+### C2400cd follow-up - the results card joins the walk (20:18 SGT Dec 31)
+
+The gap in the audit above is closed. The probe hung not on the game but on my
+own line: it set `g.treats`, and the run's treat counter is `collected`, so the
+script errored out mid-run and the tree never quit. With the right field the
+results card audits like every other screen.
+
+Full walk now: menu, Settings, THIS BROWSER STATS, HOW TO PLAY, the pause card
+and the results card, at 390x844, 320x568 and 844x390 - 18 screen-size pairs,
+**0 buttons under 40px, 0 reaching outside the canvas**. The results card's six
+buttons (RETRY plus the secondary rows) are all 44px or taller at every size.
+
+Suite: **121/121 passed**, 0 failed, on this tree (20:18-20:22 SGT).

@@ -15664,3 +15664,12 @@ the matching heading. Mutation-checked: pointing `open()` back at the DisplaySer
 fails it ("override 1 opens the guide on TOUCH, got KEYBOARD & CONTROLLER").
 
 Suite: **123/123 passed**, 0 failed, on this tree (14:18-14:22 SGT).
+
+### C2400cx follow-up - the artifact moved by one line (14:23 SGT Jan 1)
+
+C2400cx touches `how_to_play.gd`, so the reviewed artifact changed. Re-exported and
+updated both pages rather than leave the deploy note pointing at a tree that is no
+longer the head: pck **8,344,748 bytes**, sha256 `14e4c3fd8fe5eb34...` (the
+`ac089699` export was 8,344,796 / `48e92466...`), 121 commits since live. The risk
+review keeps every conclusion - no asset or scene change, no balance change, desktop
+strings untouched - and now names the one-line difference.

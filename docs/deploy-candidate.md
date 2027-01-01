@@ -2,20 +2,24 @@
 
 Status: **NOT PUBLISHED**. The live game is still `d29f9c26` (Dec 29 20:09 SGT).
 Nothing here ships without Vic's word; this page is the standing picture of what a
-deploy would carry, refreshed Dec 31 23:21 SGT.
+deploy would carry, refreshed Jan 1 14:23 SGT.
 
 ## Numbers
 
 - Live build: `d29f9c26`, Dec 29 2026 20:09 SGT, https://neon-moonbridge-godot-v29.surge.sh/
   (served `index.pck` verified byte-identical after that deploy: 8,341,580 bytes,
   sha256 `c24b0b83...`).
-- Candidate tree: `555572e7`, Dec 31 2026 22:23 SGT. **102 commits since live**, of which
+- Candidate tree: `bb7a58aa`, Jan 1 2027 14:22 SGT. **121 commits since live**, of which
   **9 are validated `[improve]` cycles**; the rest are sweeps, probes, tests, two
   correctness fixes (C2408 impossible Daily dates, C2409 controller East closing every
   popup) and log entries that change nothing the player sees.
-- Candidate artifact: a fresh Web export of that tree, exported Dec 31 17:26 SGT -
-  index.html, index.js an **8,344,796-byte** pck (3,216 bytes larger than live),
-  sha256 `48e92466f74a0d0b...`, the 39.5 MB wasm, both worklets, the splash image.
+- Candidate artifact: a fresh Web export of that tree, exported Jan 1 14:22 SGT -
+  index.html, index.js an **8,344,748-byte** pck (3,168 bytes larger than live),
+  sha256 `14e4c3fd8fe5eb34...`, the 39.5 MB wasm, both worklets, the splash image.
+  This supersedes the `ac089699` export (8,344,796, `48e92466...`): the only game-code
+  change since is C2400cx, where `how_to_play.open()` asks the game's `touch_hints()`
+  instead of the DisplayServer directly - the same answer in production, and now
+  testable.
   A changed pck is fetched whole, not by its difference: a returning player
   re-downloads the pck and nothing else, because index.js, index.wasm, index.png
   and both worklets are byte-identical to what the host serves today (checked
@@ -25,11 +29,10 @@ deploy would carry, refreshed Dec 31 23:21 SGT.
   returning visit, with no deploy behind it, transfers about 3.3 KB - measured at
   3,346 bytes, page plus 304 revalidations - so the pck is the only real cost and
   only when it changes.
-- Regression suite: **122/122 passing**, 0 failed on this tree (23:17-23:20 SGT). The two
-  newest suites are `test_pad_drag.gd` (with the fix below) and `test_touch_targets.gd`
-  (every visible button at least 40px and inside the canvas, on six screens plus a live
-  run, at three sizes). Everything after `ac089699` is docs, probes and tests, so the
-  artifact above is unchanged from that export.
+- Regression suite: **123/123 passing**, 0 failed on this tree (14:18-14:22 SGT). The
+  newest suites are `test_pad_drag.gd`, `test_touch_targets.gd` (every visible button at
+  least 40px and inside the canvas, on six screens plus a live run, at three sizes) and
+  `test_how_to_play_touch_order.gd` (a phone opens the guide on TOUCH).
 
 ## What a player would notice (9 improvements since live)
 

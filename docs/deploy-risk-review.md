@@ -1,4 +1,4 @@
-# Deploy risk review - candidate `ac089699` vs live `d29f9c26`
+# Deploy risk review - candidate `bb7a58aa` vs live `d29f9c26`
 
 Written Jan 1 2027 at the parent's request: anything that would argue against
 deploying this candidate, checked before the case goes to Vic. Everything here is
@@ -6,13 +6,16 @@ machine-verified; no human playtest has happened.
 
 ## What actually changes
 
-Three code files, and nothing else:
+Three code files, and nothing else (the review was written against `ac089699`; the
+only game-code change since is C2400cx, one line in `how_to_play.gd` that asks the
+game's `touch_hints()` instead of the DisplayServer directly - same answer in
+production, no visual or behavioural change):
 
 - `godot/scripts/main.gd` - the device-aware wording helpers, the pad-owns-its-finger
   guard in `_input`, the stricter Daily-date validation (C2408), and the controller
   East closing every popup (C2409).
-- `godot/scripts/visuals/how_to_play.gd` - the guide's text and its section order on
-  a touch device.
+- `godot/scripts/visuals/how_to_play.gd` - the guide's text, its section order on a
+  touch device, and the one-line device query above.
 - `godot/scripts/visuals/hud_theme.gd` - the hint strings the guide and the cards
   share.
 

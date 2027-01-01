@@ -15803,3 +15803,28 @@ run.
 
 Shots: `docs/sprint-shots/c2400dc-artifact-menu-390x844.png`,
 `c2400dc-artifact-chapter-clear-390x844.png`.
+
+## C2400dd - the Daily run and its save, in the candidate artifact (22:21 SGT Jan 1)
+
+The gap C2400dc left is closed. Served the `bb7a58aa` export, Chrome at 390x844 with
+touch emulation and a fresh profile, opened the mode picker (all seven rows drawn,
+DAILY last at y 687), chose DAILY, and started the run from "BEGIN JOURNEY" - which
+had become the Daily's start button.
+
+Result, from the artifact and from the page's own storage:
+
+- the run played and ended on a tall block at 98m / 197 pts / 7s;
+- the card reads DAILY NOT CLEARED, names the hazard in pad wording ("Tall block: use
+  LEFT/RIGHT, don't jump."), the shortfall ("202m short of your first Daily clear"),
+  "First Daily score!", the midnight line and the comparison line, with RETRY DAILY
+  and the five secondary rows - all inside the frame;
+- `neonrush_godot_stats_v2` holds one history row for the run (2027-01-01T22:19:55,
+  distance 98, score 197, treats 0, the same outcome text) and `records.daily` reads
+  best 197, distance 98, runs 1, with totals updated;
+- `neonrush_godot_options_v2` kept `last_mode:"daily"`, so the choice survived.
+
+That is the full player path in the build that would ship: menu, mode picker, run,
+end card, save. Nothing was forced.
+
+Shots: `docs/sprint-shots/c2400dd-artifact-picker-open-390x844.png`,
+`c2400dd-artifact-daily-not-cleared-390x844.png`.

@@ -15644,3 +15644,23 @@ in is a build that logs its own frame times to `console`, read over CDP, not a p
 level sampler.
 
 Suite: **122/122 passed**, 0 failed, on `04765662` (13:21-13:22 SGT).
+
+## C2400cx - the guide's opening section is now a gate (14:22 SGT Jan 1)
+
+Small code change plus a test. C2400bk shipped "a phone opens HOW TO PLAY on the
+TOUCH section" and nothing asserted it: `display_order()` was a pure function the
+tests could call, but `open()` took its answer straight from
+`DisplayServer.is_touchscreen_available()`, which is always false on this box, so
+the behaviour a phone actually gets could not be exercised.
+
+`open()` now asks `game.touch_hints()` - the same rule the in-run hints and the
+cards use. In production that is the same DisplayServer query, so nothing changes
+for a player; it means one rule instead of two and it can be tested.
+
+New suite test `test_how_to_play_touch_order.gd` (the 123rd): the plain order is
+0..9, the touch order is a permutation of the same ten with TOUCH first and
+KEYBOARD & CONTROLLER second, and `open()` under the override opens the guide on
+the matching heading. Mutation-checked: pointing `open()` back at the DisplayServer
+fails it ("override 1 opens the guide on TOUCH, got KEYBOARD & CONTROLLER").
+
+Suite: **123/123 passed**, 0 failed, on this tree (14:18-14:22 SGT).

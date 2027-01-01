@@ -32,7 +32,11 @@ static func open(game):
  var list = game.popup_frame("HOW TO PLAY", true)
  var panel = list.get_parent().get_parent() as PanelContainer
  list.get_child(1).text = "BACK TO SETTINGS"
- var order := display_order(DisplayServer.is_touchscreen_available())
+ # C2400cx: the same device rule the in-run hints use, so the guide, the cards
+ # and the hints cannot disagree about what the player is holding. In production
+ # this is DisplayServer.is_touchscreen_available(); the override exists so the
+ # order can be tested on a box with no touchscreen.
+ var order := display_order(game.touch_hints())
  var headings: Array[Label] = []
  var heading_focus := StyleBoxFlat.new()
  heading_focus.draw_center = false

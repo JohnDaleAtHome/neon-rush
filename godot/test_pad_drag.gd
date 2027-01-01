@@ -49,6 +49,28 @@ func run():
 					drag(g.pause_button.get_global_rect().get_center() - Vector2(60, 0))
 					release(g.pause_button.get_global_rect().get_center() - Vector2(60, 0))
 					check(g.lane == 1, "a slide off Pause leaves the lane alone (%s): lane %d" % [where, g.lane])
+	# 3b. The guide's own promise: one long drag can move you two lanes, and a
+	# single drag that is released moves one.
+	root.size = Vector2i(390, 844)
+	g.options.buttons = true; g.options.hand = "center"; g.options.large = false
+	g.apply_options(); g.adapt_layout()
+	for i in range(4): await process_frame
+	var play := Vector2(195.0, 500.0)
+	g.lane = 0
+	press(play); drag(play + Vector2(60, 0)); drag(play + Vector2(120, 0)); release(play + Vector2(120, 0))
+	check(g.lane == 2, "one long drag moves two lanes, got lane %d" % g.lane)
+	g.lane = 0
+	press(play); drag(play + Vector2(60, 0)); release(play + Vector2(60, 0))
+	check(g.lane == 1, "a drag released after one threshold moves one lane, got lane %d" % g.lane)
+	# 3c. Tap to jump off: a tap in the play area does nothing, a swipe up still jumps.
+	g.options.tap = false
+	g.height = 0.0; g.velocity = 0.0
+	press(play); release(play)
+	check(g.height == 0.0 and g.velocity <= 0.0, "with Tap to jump off a play-area tap does not jump")
+	g.height = 0.0; g.velocity = 0.0
+	press(play); drag(play - Vector2(0, 70)); release(play - Vector2(0, 70))
+	check(g.velocity > 0.0, "with Tap to jump off a swipe up still jumps")
+	g.options.tap = true
 	# 4. In swipe mode the pads are hidden, so the bottom band stays a swipe surface.
 	for dim in [Vector2i(390, 844), Vector2i(320, 568)]:
 		root.size = dim

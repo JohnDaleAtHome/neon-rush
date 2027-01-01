@@ -15726,3 +15726,21 @@ every time and cannot drift:
 
 The game has no version string, so byte identity is the identity check; these two
 scripts are that check plus the picture that proves the phone wording.
+
+## C2400da - two guide promises the suite did not hold (18:20 SGT Jan 1)
+
+Test only, no game change, and no effect on the artifact (tests are filtered out of
+the export). Two sentences in HOW TO PLAY had nothing asserting them:
+
+- "One long drag can move you two lanes. For one lane, lift your finger after the
+  move." Now checked with real touch events: a drag of two thresholds in one gesture
+  ends two lanes over, and the same drag released after one threshold moves one.
+- "With Tap to jump on, tap the open play area to jump. Turn it off in Settings to
+  avoid stray jumps. Swipe up still works." Now checked both ways: with Tap to jump
+  off a play-area tap leaves the runner grounded, and a swipe up still jumps.
+
+Both went into `test_pad_drag.gd`, which already had the touch harness. Mutation
+checked by making the swipe threshold unreachable in `_input` (500px): 22 failures
+across the file, then green with the guard restored.
+
+Suite: **123/123 passed**, 0 failed, on `1d623a2a` (18:18-18:20 SGT).

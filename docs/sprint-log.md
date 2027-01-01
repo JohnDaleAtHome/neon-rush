@@ -15774,3 +15774,32 @@ it ("taller buttons are taller: 64 -> 64"). The redundancy is deliberate; the te
 now guards the pair.
 
 Suite: **124/124 passed**, 0 failed, on `3a420cca` (20:19-20:20 SGT).
+
+## C2400dc - a chapter played to clear in the candidate artifact (21:21 SGT Jan 1)
+
+Integration check in the artifact that would ship, not in-engine: served the
+`bb7a58aa` export locally, Chrome at 390x844 with touch emulation, a fresh profile,
+and played until a card came up.
+
+What happened: the run was started from the menu and the Meadow chapter was cleared
+end to end - the card reads "NEON MEADOW CLEARED", names the 902 points, the next
+chapter ("Next: Silver Dunes - lift the lantern") and offers TAKE MOON DEW VIAL, all
+inside the frame with no clipping. That is a full chapter of real gameplay in the
+shipped build, not a forced state.
+
+What did not happen: I meant to run the Daily, and seeded `last_mode:"daily"` into
+`neonrush_godot_options_v2` before reloading, but the menu came back on Story
+("BEGIN JOURNEY", "STORY · Moon Bridge · 6 chapters"), so the seed did not take and
+the tap started Story instead. The Daily's clear-and-save path is therefore still
+covered only in-engine (`test_daily_ritual.gd`, C2400z's live-build check), not on
+this artifact. Reaching it in the browser means opening the mode picker and choosing
+DAILY, which is a second tap sequence - worth doing before the next deploy, not
+worth another hour tonight.
+
+Storage after the clear, read from the page: `neonrush_godot_stats_v2` holds empty
+history and zero Daily records, which is right for a Story chapter clear - the
+chapter is a level, not a finished run - and confirms the card did not write a bogus
+run.
+
+Shots: `docs/sprint-shots/c2400dc-artifact-menu-390x844.png`,
+`c2400dc-artifact-chapter-clear-390x844.png`.

@@ -15673,3 +15673,8 @@ longer the head: pck **8,344,748 bytes**, sha256 `14e4c3fd8fe5eb34...` (the
 `ac089699` export was 8,344,796 / `48e92466...`), 121 commits since live. The risk
 review keeps every conclusion - no asset or scene change, no balance change, desktop
 strings untouched - and now names the one-line difference.
+
+The refreshed artifact was booted before this entry closed: served locally, Chrome
+at 390x844 with touch emulation, the menu draws, a tap starts the run, and the
+banner reads "Bales: JUMP." with the pad row in place. Shot:
+`docs/sprint-shots/c2400cx-artifact-run-390x844.png`.

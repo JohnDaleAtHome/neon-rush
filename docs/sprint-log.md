@@ -15585,3 +15585,20 @@ So the honest statement about a deploy is: a returning visit costs about 3.3 KB,
 and the first visit after a deploy costs the new pck, about 7.9 MB gzipped, because
 a changed file is fetched whole. Both pages now say that with the numbers behind it,
 and the earlier "no warm-cache transfer size has been measured" caveat is retired.
+
+## C2400ct - the live build still tells phones about the Space key (10:17 SGT Jan 1)
+
+Evidence for the deploy conversation, matched pair at the same size, same gesture,
+both photographed at 390x844 in Chrome with touch emulation on (so the build sees
+a touchscreen and would use its phone wording if it had any):
+
+- LIVE `d29f9c26`: the run banner reads "Bales: JUMP/Space. / Bees: LEFT/RIGHT." -
+  a phone player is told about a Space key that is not on their device.
+- CANDIDATE `ac089699`: the same banner reads "Bales: JUMP. / Bees: LEFT/RIGHT."
+
+This is the device-wording class from Dec 31, and it is a live defect right now,
+not only a candidate improvement: anyone playing on a phone today sees the key
+name. It is the clearest single reason a deploy has value before the next batch.
+
+Shots: `docs/sprint-shots/c2400ct-live-banner-390x844.png` (live) and
+`c2400ct-candidate-banner-390x844.png` (candidate export).

@@ -15744,3 +15744,21 @@ checked by making the swipe threshold unreachable in `_input` (500px): 22 failur
 across the file, then green with the guard restored.
 
 Suite: **123/123 passed**, 0 failed, on `1d623a2a` (18:18-18:20 SGT).
+
+## C2400db - the SLIDE pad's scope is now a gate (19:22 SGT Jan 1)
+
+Test only, no game change, no effect on the artifact. The guide says "The SLIDE pad
+appears only where arches can arrive: Cinnamon Grove, Storm Sea, Shadow Comet, Chase
+and the Mission frost crossing." Only fragments of that were asserted before (one
+no-arch case and the Guardian fight).
+
+`test_slide_pad_scope.gd` (the 124th suite) walks the whole set: all six Story
+chapters, Chase, the three endless modes, the Daily, both Mission phases and swipe
+mode. It asserts the pad is present in Story 2-4, Chase and the Frost Crossing, and
+absent everywhere else - including with movement buttons off, where there is no pad
+row at all.
+
+Mutation-checked: making the pad unconditional in `refresh_touch_controls` fails it
+in seven places (Story 0, 1, 5, the endless modes, the mochi phase).
+
+Suite: **124/124 passed**, 0 failed, on `25085c67` (19:18-19:22 SGT).

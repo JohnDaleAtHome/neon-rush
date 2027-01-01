@@ -15625,3 +15625,22 @@ candidate fixes both.
 Shots: `docs/sprint-shots/c2400cu-live-pad-held-390x844.png` and
 `c2400cu-candidate-pad-held-390x844.png`; the run/after frames from the same
 sessions are in `/tmp/shots-hold/` on the box that made them.
+
+## C2400cw - the frame-time comparison would not run (13:22 SGT Jan 1)
+
+Tried to close the one unmeasured line in the deploy risk review - whether the
+candidate costs frames against the live build - by sampling `requestAnimationFrame`
+intervals in both builds at 390x844 and comparing the median and p95. It does not
+work in this harness: the promise never resolves, because headless Chrome throttles
+rAF for a page it does not consider visible, so the sampler hangs until the call
+times out (two attempts, 60s and 105s, both empty).
+
+So the perf line in `docs/deploy-risk-review.md` stands as written: no new geometry,
+materials or textures, one rect test per touch press, and a DisplayServer query next
+to a label re-layout that costs far more - unmeasured on its own, expected below
+noise. Recorded here so a later cycle does not spend another hour rediscovering that
+rAF sampling is not available in this harness. If the number is ever needed, the way
+in is a build that logs its own frame times to `console`, read over CDP, not a page
+level sampler.
+
+Suite: **122/122 passed**, 0 failed, on `04765662` (13:21-13:22 SGT).

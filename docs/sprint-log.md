@@ -15678,3 +15678,19 @@ The refreshed artifact was booted before this entry closed: served locally, Chro
 at 390x844 with touch emulation, the menu draws, a tap starts the run, and the
 banner reads "Bales: JUMP." with the pad row in place. Shot:
 `docs/sprint-shots/c2400cx-artifact-run-390x844.png`.
+
+## C2400cy - what the export leaves out (15:18 SGT Jan 1)
+
+Operational fact for the pending deploy, checked rather than assumed. The Web
+preset filters the package: `exclude_filter="qa_*,test_*,baseline-sourcepack/*,tools/*"`.
+Searched the candidate pck for the names: `test_pad_drag`, `test_touch_targets` and
+`c2400cc-pad-drag` are absent, `how_to_play.gd` is present.
+
+So tests, probes and the sourcepacks never ship, and a commit that only adds a test
+or a probe does not move the artifact. That is why the pck came out 48 bytes smaller
+after C2400cx even though two test files had landed since the previous export: the
+only shipped change was the one line in `how_to_play.gd`.
+
+For the deploy this means: exporting from a later HEAD still reproduces the reviewed
+bytes as long as no game script changed, and comparing the export's sha256 against
+`14e4c3fd8fe5eb34...` is a precise test for exactly that.

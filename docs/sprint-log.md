@@ -15828,3 +15828,13 @@ end card, save. Nothing was forced.
 
 Shots: `docs/sprint-shots/c2400dd-artifact-picker-open-390x844.png`,
 `c2400dd-artifact-daily-not-cleared-390x844.png`.
+
+## C2400de - candidate still reproducible, suite green (00:20 SGT Jan 2)
+
+Short cycle, no game change. Re-exported from HEAD (`8addb8d5`): pck sha256
+`14e4c3fd8fe5eb34...`, unchanged, so nothing since the review has touched a game
+script and the deploy still ships the reviewed bytes. Suite **124/124 passed**,
+0 failed.
+
+Waiting on Vic's word for the deploy, which comes through the parent. Nothing
+published, no hosting touched.

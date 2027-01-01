@@ -15545,3 +15545,26 @@ its `fileSizes` entry for the pck.
 
 Both pages now say that, and neither quotes a transfer size - no warm-cache
 download has been measured, and the deploy note says so instead of estimating.
+
+## C2400cr - the live build IS compressed, measured (08:18 SGT Jan 1)
+
+A correction that shrinks one of Vic's open questions. The proof point has said
+since C2400ap that the live host sends the game uncompressed and that a first load
+costs about 45.6 MB. That was wrong.
+
+Measured two ways this morning:
+- Chrome at 390x844 with the cache disabled, summing `Network.loadingFinished`
+  encodedDataLength: a cold first load transfers **18,218,656 bytes = 17.4 MiB**.
+  wasm 10,196,581 (39.5 MB raw), pck 7,919,924 (8.3 MB raw), index.js 69,555,
+  splash 21,724, page 2,446, favicon 8,426.
+- `curl -D -` on index.wasm, index.pck, index.js and index.html: every one answers
+  `content-encoding: gzip` with `vary: Accept-Encoding`, server "Surge".
+
+So compression is already on. Cloudflare Pages would not buy the 3.9x the old note
+claimed; what remains is `cache-control: public, max-age=0, must-revalidate` on
+every file, which means a returning player revalidates each one (cheap 304s) and a
+deploy costs them the new pck at about 7.9 MB gzipped.
+
+Both pages are corrected: the proof point's question 6 now carries the measurement
+and says plainly that the earlier claim was wrong, and the deploy note gives the
+gzipped wire size instead of the raw pck size.

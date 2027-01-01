@@ -82,14 +82,20 @@ save-format change: records, streaks and the story checkpoint carry over.
 5. Opening teaching card: 7.0s by default, which is 140m of the Daily's 300m
    (C2400ag). "Run-start hints" in Settings already drops it to 0.1s, so the
    question is about the default only.
-6. First-load size (C2400ap). The live host sends the game uncompressed: the wasm
-   is 39.5 MB and gzips to 10.1 MB (3.9x). First load is about 45.6 MB and would
-   be about 17 MB with compression. It is a hosting choice, not a code change -
-   the same build boots when served gzipped (verified). Recommended: Cloudflare
-   Pages, which compresses the wasm automatically and gives a stable *.pages.dev
-   URL, keeping the Surge URL live so old links still work. "Cloudflare in front
-   of the same URL" is not available: the game has no custom domain, only a Surge
-   subdomain.
+6. First-load size - **corrected Jan 1, and the correction shrinks this question.**
+   The earlier note here said the host sends the game uncompressed and that a
+   first load costs about 45.6 MB. That is wrong. Measured this morning in Chrome
+   with the cache disabled, counting bytes actually transferred: a cold first load
+   is **17.4 MiB** - the wasm 10,196,581 bytes on the wire (39.5 MB raw, gzipped
+   3.9x), the pck 7,919,924 (8.3 MB raw), the JS 69,555, the splash 21,724 and the
+   page itself 2,446. `curl -D -` confirms it: Surge answers every one of those
+   files with `content-encoding: gzip` and `vary: Accept-Encoding`.
+   So compression is already happening and Cloudflare Pages would not buy the
+   3.9x that was claimed. What is left of the question is smaller: the files carry
+   `cache-control: public, max-age=0, must-revalidate`, so a returning player
+   revalidates each file on every visit (cheap 304s, no re-download) and a deploy
+   costs them the new pck, 7.9 MB gzipped. If that is worth changing, it is a
+   hosting choice, not a code change, and the same build boots either way.
 
 ## What this does not claim
 

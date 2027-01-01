@@ -15707,3 +15707,22 @@ Checked without publishing anything:
 
 Waiting only on Vic's word, which comes through the parent. Nothing published, no
 hosting touched.
+
+## C2400cz - the deploy check as two commands (17:18 SGT Jan 1)
+
+Tools only, no game change. The post-deploy verification has been a list of steps
+done by hand; it is now two scripts in `docs/tools/` so the deploy step is the same
+every time and cannot drift:
+
+- `post-deploy-check.sh <expected-sha> [url]` - curls the live index.html and
+  index.pck, prints their size and status, hashes the pck and exits 0 only on a
+  match. Tested both ways against the live build: with `c24b0b83...` it prints MATCH
+  and exits 0; with the candidate's `14e4c3fd...` it prints MISMATCH and exits 1.
+- `boot-shot.mjs <port> <url> <w> <h> <touch 0|1> <out.png> [start-run]` - drives an
+  already-running headless Chrome, emulates the size and touch, optionally taps to
+  start a run, and photographs the frame. Tested against the live build at 390x844
+  with touch: it boots, starts the Story run and the shot shows the banner and the
+  pad row.
+
+The game has no version string, so byte identity is the identity check; these two
+scripts are that check plus the picture that proves the phone wording.

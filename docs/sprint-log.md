@@ -15602,3 +15602,26 @@ name. It is the clearest single reason a deploy has value before the next batch.
 
 Shots: `docs/sprint-shots/c2400ct-live-banner-390x844.png` (live) and
 `c2400ct-candidate-banner-390x844.png` (candidate export).
+
+## C2400cu - the live pads wait for the thumb to lift (12:19 SGT Jan 1)
+
+Second matched pair for the deploy conversation, and the other live defect
+measured rather than described. Same Chrome, same 390x844 touch emulation, same
+gesture in both builds: tap BEGIN JOURNEY, wait 2.5s, press the RIGHT pad and hold
+it for 700ms, photograph while the finger is still down.
+
+- LIVE `d29f9c26`: with RIGHT visibly pressed, the runner is still in the centre
+  lane (brightest-cluster x 189 against a start of 187). The lane changes only
+  after the finger lifts: 700ms of hold did nothing, then the release moved it to
+  x 323.
+- CANDIDATE `ac089699`: with RIGHT held, the runner is already in the right lane
+  (x 309 from a start of 196), and the banner in the same frame reads "Bales:
+  JUMP." rather than "JUMP/Space.".
+
+So both live defects are now photographed side by side: a phone player is told
+about the Space key, and their thumb has to lift before the lane moves. The
+candidate fixes both.
+
+Shots: `docs/sprint-shots/c2400cu-live-pad-held-390x844.png` and
+`c2400cu-candidate-pad-held-390x844.png`; the run/after frames from the same
+sessions are in `/tmp/shots-hold/` on the box that made them.

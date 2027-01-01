@@ -15762,3 +15762,15 @@ Mutation-checked: making the pad unconditional in `refresh_touch_controls` fails
 in seven places (Story 0, 1, 5, the endless modes, the mochi phase).
 
 Suite: **124/124 passed**, 0 failed, on `25085c67` (19:18-19:22 SGT).
+
+### C2400db follow-up - "taller, not wider" is asserted too (20:20 SGT Jan 1)
+
+Added to `test_pad_drag.gd`: with Taller touch buttons on, the pad is taller and its
+width does not change (within a pixel). Mutation check found something worth
+recording: the setting has two mechanisms - the row's `offset_top` (-88 -> -110) and
+each pad's `custom_minimum_size.y` (56 -> 78) - so disabling either one alone still
+leaves the buttons taller and the test rightly stays green. Only removing both fails
+it ("taller buttons are taller: 64 -> 64"). The redundancy is deliberate; the test
+now guards the pair.
+
+Suite: **124/124 passed**, 0 failed, on `3a420cca` (20:19-20:20 SGT).

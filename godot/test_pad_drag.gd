@@ -71,6 +71,18 @@ func run():
 	press(play); drag(play - Vector2(0, 70)); release(play - Vector2(0, 70))
 	check(g.velocity > 0.0, "with Tap to jump off a swipe up still jumps")
 	g.options.tap = true
+	# 3d. "Taller touch buttons" gets taller, not wider (the Settings note says so).
+	g.options.buttons = true; g.options.hand = "center"; g.options.large = false
+	g.apply_options(); g.adapt_layout()
+	for i in range(4): await process_frame
+	var short_rect: Rect2 = g.controls.get_child(0).get_global_rect()
+	g.options.large = true; g.apply_options(); g.adapt_layout()
+	for i in range(4): await process_frame
+	var tall_rect: Rect2 = g.controls.get_child(0).get_global_rect()
+	check(tall_rect.size.y > short_rect.size.y, "taller buttons are taller: %.0f -> %.0f" % [short_rect.size.y, tall_rect.size.y])
+	check(absf(tall_rect.size.x - short_rect.size.x) <= 1.0, "taller buttons are not wider: %.0f -> %.0f" % [short_rect.size.x, tall_rect.size.x])
+	g.options.large = false; g.apply_options(); g.adapt_layout()
+	for i in range(3): await process_frame
 	# 4. In swipe mode the pads are hidden, so the bottom band stays a swipe surface.
 	for dim in [Vector2i(390, 844), Vector2i(320, 568)]:
 		root.size = dim

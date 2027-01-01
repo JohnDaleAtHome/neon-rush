@@ -91,11 +91,13 @@ save-format change: records, streaks and the story checkpoint carry over.
    page itself 2,446. `curl -D -` confirms it: Surge answers every one of those
    files with `content-encoding: gzip` and `vary: Accept-Encoding`.
    So compression is already happening and Cloudflare Pages would not buy the
-   3.9x that was claimed. What is left of the question is smaller: the files carry
-   `cache-control: public, max-age=0, must-revalidate`, so a returning player
-   revalidates each file on every visit (cheap 304s, no re-download) and a deploy
-   costs them the new pck, 7.9 MB gzipped. If that is worth changing, it is a
-   hosting choice, not a code change, and the same build boots either way.
+   3.9x that was claimed. The caching question is measured too: a second visit from
+   the same profile with the cache live transfers **3,346 bytes** - the page itself
+   plus 304 revalidations of the wasm, the pck, the JS and the splash. Nothing is
+   re-downloaded on a normal return. A return right after a deploy fetches the new
+   pck in full, about 7.9 MB gzipped, because a changed file is fetched whole.
+   If the revalidation traffic is worth changing, it is a hosting choice, not a
+   code change, and the same build boots either way.
 
 ## What this does not claim
 

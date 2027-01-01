@@ -15568,3 +15568,20 @@ deploy costs them the new pck at about 7.9 MB gzipped.
 Both pages are corrected: the proof point's question 6 now carries the measurement
 and says plainly that the earlier claim was wrong, and the deploy note gives the
 gzipped wire size instead of the raw pck size.
+
+## C2400cs - what a returning visit actually costs (09:18 SGT Jan 1)
+
+Measured the warm-cache case that C2400cq said had not been measured. Same Chrome
+profile, two navigations to the live URL, bytes counted from
+`Network.loadingFinished`:
+
+- first load, nothing cached: 18,218,681 bytes = 17.37 MiB (wasm 10,196,653, pck
+  7,919,869, JS 69,554, splash 21,725, page 2,454, favicon 8,426 on a 404).
+- second visit, cache live: **3,346 bytes** - the page itself (2,444) plus 304
+  revalidations of the pck, the wasm, the JS (225 bytes each of headers) and the
+  splash (227). Nothing is re-downloaded on a normal return.
+
+So the honest statement about a deploy is: a returning visit costs about 3.3 KB,
+and the first visit after a deploy costs the new pck, about 7.9 MB gzipped, because
+a changed file is fetched whole. Both pages now say that with the numbers behind it,
+and the earlier "no warm-cache transfer size has been measured" caveat is retired.

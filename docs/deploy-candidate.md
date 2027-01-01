@@ -21,7 +21,10 @@ deploy would carry, refreshed Dec 31 23:21 SGT.
   and both worklets are byte-identical to what the host serves today (checked
   file by file on Jan 1). On the wire that pck is gzip: the live host answers with
   `content-encoding: gzip`, and the current 8,341,580-byte pck transfers as
-  7,919,924 bytes, so the new one lands near 7.9 MB rather than 8.3 MB.
+  7,919,924 bytes, so the new one lands near 7.9 MB rather than 8.3 MB. A normal
+  returning visit, with no deploy behind it, transfers about 3.3 KB - measured at
+  3,346 bytes, page plus 304 revalidations - so the pck is the only real cost and
+  only when it changes.
 - Regression suite: **122/122 passing**, 0 failed on this tree (23:17-23:20 SGT). The two
   newest suites are `test_pad_drag.gd` (with the fix below) and `test_touch_targets.gd`
   (every visible button at least 40px and inside the canvas, on six screens plus a live

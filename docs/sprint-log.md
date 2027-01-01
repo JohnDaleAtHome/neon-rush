@@ -15694,3 +15694,16 @@ only shipped change was the one line in `how_to_play.gd`.
 For the deploy this means: exporting from a later HEAD still reproduces the reviewed
 bytes as long as no game script changed, and comparing the export's sha256 against
 `14e4c3fd8fe5eb34...` is a precise test for exactly that.
+
+### Deploy pre-flight, ready to go (15:22 SGT Jan 1)
+
+Checked without publishing anything:
+
+- `~/.netrc` still carries the surge entry, so the publish step has its token.
+- A fresh export from the current HEAD reproduces the reviewed artifact exactly:
+  pck 8,344,748 bytes, sha256 `14e4c3fd8fe5eb34...`. So the tree on origin right now
+  builds the bytes the risk review covers, and the deploy is reproducible from a
+  clean clone.
+
+Waiting only on Vic's word, which comes through the parent. Nothing published, no
+hosting touched.

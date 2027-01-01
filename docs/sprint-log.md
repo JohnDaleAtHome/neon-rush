@@ -15847,3 +15847,22 @@ HTTP 200, 8,341,580 bytes, sha256 `c24b0b83...`, unchanged. Suite **124/124 pass
 
 Deploy still waiting on Vic's word. Candidate `bb7a58aa` unchanged, artifact
 `14e4c3fd...`, nothing published.
+
+## C2400dg - the pck hash is not portable, correction (07:19 SGT Jan 2)
+
+Correction to the pre-flight entry of Jan 1, found by testing it rather than trusting
+it. I wrote that the deploy was "reproducible from a clean clone". It is not.
+
+Exported `bb7a58aa` from a fresh worktree with its own import cache: pck
+**8,344,732 bytes, sha256 `828ba50ac727c7c5...`** - not `14e4c3fd...`. The pck file
+table has the same **313 entries with the same paths and sizes**; the differences are
+inside `.godot/imported/*.scn` and the exported main scene, i.e. Godot's importer does
+not produce byte-identical output from a cold cache.
+
+What that changes: the hash identifies *an export made in a particular tree*, not the
+commit. So a deploy check cannot be "does the live pck equal 14e4c3fd" unless the
+export was made in this same tree minutes earlier. Identity is the git commit plus a
+byte comparison between the live pck and an export made at deploy time, in that order.
+
+Both deploy pages now say this. The source is unchanged and the reviewed artifact in
+this tree still exports as `14e4c3fd...` (re-checked at 00:18 and again now).

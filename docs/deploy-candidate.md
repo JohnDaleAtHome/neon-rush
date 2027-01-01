@@ -25,7 +25,14 @@ deploy would carry, refreshed Jan 1 14:23 SGT.
   and both worklets are byte-identical to what the host serves today (checked
   file by file on Jan 1). On the wire that pck is gzip: the live host answers with
   `content-encoding: gzip`, and the current 8,341,580-byte pck transfers as
-  7,919,924 bytes, so the new one lands near 7.9 MB rather than 8.3 MB. A normal
+  7,919,924 bytes, so the new one lands near 7.9 MB rather than 8.3 MB.
+  IMPORTANT - the hash is not portable: Godot's importer writes different bytes for
+  the same source in a fresh cache. Exporting `bb7a58aa` from a clean worktree
+  produced pck `828ba50ac727c7c5...` (8,344,732 bytes) with the identical 313-file
+  list and sizes, differing only inside `.godot/imported/*.scn` and the exported
+  main scene. So `14e4c3fd...` identifies the export made in this tree, not the
+  commit. Identity of a deploy is: the git commit, plus a byte comparison between
+  the live pck and an export made at deploy time. A normal
   returning visit, with no deploy behind it, transfers about 3.3 KB - measured at
   3,346 bytes, page plus 304 revalidations - so the pck is the only real cost and
   only when it changes.

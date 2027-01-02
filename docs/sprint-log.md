@@ -16321,3 +16321,30 @@ on that moment's sha and published. Shots: `docs/sprint-shots/c2400ea-rehearsal-
 and `-rehearsal-1280x800.png`.
 
 Suite **130/130 passed**, 0 failed, 01:22-01:25 SGT on this tree (logs `/tmp/logs-0122`).
+
+## C2400eb - can a finger scroll the guide and Settings? (02:2x SGT Jan 3)
+
+Sweep, no change, and one probe lesson.
+
+The question: the card summaries set `scroll_deadzone = 12` so touch dragging reaches
+them, while the popups' scroll is built in `popup_frame` without it. If dragging did not
+work there, a phone player could not read past the first screenful of a guide section or
+the Settings list - both are thousands of pixels long.
+
+The in-engine probe said it did not work: `tools/c2400eb-popup-drag.gd` sends a synthetic
+press-and-drag inside the Settings scroll (3,197px of content) and the guide (11,428px)
+and the offset stayed at 0. Setting `scroll_deadzone = 12` on the same object at runtime
+did not change that, which is the tell: the synthetic events are not reaching the
+ScrollContainer's drag handling at all.
+
+So it was checked where touch is real. In Chrome at 390x844 against the current export,
+tapping SETTINGS and dragging up from (195,700) to (195,300) scrolls the panel from its
+title down to MOTION AND EFFECTS - about 1,500px of content. Dragging works; the in-engine
+harness is what cannot see it. Shots:
+`docs/sprint-shots/c2400eb-settings-drag-before-390x844.png` and `-after-390x844.png`.
+
+Probe lesson for later cycles: `Input.parse_input_event` with `InputEventScreenTouch` and
+`InputEventScreenDrag` drives the game's own `_input` and the pads, but it does not drive
+Godot's built-in ScrollContainer drag. Scroll behaviour has to be checked in the browser.
+
+Suite **130/130 passed**, 0 failed, 02:25-02:29 SGT on this tree (logs `/tmp/logs-0225`).

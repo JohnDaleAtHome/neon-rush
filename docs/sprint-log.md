@@ -16024,3 +16024,35 @@ Suite **127/127 passed**, 0 failed, 14:22-14:26 SGT on this tree (logs
 `/tmp/logs-dn2`).
 
 Commit `e4f73cf7` (pushed 14:26 SGT).
+
+## C2400dq - no change this hour, and what was checked (15:2x SGT Jan 2)
+
+Four checks, no defect found, so nothing committed for the counter:
+
+- **The Pause card in both control schemes.** C2400bm/bn fixed device wording on
+  cards; this rendered the card in swipe mode and in button mode at 390x844 and
+  read every line. Both read "PAUSED - your run is frozen. / Level 3 / 6:
+  Cinnamon Grove / 24s to help the firefly - Time 2s / Hearts 3 - Bridge 2 of 5 -
+  48 pts / Best: 811 pts." and the same six buttons (RESUME RUN, RESTART RUN,
+  TURN SOUND ON, SETTINGS, THIS BROWSER STATS, DISCARD RUN & GO TO MENU). No line
+  names a control the player does not have. Probe `tools/c2400dp-pause-card.gd`,
+  shots `/tmp/c2400dp-pause-swipe-390x844.png` and `-pause-buttons-390x844.png`.
+- **A 1080p desktop run.** The desktop sweeps stopped at 1280x800; a maximised
+  1080p browser is the common case. Storm Sea and Chase at 1920x1080: chip
+  205x88 at (16,16), Pause 92x44 at (1816,62) clear of it, the progress panel
+  centred at 785, and the pad row 480x64 at (720,992) inside the canvas. Nothing
+  clipped or overlapping. Probe `tools/c2400do-wide-desktop.gd`.
+- **The deploy pin is still intact.** `/tmp/deploy-pin` is at `bb7a58aa`,
+  `/tmp/deploy-pin-out/index.pck` is 8,344,732 bytes, sha256 `11d32090...`, 313
+  entries, and its path table is still identical to the live build's. Nothing to
+  do until Vic's word; the procedure is `docs/deploy-pin.md`.
+- **Two-finger gesture fuzz.** C2400dm lets a still finger hand the gesture to a
+  second one, so the owner can now change mid-gesture. 840 random multi-finger
+  sequences across all seven modes, in both control schemes (resting fingers,
+  presses during a live swipe, releases out of order): 0 violations. The extra
+  ownership invariants held every gesture - the owner is always a finger that is
+  actually down, and no gesture survives the last finger lifting. Probe
+  `tools/c2400dp-two-finger-fuzz.gd`.
+
+Suite **127/127 passed**, 0 failed, 15:26-15:30 SGT on this tree (logs
+`/tmp/logs-1326`).

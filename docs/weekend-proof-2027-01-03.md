@@ -128,6 +128,9 @@ this week's, and it is not smoothed over here.
   phone, and the capitalised "Swipe up or Space" retry line missed the transform
   ("Shield open: lined up. Tap FIRE or press F." -> "… Tap FIRE."; matched shots,
   mutation-checked).
+- `60dd9644` - the Settings section jump landed its heading flush against the scroll
+  frame (0.0px at three sizes); it now lands 10px down, the same fix the guide got in
+  `961f19b8` (matched shots, mutation-checked).
 - The evidence: the deploy pin built and verified, the pck-hash portability
   correction, the file-by-file comparison of the live and candidate packages, the
   deploy check turned into two tested commands, and a two-finger gesture fuzz (840
@@ -135,11 +138,12 @@ this week's, and it is not smoothed over here.
 
 ## Suite status
 
-**129/129 passing, 0 failed**, Jan 2 20:20-20:25 SGT, full run in three batches on this
-tree. The suite has grown from 103 tests on Dec 11 to 129 today; the newest are
+**130/130 passing, 0 failed**, Jan 2 23:20-23:25 SGT, full run in three batches on this
+tree. The suite has grown from 103 tests on Dec 11 to 130 today; the newest are
 `test_pad_drag.gd`, `test_touch_targets.gd`, `test_how_to_play_touch_order.gd`,
 `test_slide_pad_scope.gd`, `test_guide_jump_landing.gd`, `test_resting_handover.gd`,
-`test_tap_band.gd`, `test_touch_hint_glyphs.gd` and `test_touch_key_audit.gd`.
+`test_tap_band.gd`, `test_touch_hint_glyphs.gd`, `test_touch_key_audit.gd` and
+`test_settings_jump_landing.gd`.
 
 ## What is live, and what is staged
 

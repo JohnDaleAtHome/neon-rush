@@ -86,7 +86,7 @@ than left for someone to discover in the table.
 ## Suite status
 
 **125/125 passing, 0 failed**, on `3367a33c` (Jan 2, 11:19-11:22 SGT), full run in three
-batches. The suite has grown from 99 tests on Dec 18 to 125 today; the newest are
+batches. The suite has grown from 103 tests on Dec 11 to 125 today; the newest are
 `test_pad_drag.gd`, `test_touch_targets.gd`, `test_how_to_play_touch_order.gd`,
 `test_slide_pad_scope.gd` and `test_guide_jump_landing.gd`.
 

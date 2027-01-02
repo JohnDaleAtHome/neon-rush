@@ -70,6 +70,11 @@ def recorded_cutoff(text):
     return m.group(1) if m else None
 
 
+def recorded_stamp(text):
+    m = re.search(r'Numbers refreshed (\d\d:\d\d) SGT at commit', text)
+    return m.group(1) if m else None
+
+
 def now_sgt():
     return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
 
@@ -98,8 +103,9 @@ def main():
     else:
         head = git('rev-parse', '--short', 'HEAD').strip()
     today = now_sgt().date()
+    stamp_now = now_sgt().strftime('%H:%M')
     days = audit_days()
-    stamp = now_sgt().strftime('%H:%M')
+    stamp = recorded_stamp(committed) or stamp_now if args.check else stamp_now
 
     script_total = sum(row['counted'] for row in days.values())
     conservative_total = sum(counted(day, row) for day, row in days.items())

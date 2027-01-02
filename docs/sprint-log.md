@@ -16056,3 +16056,38 @@ Four checks, no defect found, so nothing committed for the counter:
 
 Suite **127/127 passed**, 0 failed, 15:26-15:30 SGT on this tree (logs
 `/tmp/logs-1326`).
+
+## C2400dr - no change this hour: the settings surface and the live build (16:2x SGT Jan 2)
+
+No player-facing defect found in this pass, so nothing is committed for the counter.
+
+- **Every Settings control is wired to its option.** Read the whole panel against
+  the options dictionary: sound, volume (low/full, applied to music and the cue
+  bus), motion (system/full/reduced), contrast, compact HUD, movement buttons,
+  taller buttons, tap to jump, button position, lane-change sensitivity, runner
+  tint, runner shape, gold accents, show moons and stars, lane dividers, run-start
+  hints, bigger action words, softer Shadow dimming, colorblind-friendly hazard
+  colors and fewer visual effects. Nothing in the dictionary is unreachable, and
+  nothing on screen writes to a key that is never read.
+- **Mid-run changes apply where they should.** apply_options re-runs the track
+  palette (so an existing hazard recolors under the colorblind palette, the same
+  fix C2310 made for serpents), the touch layout, the HUD font size, the runner
+  tint and shape, and the lane dividers; the lane-change sensitivity is read at
+  gesture time, so it needs no re-apply.
+- **The stats export is real on the web.** EXPORT JSON and EXPORT CSV go through
+  JavaScriptBridge.download_buffer with the right MIME type and report "Download
+  requested: <file>" plus the number of recorded attempts; the non-web path writes
+  a file and names it, and a failed write says so instead of silently doing
+  nothing.
+- **The live build is unchanged.** Re-fetched at 16:20 SGT:
+  https://neon-moonbridge-godot-v29.surge.sh/index.pck returns 200,
+  8,341,580 bytes, sha256 `c24b0b83...`, still byte-identical to the Dec 29 deploy
+  `d29f9c26`. The weekend proof's live line is refreshed to this check.
+- **Scope note for C2400dn.** The new tap band keeps the 140px bottom reserve
+  whenever the pad row is on screen, which includes swipe mode during a Guardian
+  fight, where FIRE appears on its own. That is deliberate: FIRE sits in that band
+  and a tap there must belong to the button. The fight's tap band therefore matches
+  button mode, and the widened band applies to the rest of a swipe-mode run.
+
+Suite **127/127 passed**, 0 failed, 16:20-16:24 SGT on this tree (logs
+`/tmp/logs-1622`).

@@ -124,7 +124,7 @@ suite has grown from 103 tests on Dec 11 to 127 today; the newest are `test_pad_
 
 - Live: `d29f9c26`, published Dec 29 20:09 SGT at
   https://neon-moonbridge-godot-v29.surge.sh/ - served pck still byte-identical
-  (8,341,580 bytes, sha256 `c24b0b83...`), checked again Jan 2 06:18 SGT.
+  (8,341,580 bytes, sha256 `c24b0b83...`), re-fetched and hashed again Jan 2 16:20 SGT.
 - Staged, not published: the deploy pin `bb7a58aa` in its own tree
   (`docs/deploy-pin.md`), 313 packaged files, of which 310 are byte-identical to live
   and the three that differ are the compiled scripts `main.gdc`, `how_to_play.gdc` and

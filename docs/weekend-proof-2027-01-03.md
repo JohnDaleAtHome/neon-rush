@@ -1,8 +1,8 @@
 # Weekend proof - audited sprint evidence for the Sunday 19:55 SGT send
 
 <!-- AUTO:cutoff -->
-Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 22:29 SGT at commit
-`c33c1940`, with `git ls-remote` confirmed equal to HEAD at the moment of counting. Every
+Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 23:26 SGT at commit
+`60dd9644`, with `git ls-remote` confirmed equal to HEAD at the moment of counting. Every
 count here is of the tree at that commit: the evidence commit that carries this refresh is
 the one commit after it and is not counted. The cutoff is refreshed once more immediately
 before the 19:55 send. Nothing in this document is a human playtest.
@@ -30,11 +30,11 @@ and the audited figures with `python3 docs/tools/sprint-count-audit.py`.
 | What | Count |
 | --- | --- |
 <!-- AUTO:totals -->
-| Commits pushed to `main` | **5,248** |
-| `[improve]` commits | 2,318 |
-| `[sprint]` evidence commits (log, probes, shots, docs) | 2,826 |
-| **Counted improvements** (conservative reading, used in this send) | **2,264** |
-| Counted by the audit script as it stands | 2,268 |
+| Commits pushed to `main` | **5,251** |
+| `[improve]` commits | 2,319 |
+| `[sprint]` evidence commits (log, probes, shots, docs) | 2,828 |
+| **Counted improvements** (conservative reading, used in this send) | **2,265** |
+| Counted by the audit script as it stands | 2,269 |
 <!-- /AUTO:totals -->
 
 The four-commit difference is Dec 31: the script counts five improvements that day,
@@ -70,13 +70,13 @@ reconciled.
 | Dec 30 | 4 | 4 | 4 | - |
 | Dec 31 | 5 | 5 | 1 | - |
 | Jan 1 | 0 | 0 | 0 | - |
-| Jan 2 (to 22:29) | 5 | 5 | 5 | - |
+| Jan 2 (to 23:26) | 6 | 6 | 6 | - |
 <!-- /AUTO:perday -->
 
 Dec 31 is the one row where this document and the script differ: the script's
 follow-up list has not been extended for the four phone-string commits that repeat one
-class, so it prints 5 counted that day and 2,268 in total. Read as follow-ups, the day
-is 1 and the sprint total is 2,264, which is the figure this send uses - and the Dec 31
+class, so it prints 5 counted that day and 2,269 in total. Read as follow-ups, the day
+is 1 and the sprint total is 2,265, which is the figure this send uses - and the Dec 31
 row above shows that 1, not the script's 5, so the per-day column adds up to the
 headline.
 
@@ -92,9 +92,9 @@ because they show the volume of work behind the count.
 | Dec 11-13 (partial week) | 3 | 375 | 300 | 823 | 380 |
 | Dec 14-20 | 7 | 931 | 700 | 1,900 | 939 |
 | Dec 21-27 | 7 | 876 | 700 | 1,915 | 893 |
-| Dec 28-Jan 3 (in progress, cutoff Sat 22:29) | 6 | 82 | 600 | 610 | 106 |
+| Dec 28-Jan 3 (in progress, cutoff Sat 23:26) | 6 | 83 | 600 | 613 | 107 |
 
-**This week is at 82 counted improvements against 600 for the six sprint days elapsed, and it will not reach the target by Sunday midnight.**
+**This week is at 83 counted improvements against 600 for the six sprint days elapsed, and it will not reach the target by Sunday midnight.**
 <!-- /AUTO:weekly -->
 
 The reason is in the record: the
@@ -107,7 +107,7 @@ this week's, and it is not smoothed over here.
 ## This weekend so far (Jan 2-3)
 
 <!-- AUTO:weekend -->
-- 34 commits by 22:29 Saturday: 5 counted improvements, 29 evidence.
+- 37 commits by 23:26 Saturday: 6 counted improvements, 31 evidence.
 <!-- /AUTO:weekend -->
 - `961f19b8` - a guide section jump lands with air above the heading instead of flush
   against the frame (measured 0.0px -> 10.0px, all ten sections at three sizes,
@@ -208,8 +208,8 @@ against candidate. All are in `docs/sprint-shots/`.
 1. **Dec 31 counts 5 in the audit, and this send uses 1.** Four of those five commits
    are the same class - removing key names from phone strings - and the counting rule
    treats them as follow-ups. The script's hand-maintained follow-up list has not been
-   extended for that day, so it prints 2,268; the headline figure here is the
-   conservative 2,264.
+   extended for that day, so it prints 2,269; the headline figure here is the
+   conservative 2,265.
 2. Two Dec 30 commits (`bcfc8f87`, `042752e4`) come from the parallel agent and the
    script flags them "unmatched" because they are logged under that agent's entries
    rather than a `## C...` heading of this agent's log. They are counted.

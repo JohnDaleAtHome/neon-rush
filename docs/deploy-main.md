@@ -38,10 +38,12 @@ Any mismatch stops the deploy and goes to the parent. No credential workarounds,
 ## What main carries past the pin at the time of writing
 
 `git diff --stat bb7a58aa..HEAD -- godot/scripts` is `main.gd` (+60/-6) and
-`how_to_play.gd` (+5/-1): five counted improvements, `961f19b8` (guide section jump lands
-with air above the heading), `71dc388d` (resting thumb hands the gesture over),
-`e4f73cf7` (tap band follows the pads), `8185df1d` (a phone stops being told to press
-Space), `57fff429` (the fight's fire advice stops naming F).
+`how_to_play.gd` (+5/-1) and `main.gd` again for `60dd9644`: six counted improvements,
+`961f19b8` (guide section jump lands with air above the heading), `71dc388d` (resting
+thumb hands the gesture over), `e4f73cf7` (tap band follows the pads), `8185df1d` (a
+phone stops being told to press Space), `57fff429` (the fight's fire advice stops naming
+F), and `60dd9644` (the Settings section jump lands with air above the heading - the same
+narrow readability fix as `961f19b8`, ruled inside the class).
 
 `961f19b8` is a layout fix in the guide rather than touch response or wording, so it was
 flagged to the parent under the class rule. Ruling (parent, Jan 2 22:29 SGT): it is inside

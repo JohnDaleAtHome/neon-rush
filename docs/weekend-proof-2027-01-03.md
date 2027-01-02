@@ -1,7 +1,8 @@
 # Weekend proof - audited sprint evidence for the Sunday 19:55 SGT send
 
-Prepared Saturday Jan 2 2027, 11:58 SGT. Data as of commit `3367a33c`, with
-`git ls-remote` confirmed equal to HEAD at the moment of counting. Nothing in this
+Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 16:00 SGT at commit
+`5b881dc6`, with `git ls-remote` confirmed equal to HEAD at the moment of counting; the
+cutoff is refreshed once more immediately before the 19:55 send. Nothing in this
 document is a human playtest.
 
 ## How these numbers are produced
@@ -25,11 +26,11 @@ and the audited figures with `python3 docs/tools/sprint-count-audit.py`.
 
 | What | Count |
 | --- | --- |
-| Commits pushed to `main` | **5,223** |
-| `[improve]` commits | 2,314 |
-| `[sprint]` evidence commits (log, probes, shots, docs) | 2,805 |
-| **Counted improvements** (conservative reading, used in this send) | **2,260** |
-| Counted by the audit script as it stands | 2,264 |
+| Commits pushed to `main` | **5,231** |
+| `[improve]` commits | 2,316 |
+| `[sprint]` evidence commits (log, probes, shots, docs) | 2,811 |
+| **Counted improvements** (conservative reading, used in this send) | **2,262** |
+| Counted by the audit script as it stands | 2,266 |
 
 The four-commit difference is Dec 31: the script counts five improvements that day,
 and four of them are one class (removing key names from phone strings), which the
@@ -61,47 +62,63 @@ reconciled.
 | Dec 28 | 62 | 62 | 46 | - |
 | Dec 29 | 30 | 29 | 26 | - |
 | Dec 30 | 4 | 4 | 4 | - |
-| Dec 31 | 5 | 5 | 5 | - |
+| Dec 31 | 5 | 5 | 1 | - |
 | Jan 1 | 0 | 0 | 0 | - |
-| Jan 2 (to 11:58) | 1 | 1 | 1 | - |
+| Jan 2 (to 16:00) | 3 | 3 | 3 | - |
 
 Dec 31 is the one row where this document and the script differ: the script's
 follow-up list has not been extended for the four phone-string commits that repeat one
-class, so it prints 5 counted that day and 2,264 in total. Read as follow-ups, the day
-is 1 and the sprint total is 2,260, which is the figure this send uses.
+class, so it prints 5 counted that day and 2,266 in total. Read as follow-ups, the day
+is 1 and the sprint total is 2,262, which is the figure this send uses - and the Dec 31
+row above shows that 1, not the script's 5, so the per-day column adds up to the
+headline.
 
-## Against the 700-commit target, by week
+## Against the 100-a-day target, by week
 
-| Week (Mon-Sun, SGT) | Commits pushed | `[improve]` |
-| --- | --- | --- |
-| Dec 11-13 (partial week) | 823 | - |
-| Dec 14-20 | 1,900 | - |
-| Dec 21-27 | 1,915 | - |
-| Dec 28-Jan 3, in progress at Sat 11:58 | 585 | 102 |
+The target is counted improvements per sprint day, so the comparison has to be counted
+improvements against the days elapsed, not raw commits. Raw commits are kept beside it
+because they show the volume of work behind the count.
 
-**This week is at 585 commits and will not reach 700 by Sunday midnight.** The reason is
-in the record: the parent moved this agent to hourly cycles on Dec 30 because the game
-was clean and the remaining work waits on Vic's decisions, which took the daily rate
-from 100+ to a handful; and game code was frozen on Jan 1-2 until the deploy pin was
-built. Weeks one to three cleared 700 with room and are in the table above; the
-shortfall is this week's, and it is not smoothed over here.
+| Week (Mon-Sun, SGT) | Sprint days elapsed | Counted improvements | Target (100/day) | Commits pushed | `[improve]` commits |
+| --- | --- | --- | --- | --- | --- |
+| Dec 11-13 (partial week) | 3 | 375 | 300 | 823 | 380 |
+| Dec 14-20 | 7 | 931 | 700 | 1,900 | 939 |
+| Dec 21-27 | 7 | 876 | 700 | 1,915 | 893 |
+| Dec 28-Jan 3 (in progress, cutoff Sat 16:00) | 6 | 80 | 600 | 593 | 104 |
+
+**This week is at 80 counted improvements against 600 for the six sprint days elapsed,
+and it will not reach the target by Sunday midnight.** The reason is in the record: the
+parent moved this agent to hourly cycles on Dec 30 because the game was clean and the
+remaining work waits on Vic's decisions, which took the daily rate from 100+ to a
+handful; and game code was frozen on Jan 1-2 until the deploy pin was built. Weeks one
+to three cleared their targets with room and are in the table above; the shortfall is
+this week's, and it is not smoothed over here.
 
 ## This weekend so far (Jan 2-3)
 
-- 9 commits: 1 improvement, 8 evidence.
-- The improvement: `961f19b8`, a guide section jump lands with air above the heading
-  instead of flush against the frame (measured 0.0px -> 10.0px, all ten sections at
-  three sizes, mutation-checked test).
+- 17 commits by 16:00 Saturday: 3 counted improvements, 14 evidence.
+- `961f19b8` - a guide section jump lands with air above the heading instead of flush
+  against the frame (measured 0.0px -> 10.0px, all ten sections at three sizes,
+  mutation-checked test).
+- `71dc388d` - a thumb left resting on the screen owned the swipe gesture until it
+  lifted, so the other thumb's swipe did nothing at all; the owner now hands the gesture
+  over after 200ms of stillness (measured lane 1 -> 1 before, 1 -> 0 after, five probe
+  cases, mutation-checked test).
+- `e4f73cf7` - the tap-to-jump band reserved the bottom 140px for a pad row that swipe
+  mode does not show; the reserve now follows the pads (390x844 band 408px -> 528px,
+  844x390 band 96px -> 192px, button mode unchanged, mutation-checked test).
 - The evidence: the deploy pin built and verified, the pck-hash portability
-  correction, the file-by-file comparison of the live and candidate packages, and the
-  deploy check turned into two tested commands.
+  correction, the file-by-file comparison of the live and candidate packages, the
+  deploy check turned into two tested commands, and a two-finger gesture fuzz (840
+  random sequences across all seven modes, 0 violations).
 
 ## Suite status
 
-**125/125 passing, 0 failed**, on `3367a33c` (Jan 2, 11:19-11:22 SGT), full run in three
-batches. The suite has grown from 103 tests on Dec 11 to 125 today; the newest are
-`test_pad_drag.gd`, `test_touch_targets.gd`, `test_how_to_play_touch_order.gd`,
-`test_slide_pad_scope.gd` and `test_guide_jump_landing.gd`.
+**127/127 passing, 0 failed**, Jan 2 15:26-15:30 SGT, full run in three batches on the
+game tree `8f371850` carries (the later `5b881dc6` adds docs and probe files only). The
+suite has grown from 103 tests on Dec 11 to 127 today; the newest are `test_pad_drag.gd`,
+`test_touch_targets.gd`, `test_how_to_play_touch_order.gd`, `test_slide_pad_scope.gd`,
+`test_guide_jump_landing.gd`, `test_resting_handover.gd` and `test_tap_band.gd`.
 
 ## What is live, and what is staged
 
@@ -113,7 +130,9 @@ batches. The suite has grown from 103 tests on Dec 11 to 125 today; the newest a
   and the three that differ are the compiled scripts `main.gdc`, `how_to_play.gdc` and
   `hud_theme.gdc`.
 - Main is ahead of the pin: the sprint resumed improvements on Jan 2 at the parent's
-  decision, so HEAD is not what a deploy would ship.
+  decision, so HEAD is not what a deploy would ship. At this cutoff main carries three
+  counted improvements past the pin (`961f19b8`, `71dc388d`, `e4f73cf7`), each
+  suite-green and probe-validated but not yet driven in the exported artifact.
 
 ## Rendered evidence - what the screenshots show
 
@@ -167,8 +186,8 @@ against candidate. All are in `docs/sprint-shots/`.
 1. **Dec 31 counts 5 in the audit, and this send uses 1.** Four of those five commits
    are the same class - removing key names from phone strings - and the counting rule
    treats them as follow-ups. The script's hand-maintained follow-up list has not been
-   extended for that day, so it prints 2,264; the headline figure here is the
-   conservative 2,260.
+   extended for that day, so it prints 2,266; the headline figure here is the
+   conservative 2,262.
 2. Two Dec 30 commits (`bcfc8f87`, `042752e4`) come from the parallel agent and the
    script flags them "unmatched" because they are logged under that agent's entries
    rather than a `## C...` heading of this agent's log. They are counted.

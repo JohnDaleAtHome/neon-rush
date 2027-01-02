@@ -15866,3 +15866,20 @@ byte comparison between the live pck and an export made at deploy time, in that 
 
 Both deploy pages now say this. The source is unchanged and the reviewed artifact in
 this tree still exports as `14e4c3fd...` (re-checked at 00:18 and again now).
+
+## C2400dh - three compiled scripts, out of 313 files (08:18 SGT Jan 2)
+
+Sweep, no game change, and the sharpest statement yet of what a deploy carries. Both
+pcks were unpacked with a directory reader and compared file by file: the live build
+(`d29f9c26`) and the candidate (`bb7a58aa`) hold the **same 313 entries with the same
+paths**, and **310 of them are byte-identical**. The three that differ are the
+compiled scripts:
+
+- `scripts/main.gdc` 290,643 -> 292,799
+- `scripts/visuals/how_to_play.gdc` 10,984 -> 11,470
+- `scripts/visuals/hud_theme.gdc` 12,927 -> 13,472
+
+Every asset, scene, mesh, material and imported resource is unchanged. That is the
+deploy, in the player's terms: three scripts, no art, no scene, no file added or
+dropped. Added to `docs/deploy-risk-review.md` under a new "what changes inside the
+package" heading.

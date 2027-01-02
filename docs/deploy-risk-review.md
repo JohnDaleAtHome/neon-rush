@@ -43,6 +43,19 @@ keyboard player needs. Checked three ways.
    "Bales: JUMP/Space." and "Bees: LEFT/RIGHT." (`docs/sprint-shots/c2400ce-candidate-desktop-run-1280x800.png`
    for the candidate, the live frame from the same session on Jan 1).
 
+## What changes inside the package, measured
+
+Both pcks were unpacked and compared file by file: live `d29f9c26` and the candidate
+`bb7a58aa` carry the **same 313 entries with the same paths**. Of those, **310 are
+byte-identical**. The three that differ are the compiled scripts:
+
+- `scripts/main.gdc` 290,643 -> 292,799 bytes
+- `scripts/visuals/how_to_play.gdc` 10,984 -> 11,470
+- `scripts/visuals/hud_theme.gdc` 12,927 -> 13,472
+
+No asset, mesh, material, texture, scene or imported resource changes. That is the
+whole deploy, at the level of the files a player downloads.
+
 ## Visual change: none
 
 No asset or scene file is touched, so nothing on screen looks different except the

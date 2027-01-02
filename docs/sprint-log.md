@@ -16156,3 +16156,26 @@ pairs fails the shield-open case.
 Suite **128/128 passed**, 0 failed, 18:22-18:26 SGT on this tree (logs `/tmp/logs-1822`).
 
 Commit `57fff429` (pushed 18:26 SGT).
+
+## C2400du - a standing guard for the wording class (19:2x SGT Jan 2)
+
+Guard, no counted improvement. C2400ds and C2400dt each fixed the same class by hand,
+so this cycle makes the class checkable instead: a probe reads main.gd as text, pulls
+every string literal that names a keyboard control (Space, press F, Esc, Down key, the
+arrow glyphs, Left/Right), runs each through the touch wording transform, and reports
+what still leaks on a device with no keyboard.
+
+105 literals name a keyboard control. Exactly one keeps its keys after the transform -
+"Cancel: Esc, B / Circle, or switch modes." - and C2400bs replaces that line at its call
+site with a touch-only cancel line, so it never reaches a phone. Nothing else leaks: the
+class is now mined at the literal level.
+
+`test_touch_key_audit.gd` is the 129th suite and runs the same audit, with that one
+literal allowlisted and a floor of 90 hints so a broken scan fails instead of passing
+empty. Mutation-checked: removing the fire pairs fails it with seven leaks listed.
+
+Also checked this cycle, no defect: the guide is reachable from a paused run - PAUSE,
+SETTINGS, HOW TO PLAY, and the guide's own back button says BACK TO SETTINGS - so a
+player who pauses to look a rule up does not have to discard the run.
+
+Suite **129/129 passed**, 0 failed, 19:21-19:25 SGT on this tree (logs `/tmp/logs-1921`).

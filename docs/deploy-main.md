@@ -43,9 +43,10 @@ with air above the heading), `71dc388d` (resting thumb hands the gesture over),
 `e4f73cf7` (tap band follows the pads), `8185df1d` (a phone stops being told to press
 Space), `57fff429` (the fight's fire advice stops naming F).
 
-`961f19b8` is a layout fix in the guide rather than touch response or wording; it landed
-two minutes after the pin was made and is flagged to the parent under the class rule
-above.
+`961f19b8` is a layout fix in the guide rather than touch response or wording, so it was
+flagged to the parent under the class rule. Ruling (parent, Jan 2 22:29 SGT): it is inside
+the class - a scroll clamp that keeps a heading readable is a narrow readability fix, the
+same family as the wording work - so it ships with main.
 
 The export from `74ebdbcc` (22:19 SGT Jan 2) was driven in Chrome at 390x844: menu, a
 started run, the failure card reading "Hay bale: JUMP as it nears.", and the run written

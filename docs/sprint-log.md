@@ -16181,3 +16181,25 @@ player who pauses to look a rule up does not have to discard the run.
 Suite **129/129 passed**, 0 failed, 19:21-19:25 SGT on this tree (logs `/tmp/logs-1921`).
 
 Commit `ede510df` (pushed 19:26 SGT).
+
+## C2400dv - the first-run screen, and the one gap in it (20:2x SGT Jan 2)
+
+Sweep, no game change. Rendered the first-run menu on a fresh profile (isolated XDG
+data/config/cache dirs, so no save loads) at 390x844, with the opening card and without.
+
+Clean: the title, the one-line story ("The eclipse shattered the Moon Bridge. Gather the
+five pieces and guide Mochi home."), the framed illustration, and the stack BEGIN
+JOURNEY / STORY - Moon Bridge - 6 chapters / NEW STORY JOURNEY / TURN SOUND ON /
+SETTINGS / THIS BROWSER STATS. Nothing clipped or overlapping at this size, and NEW
+STORY JOURNEY on a first run does not open a confusing erase prompt - with level 0 the
+erase branch is skipped and the press just selects Story.
+
+One gap, and it is a composition call rather than a fix: HOW TO PLAY is reachable only
+through SETTINGS, from the menu or from the pause card. A first-time player who wants
+the rules has to open a settings panel to find them. Not changed - menu composition is
+Vic's - and written into the playbook queue with the two places it could go.
+
+Shots: `docs/sprint-shots/c2400dv-opening-390x844.png` and `-menu-390x844.png`. Probe:
+`tools/c2400dv-first-run.gd` (run it with fresh XDG dirs or it loads the existing save).
+
+Suite **129/129 passed**, 0 failed, 20:20-20:25 SGT on this tree (logs `/tmp/logs-2020`).

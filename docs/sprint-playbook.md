@@ -225,6 +225,11 @@ Each of these has a logged entry with evidence; re-open only with new evidence.
   "fix" it as a polish cycle. Phone sizes (320x568, 390x844, 844x390) were
   re-checked and are fine; the menu, HUD, pause card, results card, browser
   stats and run history also lay out correctly at 1280x800.
+- PROPOSAL for Vic (found C2400dv, not built): HOW TO PLAY is only reachable
+  through SETTINGS, from the menu or the pause card, so a first-time player who
+  wants the rules opens a settings panel to find them. Two options: a HOW TO
+  PLAY button on the menu, or a line on the opening card. Menu composition is
+  Vic's call, so this is a proposal first.
 - PROPOSAL for Vic: near-miss rewards (+15, streak callouts) exist only in the
   endless modes. Story timed chapters acknowledge nothing for a hair's-breadth
   dodge. Adding the cue there needs a scoring decision (pay it, or acknowledge

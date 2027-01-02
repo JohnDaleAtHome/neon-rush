@@ -16203,3 +16203,27 @@ Shots: `docs/sprint-shots/c2400dv-opening-390x844.png` and `-menu-390x844.png`. 
 `tools/c2400dv-first-run.gd` (run it with fresh XDG dirs or it loads the existing save).
 
 Suite **129/129 passed**, 0 failed, 20:20-20:25 SGT on this tree (logs `/tmp/logs-2020`).
+
+## C2400dw - the proof's numbers are regenerated, not retyped (21:2x SGT Jan 2)
+
+Tool, no counted improvement. The weekend proof quotes counts that Vic will read, and
+every refresh so far meant editing eight numbers by hand. It had already drifted: the
+totals block still said 5,238 commits and 2,816 evidence after two later commits, and
+nothing in the document would have shown it.
+
+`docs/tools/refresh-weekend-proof.py` now rebuilds the numeric parts from the one
+counter: it runs `sprint-count-audit.py`, reads `git` for the commit totals and the
+weekly columns, applies the counting rule (Dec 31 counts 1, not the script's 5), and
+rewrites only the marked blocks - the cutoff line, the totals, the per-day table, the
+weekly table with its target line, and the weekend counts - plus the four prose figures
+that quote the totals. Every other word stays hand-written. `--check` prints the diff and
+exits non-zero without writing, which is the pre-send step.
+
+Verified: after the refresh, `--check` reports up to date (exit 0), so it is idempotent;
+the per-day table it generates matches the audit row for row including the Jan 1 zero
+row; the weekly sums match the hand-computed 375 / 931 / 876 / 82; and it warned when the
+suite line's number disagreed with the count of `godot/test_*.gd` files. On its first run
+it corrected the two stale totals above.
+
+Suite **129/129 passed**, 0 failed, 20:20-20:25 SGT on this tree (logs `/tmp/logs-2020`);
+this cycle changed docs and one tool only.

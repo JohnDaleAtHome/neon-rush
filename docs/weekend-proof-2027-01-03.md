@@ -1,9 +1,11 @@
 # Weekend proof - audited sprint evidence for the Sunday 19:55 SGT send
 
-Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 20:30 SGT at commit
-`b052a0a7`, with `git ls-remote` confirmed equal to HEAD at the moment of counting; the
+<!-- AUTO:cutoff -->
+Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 21:23 SGT at commit
+`b5b765c2`, with `git ls-remote` confirmed equal to HEAD at the moment of counting; the
 cutoff is refreshed once more immediately before the 19:55 send. Nothing in this
 document is a human playtest.
+<!-- /AUTO:cutoff -->
 
 ## How these numbers are produced
 
@@ -26,11 +28,13 @@ and the audited figures with `python3 docs/tools/sprint-count-audit.py`.
 
 | What | Count |
 | --- | --- |
-| Commits pushed to `main` | **5,238** |
+<!-- AUTO:totals -->
+| Commits pushed to `main` | **5,241** |
 | `[improve]` commits | 2,318 |
-| `[sprint]` evidence commits (log, probes, shots, docs) | 2,816 |
+| `[sprint]` evidence commits (log, probes, shots, docs) | 2,819 |
 | **Counted improvements** (conservative reading, used in this send) | **2,264** |
 | Counted by the audit script as it stands | 2,268 |
+<!-- /AUTO:totals -->
 
 The four-commit difference is Dec 31: the script counts five improvements that day,
 and four of them are one class (removing key names from phone strings), which the
@@ -40,6 +44,7 @@ reconciled.
 
 ## Per day, as the audit prints it
 
+<!-- AUTO:perday -->
 | Day (SGT) | raw | validated | counted | 100th counted at |
 | --- | --- | --- | --- | --- |
 | Dec 11 | 129 | 127 | 127 | 17:29:28 |
@@ -64,7 +69,8 @@ reconciled.
 | Dec 30 | 4 | 4 | 4 | - |
 | Dec 31 | 5 | 5 | 1 | - |
 | Jan 1 | 0 | 0 | 0 | - |
-| Jan 2 (to 18:30) | 5 | 5 | 5 | - |
+| Jan 2 (to 21:23) | 5 | 5 | 5 | - |
+<!-- /AUTO:perday -->
 
 Dec 31 is the one row where this document and the script differ: the script's
 follow-up list has not been extended for the four phone-string commits that repeat one
@@ -79,15 +85,18 @@ The target is counted improvements per sprint day, so the comparison has to be c
 improvements against the days elapsed, not raw commits. Raw commits are kept beside it
 because they show the volume of work behind the count.
 
+<!-- AUTO:weekly -->
 | Week (Mon-Sun, SGT) | Sprint days elapsed | Counted improvements | Target (100/day) | Commits pushed | `[improve]` commits |
 | --- | --- | --- | --- | --- | --- |
 | Dec 11-13 (partial week) | 3 | 375 | 300 | 823 | 380 |
 | Dec 14-20 | 7 | 931 | 700 | 1,900 | 939 |
 | Dec 21-27 | 7 | 876 | 700 | 1,915 | 893 |
-| Dec 28-Jan 3 (in progress, cutoff Sat 19:30) | 6 | 82 | 600 | 600 | 106 |
+| Dec 28-Jan 3 (in progress, cutoff Sat 21:23) | 6 | 82 | 600 | 603 | 106 |
 
-**This week is at 82 counted improvements against 600 for the six sprint days elapsed,
-and it will not reach the target by Sunday midnight.** The reason is in the record: the
+**This week is at 82 counted improvements against 600 for the six sprint days elapsed, and it will not reach the target by Sunday midnight.**
+<!-- /AUTO:weekly -->
+
+The reason is in the record: the
 parent moved this agent to hourly cycles on Dec 30 because the game was clean and the
 remaining work waits on Vic's decisions, which took the daily rate from 100+ to a
 handful; and game code was frozen on Jan 1-2 until the deploy pin was built. Weeks one
@@ -96,7 +105,9 @@ this week's, and it is not smoothed over here.
 
 ## This weekend so far (Jan 2-3)
 
-- 24 commits by 19:30 Saturday: 5 counted improvements, 19 evidence.
+<!-- AUTO:weekend -->
+- 27 commits by 21:23 Saturday: 5 counted improvements, 22 evidence.
+<!-- /AUTO:weekend -->
 - `961f19b8` - a guide section jump lands with air above the heading instead of flush
   against the frame (measured 0.0px -> 10.0px, all ten sections at three sizes,
   mutation-checked test).

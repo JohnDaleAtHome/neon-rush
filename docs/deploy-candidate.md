@@ -1,6 +1,12 @@
 # Deploy candidate - what shipping would change
 
 Status: **NOT PUBLISHED**. The live game is still `d29f9c26` (Dec 29 20:09 SGT).
+
+**The deploy target is pinned at `bb7a58aa`** (Jan 2 09:23 SGT). Main has moved past
+it since - the sprint resumed improvements on the parent's Jan 2 decision - so the
+tree at HEAD is NOT what a deploy would ship. The pinned tree, its export and the
+exact deploy procedure are in `docs/deploy-pin.md`; the numbers below describe that
+pin unless they say otherwise.
 Nothing here ships without Vic's word; this page is the standing picture of what a
 deploy would carry, refreshed Jan 1 14:23 SGT.
 

@@ -15921,3 +15921,10 @@ Test: `test_guide_jump_landing.gd` (the 125th suite). Mutation-checked: putting 
 scroll back to the heading's raw y fails all 30 jumps.
 
 Probe kept: `tools/c2400dj-guide-jump-landing.gd`.
+
+### C2400dj note - main is ahead of the deploy pin (09:29 SGT Jan 2)
+
+`961f19b8` is the first game-code commit since the pin, so HEAD no longer equals the
+deploy target. `docs/deploy-candidate.md` now says so at the top and points at
+`docs/deploy-pin.md`: the deploy ships `bb7a58aa`, exported from `/tmp/deploy-pin`,
+and anything on main after that is next time.

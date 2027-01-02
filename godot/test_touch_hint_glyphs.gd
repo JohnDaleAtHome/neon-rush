@@ -25,6 +25,10 @@ func run():
   ["RIGHT/\u2192 to center","RIGHT to center"],
   ["Bolt aims center. As it nears:\nSide swipe/\u2190 \u2192 or swipe up/Space.","Bolt aims center. As it nears:\nSide swipe or swipe up."],
   ["Low blocks: JUMP or Space.","Low blocks: JUMP."],
+  ["Swipe up or Space as it nears.","Swipe up as it nears."],
+  ["Shield open: lined up. Tap FIRE or press F.","Shield open: lined up. Tap FIRE."],
+  ["Then tap FIRE or press F.","Then tap FIRE."],
+  ["Dodge bolts. Jump rings. Tap FIRE or press F when the shield opens.","Dodge bolts. Jump rings. Tap FIRE when the shield opens."],
  ]:
   assert(g.touch_hint_text(pair[0],true)==pair[1],'%s -> %s' % [pair[0],g.touch_hint_text(pair[0],true)])
  # A desktop keeps every key it has.

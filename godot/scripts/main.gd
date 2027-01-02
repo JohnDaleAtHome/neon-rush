@@ -2630,8 +2630,16 @@ func touch_hint_text(text: String, touch: bool = false) -> String:
   return text
  var out := text
  for pair in [
+  ["Swipe up or press Space", "Swipe up"],
+  ["Swipe up or Space", "Swipe up"],
   ["swipe up or press Space", "swipe up"],
   ["swipe up or Space", "swipe up"],
+  # C2400dt: the guardian pause card kept "Tap FIRE or press F" on a phone -
+  # the fight's own fire advice. Longest first so the " or press F" fallback
+  # never leaves "Tap FIRE or" behind.
+  ["Tap FIRE or press F", "Tap FIRE"],
+  ["tap FIRE or press F", "tap FIRE"],
+  [" or press F", ""],
   ["Swipe up/Space", "Swipe up"],
   ["swipe up/Space", "swipe up"],
   ["JUMP or Space", "JUMP"],

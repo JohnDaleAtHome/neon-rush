@@ -16125,3 +16125,32 @@ rebuild fails the rebuilt-card case.
 Suite **128/128 passed**, 0 failed, 17:22-17:26 SGT on this tree (logs `/tmp/logs-1722`).
 
 Commit `8185df1d` (pushed 17:26 SGT).
+
+## C2400dt - the fight's fire advice stops naming F (18:2x SGT Jan 2)
+
+Improvement, card wording, same class as C2400ds. The guardian pause card kept "Tap
+FIRE or press F." on a device with no keyboard: the shield-open line, the move-then-fire
+line and the level-5 advice all carried the key, and the touch wording transform had no
+pair for it. The transform now maps "Tap FIRE or press F" to "Tap FIRE" in both cases,
+with an " or press F" fallback, and the capitalised "Swipe up or Space" (the retry
+advice form, which the lowercase pair missed) to "Swipe up".
+
+Measured at 390x844 on a simulated touch device, Mission guardian fight, shield open and
+lined up:
+
+- before: "Shield open: lined up. Tap FIRE or press F."
+- after: "Shield open: lined up. Tap FIRE."
+
+and with the lane wrong, "Then tap FIRE or press F." -> "Then tap FIRE." Five card states
+were printed (mission shield closed, open and lined up, open and in the wrong lane, the
+story guardian, and swipe mode): 2 leaks before, 0 after.
+
+Shots, same card and size: `docs/sprint-shots/c2400dt-card-before-390x844.png` and
+`-card-after-390x844.png`. Probes: `tools/c2400dt-guardian-card.gd` and
+`tools/c2400dt-card-shot.gd`.
+
+The suite test `test_touch_hint_glyphs.gd` now covers the fire phrasing and the
+capitalised swipe form, so the count stays at 128. Mutation-checked: removing the fire
+pairs fails the shield-open case.
+
+Suite **128/128 passed**, 0 failed, 18:22-18:26 SGT on this tree (logs `/tmp/logs-1822`).

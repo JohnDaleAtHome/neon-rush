@@ -27,6 +27,10 @@ func run():
 		"Low blocks: JUMP or Space.",
 		"swipe up or press Space",
 		"slide under the arch: swipe down or Down key",
+		"Swipe up or Space as it nears.",
+		"Shield open: lined up. Tap FIRE or press F.",
+		"Then tap FIRE or press F.",
+		"Dodge bolts. Jump rings. Tap FIRE or press F when the shield opens.",
 	]
 	var bad := 0
 	for s in samples:

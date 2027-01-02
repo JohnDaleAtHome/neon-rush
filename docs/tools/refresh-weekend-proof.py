@@ -170,8 +170,8 @@ def main():
     today_iso = today.isoformat()
     tomorrow_iso = (today + datetime.timedelta(days=1)).isoformat()
     today_commits = int(git('rev-list', '--count', f'--since={today_iso} 00:00 +0800',
-                            f'--until={tomorrow_iso} 00:00 +0800', 'main').strip())
-    today_subjects = subjects_between(today_iso, (today + datetime.timedelta(days=1)).isoformat())
+                            f'--until={tomorrow_iso} 00:00 +0800', head).strip())
+    today_subjects = subjects_between(today_iso, tomorrow_iso, head)
     weekend = (f'- {today_commits} commits by {stamp} Saturday: '
                f'{sum(1 for s in today_subjects if s.startswith("[improve]"))} counted improvements, '
                f'{sum(1 for s in today_subjects if s.startswith("[sprint]"))} evidence.')

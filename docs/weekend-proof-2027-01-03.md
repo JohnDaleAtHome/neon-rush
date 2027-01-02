@@ -2,7 +2,7 @@
 
 <!-- AUTO:cutoff -->
 Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 21:24 SGT at commit
-`a8be0a40`, with `git ls-remote` confirmed equal to HEAD at the moment of counting. Every
+`738fba06`, with `git ls-remote` confirmed equal to HEAD at the moment of counting. Every
 count here is of the tree at that commit: the evidence commit that carries this refresh is
 the one commit after it and is not counted. The cutoff is refreshed once more immediately
 before the 19:55 send. Nothing in this document is a human playtest.
@@ -30,9 +30,9 @@ and the audited figures with `python3 docs/tools/sprint-count-audit.py`.
 | What | Count |
 | --- | --- |
 <!-- AUTO:totals -->
-| Commits pushed to `main` | **5,242** |
+| Commits pushed to `main` | **5,243** |
 | `[improve]` commits | 2,318 |
-| `[sprint]` evidence commits (log, probes, shots, docs) | 2,820 |
+| `[sprint]` evidence commits (log, probes, shots, docs) | 2,821 |
 | **Counted improvements** (conservative reading, used in this send) | **2,264** |
 | Counted by the audit script as it stands | 2,268 |
 <!-- /AUTO:totals -->
@@ -92,7 +92,7 @@ because they show the volume of work behind the count.
 | Dec 11-13 (partial week) | 3 | 375 | 300 | 823 | 380 |
 | Dec 14-20 | 7 | 931 | 700 | 1,900 | 939 |
 | Dec 21-27 | 7 | 876 | 700 | 1,915 | 893 |
-| Dec 28-Jan 3 (in progress, cutoff Sat 21:24) | 6 | 82 | 600 | 604 | 106 |
+| Dec 28-Jan 3 (in progress, cutoff Sat 21:24) | 6 | 82 | 600 | 605 | 106 |
 
 **This week is at 82 counted improvements against 600 for the six sprint days elapsed, and it will not reach the target by Sunday midnight.**
 <!-- /AUTO:weekly -->
@@ -107,7 +107,7 @@ this week's, and it is not smoothed over here.
 ## This weekend so far (Jan 2-3)
 
 <!-- AUTO:weekend -->
-- 28 commits by 21:24 Saturday: 5 counted improvements, 23 evidence.
+- 29 commits by 21:24 Saturday: 5 counted improvements, 24 evidence.
 <!-- /AUTO:weekend -->
 - `961f19b8` - a guide section jump lands with air above the heading instead of flush
   against the frame (measured 0.0px -> 10.0px, all ten sections at three sizes,

@@ -16283,3 +16283,17 @@ sizes, with the list-end clamp allowed. Mutation-checked: putting the scroll bac
 heading's raw y fails every section.
 
 Suite **130/130 passed**, 0 failed, 23:20-23:25 SGT on this tree (logs `/tmp/logs-2320`).
+
+## C2400dz - the Settings panel at landscape, read end to end (00:2x SGT Jan 3)
+
+Sweep, no change. Rendered the Settings panel at 844x390 (canvas 1082x500) with
+C2400dy's landing fix in: the panel is 532x444 centred at (275,28) and scrollable, and the
+first screenful reads correctly - CLOSE SETTINGS, the section picker, the save note, HOW
+TO PLAY, ART CREDITS, the SOUND heading, TURN SOUND ON and Low sound volume - with the
+scroll bar visible and nothing clipped or overlapping. The picker sits under the close
+button, the same order the guide uses.
+
+Shot: `docs/sprint-shots/c2400dz-settings-844x390.png`. Probe:
+`tools/c2400dz-settings-size.gd` (pass the size as the xvfb screen and `--resolution`).
+
+Suite **130/130 passed**, 0 failed, 00:20-00:24 SGT on this tree (logs `/tmp/logs-0020`).

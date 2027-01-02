@@ -55,14 +55,19 @@ def counted(day, row):
     return DAY_OVERRIDES.get(day, row['counted'])
 
 
-def commits_between(start, end):
+def commits_between(start, end, cutoff='HEAD'):
     return int(git('rev-list', '--count', f'--since={start} 00:00 +0800',
-                   f'--until={end} 00:00 +0800', 'main').strip())
+                   f'--until={end} 00:00 +0800', cutoff).strip())
 
 
-def subjects_between(start, end):
+def subjects_between(start, end, cutoff='HEAD'):
     return git('log', f'--since={start} 00:00 +0800', f'--until={end} 00:00 +0800',
-               '--format=%s', 'main').splitlines()
+               '--format=%s', cutoff).splitlines()
+
+
+def recorded_cutoff(text):
+    m = re.search(r'Numbers refreshed \d\d:\d\d SGT at commit\n`([0-9a-f]{7,40})`', text)
+    return m.group(1) if m else None
 
 
 def now_sgt():
@@ -85,22 +90,29 @@ def main():
     ap.add_argument('--check', action='store_true')
     args = ap.parse_args()
 
-    head = git('rev-parse', '--short', 'HEAD').strip()
+    committed = DOC.read_text(encoding='utf-8')
+    if args.check:
+        head = recorded_cutoff(committed)
+        if head is None:
+            raise SystemExit('the proof has no recorded cutoff commit; run the refresh once')
+    else:
+        head = git('rev-parse', '--short', 'HEAD').strip()
     today = now_sgt().date()
     days = audit_days()
     stamp = now_sgt().strftime('%H:%M')
 
     script_total = sum(row['counted'] for row in days.values())
     conservative_total = sum(counted(day, row) for day, row in days.items())
-    pushed = int(git('rev-list', '--count', f'--since={SPRINT_START}', 'main').strip())
-    subjects = git('log', f'--since={SPRINT_START}', '--format=%s', 'main').splitlines()
+    pushed = int(git('rev-list', '--count', f'--since={SPRINT_START}', head).strip())
+    subjects = git('log', f'--since={SPRINT_START}', '--format=%s', head).splitlines()
     improve_total = sum(1 for s in subjects if s.startswith('[improve]'))
     sprint_total = sum(1 for s in subjects if s.startswith('[sprint]'))
 
     cutoff = (f'Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed {stamp} SGT at commit\n'
-                             f'`{head}`, with `git ls-remote` confirmed equal to HEAD at the moment of counting; the\n'
-                             f'cutoff is refreshed once more immediately before the 19:55 send. Nothing in this\n'
-                             f'document is a human playtest.')
+              f'`{head}`, with `git ls-remote` confirmed equal to HEAD at the moment of counting. Every\n'
+              f'count here is of the tree at that commit: the evidence commit that carries this refresh is\n'
+              f'the one commit after it and is not counted. The cutoff is refreshed once more immediately\n'
+              f'before the 19:55 send. Nothing in this document is a human playtest.')
 
     totals = (f'| Commits pushed to `main` | **{pushed:,}** |\n'
                              f'| `[improve]` commits | {improve_total:,} |\n'
@@ -139,8 +151,8 @@ def main():
             if key in days:
                 total += counted(key, days[key])
             day += datetime.timedelta(days=1)
-        commits = commits_between(start, end)
-        improves = sum(1 for s in subjects_between(start, end) if s.startswith('[improve]'))
+        commits = commits_between(start, end, head)
+        improves = sum(1 for s in subjects_between(start, end, head) if s.startswith('[improve]'))
         span_end = datetime.date.fromisoformat(end) - datetime.timedelta(days=1)
         label = f'{start_day.strftime("%b %-d")}-{span_end.strftime("%b %-d")}' if start_day.month != span_end.month \
             else f'{start_day.strftime("%b %-d")}-{span_end.strftime("%-d")}'
@@ -164,7 +176,7 @@ def main():
                f'{sum(1 for s in today_subjects if s.startswith("[improve]"))} counted improvements, '
                f'{sum(1 for s in today_subjects if s.startswith("[sprint]"))} evidence.')
 
-    text = DOC.read_text(encoding='utf-8')
+    text = committed
     before = text
     text = replace_block(text, 'cutoff', cutoff)
     text = replace_block(text, 'totals', totals)

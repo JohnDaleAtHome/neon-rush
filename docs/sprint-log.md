@@ -15883,3 +15883,21 @@ Every asset, scene, mesh, material and imported resource is unchanged. That is t
 deploy, in the player's terms: three scripts, no art, no scene, no file added or
 dropped. Added to `docs/deploy-risk-review.md` under a new "what changes inside the
 package" heading.
+
+## C2400di - unfrozen, with the deploy pinned (09:23 SGT Jan 2)
+
+Parent's decision: resume improvements on `main` and pin the deploy to `bb7a58aa`,
+with guardrails for the deploy itself. The pin is built and verified before anything
+else moved.
+
+- `/tmp/deploy-pin` is a git worktree at `bb7a58aa` (`git rev-parse --short HEAD`
+  prints exactly that), with its imports built.
+- Exported from it: pck 8,344,732 bytes, sha256 `11d32090...`, **313 entries**, and its
+  path table is identical to the live build's - the check the parent asked for.
+- That is the third export of this one commit with three different hashes
+  (`14e4c3fd`, `828ba50a`, `11d32090`), which settles the portability question: the
+  file table is the identity, the hash is not.
+
+`docs/deploy-pin.md` records the tree, the export, the exact deploy procedure and the
+verification steps, so a later run can publish without re-deriving any of it. The
+sprint's working tree is now free to take improvements again.

@@ -94,7 +94,10 @@ static func open(game):
  jump.item_selected.connect(func(index: int):
   if index <= 0 or index > headings.size(): return
   var heading := headings[index - 1]
-  scroll.scroll_vertical = int(heading.position.y)
+  # C2400dj: land with a little air above the heading. Flush against the frame's
+  # top edge the chosen section title reads as clipped, and the gold heading is
+  # the only thing telling the player the jump worked.
+  scroll.scroll_vertical = maxi(0, int(heading.position.y) - 10)
   jump.select(0)
   # Run after the dropdown closes so it cannot reclaim focus offscreen.
   heading.grab_focus.call_deferred()

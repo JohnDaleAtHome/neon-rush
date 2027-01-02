@@ -15901,3 +15901,23 @@ else moved.
 `docs/deploy-pin.md` records the tree, the export, the exact deploy procedure and the
 verification steps, so a later run can publish without re-deriving any of it. The
 sprint's working tree is now free to take improvements again.
+
+## C2400dj - a section jump lands with air above the heading (09:24 SGT Jan 2)
+
+Improvement, guide readability. The JUMP TO A SECTION picker set the scroll to the
+heading's own y, so the chosen heading landed flush against the scroll frame's top
+edge - measured at 0.0px gap. The gold heading is the only thing telling the player
+the jump worked, and touching the frame it reads as clipped.
+
+Measured before: gap 0.0px. After: 10.0px, and the clamp keeps a jump to the first
+section at the top rather than scrolled past it. Checked for all ten sections at
+390x844, 320x568 and 844x390 - 30 jumps, every one lands in a 4-14px band.
+
+Shots (same size, same jump to MODES AND GOALS):
+`docs/sprint-shots/c2400dj-guide-jump-before-390x844.png` (heading against the frame)
+and `c2400dj-guide-jump-after-390x844.png` (10px of air above it).
+
+Test: `test_guide_jump_landing.gd` (the 125th suite). Mutation-checked: putting the
+scroll back to the heading's raw y fails all 30 jumps.
+
+Probe kept: `tools/c2400dj-guide-jump-landing.gd`.

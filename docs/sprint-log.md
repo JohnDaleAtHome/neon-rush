@@ -16179,3 +16179,5 @@ SETTINGS, HOW TO PLAY, and the guide's own back button says BACK TO SETTINGS - s
 player who pauses to look a rule up does not have to discard the run.
 
 Suite **129/129 passed**, 0 failed, 19:21-19:25 SGT on this tree (logs `/tmp/logs-1921`).
+
+Commit `ede510df` (pushed 19:26 SGT).

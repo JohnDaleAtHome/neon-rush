@@ -1,7 +1,7 @@
 # Weekend proof - audited sprint evidence for the Sunday 19:55 SGT send
 
-Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 18:30 SGT at commit
-`57fff429`, with `git ls-remote` confirmed equal to HEAD at the moment of counting; the
+Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 19:30 SGT at commit
+`ede510df`, with `git ls-remote` confirmed equal to HEAD at the moment of counting; the
 cutoff is refreshed once more immediately before the 19:55 send. Nothing in this
 document is a human playtest.
 
@@ -26,9 +26,9 @@ and the audited figures with `python3 docs/tools/sprint-count-audit.py`.
 
 | What | Count |
 | --- | --- |
-| Commits pushed to `main` | **5,236** |
+| Commits pushed to `main` | **5,238** |
 | `[improve]` commits | 2,318 |
-| `[sprint]` evidence commits (log, probes, shots, docs) | 2,814 |
+| `[sprint]` evidence commits (log, probes, shots, docs) | 2,816 |
 | **Counted improvements** (conservative reading, used in this send) | **2,264** |
 | Counted by the audit script as it stands | 2,268 |
 
@@ -84,7 +84,7 @@ because they show the volume of work behind the count.
 | Dec 11-13 (partial week) | 3 | 375 | 300 | 823 | 380 |
 | Dec 14-20 | 7 | 931 | 700 | 1,900 | 939 |
 | Dec 21-27 | 7 | 876 | 700 | 1,915 | 893 |
-| Dec 28-Jan 3 (in progress, cutoff Sat 18:30) | 6 | 82 | 600 | 598 | 106 |
+| Dec 28-Jan 3 (in progress, cutoff Sat 19:30) | 6 | 82 | 600 | 600 | 106 |
 
 **This week is at 82 counted improvements against 600 for the six sprint days elapsed,
 and it will not reach the target by Sunday midnight.** The reason is in the record: the
@@ -96,7 +96,7 @@ this week's, and it is not smoothed over here.
 
 ## This weekend so far (Jan 2-3)
 
-- 22 commits by 18:30 Saturday: 5 counted improvements, 17 evidence.
+- 24 commits by 19:30 Saturday: 5 counted improvements, 19 evidence.
 - `961f19b8` - a guide section jump lands with air above the heading instead of flush
   against the frame (measured 0.0px -> 10.0px, all ten sections at three sizes,
   mutation-checked test).
@@ -123,11 +123,11 @@ this week's, and it is not smoothed over here.
 
 ## Suite status
 
-**128/128 passing, 0 failed**, Jan 2 18:22-18:26 SGT, full run in three batches on this
-tree. The suite has grown from 103 tests on Dec 11 to 128 today; the newest are
+**129/129 passing, 0 failed**, Jan 2 19:21-19:25 SGT, full run in three batches on this
+tree. The suite has grown from 103 tests on Dec 11 to 129 today; the newest are
 `test_pad_drag.gd`, `test_touch_targets.gd`, `test_how_to_play_touch_order.gd`,
 `test_slide_pad_scope.gd`, `test_guide_jump_landing.gd`, `test_resting_handover.gd`,
-`test_tap_band.gd` and `test_touch_hint_glyphs.gd`.
+`test_tap_band.gd`, `test_touch_hint_glyphs.gd` and `test_touch_key_audit.gd`.
 
 ## What is live, and what is staged
 

@@ -42,7 +42,8 @@ deploy would carry, refreshed Jan 1 14:23 SGT.
   returning visit, with no deploy behind it, transfers about 3.3 KB - measured at
   3,346 bytes, page plus 304 revalidations - so the pck is the only real cost and
   only when it changes.
-- Regression suite: **124/124 passing**, 0 failed on this tree (20:19-20:20 SGT). The
+- Regression suite: **125/125 passing** on the pin's tree, and 125/125 on main too
+  (Jan 2). The
   newest suites are `test_pad_drag.gd`, `test_touch_targets.gd` (every visible button at
   least 40px and inside the canvas, on six screens plus a live run, at three sizes),
   `test_how_to_play_touch_order.gd` (a phone opens the guide on TOUCH) and

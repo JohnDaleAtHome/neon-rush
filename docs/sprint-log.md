@@ -15944,3 +15944,18 @@ inside the canvas. Nothing clipped, nothing overlapping.
 
 Shots: `docs/sprint-shots/c2400dk-tablet-story-768x1024.png` and
 `-tablet-chase-768x1024.png`. Probe: `godot/tools/c2400dk-tablet.gd`.
+
+## C2400dl - no change this hour, and why (11:19 SGT Jan 2)
+
+Checked three candidate defects before deciding none was one:
+
+- the jump buffer for the pads: `input_action(0)` sets `jump_buffer = 0.12` on every
+  source, so a pad press just before landing queues the next jump exactly as Space
+  does - no pad/key feel gap;
+- the airborne slide buffer: same path for pads (`slide_buffer = 0.12`);
+- the totals scope: the stats sheet prints `totals_scope` (main.gd:8738), so a player
+  whose totals start after an engine update is told why on screen, and the JSON export
+  carries the same label.
+
+Rather than invent a marginal change to move a counter, the hour went to the suite and
+a page refresh. Suite **125/125 passed**, 0 failed.

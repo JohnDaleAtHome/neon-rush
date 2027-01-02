@@ -16297,3 +16297,27 @@ Shot: `docs/sprint-shots/c2400dz-settings-844x390.png`. Probe:
 `tools/c2400dz-settings-size.gd` (pass the size as the xvfb screen and `--resolution`).
 
 Suite **130/130 passed**, 0 failed, 00:20-00:24 SGT on this tree (logs `/tmp/logs-0020`).
+
+## C2400ea - the deploy procedure rehearsed on today's HEAD (01:2x SGT Jan 3)
+
+Rehearsal, no counted improvement, nothing published. `docs/deploy-main.md` says the deploy
+runs on whatever sha the word finds, so the whole procedure was walked once on the current
+HEAD, `3445502a`:
+
+1. `git worktree add -f /tmp/deploy-main 3445502a`; `rev-parse` prints `3445502a`.
+2. imports built in that tree, then exported from it only: pck 8,344,860 bytes, sha256
+   `471e69f4...`.
+3. file table: 313 entries, path table identical to the live build's. Against live, 19
+   files differ: the three compiled scripts the risk review named - `main.gdc` 290,643 ->
+   292,886, `how_to_play.gdc` 10,984 -> 11,498, `hud_theme.gdc` 12,927 -> 13,472 - and 16
+   `.godot/` cache entries, the import noise the hash note already covers.
+4. booted the export from a local server in Chrome at 390x844 (touch) and 1280x800
+   (desktop): the menu renders at both sizes, the desktop layout putting the illustration
+   left and the button stack right.
+5. suite 130/130 on this tree.
+
+So the procedure works end to end on today's HEAD; at the word it only has to be repeated
+on that moment's sha and published. Shots: `docs/sprint-shots/c2400ea-rehearsal-390x844.png`
+and `-rehearsal-1280x800.png`.
+
+Suite **130/130 passed**, 0 failed, 01:22-01:25 SGT on this tree (logs `/tmp/logs-0122`).

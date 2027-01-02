@@ -1,8 +1,8 @@
 # Weekend proof - audited sprint evidence for the Sunday 19:55 SGT send
 
 <!-- AUTO:cutoff -->
-Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 00:25 SGT at commit
-`be4c2652`, with `git ls-remote` confirmed equal to HEAD at the moment of counting. Every
+Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 01:27 SGT at commit
+`f019b75e`, with `git ls-remote` confirmed equal to HEAD at the moment of counting. Every
 count here is of the tree at that commit: the evidence commit that carries this refresh is
 the one commit after it and is not counted. The cutoff is refreshed once more immediately
 before the 19:55 send. Nothing in this document is a human playtest.
@@ -30,9 +30,9 @@ and the audited figures with `python3 docs/tools/sprint-count-audit.py`.
 | What | Count |
 | --- | --- |
 <!-- AUTO:totals -->
-| Commits pushed to `main` | **5,254** |
+| Commits pushed to `main` | **5,256** |
 | `[improve]` commits | 2,319 |
-| `[sprint]` evidence commits (log, probes, shots, docs) | 2,831 |
+| `[sprint]` evidence commits (log, probes, shots, docs) | 2,833 |
 | **Counted improvements** (conservative reading, used in this send) | **2,265** |
 | Counted by the audit script as it stands | 2,269 |
 <!-- /AUTO:totals -->
@@ -71,7 +71,7 @@ reconciled.
 | Dec 31 | 5 | 5 | 1 | - |
 | Jan 1 | 0 | 0 | 0 | - |
 | Jan 2 | 6 | 6 | 6 | - |
-| Jan 3 (to 00:25) | 0 | 0 | 0 | - |
+| Jan 3 (to 01:27) | 0 | 0 | 0 | - |
 <!-- /AUTO:perday -->
 
 Dec 31 is the one row where this document and the script differ: the script's
@@ -93,7 +93,7 @@ because they show the volume of work behind the count.
 | Dec 11-13 (partial week) | 3 | 375 | 300 | 823 | 380 |
 | Dec 14-20 | 7 | 931 | 700 | 1,900 | 939 |
 | Dec 21-27 | 7 | 876 | 700 | 1,915 | 893 |
-| Dec 28-Jan 3 (in progress, cutoff Sat 00:25) | 7 | 83 | 700 | 616 | 107 |
+| Dec 28-Jan 3 (in progress, cutoff Sat 01:27) | 7 | 83 | 700 | 618 | 107 |
 
 **This week is at 83 counted improvements against 700 for the seven sprint days elapsed, and it will not reach the target by Sunday midnight.**
 <!-- /AUTO:weekly -->
@@ -108,7 +108,7 @@ this week's, and it is not smoothed over here.
 ## This weekend so far (Jan 2-3)
 
 <!-- AUTO:weekend -->
-- 1 commits by 00:25 Saturday: 0 counted improvements, 1 evidence.
+- 3 commits by 01:27 Saturday: 0 counted improvements, 3 evidence.
 <!-- /AUTO:weekend -->
 - `961f19b8` - a guide section jump lands with air above the heading instead of flush
   against the frame (measured 0.0px -> 10.0px, all ten sections at three sizes,
@@ -139,7 +139,7 @@ this week's, and it is not smoothed over here.
 
 ## Suite status
 
-**130/130 passing, 0 failed**, Jan 3 00:20-00:24 SGT, full run in three batches on this
+**130/130 passing, 0 failed**, Jan 3 01:22-01:25 SGT, full run in three batches on this
 tree. The suite has grown from 103 tests on Dec 11 to 130 today; the newest are
 `test_pad_drag.gd`, `test_touch_targets.gd`, `test_how_to_play_touch_order.gd`,
 `test_slide_pad_scope.gd`, `test_guide_jump_landing.gd`, `test_resting_handover.gd`,

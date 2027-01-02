@@ -16236,3 +16236,30 @@ commit in the proof and counts to that commit: the evidence commit that carries 
 refresh is the one commit after it and is not counted, and the document says so in its
 own first paragraph. `--check` passes both before and after that commit, so the pre-send
 step is: run the refresh, commit, run `--check`, expect exit 0.
+
+## C2400dx - main is a verified deploy candidate too (22:2x SGT Jan 2)
+
+Verification, no counted improvement. The deploy pin `bb7a58aa` is 42 commits and 5
+counted improvements behind main, and all five touch game code: `git diff --stat
+bb7a58aa..HEAD -- godot/scripts` is `main.gd` (+60/-6) and `how_to_play.gd` (+5/-1). If
+Vic's word comes, the pin ships without the resting-thumb fix, the widened tap band and
+the two wording fixes. So main was exported and driven the way the pin was.
+
+Export: `Godot --headless --path godot --export-release "Web" /tmp/main-out/index.html`,
+pck 8,345,084 bytes, sha256 `78cc71df...`, 313 entries - the same path table as the pin
+and the live build. File table against the pin's export: 18 files differ, 16 of them
+`.godot/imported/*.scn` with 1-6 byte size differences (the import-cache noise the
+pck-hash note already covers) and 2 compiled scripts: `main.gdc` 292,799 -> 293,104 and
+`how_to_play.gdc` 11,470 -> 11,498. `hud_theme.gdc` is unchanged.
+
+Driven in real Chrome at 390x844 from a local server with the wasm MIME handler: it
+booted to the menu, BEGIN JOURNEY started the Meadow, the pads answered (jumps and lane
+changes), the run ended on hearts, the failure card read "Hay bale: JUMP as it nears." -
+the C2400dt wording fix holding in the exported build - and the run was written to
+storage (`neonrush_godot_stats_v2`, 431 bytes; the picker then showed best 746 pts).
+
+Shots: `docs/sprint-shots/c2400dx-main-menu-390x844.png`, `-main-run-390x844.png` and
+`-main-after-run.png`.
+
+Nothing was published. The pin stays the deploy target per the parent's instruction; this
+makes main an equally verified option, and the choice goes to the parent.

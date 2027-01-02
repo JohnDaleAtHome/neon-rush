@@ -15928,3 +15928,19 @@ Probe kept: `tools/c2400dj-guide-jump-landing.gd`.
 deploy target. `docs/deploy-candidate.md` now says so at the top and points at
 `docs/deploy-pin.md`: the deploy ships `bb7a58aa`, exported from `/tmp/deploy-pin`,
 and anything on main after that is next time.
+
+## C2400dk - a tablet in a run (10:19 SGT Jan 2)
+
+Sweep, no game change. The 768x1024 tablet size had been checked on the menu and the
+mode picker on Dec 29, but not inside a run - and a tablet has the widest HUD chip
+and the most pad room of any size.
+
+Rendered two runs at that size (canvas 633x844 after the portrait content scale):
+Storm Sea, whose banner is the longest in the game, and Chase, whose chip carries the
+hearts and the Shadow gap. Both clean: the chip sits at (16,16) at 205x88 and does not
+reach the banner, the banner clears the PATH TO line by 55px, PAUSE sits at (529,62)
+inside the frame, and the pad row is 480x64 centred at (76.5, 756) with all four pads
+inside the canvas. Nothing clipped, nothing overlapping.
+
+Shots: `docs/sprint-shots/c2400dk-tablet-story-768x1024.png` and
+`-tablet-chase-768x1024.png`. Probe: `godot/tools/c2400dk-tablet.gd`.

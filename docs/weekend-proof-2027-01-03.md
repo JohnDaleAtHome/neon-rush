@@ -1,7 +1,7 @@
 # Weekend proof - audited sprint evidence for the Sunday 19:55 SGT send
 
-Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 19:30 SGT at commit
-`ede510df`, with `git ls-remote` confirmed equal to HEAD at the moment of counting; the
+Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 20:30 SGT at commit
+`b052a0a7`, with `git ls-remote` confirmed equal to HEAD at the moment of counting; the
 cutoff is refreshed once more immediately before the 19:55 send. Nothing in this
 document is a human playtest.
 
@@ -123,7 +123,7 @@ this week's, and it is not smoothed over here.
 
 ## Suite status
 
-**129/129 passing, 0 failed**, Jan 2 19:21-19:25 SGT, full run in three batches on this
+**129/129 passing, 0 failed**, Jan 2 20:20-20:25 SGT, full run in three batches on this
 tree. The suite has grown from 103 tests on Dec 11 to 129 today; the newest are
 `test_pad_drag.gd`, `test_touch_targets.gd`, `test_how_to_play_touch_order.gd`,
 `test_slide_pad_scope.gd`, `test_guide_jump_landing.gd`, `test_resting_handover.gd`,

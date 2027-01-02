@@ -28,7 +28,14 @@ and the audited figures with `python3 docs/tools/sprint-count-audit.py`.
 | Commits pushed to `main` | **5,223** |
 | `[improve]` commits | 2,314 |
 | `[sprint]` evidence commits (log, probes, shots, docs) | 2,805 |
-| **Counted after audit** (validated minus follow-ups) | **2,264** |
+| **Counted improvements** (conservative reading, used in this send) | **2,260** |
+| Counted by the audit script as it stands | 2,264 |
+
+The four-commit difference is Dec 31: the script counts five improvements that day,
+and four of them are one class (removing key names from phone strings), which the
+counting rule treats as a single improvement plus follow-ups. The conservative figure
+is the one this document leads with; the script's own number is given so the two can be
+reconciled.
 
 ## Per day, as the audit prints it
 
@@ -58,6 +65,11 @@ and the audited figures with `python3 docs/tools/sprint-count-audit.py`.
 | Jan 1 | 0 | 0 | 0 | - |
 | Jan 2 (to 11:58) | 1 | 1 | 1 | - |
 
+Dec 31 is the one row where this document and the script differ: the script's
+follow-up list has not been extended for the four phone-string commits that repeat one
+class, so it prints 5 counted that day and 2,264 in total. Read as follow-ups, the day
+is 1 and the sprint total is 2,260, which is the figure this send uses.
+
 ## Against the 700-commit target, by week
 
 | Week (Mon-Sun, SGT) | Commits pushed | `[improve]` |
@@ -67,11 +79,12 @@ and the audited figures with `python3 docs/tools/sprint-count-audit.py`.
 | Dec 21-27 | 1,915 | - |
 | Dec 28-Jan 3, in progress at Sat 11:58 | 585 | 102 |
 
-Weeks one to three each cleared 700 commits with room. The current week has not, and
-will not by Sunday midnight at the present pace: the parent moved this agent to hourly
-cycles on Dec 30 because the game was clean and the remaining work waits on Vic's
-decisions, which took the daily rate from 100+ to a handful. This is stated here rather
-than left for someone to discover in the table.
+**This week is at 585 commits and will not reach 700 by Sunday midnight.** The reason is
+in the record: the parent moved this agent to hourly cycles on Dec 30 because the game
+was clean and the remaining work waits on Vic's decisions, which took the daily rate
+from 100+ to a handful; and game code was frozen on Jan 1-2 until the deploy pin was
+built. Weeks one to three cleared 700 with room and are in the table above; the
+shortfall is this week's, and it is not smoothed over here.
 
 ## This weekend so far (Jan 2-3)
 
@@ -151,11 +164,11 @@ against candidate. All are in `docs/sprint-shots/`.
 
 ## Honest notes a reader should have
 
-1. **Dec 31 counts 5 in the audit, and my own reading is 1.** Four of those five
-   commits are the same class - removing key names from phone strings - and the
-   counting rule would call them follow-ups. The script's hand-maintained follow-up
-   list has not been extended for that day. The proof above uses the script's number;
-   if Vic asks for the conservative figure, it is 2,260 rather than 2,264.
+1. **Dec 31 counts 5 in the audit, and this send uses 1.** Four of those five commits
+   are the same class - removing key names from phone strings - and the counting rule
+   treats them as follow-ups. The script's hand-maintained follow-up list has not been
+   extended for that day, so it prints 2,264; the headline figure here is the
+   conservative 2,260.
 2. Two Dec 30 commits (`bcfc8f87`, `042752e4`) come from the parallel agent and the
    script flags them "unmatched" because they are logged under that agent's entries
    rather than a `## C...` heading of this agent's log. They are counted.

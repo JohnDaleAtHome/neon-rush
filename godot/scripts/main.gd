@@ -7634,10 +7634,15 @@ func touch_starts_on_control(point: Vector2) -> bool:
 func tap_in_play_area(point: Vector2) -> bool:
  var height := get_viewport().get_visible_rect().size.y
  # The fixed 250px cutoff excluded the center in a 500px-tall layout.
- # Keep the original portrait band and reserve the same bottom control area.
+ # Keep the original portrait band and reserve the bottom control area - but
+ # only while the pads are actually on screen. In swipe mode they are hidden,
+ # so the 140px reserve covered empty screen and a tap there did nothing:
+ # measured at 844x390, the tap band was y 176..272 of a 500px canvas, and at
+ # 390x844 it stopped at 680 (C2400dn).
+ var pad_reserve := 140.0 if is_instance_valid(controls) and controls.visible else 24.0
  var compact := height < 650.0
  var top := minf(250.0, height * 0.42) if compact else 250.0
- if point.y <= top or point.y >= height - 140.0: return false
+ if point.y <= top or point.y >= height - pad_reserve: return false
  if compact and story_back.visible and story_back.get_global_rect().has_point(point): return false
  return true
 

@@ -15996,3 +15996,29 @@ Suite **126/126 passed**, 0 failed, 13:23-13:26 SGT on this tree (logs
 `/tmp/logs-dm2`).
 
 Commit `71dc388d` (pushed 13:27 SGT).
+
+## C2400dn - a tap counts wherever the pads are not (14:2x SGT Jan 2)
+
+Improvement, swipe input. tap_in_play_area reserved the bottom 140px for the pad
+row, and in swipe mode there is no pad row - the reserve covered empty screen, so
+a tap there did nothing. Measured with a column of taps (24px apart, no movement)
+in easy mode: at 390x844 the band was y 272..680 of 844, and at 844x390 it was
+176..272 of a 500px canvas - 96px of live tap area, with the lower 45% of the
+screen dead. The reserve now follows the pads: 140px while they are on screen,
+24px when they are not.
+
+After: 390x844 band 272..800 (528px, was 408), 844x390 band 176..368 (192px, was
+96). Button mode is unchanged at 272..680, and its pad band stays out of the tap
+rule, so a press on the pad row still belongs to the pads. The bottom 24px stays
+out in swipe mode as a stray-contact strip.
+
+Probe: `godot/tools/c2400dn-tap-band.gd` (pass the size, the button mode and the
+x column after --).
+
+Test: `test_tap_band.gd` (the 127th suite): swipe mode taps count down to the
+bottom edge at 390x844, 844x390 and 320x568, button mode keeps the pad band
+reserved, and paused and menu frames stay inert. Mutation-checked: putting the
+fixed 140px reserve back fails the "tap near the bottom jumps in swipe mode" case.
+
+Suite **127/127 passed**, 0 failed, 14:22-14:26 SGT on this tree (logs
+`/tmp/logs-dn2`).

@@ -16227,3 +16227,12 @@ it corrected the two stale totals above.
 
 Suite **129/129 passed**, 0 failed, 20:20-20:25 SGT on this tree (logs `/tmp/logs-2020`);
 this cycle changed docs and one tool only.
+
+### C2400dw note - the counts are pinned to the recorded cutoff (21:2x SGT Jan 2)
+
+First cut counted to `HEAD`, which made the refresh commit itself count and left the
+document one commit behind the moment it was written. The script now records the cutoff
+commit in the proof and counts to that commit: the evidence commit that carries the
+refresh is the one commit after it and is not counted, and the document says so in its
+own first paragraph. `--check` passes both before and after that commit, so the pre-send
+step is: run the refresh, commit, run `--check`, expect exit 0.

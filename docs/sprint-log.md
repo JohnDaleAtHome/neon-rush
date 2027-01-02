@@ -16154,3 +16154,5 @@ capitalised swipe form, so the count stays at 128. Mutation-checked: removing th
 pairs fails the shield-open case.
 
 Suite **128/128 passed**, 0 failed, 18:22-18:26 SGT on this tree (logs `/tmp/logs-1822`).
+
+Commit `57fff429` (pushed 18:26 SGT).

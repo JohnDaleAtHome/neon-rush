@@ -1,7 +1,7 @@
 # Weekend proof - audited sprint evidence for the Sunday 19:55 SGT send
 
-Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 17:30 SGT at commit
-`8185df1d`, with `git ls-remote` confirmed equal to HEAD at the moment of counting; the
+Prepared Saturday Jan 2 2027, 11:58 SGT. Numbers refreshed 18:30 SGT at commit
+`57fff429`, with `git ls-remote` confirmed equal to HEAD at the moment of counting; the
 cutoff is refreshed once more immediately before the 19:55 send. Nothing in this
 document is a human playtest.
 
@@ -26,11 +26,11 @@ and the audited figures with `python3 docs/tools/sprint-count-audit.py`.
 
 | What | Count |
 | --- | --- |
-| Commits pushed to `main` | **5,234** |
-| `[improve]` commits | 2,317 |
-| `[sprint]` evidence commits (log, probes, shots, docs) | 2,813 |
-| **Counted improvements** (conservative reading, used in this send) | **2,263** |
-| Counted by the audit script as it stands | 2,267 |
+| Commits pushed to `main` | **5,236** |
+| `[improve]` commits | 2,318 |
+| `[sprint]` evidence commits (log, probes, shots, docs) | 2,814 |
+| **Counted improvements** (conservative reading, used in this send) | **2,264** |
+| Counted by the audit script as it stands | 2,268 |
 
 The four-commit difference is Dec 31: the script counts five improvements that day,
 and four of them are one class (removing key names from phone strings), which the
@@ -64,12 +64,12 @@ reconciled.
 | Dec 30 | 4 | 4 | 4 | - |
 | Dec 31 | 5 | 5 | 1 | - |
 | Jan 1 | 0 | 0 | 0 | - |
-| Jan 2 (to 17:30) | 4 | 4 | 4 | - |
+| Jan 2 (to 18:30) | 5 | 5 | 5 | - |
 
 Dec 31 is the one row where this document and the script differ: the script's
 follow-up list has not been extended for the four phone-string commits that repeat one
-class, so it prints 5 counted that day and 2,267 in total. Read as follow-ups, the day
-is 1 and the sprint total is 2,263, which is the figure this send uses - and the Dec 31
+class, so it prints 5 counted that day and 2,268 in total. Read as follow-ups, the day
+is 1 and the sprint total is 2,264, which is the figure this send uses - and the Dec 31
 row above shows that 1, not the script's 5, so the per-day column adds up to the
 headline.
 
@@ -84,9 +84,9 @@ because they show the volume of work behind the count.
 | Dec 11-13 (partial week) | 3 | 375 | 300 | 823 | 380 |
 | Dec 14-20 | 7 | 931 | 700 | 1,900 | 939 |
 | Dec 21-27 | 7 | 876 | 700 | 1,915 | 893 |
-| Dec 28-Jan 3 (in progress, cutoff Sat 17:30) | 6 | 81 | 600 | 596 | 105 |
+| Dec 28-Jan 3 (in progress, cutoff Sat 18:30) | 6 | 82 | 600 | 598 | 106 |
 
-**This week is at 81 counted improvements against 600 for the six sprint days elapsed,
+**This week is at 82 counted improvements against 600 for the six sprint days elapsed,
 and it will not reach the target by Sunday midnight.** The reason is in the record: the
 parent moved this agent to hourly cycles on Dec 30 because the game was clean and the
 remaining work waits on Vic's decisions, which took the daily rate from 100+ to a
@@ -96,7 +96,7 @@ this week's, and it is not smoothed over here.
 
 ## This weekend so far (Jan 2-3)
 
-- 20 commits by 17:30 Saturday: 4 counted improvements, 16 evidence.
+- 22 commits by 18:30 Saturday: 5 counted improvements, 17 evidence.
 - `961f19b8` - a guide section jump lands with air above the heading instead of flush
   against the frame (measured 0.0px -> 10.0px, all ten sections at three sizes,
   mutation-checked test).
@@ -112,6 +112,10 @@ this week's, and it is not smoothed over here.
   Settings skipped the transform entirely (measured "Low blocks: swipe up or Space."
   before, "Low blocks: swipe up." after; matched shots in `docs/sprint-shots/`,
   mutation-checked test).
+- `57fff429` - the guardian pause card's fire advice kept "Tap FIRE or press F" on a
+  phone, and the capitalised "Swipe up or Space" retry line missed the transform
+  ("Shield open: lined up. Tap FIRE or press F." -> "… Tap FIRE."; matched shots,
+  mutation-checked).
 - The evidence: the deploy pin built and verified, the pck-hash portability
   correction, the file-by-file comparison of the live and candidate packages, the
   deploy check turned into two tested commands, and a two-finger gesture fuzz (840
@@ -119,7 +123,7 @@ this week's, and it is not smoothed over here.
 
 ## Suite status
 
-**128/128 passing, 0 failed**, Jan 2 17:22-17:26 SGT, full run in three batches on this
+**128/128 passing, 0 failed**, Jan 2 18:22-18:26 SGT, full run in three batches on this
 tree. The suite has grown from 103 tests on Dec 11 to 128 today; the newest are
 `test_pad_drag.gd`, `test_touch_targets.gd`, `test_how_to_play_touch_order.gd`,
 `test_slide_pad_scope.gd`, `test_guide_jump_landing.gd`, `test_resting_handover.gd`,
@@ -136,7 +140,8 @@ tree. The suite has grown from 103 tests on Dec 11 to 128 today; the newest are
   `hud_theme.gdc`.
 - Main is ahead of the pin: the sprint resumed improvements on Jan 2 at the parent's
   decision, so HEAD is not what a deploy would ship. At this cutoff main carries three
-  counted improvements past the pin (`961f19b8`, `71dc388d`, `e4f73cf7`, `8185df1d`), each
+  counted improvements past the pin (`961f19b8`, `71dc388d`, `e4f73cf7`, `8185df1d`,
+  `57fff429`), each
   suite-green and probe-validated but not yet driven in the exported artifact.
 
 ## Rendered evidence - what the screenshots show
@@ -191,8 +196,8 @@ against candidate. All are in `docs/sprint-shots/`.
 1. **Dec 31 counts 5 in the audit, and this send uses 1.** Four of those five commits
    are the same class - removing key names from phone strings - and the counting rule
    treats them as follow-ups. The script's hand-maintained follow-up list has not been
-   extended for that day, so it prints 2,267; the headline figure here is the
-   conservative 2,263.
+   extended for that day, so it prints 2,268; the headline figure here is the
+   conservative 2,264.
 2. Two Dec 30 commits (`bcfc8f87`, `042752e4`) come from the parallel agent and the
    script flags them "unmatched" because they are logged under that agent's entries
    rather than a `## C...` heading of this agent's log. They are counted.

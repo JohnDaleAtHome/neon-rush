@@ -20,6 +20,10 @@ const STARTING_HEARTS = 3
 const TOUCH_SIDE_WIDTH = 360.0
 const TOUCH_EDGE = 8.0
 const TAP_DRIFT_SQUARED = 18.0 * 18.0
+# C2400dm: how long a held finger has to be still before the gesture passes to
+# a second finger. Short enough that a resting thumb never blocks a swipe,
+# long enough that two thumbs landing together still mean one gesture.
+const RESTING_HANDOVER_MS = 200
 const RUNNER_TINTS = {"pink": Color("e7a3ba"), "mint": Color("9ed6af"), "violet": Color("ba9cdd")}
 const LEVEL_NAMES = ["Neon Meadow", "Silver Dunes", "Cinnamon Grove", "Storm Sea", "Shadow Comet", "Guanghan Palace"]
 const STORY_DURATIONS = [24, 25, 26, 27, 28]
@@ -121,6 +125,10 @@ var touch_moved = false
 # gesture that never reached the swipe - so a successful swipe was followed
 # by "SWIPE FURTHER FOR LANES". Track whether this gesture already acted.
 var touch_acted = false
+# C2400dm: when the held finger last actually moved. A thumb left resting on the
+# screen owned the gesture until it lifted, so the other thumb's swipe did
+# nothing; the owner now hands the gesture over once it has been still a moment.
+var touch_still_ms := 0
 # C2403: the mouse tap the desktop browser needs, kept separate from the touch
 # state machine so the two can never consume each other's release.
 var mouse_tap_active := false
@@ -7373,6 +7381,7 @@ func reset_touch_gesture():
  touch_moved = false
  touch_acted = false
  touch_origin = Vector2.ZERO
+ touch_still_ms = 0
 
 # Handle the actual touch motion on the card, rather than relying on native
 # mouse-drag emulation (which does not scroll on every input backend).
@@ -7544,17 +7553,31 @@ func _input(event):
   if event.canceled or web_canceled:
    if event.index == touch_index: reset_touch_gesture()
   elif event.pressed:
-   # The first held finger owns the gesture until its own release or cancel.
-   if not running or paused or touch_active: return
+   if not running or paused: return
    # C2400cc: a finger that lands on a pad or on Pause belongs to that button,
    # not to the swipe gesture. Arming the gesture on it made one press-and-slide
    # do two lane changes - the pad on the press, the swipe on the way out.
    if touch_starts_on_control(event.position): return
+   if touch_active:
+    # C2400dm: a thumb resting on the screen owned the gesture until it lifted,
+    # so the other thumb's swipe was dropped entirely (measured at 390x844 in
+    # swipe mode: lane unchanged). Hand the gesture to the new finger once the
+    # held one has been still for a moment; a press that lands during a live
+    # swipe still does not steal it. The new gesture starts already moved, so
+    # its lift cannot read as a tap.
+    if Time.get_ticks_msec() - touch_still_ms < RESTING_HANDOVER_MS: return
+    touch_index = event.index
+    touch_origin = event.position
+    touch_moved = true
+    touch_acted = false
+    touch_still_ms = Time.get_ticks_msec()
+    return
    touch_origin = event.position
    touch_index = event.index
    touch_active = true
    touch_moved = false
    touch_acted = false
+   touch_still_ms = Time.get_ticks_msec()
   elif touch_active and event.index == touch_index:
    var near_press: bool = touch_origin.distance_squared_to(event.position) <= TAP_DRIFT_SQUARED
    if running and not paused and options.tap and not touch_moved and near_press and tap_in_play_area(event.position): input_action(0)
@@ -7582,6 +7605,8 @@ func _input(event):
    reset_touch_gesture()
  elif event is InputEventScreenDrag and running and not paused and touch_active and event.index == touch_index:
   var delta = event.position - touch_origin
+  # C2400dm: any real movement keeps this finger the gesture owner.
+  if delta.length_squared() > 36.0: touch_still_ms = Time.get_ticks_msec()
   # A partial swipe must not turn into a jump on release. Keep its original
   # anchor so the same drag can still reach the unchanged swipe threshold.
   if delta.length_squared() > TAP_DRIFT_SQUARED: touch_moved = true

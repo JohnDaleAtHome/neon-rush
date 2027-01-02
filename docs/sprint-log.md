@@ -15959,3 +15959,38 @@ Checked three candidate defects before deciding none was one:
 
 Rather than invent a marginal change to move a counter, the hour went to the suite and
 a page refresh. Suite **125/125 passed**, 0 failed.
+
+## C2400dm - a resting thumb no longer swallows the other thumb's swipe (13:2x SGT Jan 2)
+
+Improvement, swipe input. In swipe mode the first finger down owned the gesture
+until its own release, so a thumb left resting on the screen - which is how a
+phone gets held - took every swipe and the other thumb's swipe did nothing at
+all. Measured at 390x844 in swipe mode (options.buttons = false): lane 1 -> 1
+across a full 100px left drag on the second finger, with the resting thumb at
+(80,620) and still for ~0.75s. Now the owner hands the gesture over once it has
+been still for 200ms (RESTING_HANDOVER_MS): lane 1 -> 0 on the same drag. A press
+that lands during a live swipe still does not steal it, a press on a pad still
+belongs to the pad, and the handed-over gesture starts already moved so its lift
+cannot read as a tap.
+
+Probe: `godot/tools/c2400dm-resting-finger.gd`, five cases. Before the change
+4/5 with the resting-thumb case failing; after 5/5: one finger swipes one lane,
+a resting thumb yields to the other thumb, a plain swipe still works after the
+resting thumb lifts, two fingers landing together still mean one lane, and a
+moving finger keeps the gesture.
+
+Also measured in this cycle, no change needed: two thumbs in button mode. The
+suite had never pressed two pads at once. `godot/tools/c2400dm-multitouch.gd`
+presses two pads in the same frame, holds one and taps the other, and taps again
+after a two-finger sequence: 5/5 pass - both actions land, no pad is left stuck
+pressed, the pad row still answers, and a slide still starts afterwards.
+Harness trap for later probes: hidden pads keep a stale rect (SLIDE on the
+Meadow and the Dunes, FIRE outside the guardian fight), so a probe that reads
+every child's rect presses thin air and "finds" a dead pad - filter on visible.
+
+Test: `test_resting_handover.gd` (the 126th suite). Mutation-checked twice:
+never handing over fails the first assert (the old behaviour), and handing over
+without the stillness gate fails the live-swipe case.
+
+Suite **126/126 passed**, 0 failed, 13:23-13:26 SGT on this tree (logs
+`/tmp/logs-dm2`).

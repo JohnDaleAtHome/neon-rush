@@ -16091,3 +16091,35 @@ No player-facing defect found in this pass, so nothing is committed for the coun
 
 Suite **127/127 passed**, 0 failed, 16:20-16:24 SGT on this tree (logs
 `/tmp/logs-1622`).
+
+## C2400ds - a phone stops being told to press Space (17:2x SGT Jan 2)
+
+Improvement, card wording. C2400bi/bm dropped the keyboard half of every hint on a
+device with no keyboard, but two gaps survived: ten hints carry arrow glyphs the
+transform never matched ("Swipe right/-> to center", "Side swipe/<- -> or swipe up",
+"SWIPE/<- -> UNDER STARS", "LEFT/RIGHT (<- ->)"), and the pause card rebuilt when a
+player changes a control setting from the card's own Settings wrote its text directly,
+skipping the transform.
+
+Measured on a simulated touch device at 390x844, Mission phase 1, paused, then Movement
+buttons turned off from the card's own Settings:
+
+- before: "Low blocks: swipe up or Space." and, on the Guardian card, "Side swipe/<- ->
+  or swipe up/Space."
+- after: "Low blocks: swipe up." and "Side swipe or swipe up."
+
+The transform now drops the arrow halves as well. All seventeen arrow-bearing hints were
+printed after the change: none keeps a glyph, a key name or an empty pair ("Swipe
+right/-> to center" -> "Swipe right to center", "swipe left/right or <-/->" -> "swipe
+left/right", "LEFT/RIGHT (<- ->)" -> "LEFT/RIGHT"). Desktop wording is untouched - the
+transform only runs when the device has no keyboard.
+
+Shots, same card at the same size: `docs/sprint-shots/c2400ds-card-before-390x844.png`
+and `-card-after-390x844.png`. Probes: `tools/c2400ds-pause-after-setting.gd`,
+`tools/c2400ds-arrow-hints.gd`, `tools/c2400ds-card-shot.gd`.
+
+Test: `test_touch_hint_glyphs.gd` (the 128th suite). Mutation-checked twice: removing
+the arrow pairs fails the transform case, and bypassing the transform in the Settings
+rebuild fails the rebuilt-card case.
+
+Suite **128/128 passed**, 0 failed, 17:22-17:26 SGT on this tree (logs `/tmp/logs-1722`).

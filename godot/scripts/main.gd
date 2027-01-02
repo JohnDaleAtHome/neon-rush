@@ -2649,6 +2649,15 @@ func touch_hint_text(text: String, touch: bool = false) -> String:
   [" or Down key", ""],
   [" or Down", ""],
   [" or Left/Right", ""],
+  # C2400ds: the arrow glyphs are keyboard hints too. "Swipe right/→ to
+  # center", "Side swipe/← → or swipe up", "SWIPE/← → UNDER STARS" and
+  # "LEFT/RIGHT (← →)" all kept their keys on a phone. Longest first, so a
+  # half-removed pair never leaves a stray glyph.
+  [" or ←/→", ""],
+  [" (← →)", ""],
+  ["/← →", ""],
+  ["/→", ""],
+  ["/←", ""],
  ]:
   out = out.replace(pair[0], pair[1])
  return out
@@ -8522,7 +8531,10 @@ func open_settings():
      elif playable_sea_exit(): summary = story_crossing_pause_summary()
      elif mode == "story" and level == 5: summary = story_guardian_pause_summary()
      if not summary.is_empty():
-      message.text = summary
+      # C2400ds: this rebuild is a pause card too, so it follows the same rule
+      # the card follows when it opens (C2400bm) - on a touch device it names
+      # only the controls the player has.
+      message.text = touch_hint_text(summary, touch_hints())
       adapt_layout()
     elif mode == "mission" and not running and opening_card.visible:
      message.text = illustrated_menu_text()

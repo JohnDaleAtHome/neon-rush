@@ -8322,7 +8322,10 @@ func open_settings():
  settings_jump.item_selected.connect(func(index: int):
   if index <= 0 or index > settings_headings.size(): return
   var heading := settings_headings[index - 1]
-  settings_scroll.scroll_vertical = int(heading.position.y)
+  # C2400dy: land with a little air above the heading, the same rule the guide's
+  # jump follows (C2400dj). Flush against the frame's top edge the heading reads
+  # as clipped, and it is the only thing telling the player the jump worked.
+  settings_scroll.scroll_vertical = maxi(0, int(heading.position.y) - 10)
   # These are scroll commands, so the same destination must work again.
   settings_jump.select(0)
   # The dropdown is now above the viewport. Move focus to the first setting

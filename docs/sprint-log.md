@@ -16263,3 +16263,23 @@ Shots: `docs/sprint-shots/c2400dx-main-menu-390x844.png`, `-main-run-390x844.png
 
 Nothing was published. The pin stays the deploy target per the parent's instruction; this
 makes main an equally verified option, and the choice goes to the parent.
+
+## C2400dy - a Settings section jump lands with air above the heading (23:2x SGT Jan 2)
+
+Improvement, readability, the same fix C2400dj made in the guide. The Settings panel's
+JUMP TO A SECTION set the scroll to the heading's own y, so the chosen heading landed
+flush against the scroll frame's top edge - measured 0.0px gap at 390x844, 320x568 and
+844x390 for every section. The heading is the only thing telling the player the jump
+worked, and touching the frame it reads as clipped. It now lands 10px down, clamped at 0
+for the first section; the last section, which the list cannot scroll to the top, is left
+at the list end with the heading fully visible.
+
+Shots, same jump to TOUCH LAYOUT at 390x844: `docs/sprint-shots/c2400dy-before-390x844.png`
+(heading flush against the frame) and `-after-390x844.png` (10px of air above it). Probe:
+`tools/c2400dy-settings-jump.gd`.
+
+Test: `test_settings_jump_landing.gd` (the 130th suite) - every Settings section at three
+sizes, with the list-end clamp allowed. Mutation-checked: putting the scroll back to the
+heading's raw y fails every section.
+
+Suite **130/130 passed**, 0 failed, 23:20-23:25 SGT on this tree (logs `/tmp/logs-2320`).
